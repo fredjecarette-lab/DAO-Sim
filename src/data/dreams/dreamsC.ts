@@ -14,7 +14,7 @@ export const DREAMS_C: Record<string, Dream> = {
         ask: "“Brokers bought the guild's children. Buying them back. Spirit Stones. Enough for nine.”",
         need: { kind: "stones" },
         scene:
-          "*The broker's house in the Crimson Gorge smells of lamp oil and fear. Hua Qian sets your purse on his table and says one word.* “Nine.” *He names a price. She lays a plum blossom beside the purse. He names a smaller one.* *They come out in a line, the way the training yard taught them: shoulders square, eyes down, hands where a buyer can see them. The eldest might be fourteen. The youngest, Eighty-Eight, is perhaps seven, and grips a chipped cup like a weapon.* *Hua Qian looks at them for a long time, and you realise she has no idea what to say. Nobody ever said anything to her.* *So you kneel to the smallest one's height and tell them that nobody here is buying anything, that the papers are going in the fire, and that there will be supper.* *Hua Qian burns the bills of sale over the broker's own lamp.* “Walk,” *she tells them.* “Not behind. Beside.” *On the long road home a small hand finds the corner of her sleeve, and she lets it stay there all the way up the mountain.*",
+          "*The broker's house in the Crimson Gorge smells of lamp oil and fear. Hua Qian sets your purse on his table and says one word.* “Nine.” *He names a price. She lays a plum blossom beside the purse. He names a smaller one.* *They come out in a line, the way the training yard taught them: shoulders square, eyes down, hands where a buyer can see them. The eldest might be fourteen. The youngest, Eighty-Eight, is perhaps seven, and grips a chipped cup like a weapon.* *Hua Qian's hand drifts to her wrist-sheath, the one place it knows to go, and you realise she has no idea what to say. Nobody ever said anything to her.* *So you kneel to the smallest one's height and tell them that nobody here is buying anything, that the papers are going in the fire, and that there will be supper.* *Hua Qian burns the bills of sale over the broker's own lamp.* “Walk,” *she tells them.* “Not behind. Beside.” *On the long road home a small hand finds the corner of her sleeve, and she lets it stay there all the way up the mountain.*",
       },
       {
         title: "Rooms With Two Doors",
@@ -48,7 +48,7 @@ export const DREAMS_C: Record<string, Dream> = {
     celebration: {
       title: "The Naming on the Ledge",
       scene:
-        "*Dawn, late in the winter, and every one of the nine plum saplings on the ledge has bloomed at once, white and pink against the bare rock. Half the sect has climbed the goat-path to see it: Shadow Hall watchers in black, the cook with a basket of buns, disciples crowded along the new railing.* *The nine children stand before their trees. They do not stand in a line.* *Hua Qian holds the scorched page from the ashes. She reads the first number aloud, then tears it from the page and drops it into a brazier at her feet.* “Sixty-Three.” *The eldest boy steps forward.* “Qingshan. Green Mountain. Doesn't move. Doesn't fall.” *He touches his sapling and says the name back to her, twice, as if he is afraid it will be taken.* *Seventy becomes Wanxia, Evening Clouds. Seventy-Four becomes Zhiyuan. Number by number the page grows smaller and the brazier brighter, until there is one scrap left.* “Eighty-Eight.” *The smallest girl walks up with her chipped cup still in her hand.* “Chuyue. First Moon.” *Hua Qian's voice goes very quiet.* “Moon over the roof. The night I didn't kill him.” *Chuyue looks at her for a long time.* “What's yours? Your family name?” *Hua Qian shakes her head.* “Don't have one.” *The children confer in whispers. Then Qingshan speaks for all of them.* “Then we're Hua. All of us. You're first.” *For the first time in front of anyone, Hua Qian pulls her mask all the way down. She doesn't speak. She can't. She looks for you over the children's heads and finds you already there, and the last scrap of the stock book burns away with nobody watching it.*",
+        "*Dawn, late in the winter, and every one of the nine plum saplings on the ledge has bloomed at once, white and pink against the bare rock. Half the sect has climbed the goat-path to see it: Shadow Hall watchers in black, the cook with a basket of buns, disciples crowded along the new railing.* *The nine children stand before their trees. They do not stand in a line.* *Hua Qian holds the scorched page from the ashes. She reads the first number aloud, then tears it from the page and drops it into a brazier at her feet.* “Sixty-Three.” *The eldest boy steps forward.* “Qingshan. Green Mountain. Doesn't move. Doesn't fall.” *He touches his sapling and says the name back to her, twice, as if he is afraid it will be taken.* *Seventy becomes Wanxia, Evening Clouds. Seventy-Four becomes Zhiyuan. Number by number the page grows smaller and the brazier brighter, until there is one scrap left.* “Eighty-Eight.” *The smallest girl walks up with her chipped cup still in her hand.* “Chuyue. First Moon.” *Hua Qian's voice goes very quiet.* “Moon over the roof. The night I didn't kill him.” *Chuyue studies her over the chipped cup, the way the children study a buyer.* “What's yours? Your family name?” *Hua Qian shakes her head.* “Don't have one.” *The children confer in whispers. Then Qingshan speaks for all of them.* “Then we're Hua. All of us. You're first.” *For the first time in front of anyone, Hua Qian pulls her mask all the way down. She doesn't speak. She can't. She looks for you over the children's heads and finds you already there, and the last scrap of the stock book burns away with nobody watching it.*",
       glyph: "名",
       boon: "power",
       boonLabel: "The Plum Ledge watch",
@@ -73,7 +73,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "charm",
             label: "Suggest ‘Attempt’ as a name",
             prompt: "You could always name one of them Attempt. Keep the family tradition.",
-            reply: "*She stares at you.* “Attempt.” *Flat.* *Then her shoulders shake, once, silently.* “Attempt Ninety-Six. Small. Sticky. Eats all the buns.” *She shoves the book at your chest.* “No. Idiot.” *She doesn't take it back for a long time.*",
+            reply: "*She stares at you.* “Attempt.” *Flat.* *Then her shoulders shake, once, silently.* “Attempt Ninety-Six. Small. Sticky. Eats all the buns.” *She shoves the book at your chest.* “No. Idiot.” *She doesn't take it back. Her hand stays on it, flat, over your heart.*",
             thought: "Laughed on a roof. Out loud. Somebody will have heard. Don't care.",
           },
           {
@@ -124,7 +124,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Say they'll put them down when they feel safe",
             prompt: "Keep them in a box they can see. They'll stop needing them when they stop needing to.",
-            reply: "*She considers this for a long time.* “Box with a glass lid.” *A nod.* “In the corridor. Where they can see it. Never locked.” *She picks out the sharpened comb and turns it over.* “Kept mine twenty-two years. You took them off me one at a time.” *A pause.* “Slower is better.”",
+            reply: "*She counts the combs on the cloth with one finger. Twice.* “Box with a glass lid.” *A nod.* “In the corridor. Where they can see it. Never locked.” *She picks out the sharpened comb and turns it over.* “Kept mine twenty-two years. You took them off me one at a time.” *A pause.* “Slower is better.”",
             thought: "The knives come off when you stop being afraid. Took me twenty-three. They'll be faster. They have him.",
           },
           {
@@ -138,7 +138,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "charm",
             label: "Pick up the comb and run it through her hair",
             prompt: "*You pick up the sharpened comb and, carefully, run it through her hair.* It still works as a comb.",
-            reply: "*She goes very still under it.* *The comb catches a tangle, and you work it free, very slowly.* “...Dangerous,” *she says.* “Could cut you.” *She doesn't move away. When you finish she takes the comb, looks at it, and tucks it into her own hair.* “Keeping this one.”",
+            reply: "*Her hand goes for a blade that isn't there, then lies flat on her knee.* *The comb catches a tangle, and you work it free, very slowly.* “...Dangerous,” *she says.* “Could cut you.” *She doesn't move away. When you finish she takes the comb, looks at it, and tucks it into her own hair.* “Keeping this one.”",
             thought: "Nobody combs an assassin's hair. Too close to the throat. He did it anyway. Keeping the comb.",
           },
         ],
@@ -160,7 +160,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her the child learned it from her",
             prompt: "She saw you do it. She thinks this is where safe is.",
-            reply: "*Hua Qian's folded arms loosen.* “Saw me?” *She looks at the child for a long time.* “...Yes. It is.” *She reaches across and takes the bun out of the small fist before it falls, and eats it herself.* “Fine. Share. Tonight.”",
+            reply: "*Hua Qian's folded arms loosen.* “Saw me?” *She looks the child over, boots to bun, the way she once measured a room for exits.* “...Yes. It is.” *She reaches across and takes the bun out of the small fist before it falls, and eats it herself.* “Fine. Share. Tonight.”",
             thought: "Safe is his knee. I taught her that without a word. Didn't know I could teach anything but killing.",
           },
           {
@@ -190,7 +190,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "charm",
             label: "Ask what attempt this is",
             prompt: "And what attempt is this, wife?",
-            reply: "*A long pause.* “Stopped counting. At the wedding.” *She props herself on one elbow and looks down at you.* “...Lie. Hundred and twelve.” *She kisses you once, very precisely, exactly where the blade used to rest.* “Hundred and thirteen.”",
+            reply: "*Her fingers walk your ribs, one, two, three, and stop.* “Stopped counting. At the wedding.” *She props herself on one elbow and looks down at you.* “...Lie. Hundred and twelve.” *She kisses you once, very precisely, exactly where the blade used to rest.* “Hundred and thirteen.”",
             thought: "Said I stopped counting. Still counting. Will count until I'm old. Every one a success.",
           },
           {
@@ -226,7 +226,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "villain",
             label: "Suggest she poison the next round with sugar",
             prompt: "Attempt thirteen was sugar in my tea. You could do the same to her basket.",
-            reply: "*The ghost of a smile.* “Three spoons.” *She glances across the kitchen, considering, then shakes her head.* “No. She's kind to them.” *A sigh.* “Annoying. Can't hate kind.” *She hands you a burnt bun.* “Eat. Loyalty test.”",
+            reply: "*One corner of her mouth moves. For Hua Qian, a grin.* “Three spoons.” *She glances across the kitchen, considering, then shakes her head.* “No. She's kind to them.” *A sigh.* “Annoying. Can't hate kind.” *She hands you a burnt bun.* “Eat. Loyalty test.”",
             thought: "Could have sugared her. Didn't. Getting soft. He likes soft. Fine.",
           },
         ],
@@ -303,7 +303,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Say yes, to guard, never for hire",
             prompt: "Teach him. To guard the ledge, never for anyone's purse. That's the difference you can give him.",
-            reply: "*She is quiet a long time.* “Blade's not the poison. Contract was.” *A slow nod.* “Guard only. Never paid.” *She turns toward the drill court, where a tall boy is waiting, pretending not to.* “...Wooden ones first. For a year.” *She looks back at you.* “Thank you. For deciding with me. Not for me.”",
+            reply: "*She looks at her own hands, front and back, as if counting them.* “Blade's not the poison. Contract was.” *A slow nod.* “Guard only. Never paid.” *She turns toward the drill court, where a tall boy is waiting, pretending not to.* “...Wooden ones first. For a year.” *She looks back at you.* “Thank you. For deciding with me. Not for me.”",
             thought: "He gave it back to me in the end. Made me choose. Chose right. Think so. Hope so.",
           },
           {
@@ -334,7 +334,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "intimate",
             label: "Pull her back under the quilt",
             prompt: "*You pull her back down under the quilt.* Then keep looking. It's early.",
-            reply: "*She comes, warm and unhurried, and does not reach for any blade at all.* *Somewhere outside, nine children are being noisy on a cliff. Neither of you moves for a long time.* “Late for training,” *she murmurs eventually, against your throat.* “Don't care. They'll copy us.”",
+            reply: "*She comes, warm and unhurried, and does not reach for any blade at all.* *Somewhere outside, nine children are being noisy on a cliff. Neither of you moves through two bells for morning drill.* “Late for training,” *she murmurs eventually, against your throat.* “Don't care. They'll copy us.”",
             thought: "Lay in bed past dawn. With my husband. Ten years ago I'd have been killed for that. Today I'm late.",
           },
           {
@@ -348,7 +348,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her this is what peace looks like",
             prompt: "This is what it looks like, when nothing's hunting you any more.",
-            reply: "*She thinks about it a long time, cheek on your chest.* “Quiet.” *A pause.* “Thought quiet meant someone coming.” *She listens to your heart.* “Means nobody coming. Just you. Staying.” *She closes her eyes.* “Like it.”",
+            reply: "*She counts your heartbeats under her cheek, lips moving, before she answers.* “Quiet.” *A pause.* “Thought quiet meant someone coming.” *She listens to your heart.* “Means nobody coming. Just you. Staying.” *She closes her eyes.* “Like it.”",
             thought: "Quiet used to mean danger. Now it means him breathing. I'll get used to it. Already am.",
           },
         ],
@@ -441,7 +441,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Say a lender who expects losses is an honest one",
             prompt: "A lender who plans for losses is planning to be kind. That's not a joke.",
-            reply: "*She looks at the column for a long time.* “Father never had one. He thought he'd never need it.” *She underlines it, once.* “All right. Not a joke. A budget for mercy.” *A pause.* “Don't tell my clerks I said ‘mercy’. They'll want raises.”",
+            reply: "*Her abacus beads, mid-click, stop.* “Father never had one. He thought he'd never need it.” *She underlines it, once.* “All right. Not a joke. A budget for mercy.” *A pause.* “Don't tell my clerks I said ‘mercy’. They'll want raises.”",
             thought: "A budget for mercy. I'm going to write that on the stall's wall in very small characters.",
           },
           {
@@ -507,7 +507,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Kiss her gilded fingertips one by one",
             prompt: "*You take her hands and kiss each gilded fingertip in turn.*",
-            reply: "*She goes very still.* *When you look up, your mouth is gold at the corner and her eyes are wet.* “Father used to kiss my hands when they were all ink from the receipts,” *she says.* “I'd forgotten.” *She wipes the gold from your lip with her thumb, which only spreads it.* “Hopeless. Come here.”",
+            reply: "*The bead under her other thumb stops halfway along its wire.* *When you look up, your mouth is gold at the corner and her eyes are wet.* “Father used to kiss my hands when they were all ink from the receipts,” *she says.* “I'd forgotten.” *She wipes the gold from your lip with her thumb, which only spreads it.* “Hopeless. Come here.”",
             thought: "He did what Father did, and didn't know. I'll tell him one day. Not tonight.",
           },
         ],
@@ -529,7 +529,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "charm",
             label: "Offer to pay it off in kisses on his behalf",
             prompt: "Then I'll pay his arrears myself. In your usual currency.",
-            reply: "*She narrows her eyes.* “That's fraud.” *You tell her it's charity.* *A long pause.* “It's also very bad precedent.” *She leans over the counter.* “Two payments. Itemised.” *She collects them right there in the stall, and then, short and plain:* “I'll still go and see him. You're right. You usually are. It's insufferable.”",
+            reply: "*She narrows her eyes.* “That's fraud.” *You tell her it's charity.* *Two beads click across, and back.* “It's also very bad precedent.” *She leans over the counter.* “Two payments. Itemised.” *She collects them right there in the stall, and then, short and plain:* “I'll still go and see him. You're right. You usually are. It's insufferable.”",
             thought: "He paid a cobbler's debt with his mouth and then let me be the one to go and be kind. Clever man.",
           },
           {
@@ -624,7 +624,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her her father would be proud",
             prompt: "Your father would have stood right here tonight and not totalled the day either.",
-            reply: "*She is quiet a long time.* *Then she reaches under the counter, takes out the brass seal, and presses it once, gently, onto the closed cover of the ledger.* “For you, Father. Paid.” *She stands.* “Now we walk.”",
+            reply: "*She closes the ledger and keeps her palm on it, the way you would hold a hand.* *Then she reaches under the counter, takes out the brass seal, and presses it once, gently, onto the closed cover of the ledger.* “For you, Father. Paid.” *She stands.* “Now we walk.”",
             thought: "Stamped the book shut for him. He'd have liked that. He'd have liked the man beside me more.",
           },
         ],
@@ -757,7 +757,7 @@ export const DREAMS_C: Record<string, Dream> = {
         ask: "“Her hull is rotten in three places, my dear. Good timber, please, and nothing that remembers her old trade.”",
         need: { kind: "materials", category: "Timber" },
         scene:
-          "*The shipwrights take out the rot. The women take out everything else: the painted screens, the curtained alcoves, the little brass bells that rang when a guest wanted something. They burn them on the shingle in a great crackling heap, and Aunt Bao roasts chestnuts in the embers.* *You and Liu Qing pull up the last planks of the hold yourselves, where the youngest girls used to sleep. On the underside of one, near the hull, someone has scratched a long tally of tiny marks, row on row, in a child's unsteady hand.* *Liu Qing goes very still.* “Days,” *she says.* “I couldn't write. So I counted.” *She runs her fingers along the rows.* “I stopped at a thousand. I thought if I got there, someone would come.” *Nobody came. You both know it.* *She lifts the plank out whole and holds it against her chest the way she once held a child's pipa out of a fire.* “Shall we say I'm keeping this one?” *The new cedar goes in where it lay, sweet-smelling and pale, and when the hold is done it smells of nothing at all but wood and river.*",
+          "*The shipwrights take out the rot. The women take out everything else: the painted screens, the curtained alcoves, the little brass bells that rang when a guest wanted something. They burn them on the shingle in a great crackling heap, and Aunt Bao roasts chestnuts in the embers.* *You and Liu Qing pull up the last planks of the hold yourselves, where the youngest girls used to sleep. On the underside of one, near the hull, someone has scratched a long tally of tiny marks, row on row, in a child's unsteady hand.* *Liu Qing's lazy smile goes out like a lamp.* “Days,” *she says.* “I couldn't write. So I counted.” *She runs her fingers along the rows.* “I stopped at a thousand. I thought if I got there, someone would come.” *Nobody came. You both know it.* *She lifts the plank out whole and holds it against her chest the way she once held a child's pipa out of a fire.* “Shall we say I'm keeping this one?” *The new cedar goes in where it lay, sweet-smelling and pale, and when the hold is done it smells of nothing at all but wood and river.*",
       },
       {
         title: "Signing Lessons",
@@ -992,7 +992,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her nine-year-old Liu would be amazed",
             prompt: "The girl who scratched those marks in the hold would never believe this.",
-            reply: "*She is quiet a long time.* “She would, actually.” *She looks down at the deck, where somewhere below the plank hangs on the wall.* “She believed someone would come. Every day, a mark. She was very stubborn.” *A soft smile.* “I'm rather proud of her.”",
+            reply: "*She lets the river turn the boat a full quarter before she answers.* “She would, actually.” *She looks down at the deck, where somewhere below the plank hangs on the wall.* “She believed someone would come. Every day, a mark. She was very stubborn.” *A soft smile.* “I'm rather proud of her.”",
             thought: "I've never once been proud of that little girl. Tonight I am. He did that.",
           },
         ],
@@ -1132,7 +1132,7 @@ export const DREAMS_C: Record<string, Dream> = {
         ask: "“The wood's gone quiet, Sunlight. Sit with me there at dawn and listen. Seeds can tell when someone's waiting.”",
         need: { kind: "time" },
         scene:
-          "*Every dawn for nine days you climb to the far slope with her and sit in the first ring with your boots off, because she insists, and listen.* “Not with your ears,” *she whispers.* “With your feet. With the bit of you that knew this valley was a swamp.” *For six days you hear nothing but birds and her humming. On the seventh, you feel it: a faint stirring beneath the soil, slow as breathing, a thousand roots finding their way in the dark.* *She watches your face change and claps both hands over her mouth to keep from squealing.* *On the ninth dawn she brings the three little siblings in their pot and sets them in the centre of the ring, and you say good morning to them, as you have every day.* *The smallest lingzhi turns its cap, very slowly, toward your voice.* *Yao Ling goes completely still.* “It knows you,” *she breathes.* “It turned. It's never turned for anyone. Not even me.” *Tears spill down her cheeks, and she is grinning through them.* “It knows your voice, Sunlight. It's waking up for you.”",
+          "*Every dawn for nine days you climb to the far slope with her and sit in the first ring with your boots off, because she insists, and listen.* “Not with your ears,” *she whispers.* “With your feet. With the bit of you that knew this valley was a swamp.” *For six days you hear nothing but birds and her humming. On the seventh, you feel it: a faint stirring beneath the soil, slow as breathing, a thousand roots finding their way in the dark.* *She watches your face change and claps both hands over her mouth to keep from squealing.* *On the ninth dawn she brings the three little siblings in their pot and sets them in the centre of the ring, and you say good morning to them, as you have every day.* *The smallest lingzhi turns its cap, very slowly, toward your voice.* *Every leaf in Yao Ling's hair stands on end.* “It knows you,” *she breathes.* “It turned. It's never turned for anyone. Not even me.” *Tears spill down her cheeks, and she is grinning through them.* “It knows your voice, Sunlight. It's waking up for you.”",
       },
       {
         title: "Deep Roots",
@@ -1178,7 +1178,7 @@ export const DREAMS_C: Record<string, Dream> = {
             label: "Ask her to teach you properly",
             prompt: "Teach me properly. If the wood's going to be ours, I should be able to count it.",
             reply: "*She lights up like a lamp.* “Really? Oh, good!” *She grabs your hand and spreads your fingers.* “A leaf is a handful. A branch is a basket. A tree is a season.” *She beams.* “And a wood is forever. You're very good at this, Sunlight.”",
-            thought: "Nobody's ever wanted to learn how I count. I think he'd learn to speak to beetles if I asked.",
+            thought: "He wants to learn how I count, in leaves and dew. I think he'd learn to speak to beetles if I asked.",
           },
           {
             tone: "intimate",
@@ -1346,7 +1346,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "charm",
             label: "Introduce yourself formally",
             prompt: "*You bow very low to the little spirit.* I'm the Sunlight. At your service.",
-            reply: "*The spirit looks at you for a long time. Then it bows back, so deeply it nearly falls out of her hands.* *Yao Ling squeals and catches it.* “He bowed! He's got manners already!” *She looks at you, glowing.* “You're going to be such a good Sunlight to him. You already are.”",
+            reply: "*The spirit's cap turns toward you by slow degrees, like a sunflower thinking it over. Then it bows back, so deeply it nearly falls out of her hands.* *Yao Ling squeals and catches it.* “He bowed! He's got manners already!” *She looks at you, glowing.* “You're going to be such a good Sunlight to him. You already are.”",
             thought: "He bowed to a spirit the size of my thumb. With all his heart. I'm going to cry again. I've cried all day.",
           },
           {

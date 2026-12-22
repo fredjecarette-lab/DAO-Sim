@@ -2644,7 +2644,7 @@ export default function App() {
     );
     if (!arrival.arrived) return;
 
-    const steps = getCompanionRecruitSteps(comp, game.realmStatus);
+    const steps = getCompanionRecruitSteps(comp, game.realmStatus, game.storyFlags);
     const stepIdx = game.recruitProgress[companionId] ?? 0;
     const step = steps[stepIdx];
     if (!step) return;
@@ -5381,6 +5381,7 @@ export default function App() {
         playerName={game.protagonist.name}
         stepIndex={gateGreetCompanion ? game.recruitProgress[gateGreetCompanion.id] ?? 0 : 0}
         realmStatus={game.realmStatus}
+        storyFlags={game.storyFlags}
         stones={game.stones}
         herbs={game.herbs}
         playerPower={economy.playerPower}

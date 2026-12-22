@@ -214,6 +214,8 @@ export interface RecruitQuestStep {
   dialogueLine: string;
   replyLine: string;
   innerThought: string;
+  /** The step as it reads once a story flag is set (first set flag wins; fields left out keep the text above). */
+  variants?: import("./companionStory").RecruitStepVariant[];
 }
 
 export interface Companion {
@@ -1312,6 +1314,8 @@ export interface CompanionBondStepDef {
   aweGain?: number;
   xpBonus?: { skill: IdleSkillId; amount: number };
   setFlag?: string;
+  /** The step as it reads once a story flag is set (first set flag wins; fields left out keep the text above). */
+  variants?: import("./companionStory").BondStepVariant[];
 }
 
 export interface CompanionBondQuestDef {

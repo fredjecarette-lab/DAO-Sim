@@ -51,7 +51,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
             tone: "noble",
             label: "Say they were never a cost",
             prompt: "“Because three thousand men are not a cost, Majesty. Neither are you.”",
-            reply: "*She is silent for a long time.* “No one has ever told Us what We are not.” *Her gauntlet tightens on the armrest.* “Say it less often. We may come to rely on it.”",
+            reply: "*Frost creeps along the armrest under her gauntlet.* “Ten years, and not one minister has told Us what We are not.” *Her gauntlet tightens on the armrest.* “Say it less often. We may come to rely on it.”",
             thought: "Not a cost. Not a footnote. I will need to hear it twice more before I believe it.",
           },
           {
@@ -109,7 +109,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
             tone: "noble",
             label: "Promise her the day will be hers",
             prompt: "“Then every day after this one is yours to choose. I’ll wait for the one you pick.”",
-            reply: "“You will wait.” *Her fingers stir in yours.* “No one has ever waited for Us. For me. I find I like the sound of it.”",
+            reply: "“You will wait.” *Her fingers stir in yours.* “Every suitor the stars sent Us came to collect. You will wait. For Us. For me. I find I like the sound of it.”",
             thought: "No page holds me now. Only his hand, and that I chose.",
           },
           {
@@ -172,7 +172,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
         title: "Sad in the Right Shape",
         sight: "Red, torn half through where her brother’s thread was cut to sharpen hers",
         scene:
-          "*The night after the Tomb, she comes to your door with her brother’s broken sword and a jar of sorghum spirit, and doesn’t drink any of it.*\n\n“The tablet said a hundred children.” *She sits on your floor, back to the wall.* “Was he one line? Or less?”\n\n*You don’t lie to her. You let her see.*\n\n*The page is short. A hundred names in a column, ninety-nine of them crossed through with the same stroke, as if by someone bored. Beside one, a note in the margin: The twin falls at the last door; the blade-bride learns grief, and keeps his sword. Beneath that: Her own blade breaks, so that she carries his.*\n\n*Dugu Xue looks at it for a long time. Then she looks at the broken sword in her lap.*\n\n“My sword broke because it was written to.” *Her voice is very even.* “He died so I’d be sad in the right shape.”\n\n*She laughs, and it cracks down the middle, and she lets it.*\n\n“You knew this the day I walked through your gate. You could have pointed me at Duan Lie like a spear and let Heaven’s whetstone do the work. Anyone else would have.” *She turns her head.* “You told me his words instead. So the fight would be mine.”\n\n*She sets the jar between you.*\n\n“Why?”",
+          "*The night after the Tomb, she comes to your door with her brother’s broken sword and a jar of sorghum spirit, and doesn’t drink any of it.*\n\n“The tablet said a hundred children.” *She sits on your floor, back to the wall.* “Was he one line? Or less?”\n\n*You don’t lie to her. You let her see.*\n\n*The page is short. A hundred names in a column, ninety-nine of them crossed through with the same stroke, as if by someone bored. Beside one, a note in the margin: The twin falls at the last door; the blade-bride learns grief, and keeps his sword. Beneath that: Her own blade breaks, so that she carries his.*\n\n*Dugu Xue reads it the way she reads an opponent’s opening, without blinking. Then she looks at the broken sword in her lap.*\n\n“My sword broke because it was written to.” *Her voice is very even.* “He died so I’d be sad in the right shape.”\n\n*She laughs, and it cracks down the middle, and she lets it.*\n\n“You knew this the day I walked through your gate. You could have pointed me at Duan Lie like a spear and let Heaven’s whetstone do the work. Anyone else would have.” *She turns her head.* “You told me his words instead. So the fight would be mine.”\n\n*She sets the jar between you.*\n\n“Why?”",
         options: [
           {
             tone: "noble",
@@ -313,7 +313,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
             label: "Say somebody has to keep stealing her apricots",
             prompt: "“I’ve met those twins. Somebody has to keep stealing your apricots.”",
             reply: "*A laugh bursts out of her, half a sob.* “You smooth devil.” *She grabs your sleeve and holds on.* “Don’t you dare make me laugh right now. Do it again.”",
-            thought: "He made me laugh at the end of the world. Nobody’s ever managed that.",
+            thought: "He made me laugh at the end of the world. I’m going to forge that into something.",
           },
           {
             tone: "villain",
@@ -397,7 +397,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
         title: "The Last Heel of Bread",
         sight: "Black still, but the knot to Duan Lie’s has slipped a finger’s width",
         scene:
-          "*The supply carts are three days late in the first snow, and Tie Shan has seen this before.*\n\n*He is already rationing the gate barracks in his head when the carts come grinding up the switchbacks at midnight, axles iced, mules steaming, and the man walking at the head of the first one, knee-deep in drift with a lantern, is the Sect Master of Cloudpeak.*\n\n*You unload with the porters. You hand out the bread at the gate yourself: guards first, then porters, then the outer disciples, then the mules get the broken crusts. You take the last heel of the last loaf and sit on the wall to eat it.*\n\n*Tie Shan sits down beside you without being asked. For a long time he says nothing.*\n\n“Told you about Grey Ford.” *He watches the snow.* “What I didn’t say: on day ninety the throne sent a herald. To ask why we’d eaten the horses.” *Knock, knock on the stone.* “Soldiers in the Wastes say you spend men like copper. I’ve served that sort. They eat first.”\n\n*He looks at the heel of bread in your hand, then at you, steadily.*\n\n“You ate last. You walked the carts up yourself, in the dark, where nobody’d see.” *A grunt.* “Either the soldiers are wrong, or you’re cleverer than any lord I ever served. Haven’t decided which.”",
+          "*The supply carts are three days late in the first snow, and Tie Shan has seen this before.*\n\n*He is already rationing the gate barracks in his head when the carts come grinding up the switchbacks at midnight, axles iced, mules steaming, and the man walking at the head of the first one, knee-deep in drift with a lantern, is the Sect Master of Cloudpeak.*\n\n*You unload with the porters. You hand out the bread at the gate yourself: guards first, then porters, then the outer disciples, then the mules get the broken crusts. You take the last heel of the last loaf and sit on the wall to eat it.*\n\n*Tie Shan sits down beside you without being asked, and chews his crust slowly, the way soldiers learn to in a siege, and says nothing.*\n\n“Told you about Grey Ford.” *He watches the snow.* “What I didn’t say: on day ninety the throne sent a herald. To ask why we’d eaten the horses.” *Knock, knock on the stone.* “Soldiers in the Wastes say you spend men like copper. I’ve served that sort. They eat first.”\n\n*He looks at the heel of bread in your hand, then at you, steadily.*\n\n“You ate last. You walked the carts up yourself, in the dark, where nobody’d see.” *A grunt.* “Either the soldiers are wrong, or you’re cleverer than any lord I ever served. Haven’t decided which.”",
         options: [
           {
             tone: "noble",

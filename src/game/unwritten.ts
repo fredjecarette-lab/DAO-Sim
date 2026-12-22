@@ -53,12 +53,13 @@ export function unwrittenEarned(state: GameState, c: Companion): number {
   const tale = state.companionQuests?.[c.id] ?? 0;
   const scenes = c.completedMilestones?.length ?? 0;
   let n = 0;
-  if (tale >= 1) n = 1;
-  if (tale >= 2 && scenes >= 1) n = 2;
-  if (tale >= 3 && scenes >= 2) n = 3;
-  if (tale >= 4 && scenes >= 3) n = 4;
+  for (let i = 0; i < 4 && tale >= i + 1 && scenes >= unwrittenScenesNeeded(c, i); i++) n = i + 1;
   return n;
 }
+
+/** Bond scenes step `i` (0–3) waits for: one per step before it, but a sworn brother's last step waits for his
+ *  oath (his fourth scene), since it is where he first calls you “brother”. */
+export const unwrittenScenesNeeded = (c: Pick<Companion, "gender">, i: number) => (i === 3 && c.gender === "male" ? 4 : i);
 
 /** Real time until the next step may play (0: now). */
 export function unwrittenRestLeft(state: GameState, id: string, now = Date.now()): number {

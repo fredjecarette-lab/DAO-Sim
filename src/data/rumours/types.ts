@@ -36,8 +36,8 @@ export interface RumourBook {
    * tribulations; `high` (Dao Sovereign and beyond): the Upper Tribunal and Heaven itself.
    */
   realm: { low: Telling[]; mid: Telling[]; high: Telling[] };
-  /** He sealed an office on a companion: {who}. */
-  office: Telling[];
-  /** A companion turned from the part Heaven's Script wrote for her/him to his side: {who}. */
-  unwritten: Telling[];
+  /** He sealed an office on a companion: {who}, a woman or a man (each pool dealt in turn on its own). */
+  office: { women: Telling[]; men: Telling[] };
+  /** A companion turned from the part Heaven's Script wrote for her/him to his side: {who}, a woman or a man. */
+  unwritten: { women: Telling[]; men: Telling[] };
 }

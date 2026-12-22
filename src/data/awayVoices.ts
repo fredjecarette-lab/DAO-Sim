@@ -5,7 +5,7 @@
 // Kinds, biggest first: fell (driven back from the hunt, provisions spent), rise (your cultivation climbed: {realm}
 // the layer or realm reached), level (a craft levelled: {skill}, {n} the new level), hunt ({n} creatures fallen),
 // walk ({n} li walked), quiet (nothing much: {season} the season, lower case). Placeholders as in the rest of the game
-// ({name}, {surname}).
+// ({name}, {surname}); {bro} for how a sworn-to-be brother addresses him (AWAY_ADDRESS, below).
 
 export type AwayKind = "fell" | "rise" | "level" | "hunt" | "walk" | "quiet";
 
@@ -139,12 +139,12 @@ export const AWAY_VOICES: Record<string, Record<AwayKind, string>> = {
     quiet: "“You are back. The tower was… quiet. I calculated how quiet. It was too quiet.”",
   },
   guwen: {
-    fell: "“Hm. Went into the hunt with too little food, Brother. Doctor’s verdict: eat, sleep, and stop being brave on an empty stomach.”",
+    fell: "“Hm. Went into the hunt with too little food, {bro}. Doctor’s verdict: eat, sleep, and stop being brave on an empty stomach.”",
     rise: "“{realm}. Your pulse barely flickered. Hm. I’ve treated sect masters who fainted at less.”",
-    level: "“{skill} at {n}, Brother. Good hands. Steady. I’d trust them with a scalpel.”",
+    level: "“{skill} at {n}, {bro}. Good hands. Steady. I’d trust them with a scalpel.”",
     hunt: "“{n} beasts and you came back whole. Good. That’s the only result I keep records of.”",
-    walk: "“{n} li. Fresh air, long road. Doctor’s orders, followed. A rare thing, Brother.”",
-    quiet: "“Welcome back, Brother. Nothing to stitch, nothing to set. I nearly don’t know what to do with myself.”",
+    walk: "“{n} li. Fresh air, long road. Doctor’s orders, followed. A rare thing, {bro}.”",
+    quiet: "“Welcome back, {bro}. Nothing to stitch, nothing to set. I nearly don’t know what to do with myself.”",
   },
   qinshuang: {
     fell: "“You ran OUT of FOOD? On a HUNT? …Fine. I packed you some. It’s not because I worried. EAT IT.”",
@@ -186,6 +186,173 @@ export const AWAY_VOICES: Record<string, Record<AwayKind, string>> = {
     walk: "“{n} li, my lord, and I told you thirty-nine schemes. I’m saving the fortieth. A man needs a reason to walk again.”",
     quiet: "“Welcome back, my lord. A quiet {season} spell. I used it to make three enemies forget your name. You’re welcome.”",
   },
+  yanfeiyan: {
+    fell: "“Report: rations spent, the line fell back in order. Iron Gate taught me that one, {bro}. Never again on my watch. Eat. Noted.”",
+    rise: "“{realm}. Every banner pole on the drill yard hummed, {bro}. Morale up a full measure. Noted. Carry on.”",
+    level: "“{skill} at {n}. Steady hands hold steady lines, {bro}. I had it read out at muster. Don’t argue; it’s done.”",
+    hunt: "“{n} beasts down and nobody of ours carried home on a shield. That’s the count I keep, {bro}. The rest is for the quartermaster.”",
+    walk: "“{n} li at a forced-march pace, and you never once looked back to see if I’d kept up. Good. A commander shouldn’t have to.”",
+    quiet: "“Report: quiet watch. Granaries full, walls whole, nobody hungry. Twenty years I prayed for a dull week, {bro}. Noted.”",
+  },
+  tieshan: {
+    fell: "*Tie Shan puts a bowl of stew in your hands before you can speak.* “Pack ran dry. Happens on any wall. Eat first, {bro}. Then sleep.”",
+    rise: "“{realm}. Felt it in the ramparts, {bro}. Not one stone shifted. Means the footing’s honest.”",
+    level: "“{skill} at {n}. My father laid stone forty years. He’d have nodded at that. High praise, from him.”",
+    hunt: "“{n} beasts. You came back on your own feet. That’s the only thing a wall-man counts, {bro}.”",
+    walk: "“{n} li. Knees complained. I didn’t.” *He pulls off a boot and tips a pebble out of it.* “Much.”",
+    quiet: "“Quiet. Walked the wall twice. Nothing came. Stew’s on, {bro}. Sit a spell.”",
+  },
+  meiying: {
+    fell: "“Out of food and still swinging, little villain? Theatrical. I adore it. Now open your mouth; I’m feeding you, and nobody’s watching.”",
+    rise: "“{realm}! Every tail I own stood on end, little villain. Don’t look so pleased. Well. Look a little pleased.”",
+    level: "“{skill} at {n}. Hard work, little villain? How unglamorous. I watched every minute of it. Tell no one.”",
+    hunt: "“{n} beasts, and you never once looked round for applause. Darling liar. I clapped anyway. With fox-fire.”",
+    walk: "“{n} li, and I wore the same face the whole road. My own. A fox doesn’t do that for anyone, little villain. Notice it.”",
+    quiet: "“You’re back. I spent the {season} rearranging your cushions and glaring at anyone who came near your door. Productive.”",
+  },
+  shuyao: {
+    fell: "“Your provisions failed you on the hunt. This one has lit a lantern by your bed and set rice beside it. If it please you, eat.”",
+    rise: "“{realm}. The silver bells rang without any wind. This one knew it was you before anyone told her.”",
+    level: "“{skill} at {n}. This one watched from the doorway. You did not notice. That was the intention.”",
+    hunt: "“{n} beasts. Their spirits went quietly. This one walked them as far as the river. You need not think of it.”",
+    walk: "“{n} li. This one kept your shadow company the whole road. It did not seem to mind. Neither, if it please you, did you.”",
+    quiet: "“The {season} was long without you. This one trimmed your lantern every night. It did not need trimming. This one needed to trim it.”",
+  },
+  yanluo: {
+    fell: "“Entry: provisions exhausted, hunt abandoned. Verdict: the fault lies with the larder, {bro}, not with you. I have spoken to the larder.”",
+    rise: "“{realm}. Your old limits stood trial and were dismissed, {bro}. No appeal. Sound work.”",
+    level: "“{skill} at {n}. Entered in my ledger, in the column I keep for honest labour. It is a short column.”",
+    hunt: "“{n} beasts. Clean, every one. No cruelty, no waste. A headsman notices these things, {bro}.”",
+    walk: "“{n} li, and you did not once ask what I was thinking. Entry: restful. I may walk with you again.”",
+    quiet: "“Nothing to judge while you were away, {bro}. I sharpened the sabre anyway. Habit. Sit; the blood-wine is open.”",
+  },
+  shenyi: {
+    fell: "“This one reports: your provisions failed on the hunt. By the Pavilion’s rites I may not scold a superior.” *She does anyway.* “Eat. Now.”",
+    rise: "“{realm}. My sword rang in its sheath without being drawn. Is that… allowed? This one is glad either way.”",
+    level: "“{skill} at {n}. This one wishes to be taught. Formally. Please say yes; I have already bought the tools.”",
+    hunt: "“{n} beasts, and you struck only what threatened the road. The Tribunal never taught that difference. This one is learning it from you.”",
+    walk: "“{n} li. I kept a sentry’s pace, then forgot to, then forgot to be ashamed of forgetting. Is that what walking is for?”",
+    quiet: "“This one reports nothing to report. I stood watch anyway. The {season} sky was very large without you under it.”",
+  },
+  qingmo: {
+    fell: "“Strictly speaking, a retreat on an empty larder is a logistical entry, not a heroic one. I have filed it accordingly. Eat something.”",
+    rise: "“{realm}. Recorded, in the good ink. Footnote: the chronicler’s hand shook. Strike that. No. Leave it.”",
+    level: "“{skill} at {n}. I have entered it in the annals between two dynasties. They will simply have to share the page.”",
+    hunt: "“{n} beasts. The record says ‘dispatched’. I considered ‘massacred’ and rejected it. Precision is a kindness, Sect Master.”",
+    walk: "“{n} li, and I recorded none of it. Six centuries, and the first road I ever walked off the record. Strictly between us.”",
+    quiet: "“A quiet {season}. The annals have one line for it. I wrote it very slowly, to make it last until you came back.”",
+  },
+  lingxiao: {
+    fell: "“Report: supply line failed, the hunt withdrew in order. An orderly withdrawal is not a defeat, {bro}. The Legions taught me that, and little else of use.”",
+    rise: "“{realm}. The horizon moved half a hair, {bro}. Adequate. Our weiqi game stands; your new realm earns you no extra stones.”",
+    level: "“{skill} at {n}. Disciplined work, {bro}. I would have it read at dawn parade, but you would only frown at me.”",
+    hunt: "“{n} beasts, and not one wasted stroke. The Legions would have given you a banner. I am giving you the next move.”",
+    walk: "“{n} li, cadence unbroken. In the Legions I marched for men I despised, {bro}. This road was better.”",
+    quiet: "“Report: no movement on any front. I set up the board while you were gone. It has been your move for days, {bro}.”",
+  },
+  moqing: {
+    fell: "“Your provisions failed before your nerve did, {bro}. The stars had no opinion. I did. Sit; the tea is still hot.”",
+    rise: "“{realm}, {bro}. Three constellations shuffled their chairs to make room. I heard them scrape. Most undignified.”",
+    level: "“{skill} at {n}. I cannot see your hands, {bro}, but I hear them. They have stopped hesitating.”",
+    hunt: "“{n} beasts. I counted by your breathing, {bro}. It never once quickened. A little alarming, frankly.”",
+    walk: "“{n} li. I walked it by the sound of your step a pace ahead of mine. A better guide than any star I ever read.”",
+    quiet: "“A quiet {season}, {bro}. Nothing written happened, and nothing unwritten either. I have been enjoying the difference. Tea?”",
+  },
+
+  // The realm sovereigns speak only when one walked the road with you (she keeps her own throne otherwise).
+  yunxi: {
+    fell: "“Your provisions ran out and you fought on, Sect Master. I raised two children who did the same, and scolded them both. Sit, and be scolded.”",
+    rise: "“{realm}. The mist in my valley rose a hand’s breadth this morning and would not tell me why. Now I know.”",
+    level: "“{skill} at {n}. A guardian learns patience by the century, Sect Master. You seem to learn it by the day. Unfair.”",
+    hunt: "“{n} beasts. The villages under Azure Mist will sleep easier. I kept that watch alone for a hundred years. Thank you for sharing it.”",
+    walk: "“{n} li, Sect Master, and not once did I think of my valley. A guardian should not admit that. I find I don’t mind.”",
+    quiet: "“A quiet {season}. I left the mist to keep itself for a day and came to you. It sulks. I don’t.”",
+  },
+  chilian: {
+    fell: "“You ran your pack dry and kept swinging? Boy, that’s how fated heroes die young. Sit in my spring. Eat. Don’t argue.”",
+    rise: "“{realm}. Every spring in the Gorge boiled over at once, boy. Three centuries, and the water has never done that for me.”",
+    level: "“{skill} at {n}, boy? Diligent. How dreadfully attractive. Stop it at once. No. Carry on.”",
+    hunt: "“{n} beasts. I could smell the blood on you from the hot springs. Come and wash it off. That is not a suggestion.”",
+    walk: "“{n} li, and I let you set the pace. Remember that, boy. It will not happen often.”",
+    quiet: "“Nothing burned while you were away, boy. Dull. I steamed the whole Gorge out of boredom.”",
+  },
+  fengzhi: {
+    fell: "“We are informed your provisions failed mid-hunt. We are displeased with the provisions.” *She lowers the seal.* “I was worried. Eat.”",
+    rise: "“{realm}. The jade seal warmed in Our hand.” *Quieter:* “I was proud. I’m allowed to be.”",
+    level: "“{skill} at {n}. It is decreed that you may be insufferably pleased with yourself for one day. Only one.”",
+    hunt: "“{n} beasts. On the board, that is a corner taken clean. We approve of corners taken clean.”",
+    walk: "“{n} li, and not one courtier. We have not walked so far without a petition since the exile.” *A smile.* “I liked it.”",
+    quiet: "“A quiet {season}. We ruled. We signed things. We looked at the door rather often. That is not for the record.”",
+  },
+  xuanji: {
+    fell: "“Your rations ran dry and you fought on, young man. Mm. Song Heng did that once. I scolded him for a week. You have a day.”",
+    rise: "“{realm}. The springs stirred to the bottom, young man, the way they do before rain. Mm. I poured two cups without thinking.”",
+    level: "“{skill} at {n}. Water wears stone by staying. So do you. Mm. I approve, which you may find alarming.”",
+    hunt: "“{n} beasts. You came back with clean hands and a tired face. Sit. Tea first, and then you may tell me none of it.”",
+    walk: "“{n} li, young man. At my age a road usually ends at a tea house. Mm. This one went somewhere better.”",
+    quiet: "“A quiet {season}. I tended the springs and disapproved of the young. Pleasant. Something was missing. Sit down.”",
+  },
+  lengshuang: {
+    fell: "“Your provisions failed in the hunt. We do not forgive a failed supply line.” *Her breath frosts.* “We will feed you Ourself. I will.”",
+    rise: "“{realm}. The frost on Our windows ran like spring water. We did not order it to.” *Lower:* “I was glad.”",
+    level: "“{skill} at {n}. A queen should not admire labour this much. We do.” *She corrects herself.* “I do. Continue.”",
+    hunt: "“{n} beasts. Frostveil has fewer wolves at its gates because of you. We will say so in council, by name.”",
+    walk: "“{n} li. We have never walked so far beside anyone without a guard between us.” *Snow on her lashes.* “I did not want one.”",
+    quiet: "“A quiet {season}. We held court, signed decrees, and sat by a fire that was too large for one.”",
+  },
+  fengling: {
+    fell: "“Ran out of rations mid-hunt? Ha! Every army does once. The good ones only once. Next time I carry the baggage myself.”",
+    rise: "“{realm}! Felt it in my teeth. Twelve banners, and not one captain of mine ever did that. Don’t tell them.”",
+    level: "“{skill} at {n}! Grinding work. I respect grinding work. Wars are won on it, whatever the songs say.”",
+    hunt: "“{n} beasts! Proper campaign. No losses on our side; I counted twice. I always count.”",
+    walk: "“{n} li! Forced-march pace and you didn’t even breathe hard. Enlist with me. Joking. Mostly. Walk again tomorrow.”",
+    quiet: "“Nothing to report. I hate nothing to report. I drilled the banners twice and now they hate me. Worth it.”",
+  },
+  yemo: {
+    fell: "“Your provisions failed and you fought on regardless. Heroic. We find heroics tiresome in others.” *A languid look.* “In you, merely worrying.”",
+    rise: "“{realm}. The whole Abyss turned its head. We dislike it when the Abyss looks at anyone but Us. I shall forgive you.”",
+    level: "“{skill} at {n}. Effort, done in public. At my court that is a scandal. Do it again where I can watch.”",
+    hunt: "“{n} beasts. Tidy. I have generals who could learn from you. I shall send them. They will hate it.”",
+    walk: "“{n} li, and I was not bored once. I should like that recorded. Then burned, so no one else reads it.”",
+    quiet: "“A quiet {season}. We survived three plots and one very long dinner. The dinner was worse. You were not at it.”",
+  },
+  huaqing: {
+    fell: "“Your supply line failed in the hunt. We have dismissed ministers for less.” *Drier:* “You, We merely feed. Sit.”",
+    rise: "“{realm}. The Cloud Throne hummed beneath Us. It has not done that for anyone in a very long reign. Noted with interest.”",
+    level: "“{skill} at {n}. Diligence in a sovereign is rare. Diligence that looks like pleasure is rarer. We approve of both.”",
+    hunt: "“{n} beasts. The Tribunal will call it slaughter. The lowland farmers call it a harvest saved. We read the farmers’ reports.”",
+    walk: "“{n} li. We have been carried, escorted and processed for three thousand years. Walking is underrated. So is the company.”",
+    quiet: "“A quiet {season}. We signed four hundred memorials and thought about none of them. That is new.”",
+  },
+  xinglan: {
+    fell: "“Don’t. I know: the provisions ran out and you fought on anyway. I didn’t read it anywhere. I just know you. Eat.”",
+    rise: "“{realm}. I didn’t see it coming. Nothing about you is ever on the page. Do you know how restful that is?”",
+    level: "“{skill} at {n}. Before you say it: yes, I noticed. No, it wasn’t written. That’s why I noticed.”",
+    hunt: "“{n} beasts. The Script had a Son of Destiny clearing those grounds next spring. You’ve taken his scene. Good.”",
+    walk: "“{n} li, and I didn’t know what you’d say once. Not once. Every other road I ever walked, I’d read first.”",
+    quiet: "“A quiet {season}. I read ahead, out of habit. Your pages were blank. So I stopped reading and waited.”",
+  },
+  chiyue: {
+    fell: "“Out of food and still swinging, boy? I tore the sky on an empty stomach once. Don’t. It ruins one’s manners.”",
+    rise: "“{realm}. Pleasant. The sky moved a little to make room. I remember when it used to do that for me.”",
+    level: "“{skill} at {n}. Thirty thousand years, boy, and I have never seen a sovereign practise a craft. Do continue. I am entertained.”",
+    hunt: "“{n} beasts. Tidy. In my youth we called that breakfast. Mind, in my youth the beasts were larger.”",
+    walk: "“{n} li, boy, and I walked every one. Do you know how long it has been since I walked anywhere? Ages. Literally.”",
+    quiet: "“A quiet {season}. I outlived another dynasty while you were away. A small one. It hardly counts.”",
+  },
+};
+
+/**
+ * The men who call him “Brother” once sworn (their fourth bond scene, `ms_<id>_4`) and something else before it:
+ * `{bro}` in their lines (data/awaySummary.ts fills it). [before the oath, after it].
+ */
+export const AWAY_ADDRESS: Record<string, [string, string]> = {
+  guwen: ["Sect Master", "Brother"],
+  yanfeiyan: ["my lord", "Brother"],
+  tieshan: ["Sect Master", "little brother"],
+  yanluo: ["Sect Master", "brother"],
+  lingxiao: ["Sect Master", "brother"],
+  moqing: ["young master", "brother"],
 };
 
 /** When no one close has words of their own here: the mountain itself, in the narrator’s voice. */

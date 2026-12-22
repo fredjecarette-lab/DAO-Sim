@@ -58,9 +58,12 @@ function poolOf(state: GameState, key: string): { pool: string; xs: Telling[]; v
       return { pool: `realm:${tier}`, xs: RUMOURS.realm[tier], vars: { realm: REALMS[i]?.name ?? "" } };
     }
     case "office":
-      return { pool: kind, xs: RUMOURS.office, vars: { who: who(b) } };
-    case "unwritten":
-      return { pool: kind, xs: RUMOURS.unwritten, vars: { who: who(a) } };
+    case "unwritten": {
+      // His seal or her turned thread: the halls and the roads speak of a woman and a man differently.
+      const id = kind === "office" ? b : a;
+      const side = comp(id)?.gender === "male" ? "men" : "women";
+      return { pool: `${kind}:${side}`, xs: RUMOURS[kind][side], vars: { who: who(id) } };
+    }
   }
   return undefined;
 }

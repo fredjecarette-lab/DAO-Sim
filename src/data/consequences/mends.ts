@@ -94,15 +94,15 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "luchen",
-    "*Lu Chen bows to you in the courtyard: the full, correct bow a junior gives a sect master he has never met.* “Sect Master {surname}.” *No ‘Big Brother’. No grin.* “Master always said a sworn brother should state his grievance to your face. So. This disciple is grieved.”",
+    "*Lu Chen bows to you in the courtyard: the full, correct bow a junior gives a sect master he has never met.* “Sect Master {surname}.” *No ‘Big Brother’. No grin.* “Master always said a man should state his grievance to your face. So. This disciple is grieved.”",
     o(
-      "Drop the formality: “Brother, you were right.”",
+      "Drop the formality: “Lu Chen, you were right.”",
       "*His mouth wobbles.* “You can't just say I was right, I had a whole speech prepared!” *He gives up on the bow and hugs you hard enough to crack a rib.* “Big Brother! Don't ever do that to me again!”",
       4
     ),
     o(
       "Explain your reasons honestly, man to man",
-      "*He listens with his arms crossed, frowning hard, nodding at the parts he hates.* “I still don't like it. Master wouldn't have liked it.” *Then he sticks out his hand.* “But you told me straight. That's what brothers do. We're good, Big Brother!”",
+      "*He listens with his arms crossed, frowning hard, nodding at the parts he hates.* “I still don't like it. Master wouldn't have liked it.” *Then he sticks out his hand.* “But you told me straight. Master said that's what a real elder does. We're good, Big Brother!”",
       4
     ),
     o(
@@ -236,8 +236,8 @@ export const MEND_SCENES: MendScene[] = [
       4
     ),
     o(
-      "Tell him: “You're no stone. You're my brother.”",
-      "*For once the smile slips.* “...The Annals have no saying for that.” *He raises the fan to hide his face and clears his throat behind it.* “I shall have to invent one. Brother.”",
+      "Tell him: “You're no stone. You're the one I'd never trade.”",
+      "*For once the smile slips.* “...The Annals have no saying for that.” *He raises the fan to hide his face and clears his throat behind it.* “I shall have to invent one, my lord. It will be insufferably sentimental.”",
       4
     ),
     o(
@@ -256,7 +256,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Tell her the truth: you didn't think to ask her",
-      "*She stares, then laughs, rich and genuinely surprised.* “Brazen. Nobody has ever dared tell me I slipped their mind.” *She flicks spring water at your face.* “Never let it happen again and I'll let you live. Generous of me, isn't it?”",
+      "*She stares, then laughs, rich and genuinely surprised.* “Brazen. Three hundred years of suitors, and not one dared tell me I slipped his mind.” *She flicks spring water at your face.* “Never let it happen again and I'll let you live. Generous of me, isn't it?”",
       3
     ),
     o(
@@ -301,7 +301,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Say you're sorry, without counting anything",
-      "*Her fingers stop on the beads.* “No terms?” *She looks at you for a long moment.* “That's worth more than gold, which is a ridiculous thing for me to say.” *She pushes the ledger aside.* “Don't tell anyone I said it.”",
+      "*Her fingers stop on the beads.* “No terms?” *She turns one bead over and over between finger and thumb, and does not move it along.* “That's worth more than gold, which is a ridiculous thing for me to say.” *She pushes the ledger aside.* “Don't tell anyone I said it.”",
       4
     )
   ),
@@ -329,7 +329,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Bai Zhan is oiling his spear at the gate. He nods when you come. Then nothing.* “Road's long, Captain.” *He keeps oiling.* “Long enough to walk alone, if I have to.”",
     o(
       "Walk the gate road beside him, saying nothing",
-      "*A mile in silence. Two. At the turn of the road he stops.* “...Brother.” *A nod, then the words.* “Road's shorter with company.”",
+      "*A mile in silence. Two. At the turn of the road he stops and holds out the oilcloth for your sword, unasked.* *A nod, then the words.* “Road's shorter with company.”",
       4
     ),
     o(
@@ -404,7 +404,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "guwen",
-    "*Gu Wen takes your wrist the moment you walk in, which is normal, and then lets it go without a word, which is not.* “Hm.” *He returns to his mortar.* “Pulse is fine. It's your judgement I'm worried about, Patient. Not Brother. Patient, today.”",
+    "*Gu Wen takes your wrist the moment you walk in, which is normal, and then lets it go without a word, which is not.* “Hm.” *He returns to his mortar.* “Pulse is fine. It's your judgement I'm worried about.” *He writes your name in the patients' book, not the household one.* “Patient, today.”",
     o(
       "Accept the diagnosis: you made the wrong call",
       "*He stops grinding.* “Self-diagnosed. Rare in a patient.” *He pours two cups of something bitter.* “Drink. It's for both of us. One dose for the patient's judgement and one for the physician's temper.” *A pause.* “...Brother.”",
@@ -471,7 +471,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Bring her something you hunted yourself",
-      "*She turns your kill over and checks the cut.* “Clean.” *A long pause.* “...You learned.” *She never says thank you; she starts skinning it for your supper instead, and the wind turns back.*",
+      "*She turns your kill over and checks the cut.* “Clean.” *She sniffs it, twice, as if the cut might be lying.* “...You learned.” *She never says thank you; she starts skinning it for your supper instead, and the wind turns back.*",
       4
     ),
     o(
@@ -482,15 +482,15 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "yanfeiyan",
-    "*Yan Feiyan is counting sacks in the granary, lips moving.* “My Lord.” *Not Brother.* “Noted that you made the call. Noted who paid for it.” *He makes a mark on the tally.* “Carry on. I will.”",
+    "*Yan Feiyan is counting sacks in the granary, lips moving.* “My Lord.” *Formal as a dispatch, every word in its rank.* “Noted that you made the call. Noted who paid for it.” *He makes a mark on the tally.* “Carry on. I will.”",
     o(
       "Ask him how many, and listen to the whole count",
-      "*He looks up, surprised, then gives it to you: names, not numbers. You hear every one.* “...Nobody asks how many.” *He sets the tally down.* “You asked. Noted, Brother. Carry on.”",
+      "*He looks up, surprised, then gives it to you: names, not numbers. You hear every one.* “...Nobody asks how many.” *He sets the tally down.* “You asked. Noted.” *He crosses out the tally mark beside your name.* “Carry on.”",
       4
     ),
     o(
       "Tell him: the cost was yours to carry, not his",
-      "*His jaw works.* “That's not how it goes. The marshal carries it.” *You tell him again.* *He breathes out, long and hoarse.* “...Then we carry it together. Like the Gate. Brother.”",
+      "*His jaw works.* “That's not how it goes. The marshal carries it.” *You tell him again.* *He breathes out, long and hoarse.* “...Then we carry it together. Like the Gate.”",
       4
     ),
     o(
@@ -504,7 +504,7 @@ export const MEND_SCENES: MendScene[] = [
     "*The Snow Queen receives you with her gauntlets back on. She does not speak. The silence stretches until frost thickens on the windows.* “We are displeased.” *A pause sharp as a blade.* “Kneel…” *She stops herself, as she always does with you. This time it costs her.*",
     o(
       "Kneel anyway, of your own will",
-      "*For a long moment she only looks at you.* “...We did not command it.” *You tell her you know.* *One gauntlet comes off, then the other, and her bare hand rests on your head.* “Then I accept it. Rise. That is all.”",
+      "*The frost on the windows stops spreading.* “...We did not command it.” *You tell her you know.* *Her gauntleted hand settles on your head, steel cold through your hair, and stays longer than a queen's hand should.* “Then We accept it. Rise. That is all.”",
       4
     ),
     o(
@@ -568,12 +568,12 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Tell him plainly why you did it",
-      "*He listens and chews.* “Hn.” *A long pause.* “Wouldn't have done it.” *He fills you a bowl anyway.* “Didn't have to. You did. You told me. Eat.”",
+      "*He listens and chews.* “Hn.” *He chews some more, the whole of a slow mouthful.* “Wouldn't have done it.” *He fills you a bowl anyway.* “Didn't have to. You did. You told me. Eat.”",
       4
     ),
     o(
       "Cook for him yourself, however badly",
-      "*He tastes. Chews. A very long pause.* “Terrible.” *He eats the whole bowl, then another.* “Forgiven, little brother.” *Deadpan:* “Never cook again.”",
+      "*He tastes. Chews. Sets the spoon down, which he never does mid-bowl.* “Terrible.” *He eats the whole bowl, then another.* “Forgiven, little brother.” *Deadpan:* “Never cook again.”",
       4
     )
   ),
@@ -641,7 +641,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Yan Luo has his ledger open on the block. There is a new line in it, and the ink is still wet.* “Sect Master. I've entered a charge.” *He turns the ledger toward you.* “I have not yet written the sentence. Procedure says the accused may speak first.”",
     o(
       "Plead guilty, without mitigation",
-      "*He regards you as he would a ledger that has, against all precedent, balanced.* “No mitigation.” *He writes: ‘Sentence commuted. The accused did the rare thing.’ He closes the ledger.* “Sit, Brother. One cup only.”",
+      "*He regards you as he would a ledger that has, against all precedent, balanced.* “No mitigation.” *He writes: ‘Sentence commuted. The accused did the rare thing.’ He closes the ledger.* “Sit. One cup only.”",
       4
     ),
     o(
@@ -724,7 +724,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Admit you had no good answer",
-      "*A long silence.* “...No one has ever said that to me. They always had an answer. The answers were usually lies.” *He clears the board.* “Then we find a better one together. Sit, Brother. Your move.”",
+      "*His hand stops over the bowl with a stone still in it.* “...In a hundred and fifty years, every commander I served had an answer. The answers were usually lies.” *He clears the board.* “Then we find a better one together. Sit. Your move.”",
       4
     ),
     o(
@@ -738,7 +738,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Mo Qing sits on the observatory steps with his blindfold on, the way he wore it in the bad years.* “I saw this coming, young master. Forty nights ago, in the third house of the Ox.” *A small, tired smile.* “I had hoped I was misreading. I have not misread anything in years.”",
     o(
       "Ask him to take off the blindfold and look at you",
-      "*He hesitates, then unties it.* *His eyes find yours, not the stars.* “Ah.” *He laughs softly.* “The sky said one thing. Your face says another. I trust the face, Brother. I always did, once I learned how.”",
+      "*He hesitates, then unties it.* *His eyes find yours, not the stars.* “Ah.” *He laughs softly.* “The sky said one thing. Your face says another. I trust the face, young master. I always did, once I learned how.”",
       4
     ),
     o(

@@ -294,7 +294,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ruoxi_life_flank_rivals:
       "Bai Ruoxi and Su Qingxue took the first cup of the morning on alternate days for the rest of their lives, by treaty, after a draw at eleven apiece. The Spirit Kitchen keeps the calendar of whose day it is, and guards it more carefully than the treasury.",
     mingyue_life_aubade:
-      "Ming Yue was awake at dawn every day for the rest of her life, cross about it, and played you a dawn song in a key she called 'furious major'. Cloudpeak's disciples learned to cultivate to it. Nobody has ever heard her admit she likes the sunrise.",
+      "Ming Yue was awake at dawn every day for the rest of her life, cross about it, and played you a dawn song in a key she called 'furious major'. Cloudpeak's disciples learned to cultivate to it. She has never once admitted she likes the sunrise.",
     mingyue_life_own_key:
       "Ming Yue kept a cipher of her own, in music, that not even you could read, and played it at dinner for years. Some nights the whole court laughed and you never learned why. She says that was the point.",
     ruoxi_life_queen_unforgiven:
@@ -634,7 +634,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "Azure Mist sends its tribute to Cloudpeak every spring, and Fairy Yun Xi delivers it herself, which she insists is only custom. The valley prospers under your banner, though its elders still bow a little too carefully when you pass.",
       destroyed:
-        "Where the lotus basin lay there is a crater of stone that took decades to stop smoking. Fairy Yun Xi rebuilt one terrace with her own hands and guards it still, and she has never forgiven you.",
+        "Where the Script's sealed basin lay there is a dry bowl of stone that the valley children dare each other to cross. The springs around it ran on, and the mist still rises on the hundred and eight terraces; Fairy Yun Xi tends them as she always did, and has never quite forgiven you for not asking her first.",
       untouched:
         "Azure Mist was never drawn under any banner, and Fairy Yun Xi kept it as she always had: misty, quiet and a little outside the world. Travellers say a paper lamp is still set on the spring every evening, though fewer and fewer remember for whom.",
     },
@@ -646,7 +646,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "The Gorge flies Cloudpeak's banner from every rim and pays its tribute in Blood Orchids and lotus incense. Chi Lian rules it under you with open amusement, and never lets anyone forget that the choice was hers.",
       destroyed:
-        "The crimson tunnels never reopened, and the hot springs went cold one by one in the decades after. Chi Lian wanders the provinces now with a cup of wine and no palace, and she still will not look at the sky.",
+        "The tunnels Chu Tianming's backers dug were never reopened, and no peach tree has bloomed out of season in the Gorge since. The springs stayed warm. Chi Lian kept her palace and her wine, and toasts the day you broke her valley's leash, though she still tells guests you should have knocked.",
       untouched:
         "The Crimson Lotus Gorge stayed Chi Lian's alone, steaming, dangerous and governed by no banner but her own. The six rim sects still circle it, and she still keeps them too charmed to try.",
     },
@@ -658,7 +658,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "Metropolis taxes flowed to Cloudpeak in a steady golden river, and Princess Feng Zhi shared the ledgers as she had promised. The guilds grumble that the city has two masters; the princess answers that it has one, and lets them guess which.",
       destroyed:
-        "The Golden Vault and the auction spires were never rebuilt, and trade drifted to lesser harbours up the coast. Princess Feng Zhi, exiled for the second time, is said to be raising a new city somewhere, ledger by ledger, with your name at the top of its debt column.",
+        "The sealed treasury where the Script banked its heroes' windfalls stands empty under the Grand Auction, its doors left open so the city can see there is nothing in it. The stalls still open at dawn. Princess Feng Zhi audits the harbour herself now, and keeps a ledger in which your name heads the debt column, and the credit column, and she will not say which is longer.",
       untouched:
         "The Metropolis went on as it always had: lanterns, auctions and two queens who will not cross the same bridge. Its ledgers carry no line for Cloudpeak at all, which its merchants consider a missed opportunity.",
     },
@@ -670,7 +670,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "The Sanctuary's herbs fed Cloudpeak's alchemy halls for centuries, and Matron Xuan Ji kept its springs under your banner with quiet, unwavering care. She never called it submission; she called it choosing the one who saved her gardens.",
       destroyed:
-        "The emerald hills never grew back. Matron Xuan Ji led her apprentices to a lesser spring far to the west, and when they speak of the Sanctuary they use the past tense and your name in the same breath.",
+        "The vein Heaven planted to ripen its favourite's pills was pulled out by the root, and the cauldron that fed on it rang once and never rang again. The village gardens below grow as they always did. Matron Xuan Ji teaches her apprentices to brew the slow way, and when they ask why there is a scar across the high terrace, she says your name and nothing else.",
       untouched:
         "The Emerald Bamboo Sanctuary kept its own counsel, its own springs and its slow, patient alchemists. Its groves still whisper in a dead man's formation patterns, and no stranger's banner has ever stood among them.",
     },
@@ -682,7 +682,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "Frostveil stayed bound to Cloudpeak by its Queen's own choice, and the Snow Guard marched under your banner whenever you asked. Leng Shuang ruled as fiercely as ever, and made sure every noble knew she had picked an ally, not a master.",
       destroyed:
-        "The Frozen Citadel's altar never recovered, and for a hundred years Frostveil's glacier spires fell one after another into the broken stars. Queen Leng Shuang rules what is left from a lesser hall, and keeps her blade sharp for the day you return.",
+        "The star-vein altar that chose Frostveil's heroes lies in pieces under the glacier, and no star-reader has proclaimed a destiny in the Queen's hall since. The herders keep their hearths and the court its gauntlets. Queen Leng Shuang rules as she always ruled, and keeps her blade sharp for the day you come to explain yourself.",
       untouched:
         "Frostveil stayed frozen, proud and unaligned, its Queen still unmarried and its nobles still afraid of her. The star-readers who once proclaimed her destiny have, wisely, stopped proclaiming anything.",
     },
@@ -694,7 +694,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "Feng Ling's banner stood beside yours to the end, of her own free will, and the legions of the Wastes marched wherever Cloudpeak pointed. She never surrendered to anyone; she simply decided, every morning, to go on agreeing with you.",
       destroyed:
-        "The volcanic vein went dark and the forges with it, and the black sand slowly buried the cities of the Wastes. War-Queen Feng Ling led her twelve banners into exile, and mercenary songs still curse the Sovereign of Cloudpeak in all twelve of their dialects.",
+        "The forges the Script lit for its war-god went cold and stayed cold, and no army in the Wastes has grown larger on the morning after a victory since. The smiths' own forges roar on. War-Queen Feng Ling still holds her twelve banners, and the mercenary songs curse the Sovereign of Cloudpeak in all twelve dialects, mostly for spoiling a good war.",
       untouched:
         "The Ashen Blade Wastes burned on without you, banners rising and falling in the black sand as they always had. Feng Ling still holds her volcanic fortress, and still has never surrendered to anyone.",
     },
@@ -706,7 +706,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "The Velvet Abyss ruled itself as Cloudpeak's partner, and Empress Ye Mo never let anyone call it anything else. Every whisper in the city reached your ears sooner or later, usually with her compliments attached.",
       destroyed:
-        "The violet spires never relit, and the Abyss is a ruin of black glass where ghost lanterns drift untended. Empress Ye Mo outlived her city, as she outlives everything, and her court in exile has a very long memory.",
+        "The violet spires where the Script stored its demon-emperor's awakening never relit, and stand over the city like snuffed candles. The streets below went on being silk, smoke and teeth. Empress Ye Mo outlived the spires, as she outlives everything, and her court has a very long memory for who put them out without asking her.",
       untouched:
         "The Velvet Abyss went on as it had for twelve centuries: silk, smoke, teeth and an Empress who knows everything. No banner but her own ever flew over the obsidian throne.",
     },
@@ -718,7 +718,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "The Upper Heavens were shared between Cloudpeak and the Cloud Throne, as Hua Qing had chosen. The Tribunal's seal sits in your treasury, and no verdict passes the clouds without a copy reaching your desk.",
       destroyed:
-        "The Upper Realm's primordial vein burned out, and the white jade Citadel sank slowly into the clouds like a ship going down. Empress Hua Qing commands the survivors from a lower terrace, and after three thousand years she has learned a new kind of patience.",
+        "The Tribunal's vein-ledgers burned in violet fire, and with them the treasury that paid for three thousand years of verdicts. The white jade avenues stand as they stood, emptier of judges. Empress Hua Qing rules the Cloud Throne from the same seat, and after three thousand years she has learned a new kind of patience: the kind that waits for no one's verdict.",
       untouched:
         "The Upper Realm floats on above the clouds, its white jade avenues quieter than before. Empress Hua Qing rules the Cloud Throne alone, and whatever she thinks of Cloudpeak, she has never said it aloud.",
     },
@@ -730,7 +730,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "The Starfall Court stands beside Cloudpeak, its mandate charts redrawn in your hand. The Nine Provinces still read their destinies from those charts, and none of them notices how kindly the stars treat Cloudpeak.",
       destroyed:
-        "Every chart in the Starfall Court went dark, and stayed dark. The broken star-pillars drift at the edge of the sky, and Xing Lan reads the heavens alone from the rubble of her observatory, without forgiveness.",
+        "Every chart in the Starfall Court went dark, and stayed dark. The broken astrolabe pillars drift at the edge of the sky, and the stargazers who served them learned to read an ordinary night. Xing Lan watches it from her observatory, unwritten, and has not decided whether to forgive you for setting her free without her leave.",
       untouched:
         "Grand Astrologer Heng kept the Starfall Court to the letter of Heaven's mandate long after the mandate stopped meaning anything. His astrolabes still turn and still predict, and are more wrong every year.",
     },
@@ -742,7 +742,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       dominated:
         "Chi Yue shared the Eclipse with you as she had chosen, and the wound in the sky became the road between your sect and the edge of everything. Her court of exiles obeys you, mostly, and she finds that hilarious.",
       destroyed:
-        "The Crimson Eclipse's blood-core is gone, and the scar in the sky has faded to a thin pink line. Matriarch Chi Yue survived, of course, as she survives everything, and the immortal courts still speak of what you did there only in whispers.",
+        "The blood-core the Script used to raise the Echo Legion is gone, and the scar in the sky has faded to a thin pink line. Its people stand under an ordinary red dusk, free of a war written for them. Matriarch Chi Yue survived, of course, as she survives everything, and the immortal courts still speak of what you did there only in whispers.",
       untouched:
         "The Echo Legion broke itself at last against Chi Yue's scarlet walls, as everything eventually does. The Matriarch rules her wound in the sky alone, outliving one more era out of spite.",
     },

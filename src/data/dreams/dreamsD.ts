@@ -131,7 +131,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Ask what the mark in the margin means",
             prompt: "What does this mark mean? It's on every line.",
             reply:
-              "*She takes a long time to answer.* “It means… where the mountain breathed with you.” *She looks at the floor.* “You breathe a little before it does. Every night. As if you're leading.” *She takes the page back, gently.* “I'm not burning this one.”",
+              "*Her fingers find the stops of the flute at her belt and close them, one by one, before she answers.* “It means… where the mountain breathed with you.” *She looks at the floor.* “You breathe a little before it does. Every night. As if you're leading.” *She takes the page back, gently.* “I'm not burning this one.”",
             thought: "I used to burn every page with a name in the margin. Not this one.",
           },
           {
@@ -179,7 +179,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Ask her to tell it at dinner, to everyone",
             prompt: "Tell it at dinner tomorrow. To the whole table.",
             reply:
-              "*She looks at you as if you've asked her to step off the tower roof.* “Everyone.” *A long pause.* “…If it fails, I'm going back to the Mist Pavilion.” *The next evening she tells it to the whole table, and the laugh that comes back is so loud she has to put her chopsticks down.*",
+              "*She looks at you as if you've asked her to step off the tower roof.* “Everyone.” *She folds her napkin into a very small, very exact square.* “…If it fails, I'm going back to the Mist Pavilion.” *The next evening she tells it to the whole table, and the laugh that comes back is so loud she has to put her chopsticks down.*",
             thought: "I told a joke to a table full of people. Teacher, I told a joke.",
           },
         ],
@@ -228,7 +228,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Lie still and let her listen as long as she likes",
             prompt: "Take as long as you need. I'm not going anywhere.",
             reply:
-              "*She listens for a long time, and slowly her breath falls into step with yours.* “It's close,” *she whispers.* “Not yet. Higher, one day.” *Her lips brush the place her ear was.* “…Mm. That wasn't research. That was the rest note.”",
+              "*She listens, and breath by breath, slowly, hers falls into step with yours.* “It's close,” *she whispers.* “Not yet. Higher, one day.” *Her lips brush the place her ear was.* “…Mm. That wasn't research. That was the rest note.”",
             thought: "His heartbeat isn't the keynote yet. It will be. I'd listen every night to find out when.",
           },
           {
@@ -311,7 +311,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Ask what she'd ask for, if it were only hers",
             prompt: "And if it took one request, only from you, what would you ask for?",
             reply:
-              "*She doesn't answer for a long time.* “Rain,” *she says at last.* “The sound of rain on bamboo. I'd ask it to play that on dry days, so I could have it whenever I liked.” *She glances at you.* “Is that childish?” *You tell her it isn't, and she leans on your shoulder and reads the rest of the slips aloud.*",
+              "*She tucks the same strand of hair behind her ear three times before she answers.* “Rain,” *she says at last.* “The sound of rain on bamboo. I'd ask it to play that on dry days, so I could have it whenever I liked.” *She glances at you.* “Is that childish?” *You tell her it isn't, and she leans on your shoulder and reads the rest of the slips aloud.*",
             thought: "He asked what I would want. Nobody asks the composer. He did.",
           },
         ],
@@ -328,7 +328,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Stand close under the umbrella and listen",
             prompt: "Stand close enough that the umbrella covers you both.",
             reply:
-              "*She leans into you, the umbrella tilting, and for a long time neither of you speaks.* “Teacher hid a song in a book,” *she says at last.* “And the rain found a new one inside it. I didn't know an array could do that.” *A soft laugh.* “I didn't know I could.”",
+              "*She leans into you, the umbrella tilting, and neither of you speaks until the rain has played its song through twice.* “Teacher hid a song in a book,” *she says at last.* “And the rain found a new one inside it. I didn't know an array could do that.” *A soft laugh.* “I didn't know I could.”",
             thought: "Rain on bamboo, and him. My two favourite things, playing at once.",
           },
           {
@@ -543,7 +543,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Brush the soot off her nose with your thumb",
             prompt: "Lean over and brush the soot off her nose with your thumb.",
             reply:
-              "*She goes completely still while you do it.* “…Oh.” *She looks at your thumb, then at the whole staring table, and turns slowly scarlet.* “You can't just… in the hall.” *She doesn't move away until you've finished.* “Is it gone? Check again.”",
+              "*Her sabre hand twitches, then stays exactly where it is while you do it.* “…Oh.” *She looks at your thumb, then at the whole staring table, and turns slowly scarlet.* “You can't just… in the hall.” *She doesn't move away until you've finished.* “Is it gone? Check again.”",
             thought: "He wiped my nose in front of everyone. And I asked him to check again. What is wrong with me.",
           },
           {
@@ -672,7 +672,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Remind her she was seven then, and alone",
             prompt: "You were seven and alone, and nobody saw it coming. Now you've got a tower, a tally and me.",
             reply:
-              "*She is quiet for a long time.* “A tower, a tally and you.” *She counts them on her fingers, as if checking odds.* “That's three. It was none, last time.” *She leans her head back against the rod.* “Three's good odds. Three's very good odds.”",
+              "*She tips her head back and studies the sky like a betting board.* “A tower, a tally and you.” *She counts them on her fingers, as if checking odds.* “That's three. It was none, last time.” *She leans her head back against the rod.* “Three's good odds. Three's very good odds.”",
             thought: "Three. I counted. It was none when I was seven. I'll take three against anything.",
           },
           {
@@ -909,7 +909,7 @@ export const DREAMS_D: Record<string, Dream> = {
         ask: "Spirit iron or other hard ore for braziers that won't split in a tundra frost.",
         need: { kind: "materials", category: "Ore" },
         scene:
-          "*The braziers come out of the forge squat and black and heavy as sleeping bears, and Ying Xue doesn't trust a single one of them.* *She carries the first out to the snowfield behind the Gate, builds a fire in it till the iron glows, then empties a bucket of meltwater over it.* *It screams. It holds.* *She grunts, and does the same to the next. And the next.* *The ninth cracks clean in two with a sound like a frozen lake breaking.* *She stares at it a long time.* “That one'd have killed someone.” *Flat.* “Night six. Storm. Fire goes out. Nobody wakes.” *She kicks the halves aside and looks at you.* “Need another.” *The second casting holds. All eleven stand steaming in a row in the snow, and she walks the line, cutting a small boot into each rim with her knife.* *At the last one she stops and runs her thumb along the cut.* “Lu would've laughed at this. Big sister fussing over pots.” *A sniff that might be the cold.* “Let him.”",
+          "*The braziers come out of the forge squat and black and heavy as sleeping bears, and Ying Xue doesn't trust a single one of them.* *She carries the first out to the snowfield behind the Gate, builds a fire in it till the iron glows, then empties a bucket of meltwater over it.* *It screams. It holds.* *She grunts, and does the same to the next. And the next.* *The ninth cracks clean in two with a sound like a frozen lake breaking.* *She crouches and reads the break like a track.* “That one'd have killed someone.” *Flat.* “Night six. Storm. Fire goes out. Nobody wakes.” *She kicks the halves aside and looks at you.* “Need another.” *The second casting holds. All eleven stand steaming in a row in the snow, and she walks the line, cutting a small boot into each rim with her knife.* *At the last one she stops and runs her thumb along the cut.* “Lu would've laughed at this. Big sister fussing over pots.” *A sniff that might be the cold.* “Let him.”",
       },
       {
         title: "The Mother Fire",
@@ -987,7 +987,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Take her feet in your hands to warm them",
             prompt: "Give them here.",
             reply:
-              "*She watches you chafe her feet between your palms with the face of a wolf being scratched behind the ears and refusing to enjoy it.* *A long pause.* “…Don't stop,” *she says eventually.* “Ranger survival.” *She is asleep in minutes, toes still in your hands.*",
+              "*She watches you chafe her feet between your palms with the face of a wolf being scratched behind the ears and refusing to enjoy it.* *Her toes curl, once, traitorously.* “…Don't stop,” *she says eventually.* “Ranger survival.” *She is asleep in minutes, toes still in your hands.*",
             thought: "Warmed my feet. Asked nothing back. Slept like a pup. Not telling anyone.",
           },
           {
@@ -1249,7 +1249,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Kneel and sweep the snow off his name",
             prompt: "Kneel beside her and brush the fresh snow off his name.",
             reply:
-              "*She watches you do it and says nothing for a long time.* “Told him it's lit,” *she says at last.* “All eleven. Told him about the boots.” *A sound almost like a laugh.* “Told him you found yours in a morning. He'd have hated that.”",
+              "*She watches you do it, and feeds the fire two sticks before she speaks.* “Told him it's lit,” *she says at last.* “All eleven. Told him about the boots.” *A sound almost like a laugh.* “Told him you found yours in a morning. He'd have hated that.”",
             thought: "Big Cat swept Lu's stone. Lu would've liked him. Hated him a bit. Liked him.",
           },
           {
@@ -1346,7 +1346,7 @@ export const DREAMS_D: Record<string, Dream> = {
         ask: "The Herb Terrace must grow, so she has room to learn to keep a sapling alive before she tries the Wastes.",
         need: { kind: "building", id: "herb_terrace" },
         scene:
-          "*She kills the first sapling in two days by watering it four times an hour.* *She kills the second by moving it into the sun, then the shade, then the sun again, because it ‘looked like it was losing’.* *The third she simply glares at until it gives up.* *The herb keeper on the new terrace, a small stern woman who has grown spirit ginseng for forty years, finally takes the watering can out of her hands.* “You're fighting it, Lady Dugu. You can't beat a plant. You can only wait for it.” *Dugu Xue looks at her as if she has spoken in tongues.* *So you sit with her on the terrace steps beside the fourth sapling, and every time her hand reaches for the can you put yours over it, and she swears, and laughs, and swears.* *On the eighth morning the fourth sapling puts out a leaf no bigger than a fingernail.* *She stares at it for a long time.* “It won,” *she says hoarsely.* “It won, and I didn't do anything.” *She sounds like a woman who has just been shown a new sword form she doesn't understand, and is furious, and wants to learn it properly.*",
+          "*She kills the first sapling in two days by watering it four times an hour.* *She kills the second by moving it into the sun, then the shade, then the sun again, because it ‘looked like it was losing’.* *The third she simply glares at until it gives up.* *The herb keeper on the new terrace, a small stern woman who has grown spirit ginseng for forty years, finally takes the watering can out of her hands.* “You're fighting it, Lady Dugu. You can't beat a plant. You can only wait for it.” *Dugu Xue looks at her as if she has spoken in tongues.* *So you sit with her on the terrace steps beside the fourth sapling, and every time her hand reaches for the can you put yours over it, and she swears, and laughs, and swears.* *On the eighth morning the fourth sapling puts out a leaf no bigger than a fingernail.* *She stares at it from a guard stance she doesn't seem to know she has taken.* “It won,” *she says hoarsely.* “It won, and I didn't do anything.” *She sounds like a woman who has just been shown a new sword form she doesn't understand, and is furious, and wants to learn it properly.*",
       },
       {
         title: "Feeding the Ash",
@@ -1560,7 +1560,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Sit beside her and grind the ink",
             prompt: "Sit down beside her and grind fresh ink, without a word.",
             reply:
-              "*She works through the stack in silence, and you keep the inkstone full.* *Near the end she stops at one tag and holds the brush over it a long time.* “This one hummed,” *she says.* *She writes the name very slowly, more carefully than any of the others.* *Then she finishes the rest and lets you blow on them to dry.*",
+              "*She works through the stack in silence, and you keep the inkstone full.* *Near the end she stops at one tag and holds the brush over it the way she holds a blade before the first cut.* “This one hummed,” *she says.* *She writes the name very slowly, more carefully than any of the others.* *Then she finishes the rest and lets you blow on them to dry.*",
             thought: "He ground the ink. Didn't touch the brush. Knew which help I'd take. The humming one's the best I've ever written.",
           },
           {
@@ -1694,7 +1694,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Tell her they're playing where no one dared to walk",
             prompt: "They're playing at the Tomb, Xue. Where nobody dared to walk.",
             reply:
-              "*She stares at the letter.* “Playing,” *she says.* “At the Tomb.” *For a long time she says nothing.* *Then she laughs, low, and wipes her face with the heel of her hand.* “That's the win. That's the whole fight, right there.” *She folds the letter inside her collar, against her skin, where she used to keep the plum stone.*",
+              "*She stares at the letter.* “Playing,” *she says.* “At the Tomb.” *Her thumb runs along the fold of the letter, edge to edge, as if testing it for sharpness.* *Then she laughs, low, and wipes her face with the heel of her hand.* “That's the win. That's the whole fight, right there.” *She folds the letter inside her collar, against her skin, where she used to keep the plum stone.*",
             thought: "Children playing where a hundred went in. I thought the trees were the win. It's this. It was always this.",
           },
           {

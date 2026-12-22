@@ -30,7 +30,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 75,
       look: "winter",
       title: "The Iron Bolt",
-      text: "A shepherd's hut on the snowy ridge has lost its door, and the wind walks straight in. Su Tang looks at the empty frame a long time. For twelve years, she says, she slept under the tea-house stairs behind a curtain. Anyone could pull it aside. Drunk disciples did. She wedged a broom handle. “First thing I bought with whisper money wasn't a ribbon. It was a bolt. Iron.” Short. Flat. “One day every maid gets a door that locks.”",
+      text: "A shepherd's hut on the snowy ridge has lost its door, and the wind walks straight in. Su Tang stands in the empty frame with a hand on the post, the way she used to stand in the tea-house door. For twelve years, she says, she slept under the tea-house stairs behind a curtain. Anyone could pull it aside. Drunk disciples did. She wedged a broom handle. “First thing I bought with whisper money wasn't a ribbon. It was a bolt. Iron.” Short. Flat. “One day every maid gets a door that locks.”",
       choices: [
         { label: "Promise every maid a lock", tone: "right", r: 3, qi: 24, affection: 2, trust: 5, msg: "She made you shake on it, then counted the maids aloud and named every door that needed one." },
         { label: "“Whoever tries your door answers to me”", tone: "demon", d: 2, qi: 22, affection: 5, msg: "“Good.” Short and fierce; she walked so close on the way down that your sleeves tangled." },
@@ -117,7 +117,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 45,
       look: "travel",
       title: "A Tune of Her Own",
-      text: "At the rest stone Ming Yue tunes her pipa, then plays something you have never heard: slow, low, a little crooked, like water under a hull at dawn. Halfway through she stops dead. “Fourteen years, darling, and every song I played was asked for. Willows. Partings. The moon, always the moon.” She flattens the strings with her palm. “That one is mine. Nobody asked for it. Nobody has ever heard the end.” She laughs, too brightly. “Neither have I.”",
+      text: "At the rest stone Ming Yue tunes her pipa, then plays something you have never heard: slow, low, a little crooked, like water under a hull at dawn. Halfway through she stops dead. “Fourteen years, darling, and every song I played was asked for. Willows. Partings. The moon, always the moon.” She flattens the strings with her palm. “That one is mine. Nobody asked for it. I've never let anyone hear the end.” She laughs, too brightly. “Neither have I.”",
       choices: [
         { label: "“Finish it when it’s ready”", tone: "right", r: 2, qi: 20, trust: 5, msg: "She played the first half again, slower, and this time did not laugh when she stopped." },
         { label: "“That tune is for me alone”", tone: "demon", d: 2, qi: 22, affection: 5, msg: "“Greedy,” she said, delighted, and swore no guest of the court would ever hear a note of it." },
@@ -177,7 +177,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 75,
       look: "winter",
       title: "Grey Hair, Lots",
-      text: "On the snowy ridge an old woman gathers firewood, her hair white as the drifts. Hua Qian watches her the way she watches targets, but her hand is nowhere near a blade. “Guild girls don't get old.” Flat. “Oldest I knew. Thirty-one.” She is twenty-eight. She looks at the bent back a long time. “Want that.” A pause. “Grey hair. Lots. Bad knees.” Her voice drops. “Want to get slow.”",
+      text: "On the snowy ridge an old woman gathers firewood, her hair white as the drifts. Hua Qian watches her the way she watches targets, but her hand is nowhere near a blade. “Guild girls don't get old.” Flat. “Oldest I knew. Thirty-one.” She is twenty-eight. She watches the bent back all the way to the gate. “Want that.” A pause. “Grey hair. Lots. Bad knees.” Her voice drops. “Want to get slow.”",
       choices: [
         { label: "Carry the old woman’s firewood", tone: "right", r: 3, qi: 24, affection: 2, trust: 5, msg: "Hua Qian took the heavier half and asked the woman, very seriously, how her knees were." },
         { label: "“I’ll watch you grow old”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Watching. Every grey hair,” she said, and walked close enough that her shoulder bumped yours." },
@@ -191,7 +191,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Night on the ridge, no moon, and Hua Qian walks with her hand in yours, which she has never done in the open. At a ledge she stops. The guild children had a sign, she says: two fingers, then a closed fist, pressed into a palm. Safe. Room's clear. “Used it a thousand times. Lied every time.” She turns your hand over and presses it in, slow. Two fingers. A fist. “Safe.” A breath. “First time I meant it.”",
       choices: [
         { label: "Sign it back into her palm", tone: "right", r: 3, qi: 24, affection: 4, trust: 5, msg: "She closed her hand around yours and did not let go until the gate lanterns came into sight." },
-        { label: "“Safe. Always. With me”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Bold,” she whispered, and stayed against your chest, counting nothing at all, for a long time." },
+        { label: "“Safe. Always. With me”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Bold,” she whispered, and stayed against your chest, counting nothing at all, until the stars had moved." },
         { label: "Ask for the rest of the signs", tone: "neutral", qi: 26, affection: 3, trust: 3, msg: "She taught you nine and refused the tenth, which she said was only for emergencies, and you." },
       ],
     },
@@ -277,7 +277,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Clay Cup",
       text: "In an empty hermit's hut on the ridge, a plain clay cup sits on the sill. Zhao Linyu picks it up and, for once, does not price it. On his last evening, she says, her father handed her a cup just like this one and asked its worth. She priced it at nothing. Clay. “Wrong,” he said. “It's the cup I drink from when I'm happy.” No click. “I still don't know how to price that. I'm afraid I never will.”",
       choices: [
-        { label: "“That price is learned, not appraised”", tone: "right", r: 3, qi: 24, affection: 2, trust: 5, msg: "She turned the cup in her hands a long time, then set it back exactly where it had been." },
+        { label: "“That price is learned, not appraised”", tone: "right", r: 3, qi: 24, affection: 2, trust: 5, msg: "Her fingers walked the cup's rim like abacus beads; then she set it back exactly where it had been." },
         { label: "“Drink from it now. With me”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "You filled it at the stream and shared it, and she would not say what she thought it was worth." },
         { label: "Leave a coin; take the cup", tone: "neutral", qi: 20, affection: 3, trust: 3, msg: "She wrapped it in silk for the walk down and entered it in no ledger at all." },
       ],

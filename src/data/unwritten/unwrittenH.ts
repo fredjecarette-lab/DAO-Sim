@@ -74,7 +74,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             label: "Cover her shaking hand with yours",
             prompt: "“You were written as the eraser. You chose to be the one who kept her name.”",
             reply: "“Strictly speaking, I kept it on a locked page.” *She does not take her hand away.* “Don’t move. I need something in this vault that isn’t paper.”",
-            thought: "His hand is warm and his history is ten thousand years cold. I should like to know both.",
+            thought: "His hand is warm and his history is older than the oldest shelf. I should like to know both.",
           },
           {
             tone: "villain",
@@ -125,14 +125,14 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
         title: "No Personal History of Note",
         sight: "Violet, a colour no ink of the Tribunal ever held",
         scene:
-          "*The blot is gone from Cloudpeak’s first page. Tonight the Annals lie open at a different entry: her own. ‘Qing Mo, of the hereditary line. No personal history of note.’ Beside it, in your hand: ‘Disputed.’*\n\n" +
+          "*Cloudpeak’s first page has been read at last, as much of it as Heaven’s ink will give up. Tonight the Annals lie open at a different entry: her own. ‘Qing Mo, of the hereditary line. No personal history of note.’ Beside it, in your hand: ‘Disputed.’*\n\n" +
           "“I meant to rewrite it tonight,” *she says.* “I have drafted it nine times. Six centuries, a sister, a demon who wasn’t, a hall full of clerks.” *She sets down the brush.* “Every draft read like a correction order. Someone else’s hand, telling the world what I was.”\n\n" +
           "*She draws a single line through the old entry, neat as a ruler. Then she writes nothing at all.*\n\n" +
           "“There. Blank. The only page Heaven cannot correct is one with nothing on it to correct.”\n\n" +
           "*Your Fate Sight stirs. The thread that has run from her for six hundred years, a grey hair caught in a binding, lifts off the page. Its grey thins and clears and deepens, the way ink blooms when water takes it, until it is exactly the colour of your own: violet, held by nothing and no one.*\n\n" +
           "*She watches your face instead of the thread.* “Tell me.”\n\n" +
           "*You tell her.*\n\n" +
-          "*She is quiet a long time. Then she reaches up and undoes the first tie of her collar, stops, and does it up again, very precisely.*\n\n" +
+          "*She sets the brush across the inkstone, square to its edge. Then she reaches up and undoes the first tie of her collar, stops, and does it up again, very precisely.*\n\n" +
           "“Not tonight,” *she says, a little breathless.* “I want something left that I’ve decided not to write down.”",
         options: [
           {
@@ -147,7 +147,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             label: "Insist on disputing the blank",
             prompt: "“I’ll have to dispute it. ‘No history of note’ is still wrong, even unwritten.”",
             reply: "“You may annotate the margin. Once. Briefly.” *She hands you the brush and watches your hand.* “And legibly, this time.”",
-            thought: "Ten thousand years old, and he still dots his characters too hard. I have decided to love it.",
+            thought: "Older than he looks, he says, and he still dots his characters too hard. I have decided to love it.",
           },
           {
             tone: "intimate",
@@ -428,7 +428,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             label: "Ask how long he rehearsed the last line",
             prompt: "“‘We do our own stars.’ How long did you practise that?”",
             reply: "“Since the Drunken Abbot,” *he admits.* “I have waited seventy years for an audience that deserved it.”",
-            thought: "He caught me rehearsing. Of course he did; the whole world has been rehearsing at him for ten thousand years.",
+            thought: "He caught me rehearsing. Of course he did; the whole world has been rehearsing at him since before the Annals began.",
           },
           {
             tone: "villain",
@@ -457,14 +457,14 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             tone: "noble",
             label: "Raise your cup to his line",
             prompt: "“To every disciple who kept the name. You were the last of them, and the best.”",
-            reply: "“The last of them, and the first of something else.” *He touches his cup to yours.* “Brother. I am still getting used to the word. I like it more each night.”",
+            reply: "“The last of them, and the first of something else.” *He touches his cup to yours.* “I am still getting used to being something else. I like it more each night.”",
             thought: "The disciple line ends tonight in a cup of tea. It is the happiest ending I have ever read.",
           },
           {
             tone: "charm",
             label: "Accuse him of pouring first on purpose",
             prompt: "“You poured mine first again. You’re doing it to annoy me.”",
-            reply: "“Entirely,” *he says serenely.* “A founder must suffer some indignity. Ten thousand years of fond disciples demand it.”",
+            reply: "“Entirely,” *he says serenely.* “The stories say the founder was always served first, and always grumbled. I am keeping to the text.”",
             thought: "He grumbles at being served like an elder, as I grumbled at my master. We are even.",
           },
           {
@@ -861,7 +861,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
         scene:
           "*Coming down the tomb ladder, the Matriarch is in a good mood, which in her is a weather event. So you choose the moment, and say the name she does not allow.*\n\n" +
           "“Chi Lian.”\n\n" +
-          "*She stops on the rung above you. The red light goes very still.*\n\n" +
+          "*She stops on the rung above you. The red light stops pulsing.*\n\n" +
           "“You have not been given leave, boy.”\n\n" +
           "“No. But you’ve listened to her steam for three hundred years, and you’ve never read her page.” *You tell her anyway. The Script’s page for the Crimson Lotus Gorge: a flower-reaper’s heir named Chu Tianming, given peach-blossom luck to walk into the deepest spring, win the dangerous Chi blood’s heart and put it on a leash. Her granddaughter, written as a trophy, so that Heaven could at last tame the line it never tamed in her.*\n\n" +
           "*The ladder creaks under her grip.*\n\n" +
@@ -939,7 +939,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*You sit down beside her.*\n\n" +
           "*When you first saw it, it was the oldest black you had ever seen: not a Correction mark laid on a thread but the thread itself, dyed through, as if Heaven had written her ending before it wrote her name. Tonight the black is coming away in flakes, like old lacquer in a fire, drifting up into the scar. What lies beneath is not grey, nor gold, nor Heaven’s red. It is violet. Yours.*\n\n" +
           "“Violet,” *you say.*\n\n" +
-          "*She is quiet a long time, which in thirty thousand years she has rarely been.*\n\n" +
+          "*For once her goblet is empty and she does not call for more, which in thirty thousand years has rarely happened.*\n\n" +
           "“Every era it wrote me the same scene. The old witch at the top of the stair. I’ve read it so often I know where I’m meant to fall.” *Her mouth twists.* “I kept the stair just to spite it.”\n\n" +
           "*She laces her fingers through yours without asking and looks up at the wound she made.*\n\n" +
           "“It seems I never needed to tear the whole sky. Only one thread.” *A low, wicked laugh.* “Don’t you dare tell anyone I said something sentimental.”",

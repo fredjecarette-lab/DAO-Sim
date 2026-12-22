@@ -508,7 +508,7 @@ const XIEWUYOU: LivingTogetherPack = {
         "He teased me with my own trade, and I laughed. I have not laughed over wine since the capital.", 3, 1, 1),
       o("villain", "Drink to everyone who called him mad", "To everyone who called you mad. May they live long enough to see you proved right.",
         "*For a moment he only looks at you, and then he smiles, the real smile, the frightening one.* “My lord has proposed the one toast I never dared.” *He drinks his cup straight down and refills both.* “Long enough to see it, my lord. Not one day longer.”",
-        "He drank to my enemies' slow disappointment. No one has ever poured me a finer vintage.", 3, 1, 2),
+        "He drank to my enemies' slow disappointment. I have tasted forty-year vintages that were thinner.", 3, 1, 2),
     ],
   },
   drinks: [
@@ -739,7 +739,7 @@ const ZHAOLINYU: LivingTogetherPack = {
           "*She stares at you, then at the cups, then laughs, bright and surprised.* “Forty-two, Sovereign. Forty-two.” *Click.* “You priced the wrong lot and nearly got it right. That's either genius or showing off.” *She pours you a proper cup.* “Let's call it both. I approve of both.”",
           "He went off the board and still landed within two silver. I want him at my next auction. Also elsewhere.", 3, 0, 1),
         o("intimate", "Ask what the prize is for five out of five", "And the prize for five out of five?",
-          "*Click.* “There isn't one. Nobody's ever got there.” *She leans across the low table, slow, and taps a gold abacus bead against your lower lip.* “Let's call it negotiable, Sovereign. Taste the first one again. Carefully.”",
+          "*Click.* “There isn't one. Five of five isn't in the ledger.” *She leans across the low table, slow, and taps a gold abacus bead against your lower lip.* “Let's call it negotiable, Sovereign. Taste the first one again. Carefully.”",
           "Bribing a taster with promises. Father would be appalled. Father would understand.", 3, 1),
       ]
     ),
@@ -756,7 +756,7 @@ const ZHAOLINYU: LivingTogetherPack = {
           "*She blinks at the sword, then at you kneeling on the sand.* *Click.* “That's not a spar, Sovereign, that's fraud.” *She consults the contract with tremendous dignity.* “Forfeit is dinner. Expensive. You're paying.” *She marches off the sand before you can see her smile.*",
           "Out of the arena with my embroidery intact and a dinner to show for it. Best deal of the week.", 1),
         o("villain", "Point out clause four ends the bout if her hem is dusty", "Clause four ends the bout if anyone's hem gets dusty. You haven't moved an inch.",
-          "*She looks down at her spotless hem.* *She looks up.* “It's a valid clause, Sovereign.” *A long pause, and then, very quietly:* “I don't like things I can't price. Fists. Falls.” *Click.* “Can we go to the market instead?”",
+          "*She looks down at her spotless hem.* *She looks up.* “It's a valid clause, Sovereign.” *Her beads stop clicking. Then, very quietly:* “I don't like things I can't price. Fists. Falls.” *Click.* “Can we go to the market instead?”",
           "He read the fine print. I wrote it so I'd never have to try. He knew that too.", 0, 1, 1),
       ]
     ),

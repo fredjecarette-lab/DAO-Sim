@@ -19,6 +19,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*A courtier is mid-petition when you enter. Ye Mo raises one finger and he stops breathing, more or less.* “Later, little minister. The villain is here, and he is the only thing in this hall we haven’t already read.” *Her smile is slow.* “Come closer. We don’t bite in public.”`,
         `*The bazaar falls silent as you pass, and then the betting tablet clatters: a runner is changing the odds.* *Ye Mo watches from her balcony, fan half open.* “They are wagering on whether you will kiss Our hand or Our ring.” *She extends both.* “Choose carefully, villain. We have money on it.”`,
         `*Old Pang the taster is sipping from your cup before it reaches you.* “Plum wine, Majesty. Mild. No poison.” *He looks faintly disappointed.* *Ye Mo smiles.* “He so rarely gets to say that about a guest. Sit. You have made an old man’s afternoon dull, and We are grateful.”`,
+        `*Yan Luo is polishing the headsman’s block beside the throne with a soft cloth, as he does every morning, and does not look up as you pass.* *Ye Mo watches you watch him.* “He polishes it whether or not We use it. It reassures the ministers.” *She snaps her fan shut.* “You are not reassured. Good. Sit where We can enjoy that.”`,
       ],
       sworn: [
         `*She leaves the throne to meet you halfway down the hall, which she has never once done for anyone, and the court nearly faints in unison.* “I.” *She tilts her head.* “Do you hear that? I’ve stopped saying ‘we’ when you walk in. Dreadful habit. Your fault.”`,
@@ -26,6 +27,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*Black orchid incense curls around the throne as she rises, silks whispering.* “Twelve centuries, and I’ve started counting the days between your visits.” *Her nail traces the line of your jaw.* “Eleven, this time. Don’t make it twelve. I’m unpleasant at twelve.”`,
         `*She is at the Rain Shaft when you find her, watching the dry stone where rain has never fallen.* “Twelve hundred years We have waited for weather.” *She does not turn.* “Then you came down the stair and We stopped waiting for anything at all. It is very unsettling. Stand here.”`,
         `*Mei Ying hands you a cup as you come in and winks; Shu Yao’s lanterns brighten one by one along the hall.* *Ye Mo watches both from the throne.* “Even Our ghosts take your side now.” *A slow smile.* “We are outnumbered in Our own house. Come and help Us be outraged.”`,
+        `*Mei Ying is asleep in your chair with her tails over her nose, and Ye Mo has forbidden anyone to wake her.* “She has slept there every afternoon since you began visiting. She says it smells of a man who means what he says.” *The Empress turns a page of a report she is not reading.* “Twelve centuries, and the fox found you out first. Sit on the step. With me.”`,
       ],
       pact: [
         `*She is waiting at the obsidian doors, half the ivory tablet hanging at her hip on a black silk cord, the twin of the half at yours.* “There you are. Mine.” *She says it the way other women say good morning, and kisses you in front of the entire court.*`,
@@ -33,6 +35,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She dismisses three ministers with a flick, then turns to you with a look that is entirely unimperial.* “The Abyss is quiet. The traitors are dead or useful. And I have been thinking about you in a way that is most unbecoming of an empress.” *She leans close.* “Hold court quickly.”`,
         `*She is sitting in your chair, the black glass one, when you arrive, and does not get up.* “It is warmer than Ours. We suspect you of enchantments.” *She pats her knee.* “Sit here instead. The ministers will faint. Let them.”`,
         `*The market tablet in the bazaar has a new line under the odds, in her spiky hand: ‘His. Not for wagering.’* *She looks very innocent.* “A clerical matter. Somebody kept betting on you. We have closed the book.”`,
+        `*She has the two halves of the ivory tablet laid together on the armrest, edge to edge, and is running one gilded nail along the join.* “A mark for every visit, villain. Yours and Ours.” *She does not look up.* “We have run out of room on the front and begun on the back. That is not sentiment. It is book-keeping.”`,
       ],
       wed: [
         `*The black silk ribbon at your waist is the first thing she touches, then the second, then the clasp beneath it.* “Husband.” *She tastes the word like wine.* “Twelve hundred years I swore no one would own me. I forgot to swear the other way round.” *Her lips brush your ear.* “Court can wait. I can’t. Not long, anyway.”`,
@@ -40,6 +43,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*Yan Luo bows and leaves before you’ve said a word; the doors shut themselves.* *Ye Mo takes your hand and sets it, very deliberately, on the first of her hundred clasps.* “Slowly,” she murmurs, eyes heavy and wicked. “I’ve had a long day of being feared. Remind me what it’s like to be met.”`,
         `*She is barefoot on the black glass, uncrowned, her hair half down, and she lets you see her before the guards are dismissed.* “Husband.” *She tastes it like wine.* “The bazaar has stopped betting on whether We will poison you. It is now betting on twins.” *A wicked look.* “Help Us cheat.”`,
         `*There is a new clasp on her gown, at the throat, of plain gold.* “The hundred and first,” *she says.* “Undo it, and only it, and then sit with me in the lantern-light and tell me something that is not about the realm.” *Very low:* “I find I want to be no one with you for an hour.”`,
+        `*Old Pang tastes the plum wine, sets the cup down and refuses a second sip.* “Too sweet, Majesty. Not poisoned. Only sweet.” *Ye Mo laughs, low and unguarded, the laugh the court is not allowed to hear.* “Everything in this palace has tasted sweet since the wedding, Pang. Complain to the husband.” *She hands you the cup.* “Drink. I sweetened it myself. That is the poison.”`,
       ],
     },
     growthGreetings: [
@@ -73,6 +77,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         id: "yemo_grow_dread",
         minDread: 80,
         text: "*As you cross the black glass, every courtier quietly moves the knife in their sleeve to the sleeve furthest from you.* “Look at them,” *Ye Mo murmurs, enchanted.* “They used to save those for each other.” *She crooks one gilded nail.* “Come here, villain, and let them wonder on whose behalf you’re terrifying.”",
+      },
+      {
+        id: "yemo_grow_wed_yunxi",
+        anyFlag: ["wed_yunxi"],
+        text: "*A ewer of water from the Azure Mist stands on the arm of the Obsidian Throne, and cold white mist will not stop rising off it.* “A wedding gift,” *Ye Mo says.* “For your wedding, from your Fairy. She sent it to Us, not to you, which is either an insult or an invitation.” *She dips one gilded nail and watches the mist climb her finger.* “We have decided to drink it and find out. Sit, villain. Tell Us how she looked in red, and do not be kind about it.”",
       },
     ],
     farewells: [
@@ -385,6 +394,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*The whole tent rises when you enter except Feng Ling, who leans back on her tiger pelt and looks you over like a supply wagon.* “Hm. Still got all your limbs. Good. I’d hate to have to break in a new villain.”`,
         `*She tosses you a wineskin across the length of the war tent before you’ve said a word.* “Drink first, talk later. Camp law.” *She watches you drink with narrowed eyes.* “You didn’t check it for poison. Either you’re very brave or very stupid, villain. I’m still deciding which I like better.”`,
         `*A dozen recruits are hitting the drill-post below the banners, and she is shouting the beat.* “Again! Again! Left foot, you goat!” *She sees you, and grins without stopping.* “Pick up a spear, villain. Show my lot how a Sect Master falls over.”`,
+        `*She is at the wyrm forges below the tent with her sleeves rolled to the shoulder, holding a sabre blank in the tongs while a smith twice her age swears at her grip.* “Don’t stand there looking handsome, villain. Pump the bellows.” *Sparks go up in a red fountain.* “Harder. You’re a Sect Master, not a poet. Ha! Better.”`,
       ],
       sworn: [
         `*She vaults the map table to grab your collar and plant a kiss on your cheek as loud as a war drum.* “War tribute,” she announces to her officers, who studiously inspect the ceiling. “Collected. Carry on.”`,
@@ -392,6 +402,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*Twelve banners crack in the hot wind as she strides out to meet you.* “Every captain I’ve got asked if you were coming today. Every one.” *She snorts.* “I told them it’s none of their business. It’s mine.”`,
         `*She is mending her own cloak by the brazier with huge, crooked stitches, and doesn’t hide it.* “Auntie Rong offered. I said no.” *She bites off the thread.* “Ma taught me. Badly. It’s the only thing of hers I’ve got that isn’t a scar.”`,
         `*There is an ice-hawk on the tent pole with a letter tied to its leg, and she is glaring at it.* “The frozen fish says my spelling is a war crime.” *She tucks the letter into her armour without reading the rest.* “Later. Sit. Tell me something stupid you did today.”`,
+        `*Auntie Rong meets you outside the Long Kitchens with a bowl of stew and a look.* “She’s eaten nothing since the border. Take her that, and sit there till she finishes.” *In the tent Feng Ling glares at the bowl, then at you, then eats every spoonful with her eyes on the map.* “Rong sent you. Traitors, both of you.” *She scrapes the bowl clean.* “...Bring seconds next time.”`,
       ],
       pact: [
         `*The crooked thirteenth banner flies over her tent now, your sigil and hers stitched side by side, badly.* *She catches you staring at it.* “Don’t you dare say a word about the stitching.” *She hauls you in by the belt.* “Say something about me instead.”`,
@@ -399,6 +410,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She greets you with a sabre-salute, then ruins it immediately by pulling you down onto the tiger pelt.* “Pact-brother. Pact-lover. Pact-whatever.” *She laughs from the belly.* “We’ll argue about the word later. Court first. Then the rest.”`,
         `*The thirteenth banner, the crooked one, has a new knot of thread tied at its foot: Cloudpeak grey.* “Don’t make a speech about it,” *she says.* “The lads asked. I said yes. That’s all.” *She is grinning at the floor.*`,
         `*She meets you at the pass on horseback and leans down to haul you up behind her, armour and all.* “Kitchens. Rong’s made the good stew.” *She kicks the horse on.* “Hold on, villain. Tighter than that. I don’t lose passengers.”`,
+        `*Twelve banner captains wait outside her tent in a row, each with a cup, and by camp law each makes you drink with him before you are let in.* *By the twelfth you are swaying, and Feng Ling is laughing so hard she has to hold the tent pole.* “Thirteen banners, thirteen cups. Mine’s the last.” *She hands it over.* “Water. I’m not a monster, villain. I just like watching.”`,
       ],
       wed: [
         `*The tent flaps are already tied shut when you arrive. Her armour is already off. She is lounging on the tiger pelt in a loose red undershirt and nothing else of note, wine in one hand.* “Husband. Terms of engagement.” *She crooks a finger.* “I lead. You follow. Then we switch.”`,
@@ -406,6 +418,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She’s sitting on the map table, boots off, the army markers shoved into a heap.* “I’ve moved every banner on this map twice waiting for you.” *She hooks her ankles round your waist and pulls you close.* “Now move me.”`,
         `*The war tent has a door now, a real one, with a lock on the inside.* *She turns the key with great ceremony.* “Ma wanted a door that locked from the inside.” *She leans back against it, grinning, unbuckling her bracers.* “Took me thirty years. Come here and make it worth the wait.”`,
         `*She is asleep across her map table when you come in, one hand still on a little wooden phoenix, and wakes the instant your shadow falls on her.* “Husband.” *She says it as though checking it still works.* “Good. I dreamt you’d gone. Don’t do that.”`,
+        `*The widows’ ledger lies closed on her chair for once, a red thread marking a page with no new names on it.* “Forty days,” *she says, before you can ask.* “Not one. Longest since I could hold a brush.” *She grabs your collar and kisses you, hard.* “That’s yours too, husband. Don’t make a face. Take it.”`,
       ],
     },
     growthGreetings: [
@@ -439,6 +452,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         id: "fengling_grow_dread",
         minDread: 80,
         text: "*The whole tent rises when you enter, and this time not one captain sits back down until Feng Ling kicks the map table.* “Sit, you lot. He’s not here for you.” *Lower, delighted:* “Deserters from three armies came in this week, villain. Not for the ledger. They said they’d sooner be on whatever side you’re on.”",
+      },
+      {
+        id: "fengling_grow_wed_fengzhi",
+        anyFlag: ["wed_fengzhi"],
+        text: "*A crate of jade-paper invoices sits on her map table, tied in green ribbon.* “Your princess,” *Feng Ling says, kicking it.* “Sent me a gift for your wedding. With a bill.” *She is grinning.* “Itemised, villain. Three hundred barrels of Metropolis wine at cost, payable in Ashen iron. I paid it the same day. Gift for a gift.” *She tosses you the wineskin.* “Tell her the Wastes don’t owe anybody. Then tell her the wine was good.”",
       },
     ],
     farewells: [
@@ -764,6 +782,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She is reading a verdict scroll and does not look up.* “Nineteen breaths.” *At your expression:* “Your bow. You held it for nineteen breaths last time. Insolent. Today it was twenty.” *She turns a page.* “Do not think I didn’t notice.”`,
         `*She does not look up from her scroll.* “You are three minutes late. Lü has been timing you; he has made it a hobby.” *She turns a page.* “I told him punctuality is the courtesy of kings. He reminded me you are not a king.” *Dry:* “He is wrong about you more often than he knows.”`,
         `*The cloud between the nearest pillars has stopped drifting, and is waiting beside your chair like a servant.* *The Empress observes it.* “It has never done that for anyone.” *She lifts one finger; it does not move.* “How very irritating. Sit before it decides to follow you home.”`,
+        `*Two ministers are disputing a precedent at the foot of the throne, each citing a verdict older than the other’s.* *The Empress lets them reach the third century before she lifts a finger.* “Both wrong.” *They withdraw, white to the lips.* *To you, without turning:* “You were about to cite a fourth. I saw it on your face. Sit, and keep it for a day I need surprising.”`,
       ],
       sworn: [
         `*She rises (a small movement, a fraction of an inch) and the entire court sinks to its knees at the shock of it.* “Sit closer than last time.” *A pause.* “That was a command, not a sentiment. The draughts are terrible at that distance.”`,
@@ -771,6 +790,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She dismisses the court with one finger, then studies you in the emptied hall.* “Three thousand years I have known exactly what I want from every visitor.” *Her mouth thins, almost a smile.* “With you, I find I’ve stopped being certain. It’s very inconvenient. Do continue.”`,
         `*She is in the cloud-garden among the mulberries, sleeves bound back, hands green to the wrist.* “Do not look so surprised. House Hua kept silkworms.” *She hands you a basket.* “Pick the young leaves. Not those. Those. You have a soldier’s eye and a farmer’s thumbs; we shall make do.”`,
         `*Shen Yi passes you on the Verdict Stair and, astonishingly, smiles.* *The Empress has seen it from the throne.* “She has smiled twice this month,” *she says.* “I have had it entered in the annals.” *A pause.* “You may sit. I have not yet decided whether to thank you for it.”`,
+        `*Lü meets you on the Verdict Stair with a folded paper.* “Her Majesty’s schedule, Sovereign. Revised.” *There is one line for the afternoon, in her own hand: ‘The Sovereign. Unhurried.’* *At the top she does not look up from her scroll.* “Lü objected to ‘unhurried’. I overruled him. Sit down, and do not disappoint the schedule.”`,
       ],
       pact: [
         `*She meets you at the head of the Verdict Stair, crown on, hand out, not to be kissed, but to be taken, as an equal’s.* “Co-signatory.” *Her fingers tighten on yours a fraction longer than protocol allows.* “I signed a treaty with you. Read the clauses on my face.”`,
@@ -778,13 +798,15 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She’s alone on the throne in the half-light, crown on her knee, and lets you see that before she straightens.* “You caught me resting.” *She holds out the crown.* “Hold this. My head aches from three thousand years of it, and you are the only one I’d let take it.”`,
         `*She is reading petitions aloud to you before you have sat down, and halfway through the third she stops and hands you the brush.* “You decide this one. I want to see how you think.” *She watches your hand, not the page.* “Wen Jue used to decide the dull ones. I had forgotten how restful it was.”`,
         `*The kite is on the pillar again, a new one, caught exactly where the old one caught a thousand years ago.* *She regards it with great dignity.* “A gust. Entirely accidental.” *Then:* “Climb it, if you like. In your slippers. In front of the embassy. It has been done before.”`,
+        `*The co-signed charters lie between the two thrones, and she has left the top one unsealed.* “Your seal first, this time.” *She watches you press it.* “For three thousand years mine has gone first on everything. I wished to see what second felt like.” *A small, dry breath.* “Tolerable. Do not let it become a habit.”`,
       ],
       wed: [
-        `*One word, and the whole palace empties to its farthest pillar.* *She lifts off the crown, sets it aside, and begins, unhurriedly, on the clasps of her robe.* “Husband.” *The word sounds strange and very pleased in her mouth.* “Court can wait. I find I have waited quite enough.”`,
+        `*One word, and the whole palace empties to its farthest pillar.* *She lifts off the crown, sets it aside, and begins, unhurriedly, on the silk ties of her robe, one knot at a time.* “Husband.” *The word sounds strange and very pleased in her mouth.* “Court can wait. I find I have waited quite enough.”`,
         `*She receives you in the private cloud-garden behind the throne, barefoot on the white jade, hair unbound for no one’s eyes but yours.* “Six hundred years since anyone saw me like this,” she says softly, “and longer since I wanted them to. Look as long as you like.” *A wry glance.* “Then do something about it.”`,
         `*She is waiting in the bathhouse of the Cloud Palace, steam rising around her shoulders, a cup of nectar in each hand.* “The Upper Heavens can govern itself for an evening.” *She sets one cup down and crooks a finger, regal to the last.* “Come here. That is the only decree today.”`,
         `*Her crown sits on the second throne when you arrive, perfectly straight, and she is sitting on the steps below them both like a girl on a hillside.* “I have been an Empress since breakfast,” *she says.* “I should like to be a wife until supper. Sit down beside me and do not mention the crown.”`,
         `*She is writing at her desk in your outer robe, and slides the page to you without looking up: one line, in her finest hand.* ‘The throne may be hurried, this once.’ *She puts down the brush.* “I have amended the law. Lü has objected in writing. Come here.”`,
+        `*She is in the cloud-garden at dusk, cutting a single white mulberry branch, and she lays it across your hands.* “House Hua cuts one for a wedding,” *she says.* “I have cut three.” *She looks at the branch, not at you.* “The first two I laid on graves, in time. This one I mean to watch go brown on a windowsill, husband, the slow way, with you complaining that it sheds.”`,
       ],
     },
     growthGreetings: [
@@ -843,6 +865,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         id: "huaqing_grow_dread",
         minDread: 80,
         text: "“My ministers have asked, in writing, whether you intend to take the Upper Heavens.” *She hands you the petition: forty signatures, every brushstroke trembling.* “I told them you were far too busy.” *A pause.* “I did not tell them whether that was a no.”",
+      },
+      {
+        id: "huaqing_grow_wed_xuanji",
+        anyFlag: ["wed_xuanji"],
+        text: "“The Matron of the Bamboo Sanctuary has sent tea.” *She turns the tin in her fingers.* “To me. On the occasion of your marriage to her. With a note: ‘For the other widow. Steep it longer than you think.’” *A pause, precise as a brushstroke.* “I steeped it twice as long as I thought. She was right. I find that irritating, and I intend to write and tell her so at some length.”",
       },
     ],
     farewells: [
@@ -1151,9 +1178,10 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       aligned: [
         `*She speaks before you reach the top of the stair.* “‘Saintess, I’ve come to hold court.’ Yes. Then you’ll ask about the charts, then…” *You say something else entirely. She stops. Her cold eyes narrow with interest.* “...Hm. Again. Do that again.”`,
         `*Xing Lan is lying on the observatory floor, staring up through the astrolabes, a star-chart over her face.* “Don’t step on the Wolf constellation, it’s sulking.” *She lifts the chart an inch.* “Oh. It’s you. Good. Everything else today was predictable.”`,
-        `*She doesn’t look up from a scroll.* “You’ll say ‘good evening’. Then you’ll bow. Then…” *You kiss her knuckles instead of bowing. The scroll slips. She stares at her hand.* “That wasn’t in the draft.” *A long pause.* “Sit down before I work out how to be annoyed.”`,
+        `*She doesn’t look up from a scroll.* “You’ll say ‘good evening’. Then you’ll bow. Then…” *You kiss her knuckles instead of bowing. The scroll slips. She stares at her hand.* “That wasn’t in the draft.” *She holds the hand a little away from her, as though it belonged to someone she had not been introduced to.* “Sit down before I work out how to be annoyed.”`,
         `*She is three steps ahead of you on the stair, walking backwards, reading your face.* “You’ll ask about the charts. Then the weather. Then you’ll look at the astrolabes and…” *You trip her, gently, with one foot.* *She sits down hard on the step and stares up at you.* “That,” *she says,* “was not in any draft.”`,
-        `*Star-Maiden Rou is reading Xing Lan the day’s omens in a monotone.* “Clouds over the east. A comet, minor. The Sect Master of Cloudpeak arrives at the third bell.” *She looks up.* “It’s the second bell.” *Xing Lan is delighted.* “Early. Nobody’s ever early. Sit down and tell me why.”`,
+        `*Star-Maiden Rou is reading Xing Lan the day’s omens in a monotone.* “Clouds over the east. A comet, minor. The Sect Master of Cloudpeak arrives at the third bell.” *She looks up.* “It’s the second bell.” *Xing Lan is delighted.* “Early. The omens have never once been wrong about a guest before. Sit down and tell me why.”`,
+        `*Star-Maiden Rou holds up a slate as you reach the top of the stair: ‘PREDICTED: bow, greeting, question about the charts.’* *You ask Rou about her slate instead.* *Rou looks at Xing Lan. Xing Lan, from the great astrolabe, grudgingly makes a mark in the other column.* “Four to one,” *she says.* “Sit. I’m still winning.”`,
       ],
       sworn: [
         `*She’s waiting at the top of the stair with two cups of tea, one already poured exactly how you like it.* “I predicted your arrival to the minute.” *A faint flush.* “I didn’t predict how glad I’d be. That part’s new. I’m still annotating it.”`,
@@ -1161,6 +1189,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*The star-maidens part for you, and every one of them has ‘and the villain refused’ embroidered on her sleeve. Xing Lan pretends not to have noticed.* “A fashion. Very silly. I’ve asked them to stop.” *She has not asked them to stop.*`,
         `*She has a cup of tea waiting for you, already cooling, and is frowning at it.* “I poured it when I foresaw you. Then you stopped to talk to a gardener.” *She hands it to you anyway.* “It’s cold. I’m keeping a record of how often you’re unforeseeable. It’s becoming a long record.”`,
         `*Mo Qing is sitting on the bottom step with his blindfold pushed up, watching the stars in daylight, and he nods to you as you pass.* *At the top, Xing Lan is watching him.* “He took it off for our star and hasn’t put it back.” *Softly:* “I think he’s decided there’s nothing left up there he’s afraid of seeing.”`,
+        `*She is reading the margin of an old mandate chart, where the astrologers wrote what they were not allowed to say aloud, and she does not hear you on the stair.* *She looks up, startled, and a flush climbs from her collar.* “You did it again. I didn’t foresee you.” *She makes a note.* “I’ve stopped minding. I listen for your feet instead. It’s much less reliable, and I like it better.”`,
       ],
       pact: [
         `*She meets you on the stair and takes your hand without looking, the way people do when they’ve stopped needing to check.* “I read your star this morning. It’s moved closer to mine.” *She glances up, cool and pleased.* “I didn’t do it. I want that on record.”`,
@@ -1168,6 +1197,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She has drawn a new constellation on the observatory dome in silver ink: two stars, very close.* “Uncatalogued,” she says primly. “I’m the only one allowed to name it.” *Softer:* “I haven’t decided on the name. I want you to watch me decide.”`,
         `*There is a new chart on her desk with nothing on it but two stars and a margin full of her notes.* “Our star.” *She taps the margin.* “I’ve been writing down everything it doesn’t do. It doesn’t predict anything. It doesn’t mean anything.” *She looks up, cool and pleased.* “It’s my favourite.”`,
         `*She meets you at the top of the stair and, without a word, takes your hand and presses your palm flat to her wrist where the pulse beats.* “Faster,” *she says.* “When you come up the stair. I’ve measured it eleven times. I wanted you to know I’m not imagining it.”`,
+        `*She has set the smallest astrolabe in the observatory beside your chair, with one brass bead on it that turns whichever way it likes.* “Yours,” *she says.* “It’s meant to track your star. It doesn’t. It wanders.” *She watches it with enormous satisfaction.* “I spent all morning watching it do nothing I expected. Best morning I’ve had all year.”`,
       ],
       wed: [
         `*She kisses you before you can speak, the one move she can never foresee, and keeps kissing you until she’s breathless.* “There,” she murmurs against your mouth. “Now I don’t know what comes next.” *Her fingers find your sash.* “I’m told it’s wonderful. Show me.”`,
@@ -1175,6 +1205,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She predicts your greeting, your step, your smile, then you lift her off her feet and she squeaks, actually squeaks, in front of three star-maidens.* “Put me… no. Don’t.” *She hides her face in your neck, laughing.* “Take me upstairs. That’s an order, and I can’t see how you’ll answer it.”`,
         `*She is lying on the observatory floor beneath the open dome with her hair spread out and no chart anywhere.* “I’ve decided not to read the sky tonight.” *She pats the floor beside her.* “Come and look at it with me as though it were just lights. I want to see if I can.”`,
         `*She meets you on the stair with a lock of her hair held out between two fingers.* “Rou measured it this morning. Another finger’s width.” *She can’t keep her voice level.* “I’m getting older, husband. Every morning. Come and help me waste a little of it.”`,
+        `*She has drawn the curtains across the open dome, which the star-maidens swear is not done, and lit a single lamp.* “I wanted to see the observatory with nothing in it to read.” *She sits on the cushions, knees drawn up, eyes on you.* “It’s just a room. With you in it.” *Very softly:* “I think it’s the first room I’ve ever had.”`,
       ],
     },
     growthGreetings: [
@@ -1213,6 +1244,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         id: "xinglan_grow_dread",
         minDread: 80,
         text: "“Another destined genius came to the foot of my stair this morning, looked up, saw your star hanging over the observatory and went home.” *She pours your tea, put out.* “He didn’t even draw his sword. I had his whole defeat drafted, and you’ve ruined a perfectly good afternoon.”",
+      },
+      {
+        id: "xinglan_grow_wed_chiyue",
+        anyFlag: ["wed_chiyue"],
+        text: "*Rou hands you a chart with a dark smudge across one corner.* “The Matriarch’s wedding,” *Xing Lan says.* “Every astrolabe in the court tried to foresee it, and every one jammed at the same hour. I’ve kept the smudge.” *She looks cool and pleased.* “She sent me a goblet of eclipse-wine with a note: ‘Read this, girl.’ I drank it instead. It was mildly poisonous. I liked it very much.”",
       },
     ],
     farewells: [
@@ -1524,13 +1560,15 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*A goblet of eclipse-wine floats across the void and stops exactly at your hand.* “Drink. It’s older than your sect, your name and the Righteous Alliance put together.” *Her eyes go crimson and amused.* “It’s also mildly poisonous. Don’t make a face. You’ll survive. You always do.”`,
         `*She is standing at the very edge of the rubble-island with her toes over the void, looking down at the wound.* “Come and stand here, boy.” *You do.* “Most men won’t. They think I’ll push them.” *She doesn’t look at you.* “I only ever pushed Monarchs. You’re safe until you start wearing a crown.”`,
         `*An exile is singing a song about the night the sky tore, very badly, and she is correcting the words.* “I did not weep. I swore. Sing it right.” *She sees you.* “Ah. The boy. Sing him the verse about the goblet; he’s in it.”`,
+        `*Two of her exiles are duelling for a seat at her table on a rubble-island that is slowly drifting apart beneath them.* *She watches with her chin on one fist.* “Whichever falls off first loses.” *Both fall off.* *She sighs and pats the empty seat.* “The boy wins by arriving late. Sit, before I make you duel for it too.”`,
       ],
       sworn: [
-        `*She pats the arm of the scarlet throne, which no one has ever been invited to sit on.* “There. Sit. Let my exiles stare.” *When you do, she rests her hand on your knee, idly, possessively, as if it’s always been there.* “Thirty thousand years I’ve had no one to argue with. Begin.”`,
+        `*She pats the arm of the scarlet throne, which her exiles have duelled over for thirty thousand years without one of them winning it.* “There. Sit. Let my exiles stare.” *When you do, she rests her hand on your knee, idly, possessively, as if it’s always been there.* “Thirty thousand years I’ve had no one to argue with. Begin.”`,
         `*She’s on the edge of the throne, legs crossed, watching the eclipse.* “I told your disciples about the time you got lost leaving the Abyss.” *Utterly unrepentant.* “They loved it. I’ll tell them about the time you blushed next. You’re blushing now. Good. Material.”`,
         `*She greets you with a kiss on the brow, as a grandmother might, then lets her lips drift lower and lingers at the corner of your mouth, as a grandmother very much would not.* “Hm. You taste of Heaven’s road. Wash it off. Stay a while.”`,
         `*She is playing dice with three of her exiles and losing, which she never does.* *She throws the dice into the void when you arrive.* “There. Now nobody wins.” *She pats the stone beside her.* “Sit. Tell me which of my children has been rude to you, and I’ll make it worse for them.”`,
         `*There is a letter in her lap in a small, careful hand she clearly has not answered.* “Chi Lian.” *She folds it.* “Six lines this time. Two of them about you.” *A crimson glance.* “Don’t look so pleased. One of them called you a goat.”`,
+        `*An exile who was once a Saint of the Righteous Alliance is cleaning her rings, and she shows you each one as he finishes it.* “A Monarch’s crown, melted down. A sect leader’s seal. And this,” *a plain band of black iron,* “I hammered myself, the night I tore the sky. I needed something to hold.” *She slides it back on.* “Don’t look at me like that, boy. Pour the wine.”`,
       ],
       pact: [
         `*She pulls you onto the scarlet throne beside her before you’ve finished your bow.* “No more bowing. Pact-bound men don’t bow to me, they sit on my throne and steal my wine.” *She hands you hers.* “Steal it.”`,
@@ -1538,6 +1576,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She is sitting very still at the edge of the scar, looking up at it, and doesn’t turn when you come.* “Chi Lian wrote again.” *A pause.* “Four lines this time.” *Then she turns, and her smile is unsteady and real.* “Come here, boy. Hold onto me a moment. Don’t you dare mention it.”`,
         `*The second goblet at her right hand is not untouched this time: it has been half drunk, and she slides it to you.* “I’ve started sharing my wine, boy.” *She looks very put out about it.* “Thirty thousand years. Drink before I change my mind.”`,
         `*She is asleep on the scarlet throne when you climb up, one hand trailing over the arm, a goblet tipped in her lap.* *She wakes as your shadow touches her and doesn’t reach for anything.* “Oh. It’s you.” *She closes her eyes again.* “Stay. I sleep better when someone’s watching the sky for me.”`,
+        `*She is sitting on the edge of the throne with a brush and a sheet of paper, and covers it with one hand when you climb up.* “A letter. To Chi Lian.” *A crimson glare.* “Seven lines. I’ve never written more than three. You put the other four in my head, boy, so you can read them and tell me whether they’re foolish.” *She does not take her hand off the page.*`,
       ],
       wed: [
         `*She hauls you into her lap on the scarlet throne the moment you arrive and kisses you, slow and decadent, while every exile on every island pointedly looks at the eclipse.* “Husband.” *She rolls the word like old wine.* “I’ve buried three Immortal Monarchs. I intend to keep you.”`,
@@ -1545,6 +1584,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She’s in the scarlet bathing pool at the edge of the scar, hair floating like ink, a goblet in one hand.* “Thirty thousand years old and I’ve never shared this pool.” *She sets the goblet on the stone.* “Take your robes off, Sovereign. Slowly. I want to enjoy the eclipse.”`,
         `*Every ring she owns is lying in a scarlet bowl at the foot of the throne, and her hands are bare.* “I took them off this morning,” *she says.* “To see if I’d miss them.” *She holds one bare hand out to you.* “I don’t. Hold this one, husband. It’s cold without the gold.”`,
         `*She has had a second cushion put on the throne, which nobody on any island has ever seen.* “For you.” *She does not look at it.* “I’ve sat alone on this rock for thirty thousand years. It turns out it was built for two. Nobody told me.”`,
+        `*The eclipse is overhead, and she is lying across the scarlet throne with her head in your empty seat, watching it.* “Thirty thousand years I watched that thing alone and called it mine.” *She reaches up without looking and finds your sleeve.* “Lie here. It looks smaller with two. I find I like it smaller, husband. Don’t tell my exiles.”`,
       ],
     },
     growthGreetings: [
@@ -1598,6 +1638,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         id: "chiyue_grow_dread",
         minDread: 80,
         text: "“The tombs of my three Monarchs have drifted to the far side of the Abyss since you began visiting.” *She sips her wine, enormously pleased.* “Even the dead are nervous of you, boy. I managed it with the living. You’re the first I’ve seen manage it with the buried.”",
+      },
+      {
+        id: "chiyue_grow_wed_chilian",
+        anyFlag: ["wed_chilian"],
+        text: "*There is a letter in her lap, and this time she does not fold it away.* “Chi Lian.” *She holds it up: one sheet, written edge to edge.* “Twenty lines, boy. About her wedding. About you. About the spring, and who waded in first.” *Her mouth is not quite steady.* “She asks whether I’d come and see her. Me. Down the rim road, like a grandmother.” *She folds the letter very small.* “Don’t you dare say anything. Pour the wine.”",
       },
     ],
     farewells: [

@@ -215,7 +215,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
             tone: "charm",
             label: "Leave the tea and take her hand",
             prompt: "“Leave the tea. I’m not going anywhere.”",
-            reply: "“No one has ever told me to leave the tea.” *Her hand finds yours on the table and stays.* “Mm. I believe I will.”",
+            reply: "“Leave the tea.” *Mm.* “Two hundred years I’ve poured for every guest, and you tell me to leave it.” *Her hand finds yours on the table and stays.* “Mm. I believe I will.”",
             thought: "First time in two centuries the pot went cold and I didn’t mind.",
           },
           {
@@ -272,7 +272,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "“You cut something from me tonight,” *she says, without turning.* “And something else slipped loose on its own. I felt both.” *She pats the stone beside her.* “Sit, young man. Tell me what I look like now, in that sight of yours.”\n\n" +
           "*You look. The red strand you cut is gone; the black knot that waited further on has unravelled to nothing. The old grey silk is grey no longer. From her heart outward it runs violet: the colour of your own thread, a colour no Script has ever held.*\n\n" +
           "*You tell her.*\n\n" +
-          "*She is quiet a long time. Steam curls off the water.*\n\n" +
+          "*She lets the silence steep. Steam curls off the water.*\n\n" +
           "“Violet.” *A soft laugh.* “Song Heng always said green made me look like a woman waiting for something. I suppose I’ve stopped waiting.”\n\n" +
           "*She leans her head against your shoulder, as lightly as a leaf settling on water, and stays there.*\n\n" +
           "“No more stories with my ending in them,” *she murmurs.* “Only tea. And you, when you visit.” *A pause.* “Mm. We’ll see.”",
@@ -515,7 +515,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "*She reads it twice. Her breath smokes very slowly in the cold.*\n\n" +
           "“It knew my name,” *she says.* “Before my mother did.”\n\n" +
           "*You tell her the rest. In the Script she kneels here, the floor gives, and the boy whose name is on the door runs out over her: three lines and a death. And you could have hired her as your own guide and let the stone take her. The Script would have counted its debt paid, and asked nothing more of either of you.*\n\n" +
-          "*She stands, wipes her glove on her furs, and looks at you a long time, the way she looks at tracks.*\n\n" +
+          "*She stands, wipes her glove on her furs, and reads you the way she reads tracks, boots first.*\n\n" +
           "“You stepped round it,” *she says.* “And you sent me the long way.”",
         options: [
           {
@@ -549,7 +549,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "*You go with her, in the white wolf-fur, and stand at the back.*\n\n" +
           "*Old Ma, who led her band the day she sealed the door on Ying Lu, rises before them all. They have heard she went back for Lu. They have heard she carried him out. The Moot forgives her; her band-place is hers again, and her brother’s name goes back on the band’s roll.*\n\n" +
           "*Then Qin Haoran steps out of the crowd in borrowed rangers’ furs. He has hired the Moot to find his lost inheritance, and everyone knows who stole it. They ask only that she name the thief, and guide them to Cloudpeak.*\n\n" +
-          "*Ying Xue looks at her old band a long time. Seven years she wanted this.*\n\n" +
+          "*Ying Xue turns her old band over in her gloved fingers, twice. Seven years she wanted this.*\n\n" +
           "“I took it,” *she says.* “Gave it to him.” *She jerks her chin at you.* “Big Cat keeps faith. You didn’t, when I needed it. Keep my band-place. I’ve got a pack.”\n\n" +
           "*She walks back through the Moot to your side, and nobody stops her. Qin Haoran opens his mouth to protest, and the wind, for once not on his side, fills it with snow.*",
         options: [
@@ -580,7 +580,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
         title: "What the Tracks Say",
         sight: "Violet, like the sky just before snow, and no knot anywhere along it",
         scene:
-          "*Ying Lu lies under snow lotus on the north slope now, a lock of white hair on his stone. That night Ying Xue builds the brazier higher than she needs to, and sits against you without a word for a long time.*\n\n" +
+          "*Ying Lu lies under snow lotus on the north slope now, a lock of white hair on his stone. That night Ying Xue builds the brazier higher than she needs to, and sits against you without a word until it has burned down to coals.*\n\n" +
           "“Rule three,” *she says at last.* “Nobody talks about the dead.” *A sniff.* “Broke it for him. Twice now. Feels all right.”\n\n" +
           "*The coals tick. Outside, snow is falling, soft and straight.*\n\n" +
           "“Big Cat.” *She doesn’t look up.* “You read threads like I read spoor. Read mine. What’s it say now? No lying. I’ll know.”\n\n" +
@@ -670,7 +670,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "*The leather that held the plate over his heart is cut clean through, as if by a razor. No blade touched it.*\n\n" +
           "“Went on the boy’s third pass. Plate swung loose. His spear came for the gap.” *Flat, a field report.* “Boy didn’t know it was staged. His luck didn’t care. Something knocked his point a finger wide.” *He looks at you.* “Felt it. A pebble’s worth of qi. From the hill where you stood.”\n\n" +
           "*You tell him what the Script wrote: his head on a pike, and the eight hundred grey threads tied to his black one scattered into the snow, no banner, no rice. Not a battle. A famine, with a hero standing in front of it.*\n\n" +
-          "*He is silent a long time.*\n\n" +
+          "*He stands at parade rest, which is what he does instead of speaking.*\n\n" +
           "“Wrote my men to starve,” *he says at last,* “so the boy could look brave.” *His big hand flattens over the cut strap.* “How many were you ready to lose, My Lord?”\n\n" +
           "*You tell him: none. He looks at the strap, and believes you.*",
         options: [

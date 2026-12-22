@@ -87,7 +87,7 @@ export const CH03: MainStoryChapterDef = {
       id: "ch3_b3",
       title: "A Knife in the Lantern Light",
       narrator:
-        "The assassin comes on the first night of the lantern festival, exactly when the Script promised your death. Hua Qian of the Blood-Lotus slips through your window with a knife that has never missed, and finds the lamp lit, two cups poured, and you reading her contract. “You were meant to be asleep.” “I rarely am.” You tap the seal. “Your client pays in jade seals from above the clouds. He doesn't expect you to come back.” Her thread is crimson and black at once; she is carrying your Correction like a parcel, and her own death is folded inside it. The knife stays very still.",
+        "The assassin comes on the first night of the lantern festival, exactly when the Script promised your death. Hua Qian of the Blood-Lotus slips through your window with a knife that has never missed, and finds the lamp lit, two cups poured, and you reading her contract. “You were meant to be asleep.” “I rarely am.” You tap the seal. “Your client pays in jade seals from above the clouds. He doesn't expect you to come back.” Her thread is crimson and black at once; she is carrying your Correction like a parcel, and her own death is folded inside it. Her knife hand has not moved since you spoke.",
       objectiveLabel: "Open 15 acupoints",
       objectiveType: "acupoints",
       target: 15,
@@ -132,17 +132,17 @@ export const CH03: MainStoryChapterDef = {
       id: "ch3_talisman",
       title: "Paper Charms for Lantern Night",
       narrator:
-        "On the festival's last night the whole Gorge hangs paper charms from the lanterns: love knots, safe roads, a good harvest. The Script will read every one, and where Chu Tianming walks, his peach-blossom luck will quietly rewrite them all to point at him. A talisman is a small fate, written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. Heaven writes in gold for the chosen. You have been reading its hand for ten thousand years; you can write a few lines of your own. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
+        "On the festival's last night the whole Gorge hangs paper charms from the lanterns: love knots, safe roads, a good harvest. The Script will read every one, and where Chu Tianming walks, his peach-blossom luck will quietly rewrite them all to point at him. A talisman is a small fate, written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. Heaven writes in gold for the chosen, and you know that hand the way a duellist knows an old rival's footwork: the hook it leaves on every fate, the flourish it saves for heroes. You can write a few lines back. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
       variants: [
         {
           flag: "hua_qian_spared",
           narrator:
-            "On the festival's last night the whole Gorge hangs paper charms from the lanterns: love knots, safe roads, a good harvest. Where Chu Tianming walks, his peach-blossom luck will quietly rewrite them all to point at him. Hua Qian is back, without a knife, holding the lamp for you and pretending she came for the festival. A talisman, you tell her, is a small fate written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. “And mine?” she asks. Heaven writes in gold for the chosen. You have been reading its hand for ten thousand years; you can write a few lines of your own. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
+            "On the festival's last night the whole Gorge hangs paper charms from the lanterns: love knots, safe roads, a good harvest. Where Chu Tianming walks, his peach-blossom luck will quietly rewrite them all to point at him. Hua Qian is back, without a knife, holding the lamp for you and pretending she came for the festival. A talisman, you tell her, is a small fate written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. “And mine?” she asks. “Yours was written in a hurry,” you say, “by a clerk who never expected you to read it.” She tilts the lamp to see your face, the way she studies a lock she cannot place. Heaven writes in gold for the chosen, and you know its hand like an old rival's signature. You can write a few lines back. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
         },
         {
           flag: "hua_qian_turned",
           narrator:
-            "On the festival's last night the whole Gorge hangs paper charms from the lanterns, and one of them, by Hua Qian's hand, is a funeral charm for you. She thinks it is the funniest thing she has ever done. Where Chu Tianming walks, his peach-blossom luck will quietly rewrite every love knot to point at him. A talisman is a small fate written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. Heaven writes in gold for the chosen. You have been reading its hand for ten thousand years; you can write a few lines of your own. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
+            "On the festival's last night the whole Gorge hangs paper charms from the lanterns, and one of them, by Hua Qian's hand, is a funeral charm for you. She thinks it is the funniest thing she has ever done. Where Chu Tianming walks, his peach-blossom luck will quietly rewrite every love knot to point at him. A talisman is a small fate written by a mortal hand: a sentence pressed into paper with Qi that says this blade will not break, this fire will not spread. Heaven writes in gold for the chosen. You know that hand like an old enemy's signature, every hook of it; you can write a few lines back. Grind the ink in the old workshop, and write a ward that lets a heart choose for itself.",
         },
       ],
       objectiveLabel: "Scribe a talisman",
@@ -179,12 +179,12 @@ export const CH03: MainStoryChapterDef = {
       id: "ch3_b5",
       title: "Peach Blossoms in the Wrong Season",
       narrator:
-        "Chu Tianming arrives exactly on schedule, sword drawn, to rescue the demoness and the songstress from the villain of Cloudpeak. But Chi Lian is laughing in your pavilion, Ming Yue is playing for your court and not for him, and the peach-blossom luck he has always worn like perfume finds no one to cling to. It rebounds. Every charm he casts tangles in his own thread until he stands alone in the steam, very handsome and very confused. The women the Script wrote for him have chosen their own story. His luck hangs loose in the steam, a charm that has never once asked a woman what she wanted.",
+        "Chu Tianming arrives exactly on schedule, sword drawn, to rescue the demoness and the songstress from the villain of Cloudpeak. But Chi Lian is laughing in your pavilion, Ming Yue is playing for your court and not for him, and the peach-blossom luck he has always worn like perfume finds no one to cling to. It rebounds. Every charm he casts tangles in his own thread until he stands alone in the steam, very handsome and very confused. The women the Script wrote for him have chosen their own story. His luck drifts loose around him like a shed sash, a charm that has never once asked a woman what she wanted.",
       variants: [
         {
           flag: "hua_qian_turned",
           narrator:
-            "Chu Tianming arrives exactly on schedule, sword drawn, to rescue the demoness and the songstress from the villain of Cloudpeak, who is reliably reported dead and is pouring wine. Chi Lian is laughing in your pavilion, Ming Yue is playing for your court and not for him, and the peach-blossom luck he has always worn like perfume finds no one to cling to. It rebounds. Every charm he casts tangles in his own thread until he stands alone in the steam, very handsome and very confused. The women the Script wrote for him have chosen their own story. His luck hangs loose in the steam, a charm that has never once asked a woman what she wanted.",
+            "Chu Tianming arrives exactly on schedule, sword drawn, to rescue the demoness and the songstress from the villain of Cloudpeak, who is reliably reported dead and is pouring wine. Chi Lian is laughing in your pavilion, Ming Yue is playing for your court and not for him, and the peach-blossom luck he has always worn like perfume finds no one to cling to. It rebounds. Every charm he casts tangles in his own thread until he stands alone in the steam, very handsome and very confused. The women the Script wrote for him have chosen their own story. His luck drifts loose around him like a shed sash, a charm that has never once asked a woman what she wanted.",
         },
       ],
       objectiveLabel: "Share 3 bond scenes with your companions",
@@ -225,7 +225,7 @@ export const CH03: MainStoryChapterDef = {
           influence: 14,
           setFlag: "chu_tianming_exploited",
           outcomeText:
-            "You ‘forgive’ him over wine and point his wandering feet at the sects that mocked Cloudpeak. A destined hero always stumbles onto lost treasure, and the treasures those sects hoard were carried off your burning mountain ten thousand years ago. Now, one a month, they stumble home.",
+            "You ‘forgive’ him over wine and point his wandering feet at the sects that mocked Cloudpeak. A destined hero always stumbles onto lost treasure, and the treasures those sects hoard were carried down from your burning mountain while it still smoked. Now, one a month, they stumble home.",
         },
       ],
     },

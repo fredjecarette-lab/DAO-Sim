@@ -180,7 +180,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Your hearts belong to me. Not to each other.”",
             outcome:
-              "Qingxue goes very still, then climbs down without a word. Wan'er laughs too brightly and finishes the wine alone. They are rivals again by breakfast, sharper than ever, and Wan'er still watches the ninth form.",
+              "Frost blooms on the roof tiles under Qingxue's hand; she climbs down without a word. Wan'er laughs too brightly and finishes the wine alone. They are rivals again by breakfast, sharper than ever, and Wan'er still watches the ninth form.",
             aAff: -2,
             bAff: -2,
             demon: 2,
@@ -243,7 +243,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Tempering, the Hard Way",
         hook: "Han Feng has decided that the only way to keep the boy alive is to break him first: three nights of training under the Cloudpeak waterfall, in snowmelt.",
         scene:
-          "*Steam rises off Lu Chen's shoulders under the freezing fall; Han Feng sits on a rock above with his gourd, calling strikes like a drill sergeant.* “Again! The prince's champion won't wait for you to finish your speech!” *Lu Chen staggers, falls, and comes up spitting water and quoting his late master.* *On the third night Han Feng throws a rock, then a real strike, and Lu Chen's practice sword slides past the old man's guard and draws a thin line of blood across his knuckle.* *The waterfall roars. Han Feng stares at his hand for a long moment.* “...Heh. At Black Reed Pass, that'd have bought us a day.”",
+          "*Steam rises off Lu Chen's shoulders under the freezing fall; Han Feng sits on a rock above with his gourd, calling strikes like a drill sergeant.* “Again! The prince's champion won't wait for you to finish your speech!” *Lu Chen staggers, falls, and comes up spitting water and quoting his late master.* *On the third night Han Feng throws a rock, then a real strike, and Lu Chen's practice sword slides past the old man's guard and draws a thin line of blood across his knuckle.* *The waterfall roars. Han Feng holds his bleeding knuckle up to the light like a coin he suspects is forged.* “...Heh. At Black Reed Pass, that'd have bought us a day.”",
         restHours: 12,
         choices: [
           {
@@ -343,7 +343,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Pour the fourth cup on the earth. For thirty-one.",
             outcome:
-              "Han Feng watches the wine sink into the ground and does not speak for a long time. Then he puts the sabre into Lu Chen's hands, closes the boy's fingers around the hilt himself, and says the thirty-one names aloud, one by one, so that someone young will remember them.",
+              "Han Feng watches the wine sink into the ground and taps the empty gourd twice against his knee. Then he puts the sabre into Lu Chen's hands, closes the boy's fingers around the hilt himself, and says the thirty-one names aloud, one by one, so that someone young will remember them.",
             aAff: 3,
             bAff: 5,
             bTrust: 3,
@@ -393,7 +393,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Then test her. Spring, mist and gate.”",
             outcome:
-              "Yun Xi considers you for a long moment, then inclines her head. “Three trials. If she passes, I shall take my holiday, and if she fails, she braids no one's hair but her own.” Lin Yue is already on her feet.",
+              "Yun Xi lets her broom rest against the balustrade, considers you, then inclines her head. “Three trials. If she passes, I shall take my holiday, and if she fails, she braids no one's hair but her own.” Lin Yue is already on her feet.",
             aAff: 2,
             bAff: 3,
           },
@@ -785,7 +785,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Unpriced",
         hook: "The examination is over. Qingcheng has a verdict and a gift; Su Tang has a question she has been too frightened to ask.",
         scene:
-          "*Qingcheng opens her phoenix ledger to a fresh page and writes in her flawless court hand: ‘Su Tang, senior broker.’* “You may now set your own prices. Including mine.” *Su Tang stares at the page.* “Lady Gu. What's the one thing you never sold? Everyone's got one. Lin Yue's mine.” *Qingcheng's brush pauses. She looks at you for a long moment and does not answer, which is an answer.* “Lesson two,” *she says at last, softly.* “When you find your one thing, guard it with every other secret you own.”",
+          "*Qingcheng opens her phoenix ledger to a fresh page and writes in her flawless court hand: ‘Su Tang, senior broker.’* “You may now set your own prices. Including mine.” *Su Tang stares at the page.* “Lady Gu. What's the one thing you never sold? Everyone's got one. Lin Yue's mine.” *Qingcheng's brush pauses. She looks at you over the ledger and does not answer, which is an answer.* “Lesson two,” *she says at last, softly.* “When you find your one thing, guard it with every other secret you own.”",
         restHours: 24,
         choices: [
           {
@@ -1045,7 +1045,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "The Same Letter Twice",
         hook: "Fang Yi is back in a fine new robe, and the Script has lent his heavenly eye its gold again. He has visited both women in secret with the same offer: help him ruin the other, and he will share the windfall.",
         scene:
-          "*Zhao Linyu lays his letter on the table. A heartbeat later Feng Zhi lays down hers.* *They are identical to the brushstroke, except for the name at the top.* *The two women look at each other across the table for a long moment.* “He paid me the same compliment,” Linyu says. “About my eyes.” “About Our eyes,” Feng Zhi agrees, icily. “He has... a template.” *For the first time since you have known them they are on the same side of something, and both look faintly sick about it.*",
+          "*Zhao Linyu lays his letter on the table. A heartbeat later Feng Zhi lays down hers.* *They are identical to the brushstroke, except for the name at the top.* *The two women look at each other across the table, and neither reaches for her cup.* “He paid me the same compliment,” Linyu says. “About my eyes.” “About Our eyes,” Feng Zhi agrees, icily. “He has... a template.” *For the first time since you have known them they are on the same side of something, and both look faintly sick about it.*",
         restHours: 20,
         choices: [
           {
@@ -1113,7 +1113,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Harvest his luck as it snaps free.",
             outcome:
-              "When Fang Yi's fortune breaks, it breaks like a dam, and you are standing downstream. Gold light pours through the customs house; the two queens feel it on their skin and turn to look at you, and neither of them looks away for a long time.",
+              "When Fang Yi's fortune breaks, it breaks like a dam, and you are standing downstream. Gold light pours through the customs house; the two queens feel it on their skin and turn to look at you, and neither of them looks away until the light has gone.",
             aAff: 4,
             bAff: 4,
             demon: 3,
@@ -1530,7 +1530,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Because a dying boy is a patient first.”",
             outcome:
-              "Shen Lian looks at you for a long moment, then snatches the letter from Gu Wen's hand. “Hm,” she says, in a cruel imitation of him. “Fever, nineteen days. Pack your needles, you old fool.”",
+              "Shen Lian taps one fingernail on the cauldron's rim, looking at you, then snatches the letter from Gu Wen's hand. “Hm,” she says, in a cruel imitation of him. “Fever, nineteen days. Pack your needles, you old fool.”",
             aAff: 4,
             bAff: 1,
             righteous: 3,
@@ -1555,7 +1555,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Price of a Formula",
-        hook: "At the Sanctuary, Mu Qingyang lies in a sickroom ringed with Alliance guards, the cauldron humming beside his bed. Shen Lian looks at the cauldron for a long time before she looks at the boy.",
+        hook: "At the Sanctuary, Mu Qingyang lies in a sickroom ringed with Alliance guards, the cauldron humming beside his bed. Shen Lian looks at the cauldron, her master's cauldron, before she can make herself look at the boy.",
         scene:
           "*The Nine-Phoenix Cauldron sits on a lacquered stand, its bronze phoenixes worn smooth by her master's hands.* *Shen Lian lays her palm on it, and it rings softly, like a bell recognising a voice.* *The young man on the bed is feverish and defiant even now.* “The heavens sent it to me. I won't give it back.” “The heavens,” Shen Lian says, “are a landslide and a pack of thieving elders.” *Gu Wen takes the boy's pulse without being asked, the way he always does.* “Qingyang. She is the only person alive who can save you. Mind your tongue.”",
         restHours: 20,
@@ -1739,7 +1739,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Burn it. Neither of you fights with stolen art.”",
             outcome:
-              "Qin Shuang throws it into the brazier herself, with a shout. Ruoxi watches it burn and says nothing for a long time. Then: “That was correct.” From her, it is a eulogy and a compliment at once.",
+              "Qin Shuang throws it into the brazier herself, with a shout. Ruoxi watches it burn down to the last curl of ash. Then: “That was correct.” From her, it is a eulogy and a compliment at once.",
             aAff: 3,
             bAff: 4,
           },
@@ -1801,7 +1801,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "The Score Kept",
         hook: "Whatever the arena said, the two of them have spent the evening in the infirmary on neighbouring cots, comparing bruises. They have sent for you to settle the official tally.",
         scene:
-          "*Qin Shuang has her battered notebook open on her knees and a pencil behind her ear.* “Fifteen. Seven, seven, and... that one. Write it down, judge.” *Ruoxi, on the next cot, a bandage over one eye, is silent for a long moment.* “Write: ‘Qin Shuang. Best opponent.’” *The pencil falls out of Qin Shuang's hand.* “...That's a compliment.” “It is a fact. Compliments are for people I dislike.” *Qin Shuang goes red to the ears and silent, which is the rarest thing on Cloudpeak.*",
+          "*Qin Shuang has her battered notebook open on her knees and a pencil behind her ear.* “Fifteen. Seven, seven, and... that one. Write it down, judge.” *Ruoxi, on the next cot, a bandage over one eye, turns her head on the pillow to look at her with the other.* “Write: ‘Qin Shuang. Best opponent.’” *The pencil falls out of Qin Shuang's hand.* “...That's a compliment.” “It is a fact. Compliments are for people I dislike.” *Qin Shuang goes red to the ears and silent, which is the rarest thing on Cloudpeak.*",
         restHours: 20,
         choices: [
           {
@@ -1970,7 +1970,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Iron Gate Wine",
         hook: "Yan Feiyan has opened a wine jar he says he has been saving since the Iron Gate. He has asked Bai Zhan, and you, to the brazier in the legion's camp.",
         scene:
-          "*Night, the Iron Legion's camp below Cloudpeak, a single brazier and a jar of wine older than Bai Ke would be.* *The marshal pours three cups and counts them twice.* “I don't ask forgiveness, Bai Zhan. I put the sick at the bottom of the list. I'd do it again to save eight hundred.” *Bai Zhan turns his cup in his scarred fingers.* “I know. Bai Ke knew. He put himself there.” *A long silence, full of woodsmoke.* “Road's long, Marshal. Doesn't mean we walk it as friends.” *He hasn't drunk yet; he is waiting, you realise, to hear what you'll say.*",
+          "*Night, the Iron Legion's camp below Cloudpeak, a single brazier and a jar of wine older than Bai Ke would be.* *The marshal pours three cups and counts them twice.* “I don't ask forgiveness, Bai Zhan. I put the sick at the bottom of the list. I'd do it again to save eight hundred.” *Bai Zhan turns his cup in his scarred fingers.* “I know. Bai Ke knew. He put himself there.” *The fire pops. Neither man looks up from it.* “Road's long, Marshal. Doesn't mean we walk it as friends.” *He hasn't drunk yet; he is waiting, you realise, to hear what you'll say.*",
         restHours: 24,
         req: { minAffection: 65 },
         choices: [

@@ -188,7 +188,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 60,
       look: "winter",
       title: "The First Winter",
-      text: "Snow lies thick on the ruined watchtower where you stop to rest, and Shen Lian is quiet for a long time. “My first winter in exile, a little girl in a border village coughed herself to death. Mei, she was called. Six.” Her breath smokes. “I knew a formula that might have saved her. Gu Wen had the pill. I was too proud to write to him.” She pulls your cloak around you both. “I teach how to tell the dying. I learned it from her mother's face.”",
+      text: "Snow lies thick on the ruined watchtower where you stop to rest, and Shen Lian takes your wrist for the warmth and forgets to count your pulse. “My first winter in exile, a little girl in a border village coughed herself to death. Mei, she was called. Six.” Her breath smokes. “I knew a formula that might have saved her. Gu Wen had the pill. I was too proud to write to him.” She pulls your cloak around you both. “I teach how to tell the dying. I learned it from her mother's face.”",
       choices: [
         { label: "Hold her; let the silence speak", tone: "right", r: 3, qi: 24, affection: 3, trust: 5, msg: "She leaned into you and made not a single joke until the snow stopped falling." },
         { label: "“That pride is mine to carry”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "A soft laugh. “Arrogant child,” she murmured, and laced her cold fingers through yours." },
@@ -237,7 +237,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 60,
       look: "winter",
       title: "The Kitchen Door",
-      text: "Snow on the high ledge, and the far north lost in white. Bai Ruoxi looks that way a long time. “Aunt Hu. The clan cook. She fed me dumplings at the kitchen door whenever I was punished. Which was always.” Her breath smokes. “I left Frostveil without a word to her. Regret one.” She turns to you. “One day I want to go back. Not to the hall. To the kitchen door. With you. Not behind me. Beside.”",
+      text: "Snow on the high ledge, and the far north lost in white. Bai Ruoxi plants her glaive in the snow and looks that way. “Aunt Hu. The clan cook. She fed me dumplings at the kitchen door whenever I was punished. Which was always.” Her breath smokes. “I left Frostveil without a word to her. Regret one.” She turns to you. “One day I want to go back. Not to the hall. To the kitchen door. With you. Not behind me. Beside.”",
       choices: [
         { label: "“Beside you at that door. Promised.”", tone: "right", r: 3, qi: 24, affection: 3, trust: 5, msg: "One nod, as if a treaty had been sealed, and she kept hold of your sleeve all the way down." },
         { label: "“We’ll take the front door”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "Her laugh came short and fierce. “The elders will choke,” she said. “I want to watch.”" },

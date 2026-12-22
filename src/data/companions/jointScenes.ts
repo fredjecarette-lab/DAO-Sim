@@ -230,7 +230,7 @@ export const JOINT_SCENES: JointScene[] = [
     hostLine:
       "I have calculated the storm. It will last until dawn. The ward is soundproof. Yao Ling is… mm. Already there. I would like you there too. That is all. That is… that is all.",
     guestLine:
-      "*Yao Ling, barefoot on the pavilion steps, is catching rain in both hands.* Sunlight! She drew us a storm! Nobody's ever drawn me weather before! Hurry up, I'm getting soaked. On purpose.",
+      "*Yao Ling, barefoot on the pavilion steps, is catching rain in both hands.* Sunlight! She drew us a storm! Weather, for me, out of ink! Hurry up, I'm getting soaked. On purpose.",
     scene:
       "*Summer rain drums on the bamboo and runs in silver ropes off the pavilion eaves, and inside the ward the air is warm and still and smells of green things.* *This time it's Xiu Yin who leads, which surprises all three of you, most of all her: she unpins Yao Ling's damp hair with exact, careful fingers and tells her, without stammering once, precisely what she has wanted to do for a year.* *Yao Ling's leaves, the little sprigs she forgets to hide, burst into flower all along her collarbones, and she laughs and hides her face in your chest.* *Xiu Yin turns to you next and loosens your collar as methodically as she'd unpick a seal, murmuring a correction every time Yao Ling helps, until the corrections become a melody and the melody becomes breath.* *Wet silk peels away, and the scholar lays her flute carefully aside, the first instrument she has ever put down without finishing the piece.* *The rain keeps its schedule perfectly. Nobody inside the ward hears it.*",
     declineText:
@@ -702,7 +702,7 @@ export const JOINT_SCENES: JointScene[] = [
         guestLine:
           "*Yan Ming, startled into silence for once.* She... planned something? For me? Sovereign, I think I'm going to cry. Ha! Don't tell anyone.",
         scene:
-          "*The ash-spring steams under a sky orange with volcano-glow, black sand warm underfoot, and Dugu Xue has brought wine, towels and a very determined expression.* *She makes Yan Ming sit, and won't let her lift a finger, and washes the soot from the smith's calloused hands herself, one finger at a time.* *Yan Ming laughs and then stops laughing, and Dugu Xue kisses her, a straight line with no feints, and then turns to you: “Good guard. Again.”* *The swordswoman leads everything, blunt and hungry, and the smith lets herself be looked after for the first time in years.* *The volcano rumbles somewhere far off, and none of you notices.*",
+          "*The ash-spring steams under a sky orange with volcano-glow, black sand warm underfoot, and Dugu Xue has brought wine, towels and a very determined expression.* *She makes Yan Ming sit, and won't let her lift a finger, and washes the soot from the smith's calloused hands herself, one finger at a time.* *Yan Ming laughs and then stops laughing, and Dugu Xue kisses her, a straight line with no feints, and then turns to you: “Good guard. Again.”* *The swordswoman leads everything, blunt and hungry, and the smith, who looks after everyone, lets herself be looked after.* *The volcano rumbles somewhere far off, and none of you notices.*",
       },
       {
         invitation:
@@ -994,7 +994,7 @@ export const JOINT_SCENES: JointScene[] = [
     hostLine:
       "*The Queen, standing by a small hearth no court has ever seen.* We do not entertain. ...I do. Sit, both of you. That is all.",
     guestLine:
-      "*Bai Ruoxi, unbuckling her sword after a long pause.* Three people. One fire. No spar. ...Fine. Sect Master. Sit by me.",
+      "*Bai Ruoxi, unbuckling her sword one strap at a time.* Three people. One fire. No spar. ...Fine. Sect Master. Sit by me.",
     scene:
       "*The room is small and warm and entirely unlike the ice palace around it: a hearth, three cushions, a kettle, a shelf of very old, very ordinary books.* *Leng Shuang pours the tea herself and drops the royal ‘We’ by the second cup; Ruoxi keeps count of something under her breath and stops by the third.* *They talk of storms over the ice and rematches never fought, and then of nothing, and the silence that follows is not a weapon at all.* *“Kneel…” the Queen begins, out of habit, at no one, and stops, and laughs, a sound like spring breaking on a frozen river, and Ruoxi kisses her before she can take it back.* *The fire burns low and golden, and two women made of frost discover between them, and with you, that they are very warm indeed.*",
     declineText:

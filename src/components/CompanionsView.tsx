@@ -388,7 +388,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const cardInfo = (c: Companion) => {
     const domainOpen = isRealmDomainOpen(c.homeRealmId);
     const arrived = getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
-    const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
+    const recruitSteps = getCompanionRecruitSteps(c, realmStatus, gameState.storyFlags);
     const currentRecruitStep = recruitSteps[gameState.recruitProgress[c.id] ?? 0];
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);
     const bondStage = gameState.companionQuests?.[c.id] ?? 0;
@@ -577,6 +577,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         playerName={gameState.protagonist.name}
         stepIndex={greetCompanion ? gameState.recruitProgress[greetCompanion.id] ?? 0 : 0}
         realmStatus={realmStatus}
+        storyFlags={gameState.storyFlags}
         stones={stones}
         herbs={herbs}
         playerPower={playerPower}

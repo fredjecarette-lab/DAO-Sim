@@ -20,7 +20,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Where His Voice Went",
       text: "Wind tears across an open ledge, and when Yan Feiyan calls back to you it takes half his words. He waits for it to drop. “Used to have a voice, My Lord. Tenor. Fatty Gou said it was wasted on drill.” He touches his throat. “At the Gate I called the ration roll myself. Every dawn, from the wall, into a north wind. Every name, who ate and who didn't.” A pause. “Went on the twelfth morning. Never came back.” He shrugs. “Fair trade. Shouldn't have been a pleasant voice reading that.”",
       choices: [
-        { label: "“They heard every name in it”", tone: "right", r: 2, qi: 24, trust: 5, msg: "He was silent a long time, then rasped that they had, and that he hoped it counted for something." },
+        { label: "“They heard every name in it”", tone: "right", r: 2, qi: 24, trust: 5, msg: "He stood at parade rest a while, then rasped that they had, and that he hoped it counted for something." },
         { label: "“It’ll terrify ministers nicely”", tone: "demon", d: 2, qi: 26, affection: 5, msg: "His laugh came out rough as gravel, and he promised to read the next corrupt minister his charges in person." },
         { label: "Brew him honey and ginger", tone: "neutral", qi: 22, affection: 3, trust: 3, skillXp: { skill: "cooking", amount: 30 }, msg: "It did nothing for the voice, he reported, and drank every drop with his eyes shut." },
       ],
@@ -90,11 +90,11 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "tieshan_the_last_ration",
       minAffection: 90,
       title: "The Last Ration",
-      text: "The stew pot sits cooling on a ledge under the stars, and Tie Shan scrapes the last of it into your bowl, not his. “Grey Ford. Last ration. Feiyan split it with me, fair halves.” He knocks twice on the empty pot. “He fell asleep holding his. I tipped mine into his bowl.” A long pause. “Twenty years he's sworn I ate more. I let him.” He looks at you. “Never told him. Never will. Telling you, so somebody knows. Now there's two of us who'd go hungry for that fool.”",
+      text: "The stew pot sits cooling on a ledge under the stars, and Tie Shan scrapes the last of it into your bowl, not his. “Grey Ford. Last ration. Feiyan split it with me, fair halves.” He knocks twice on the empty pot. “He fell asleep holding his. I tipped mine into his bowl.” He scrapes the empty pot again. “Twenty years he's sworn I ate more. I let him.” He looks at you. “Never told him. Never will. Telling you, so somebody knows. Now there's two of us who'd go hungry for that fool.”",
       choices: [
         { label: "“Kept. And Feiyan eats first”", tone: "right", r: 3, qi: 30, trust: 6, msg: "He nodded once, satisfied; from then on the marshal’s bowl was always filled before yours." },
         { label: "“I claim you both, fools and all”", tone: "demon", d: 2, qi: 30, affection: 6, msg: "He weighed it with total seriousness, knocked twice on your shoulder, and called it a fair claim." },
-        { label: "Ask if Feiyan did the same", tone: "neutral", qi: 26, affection: 4, trust: 4, msg: "He went very still, then said slowly that his own bowl had been fuller that morning than it had any right to be." },
+        { label: "Ask if Feiyan did the same", tone: "neutral", qi: 26, affection: 4, trust: 4, msg: "He set down the pot, then said slowly that his own bowl had been fuller that morning than it had any right to be." },
       ],
     },
   ],
@@ -128,7 +128,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 75,
       look: "winter",
       title: "Year Ninety-One",
-      text: "Snow falls on the ridge, and Yan Luo has brought the iron-bound ledger, which never leaves his room. Under a ruined shrine's eaves he opens it to a page soft with handling. “Year ninety-one of my service to the Empress. Wen Qiu, a dyer. Poisoning a steward's well.” He touches the line. “I judged her guilty. The evidence held.” A long pause. “I have read her case once a year for a century, Sect Master. It still holds.” He closes the book. “I am afraid of the year it won't.”",
+      text: "Snow falls on the ridge, and Yan Luo has brought the iron-bound ledger, which never leaves his room. Under a ruined shrine's eaves he opens it to a page soft with handling. “Year ninety-one of my service to the Empress. Wen Qiu, a dyer. Poisoning a steward's well.” He touches the line. “I judged her guilty. The evidence held.” He runs his thumb down the margin. “I have read her case once a year for a century, Sect Master. It still holds.” He closes the book. “I am afraid of the year it won't.”",
       choices: [
         { label: "Read it with him each year", tone: "right", r: 3, qi: 28, affection: 3, trust: 5, msg: "He accepted with a formal bow, and wrote your name beside hers as the second reader." },
         { label: "“Burn the page”", tone: "demon", d: 2, qi: 28, affection: 5, msg: "He refused at once, without heat, and seemed oddly steadied that someone had offered him the easy road." },
@@ -202,7 +202,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "moqing_counting_the_stair",
       minAffection: 15,
       title: "Four Hundred and Twenty",
-      text: "On the ridge stair Mo Qing climbs ahead of you, murmuring numbers. At the top he turns, pleased. “Four hundred and twenty, young master. Last spring it was four hundred and eighteen. Someone has added two.” He taps his staff on the last step. “My first post at the Starfall Court, at eleven, was sweeping the observatory stair. One thousand three hundred and twelve steps. I counted them every day for six years.” A wry smile. “I have never stopped. I could tell you every stair in the Upper Realm. Nobody has ever asked.”",
+      text: "On the ridge stair Mo Qing climbs ahead of you, murmuring numbers. At the top he turns, pleased. “Four hundred and twenty, young master. Last spring it was four hundred and eighteen. Someone has added two.” He taps his staff on the last step. “My first post at the Starfall Court, at eleven, was sweeping the observatory stair. One thousand three hundred and twelve steps. I counted them every day for six years.” A wry smile. “I have never stopped. I could tell you every stair in the Upper Realm. I am still waiting for someone to ask.”",
       choices: [
         { label: "Ask about the Upper Realm’s stairs", tone: "right", r: 2, qi: 20, affection: 4, msg: "He recited them happily for a league, with notes on which steps creaked, and you remembered none of it." },
         { label: "“I’ll add a stair a month”", tone: "demon", d: 2, qi: 22, affection: 3, trust: 2, msg: "He tapped a mischievous rhythm with his staff and promised to notice each one the very morning it appeared." },

@@ -34,7 +34,7 @@ export const CH01: MainStoryChapterDef = {
       id: "ch1_root",
       title: "The Vein Asks Your Name",
       narrator:
-        "A vein does not feed a stranger. On the fifth breath it stops humming and asks the old question: what are you? So you turn Fate Sight inward for the first time in ten thousand years. The root this body was born with is a cracked tea bowl, thin and cloudy, the kind sect examiners dismiss with a sigh. Yours, once, was a sky-wide thing that made old masters set down their cups; a small disciple asked to touch it on her first morning, and you let her. You put that memory down carefully. A root is not a fate. It is soil, and you have grown forests in worse. Choose the element this body will answer to first, and give the vein your true name, quietly enough that Heaven does not hear.",
+        "A vein does not feed a stranger. On the fifth breath it stops humming and asks the old question: what are you? So you turn Fate Sight inward, on yourself, for the first time since Cloudpeak burned. The root this body was born with is a cracked tea bowl, thin and cloudy, the kind sect examiners dismiss with a sigh. Yours, once, was a sky-wide thing that made old masters set down their cups; a small disciple asked to touch it on her first morning, and you let her. You put that memory down carefully. A root is not a fate. It is soil, and you have grown forests in worse. Choose the element this body will answer to first, and give the vein your true name, quietly enough that Heaven does not hear.",
       objectiveLabel: "Choose your spirit root",
       objectiveType: "did",
       targetId: "root",
@@ -79,7 +79,7 @@ export const CH01: MainStoryChapterDef = {
           fame: 8,
           setFlag: "vow_unwritten",
           outcomeText:
-            "You speak the vow to an empty courtyard, the same words you once said to your first disciples on this stone, before any of them drew a sword. Your voice does not shake. Somewhere far above the clouds, a pen pauses over the page about a sister, and for the first time in a very long while it does not know what to write.",
+            "You speak the vow to an empty courtyard, the same words you once said to your first disciples on this stone, before any of them drew a sword. Your voice does not shake. Somewhere far above the clouds, a pen pauses over the page about a sister. A drop of gold ink swells on the nib and falls, and the next line does not come.",
         },
         {
           label: "Swear to take back every fortune Heaven bought with other lives, and keep it",

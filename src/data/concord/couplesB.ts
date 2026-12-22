@@ -134,7 +134,7 @@ export const COUPLES_B: ConcordSceneDef[] = [
       {
         label: "“She was keeping you alive.”",
         tone: "righteous",
-        reply: `*Xing Lan makes a small, impatient sound, the one she keeps for obvious answers.* “It wasn’t keeping anything. It was a book. Shutting it changed nothing.” *Chi Yue looks at her sidelong.* “It changed something, girl. In thirty thousand years nobody ever stopped before the end of my story. Not my exiles. Not me.” *She turns the hawthorn in her crimson nails.* “Every one of them read on to see how it came out.” *A long pause; then, rough at the edges:* “You stopped where I was laughing.” *Xing Lan does not answer. She takes another hawthorn from the Matriarch’s sleeve without asking, which nobody does, and Chi Yue lets her.*`,
+        reply: `*Xing Lan makes a small, impatient sound, the one she keeps for obvious answers.* “It wasn’t keeping anything. It was a book. Shutting it changed nothing.” *Chi Yue looks at her sidelong.* “It changed something, girl. In thirty thousand years nobody ever stopped before the end of my story. Not my exiles. Not me.” *She turns the hawthorn in her crimson nails.* “Every one of them read on to see how it came out.” *She sets the hawthorn down untasted; then, rough at the edges:* “You stopped where I was laughing.” *Xing Lan does not answer. She takes another hawthorn from the Matriarch’s sleeve without asking, which nobody does, and Chi Yue lets her.*`,
         warms: "xinglan",
       },
       {

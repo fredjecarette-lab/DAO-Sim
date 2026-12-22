@@ -38,7 +38,7 @@ export interface WalkCtx {
   /** On a journey: the road you are on. */
   road?: string;
 }
-interface Moment {
+export interface Moment {
   id: string;
   /** A painted outfit of hers that suits the scene (looks/<id>_<outfit>), or a boudoir portrait. */
   look?: string;
@@ -679,10 +679,10 @@ const INTIMATE: Moment[] = [
     boudoir: "hotspring",
     build: (c) => ({
       title: "The Grotto Spring",
-      text: `Steam curls from a cleft in the rock off the trail: a hot spring, hidden, the water milky and warm. By the time you have tested it with a hand, ${c.name} has already slipped behind the rocks. Her robe lands on the stone beside you. “The water's perfect,” she calls. A pause. “It would be better with you in it.”`,
+      text: `Steam curls from a cleft in the rock off the trail: a hot spring, hidden, the water milky and warm. By the time you have tested it with a hand, ${c.name} has already slipped behind the rocks. Her robe lands on the stone beside you. “The water's perfect,” she calls, and then, after a lazy splash: “It would be better with you in it.”`,
       choices: [
         { label: "Join her in the water", tone: "demon", d: 2, qi: 60, companionId: c.id, affection: 6, trust: 3, msg: "The steam closed over the grotto. Your Qi and hers turned in one slow circle until the light went gold." },
-        { label: "Wait at the edge for her", tone: "neutral", qi: 50, companionId: c.id, affection: 5, trust: 4, msg: "She came to you through the steam, unhurried. The spring kept its secrets after that." },
+        { label: "Wait at the edge for her", tone: "neutral", qi: 50, companionId: c.id, affection: 5, trust: 4, msg: "She came to you through the steam, unhurried, and took your wrist to lead you in." },
         { label: "Keep watch on the trail", tone: "right", r: 3, qi: 36, companionId: c.id, trust: 6, msg: "She came out with her robe damp and her hair down, and kissed you for standing guard." },
       ],
     }),
@@ -697,18 +697,19 @@ const INTIMATE: Moment[] = [
       choices: [
         { label: "Draw her into the water", tone: "demon", d: 2, qi: 64, companionId: c.id, affection: 6, trust: 3, msg: "Moon, water, breath: two meridians, one current. Dawn found you both still in it." },
         { label: "Guide her Qi, palm to her back", tone: "right", r: 3, qi: 58, companionId: c.id, affection: 4, trust: 5, msg: "Her breathing matched yours, then her heartbeat. She whispered your name, and the moon slipped behind a cloud." },
-        { label: "Kiss her bare shoulder", tone: "neutral", qi: 54, companionId: c.id, affection: 5, trust: 4, msg: "You let the night decide. It did, and the spring never told." },
+        { label: "Kiss her bare shoulder", tone: "neutral", qi: 54, companionId: c.id, affection: 5, trust: 4, msg: "You let the night decide. It decided slowly, and very much in your favour." },
       ],
     }),
   },
   {
     id: "her_red_pavilion",
+    ridge: true,
     boudoir: "redsilk",
     build: (c) => ({
       title: "The Red Pavilion",
       text: `At dusk the trail ends at a ridge pavilion you do not remember. Someone has hung its open sides with red silk and lit candles inside. ${c.name} is waiting on the low bed within, robe loosely tied, and she smiles at your face. “I had it readied this morning,” she says. “You walk so slowly, I was afraid the candles wouldn't last.”`,
       choices: [
-        { label: "Let the silk fall closed", tone: "demon", d: 3, qi: 60, companionId: c.id, affection: 7, msg: "The silk fell. The candles burned down. Nobody on the ridge saw anything at all." },
+        { label: "Let the silk fall closed", tone: "demon", d: 3, qi: 60, companionId: c.id, affection: 7, msg: "The silk fell closed. By morning the candles were stubs, and neither of you had seen them go." },
         { label: "Ask what she wants tonight", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 4, trust: 6, msg: "She told you in a whisper. Then she showed you." },
         { label: "Pour the wine and take your time", tone: "neutral", qi: 56, companionId: c.id, affection: 5, trust: 4, msg: "The wine went warm, forgotten on the floor. The night did not hurry, and neither did you." },
       ],
@@ -720,16 +721,17 @@ const INTIMATE: Moment[] = [
     boudoir: "redsilk",
     build: (c) => ({
       title: "Shelter from the Storm",
-      text: `A storm drives you both into a hunter's lodge on the ridge, all low beams and an old red-curtained bed. ${c.name} wrings the rain from her hair by the fire, looks at the single bed, then at you, and does not pretend to be troubled. “We'll have to share the warmth,” she says. “Cultivators' custom.”`,
+      text: `A storm drives you both into a hunter's lodge above the trail, all low beams and an old red-curtained bed. ${c.name} wrings the rain from her hair by the fire, looks at the single bed, then at you, and does not pretend to be troubled. “We'll have to share the warmth,” she says. “Cultivators' custom.”`,
       choices: [
-        { label: "Draw the red curtain", tone: "demon", d: 2, qi: 58, companionId: c.id, affection: 6, trust: 3, msg: "Outside, the storm raged all night. Inside, nobody heard a thing." },
-        { label: "Warm her hands first", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 5, trust: 5, msg: "She laughed at that, and then she didn’t, and the fire burned low." },
+        { label: "Draw the red curtain", tone: "demon", d: 2, qi: 58, companionId: c.id, affection: 6, trust: 3, msg: "The storm raged all night. Neither of you noticed when it stopped." },
+        { label: "Warm her hands first", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 5, trust: 5, msg: "You chafed her cold fingers between your palms until she took them back to unfasten your collar." },
         { label: "Offer to take the floor", tone: "neutral", qi: 50, companionId: c.id, affection: 6, trust: 2, msg: "The argument lasted three sentences. The floor stayed empty." },
       ],
     }),
   },
   {
     id: "her_dawn_robe",
+    ridge: true,
     boudoir: "hisrobe",
     build: (c) => ({
       title: "Dawn in Your Robe",
@@ -737,12 +739,13 @@ const INTIMATE: Moment[] = [
       choices: [
         { label: "Cross the room and reclaim it", tone: "demon", d: 2, qi: 52, companionId: c.id, affection: 6, trust: 2, msg: "You did not get the robe back. You did not mind in the least." },
         { label: "“It suits you better”", tone: "right", r: 2, qi: 46, companionId: c.id, affection: 4, trust: 6, msg: "She wore it down the mountain with the sleeves rolled four times, and dared any disciple to say a word." },
-        { label: "Watch the sunrise, arms around her", tone: "neutral", qi: 48, companionId: c.id, affection: 5, trust: 4, msg: "The sun came up over the peaks. She said it was the first sunrise she had ever liked." },
+        { label: "Watch the sunrise, arms around her", tone: "neutral", qi: 48, companionId: c.id, affection: 5, trust: 4, msg: "The sun came up over the peaks. She said she had never cared for sunrises, and watched this one to the end." },
       ],
     }),
   },
   {
     id: "her_drawn_curtain",
+    ridge: true,
     night: "curtain",
     build: (c) => ({
       title: "The Drawn Curtain",
@@ -756,6 +759,8 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_ridge_dawn",
+    ridge: true,
+    season: ["spring", "summer", "autumn"],
     night: "dawn",
     build: (c) => ({
       title: "Dawn on the Ridge",
@@ -769,6 +774,8 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_moon_bath",
+    ridge: true,
+    season: ["spring", "summer", "autumn"],
     night: "moonbath",
     build: (c) => ({
       title: "The Moon Bath",
@@ -796,6 +803,8 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_red_ribbon",
+    ridge: true,
+    not: ["shy"],
     own: "ribbon",
     boudoir: "redsilk",
     build: (c) => ({
@@ -803,7 +812,7 @@ const INTIMATE: Moment[] = [
       text: `At the ridge pavilion that night there is a length of red silk ribbon tied to your door handle, and another on the bed curtain, and another on the lamp. ${c.name} sits among the cushions in red silk of her own, the last ribbon looped loosely around her wrist. “I thought,” she says, “you might like to untie something.”`,
       choices: [
         { label: "Untie the ribbon at her wrist", tone: "demon", d: 2, qi: 60, companionId: c.id, affection: 7, msg: "It came loose easily. So, in time, did everything else." },
-        { label: "Gather every ribbon first", tone: "neutral", qi: 56, companionId: c.id, affection: 5, trust: 4, msg: "She laughed at your patience, then stopped laughing, and the lamp burned low." },
+        { label: "Gather every ribbon first", tone: "neutral", qi: 56, companionId: c.id, affection: 5, trust: 4, msg: "She counted the ribbons aloud with you, very solemnly, and lost count at the fifth." },
         { label: "Tie one round your own wrist", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 5, trust: 5, msg: "She kissed the knot, and wore hers long after the night was over." },
       ],
     }),
@@ -850,6 +859,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_his_colours",
+    not: ["shy"],
     boudoir: "hisrobe",
     build: (c) => ({
       title: "Wearing Your Colours",
@@ -876,6 +886,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_silk_lamplight",
+    not: ["royal"],
     boudoir: "redsilk",
     build: (c) => ({
       title: "Silk and Lamplight",
@@ -889,6 +900,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_river_night",
+    season: ["spring", "summer", "autumn"],
     night: "moonbath",
     build: (c) => ({
       title: "The River at Night",
@@ -902,6 +914,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_roof_rain",
+    not: ["shy"],
     night: "curtain",
     build: (c) => ({
       title: "Rain on the Roof",
@@ -915,6 +928,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_mountain_hut",
+    season: ["autumn", "winter"],
     boudoir: "redsilk",
     build: (c) => ({
       title: "The Mountain Hut",
@@ -941,6 +955,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_warm_stone",
+    season: ["spring", "summer", "autumn"],
     boudoir: "hotspring",
     build: (c) => ({
       title: "The Warm Stone",
@@ -1102,9 +1117,9 @@ export const memoryLately = (recent: string[] | undefined) => (recent ?? []).sli
 
 const MEMORY_CHOICES = (c: Companion, w: Words): SpiritWalkChoice[][] => [
   [
-    { label: `Tell ${w.him} what you remember most`, tone: "right", r: 1, qi: 22, companionId: c.id, trust: 4, msg: `You told ${w.him} the part you had kept, and ${w.she} listened as if hearing it for the first time.` },
+    { label: `Tell ${w.him} what you remember most`, tone: "right", r: 1, qi: 22, companionId: c.id, trust: 4, msg: `You told ${w.him} the part you had kept, and ${w.she} listened without a word, the way one listens to a story about oneself told by someone else.` },
     { label: "“The best part is still to come”", tone: "demon", d: 1, qi: 24, companionId: c.id, affection: 5, msg: `${w.She} laughed and walked closer for the rest of the climb, as if to make sure of it.` },
-    { label: "Walk on in easy silence", tone: "neutral", qi: 20, companionId: c.id, affection: 2, trust: 2, msg: "Neither of you spoke for half a li, and neither of you needed to." },
+    { label: "Walk on in easy silence", tone: "neutral", qi: 20, companionId: c.id, affection: 2, trust: 2, msg: "Half a li went by in a silence that asked nothing of either of you." },
   ],
   [
     { label: `Thank ${w.him} for that day`, tone: "right", r: 2, qi: 20, companionId: c.id, trust: 5, msg: `${w.She} waved the thanks away, but ${w.she} was still smiling a li later.` },
@@ -1177,16 +1192,30 @@ function tidbitMoment(state: GameState, c: Companion, t: WalkTidbit): Built {
   };
 }
 
+/** Does a scene fit who they are, the season, and the road you are on? */
+const fits = (m: Moment, kinds: Set<WalkKind>, season: Season, road?: string) =>
+  !(m.not ?? []).some((k) => kinds.has(k)) && (!m.season || m.season.includes(season)) && !(road && m.ridge);
+
+/** The intimate scenes that fit her now (no royal mistaken for the hospitality, no snowbound hut in summer); all of
+ *  them if none would. The rotation below takes turns among these. */
+export function walkIntimatePool(c: Companion, opts: { road?: string; season?: Season } = {}): readonly Moment[] {
+  const kinds = walkKinds(c);
+  const season = opts.season ?? currentSeason();
+  const fit = INTIMATE.filter((m) => fits(m, kinds, season, opts.road));
+  return fit.length ? fit : INTIMATE;
+}
+
 /** Her private picture shown longest ago on the Walk (never shown first), then a scene for it not seen lately. */
-function intimateTurn(state: GameState, c: Companion): Moment | undefined {
+function intimateTurn(state: GameState, c: Companion, road?: string): Moment | undefined {
   const seen = state.walkSeen ?? [];
+  const pool = walkIntimatePool(c, { road });
   const keyOf = (m: Moment) => {
     const a = momentArt(m, c);
     return a ? `walkart:${a.category}/${a.id}` : `walkwith:${m.id}`;
   };
   const order = (m: Moment) => seen.indexOf(keyOf(m));
-  const next = Math.min(...INTIMATE.map(order));
-  const turn = INTIMATE.filter((m) => order(m) === next);
+  const next = Math.min(...pool.map(order));
+  const turn = pool.filter((m) => order(m) === next);
   return pickFresh(turn, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.max(0, turn.length - 1));
 }
 
@@ -1276,14 +1305,15 @@ export function generateWalkMoment(
     pool = female ? HER_EVERYDAY : HIM_EVERYDAY;
     tier = "everyday";
   }
-  // Only the scenes that fit who they are, the season, and the road you are on (intimate ones take turns by picture).
+  // Only the scenes that fit who they are, the season, and the road you are on (intimate ones take turns by picture,
+  // among the ones that fit: walkIntimatePool).
   if (!intimate) {
     const kinds = walkKinds(c);
     const season = currentSeason();
-    const fit = pool.filter((x) => !(x.not ?? []).some((k) => kinds.has(k)) && (!x.season || x.season.includes(season)) && !(opts.road && x.ridge));
+    const fit = pool.filter((x) => fits(x, kinds, season, opts.road));
     if (fit.length) pool = fit;
   }
-  const m = intimate ? intimateTurn(state, c) : pickFresh(pool, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.min(4, pool.length - 1));
+  const m = intimate ? intimateTurn(state, c, opts.road) : pickFresh(pool, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.min(4, pool.length - 1));
   if (!m) return null;
   const spouse = female ? walkSpouse(state, c.id) : null;
   const b = m.build(c, { revealed: pastRevealed(state), spouse, road: opts.road });

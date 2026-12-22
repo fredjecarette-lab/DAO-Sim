@@ -44,7 +44,7 @@ export const OATH_1: Record<string, MaidenOathWriting> = {
         },
         {
           title: "The Red Thread",
-          text: "*She steps to the terrace edge where the mist falls away into the valley, and lifts her left hand. Her mist gathers close and beads along something no one has ever seen, like dew on spider silk: a red thread from her smallest finger, out over the terraces, down the valley road, towards a boy she once bandaged. The families on the stair go silent.*\n\n“It is so thin,” *she says, surprised.* “I thought it would be a chain.”\n\n“The Script spends its ink on its heroes,” *you say, hands folded behind you.* “It writes their brides in a hurry. Your hand, Lady Yun, not mine.”\n\n*She draws the mist to a single edge, fine as a hair.*",
+          text: "*She steps to the terrace edge where the mist falls away into the valley, and lifts her left hand. Her mist gathers close and beads along something the valley has walked past for a century without seeing, like dew on spider silk: a red thread from her smallest finger, out over the terraces, down the valley road, towards a boy she once bandaged. The families on the stair go silent.*\n\n“It is so thin,” *she says, surprised.* “I thought it would be a chain.”\n\n“The Script spends its ink on its heroes,” *you say, hands folded behind you.* “It writes their brides in a hurry. Your hand, Lady Yun, not mine.”\n\n*She draws the mist to a single edge, fine as a hair.*",
         },
         {
           title: "The Guardian’s Oath",

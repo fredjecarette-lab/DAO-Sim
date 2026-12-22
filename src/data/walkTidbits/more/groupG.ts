@@ -29,7 +29,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "yemo_the_emperors_face",
       minAffection: 75,
       title: "The Emperor's Face",
-      text: "A ruined watchtower stands on the eastern spur, rusted chains still hanging from its gate. Ye Mo looks at them a long time. “The emperor I replaced was not born cruel, the old maids said. He was born bored, and cruelty was the only thing that still surprised him.” She touches her own cheek, lightly, as if checking it. “Every few centuries I look in a mirror for his face. Twelve hundred years, villain. I am very bored. It is the only thing about me that frightens me.”",
+      text: "A ruined watchtower stands on the eastern spur, rusted chains still hanging from its gate. Ye Mo swirls her wine and looks at them. “The emperor I replaced was not born cruel, the old maids said. He was born bored, and cruelty was the only thing that still surprised him.” She tilts her cup and looks at her face in the wine, as if checking it. “Every few centuries I look in a mirror for his face. Twelve hundred years, villain. I am very bored. It is the only thing about me that frightens me.”",
       choices: [
         { label: "“You’re never bored with me”", tone: "right", r: 2, qi: 24, trust: 5, msg: "She weighed it as she would a minister’s oath, found it true, and let her hand fall from her cheek." },
         { label: "Vow to keep surprising her", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She scored a mark on her ivory tablet then and there, and refused, as ever, to say what it was for." },
@@ -127,7 +127,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "qingmo_the_echo_valley",
       minAffection: 75,
       title: "The Echo Valley",
-      text: "The trail skirts a narrow valley where every sound comes back twice. Qing Mo stands at its lip a long time before she speaks. “I am the only one who remembers Qing Yan. I have her name, her face, the way she skipped stones.” Her voice is level. “Her voice is going. I noticed it last winter. The record keeps names, never voices.” She draws a breath and calls her sister's name into the valley. It comes back twice, in her own voice.",
+      text: "The trail skirts a narrow valley where every sound comes back twice. Qing Mo stands at its lip, reed pen idle in her fingers, before she speaks. “I am the only one who remembers Qing Yan. I have her name, her face, the way she skipped stones.” Her voice is level. “Her voice is going. I noticed it last winter. The record keeps names, never voices.” She draws a breath and calls her sister's name into the valley. It comes back twice, in her own voice.",
       choices: [
         { label: "Ask how Qing Yan laughed", tone: "right", r: 2, qi: 26, trust: 5, msg: "She described the laugh so exactly that, on the valley’s lip, you both very nearly heard it." },
         { label: "Call the name with her", tone: "demon", d: 2, qi: 24, affection: 6, msg: "The valley gave it back in both your voices, and she held your sleeve until the echo died." },

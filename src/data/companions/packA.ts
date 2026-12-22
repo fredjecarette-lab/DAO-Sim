@@ -50,11 +50,11 @@ const LINYUE: CompanionStoryPack = {
   voice:
     "Soft, polite, a little breathless; trails off with '...' and apologises too often. Uses healer's metaphors (pulse, fever, binding). Calls the player 'Senior Brother' early, '{name}' only when she is very brave. As the arc goes on her sentences get shorter and firmer.",
   arrivalScene:
-    "Rain hisses on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's robe stumbles up the last steps, a bruised wrist pressed to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. Through your Fate Sight her thread is red, bound to a gold one far away, and a hand's breadth from her wrist it is tied in a black knot, pulled very tight.",
+    "Dusk, and rain hissing on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's apron climbs the last of the broken steps with a medicine basket hugged to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. She asks for water, not shelter. Through your Fate Sight her thread is red, bound to a gold one far away, and a hand's breadth from her wrist it is tied in a black knot, pulled very tight.",
   recruitSteps: [
     {
       title: "1. A Black Thread at the Gate",
-      desc: "Lin Yue shelters beneath your ruined gate, fleeing her brother's rivals. Her fate thread is black: the Script has marked her for death.",
+      desc: "Lin Yue shelters beneath your ruined gate, fleeing her brother's rivals. Her thread is red, pulled into a hard black knot: the Script has marked her to die tonight.",
       dialogueLine:
         "Stepping between her and the torches, calm as still water: “This mountain is mine. Whoever chases a healer up it will find nothing at the top but me.”",
       replyLine:
@@ -242,7 +242,7 @@ const SUTANG: CompanionStoryPack = {
   sectRole: "Courtyard Maid & Scout",
   bio: "A tea-terrace maid who pours, smiles, and remembers every word said in front of her. People talk freely around servants; Su Tang has been counting on it for years.",
   backstory:
-    "Su Tang was left on the steps of an Azure Mist tea house as a baby and raised among kettles, ledgers and drunk inner disciples. She learned early that a maid is furniture, and furniture hears everything. By sixteen she was selling whispers to anyone who paid: elders, rival sects, even Lin Feng's hot-headed cousin Lin Hao. Lin Yue was the one person she never sold, the friend who stitched her burns and never asked what the coins were for. When Lin Yue fled to Cloudpeak, Su Tang followed with a teapot and a list of everyone who wanted her friend dead. Through your Fate Sight her thread is plain grey; the Script did not even give her a name. She is beginning to suspect that is the most useful thing about her.",
+    "Su Tang was left on the steps of an Azure Mist tea house as a baby and raised among kettles, ledgers and drunk inner disciples. She learned early that a maid is furniture, and furniture hears everything. By sixteen she was selling whispers to anyone who paid: elders, rival sects, even Lin Feng's hot-headed cousin Lin Hao. Lin Yue was the one person she never sold, the friend who stitched her burns and never asked what the coins were for. Su Tang heard the Lin clan's plans for her friend over the teacups a day early, and was already climbing toward Cloudpeak's ruins with a basket and a list of everyone who wanted Lin Yue dead when its new master first saw her. Through your Fate Sight her thread is plain grey; the Script did not even give her a name. She is beginning to suspect that is the most useful thing about her.",
   personalityTags: ["Chatterbox With a Ledger", "Fiercely Loyal Friend", "Opportunist"],
   favoriteThings: ["Honeyed osmanthus cakes", "A secret nobody else knows yet", "Ribbons in absurd colours"],
   petPeeves: ["Stingy tippers", "People who think maids are deaf", "Lukewarm tea"],
@@ -259,7 +259,7 @@ const SUTANG: CompanionStoryPack = {
   voice:
     "Fast, bright, run-on sentences full of 'they say…', 'between you and me', 'you didn't hear it from me'. Prices everything in cups of tea. When she is frightened or serious, the chatter stops dead and she speaks in very short, flat sentences.",
   arrivalScene:
-    "The morning after Lin Yue arrives, a second girl appears at the gate with a bamboo tea chest on her back and a wooden ladle held like a sword. “Where is she? If you've hurt Little Mushroom I'll… oh. Oh, you're the one who chased off Lin Hao's boys. Never mind. Do you need a maid? I'm very cheap, and I know who's been paid to poison your well.”",
+    "The tea-terrace maid you saw climbing the slope, gossiping to herself, turns up at your gate with a bamboo tea chest on her back and a wooden ladle held like a sword. “So you're the new master of the haunted mountain.” She looks you up and down. “Less haunted than advertised. Listen: a friend of mine may come up this stair soon with torches behind her, and I'd like somebody up here who isn't afraid of torches.” Her thread is plain grey, and it glints when she lies; it does not glint now. “Do you need a maid? I'm very cheap, and I know who's been paid to poison your well.”",
   recruitSteps: [
     {
       title: "1. The Maid Who Brought a List",
@@ -449,7 +449,7 @@ const WANER: CompanionStoryPack = {
   sectRole: "Shadow Tactician",
   bio: "The only person on the mountain who saw the predator behind your gentle smile on the first day. She doesn't want to stop you. She wants a front-row seat.",
   backstory:
-    "Ye Wan'er is the unacknowledged daughter of a Crimson Moon marquis, raised in a house where every smile hid a knife and she learned to wear both. She has poisoned two suitors, ruined a minor sect for sport, and been bored nearly every day of her life. The Script has a page for her too: the wicked seductress who drugs Lin Feng in the second chapter and is slain by him in a righteous fury, a lesson for the hero about the dangers of beautiful women. Your Fate Sight shows her black thread, but Wan'er does not see it. What she sees is a soft-spoken young master who looked at her like he already knew how her story ended and found it dull. Nobody has ever found her dull. She climbed your wall that same night.",
+    "Ye Wan'er is the unacknowledged daughter of a Crimson Moon marquis, raised in a house where every smile hid a knife and she learned to wear both. She has poisoned two suitors, ruined a minor sect for sport, and been bored nearly every day of her life. The Script has a page for her too: the wicked seductress who drugs Lin Feng in the second chapter and is slain by him in a righteous fury, a lesson for the hero about the dangers of beautiful women. Your Fate Sight shows her black thread, but Wan'er does not see it. What she sees is a soft-spoken young master who looked at her like he already knew how her story ended and found it dull. She had never once been found dull. She climbed your wall that same night.",
   personalityTags: ["Delighted Villainess", "Theatrical", "Possessive Admirer"],
   favoriteThings: ["Watching a hypocrite realise he's been played", "Spiced plum wine", "Front-row seats"],
   petPeeves: ["Sermons", "Boring endings", "Anyone else touching his sleeve"],
@@ -471,10 +471,10 @@ const WANER: CompanionStoryPack = {
   voice:
     "Purring, amused, theatrical. Trails sentences with '~'. Calls the player 'my saint' when mocking his mask, '{name}' when she means it. Talks about life as a play: audiences, acts, curtain calls, bad scripts. Never raises her voice; gets quieter when she is truly dangerous.",
   arrivalScene:
-    "On your first night as Sect Master, a woman in crimson silk is sitting on your half-collapsed gate wall, swinging one bare foot and eating your only peach. “Everyone in the valley says the new Sect Master of Cloudpeak is a kind, gentle young man,” she says. “I came to see the liar for myself.” She smiles. “Oh, you're even better up close.”",
+    "A red parasol arrives at your broken gate the morning after Lin Yue does. The woman under it, in crimson silk, folds it, hops up onto your half-collapsed gate wall and starts eating your only peach, swinging one bare foot. “The valley calls the new Sect Master of Cloudpeak a gentle young master,” she says, studying your borrowed face. “I have killed gentle young masters. You are not one.” She smiles. “And you have someone's great-grandfather's eyes. I'm staying until I find out whose.”",
   recruitSteps: [
     {
-      title: "1. Midnight Visitor on the Wall",
+      title: "1. Morning Visitor on the Wall",
       desc: "A Crimson Moon enchantress perches on your gate wall, eating your peach and claiming she can see right through you.",
       dialogueLine:
         "Looking up without a flicker: “You're sitting where a beam will give way in about three breaths, Lady Ye. Come down, or I'll let it.”",
@@ -524,7 +524,7 @@ const WANER: CompanionStoryPack = {
         storyPrompt:
           "Wan'er corners you: why do you look at her like she's already dead? Grind a beast core into spirit ink so she can swear secrecy in a blood oath, then tell her about the Script: the seductress written to drug Lin Feng and die on his sword, a scene Heaven still means to stage, whatever has become of its hero.",
         completionReply:
-          "*She is silent for a long moment. Then she laughs until she has to hold the desk.* “Killed by Lin Feng? That boy? As a moral lesson? Oh, I am going to make Heaven regret its pen.” *The laughter stops.* “Thank you for telling me. Nobody has ever told me the truth for free.”",
+          "*Her fan stops halfway open. Then she laughs until she has to hold the desk.* “Killed by Lin Feng? That boy? As a moral lesson? Oh, I am going to make Heaven regret its pen.” *The laughter stops.* “Thank you for telling me. Nobody has ever told me the truth for free.”",
         innerThought: "Some invisible author wrote me a stupid little death. I've never hated anyone so much, and I've never been so happy to know who to hate.",
         reqAffection: 45,
         reqTrust: 30,
@@ -685,13 +685,13 @@ const QINGXUE: CompanionStoryPack = {
   voice:
     "Formal and clipped; no contractions while she's on guard. Sword and frost imagery; numbers her points. Addresses the player as 'Sect Master {surname}', switches to the full '{fullName}' when angry, and to '{name}' only very late. When moved she goes quiet rather than emotional. Slow burn: early scenes are resistance and reluctant admiration.",
   arrivalScene:
-    "Frost creeps across the flagstones of the Scripture Tower before you hear her footsteps. Su Qingxue of Azure Peak stands at your door with a sealed writ of inspection and a frost sword laid across her palm, as if you might attack her. Your Fate Sight shows a red thread running from her heart toward the valley where Lin Feng trains. It is very bright, and she has no idea it is there.",
+    "Three days after the western groves, frost creeps across your flagstones before you hear her footsteps. Su Qingxue of Azure Peak, the Saintess you shared tea with on a dead beast's back, stands at your door with a sealed writ of inspection and a frost sword laid across her palm, as if you might attack her. Your Fate Sight shows a red thread running from her heart toward the valley where Lin Feng trains. It has frayed since the groves, and she has no idea it was ever there.",
   recruitSteps: [
     {
       title: "1. The Writ of Inspection",
-      desc: "Su Qingxue arrives from Azure Peak to inspect your Scripture Tower for forbidden techniques.",
+      desc: "Su Qingxue arrives from Azure Peak to inspect Cloudpeak's ruins for forbidden techniques.",
       dialogueLine:
-        "Opening every shelf for her: “Inspect whatever you wish, Saintess. If you find anything forbidden, I'll burn it myself while you watch.”",
+        "Opening every door and every shelf for her: “Inspect whatever you wish, Saintess. If you find anything forbidden, I'll burn it myself while you watch.”",
       replyLine:
         "*She searches for an hour and finds nothing. Her frost-blue eyes narrow.* “Every suspicious sect hides something. Yours hides nothing at all. That is the most suspicious thing I have ever seen.”",
       innerThought: "He answered every question before I finished asking it. Either he is innocent, or he is far more dangerous than the elders think.",
@@ -891,11 +891,11 @@ const LUCHEN: CompanionStoryPack = {
   voice:
     "Loud, earnest, exclamation marks. Calls the player 'Big Brother {surname}' with total sincerity. Quotes his late master (‘Master always said...’). Never sarcastic; when hurt he turns formal and stiff.",
   arrivalScene:
-    "A young swordsman in a patched blue robe kneels at your gate, sword laid flat before him, and refuses to rise. “I saw you shelter Miss Lin Yue when Azure Peak would not! Master always said a true hero needs no audience. Please, Senior, let me carry your banner!” His thread is honest grey, except for one red strand leading toward Lin Feng. You remember other young disciples who knelt like this. You remember how they ended.",
+    "A young swordsman in a patched blue robe climbs your stair with a notched sword and a speech about slaying the demon of Cloudpeak that he has plainly practised all the way up. You let him finish. Then you take the sword out of his hand with the lid of your teacup. He stares at his empty palm, then at the lid, then kneels on the flagstones and refuses to rise. “Master always said a true hero needs no audience,” he tells the stones. “I think I climbed the wrong side of the valley. Please, Senior, let me carry your banner!” His thread is honest grey, and it turns toward yours like a plant toward a window. You remember other young disciples who knelt like this. You remember how they ended.",
   recruitSteps: [
     {
       title: "1. The Kneeling Swordsman",
-      desc: "Lu Chen kneels at your gate and offers his sword. Test his footwork before you accept.",
+      desc: "Lu Chen kneels on your stair beside the sword you took from him with a teacup lid. Give it back, and test his footwork before you accept.",
       reqPower: 90,
       dialogueLine:
         "Lifting his sword from the ground and handing it back: “Never kneel to me. Stand up and show me what your master taught you.”",
@@ -1027,7 +1027,7 @@ const LUCHEN: CompanionStoryPack = {
       subtitle: "He asks for the one lesson you won't be sorry he fails.",
       kind: "fun",
       sceneText:
-        "*He is waiting at the arena before dawn, sword drawn, very serious.* “Big Brother. The night of Lin Hao's killers. Teach me to fight like that. No wasted steps. No mercy. If anyone comes for the juniors, I want to be that cold.” *So you show him: the shortest line from a blade to a throat, the half-step that ends things.* *He copies it perfectly, stops a finger's width from your neck, and goes white.* “Sorry! Sorry, Big Brother, are you all right?” *Seven times he tries it. Seven times he stops to apologise.* *You sheathe your sword and tell him the lesson is over: he has failed it, and you are glad.* “Failed?” *He thinks about that for a long time.* “...Then I'll be the warm one, and you be the cold one. Between us, nobody gets through.”",
+        "*He is waiting at the arena before dawn, sword drawn, very serious.* “Big Brother. The night of Lin Hao's killers. Teach me to fight like that. No wasted steps. No mercy. If anyone comes for the juniors, I want to be that cold.” *So you show him: the shortest line from a blade to a throat, the half-step that ends things.* *He copies it perfectly, stops a finger's width from your neck, and goes white.* “Sorry! Sorry, Big Brother, are you all right?” *Seven times he tries it. Seven times he stops to apologise.* *You sheathe your sword and tell him the lesson is over: he has failed it, and you are glad.* “Failed?” *He turns his practice sword over twice, the way he does with a hard lesson.* “...Then I'll be the warm one, and you be the cold one. Between us, nobody gets through.”",
       innerThought: "He looked relieved when I couldn't do it. Proud, almost. I think it's the only lesson he ever wanted me to fail.",
       deltas: { affection: 3, trust: 3, awe: 2 },
     },
@@ -1097,7 +1097,7 @@ const HANFENG: CompanionStoryPack = {
   voice:
     "Drawling, rough, warm. Calls the player 'kid' until it stops fitting, then 'Sect Master', and in grave moments 'Commander'. Old soldier's sayings ('a full belly holds the line'). Ends jokes with ‘Heh.’",
   arrivalScene:
-    "A big man with a wine gourd and a broken imperial badge pinned upside down on his coat sits on your gate steps, eating your only chicken. “Relax, kid, I'll pay for the bird.” He squints up at you, and the drunkenness leaves his eyes for one breath. “You've got commander's eyes. Seen men die for you, haven't you? ...Huh. Thought so. Got a spare room for an old guard?”",
+    "Behind the boy with the notched sword, a big man with a wine gourd and a broken imperial badge pinned upside down on his coat has laughed through the whole of the teacup lesson, sitting on your gate steps and eating your only chicken. “Relax, kid, I'll pay for the bird. Any sect that humbles a fool that kindly deserves an arena.” He squints up at you, and the drunkenness leaves his eyes for one breath. “You've got commander's eyes. Seen men die for you, haven't you? ...Huh. Thought so. Got a spare room for an old guard?”",
   recruitSteps: [
     {
       title: "1. A Chicken and a Challenge",
@@ -1167,9 +1167,9 @@ const HANFENG: CompanionStoryPack = {
         title: "III. The Bounty Hunter Was a Brother",
         chapterTheme: "crisis",
         storyPrompt:
-          "Imperial bounty hunters arrive for the 'traitor who struck a prince', led by Gao Shun, the only other survivor of Black Reed Pass. Han Feng will not fight him. Prove your strength and settle it without blood; then Gao Shun hands over the old exile order, and it bears Xie Wuyou's seal.",
+          "Imperial bounty hunters arrive for the 'traitor who struck a prince', led by Gao Shun, the only other survivor of Black Reed Pass. Han Feng will not fight him. Prove your strength and settle it without blood; then Gao Shun hands over the old exile order, and it bears the seal of an eighteen-year-old archive clerk who later rose to Grand Secretary, and fell.",
         completionReply:
-          "*Gao Shun leaves without his bounty and with a full gourd. Han Feng sits with the old order in his lap.* “The schemer. That smiling snake signed my exile. And under it, 'execution' crossed out in the same hand.” *A cracked laugh.* “Twenty years hating the man who saved my neck. Pour me something, Commander. Something strong.”",
+          "*Gao Shun leaves without his bounty and with a full gourd. Han Feng sits with the old order in his lap.* “The clerk who became Grand Secretary. The court's smiling snake signed my exile. And under it, ‘execution’ crossed out in the same hand.” *A cracked laugh.* “Twenty years hating the man who saved my neck. Pour me something, Commander. Something strong.”",
         innerThought: "Some debts you'd rather keep owing. I'll have to thank that snake. I'll hate it.",
         reqAffection: 60,
         reqTrust: 42,
@@ -1181,6 +1181,15 @@ const HANFENG: CompanionStoryPack = {
         trustGain: 11,
         aweGain: 5,
         setFlag: "hanfeng_learned_exile_truth",
+        variants: [
+          {
+            flag: "joined_xiewuyou",
+            storyPrompt:
+              "Imperial bounty hunters arrive for the 'traitor who struck a prince', led by Gao Shun, the only other survivor of Black Reed Pass. Han Feng will not fight him. Prove your strength and settle it without blood; then Gao Shun hands over the old exile order, and it bears Xie Wuyou's seal.",
+            completionReply:
+              "*Gao Shun leaves without his bounty and with a full gourd. Han Feng sits with the old order in his lap.* “The schemer. That smiling snake signed my exile. And under it, ‘execution’ crossed out in the same hand.” *A cracked laugh.* “Twenty years hating the man who saved my neck. Pour me something, Commander. Something strong.”",
+          },
+        ],
       },
       {
         id: "hanfeng_b4",
@@ -1314,9 +1323,9 @@ const YUNXI: CompanionStoryPack = {
         title: "I. Azure Lotuses for Cloudpeak",
         chapterTheme: "arrival",
         storyPrompt:
-          "Sworn to you, Yun Xi crosses to Cloudpeak for the first time in a century, carrying cuttings of Azure Mist lotus to plant in Cloudpeak's spring so that something of home will grow there. Supply Jade Lotuses and Dew Grass to settle the roots.",
+          "Sworn to you, Yun Xi wants something of Azure Mist growing towards your mountain. She has not set foot past the line where her mist ends in a hundred years, and does not mean to start for a flower; so she digs a lotus bed on the line itself, at the valley mouth, beside the Parting Thorn, and asks you to bring Cloudpeak's water down to meet hers. Supply Jade Lotuses and Dew Grass to settle the roots.",
         completionReply:
-          "*She kneels at the spring's edge, sleeves in the water, entirely unbothered by the mud.* “A hundred years I guarded one valley. I had forgotten a guardian may also plant something new.” *A small, surprised smile.* “It is strange to want things, Sect Master. I had better grow used to it.”",
+          "*She kneels in the new bed with her sleeves in the water, white mist on one side of her and grey road on the other, entirely unbothered by the mud.* “A hundred years I guarded one valley. I had forgotten a guardian may also plant something new.” *She presses the last root down and looks along the Cloudpeak road, where the lotus runners already lean.* “They will grow that way. I should like to see how far.” *A small, surprised smile.* “It is strange to want things, Sect Master. I had better grow used to it.”",
         innerThought: "He knelt in the mud beside me without being asked. People kneel before me. No one kneels beside me.",
         reqAffection: 30,
         reqHerbs: { lotus: 2 },
@@ -1332,9 +1341,9 @@ const YUNXI: CompanionStoryPack = {
         title: "II. Lessons in Mist",
         chapterTheme: "duty",
         storyPrompt:
-          "Yun Xi offers to teach the disciples the mist-step and asks for spirit bamboo slips and spirit ink to copy her lessons onto. During the first lesson she watches you correct a technique she has taught for eighty years, and falls silent.",
+          "Yun Xi offers to teach your disciples the mist-step, if they will come down to the terraces for it, and asks for spirit bamboo slips and spirit ink to copy her lessons onto. During the first lesson she watches you correct a technique she has taught for eighty years, and falls silent.",
         completionReply:
-          "*Afterwards she pours tea for two and studies you over the rim.* “That correction came from a form not taught in nine thousand years. I know because I read its last fragment as a girl.” *A long pause.* “I will not ask how old you are. I will only say you are very bad at seeming young.”",
+          "*Afterwards she pours tea for two and studies you over the rim.* “That correction came from a form not taught in nine thousand years. I know because I read its last fragment as a girl.” *Round the pavilion the mist has stopped breathing, the way it does when she forgets to tell it to.* “I will not ask how old you are. I will only say you are very bad at seeming young.”",
         innerThought: "Older than me. Much older. After a century of being the eldest in every room, how strange to feel like the young one.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1352,9 +1361,9 @@ const YUNXI: CompanionStoryPack = {
         title: "III. The Boy at the Gate",
         chapterTheme: "crisis",
         storyPrompt:
-          "The page tries again. Whatever you made of Lin Feng in the wet grass, Heaven lends him one more scene: a borrowed scrap of luck, the old ache for 'his' fairy, and a voice he takes for his own heart walk him to Cloudpeak's gate to 'take back' Yun Xi, certain the villain will be humiliated before her. Yun Xi asks you to stand beside her and say nothing. Prepare a Spirit Array Scroll in case the page does something foolish, and prove your power.",
+          "The page tries again. Whatever you made of Lin Feng in the wet grass, Heaven lends him one more scene: a borrowed scrap of luck, the old ache for 'his' fairy, and a voice he takes for his own heart walk him up the hundred and eight terraces to the Lotus Pavilion's gate to 'take back' Yun Xi, certain the villain will be humiliated before her. Yun Xi asks you to stand beside her at the gate and say nothing. Prepare a Spirit Array Scroll in case the page does something foolish, and prove your power.",
         completionReply:
-          "*She answers him herself, gently, before the whole gate.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost.* “No one bewitches me. I chose to stand here.” *Lin Feng flees. She does not watch him go.*",
+          "*She answers him herself, gently, before the gate and every family on the stair below it.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost and the spring skins over with ice.* “No one bewitches me. I cut that thread myself, on this terrace, with the whole valley watching. I chose to stand here.” *Lin Feng flees down the terraces. She does not watch him go.*",
         innerThought: "I loved that boy as a child. I will not let anything wear his face and call it destiny.",
         reqAffection: 60,
         reqTrust: 44,
@@ -1366,15 +1375,36 @@ const YUNXI: CompanionStoryPack = {
         trustGain: 10,
         aweGain: 6,
         setFlag: "yunxi_refused_destiny",
+        // How Lin Feng's destiny ended in the wet grass (Chapter 2) colours the Script's second try.
+        variants: [
+          {
+            flag: "lin_feng_released",
+            completionReply:
+              "*She answers him herself, gently, before the gate and every family on the stair below it.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost and the spring skins over with ice.* “No one bewitches me. I cut that thread myself, on this terrace, with the whole valley watching. I chose to stand here.” *The borrowed gold runs out of his thread like water from a cracked cup. He looks at his empty hands, then at the buckets the terrace families have set down on the steps, and after a while he picks up two of them and carries them down.* *She does not watch him go. She watches him carry them.*",
+            innerThought: "You gave him back to himself in the wet grass, and Heaven borrowed him for one more afternoon. He chose the buckets. I raised a boy who chose the buckets.",
+          },
+          {
+            flag: "lin_feng_harvested",
+            completionReply:
+              "*He comes up the stair with a pedlar's pack still on his back and Heaven's last loan shining on him like rain. She answers him herself, gently, before the gate and every family below it.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost.* “No one bewitches me. I cut that thread myself, on this terrace. I chose to stand here.” *The loan runs out of him all at once, and he is only a thin young man with a pack, ashamed in front of the whole valley.* *She sends Elder Sister Qing down after him with roasted lotus seeds for the road. She does not watch him go.*",
+            innerThought: "What Heaven fed him is on the Sect Master now, like weather. What is left of Feng'er is honest and poor and cross about both. I can love that.",
+          },
+          {
+            flag: "lin_feng_exploited",
+            completionReply:
+              "*She answers him herself, gently, before the gate and every family on the stair below it.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost.* “No one bewitches me. I cut that thread myself, on this terrace. I chose to stand here.” *Lin Feng flees down the terraces with the ring still whispering on his hand.* *This time she watches him all the way to the valley mouth.* “You left him the ring and gave his luck to Little Yue,” *she says, not quite a question.* “Then I will keep watching him for both of us.”",
+            innerThought: "Little Yue has never been so well. Feng'er has never been so hungry. The Sect Master does sums I cannot do; I will do the watching.",
+          },
+        ],
       },
       {
         id: "yunxi_b4",
         title: "IV. The Oldest Ward",
         chapterTheme: "covenant",
         storyPrompt:
-          "The old soul in Lin Feng's ring has been quiet since the night in the wet grass, but Yun Xi felt it hum at the gate, and she is done waiting for it to hum again. Before anyone decides its fate, she means to recast the oldest ward of Azure Mist, so that nothing in any ring can ever whisper in her valley again. Bring lotuses and stones for the rites, and stand inside the circle with her.",
+          "The old soul in Lin Feng's ring has been quiet since the night in the wet grass, but Yun Xi felt it hum at the pavilion gate, and she is done waiting for it to hum again. Before anyone decides its fate, she means to recast the oldest ward of Azure Mist, so that nothing in any ring can ever whisper in her valley again. Bring lotuses and stones for the rites, and stand inside the circle with her.",
         completionReply:
-          "*The ward closes over the valley like a held breath, and for the first time in years the mist is entirely her own.* “Whatever becomes of the thing in the ring, it will never whisper here again. Not to Feng'er. Not to any child I take in after him.” *She rests her forehead against your shoulder, a gesture a century out of practice.* “I have guarded others all my life. Let someone guard me for a while. Let it be you.”",
+          "*The ward closes over the valley like a held breath, and the mist settles down all hundred and eight terraces as it has not since a boy came home with a ring: hers, and nothing else's.* “Whatever becomes of the thing in the ring, it will never whisper here again. Not to Feng'er. Not to any child I take in after him.” *She rests her forehead against your shoulder, a gesture a century out of practice.* “I have guarded others all my life. Let someone guard me for a while. Let it be you.”",
         innerThought: "A century of being needed. One evening of being wanted. I know which I would rather keep.",
         reqAffection: 75,
         reqTrust: 55,
@@ -1442,7 +1472,7 @@ const YUNXI: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Dao Partner",
       sceneText:
-        "*She chooses the ceremony herself: Cloudpeak's lotus spring, the cuttings she brought now in full bloom, Lin Yue standing beside her as family.* “I have spent a century guarding others. Now I make a vow for myself.” *She binds your wrists together with a ribbon of living mist.* “Not a fated bride. Not the Fairy. Yun Xi, who chooses you.”",
+        "*She chooses the ceremony herself: the lotus bed she dug on the line at the valley mouth, its runners now in full bloom forty paces up the Cloudpeak road, Lin Yue standing beside her as family and the whole valley crowding the last terrace to see.* “I have spent a century guarding others. Now I make a vow for myself.” *She binds your wrists together with a ribbon of living mist, and the mist, for once, does exactly as it is told.* “Not a fated bride. Not the Fairy. Yun Xi, who chooses you.”",
       innerThought: "The red thread the Script tied on me is gone. The one I tied myself will hold.",
       deltas: { affection: 4, trust: 4, awe: 3, righteous: 4 },
     },
@@ -1451,6 +1481,7 @@ const YUNXI: CompanionStoryPack = {
     "Little Yue has grown so brave. I would like to take credit, but I suspect it was him.",
     "The spring Feng'er drained is filling again. Springs forgive more easily than people.",
     "Chi Lian sent a letter asking if I had 'finally found a man'. I sent back a frost-burned envelope.",
+    "The lotuses on the line have begun to creep up the Cloudpeak road. I measure them with my own feet. Not every night.",
     "He corrected a form older than my lineage. I keep thinking about it in the bath.",
     "A hundred and twenty years old and nervous before tea. How absurd. How pleasant.",
     "The thing in Feng'er's ring hums when it is near Cloudpeak, as if it recognises something.",
@@ -1490,7 +1521,7 @@ const SHENLIAN: CompanionStoryPack = {
   voice:
     "Dry, quick, faintly scandalous. Medical vocabulary used as innuendo (pulse, heat, circulation, 'open your meridians'). Calls the player 'child' or 'little Sovereign' with total confidence, which is dramatic irony: he is ten thousand years older. Eager and teasing from the first meeting, but genuinely hurt by being thought shameful.",
   arrivalScene:
-    "The smell of a botched Qi-Gathering Pill draws a woman in emerald silk straight past your gate guard and into the Alchemy Hall. She sniffs the cauldron, then you. “Your fire's too hot and your herbs are bruised, child. Whoever taught you alchemy should be flogged.” She pushes up her sleeves and takes over your furnace without asking. Twenty minutes later the pill is perfect, and she has not stopped looking at your hands.",
+    "A woman in emerald silk climbs your stair with a cracked cauldron strapped to her back, follows the smell of your latest botched Qi-Gathering Pill straight past the gate guard, and inspects the ruined Nine-Tripod Alchemy Hall like a debt collector. She sniffs your cauldron, then you. “Your fire's too hot and your herbs are bruised, child. Whoever taught you alchemy should be flogged.” She pushes up her sleeves and takes over your furnace without asking. Twenty minutes later the pill is perfect, and she has not stopped looking at your hands.",
   recruitSteps: [
     {
       title: "1. Scent of a Ruined Pill",
@@ -1561,7 +1592,7 @@ const SHENLIAN: CompanionStoryPack = {
         title: "III. The Boy With My Master's Cauldron",
         chapterTheme: "crisis",
         storyPrompt:
-          "A letter from Gu Wen: Bamboo Sanctuary has a new prodigy, Mu Qingyang, who found a 'heaven-sent' cauldron in a landslide, and they are sending men to take Shen Lian's rewritten notes so the boy's legend is complete. It is the Nine-Phoenix Cauldron. Prove your power and seal her wing with a Shield Talisman before the retrievers arrive.",
+          "A letter from an old friend, the Bamboo Sanctuary's master physician: the Sanctuary has a new prodigy, Mu Qingyang, who found a 'heaven-sent' cauldron in a landslide, and they are sending men to take Shen Lian's rewritten notes so the boy's legend is complete. It is the Nine-Phoenix Cauldron. Prove your power and seal her wing with a Shield Talisman before the retrievers arrive.",
         completionReply:
           "*The retrievers leave without the notes and with several new phobias. Shen Lian stands in the ruined doorway, very still.* “Landslide. They told me it was lost in a landslide, and they handed it to a boy because some sky-written story wanted him to have a treasure.” *Her voice cracks only once.* “You knew. Don't you dare apologise, child. Just tell me how we take it back.”",
         innerThought: "Twenty years I blamed myself for losing it. It was never lost. It was given away, like my life.",
@@ -1575,6 +1606,13 @@ const SHENLIAN: CompanionStoryPack = {
         trustGain: 10,
         aweGain: 6,
         setFlag: "shenlian_cauldron_truth",
+        variants: [
+          {
+            flag: "joined_guwen",
+            storyPrompt:
+              "A letter from Gu Wen: Bamboo Sanctuary has a new prodigy, Mu Qingyang, who found a 'heaven-sent' cauldron in a landslide, and they are sending men to take Shen Lian's rewritten notes so the boy's legend is complete. It is the Nine-Phoenix Cauldron. Prove your power and seal her wing with a Shield Talisman before the retrievers arrive.",
+          },
+        ],
       },
       {
         id: "shenlian_b4",
@@ -1606,7 +1644,7 @@ const SHENLIAN: CompanionStoryPack = {
       subtitle: "The seventh nightly inspection. The physician is asleep.",
       kind: "fun",
       sceneText:
-        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *A long silence.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
+        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *She stops grinding.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
       innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A lifetime at the furnace, and I've been out-doctored in my own wing.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -1640,7 +1678,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "intimate",
       isFadeToBlack: true,
       sceneText:
-        "*The new cauldron is banked low and humming. She loosens her emerald sash and lets the outer robe fall without ceremony.* “The final stage of dual refinement requires skin to skin. Every alchemist who tells you otherwise is a liar or a prude.” *She takes your hand and presses it flat over her heart, then slides it lower.* “There. Feel the circulation? Now match it, little Sovereign. Slowly. I'll tell you when.” *She does not tell you when for a long time, and then the furnace light gutters out.* *At dawn there are two perfect gold pills in the cauldron, and she is asleep across your chest with her hair everywhere.*",
+        "*The new cauldron is banked low and humming. She loosens her emerald sash and lets the outer robe fall without ceremony.* “The final stage of dual refinement requires skin to skin. Every alchemist who tells you otherwise is a liar or a prude.” *She takes your hand and presses it flat over her heart, then slides it lower.* “There. Feel the circulation? Now match it, little Sovereign. Slowly. I'll tell you when.” *She does not tell you when until the third stick of incense has burned down, and then the furnace light gutters out.* *At dawn there are two perfect gold pills in the cauldron, and she is asleep across your chest with her hair everywhere.*",
       innerThought: "Twenty years they called this indecent. They were right. It was magnificent.",
       deltas: { affection: 4, trust: 3 },
     },
@@ -1652,7 +1690,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Imperial Concubine",
       sceneText:
-        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
+        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and the Sanctuary physician's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
       innerThought: "Old as sin and blushing at my own ceremony. Disgraceful. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
@@ -1700,7 +1738,7 @@ const RUOXI: CompanionStoryPack = {
   voice:
     "Short, blunt sentences. Counts things (‘Three exchanges.’ ‘Forty-seven losses.’). Martial vocabulary for everything, including feelings. No compliments, ever, until she gives one and it lands like a blow. Proud and reluctant: early scenes are rivalry, sparks and grudging respect; warmth is earned late.",
   arrivalScene:
-    "A woman in sleeveless northern combat silks walks into your new Martial Arena, plants a frost glaive in the flagstones hard enough to crack them, and says to no one in particular: “Who is the master of this ring?” When you step forward she looks you over once, unimpressed. “Three exchanges. If you are weak, I take the arena. If you are strong, I stay until I am stronger.”",
+    "A woman in sleeveless northern combat silks walks into your new Martial Arena, plants a frost glaive in the flagstones hard enough to crack them, and says to no one in particular: “Who is the master of this ring? I am told he won the Azure Mist tournament by smiling.” When you step forward she looks you over once, unimpressed. “Three exchanges. If you are weak, I take the arena. If you are strong, I stay until I am stronger.”",
   recruitSteps: [
     {
       title: "1. Challenge on the Flagstone Ring",
@@ -1710,7 +1748,7 @@ const RUOXI: CompanionStoryPack = {
         "Stepping into the ring unarmed: “Three exchanges, Lady Bai. If you force me back one step, the arena is yours.”",
       replyLine:
         "*Your palm turns her glaive flat on the third exchange; she skids back, breathing hard, eyes blazing.* “...You did not move. You did not even draw.” *She yanks the glaive out of the stone.* “Again. Tomorrow. And every day until you do.”",
-      innerThought: "I have not lost since Qin Shuang. I did not lose today either. I simply did not win. That is different. It is.",
+      innerThought: "I have not lost since the Qin girl with the thunder sabre. I did not lose today either. I simply did not win. That is different. It is.",
     },
     {
       title: "2. A Weapon Rack and a Banner",
@@ -1735,7 +1773,7 @@ const RUOXI: CompanionStoryPack = {
         storyPrompt:
           "Ruoxi's northern glaive is too light for the strength she has gained sparring with you. Bring Copper Ore for a weighted haft, and prove your power so she has a reason to need it.",
         completionReply:
-          "*She swings the reweighted glaive once and the arena dust jumps.* “Better. Much.” *A long pause.* “...Thank you. Do not get used to that.”",
+          "*She swings the reweighted glaive once and the arena dust jumps.* “Better. Much.” *She sets the glaive in its rack, squares it, and does not turn round.* “...Thank you. Do not get used to that.”",
         innerThought: "First thanks I have said since Frostveil. It felt like losing a tooth. Not unpleasant.",
         reqAffection: 30,
         reqResources: { copper_ore: 15 },
@@ -1748,13 +1786,20 @@ const RUOXI: CompanionStoryPack = {
       },
       {
         id: "ruoxi_b2",
-        title: "II. A Letter From Qin Shuang",
+        title: "II. A Letter From the North",
         chapterTheme: "duty",
         storyPrompt:
-          "A challenge letter arrives from Qin Shuang, with a postscript: her cousin Qin Haoran has mastered 'a marvellous glacier art he found in the snow'. Ruoxi goes white, then very quiet. She asks you to drill her through the night. Supply wolf pelts for northern winter gear and match her power.",
+          "A challenge letter arrives from Frostveil, from the girl with the thunder sabre whom Ruoxi has duelled since childhood, with a postscript: the writer's cousin Qin Haoran has mastered 'a marvellous glacier art he found in the snow'. Ruoxi goes white, then very quiet. She asks you to drill her through the night. Supply wolf pelts for northern winter gear and match her power.",
         completionReply:
           "*At dawn she sits in the snow beside the arena, glaive across her knees.* “He found it in the snow. My clan's art. My grandmother's art. He found it in the snow.” *She tells you everything, in short hard sentences.* “Do not pity me. Spar with me tomorrow. That is better than pity.”",
         innerThought: "I told him all of it. I have told no one all of it. He listened like a wall listens. Steady. I can lean on that.",
+        variants: [
+          {
+            flag: "joined_qinshuang",
+            storyPrompt:
+              "A challenge letter arrives from Qin Shuang, with a postscript: her cousin Qin Haoran has mastered 'a marvellous glacier art he found in the snow'. Ruoxi goes white, then very quiet. She asks you to drill her through the night. Supply wolf pelts for northern winter gear and match her power.",
+          },
+        ],
         reqAffection: 45,
         reqTrust: 30,
         reqResources: { frost_wolf_pelt: 4 },
@@ -1913,7 +1958,7 @@ const MINGYUE: CompanionStoryPack = {
   voice:
     "Lazy, musical, lightly teasing. Describes people as notes and chords ('you're a low C, darling'). Long vowels, trailing phrases, sudden precise observations. Flirts as easily as breathing, but goes very quiet and plain-spoken about Liu Qing.",
   arrivalScene:
-    "A pipa melody drifts up the mountain path at dusk, and every outer disciple on the slope stops walking. A woman in star-silk climbs into view, instrument on her hip, and plays a last chord at your gate that makes the lanterns sway. “They said the master of Cloudpeak has a voice like a deep bell,” she says. “I came to tune by it.” She tilts her head, listening to something in you. “Mm. They were right. And there's a great deal more under it, isn't there?”",
+    "The pipa melody you last heard over the stalls of the Qingyun Border Market drifts up the mountain path at dusk, and every outer disciple on the slope stops walking. Ming Yue climbs into view in star-silk, instrument on her hip, and plays a last chord at your gate that makes the lanterns sway. “You were the one man in that market who listened to the song and not the rumour in it,” she says. “And they say the master of Cloudpeak has a voice like a deep bell. I came to tune by it.” She tilts her head, listening to something in you. “Mm. They were right. And there's a great deal more under it, isn't there?”",
   recruitSteps: [
     {
       title: "1. Tuning by a Bell",
@@ -1945,10 +1990,19 @@ const MINGYUE: CompanionStoryPack = {
         title: "I. A New Neck for an Old Pipa",
         chapterTheme: "arrival",
         storyPrompt:
-          "Ming Yue's pipa, the one Liu Qing gave her on the pleasure boat, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
+          "Ming Yue's pipa, the one an old friend gave her on a pleasure boat in the Jade Metropolis, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
         completionReply:
-          "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, the single character of Liu Qing's name, 'Qing'.* “Thank you for not asking why I wouldn't just buy a new one.”",
+          "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, a single character: ‘Qing’.* “Thank you for not asking whose name that is. Or why I wouldn't just buy a new one.”",
         innerThought: "He didn't ask. He knew there was a name on it. He let it stay mine.",
+        variants: [
+          {
+            flag: "joined_liuqing",
+            storyPrompt:
+              "Ming Yue's pipa, the one Liu Qing gave her on the pleasure boat, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
+            completionReply:
+              "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, the single character of Liu Qing's name, ‘Qing’.* “Thank you for not asking why I wouldn't just buy a new one.”",
+          },
+        ],
         reqAffection: 30,
         reqResources: { spirit_bamboo: 8 },
         reqStones: 90,
@@ -2003,10 +2057,20 @@ const MINGYUE: CompanionStoryPack = {
         title: "IV. The Songs She Never Sent",
         chapterTheme: "covenant",
         storyPrompt:
-          "Free of the charm, Ming Yue shows you a lacquered box: four years of songs written for Liu Qing and never sent. She wants to send them now, and she wants you to hear the last one first. Burn Lotus Incense in the rooftop pavilion and fund a courier to the Jade Metropolis.",
+          "Free of the charm, Ming Yue shows you a lacquered box: four years of songs written for a woman in the Jade Metropolis and never sent. She wants to send them now, and she wants you to hear the last one first. Burn Lotus Incense in the rooftop pavilion and fund a courier to the Jade Metropolis.",
         completionReply:
-          "*She plays the last song for you alone: half love, half apology, all Liu Qing.* *Then she seals the box and hands it to the courier.* “I've room in my heart for two melodies, darling. I always did. I was only afraid to play either one out loud.” *She kisses your palm.* “Thank you for making me brave enough to play both.”",
-        innerThought: "If Liu Qing writes back, I'll cry. If she doesn't, I'll still have the deep note. Either way, I'm singing again.",
+          "*She plays the last song for you alone: half love, half apology, all for the woman who gave her the pipa.* *Then she seals the box and hands it to the courier.* “I've room in my heart for two melodies, darling. I always did. I was only afraid to play either one out loud.” *She kisses your palm.* “Thank you for making me brave enough to play both.”",
+        innerThought: "If she writes back, I'll cry. If she doesn't, I'll still have the deep note. Either way, I'm singing again.",
+        variants: [
+          {
+            flag: "joined_liuqing",
+            storyPrompt:
+              "Free of the charm, Ming Yue shows you a lacquered box: four years of songs written for Liu Qing and never sent. She wants to send them now, and she wants you to hear the last one first. Burn Lotus Incense in the rooftop pavilion and fund a courier to the Jade Metropolis.",
+            completionReply:
+              "*She plays the last song for you alone: half love, half apology, all Liu Qing.* *Then she seals the box and hands it to the courier.* “I've room in my heart for two melodies, darling. I always did. I was only afraid to play either one out loud.” *She kisses your palm.* “Thank you for making me brave enough to play both.”",
+            innerThought: "If Liu Qing writes back, I'll cry. If she doesn't, I'll still have the deep note. Either way, I'm singing again.",
+          },
+        ],
         reqAffection: 75,
         reqTrust: 55,
         reqIncense: 1,
@@ -2049,7 +2113,7 @@ const MINGYUE: CompanionStoryPack = {
       subtitle: "The part of the quarrel on the dock she has never said aloud.",
       kind: "fun",
       sceneText:
-        "*No pipa tonight. You already know about the boat and the dock; tonight she tells you the part she left out.* “When she asked me to come to the Metropolis, what I said was cruel. What I meant was: I love you, and I'm terrified of needing anyone that much.” *She's quiet a long time.* “Four years, and I've finally said it out loud. To the wrong person.” *She laughs, wet-eyed, and leans against you.* “Or the right one, for practice. You said a heart isn't a room with one bed. I'm starting to believe you, darling. That's the frightening part.”",
+        "*No pipa tonight. You already know about the boat and the dock; tonight she tells you the part she left out.* “When she asked me to come to the Metropolis, what I said was cruel. What I meant was: I love you, and I'm terrified of needing anyone that much.” *Her fingers rest on the strings without playing them.* “Four years, and I've finally said it out loud. To the wrong person.” *She laughs, wet-eyed, and leans against you.* “Or the right one, for practice. You said a heart isn't a room with one bed. I'm starting to believe you, darling. That's the frightening part.”",
       innerThought: "I said the thing I couldn't say on the dock. To him first, like a rehearsal. He listened as if it were the real performance.",
       deltas: { affection: 3, trust: 4 },
     },
@@ -2104,7 +2168,7 @@ const HUAQIAN: CompanionStoryPack = {
   sectRole: "Velvet Assassin",
   bio: "The Blood-Lotus Pavilion's best assassin, contracted to kill you. She failed. She has been 'trying again' every few nights since, and getting closer each time, though not with a knife.",
   backstory:
-    "Hua Qian has no family name; the Blood-Lotus Pavilion bought her at six and gave her a number instead. At fifteen she killed her own handler for cheating her on a fee, and the guild kept her because she had never failed a contract. Blood-Lotus contracts are sealed in the assassin's own blood with a slow poison: fulfil the contract by the third full moon, or the poison fulfils it for you. The seal does not read paper. It waits on the target's thread, and nothing else will quiet it. Her contract on the new master of Cloudpeak came with an unusually large fee, no patron's name, and a gold-threaded seal she has never seen before. Through your Fate Sight her thread is black with that poison, and wound through with a gold strand that leads up toward the Upper Realm. She came in the night with a throat-petal blade. You caught it between two fingers and asked if she'd like some tea. She has not stopped coming back.",
+    "Hua Qian has no family name; the Blood-Lotus Pavilion bought her at six and gave her a number instead. At fifteen she killed her own handler for cheating her on a fee, and the guild kept her because she had never failed a contract. Blood-Lotus contracts are sealed in the assassin's own blood with a slow poison: fulfil the contract by the third full moon, or the poison fulfils it for you. The seal does not read paper. It waits on the target's thread, and nothing else will quiet it. Her contract on the new master of Cloudpeak came with an unusually large fee, no patron's name, and a gold-threaded seal she has never seen before. Through your Fate Sight her thread is black with that poison, and wound through with a gold strand that leads up toward the Upper Realm. She came through your window on the first night of the lantern festival with a throat-petal blade, and found the lamp lit, two cups poured, and her target reading her contract. She has not stopped coming back.",
   personalityTags: ["Silent Killer", "Dry as a Blade", "Thaws in Secret"],
   favoriteThings: ["Rooftops under a full moon", "Oiled blades", "Plum-blossom ink"],
   petPeeves: ["Noisy bells", "Sloppy targets", "Empty threats"],
@@ -2121,17 +2185,54 @@ const HUAQIAN: CompanionStoryPack = {
   voice:
     "Sparse. Whispers. Two to six words where possible. No exclamations, no questions she doesn't need. Counts her attempts (‘Attempt nine.’). Cold until thawed; once thawed, wicked, dry and shamelessly forward, still in very few words.",
   arrivalScene:
-    "There is no arrival. One night the candle by your desk goes out without a breath of wind, and a blade shaped like a crimson petal is resting against your throat. “Contract,” a woman's voice whispers behind you. “Nothing personal.” You catch the blade between two fingers without turning around. “Would you like some tea first?” A long silence. Then, very quietly: “...Yes.”",
+    "The festival lanterns are still strung across the Gorge when she comes back, through the window again, out of habit. Hua Qian sits on your sill with her knees drawn up and the petal blade sheathed, and looks at the second cup you left out as if it were a trap whose spring she cannot find. “Contract,” she says, and touches her wrist, where her blood went into the wax. “Still in here.” Her eyes go from the cup to you. “Target poured my tea. Came to see why.”",
+  arrivalVariants: [
+    {
+      flag: "hua_qian_spared",
+      text: "Three nights after the lantern festival she comes back by the door, like a guest, with her hands empty and in plain sight, which for Hua Qian is a kind of undressing. The contract you burned in your lamp is ash. The seal pressed into her blood is not, and she has been counting the days on her fingers. “Burned my paper,” she says. “Poured my tea. Asked for nothing.” She looks at the second cup, already poured again. “Came to find out why.”",
+    },
+    {
+      flag: "hua_qian_bound",
+      text: "She comes back at dawn with blood drying on her cuffs and the Blood-Lotus ledger under her arm. Hua Qian sets it on your desk, opens it to the page with your name, and turns it so you can read the brokers' marks beneath, every one of them struck through. “Sold me. Ordered me silenced after.” She wipes her knife on your blotter, one side, then the other. “Not any more.” Then she sits on your windowsill as if it had been hers for years, and waits for the tea.",
+    },
+    {
+      flag: "hua_qian_turned",
+      text: "She comes back from above the clouds four days later, the double fee already spent on new knives, wearing an expression you have not seen on her yet: amusement. Hua Qian drops a receipt on your desk, stamped with the Tribunal's own seal. “You're dead. Official.” She takes the cup you left out on the sill. “Clerk wept. At the reading.” She drinks. “Paid me twice to kill you. Didn't. Want to see what you pay for staying.”",
+    },
+  ],
   recruitSteps: [
     {
       title: "1. Attempt One and a Half",
-      desc: "However the lantern night ended for her contract, the Blood-Lotus assassin is back on your windowsill. Show her the target is still not easy.",
+      desc: "Whatever the lantern night made of her contract, the Blood-Lotus assassin is back on your windowsill. Show her the target is still not easy.",
       reqPower: 140,
       dialogueLine:
         "Not turning from the desk, sliding the second cup an inch toward the window: “You came back. The tea's still warm. Sit, or try again. I don't mind which.”",
       replyLine:
-        "*Three breaths on the sill. She counts them; you can see her lips move.* “...Attempt one. And a half.” *She sits instead, and takes the cup.* “Contract's settled. Your way. Not mine.” *She drinks.* “Still came back. Don't know why. Annoying.”",
-      innerThought: "He settled my contract before I'd finished reading it. Either he is mad or he is the most dangerous man I have ever been paid to kill. Came back to count which.",
+        "*Three breaths on the sill. She counts them; you can see her lips move.* “...Attempt one. And a half.” *She sits instead, and takes the cup.* “Contract's still open. Seal's still in me.” *She drinks.* “Still came back. Don't know why. Annoying.”",
+      innerThought: "He read my contract before I'd finished climbing in. Either he is mad or he is the most dangerous man I have ever been paid to kill. Came back to count which.",
+      variants: [
+        {
+          flag: "hua_qian_spared",
+          desc: "Three nights after he burned her contract in his lamp, the Blood-Lotus assassin is back on your windowsill. Show her the target is still not easy.",
+          replyLine:
+            "*Three breaths on the sill. She counts them; you can see her lips move.* “...Attempt one. And a half.” *She sits instead, and takes the cup.* “Paper's ash. Your way. Not mine.” *She drinks.* “Still came back. Don't know why. Annoying.”",
+          innerThought: "Burned my contract in his own lamp. Poured my tea. Either he is mad or he is the most dangerous man I have ever been paid to kill. Came back to count which.",
+        },
+        {
+          flag: "hua_qian_bound",
+          desc: "Her brokers are struck out of their own ledger, and the Blood-Lotus assassin is back on your windowsill. Show her the target is still not easy.",
+          replyLine:
+            "*Three breaths on the sill. She counts them; you can see her lips move.* “...Attempt one. And a half.” *She sits instead, and takes the cup.* “Brokers settled. My knife. Your list.” *She drinks.* “Still came back. Don't know why. Annoying.”",
+          innerThought: "He read me the line under my own contract. The one that killed me after. Handed me the names and asked no share. Came back to count why.",
+        },
+        {
+          flag: "hua_qian_turned",
+          desc: "Officially you are dead, and your killer is back on your windowsill with the receipt. Show her the corpse is still not easy.",
+          replyLine:
+            "*Three breaths on the sill. She counts them; you can see her lips move.* “...Attempt one. And a half.” *She sits instead, and takes the cup.* “Already killed you. On paper. Doesn't count.” *She drinks.* “Still came back. Don't know why. Annoying.”",
+          innerThought: "Paid double to have himself killed on paper. Laughed while he dictated it. Either he is mad or he is the most dangerous man I have ever been paid to kill. Came back to count which.",
+        },
+      ],
     },
     {
       title: "2. A Counter-Offer",
@@ -2140,8 +2241,13 @@ const HUAQIAN: CompanionStoryPack = {
       dialogueLine:
         "Setting a key beside the purse: “A room under the east eaves. Wages, not a fee. Try again whenever you like. I'd rather know where you are.”",
       replyLine:
-        "*She weighs the purse. Weighs the key. Weighs you.* “Wages.” *She tastes the word like a new poison.* “Paid by the target. To sleep under his roof.” *Something that might be the ghost of a smile.* “Deal. Attempt two. Soon.”",
-      innerThought: "Settled on paper. Not in the blood. Blood doesn't read paper. Two moons. Plenty of time to figure him out. Or not.",
+        "*She weighs the purse. Weighs the key. Weighs you.* “Wages.” *She tastes the word like a new poison.* “Paid by the target. To sleep under his roof.” *One corner of her mouth moves before she can stop it.* “Deal. Attempt two. Soon.”",
+      innerThought: "Seal's in the blood. Blood doesn't read paper. Two moons. Plenty of time to figure him out. Or not.",
+      variants: [
+        { flag: "hua_qian_spared", innerThought: "Paper's ash. Seal isn't. Blood doesn't read paper. Two moons. Plenty of time to figure him out. Or not." },
+        { flag: "hua_qian_bound", innerThought: "Brokers struck out. Seal isn't. Blood doesn't read ledgers. Two moons. Plenty of time to figure him out. Or not." },
+        { flag: "hua_qian_turned", innerThought: "Dead on paper. Breathing in the blood. Blood doesn't read reports. Two moons. Plenty of time to figure him out. Or not." },
+      ],
     },
   ],
   bondQuest: {
@@ -2172,6 +2278,23 @@ const HUAQIAN: CompanionStoryPack = {
         chapterTheme: "duty",
         storyPrompt:
           "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. Whatever became of the paper on the lantern night, the seal was pressed in her blood, and blood keeps its own count. She tells you, in eleven words, what it is. Bring Blood Orchids, Cliff Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
+        variants: [
+          {
+            flag: "hua_qian_spared",
+            storyPrompt:
+              "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. The paper burned in your lamp on the lantern night; the seal was pressed in her blood, and blood keeps its own count. She tells you, in eleven words, what it is. Bring Blood Orchids, Cliff Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
+          },
+          {
+            flag: "hua_qian_bound",
+            storyPrompt:
+              "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. The brokers who sold her are struck out of their own ledger, but the seal was pressed in her blood, not their ink, and blood keeps its own count. She tells you, in eleven words, what it is. Bring Blood Orchids, Cliff Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
+          },
+          {
+            flag: "hua_qian_turned",
+            storyPrompt:
+              "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. The sky has your death report on file, in her hand; the seal was pressed in her blood, and blood keeps its own count, and it can hear your pulse from the roof. She tells you, in eleven words, what it is. Bring Blood Orchids, Cliff Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
+          },
+        ],
         completionReply:
           "*The Alchemy Hall's tonic steadies her breathing. Hua Qian sits on the alchemy bench, watching you over the rim of the cup.* “Could have let it take me. Problem solved.” *You tell her that's not the kind of problem you solve. She looks away.* “...Stupid target.”",
         innerThought: "Pavilion paid to keep me useful. He paid to keep me breathing. Counted the coins twice. Not the same coins. Want to learn the difference.",
@@ -2192,7 +2315,7 @@ const HUAQIAN: CompanionStoryPack = {
         title: "III. Who Paid for Your Death",
         chapterTheme: "crisis",
         storyPrompt:
-          "A night of cipher work in the Shadow Hall breaks the contract's gold-threaded seal: it belongs to the Upper Tribunal, the private mark of Cardinal Yin, the Script's enforcer. That same night her guild master comes to finish both of you, the failed blade and the unkillable target. Supply Spirit Ink for the cipher work and match the guild master's power.",
+          "A night of cipher work in the Shadow Hall breaks the contract's gold-threaded seal: it belongs to the Upper Tribunal, the private mark of Cardinal Yin, Patriarch Cang's enforcer. That same night her guild master comes to finish both of you, the failed blade and the unkillable target. Supply Spirit Ink for the cipher work and match the guild master's power.",
         completionReply:
           "*The guild master falls on your courtyard stones with Hua Qian's petal blade in his throat. She wipes it clean, slowly.* “Cardinal Yin. Upper Realm. Paid to kill you before you were anyone.” *She looks up at you, and for the first time there is something hot under the ice.* “He knew what you'd become. I want to meet him. Very much.”",
         innerThought: "Someone in the sky wanted him dead early. Then the sky is my new target.",
@@ -2226,6 +2349,23 @@ const HUAQIAN: CompanionStoryPack = {
         affGain: 12,
         trustGain: 12,
         setFlag: "bond_huaqian_complete",
+        variants: [
+          {
+            flag: "hua_qian_spared",
+            storyPrompt:
+              "The third moon rises, and the seal in Hua Qian's blood still waits on one thing: the end of the thread it was sealed against. The sky was sent nothing on the lantern night but smoke from your lamp, and it has noticed that the villain of Cloudpeak is still breathing; a Tribunal clerk is on his way down to check his file. But the contract never named you. Fate Sight reads the line under the blood: ‘the villain of Cloudpeak, as written’. It named a part. For one night you mean to step out of it. Forge a blade fine enough to cut a written line, burn Lotus Incense to keep the Script's eye heavy, and put the knife in her hand.",
+          },
+          {
+            flag: "hua_qian_bound",
+            storyPrompt:
+              "The third moon rises, and the seal in Hua Qian's blood still waits on one thing: the end of the thread it was sealed against. The sky has noticed its brokers going quiet one by one, and the villain of Cloudpeak still breathing; a Tribunal clerk is on his way down to check his file. But the contract never named you. Fate Sight reads the line under the blood: ‘the villain of Cloudpeak, as written’. It named a part. For one night you mean to step out of it. Forge a blade fine enough to cut a written line, burn Lotus Incense to keep the Script's eye heavy, and put the knife in her hand.",
+          },
+          {
+            flag: "hua_qian_turned",
+            storyPrompt:
+              "The third moon rises, and the seal in Hua Qian's blood still waits on one thing: the end of the thread it was sealed against. The sky filed your death on the lantern night, in her hand, and has just noticed that the corpse is still breathing; a Tribunal clerk is on his way down to check his own file. But the contract never named you. Fate Sight reads the line under the blood: ‘the villain of Cloudpeak, as written’. It named a part. For one night you mean to step out of it. Forge a blade fine enough to cut a written line, burn Lotus Incense to keep the Script's eye heavy, and put the knife in her hand.",
+          },
+        ],
       },
     ],
   },
@@ -2330,15 +2470,15 @@ const XIEWUYOU: CompanionStoryPack = {
   voice:
     "Elegant, quiet, courtly; weiqi metaphors and invented classical quotations (‘The Annals of Ash say...’). Calls the player 'my lord' with absolute and slightly frightening sincerity. Smiles at the worst moments. A habit, not a quirk: he never sits with his back to a door, except, eventually, in the player's presence.",
   arrivalScene:
-    "A thin scholar in faded ministerial black is waiting inside your locked study when you return, playing both sides of a weiqi board against himself. “Forgive the intrusion, Sect Master. Your locks are excellent; I am simply better.” He places a stone. “You rebuilt a sect the Script ruined, sheltered the girl it marked for death, and smiled at Azure Peak while they thanked you for it.” He looks up, and his eyes are very bright. “I have waited twelve years for someone else to see the board. Will you let me play on your side?”",
+    "When you open your eyes after laying your Foundation, a thin scholar in faded ministerial black is sitting on your steps with a closed fan across his knees, playing both sides of a weiqi board against himself. “Forgive the intrusion, Sect Master. I have followed your name across two provinces.” He places a stone. “You rebuilt a sect the Script ruined, sheltered the girl it marked for death, and smiled at Azure Peak while they thanked you for it. Every hero they send you loses.” He looks up, and his eyes are very bright. “I have waited twelve years for someone else to see the board. I would like to serve whoever keeps winning.”",
   recruitSteps: [
     {
-      title: "1. The Board in Your Study",
-      desc: "Xie Wuyou has broken into your study to propose an alliance over a game of weiqi.",
+      title: "1. The Board on Your Steps",
+      desc: "Xie Wuyou has carried his weiqi board across two provinces to propose an alliance over a game.",
       dialogueLine:
         "Sitting opposite him and placing a single stone: “You were right, Secretary Xie. About all of it. The Ledger, the accidents, the fire.”",
       replyLine:
-        "*His hand stops above the board. For a long moment he does not breathe.* “...No one has ever said those words to me. Twelve years.” *He sets down his stone with great care, and resigns the game.* “My lord. Whatever you require. Forever.”",
+        "*His hand stops above the board, the stone pinched between two fingers, and stays there.* “...Twelve years I have said those words to walls.” *He sets down his stone with great care, and resigns the game.* “My lord. Whatever you require. Forever.”",
       innerThought: "Not mad. Never mad. And the man who knows it sits across from me with something older than the Annals in his eyes. I will burn the world for him if he asks. I will burn it if he doesn't.",
     },
     {
@@ -2589,7 +2729,7 @@ const CHILIAN: CompanionStoryPack = {
         storyPrompt:
           "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or something wearing it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Heaven-Stabilising Ward, and let her answer.",
         completionReply:
-          "*The enforcers lie broken on the lotus-stones. Chi Lian stands over the crack, steam curling around her ankles, and answers the voice at last.* “Three hundred years you said nothing, Grandmother, and now you want me alone? No. When I come to the Eclipse, I come with him, and you will receive us both.” *The crack hisses shut. Her hands are shaking. She hides them in your sleeves.*",
+          "*The enforcers lie broken on the lotus-stones. Chi Lian stands over the crack, steam curling around her ankles, and answers the voice at last.* “Three hundred years you've whispered in my steam and never once said my name, Grandmother, and now you want me alone? No. When I come to the Eclipse, I come with him, and you will receive us both.” *The crack hisses shut. Her hands are shaking. She hides them in your sleeves.*",
         innerThought: "Everyone in my line leaves. I am going to be the first who stays, and makes the sky come to me.",
         reqAffection: 60,
         reqTrust: 42,
@@ -2630,10 +2770,10 @@ const CHILIAN: CompanionStoryPack = {
       id: "chilian_m1",
       ...STAGE[1],
       title: "Whoever Looks Away Pours",
-      subtitle: "Her favourite game. Nobody has beaten her in two hundred years.",
+      subtitle: "Her favourite game. She has not lost it since she was fifteen.",
       kind: "fun",
       sceneText:
-        "*She has wanted a proper game since the night you first walked into her steam, and tonight she has one set: the spring cleared, the wine warming on the rim, two of her guards to judge.* “Whoever looks away first pours. No excuses. No interruptions.” *You hold her gaze. An hour passes. The wine goes cold. The judges change shifts twice. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
+        "*She has wanted to finish the game you poured your way out of on the night you first walked into her steam, and tonight she has one set: the spring cleared, the wine warming on the rim, two of her guards to judge.* “Whoever looks away first pours. No excuses. No interruptions.” *You hold her gaze. An hour passes. The wine goes cold. The judges change shifts twice. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
       innerThought: "He outwaited me. Me. What is he, a mountain? I want to find out how long he can last at other things.",
       deltas: { affection: 2, trust: 2, awe: 3 },
     },
@@ -2655,7 +2795,7 @@ const CHILIAN: CompanionStoryPack = {
       subtitle: "Steam, cold wine, and the grandmother who tore the sky.",
       kind: "fun",
       sceneText:
-        "*Late, with the spring gone quiet, she tells you about her mother: brilliant, restless, gone into the Eclipse after Chi Yue and never back.* “Grandmother tore the sky and walked away. Mother chased her. Every Chi woman leaves.” *She traces the rim of her cup.* “So I made a throne and stayed on it for three hundred years so nobody could see me want to.” *You tell her she doesn't have to choose between leaving and being left. She is quiet for a long time.* “...Don't be wise at me, boy. It's unattractive.” *She does not let go of your hand.*",
+        "*Late, with the spring gone quiet, she tells you about her mother: brilliant, restless, gone into the Eclipse after Chi Yue and never back.* “Grandmother tore the sky and walked away. Mother chased her. Every Chi woman leaves.” *She traces the rim of her cup.* “So I made a throne and stayed on it for three hundred years so nobody could see me want to.” *You tell her she doesn't have to choose between leaving and being left. She sinks until the water reaches her lips and blows a slow line of bubbles across the spring, which is what she does instead of crying.* “...Don't be wise at me, boy. It's unattractive.” *She does not let go of your hand.*",
       innerThought: "I told him the one story I never tell. In my own spring. Sober. Something has gone very wrong with me. I hope it stays wrong.",
       deltas: { affection: 3, trust: 4 },
     },
@@ -2667,7 +2807,7 @@ const CHILIAN: CompanionStoryPack = {
       kind: "intimate",
       isFadeToBlack: true,
       sceneText:
-        "*She draws you into the deepest spring, where the steam is so thick the lanterns turn to red smudges. A crimson silk ribbon slides from her hair and loops around your wrist.* “Tonight, I lead.” *She ties the knot, slow, with her teeth, then guides your bound hand to the tie of her robe.* “Pull. ...There. Now look at me, boy. Don't you dare look away.” *You don't. Halfway through the night the ribbon somehow ends up around her wrist instead, and she laughs, delighted and breathless, as the steam swallows the last of the light.* *At dawn she is draped across you on the warm stones, smug as a cat.* “A draw. I'll allow it.”",
+        "*She draws you into the deepest spring, where the steam is so thick the lanterns turn to red smudges. The red ribbon from her oath, which she has worn in her hair ever since, slides loose and loops around your wrist.* “Tonight, I lead.” *She ties the knot, slow, with her teeth, then guides your bound hand to the tie of her robe.* “Pull. ...There. Now look at me, boy. Don't you dare look away.” *You don't. Halfway through the night the ribbon somehow ends up around her wrist instead, and she laughs, delighted and breathless, as the steam swallows the last of the light.* *At dawn she is draped across you on the warm stones, smug as a cat.* “A draw. I'll allow it.”",
       innerThought: "Every man before him wanted to tame me or kneel to me. He wanted to play. I'm keeping him.",
       deltas: { affection: 4, trust: 3, awe: 1 },
     },
@@ -2727,25 +2867,25 @@ const QINGCHENG: CompanionStoryPack = {
   voice:
     "Measured, courtly, every sentence weighed like a coin. Ledger and contract vocabulary: terms, interest, collateral, receipts. Calls the player 'Sect Master' with precise courtesy in public and 'my lord' privately once she knows who he is: devoted, possessive and a little terrifying. Romance is a negotiation; she likes to set the terms, and likes it even more when he rewrites them.",
   arrivalScene:
-    "A lacquered sedan chair stops at your gate at sunset, and its bearers are Upper Court guards in disguise; you recognise the stance. Gu Qingcheng steps out in phoenix-embroidered silk, a red-bound ledger under one arm. “Sect Master. The Jade Metropolis says you are a gentle young man who rebuilds ruins.” She smiles. “The Upper Tribunal says you are an anomaly they have been told to correct. I came to see which one I should invest in.”",
+    "A woman in plain grey is waiting in your guest room when you come back from the banquet, sitting very upright with a red-bound ledger on her knees, and none of your guards saw her pass. Gu Qingcheng rises and bows the way the Upper Court bows; she has not quite unlearned it. “Sect Master. The Jade Metropolis says you are a gentle young man who rebuilds ruins.” She smiles. “The Upper Tribunal says you are an anomaly it has paid to have corrected. I came to see which one I should invest in.”",
   recruitSteps: [
     {
-      title: "1. An Investor at Sunset",
-      desc: "Gu Qingcheng arrives with word that the Upper Tribunal has taken an interest in you, and a red-bound ledger she will not yet open.",
+      title: "1. An Investor in Grey",
+      desc: "Gu Qingcheng brings word that the Upper Tribunal has paid for your correction, and a red-bound ledger with your name on its newest page.",
       dialogueLine:
         "Pouring amber wine without hurry: “You didn't come to warn me, Lady Gu. You came to see whether I'm worth the risk of warning.”",
       replyLine:
-        "*She tilts her head, golden hairpin chiming softly.* “Clever. Half the Upper Court underestimates you; the other half fears you and doesn't know why.” *She sets the ledger on the table, unopened.* “Let's see which half is right.”",
-      innerThought: "He looked at my bearers' feet before my face. A man who reads stance before beauty. I'll have to raise my price.",
+        "*She tilts her head.* “Clever. Half the Upper Court underestimates you; the other half fears you and doesn't know why.” *She opens the ledger to its newest page and turns it toward you: your name in black ink, beside a seal you last saw on an assassin's contract.* “Let's see which half is right.”",
+      innerThought: "He looked at my hands before my face: where the ledger sat, where a knife would be. A man who reads stance before beauty. I'll have to raise my price.",
     },
     {
       title: "2. The Inner Ledger Chamber",
       desc: "Provide Stones to establish Gu Qingcheng's Phoenix intelligence wing inside your sect.",
       reqStones: 55,
       dialogueLine:
-        "Handing over a sovereign seal: “The upper lantern wing is yours. No terms beyond this one: you never sell me.”",
+        "Handing over a sovereign seal: “A hall with no windows, as you asked. No terms beyond this one: you never sell me.”",
       replyLine:
-        "*She studies the seal, then you, for a long moment.* “No one has ever offered me a contract with only one clause.” *She presses two cool fingers to your collarbone, as if marking a signature.* “Accepted, Sect Master. I never sell my partners. I do, however, charge interest.”",
+        "*She reads the seal's carving twice, as if a second clause might be hiding in it.* “One clause. The Upper Court's had forty.” *She presses two cool fingers to your collarbone, as if marking a signature.* “Accepted, Sect Master. I never sell my partners. I do, however, charge interest.”",
       innerThought: "A partner, not an owner. Nine years of being owned, and this is the first man who didn't try.",
     },
   ],

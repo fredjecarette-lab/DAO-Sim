@@ -305,7 +305,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "chu_tianming_exploited",
     title: "Chu Tianming: Sent Wandering",
     ledger:
-      "Forgiven over wine, Chu Tianming now wanders into the sects that mocked Cloudpeak, stumbling onto treasure the way heroes do. Much of it was carried off your burning mountain ten thousand years ago, and each month a piece of it stumbles home.",
+      "Forgiven over wine, Chu Tianming now wanders into the sects that mocked Cloudpeak, stumbling onto treasure the way heroes do. Much of it was carried down from your burning mountain while it still smoked, and each month a piece of it stumbles home.",
     effects: { huntSpoils: 0.04, doubleDrop: 0.02 },
     effectText: "+4% hunting spoils, +2% double-drop chance",
     reactions: [
@@ -424,7 +424,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+4% gathering speed, +3% Heart Demon ward",
     reactions: [
       { companionId: "yaoling", affection: 8, line: "“Mm-hm! Everything's singing, Sunlight: every leaf in the valley just stood up taller!” *She hugs you, then a bamboo stalk.*" },
-      { companionId: "guwen", affection: 6, line: "“Hm. The boy asked me to teach him properly.” *He clears his throat.* “Brother, I owe you a folio's worth of thanks.”" },
+      { companionId: "guwen", affection: 6, line: "“Hm. The boy asked me to teach him properly.” *He clears his throat.* “Patient, I owe you a folio's worth of thanks.”" },
       { companionId: "xiuyin", affection: 4, line: "“That was… kind. Correct, I mean. The array of it was correct… mm.”" },
       { companionId: "xuanji", affection: 5, line: "*She pours before she answers.* “Water finds its level once you stop damming it, young man. Sit. Drink.”" },
       { companionId: "shenlian", affection: 2, line: "“Herbs a hand taller overnight. Child, you've just doubled my pill output and I didn't even have to flirt with you. Much.”" },
@@ -503,7 +503,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "xiewuyou", affection: 6, line: "“Heaven moved a stone and you let it, then turned the whole corner of the board. My lord, I need to sit down.”" },
       { companionId: "qingcheng", affection: 5, line: "“Heaven paid for a betrayal and received a forged receipt. My lord, I've never been prouder of a fraud.”" },
       { companionId: "huaqian", affection: 3, line: "“Their strings. Your scissors. Good.”" },
-      { companionId: "luchen", affection: -2, line: "“You let one of us walk the black thread to the end so Heaven would watch? ...It worked. I hate that it worked, Big Brother {surname}.”" },
+      { companionId: "luchen", affection: -2, line: "“You let Heaven think it had won, and caught them before they took a step? ...It worked. I still hate lying to anyone, even the sky, Big Brother {surname}.”" },
       { companionId: "waner", affection: 4, line: "“A false betrayal, played straight to the last line~ Oh, I'm going to have that scene painted.”" },
     ],
   },
@@ -684,7 +684,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+4% Heart Demon ward, +3% gathering speed",
     reactions: [
       { companionId: "tieshan", affection: 6, line: "“Farming. Good. I'll send him seeds.” *A rare pause.* “Well done, little brother.”" },
-      { companionId: "yanfeiyan", affection: 5, line: "“Ten thousand soldiers home, and no graves dug. How many? ...None. Noted. Brother, I've nothing to carry on with.”" },
+      { companionId: "yanfeiyan", affection: 5, line: "“Ten thousand soldiers home, and no graves dug. How many? ...None. Noted. My Lord, for once I've nothing to carry on with.”" },
       { companionId: "yanming", affection: 3, line: "“A war-god with a hoe! I'll forge him a good one. First plough I've made in years, Sovereign.”" },
       { companionId: "fengling", affection: -2, line: "“You sent the god of war to plough a field? I had a whole victory speech ready. Ha. Fine.”" },
       { companionId: "duguxue", affection: -1, line: "“Wasted opponent.”" },

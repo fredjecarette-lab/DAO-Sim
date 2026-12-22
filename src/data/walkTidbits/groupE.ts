@@ -218,7 +218,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Ask how to sweeten the lake", tone: "right", r: 2, qi: 18, trust: 4, msg: "She named the spirit reeds that would clean it, and that evening you sent seedlings down to the headman." },
         { label: "Make the liars share", tone: "demon", d: 2, qi: 20, affection: 3, trust: 2, msg: "Xuan Ji hid her laugh in her sleeve, badly, and said you would make a dreadful, wonderful magistrate." },
-        { label: "Have her taste your water", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "She sipped from your flask, considered for a long time, and would say only one word: “Old.”" },
+        { label: "Have her taste your water", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "She sipped from your flask, let it steep on her tongue, and would say only one word: “Old.”" },
       ],
     },
     {

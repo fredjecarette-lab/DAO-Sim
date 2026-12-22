@@ -96,7 +96,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "charm",
             label: "Wave at the lamp",
             prompt: "*You give the lamp a small, courteous wave as you pass.*",
-            reply: "*The thread inside spins in a tiny, delighted circle.* *Yun Xi stops on the path and closes her eyes.* “You have made it worse. Now it will do that for the spring keeper, and she will ask me why, and I will have to say something dignified.” *A long pause.* “There is nothing dignified to say. It is simply in love with you, like its mother.”",
+            reply: "*The thread inside spins in a tiny, delighted circle.* *Yun Xi stops on the path and closes her eyes.* “You have made it worse. Now it will do that for the spring keeper, and she will ask me why, and I will have to say something dignified.” *Mist gathers at her hem, and thins again.* “There is nothing dignified to say. It is simply in love with you, like its mother.”",
             thought: "Like its mother. I said it out loud, on a public path, about a lamp. A hundred and twenty years old and undone by stationery.",
           },
           {
@@ -498,7 +498,7 @@ export const DREAMS_F: Record<string, Dream> = {
         ask: "There's a door in my palace I haven't opened in three hundred years. Be here when I do. Don't make me ask twice.",
         need: { kind: "court" },
         scene:
-          "*It is a plain door at the end of the east wing, red lacquer gone brown with age, and the servants walk past it without looking, the way the Gorge walks under the scar.* *She stands before it for a long time with her hand on the latch.* “She left it open when she went. I closed it. Nobody has touched it since.” *She opens it.* *Dust, and silk gone to cobweb, and a child's bed far too small for the woman beside you. On the wall, in faded ink, a little girl has drawn the scar in the sky, and beneath it two figures, one tall and one small, both pointing up at it.* *Chi Lian looks at the drawing a long while.* “I was four. She told me Grandmother lived up there, and one day we'd go and visit.” *Her voice is perfectly level.* “She went without me.” *Then she pushes up her sleeves.* “This will be the guesthouse for the ones who come home. The first room they sleep in.” *She does not cry. She sneezes, violently, and blames the dust, and then she leans her forehead against your shoulder for a long time and blames nothing at all.*",
+          "*It is a plain door at the end of the east wing, red lacquer gone brown with age, and the servants walk past it without looking, the way the Gorge walks under the scar.* *She stands before it with her hand on the latch, and the steam she carries everywhere beads on the old lacquer.* “She left it open when she went. I closed it. Nobody has touched it since.” *She opens it.* *Dust, and silk gone to cobweb, and a child's bed far too small for the woman beside you. On the wall, in faded ink, a little girl has drawn the scar in the sky, and beneath it two figures, one tall and one small, both pointing up at it.* *Chi Lian looks at the drawing a long while.* “I was four. She told me Grandmother lived up there, and one day we'd go and visit.” *Her voice is perfectly level.* “She went without me.” *Then she pushes up her sleeves.* “This will be the guesthouse for the ones who come home. The first room they sleep in.” *She does not cry. She sneezes, violently, and blames the dust, and then she leans her forehead against your shoulder and blames nothing at all, not even the dust.*",
       },
     ],
     celebration: {
@@ -588,7 +588,7 @@ export const DREAMS_F: Record<string, Dream> = {
             label: "Look away on purpose and answer first",
             prompt: "*You look away first, deliberately, and say:* My question to answer. Ask.",
             reply: "*She stares at you, bird and all.* “You lost on purpose.” *She thinks about being offended and decides against it.* “Fine. Do you think they'll come?” *When you tell her yes, she studies you a long moment, then nods, and the bird on her head nods with her.* “Good. Then I'll believe it for one more night. On your word.”",
-            thought: "He gave me the game so I could ask the only question I had. Nobody's ever lost to me kindly before. I didn't know it could be done.",
+            thought: "He gave me the game so I could ask the only question I had. Grandmother never once lost to me. He lost kindly. I didn't know it could be done.",
           },
           {
             tone: "intimate",
@@ -698,7 +698,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "charm",
             label: "Point at the sky yourself",
             prompt: "*You sit beside her and point straight up at the scar.*",
-            reply: "*She looks at your finger, then up at the scar, then, slowly, lifts her own hand and points too.* *Below on the steps, three children see the queen and the lord pointing at the sky and shriek with joy.* “There,” *she says, still pointing.* “Now it's official. Grandmother can lodge a complaint.” *She does not lower her hand for a long time.*",
+            reply: "*She looks at your finger, then up at the scar, then, slowly, lifts her own hand and points too.* *Below on the steps, three children see the queen and the lord pointing at the sky and shriek with joy.* “There,” *she says, still pointing.* “Now it's official. Grandmother can lodge a complaint.” *She keeps pointing until her arm shakes, and then a little longer.*",
             thought: "My own finger, at the sky. Mother would have laughed. I think she's laughing somewhere. I think they both are.",
           },
           {
@@ -728,7 +728,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her a home is somewhere you can leave",
             prompt: "A home is somewhere you can leave, and choose to come back to. That's what makes it home.",
-            reply: "*She glares at the stone. Then at you. Then at the stone again, for a long time.* “That's unbearably wise and I hate it.” *She calls for the carver, and stands over him while he chisels the line away and writes a new one beneath: ‘Everyone who leaves comes back.’* “There,” *she says sullenly.* “It's not a rule. It's a curse. A nice one. Happy?”",
+            reply: "*She glares at the stone. Then at you. Then at the stone again, steam curling off her shoulders.* “That's unbearably wise and I hate it.” *She calls for the carver, and stands over him while he chisels the line away and writes a new one beneath: ‘Everyone who leaves comes back.’* “There,” *she says sullenly.* “It's not a rule. It's a curse. A nice one. Happy?”",
             thought: "Everyone who leaves comes back. It's a curse on the whole Gorge. I laid it myself, because he was right. I'll never forgive him.",
           },
           {
@@ -817,7 +817,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 0,
-        text: "*A letter on red paper, smelling of incense and wine:* I stood under the scar today for the first time in three hundred years. It didn't say anything. I found that very rude. P.S. from Captain Hong: the Demoness asks me to add that she was not frightened. She was a little frightened.",
+        text: "*A letter on red paper, smelling of incense and wine:* I stood under the scar today, on purpose. It didn't say anything. I found that very rude. P.S. from Captain Hong: the Demoness asks me to add that she was not frightened. She was a little frightened.",
         thought: "I'll have Hong flogged. Gently. He's not wrong.",
       },
       {
@@ -932,21 +932,21 @@ export const DREAMS_F: Record<string, Dream> = {
         ask: "Raise your Scribe Workshop. Every ward, guild hall and harbour court must hold the draft in its own hand before anyone votes.",
         need: { kind: "building", id: "talisman_pavilion" },
         scene:
-          "*She drafts it at night, in the observatory, by starlight and a single lamp, and you sit across the board from her while she works.* *Old habits are hard. She writes ‘It is decreed by Us’ and strikes it out. She writes ‘The Princess grants’ and strikes that too. On the third night she writes ‘The city holds’ and sits back and stares at it for a long time.* “Three words,” *she says quietly.* “Eight years of rule, and the hardest three words I ever wrote.” *Your scribes copy the draft a thousand times over, for every ward hall and guild house and harbour court in the Metropolis, and within a fortnight the copies start coming back, scrawled with notes.* *The fishmongers want a clause about fish. The Lower Ward wants one about drains, spelled four different ways. A lantern-maker's apprentice has written in the margin: ‘What if the Princess is wrong?’* *Feng Zhi reads every note herself. She reads the apprentice's twice, and laughs aloud, and writes beside it in her own hand: ‘Then the city will tell her. Article nine.’*",
+          "*She drafts it at night, in the observatory, by starlight and a single lamp, and you sit across the board from her while she works.* *Old habits are hard. She writes ‘It is decreed by Us’ and strikes it out. She writes ‘The Princess grants’ and strikes that too. On the third night she writes ‘The city holds’ and sits back, and her hand does not go to the brush to strike it.* “Three words,” *she says quietly.* “Eight years of rule, and the hardest three words I ever wrote.” *Your scribes copy the draft a thousand times over, for every ward hall and guild house and harbour court in the Metropolis, and within a fortnight the copies start coming back, scrawled with notes.* *The fishmongers want a clause about fish. The Lower Ward wants one about drains, spelled four different ways. A lantern-maker's apprentice has written in the margin: ‘What if the Princess is wrong?’* *Feng Zhi reads every note herself. She reads the apprentice's twice, and laughs aloud, and writes beside it in her own hand: ‘Then the city will tell her. Article nine.’*",
       },
       {
         title: "My Mother's Article",
         ask: "A clause without a treasury is a poem. Fund a physician's hall in every ward before We write Our mother's article.",
         need: { kind: "stones" },
         scene:
-          "*The first physician's hall opens in the Lower Ward on a grey morning, in a converted dye-house with the smell of indigo still in the beams, and the Princess of the Metropolis comes to see it in a plain grey cloak with her hair pinned like a merchant's wife.* *No one recognises her. She stands in the queue with you.* *Ahead of you a washerwoman holds a little boy who is coughing, a deep wet cough that goes on too long, and Feng Zhi goes very still.* *The physician sees the boy at once. Herbs, a steaming cup, a few gentle words. The cough eases. The washerwoman weeps with relief and pays nothing, because the board above the door says she owes nothing.* *Outside, in the drizzle, Feng Zhi stands with her back to the wall and her eyes closed.* “She coughed like that. All one winter. They said a minor consort exiled with her daughter was not worth a palace physician's time.” *She opens her eyes.* “I wrote the harbour code that winter, so I would not have to listen.” *She takes your hand.* “Tonight I write her article. The Consort's Clause. I want you there when I do.”",
+          "*The first physician's hall opens in the Lower Ward on a grey morning, in a converted dye-house with the smell of indigo still in the beams, and the Princess of the Metropolis comes to see it in a plain grey cloak with her hair pinned like a merchant's wife.* *No one recognises her. She stands in the queue with you.* *Ahead of you a washerwoman holds a little boy who is coughing, a deep wet cough that goes on too long, and Feng Zhi's hand closes hard on your sleeve.* *The physician sees the boy at once. Herbs, a steaming cup, a few gentle words. The cough eases. The washerwoman weeps with relief and pays nothing, because the board above the door says she owes nothing.* *Outside, in the drizzle, Feng Zhi stands with her back to the wall and her eyes closed.* “She coughed like that. All one winter. They said a minor consort exiled with her daughter was not worth a palace physician's time.” *She opens her eyes.* “I wrote the harbour code that winter, so I would not have to listen.” *She takes your hand.* “Tonight I write her article. The Consort's Clause. I want you there when I do.”",
       },
       {
         title: "A Stele Set With Pearls",
         ask: "The charter stele needs treasures in its face, pearls or jade shell, one for each ward, so no one can call it cheap.",
         need: { kind: "materials", category: "Treasure" },
         scene:
-          "*The master carver who once split the heaven jade for your pact now cuts the charter stele from a single block of white stone, and Feng Zhi has chosen where it will stand: on the Pearl Bridge, at the exact centre, straddling the brass line no queen has crossed in years.* “Neither quarter's,” *she says.* “Both. That is the whole point.” *She sets the treasures into its face herself, kneeling on the bridge with her sleeves tied back, one for each ward: river pearls, jade shell, a moon pearl for the harbour courts.* *She keeps the brightest for last, turns it in her fingers, and sets it at the very bottom, where the Lower Ward's name is cut.* *The carver raises an eyebrow.* “The lowest ward should have the best light,” *says the Princess.* “They have had the worst for long enough.” *On the far side of the brass line the Golden Vault's envoys have gathered to watch, and after a long moment one of them steps forward and sets a single gold coin into the stele beside the Vault's own ward, without a word.* *Feng Zhi looks at it for a long time.* “Well,” *she says at last, very dry.* “We shall have to raise their tariffs a little less this year.”",
+          "*The master carver who once split the heaven jade for your pact now cuts the charter stele from a single block of white stone, and Feng Zhi has chosen where it will stand: on the Pearl Bridge, at the exact centre, straddling the brass line no queen has crossed in years.* “Neither quarter's,” *she says.* “Both. That is the whole point.” *She sets the treasures into its face herself, kneeling on the bridge with her sleeves tied back, one for each ward: river pearls, jade shell, a moon pearl for the harbour courts.* *She keeps the brightest for last, turns it in her fingers, and sets it at the very bottom, where the Lower Ward's name is cut.* *The carver raises an eyebrow.* “The lowest ward should have the best light,” *says the Princess.* “They have had the worst for long enough.” *On the far side of the brass line the Golden Vault's envoys have gathered to watch, and after a long moment one of them steps forward and sets a single gold coin into the stele beside the Vault's own ward, without a word.* *Feng Zhi taps the coin once with a fingernail, as if testing the gold.* “Well,” *she says at last, very dry.* “We shall have to raise their tariffs a little less this year.”",
       },
       {
         title: "The Night of the Wards",
@@ -1183,7 +1183,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her the charter says she can't, and why that's good",
             prompt: "Article Nine. The city may tell its princess she's wrong. Let the council answer them.",
-            reply: "*She glares at you.* “Article Nine was a mistake.” *A long pause.* *Then she drops the petition on the desk and sits down.* “No. It was my best article.” *She sighs.* “I wrote a charter to stop princesses fining fishmongers on a whim, and I am the first princess to try.” *She laughs despite herself.* “Very well. The council will decide. And I'll sulk. Within my rights.”",
+            reply: "*She glares at you.* “Article Nine was a mistake.” *She raps the petition on the desk's edge, twice, a court called to order.* *Then she drops the petition on the desk and sits down.* “No. It was my best article.” *She sighs.* “I wrote a charter to stop princesses fining fishmongers on a whim, and I am the first princess to try.” *She laughs despite herself.* “Very well. The council will decide. And I'll sulk. Within my rights.”",
             thought: "My own law stopped me. It works. I'm furious and proud at once. He knew it would.",
           },
           {
@@ -1297,7 +1297,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 3,
-        text: "*A letter on plain grey paper, without a seal:* The first physician's hall is open. A little boy coughed this morning and was seen at once and paid nothing. I stood in the drizzle afterwards for a long time. I'm writing Mother's article tonight. I wish you were here.",
+        text: "*A letter on plain grey paper, without a seal:* The first physician's hall is open. A little boy coughed this morning and was seen at once and paid nothing. I stood in the drizzle afterwards until a porter brought me an umbrella and I had to be a princess again. I'm writing Mother's article tonight. I wish you were here.",
         thought: "No seal. I wrote it as myself. Mother, he'll read this and know your name was never written down, and he'll still understand.",
       },
       {

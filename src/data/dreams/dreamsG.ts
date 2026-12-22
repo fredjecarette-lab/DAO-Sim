@@ -19,7 +19,7 @@ export const DREAMS_G: Record<string, Dream> = {
         ask: "Come to the Sunken Spring in person and sit beside me while I tell the villages what I mean to do.",
         need: { kind: "court" },
         scene:
-          "*The headmen of three villages climb to the Sunken Spring Pavilion expecting a petition hearing, and find two hundred cups set out on the floor and the Sovereign at the Matron's side with the kettle.* *By custom no one speaks before tea, so you pour, cup after cup, while Xuan Ji watches with deep enjoyment and does not lift a finger.* “Drink,” *she tells them, when the last cup is full.* “Then listen. The last bitter springs will be sweet before the bamboo flowers again, and when the last one turns we are going to have a festival so loud the Alliance hears it in their beds.” *Silence. Then Widow Fu, at the back, sets down her cup.* “My orchids will grow round the bitter mouths. They'll drink anything.” *Elder Lu hangs a second tally post beside the first, this one for the festival.* *When they have gone, Xuan Ji leans against your shoulder.* “Mm. Two hundred cups, young man. Nobody has ever poured at my court but me.” *She closes her eyes.* “I could get used to it.”",
+          "*The headmen of three villages climb to the Sunken Spring Pavilion expecting a petition hearing, and find two hundred cups set out on the floor and the Sovereign at the Matron's side with the kettle.* *By custom no one speaks before tea, so you pour, cup after cup, while Xuan Ji watches with deep enjoyment and does not lift a finger.* “Drink,” *she tells them, when the last cup is full.* “Then listen. The last bitter springs will be sweet before the bamboo flowers again, and when the last one turns we are going to have a festival so loud the Alliance hears it in their beds.” *Silence. Then Widow Fu, at the back, sets down her cup.* “My orchids will grow round the bitter mouths. They'll drink anything.” *Elder Lu hangs a second tally post beside the first, this one for the festival.* *When they have gone, Xuan Ji leans against your shoulder.* “Mm. Two hundred cups, young man, and not one of them poured by me.” *She closes her eyes.* “I could get used to it.”",
       },
       {
         title: "Roots That Drink Bitterness",
@@ -47,7 +47,7 @@ export const DREAMS_G: Record<string, Dream> = {
         ask: "Come to the Sanctuary for the festival eve. The villages are coming, and I want you at the spring gate beside me.",
         need: { kind: "court" },
         scene:
-          "*On the festival eve the Sanctuary is unrecognisable. Paper lanterns hang from every third bamboo; the village aunties have taken over the pavilion kitchens; somebody's drum is being tested, badly, in the grove.* *And the Matron, who has never hurried a sentence in two hundred years, is hurrying.* “The lanterns on the east path are crooked. Lu hasn't brought the tally down. There aren't enough cups, young man, there are never enough cups.” *You take the lantern out of her hands, sit her on the spring-gate step, pour her tea and wait.* *She drinks. She breathes. She laughs at herself into her sleeve.* “Mm. Look at me. Fretting like a bride.” *Elder Lu comes down the path with the tally post on his shoulder. Every notch is green.* *He sets it beside the gate without a word, bows to her and to you, and goes away wiping his eyes.* *Xuan Ji looks at it for a long time.* “Hang the last lantern with me,” *she says at last.* “Over the gate. I want to be able to say we did it together.”",
+          "*On the festival eve the Sanctuary is unrecognisable. Paper lanterns hang from every third bamboo; the village aunties have taken over the pavilion kitchens; somebody's drum is being tested, badly, in the grove.* *And the Matron, who has never hurried a sentence in two hundred years, is hurrying.* “The lanterns on the east path are crooked. Lu hasn't brought the tally down. There aren't enough cups, young man, there are never enough cups.” *You take the lantern out of her hands, sit her on the spring-gate step, pour her tea and wait.* *She drinks. She breathes. She laughs at herself into her sleeve.* “Mm. Look at me. Fretting like a bride.” *Elder Lu comes down the path with the tally post on his shoulder. Every notch is green.* *He sets it beside the gate without a word, bows to her and to you, and goes away wiping his eyes.* *Xuan Ji lets the silence steep, as she would tea.* “Hang the last lantern with me,” *she says at last.* “Over the gate. I want to be able to say we did it together.”",
       },
     ],
     celebration: {
@@ -136,7 +136,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Clean them for her",
             prompt: "Sit beside her, take a little water from the spring, and clean her hands one finger at a time.",
             reply:
-              "*She lets you, watching your face rather than her hands.* “Two hundred years I've washed other people's wounds,” *she murmurs.* “Mm. Nobody's ever washed my hands.” *When you finish she does not take them back.*",
+              "*She lets you, watching your face rather than her hands.* “Two hundred years I've washed other people's wounds,” *she murmurs.* “Mm. I'd forgotten it could be done the other way round.” *When you finish she does not take them back.*",
             thought: "He washed my hands as if they were precious. I'm going to dig in the mud every day now.",
           },
           {
@@ -274,7 +274,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Promise to stop her next year",
             prompt: "Next year I'll stop you at three hundred.",
             reply:
-              "“Next year.” *She lifts a corner of the cloth to look at you.* “You think there'll be a next year.” *A long pause.* “Mm. There will be, won't there.” *She lets the cloth fall.* “Five hundred, then. I'll train.”",
+              "“Next year.” *She lifts a corner of the cloth to look at you.* “You think there'll be a next year.” *Steam drifts up between you from the cup she has forgotten.* “Mm. There will be, won't there.” *She lets the cloth fall.* “Five hundred, then. I'll train.”",
             thought: "Next year. He said it as if it were simple. With him, it seems to be.",
           },
           {
@@ -536,7 +536,7 @@ export const DREAMS_G: Record<string, Dream> = {
         ask: "The holds are sending petitioners to the citadel for the first time in Our reign. Be at Our side when We receive them.",
         need: { kind: "court" },
         scene:
-          "*For the first time in her reign, the petitioners who climb to the Frozen Citadel are not nobles. They are hold elders in patched furs, forty of them, with snow on their boots and their hats in their hands, and they have not come to complain.* *The old woman from the first hold speaks for them. She has brought a gift wrapped in sackcloth: a pair of mittens, grey wool, a little lopsided, knitted by the children of nine hundred holds, one row each.* “For the Queen's hands,” *she says.* “We heard they were cold once.” *The court does not breathe. The Queen looks at the mittens for a very long time. Then she takes off her starsteel gauntlets, both of them, sets them on the arm of the ice throne, and puts on the mittens before her whole court.* “Thank them,” *she says, and her voice is not steady.* “Thank every one of them. That is...” *She stops. She does not say ‘all’.* *Later the elders ask whether the Queen will come out to the holds on the longest night, when every hearth will be lit at once. She looks at you. You nod.* “We will come,” *she says.* “We both will.”",
+          "*This winter, the petitioners who climb to the Frozen Citadel are not nobles. They are hold elders in patched furs, forty of them, with snow on their boots and their hats in their hands, and they have not come to complain.* *The old woman from the first hold speaks for them. She has brought a gift wrapped in sackcloth: a pair of mittens, grey wool, a little lopsided, knitted by the children of nine hundred holds, one row each.* “For the Queen's hands,” *she says.* “We heard they were cold once.” *The court does not breathe. The Queen looks at the mittens for a very long time. Then she takes off her starsteel gauntlets, both of them, sets them on the arm of the ice throne, and puts on the mittens before her whole court.* “Thank them,” *she says, and her voice is not steady.* “Thank every one of them. That is...” *She stops. She does not say ‘all’.* *Later the elders ask whether the Queen will come out to the holds on the longest night, when every hearth will be lit at once. She looks at you. You nod.* “We will come,” *she says.* “We both will.”",
       },
     ],
     celebration: {
@@ -609,7 +609,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Kiss the ink off her fingers",
             prompt: "Take her hand, black with ink to the knuckle, and kiss the ink away.",
             reply:
-              "*She goes very still.* “That is ink, Sovereign.” *You agree that it is.* *A long silence.* “...There is more on the other hand,” *she says, holding it out, and does not look at you, and her ears are pink.*",
+              "*Frost creeps across the desk from under her other palm, and stops.* “That is ink, Sovereign.” *You agree that it is.* *A long silence.* “...There is more on the other hand,” *she says, holding it out, and does not look at you, and her ears are pink.*",
             thought: "Ink on his lips now. The proclamation can wait. The whole kingdom can wait.",
           },
         ],
@@ -657,7 +657,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Call it foolish, and go with her",
             prompt: "It's foolish, and you know it. So I'm coming with you.",
             reply:
-              "*She stares at you, and the frost stops spreading.* “You think it foolish.” *You tell her yes.* *A long pause.* “...And you are coming anyway.” *She turns to the sledges.* “Then We are two fools. That is acceptable. Ride on the left.” *She has put herself on the windward side, and does not mention it.*",
+              "*She stares at you, and the frost stops spreading.* “You think it foolish.” *You tell her yes.* *A single snowflake forms in the air between you, and falls.* “...And you are coming anyway.” *She turns to the sledges.* “Then We are two fools. That is acceptable. Ride on the left.” *She has put herself on the windward side, and does not mention it.*",
             thought: "He called me foolish to my face and came anyway. That is what an equal does. I had forgotten I had one.",
           },
           {
@@ -755,7 +755,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Wrap her inside your cloak",
             prompt: "Open your cloak and draw her inside it, her back to your chest.",
             reply:
-              "*She leans into you without a word, and you stand like that a long time, between two skies.* “Ten years I stood on this lake alone,” *she murmurs.* “The ninth snowfall. The stones. The swordsman.” *Her mittened hands cover yours.* “It is a different lake now.”",
+              "*She leans into you without a word, and you stand like that until the frost has silvered both your sleeves, between two skies.* “Ten years I stood on this lake alone,” *she murmurs.* “The ninth snowfall. The stones. The swordsman.” *Her mittened hands cover yours.* “It is a different lake now.”",
             thought: "Two skies and his heartbeat at my back. If the stars want to write something, let them write that.",
           },
           {
@@ -822,7 +822,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Let the child come up",
             prompt: "Let her come up. She's walked a long way.",
             reply:
-              "*The Queen holds out a bare hand. The child climbs the throne steps and takes it, and announces that her grandmother says the Queen has warm hands now and she wanted to check.* *She checks. They are.* *Leng Shuang lets her sit on the step by the throne for the rest of the hearing, and the tariff minister, for the first time in ten years, keeps it short.*",
+              "*The Queen holds out a bare hand. The child climbs the throne steps and takes it, and announces that her grandmother says the Queen has warm hands now and she wanted to check.* *She checks. They are.* *Leng Shuang lets her sit on the step by the throne for the rest of the hearing, and the tariff minister, to the astonishment of the court, keeps it short.*",
             thought: "She checked my hands. I passed. It is the only verdict I have ever been nervous of.",
           },
           {
@@ -855,7 +855,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Promise to spend them all with her",
             prompt: "Then we'll spend all of them. However many there are.",
             reply:
-              "*She looks out over the glacier for a long time.* “For ten years I counted what I had left.” *Her bare fingers lace through yours on the frozen stone.* “Now I count holds, and smoke, and how long you stay.” *A pause.* “That last number is too small. Mend it.”",
+              "*She looks out over the glacier, counting smoke-threads under her breath.* “For ten years I counted what I had left.” *Her bare fingers lace through yours on the frozen stone.* “Now I count holds, and smoke, and how long you stay.” *A pause.* “That last number is too small. Mend it.”",
             thought: "No end to count down to. Only him, and the kingdom, and the warmth. I am almost afraid of so much time. Almost.",
           },
           {
@@ -1018,7 +1018,7 @@ export const DREAMS_G: Record<string, Dream> = {
         ask: "The school needs primers, hundreds of them, simple ones. Your Scripture Tower has copyists who can make them.",
         need: { kind: "building", id: "scripture_tower" },
         scene:
-          "*The primers come down from Cloudpeak's Scripture Tower in crates: hundreds of them, plain and sturdy, the characters big enough to read by firelight.* *The school is one long room with a slate floor. On its first morning there are forty children of the banners on its benches, a retired quartermaster at the front with a pointer, and, in the back row, knees up round her ears on a bench built for a ten-year-old, the War-Queen.* “Don't look at me,” *she hisses when you come in.* “I'm learning.” *She copies every stroke the quartermaster draws, tongue between her teeth, gets a third of them wrong, and does not care.* *At the end of the lesson each child writes their own name on a slate. A small boy at the front writes ‘Sun’, carefully, with the right heart.* *Feng Ling goes very still. Then she opens the red ledger and copies his name onto its first page in her own crooked hand, correctly, stroke by stroke.* “There,” *she says, hoarse.* “One I got right.” *She doesn't explain. You don't ask. She takes your hand under the bench like a schoolgirl and does not let go until the quartermaster coughs.*",
+          "*The primers come down from Cloudpeak's Scripture Tower in crates: hundreds of them, plain and sturdy, the characters big enough to read by firelight.* *The school is one long room with a slate floor. On its first morning there are forty children of the banners on its benches, a retired quartermaster at the front with a pointer, and, in the back row, knees up round her ears on a bench built for a ten-year-old, the War-Queen.* “Don't look at me,” *she hisses when you come in.* “I'm learning.” *She copies every stroke the quartermaster draws, tongue between her teeth, gets a third of them wrong, and does not care.* *At the end of the lesson each child writes their own name on a slate. A small boy at the front writes ‘Sun’, carefully, with the right heart.* *Feng Ling's hand, halfway to the wineskin at her hip, stops. Then she opens the red ledger and copies his name onto its first page in her own crooked hand, correctly, stroke by stroke.* “There,” *she says, hoarse.* “One I got right.” *She doesn't explain. You don't ask. She takes your hand under the bench like a schoolgirl and does not let go until the quartermaster coughs.*",
       },
       {
         title: "The First Born in the Town",
@@ -1091,7 +1091,7 @@ export const DREAMS_G: Record<string, Dream> = {
             prompt: "Applaud, slowly, from the tent flap.",
             reply:
               "*She throws a wineskin at you. It's full. You catch it.* “You heard all of it.” *She sits down, scowling, then can't hold it.* “...Was it good?” *You tell her it was very good.* *She turns away to roll up the charter and stays turned a while.* “Good,” *she says gruffly.* “You still read it to them. You've got the voice.”",
-            thought: "He clapped. For me, reading. Nobody's ever... Wine. I need wine.",
+            thought: "He clapped. For me, reading. Twelve banners have roared my name and not one ever... Wine. I need wine.",
           },
           {
             tone: "intimate",
@@ -1285,7 +1285,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Ask what they learned at school",
             prompt: "Ask the children what they learned at school today.",
             reply:
-              "*Six hands go up at once. They learned to write ‘water’, ‘bread’ and ‘Feng Ling’, which the quartermaster added specially.* *The War-Queen goes red to the ears.* “He did not.” *Six slates are produced. He did.* *She looks at them a long time and does not say anything clever at all.*",
+              "*Six hands go up at once. They learned to write ‘water’, ‘bread’ and ‘Feng Ling’, which the quartermaster added specially.* *The War-Queen goes red to the ears.* “He did not.” *Six slates are produced. He did.* *She picks up each slate in turn, reads it with a finger under the strokes, and does not say anything clever at all.*",
             thought: "My name. On six slates. In six crooked hands. I'm going to need a minute. Or a year.",
           },
           {

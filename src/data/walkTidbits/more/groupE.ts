@@ -268,7 +268,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Thunder in the Collar",
       text: "Frost has stiffened the ridge grass, and when Qin Shuang turns up her collar against the wind you glimpse tiny stitching inside it: a silver thundercloud, no bigger than a thumbnail. She snaps the collar down. “Grandmother Qin taught me. Needlework. Said a sabre hand's steady enough for anything.” She glares at the path. “One in every collar I own. Forty-odd.” A beat. “Ying Xue doesn't know. Bai Ruoxi doesn't know. If either of them finds out, I'll know who told.”",
       choices: [
-        { label: "Ask for one in your collar", tone: "right", r: 2, qi: 18, affection: 4, trust: 2, msg: "She scowled for a long time, then held out her hand for your robe without a word." },
+        { label: "Ask for one in your collar", tone: "right", r: 2, qi: 18, affection: 4, trust: 2, msg: "She scowled hard enough to curdle milk, then held out her hand for your robe without a word." },
         { label: "Admire it until she blushes", tone: "demon", d: 2, qi: 20, affection: 4, trust: 2, msg: "She tackled you into a snowdrift to shut you up, and kept a fistful of your collar long after." },
         { label: "Swear secrecy on your blade", tone: "neutral", qi: 16, trust: 5, msg: "She made you say it twice, properly, then nodded once as though a treaty had been signed." },
       ],

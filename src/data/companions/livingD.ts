@@ -292,7 +292,7 @@ const BAIZHAN: LivingTogetherPack = {
         "*A short, startled laugh.* “Too faint.” *He looks at it a long while.* “...Steady, though. Doesn't move.” *Nod.* “All right. Keep it.”",
         "Got a star now. Small one. Doesn't move. Suits me.", 2),
       o("villain", "Agree that a useless star isn't worth looking at", "You're right. If a star doesn't point somewhere, why look at it?",
-        "*He's quiet a long while.* “Thought that. Twenty years.” *Nod at the sky.* “Ke liked the pretty ones.” *He doesn't explain. He doesn't look away from them, either.*",
+        "*He plants the butt of his spear and leans on it.* “Thought that. Twenty years.” *Nod at the sky.* “Ke liked the pretty ones.” *He doesn't explain. He doesn't look away from them, either.*",
         "Said it to test me, maybe. Made me think of Ke. Looked at the pretty ones for an hour.", 1, 1)
     ),
     h(
@@ -488,7 +488,7 @@ const FENGZHI: LivingTogetherPack = {
       "*She laughs, low and startled.* “Don't you dare.” *She unclasps her imperial outer robe and lets it fall, and the plain room is suddenly not plain at all.* “Here I'm a guest,” *she says, walking you backwards toward the bed.* “Guests are permitted to be demanding.” *The curtain falls.*",
       "A guest in his house. I was very demanding. He was a superb host.", 3, 1),
     o("intimate", "Take her hands; they're cold", "Your hands are cold. Give them to me.",
-      "*She lets you warm them, and the stillness in her face breaks slowly into something soft.* “No one has ever noticed that,” *she whispers.* *She lifts your hands to the clasp at her collar and leaves them there.* “Then notice everything, Sovereign. All of it.” *The lamp gutters, and the curtain falls.*",
+      "*She lets you warm them, and the stillness in her face breaks slowly into something soft.* “A whole court bows to these hands,” *she says, very low,* “and not one of them has noticed they're cold.” *She lifts your hands to the clasp at her collar and leaves them there.* “Then notice everything, Sovereign. All of it.” *The lamp gutters, and the curtain falls.*",
       "He noticed my hands. Then everything. I have never been so thoroughly read, and I wrote none of it.", 3, 2)
   ),
   nights: [

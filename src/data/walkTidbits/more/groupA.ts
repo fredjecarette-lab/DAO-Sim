@@ -18,7 +18,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "linyue_sleepwort_tea",
       minAffection: 45,
       title: "Sleepwort in His Tea",
-      text: "Mist fills the hollow where you stop by a woodcutter's old fire pit, and Lin Yue stirs the cold ash with a stick for a long time. “I drugged Brother once.” She says it very fast. “He had a fever and he wouldn't stop training, so I put sleepwort in his tea. He slept two days and woke up well.” She glances at you. “He never knew. A healer must never do that. I would do it again... Please don't look at me like that, Senior Brother.”",
+      text: "Mist fills the hollow where you stop by a woodcutter's old fire pit, and Lin Yue stirs the cold ash with a stick, round and round, the way she stirs a decoction. “I drugged Brother once.” She says it very fast. “He had a fever and he wouldn't stop training, so I put sleepwort in his tea. He slept two days and woke up well.” She glances at you. “He never knew. A healer must never do that. I would do it again... Please don't look at me like that, Senior Brother.”",
       choices: [
         { label: "“You kept him alive. That’s healing”", tone: "right", r: 2, qi: 24, trust: 5, msg: "She let out a breath she seemed to have held for years, and did not apologise for a single thing all the way home." },
         { label: "“Would you ever drug me?”", tone: "demon", d: 2, qi: 26, affection: 5, msg: "“Only if you were very foolish, Senior Brother,” she said sweetly, and studied your teacup a moment too long." },

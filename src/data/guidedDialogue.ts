@@ -22,6 +22,7 @@ import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_A
 import { friendBeatNotes, isFriendBeat } from "./companions/friendBeats";
 import { absentCostars, missingCostars } from "./companions/costars";
 import { introOf } from "./storyIntro";
+import { textFlags, variedText } from "../game/stepVariants";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
@@ -3346,7 +3347,8 @@ export function milestonesDone(companion: Companion, state: GameState): number {
 /** Her arrival scene; a déjà-vu version if she was close to you in your last life. */
 export function getArrivalScene(c: Companion, state: GameState): string | undefined {
   if (ECHO_ARRIVALS[c.id] && pastLifeBond(c.id, state, "bonded")) return ECHO_ARRIVALS[c.id];
-  return getCompanionPack(c.id)?.arrivalScene;
+  const pack = getCompanionPack(c.id);
+  return pack && variedText(pack.arrivalScene, pack.arrivalVariants, textFlags(state));
 }
 
 /** Was she close to you in your last life? */

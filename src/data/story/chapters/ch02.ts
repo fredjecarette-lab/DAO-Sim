@@ -126,7 +126,7 @@ export const CH02: MainStoryChapterDef = {
           fame: 6,
           setFlag: "ch2_fox_freed",
           outcomeText:
-            "The gold needle comes out with a sound like a snapped harp string. The madness drains from her eyes; she licks the wound, looks at you for a long moment, and goes back into the mist, where three small foxes are waiting. Tomorrow the woodcutters will eat supper in peace, and Lin Feng will arrive to an empty glade and a very confused ring.",
+            "The gold needle comes out with a sound like a snapped harp string. The madness drains from her eyes; she licks the wound, looks up at you with eyes gone clear and amber, and goes back into the mist, where three small foxes are waiting. Tomorrow the woodcutters will eat supper in peace, and Lin Feng will arrive to an empty glade and a very confused ring.",
         },
         {
           label: "Snap the goad, pocket its stolen gold, and take the beast meant for him",
@@ -212,7 +212,7 @@ export const CH02: MainStoryChapterDef = {
           fame: 12,
           setFlag: "spared_lin_feng",
           outcomeText:
-            "Three exchanges, no cruelty. You catch his falling sword and hand it back hilt-first. The valley cheers, and Lin Feng does not know where to put his eyes. In the stands, Yun Xi lets out a breath she seems to have been holding for years, and the gold characters over the ring blur as if rain has reached them.",
+            "Three exchanges, no cruelty. You catch his falling sword and hand it back hilt-first. The valley cheers, and Lin Feng does not know where to put his eyes. In the stands, Yun Xi unclenches her hands from the rail, one finger at a time, and the gold characters over the ring blur as if rain has reached them.",
         },
         {
           label: "Let him spend his borrowed luck on two wins, then break the ring's hold",
@@ -232,7 +232,7 @@ export const CH02: MainStoryChapterDef = {
           influence: 10,
           setFlag: "framed_lin_feng",
           outcomeText:
-            "The forged talisman Elder Mo slipped toward your sleeve in the second round turns up, somehow, in Lin Feng's. You plead for leniency with tears in your eyes; the elders praise your mercy as he is led off, cursing a ring that has suddenly gone very quiet. Yun Xi watches you for a long moment, and then, very slightly, smiles.",
+            "The forged talisman Elder Mo slipped toward your sleeve in the second round turns up, somehow, in Lin Feng's. You plead for leniency with tears in your eyes; the elders praise your mercy as he is led off, cursing a ring that has suddenly gone very quiet. Yun Xi watches you over the bowed heads of the elders, and then, very slightly, smiles.",
         },
       ],
     },

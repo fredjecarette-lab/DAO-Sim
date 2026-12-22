@@ -176,7 +176,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "“Ask.”\n\n" +
           "“How many of these do you know?”\n\n" +
           "*You look along the rows of silver light.* “All of them.”\n\n" +
-          "*She is quiet a long time.* “In the Abyss they told this one you feed on souls to grow strong. A soul-eater’s shadow is full of hunger.” *She tilts her head at yours.* “Yours is full of names you do not say aloud.”\n\n" +
+          "*The soul-lantern at her wrist sways, though there is no wind.* “In the Abyss they told this one you feed on souls to grow strong. A soul-eater’s shadow is full of hunger.” *She tilts her head at yours.* “Yours is full of names you do not say aloud.”\n\n" +
           "*She lights the last lantern with her own breath.* “Whoever wrote that rumour never asked the dead.”",
         options: [
           {
@@ -285,7 +285,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "“Violet,” *you tell her.*\n\n" +
           "*She considers this with great seriousness.* “That is the colour of yours.”\n\n" +
           "“Mine was the first. It belongs to no one. It means no Script holds you now, and none ever will again.”\n\n" +
-          "*She holds up her wrist and looks at it for a long time, though she cannot see it.* “Not waiting,” *she whispers.* “Not written. Only walking.”\n\n" +
+          "*She holds up her wrist and turns it in the lantern light, though she cannot see it.* “Not waiting,” *she whispers.* “Not written. Only walking.”\n\n" +
           "*She steps close, closer than she has before, her cool breath at your jaw. Then she stops herself.* “Not tonight. Ghosts startle.” *A small, rare smile.* “But this one will ring the bell again. Soon.”",
         options: [
           {
@@ -364,7 +364,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "*You read it to him. He takes the Cardinal’s gold. On coup night he stands aside. Ye Xuan climbs the palace steps and takes his head in one stroke, and the Abyss cheers, because a hero’s first triumph needs a traitor’s neck. A flourish. Half a line.*\n\n" +
           "*He nods slowly.* “And Gao Ren?”\n\n" +
           "*You tell him that too. The boy who picked a dead salt-seller’s fortune out of the scaffold dust was that era’s Son of Destiny. Gao Ren was framed so a hero could inherit. Yan Luo was the hand the Script used.*\n\n" +
-          "*He is silent for a long time.* “It spent my blade feeding one hero. Then it wrote my neck to feed the next.” *He looks at you.* “You know the trade. Fatten the hero on my head, harvest him later, richer. Why didn’t you let it happen?”\n\n" +
+          "*He runs a thumb along the flat of his blade, the way he checks an edge before a sentence.* “It spent my blade feeding one hero. Then it wrote my neck to feed the next.” *He looks at you.* “You know the trade. Fatten the hero on my head, harvest him later, richer. Why didn’t you let it happen?”\n\n" +
           "“I don’t fatten leeks on my people’s necks,” *you tell him.*\n\n" +
           "*Something in the headsman’s face, which has not moved in three hundred years, moves.*",
         options: [
@@ -512,7 +512,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "*One mark on the ivory tablet. She keeps touching it.*\n\n" +
           "*Late, with the chessboard still scattered across the floor where she swept it, she speaks without turning.* “Every few centuries a golden child comes, and the whole world bends to help him take what the old powers hold. I have watched it happen four times. Read me my page, villain. I want to hear it from someone who isn’t frightened of me.”\n\n" +
           "*You read it to her. Twelve hundred years of reign, written as a prologue. A throne made strong so that a boy could take it. An old emperor’s blood kept warm in a foundling’s veins, so that a ‘usurper’ could be unseated by an heir. Her ending in a single line: the empress in silver chains, her court handed round to the hero like sweets.*\n\n" +
-          "*She is silent a long time.* “Scenery,” *she says at last.* “Twelve centuries, and we were scenery.”\n\n" +
+          "*She swirls her wine and does not drink.* “Scenery,” *she says at last.* “Twelve centuries, and we were scenery.”\n\n" +
           "*Then she turns.* “You knew. You could have waited one night after the boy fell and bought this court cheap from the Tribunal. Why the chess?”\n\n" +
           "“Because the price was your people.”\n\n" +
           "*For the first time, she forgets to say ‘we’.* “I didn’t expect that.”",
@@ -584,7 +584,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "*You tell her. The black is gone. No knot at its end, nowhere for a chain to hang, no line in any boy’s story. Her thread runs violet now, dark as black orchid and twice as proud, and no Script holds it.*\n\n" +
           "“Violet,” *she says slowly.* “Yours.”\n\n" +
           "“Yours. I only wore it first.”\n\n" +
-          "*She takes out the ivory tablet and holds it a long time, nail poised over the next groove. Then, slowly, she scores the mark.* “That one I did not see coming. I didn’t know a thread could change colour at my age.”\n\n" +
+          "*She takes out the ivory tablet and holds it, nail poised over the next groove, while her wine goes warm. Then, slowly, she scores the mark.* “That one I did not see coming. I didn’t know a thread could change colour at my age.”\n\n" +
           "*She leans on the balustrade beside you, shoulder to shoulder, the way equals stand.* “Twelve hundred years, I thought I was the author of my reign. I was a prologue.” *Her voice is soft and wholly unimperial.* “Tonight I am a first page. I find I want to read it slowly.”",
         options: [
           {

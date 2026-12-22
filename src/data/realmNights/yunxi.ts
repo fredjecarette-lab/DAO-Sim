@@ -104,7 +104,7 @@ export const REALM_NIGHTS_YUNXI: RealmNightDef[] = [
     answers: [
       {
         label: "“Your face. I have seen the sea.”",
-        reply: `*She turns from the mirror to look at you, not your reflection.* “You have seen the sea.” *She says it with deep suspicion, as though you had confessed to eating the last of the lotus seeds.* “Of course you have. Ten thousand years of shores.” *Then, more quietly:* “Very well. Watch me. A century I hid my face behind the mist so that no one would see the guardian want anything.” *She takes your hand and lays it against her cheek, which is already damp.* “I shall want the whole sea at once, and make a dreadful noise about it, and you will see every moment. Afterwards you will tell me what I looked like. Accurately. I deserve accurate words.”`,
+        reply: `*She turns from the mirror to look at you, not your reflection.* “You have seen the sea.” *She says it with deep suspicion, as though you had confessed to eating the last of the lotus seeds.* “Of course you have. You have the look of a man who has walked every shore there is.” *Then, more quietly:* “Very well. Watch me. A century I hid my face behind the mist so that no one would see the guardian want anything.” *She takes your hand and lays it against her cheek, which is already damp.* “I shall want the whole sea at once, and make a dreadful noise about it, and you will see every moment. Afterwards you will tell me what I looked like. Accurately. I deserve accurate words.”`,
       },
       {
         label: "The tide, so she may weep alone",

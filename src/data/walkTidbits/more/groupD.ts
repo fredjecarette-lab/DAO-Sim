@@ -92,7 +92,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Two Notes, Falling",
       text: "Dusk on the ridge, and the first star comes out over the western hills. Yun Xi walks a long while in silence before she speaks. Her mother, she says, never called her Yun Xi. She called her A-Xi, and sang it, two notes, falling. “No one living has heard it. I was a girl when the last person who used it died.” Her fingers find yours. “I do not ask you to say it. I only wanted one person on this earth to know.”",
       choices: [
-        { label: "Say it once, two notes falling", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "Her mist went warm as breath around you both, and she did not speak again until the gate." },
+        { label: "Say it once, two notes falling", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "Her mist warmed and beaded on both your sleeves, and she did not speak again until the gate." },
         { label: "“Only when we’re alone, then”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Only then,” she agreed, very low, and held your hand the rest of the way as if sealing it." },
         { label: "Ask about her mother’s singing", tone: "neutral", qi: 28, affection: 3, trust: 3, msg: "She told you of a small woman with flour on her sleeves, and smiled at every word." },
       ],
@@ -165,7 +165,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "huaqian_no_one_dies_in_recipes",
       minAffection: 45,
       title: "No One Dies in Recipes",
-      text: "On a windy col Hua Qian writes in the dust with a twig while you rest, and her hand is perfect, every stroke clean as a cut. She learned her letters from contract slips, she says. Names. Prices. Seven years old. “First word I could write: ‘paid’.” At night now she copies something else. You read the dust: steam the fish, three slices of ginger. “Cookbooks.” She scuffs it out. “No one dies in them.”",
+      text: "On a windy col Hua Qian writes in the dust with a twig while you rest, and her hand is perfect, every stroke clean as a cut. She learned her first letters from contract slips, she says, and the rest from strangers’ lanterns. Names. Prices. Seven years old. “First word I could write: ‘paid’.” At night now she copies something else. You read the dust: steam the fish, three slices of ginger. “Cookbooks.” She scuffs it out. “No one dies in them.”",
       choices: [
         { label: "Ask her to copy you one", tone: "right", r: 2, qi: 20, trust: 5, msg: "Next morning a fish recipe lay on your desk in perfect calligraphy, sealed with a plum blossom." },
         { label: "“Cook what you copy. For me”", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She burned the first fish on purpose, she claimed, and the second was very good indeed." },
@@ -188,7 +188,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "huaqian_sign_for_safe",
       minAffection: 90,
       title: "The Sign for Safe",
-      text: "Night on the ridge, no moon, and Hua Qian walks with her hand in yours, which she has never done in the open. At a ledge she stops. The guild children had a sign, she says: two fingers, then a closed fist, pressed into a palm. Safe. Room's clear. “Used it a thousand times. Lied every time.” She turns your hand over and presses it in, slow. Two fingers. A fist. “Safe.” A breath. “First time I meant it.”",
+      text: "Night on the ridge, no moon, and Hua Qian walks with her hand in yours, which she still only does where there is no moon. At a ledge she stops. The guild children had a sign, she says: two fingers, then a closed fist, pressed into a palm. Safe. Room's clear. “Used it a thousand times. Lied every time.” She turns your hand over and presses it in, slow. Two fingers. A fist. “Safe.” A breath. “First time I meant it.”",
       choices: [
         { label: "Sign it back into her palm", tone: "right", r: 3, qi: 24, affection: 4, trust: 5, msg: "She closed her hand around yours and did not let go until the gate lanterns came into sight." },
         { label: "“Safe. Always. With me”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Bold,” she whispered, and stayed against your chest, counting nothing at all, until the stars had moved." },

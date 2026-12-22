@@ -81,7 +81,7 @@ export const BOOKS_B: Record<string, CompanionBookText> = {
   xiewuyou: {
     title: "The Man Who Saw the Board",
     prologue:
-      "Xie Wuyou was the youngest Grand Secretary the old Court ever had, and the only one who read its archives closely enough to see the pattern: every generation one fortunate youth rises, and every minister who stands in his way meets with an accident. The night he presented his proof, lightning fell from a cloudless sky on his house, with his wife and son inside, and the Court called him mad. Twelve years later you found him in your locked study, playing both sides of a weiqi board against himself. “Will you let me play on your side?” he asked, and you told him he had been right all along.",
+      "Xie Wuyou was the youngest Grand Secretary the old Court ever had, and the only one who read its archives closely enough to see the pattern: every generation one fortunate youth rises, and every minister who stands in his way meets with an accident. The night he presented his proof, lightning fell from a cloudless sky on his house, with his wife and son inside, and the Court called him mad. Twelve years later, the morning you came out of seclusion with your Foundation laid, he was sitting on your steps playing both sides of a weiqi board against himself. “I would like to serve whoever keeps winning,” he said, and you sat down opposite him, placed one stone, and told him he had been right all along.",
     parts: [
       {
         title: "No Fires Without Asking",
@@ -129,7 +129,7 @@ export const BOOKS_B: Record<string, CompanionBookText> = {
       },
       {
         title: "What the Poems Were About",
-        text: "Her first kiss in a hundred and twenty years began like a scholar testing an old text and ended with her hand fisted in your robe and the mist gone warm as breath. Wanting things was new to her, and she meant to learn it properly. But first there were vows to make on her own terraces, and the boy she had raised to look at squarely.",
+        text: "She had waited a hundred and twenty years for her first kiss and then conducted it like research, and afterwards she said she understood the poems at last. Wanting things was new to her, and she meant to learn it properly. But first there was the boy she had raised, coming up her stair with Heaven's last loan on him, to be looked at squarely before the whole valley.",
       },
       {
         title: "The Boy She Bandaged",
@@ -137,7 +137,7 @@ export const BOOKS_B: Record<string, CompanionBookText> = {
       },
       {
         title: "The Mist Pavilion",
-        text: "No guest had entered the spring pavilion in a hundred years, and the mist did not lift from it until well past dawn. She had asked you not to be gentle with her because she was old; she had been gentle for a century. What she wanted now was to close the oldest ward over her valley with you inside the circle, and then, for once, to make a vow for herself.",
+        text: "She closed the oldest ward over her valley with you inside the circle, so that nothing in any ring would whisper there again, and then asked, for once, to be guarded herself. The spring pavilion that had taken no guest in a hundred years took one, and the mist did not lift until well past dawn; she had asked you not to be gentle with her because she was old, since she had been gentle for a century. What she wanted next was to make a vow for herself.",
       },
       {
         title: "A Lamp on Every Terrace",
@@ -207,11 +207,11 @@ export const BOOKS_B: Record<string, CompanionBookText> = {
       },
       {
         title: "Something That Stayed",
-        text: "In two lives on this mountain you had never seen the plum tree on the ledge, its roots wedged in bare rock and its trunk tied up against the wind with old blade-wrap; every blossom she had ever left you came from it. Nobody plants things on cliffs, she said, and she had planted one anyway, wanting something that stayed. She did not let go of your sleeve. Somewhere above the clouds, a seal was waiting to be broken, and a name behind it.",
+        text: "You had walked every path on this mountain and never seen the plum tree on the ledge, its roots wedged in bare rock and its trunk tied up against the wind with old blade-wrap; every blossom she had ever left you came from it. Nobody plants things on cliffs, she said, and she had planted one anyway, wanting something that stayed. She did not let go of your sleeve. The gold seal had already given up its name, Cardinal Yin, written on the inside of her mask, and the third moon was rising.",
       },
       {
         title: "Twenty-Three Knives",
-        text: "She had never undressed for anyone: too many knives. She counted them off onto your table one by one, and slid the twenty-third, engraved with your name, under your pillow in case she bored you; she never did. But the third full moon was coming, and her contract could be cleared only one way.",
+        text: "She had never undressed for anyone: too many knives. She counted them off onto your table one by one, and slid the twenty-third, engraved with your name, under your pillow in case she bored you; she never did. The third moon was behind you both by then: she had cut the villain's line from your shoulder with one stroke, burned the guild hall, and walked thirty li home faster than she needed to. At dawn she was gone, as always, and a plum blossom lay on the pillow.",
       },
       {
         title: "Off the Books",

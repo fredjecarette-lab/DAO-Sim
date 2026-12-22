@@ -1723,7 +1723,7 @@ export const VENTURE_STORIES: Record<string, VentureStory> = {
     opening: {
       crowd: "Alchemists from every hall in the Nine Provinces come to the edge of the sky for the Cellar's grand toast, and stand very carefully away from the edge.",
       guests: [
-        { id: "chilian", line: "Demoness Chi Lian arrives late, loud and furious that she was nearly not invited. Matriarch Chi Yue pours her a cup without looking up. Neither of them says anything for a long time." },
+        { id: "chilian", line: "Demoness Chi Lian arrives late, loud and furious that she was nearly not invited. Matriarch Chi Yue pours her a cup without looking up. Neither of them says a word until the cup is empty, and then Chi Yue fills it again." },
         { id: "waner", line: "Ye Wan'er tastes every vintage and names its antidote before the label is turned. Chi Yue looks almost impressed, which frightens Wan'er more than anything." },
       ],
       comeuppance: "The Black Tide's captain stands at the very back of the toast holding a cup he has been told not to gulp. He sips. He survives. He weeps with relief.",

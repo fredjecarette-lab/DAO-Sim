@@ -237,9 +237,9 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "fengling_a_door",
       minAffection: 60,
       title: "A Door That Locks",
-      text: "Summer evening, and from the ledge you can see a farmstead far below: one roof, a dog, washing on a line. Feng Ling watches it a long while. “Ma used to point at houses like that from the baggage carts. Said one day we'd have a door that locked from the inside.” Her thumb works at a callus. “She never got one. I've taken twelve banners since, and I still sleep in a tent.” Quietly: “I'd like a door, pretty one. One door. Somewhere you know the way to.”",
+      text: "Summer evening, and from the ledge you can see a farmstead far below: one roof, a dog, washing on a line. Feng Ling watches it until the dog stops barking. “Ma used to point at houses like that from the baggage carts. Said one day we'd have a door that locked from the inside.” Her thumb works at a callus. “She never got one. I've taken twelve banners since, and I still sleep in a tent.” Quietly: “I'd like a door, pretty one. One door. Somewhere you know the way to.”",
       choices: [
-        { label: "Promise her the only key", tone: "right", r: 2, qi: 26, affection: 4, trust: 3, msg: "She looked at you a long while, then let out a belly laugh loud enough to cover how pleased she was. It did not cover it." },
+        { label: "Promise her the only key", tone: "right", r: 2, qi: 26, affection: 4, trust: 3, msg: "She looked at you hard, the way she sizes up a recruit, then let out a belly laugh loud enough to cover how pleased she was. It did not cover it." },
         { label: "“I’ll never knock”", tone: "demon", d: 2, qi: 24, affection: 6, msg: "“A besieger,” she grinned. “Nothing less for a war-queen.” She held your arm all the way down." },
         { label: "Ask what her Ma would plant", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "farming", amount: 25 }, msg: "“Chillies. She burned everything,” Feng Ling said, and argued garden beds with you all the way home." },
       ],

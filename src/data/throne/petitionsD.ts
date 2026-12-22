@@ -22,7 +22,7 @@ export const PETITIONS_D: AudiencePetition[] = [
       chancellor: { line: "“Lend them seed against the first three harvests. A debt keeps men in one place better than a wall.”", leans: 2 },
     },
     overrides: {
-      fengling: { line: "*She takes a turnip out of the sack and looks at it with deep personal offence.* “He grew this. On purpose.” *Gruff:* “Dig them the channel, Sovereign. I knelt by that stone for him once because Heaven said so. I’d like to see it with water round it.”", leans: 0 },
+      fengling: { line: "*She takes a turnip out of the sack and looks at it with deep personal offence.* “He grew this. On purpose.” *Gruff:* “Dig them the channel, Sovereign. Heaven wrote me kneeling by that stone for him. I’d like to see it with water round it instead.”", leans: 0 },
       yanming: { line: "*She rubs her hammer-callus.* “Forged his halberd’s rivets once, Sovereign. Rather forge his ploughshares.” *A grin.* “Dig the channel. I’ll do the sluice gates at cost.”", leans: 0 },
       yunxi: { line: "“A valley takes as many people as its water lets it.” *Quietly:* “Mine took forty-one, once, and gave back none. Dig the channel first, and count the banners after.”", leans: 0 },
       fengzhi: { line: "*She taps her fan against the sack.* “Seed against the harvest, darling, at a rate We set. Gratitude evaporates. Debt is irrigation.”", leans: 2 },
@@ -85,7 +85,7 @@ export const PETITIONS_D: AudiencePetition[] = [
     overrides: {
       lengshuang: { line: "“We have read crews’ names after a ruling made in haste.” *Her gauntlet rests on the petition.* “The eye is real. Pay it. That is all.”", leans: 0 },
       yemo: { line: "*Her fan opens.* “Heaven bought the victory, darling, and the boys paid for it. In the Abyss We collect from the buyer.” *Sweetly:* “Pay them, and send Heaven the bill.”", leans: 0 },
-      fengling: { line: "*She is quiet, which nobody expects.* “Red Ford. I was on the other bank.” *Then, hard:* “Pay every one of them. Widows first. I’ll stand beside the paymaster so they see I mean it.”", leans: 0 },
+      fengling: { line: "*She sets her cup down without drinking it.* “Red Ford. I was on the other bank. Nineteen. Held a ford rope till my hands bled, for a captain who sold the bodies’ boots.” *Then, hard:* “Pay every one of them. Widows first. I’ll stand beside the paymaster so they see I mean it.”", leans: 0 },
       chiyue: { line: "“I’ve fought Heaven’s easy battles, boy. The men on both sides bleed the same colour.” *A sip of wine.* “Pay them, and give the ones who can still hold a spear something worth holding it for.”", leans: 1 },
       waner: { line: "*She smiles sweetly.* “Pay the widows, darling. The sergeant can earn his. Sentiment is lovely, but it doesn’t balance.”", leans: 2 },
     },
@@ -94,7 +94,7 @@ export const PETITIONS_D: AudiencePetition[] = [
       grey: "“Pay them, and let the Wastes see that Cloudpeak honours a wound even when it scorns the war.”",
       wicked: "“Pay them handsomely. A man who knows he was Heaven’s fool makes a very loyal soldier for anyone else.”",
       brides: {
-        fengling: "“Pay them.” *Short.* “My mother’s silver went to widows of a war she didn’t start. I know what it buys. Pay them all.”",
+        fengling: "“Pay them.” *Short.* “Forty silver and a mule, my mother went for. A widow could eat a year on that. I know what silver buys. Pay them all.”",
       },
     },
     rulings: [

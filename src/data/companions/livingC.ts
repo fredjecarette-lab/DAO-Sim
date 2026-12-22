@@ -115,7 +115,7 @@ const MINGYUE: LivingTogetherPack = {
           "*She plucks a deliberately sour note.* “Flat, darling. Shamelessly flat.” *But she's smiling at the sky, and the next note she plays is warm and very sweet.* “...Mostly flat. There was a true thing in the middle of it. I heard that too.”",
           "A silly compliment with an honest note hidden inside. He knows I'll hear both. He means me to.", 3, 0, 1),
         o("intimate", "Draw the quilt over you both and listen to her heart", "*You draw the quilt over you both and lay your ear over her heart.* My turn to count yours.",
-          "*The pipa goes still.* *For a long moment there is only the night wind and, under your ear, a pulse that has picked up very noticeably.* “...Don't you dare tell me what note that is.” *Her fingers slide into your hair and stay there.*",
+          "*The pipa goes still.* *There is the night wind, and under your ear a pulse that has picked up very noticeably.* “...Don't you dare tell me what note that is.” *Her fingers slide into your hair and stay there.*",
           "He turned my own trick on me, and my heart skipped, and he heard it. Unforgivable. Do it again.", 3, 1),
       ]
     ),
@@ -220,7 +220,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*The terrace, late afternoon. Hua Qian sits across from you with her mask pulled down to her chin, and before you can lift your cup she takes it, sniffs it, touches the rim to her tongue, and hands it back.* “Clean.” *She does the same to the pot, the honey and the plate of sesame cakes.* “Habit.” *A pause.* “You poured. First night. Remember.”",
       [
         o("noble", "Pour her cup and taste it first yourself", "*You pour her cup and sip from it before you pass it over.* Clean.",
-          "*She stares at the cup.* *Then at you.* “...Nobody's done that.” *She drinks slowly, both hands around it.* “Good tea.” *The blade turns on her fingertip.* “Better tasted second.”",
+          "*She stares at the cup.* *Then at you.* “...Pavilion made us taste for the handlers. Never the other way.” *She drinks slowly, both hands around it.* “Good tea.” *The blade turns on her fingertip.* “Better tasted second.”",
           "He tested mine. Target guarding the assassin. Backwards. Good.", 2, 2),
         o("charm", "Ask whether she'd notice if the cakes were poisoned", "And if I'd poisoned the cakes?",
           "*She takes a cake and eats it whole, watching you.* “Would know.” *She takes another.* “Would eat them anyway.” *Dry.* “Good cakes.”",
@@ -241,7 +241,7 @@ const HUAQIAN: LivingTogetherPack = {
           "Nobody's not held back. Not since the guild. Missed this. Didn't know.", 3, 1, 1),
         o("charm", "Pluck the hidden third dagger from her sleeve", "*You twist aside mid-lunge and pluck the third dagger from her sleeve.* Looking for this?",
           "*She freezes. Looks at her empty sleeve. Looks at you.* “...Nobody finds that one.” *She takes it back, fingers lingering on yours longer than a blade needs.* “Lost.” *Pleased.* “Again.”",
-          "Found the sleeve knife. Twenty years hidden. His hands are too fast. Interesting hands.", 3, 0, 2),
+          "Found the sleeve knife. Hidden since the yard. His hands are too fast. Interesting hands.", 3, 0, 2),
         o("intimate", "Let her pin you, then roll her under", "*You let her bear you down to the sand, then turn the fall so she lands beneath you.*",
           "*She lands with a soft huff, your weight on her, the dagger forgotten somewhere by her ear.* “Cheated.” *She doesn't push you off.* *Her knee hooks around yours.* “...Allowed.”",
           "Pinned. Didn't mind. Should mind. Not sorry.", 3, 1),
@@ -295,7 +295,7 @@ const HUAQIAN: LivingTogetherPack = {
           "Named stars after me. Have to keep counting now. Need more sky.", 2),
         o("intimate", "Lift your arm; the tiles are cold", "*You lift your arm.* The tiles are cold. Come here.",
           "*She is beside you at once, without a sound, tucked into your side.* “Not cold.” *She pulls your arm tighter across her.* “Tactical.” *She keeps naming stars, quieter and quieter, until she is only breathing.*",
-          "Tactical. Lie. Warm. Fell asleep counting. Never happened before.", 2, 1),
+          "Tactical. Lie. Warm. Fell asleep counting. On a roof. Careless. Didn't care.", 2, 1),
       ]
     ),
     h(
@@ -305,7 +305,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*The valley market at its loudest. A temple bell clangs on one corner and a hawker beats a gong on the next, and Hua Qian walks pressed to your shoulder, eyes moving like a cat's.* “Forty-one exits.” *A child bumps her, and her hand is on a hilt before she stops it.* “Forty-two. Hate this.” *The bell clangs again, right beside her ear, and she flinches as if stabbed.*",
       [
         o("noble", "Run one errand, then take her home over the roofs", "One errand, then we go home over the roofs.",
-          "*She lets out a breath you didn't know she was holding.* “Roofs.” *The errand takes three minutes; she spends them guarding your back like a bodyguard at a coronation.* *On the first rooftop she pulls the mask down at last and breathes.* “...Better. Thank you.”",
+          "*Her shoulders come down half an inch.* “Roofs.” *The errand takes three minutes; she spends them guarding your back like a bodyguard at a coronation.* *On the first rooftop she pulls the mask down at last and breathes.* “...Better. Thank you.”",
           "Took me up, away from the bells. He noticed. Notices everything. Annoying. Kind.", 1, 2),
         o("charm", "Put a sticky rice cake in her hilt hand", "*You press a sticky rice cake into her hand.* Hold this instead of a hilt.",
           "*She looks at the rice cake as if it were an unfamiliar weapon.* *She eats it in two bites, still scanning the crowd.* “...Hand's free again.” *She holds it out, palm up, expectant.* “Another.”",
@@ -346,7 +346,7 @@ const HUAQIAN: LivingTogetherPack = {
   firstNight: {
     title: "The Window Side",
     scene:
-      "*She comes in by the door for once, which is somehow more alarming than the window. Hua Qian locks it, tests the bolt twice, and puts the key in your hand.* “Always gone by dawn. Habit.” *A glance at your pillow, where the twenty-third knife still lives.* “Never stayed anywhere. Till morning.” *She looks at the bed as if it were a contract she hasn't read yet.* “Window side. Mine. Want to stay. Tonight.”",
+      "*She comes in by the door for once, which is somehow more alarming than the window. Hua Qian locks it, tests the bolt twice, and puts the key in your hand.* “Always gone by dawn. Habit.” *A glance at your pillow, where the twenty-third knife still lives.* “Never asked to stay. Till morning.” *She looks at the bed as if it were a contract she hasn't read yet.* “Window side. Mine. Want to stay. Tonight.”",
     options: [
       o("noble", "Leave the key on her side of the bed", "*You set the key on the pillow by the window.* Window's yours. So is the key.",
         "*She looks at the key for the time it takes a candle to gutter.* *Then she slides it under the pillow, beside the knife, and pulls her mask down.* “Key, knife, you,” *she whispers.* “Only need one.” *The candle goes out. No wind at all.*",
@@ -422,7 +422,7 @@ const XIEWUYOU: LivingTogetherPack = {
           "*He looks at the sand. He looks at you. He closes the fan with a soft click.* “Since noon, my lord. With a broom, so it would look natural.” *He sighs, enchanted.* “There is no pleasure in the world like being caught by the right man.”",
           "He saw the beans from the gate. I spent an afternoon on them. Worth every one.", 2, 0, 2),
         o("villain", "End it in one move before the fan opens", "*You step through his guard before the fan has finished opening.*",
-          "*The fan stops half-open against your palm, and your fingers rest on his throat before his weight has even shifted.* *He stays very still, then smiles, slow and radiant.* “The Annals of Ash say: the best general wins before the drum.” *A pause.* “I wrote that line, my lord. I never expected to see it done to me.”",
+          "*The fan stops half-open against your palm, and your fingers rest on his throat before his weight has even shifted.* *He does not so much as swallow; then he smiles, slow and radiant.* “The Annals of Ash say: the best general wins before the drum.” *A pause.* “I wrote that line, my lord. I never expected to see it done to me.”",
           "One move. I have never been so happy to lose so quickly.", 1, 0, 2),
       ]
     ),
@@ -680,7 +680,7 @@ const CHILIAN: LivingTogetherPack = {
   firstNight: {
     title: "The Queen Asks",
     scene:
-      "*Late, in her own bedchamber above the springs, where in all your visits you have never once been invited. Chi Lian stands at the window in a robe of red gauze, her back to you, and for once the steam outside is the only thing moving.* “The springs are a game, boy. Games end at dawn, and everyone pretends nobody wanted anything.” *She turns, and her voice is low and very steady.* “I've never asked anyone for anything. Stay. Here, in my bed, until morning. ...There. I asked. Don't you dare gloat.”",
+      "*Late, in her own bedchamber above the springs, where in all your visits you have never once been invited. Chi Lian stands at the window in a robe of red gauze, her back to you, and for once the steam outside is the only thing moving.* “The springs are a game, boy. Games end at dawn, and everyone pretends nobody wanted anything.” *She turns, and her voice is low and very steady.* “Six sects have never had a please out of me, boy. You've had two, and a season. Stay. Here, in my bed, until morning.” *A breath.* “...That makes three. Don't count them aloud.”",
     options: [
       o("noble", "Cross the room and simply answer yes", "*You cross the room, take both her hands, and say only:* Yes.",
         "*She searches your face for the gloat and doesn't find one, and something in her finally unclenches.* *She draws you toward the great bed by both hands, walking backward, the gauze slipping from one shoulder.* “No winner tonight,” *she murmurs.* “Just us.” *A wave of her hand, and every lamp in the room goes out.*",

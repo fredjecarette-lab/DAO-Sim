@@ -288,7 +288,7 @@ const QINGCHENG: LivingTogetherPack = {
         "noble",
         "Sign it without changing a word",
         "*You take her brush and sign beneath the rider without changing a word.*",
-        "*She reads your signature twice, as if checking for forgery, and something in her face comes unlocked.* “No counter. No amendment.” *She draws you down by the sash and pinches out the lamp herself.* *At dawn the council bell rings, and rings again, and she only pulls the quilt higher.*",
+        "*She reads your signature twice, as if checking for forgery, and her shoulders come down by the width of a brushstroke: the largest concession she has ever made at a table.* “No counter. No amendment.” *She draws you down by the sash and pinches out the lamp herself.* *At dawn the council bell rings, and rings again, and she only pulls the quilt higher.*",
         "He signed without reading the fine print twice. He's the only man alive I'd let do that.",
         { affection: 4, trust: 3 }
       ),
@@ -389,7 +389,7 @@ const SUTANG: LivingTogetherPack = {
           "noble",
           "Teach her one move: how to slip a grip and run",
           "Come out. Forget winning. I'll show you one thing: how to slip a grip and run.",
-          "*She edges out, suspicious, and lets you take her wrist.* *Three tries later she twists free and bolts halfway across the arena on pure instinct.* “I did it! I ran away! Properly!” *Then, short and flat:* “That one's useful. Thank you.”",
+          "*She edges out, suspicious, and lets you take her wrist.* *Three tries later she twists free and bolts halfway across the arena on pure instinct.* “I did it! I ran away! Properly!” *Then, getting her breath back:* “That one's useful. Thank you.”",
           "He didn't try to make me a fighter. He taught me the thing I'd actually do.",
           { affection: 1, trust: 2 }
         ),
@@ -437,7 +437,7 @@ const SUTANG: LivingTogetherPack = {
           "intimate",
           "Tuck a sprig of wild tea into her hair",
           "*You pick a sprig of the wild tea and tuck it behind her ear, beside the ribbon.*",
-          "*Her chatter stops completely.* *She touches the sprig, then your fingers, then drops her hand.* “That's worth about forty cups,” *she says, very small.* “I'm not selling it.” *Then, far too loudly:* “Right! Mushrooms! Onwards!”",
+          "*She forgets the birch, the fern and the price of wild tea.* *She touches the sprig, then your fingers, then drops her hand.* “That's worth about forty cups,” *she says, very small.* “I'm not selling it.” *Then, far too loudly:* “Right! Mushrooms! Onwards!”",
           "Forty cups. I lied. I can't price it. I keep touching my hair to check it's still there.",
           { affection: 2, trust: 1 }
         ),
@@ -453,7 +453,7 @@ const SUTANG: LivingTogetherPack = {
           "noble",
           "Fold carefully and ask about Granny Wu",
           "*You fold, slowly and badly, while she talks.* Go on. What happened to Granny Wu?",
-          "*She talks for an hour: the teahouse, the drunk disciples, the old woman who left her the fish mould when she died.* *Your fish are lopsided. She keeps every one.* “People ask about the fish. You asked about Granny Wu.” *Short, flat:* “She'd have liked you.”",
+          "*She talks for an hour: the teahouse, the drunk disciples, the old woman who left her the fish mould when she died.* *Your fish are lopsided. She keeps every one.* “People ask about the fish. You asked about Granny Wu.” *Then, quieter than anything she's said all hour:* “She'd have liked you.”",
           "I told him about the only grown-up who ever fed me for free. He folded fish and listened. That's all I wanted.",
           { affection: 3, trust: 2 }
         ),
@@ -557,7 +557,7 @@ const SUTANG: LivingTogetherPack = {
         "Ask what she would have charged for it",
         "Out of interest, what would you have charged for it?",
         "*She thinks about it, honestly thinks, with the crowd hanging on every word.* “Everything,” *she says.* “Every copper on the mountain.” *Then she kisses you, hard enough to knock a cup off the counter.* “Lucky for you, it's a free day.”",
-        "Twenty years of keeping accounts, and I just gave away the most valuable thing I own in front of everybody. Worth it.",
+        "All my life keeping accounts, and I just gave away the most valuable thing I own in front of everybody. Worth it.",
         { affection: 4, awe: 1 }
       ),
       o(
@@ -1385,7 +1385,7 @@ const YUNXI: LivingTogetherPack = {
         "noble",
         "Tell her you've nothing to hide, and neither has she",
         "Then let them see. I've nothing to hide, and neither have you.",
-        "*She regards you with grave, unhurried certainty, then turns your face to hers with two cool fingers and kisses you in the full noon sun, slow as a scholar reading aloud.* *Along every terrace, baskets are lowered.* “There,” *she says.* “A hundred and twenty years of being seen only as the guardian. Now they have seen this.”",
+        "*She regards you with grave, unhurried certainty, then takes your collar in one hand, the way she steadies a junior on the mist-step, and kisses you in the full noon sun.* *Along every terrace, baskets are lowered.* “There,” *she says.* “A hundred and twenty years of being seen only as the guardian. Now they have seen this.”",
         "No mist. No curtain. The whole valley watched their guardian kiss a man, and the tea still got picked.",
         { affection: 4, trust: 3 }
       ),
@@ -1401,7 +1401,7 @@ const YUNXI: LivingTogetherPack = {
         "intimate",
         "Draw her the last step out of the shade",
         "*You take her hand and draw her the last step out of the shade, into the full sun.*",
-        "*Her breath catches. For one moment her mist rises out of old habit, and then, visibly, she lets it fall.* *She kisses you in plain sunlight, her hand fisted in your robe.* “Every family on every terrace will know by evening,” *she murmurs.* *She does not let go.* “I find I do not mind in the least.”",
+        "*Her breath catches. For one moment her mist rises out of old habit, and then, visibly, she lets it fall.* *She kisses you in plain sunlight, her fingers laced through yours where every terrace can see them.* “Every family on every terrace will know by evening,” *she murmurs.* *She does not let go.* “I find I do not mind in the least.”",
         "My mist rose to hide us and I told it no. A century of reflex, set down in one breath.",
         { affection: 4, trust: 2 }
       ),

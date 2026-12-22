@@ -432,14 +432,14 @@ export const LIVING: LivingTogetherPack[] = [
           "Eat a full bowl, then improve it with him.",
           `I'll eat a full bowl. Then we'll find out what ten thousand men were missing.`,
           `*You add scallions, a little salted pork and a spoon of chilli oil while he watches as though you're redrawing a battle map.* *He tastes, and sets the bowl down square to the table's edge, the way he squares a map.* “They'd have marched twice as far for this.” *He writes it down.* “Revision approved.”`,
-          `A hundred and fifty years of terrible rice. Fixed in one afternoon.`,
+          `Every field kitchen of my career served that rice. Fixed in one afternoon.`,
           { affection: 2, trust: 1 },
         ),
         o(
           "charm",
           "Declare it the worst thing you've ever eaten.",
           `Honestly? This is the worst thing I've ever eaten, and I've been poisoned.`,
-          `*He looks at you very seriously.* “Accurate report.” *Then the corner of his mouth twitches, and he takes a bite himself, chews, and nods.* “I've waited a hundred and fifty years for someone to say that to my face.”`,
+          `*He looks at you very seriously.* “Accurate report.” *Then the corner of his mouth twitches, and he takes a bite himself, chews, and nods.* “Every quartermaster I ever had called my rice excellent. I've waited my whole career for someone to say that to my face.”`,
           `Honest about the rice. Honest about everything. I knew he would be.`,
           { affection: 2 },
         ),
@@ -526,8 +526,8 @@ export const LIVING: LivingTogetherPack[] = [
       ),
       o(
         "charm",
-        "Ask if a century and a half has improved it.",
-        `A hundred and fifty years in that jar. Is it any good?`,
+        "Ask if the long wait has improved it.",
+        `It's been in that jar since before you took your first command. Is it any good?`,
         `*He pours, tastes, and makes a face no marshal should ever make.* “Terrible.” *Then he laughs, really laughs, and fills your cup anyway.* “Drink it, Sect Master. If I was meant to die for it, the least you can do is suffer.”`,
         `The worst wine in the Upper Realm. I've never enjoyed a cup more.`,
         { affection: 3 },
@@ -586,7 +586,7 @@ export const LIVING: LivingTogetherPack[] = [
         "tea",
         "loves",
         "Drinking Blind",
-        `*Mo Qing has laid the tea tray out on the terrace at the hour of the rat, and beside your cup, folded neatly, is a strip of black silk.* “Ah, young master. Tonight we drink the way I do.” *His two fingers tap a slow, contented rhythm on the rail, and the second cup is still steaming exactly as you sit down.* “Blind. Tell me what's in the pot, and I'll tell you what's in the sky.”`,
+        `*Mo Qing has laid the tea tray out on the terrace by starlight, and beside your cup, folded neatly, is a strip of black silk.* “Ah, young master. Tonight we drink the way I do.” *His two fingers tap a slow, contented rhythm on the rail, and the second cup is still steaming exactly as you sit down.* “Blind. Tell me what's in the pot, and I'll tell you what's in the sky.”`,
         o(
           "noble",
           "Tie on the silk and name the leaves honestly.",
@@ -765,7 +765,7 @@ export const LIVING: LivingTogetherPack[] = [
     ],
     firstOath: c(
       "The Night He Was Wrong",
-      `*At the hour of the rat Mo Qing climbs the ridge with a dusty jar of wine instead of a teapot, which no one in the sect has ever seen.* “Two hundred years ago I gave up wine, young master. I promised myself I'd drink again the night I was wrong about something that mattered.” *He sets two cups on the observatory rail and breaks the seal.* “I foresaw myself dying alone on some cold platform with a chart and no one to show it to. It appears I was wrong.”`,
+      `*At midnight Mo Qing climbs the ridge with a dusty jar of wine instead of a teapot, which no one in the sect has ever seen.* “Two hundred years ago I gave up wine, young master. I promised myself I'd drink again the night I was wrong about something that mattered.” *He sets two cups on the observatory rail and breaks the seal.* “I foresaw myself dying alone on some cold platform with a chart and no one to show it to. It appears I was wrong.”`,
       o(
         "noble",
         "Pour for him first, as the younger man should.",
@@ -818,7 +818,7 @@ export const LIVING: LivingTogetherPack[] = [
         `No prophecy. Only tea, and staying. That was always the better medicine.`,
       ),
       welcomeBack: r(
-        `*Mo Qing is waiting at the gate at the hour of the rat, as if by chance, with a teapot under his arm.* “Your star was missing from over Cloudpeak for two nights, young master. I found it very rude.” *He turns toward the terrace.* “Come, I kept the tea warm out of spite.”`,
+        `*Mo Qing is waiting at the gate in the small hours, as if by chance, with a teapot under his arm.* “Your star was missing from over Cloudpeak for two nights, young master. I found it very rude.” *He turns toward the terrace.* “Come, I kept the tea warm out of spite.”`,
         `Two nights of empty sky. I'm an old man; I worry. I'll deny it.`,
       ),
       guardianWon: r(
@@ -857,7 +857,7 @@ export const LIVING: LivingTogetherPack[] = [
           "intimate",
           "Drink from her cup instead of your own.",
           `Let me taste yours. I suspect you brewed that one differently.`,
-          `*She holds your gaze while you take the cup from her fingers and drink.* *A very long pause.* “That was an outrageous breach of protocol.” *She takes your untouched cup and drinks from it without looking away.* “Now we're even.”`,
+          `*She holds your gaze while you take the cup from her fingers and drink.* *The clouds slide past the terrace rail, and she lets them.* “That was an outrageous breach of protocol.” *She takes your untouched cup and drinks from it without looking away.* “Now we're even.”`,
           `Three thousand years of protocol, and I just traded cups like a farm girl. I'd do it again.`,
           { affection: 3, trust: 1 },
         ),
@@ -1015,7 +1015,7 @@ export const LIVING: LivingTogetherPack[] = [
     ],
     firstKiss: c(
       "No Longer a Test",
-      `*The Cloud Hall at noon, in full session: ministers in their ranks, envoys from three realms, a treaty being read aloud.* *Halfway through the seventh clause the Empress lifts one finger, and the reader stops.* *She rises, which she does for no one, and descends the nine steps to where you stand among the delegates.* “Some time ago, on a balcony, I kissed you and called it a test.” *Her face is perfectly straight.* “I am withdrawing the description. Publicly.”`,
+      `*The Cloud Hall at noon, in full session: ministers in their ranks, envoys from three realms, a treaty being read aloud.* *Halfway through the seventh clause the Empress lifts one finger, and the reader stops.* *She rises, and the whole hall rises with her in a rustle of silk, and she descends the nine steps to where you stand among the delegates.* “Some time ago, on a balcony, I kissed you and called it a test.” *Her face is perfectly straight.* “I am withdrawing the description. Publicly.”`,
       o(
         "noble",
         "Stand still and let her finish what she started.",
@@ -1037,7 +1037,7 @@ export const LIVING: LivingTogetherPack[] = [
         "Kiss the inside of her wrist, above the rings.",
         `Then I'll begin where your whole court can watch me do it.`,
         `*You take her hand and kiss the inside of her wrist, above the rings, where her pulse is far less composed than her face.* *She lets you, before every minister she has, then draws you up by the chin and kisses you herself.* “I came down nine steps for that,” she says. “I would come down ninety.”`,
-        `Nine steps, in front of everyone. Three thousand years on that throne, and I had never come down it for anyone.`,
+        `Nine steps, in front of everyone. The last time I came down those steps in session, it was to walk behind my first husband's bier.`,
         { affection: 3, trust: 1 },
       ),
     ),
@@ -1065,7 +1065,7 @@ export const LIVING: LivingTogetherPack[] = [
         "noble",
         "Promise to wake first and wait for her.",
         `I'll wake first, and wait for you. However long you sleep.`,
-        `*Something in the three-thousand-year-old face eases.* “I have not slept past dawn since before your sect existed.” *She takes your hand and draws you toward the curtained bed, and the lamp is the last thing she dismisses.* *In the morning you wait, as promised; she wakes at last near noon, sees you, and does not reach for a single report.*`,
+        `*She sets the brush down a second time, though it was already down.* “I have not slept past dawn since before your sect existed.” *She takes your hand and draws you toward the curtained bed, and the lamp is the last thing she dismisses.* *In the morning you wait, as promised; she wakes at last near noon, sees you, and does not reach for a single report.*`,
         `I slept until noon, and the empire stood. He was there when I opened my eyes. I may make it law.`,
         { affection: 3, trust: 2 },
       ),
@@ -1073,7 +1073,7 @@ export const LIVING: LivingTogetherPack[] = [
         "charm",
         "Ask what the court will make of a late Empress.",
         `What will your ministers think when the Empress is late?`,
-        `“That I've died, most likely.” *Her mouth doesn't move; her eyes do.* “Let them hold the funeral. I'll attend at noon.” *She begins on the hundred golden clasps, unhurried, and the lamp gutters, and she does not call for another.*`,
+        `“That I've died, most likely.” *Her mouth doesn't move; her eyes do.* “Let them hold the funeral. I'll attend at noon.” *She begins on the hundred silk ties of her robe, unhurried, and the lamp gutters, and she does not call for another.*`,
         `Half my court will spend the morning drafting my succession. I shall enjoy reading their drafts.`,
         { affection: 3, awe: 1 },
       ),
@@ -1104,8 +1104,8 @@ export const LIVING: LivingTogetherPack[] = [
         `Adequate. The highest mark I've given in a millennium. He'll know what it means.`,
       ),
       breakthroughFailed: r(
-        `*The Empress arrives at Cloudpeak unannounced, dismisses everyone with one finger, and sits beside you in silence a long while.* “At my first crowning rite the crown slipped in front of the whole court, villain, and I was crowned again the following spring.” *She straightens your collar, precisely.* “Rest, then begin again.”`,
-        `I've never told anyone about the crown slipping. He needed it more than I needed my dignity.`,
+        `*The Empress arrives at Cloudpeak unannounced, dismisses everyone with one finger, and sits beside you in silence a long while.* “In my first year on the throne I misread a grain tariff aloud before the whole court, villain, and three provinces went short that winter. I have read every tariff twice since.” *She straightens your collar, precisely.* “Rest, then begin again.”`,
+        `Not even Lü knows about the tariff. He needed it more than I needed my dignity.`,
       ),
       welcomeBack: r(
         `*A letter sealed in gold waits on your desk, in the Empress's hand.* “Two days without word, villain. I had the Cloud Palace searched for reasons to be annoyed and found only you.” *A postscript:* “Visit at once. I shall pretend to be busy.”`,
@@ -1640,7 +1640,7 @@ export const LIVING: LivingTogetherPack[] = [
     ],
     firstNight: c(
       "Sleeping Over the Drop",
-      `*The throne was one thing; her bedchamber is another.* *It has no bed: only a wide slab of black stone floating over the Abyss, strewn with scarlet silks, with nothing at all beneath it for ten thousand li.* *Chi Yue lies across it on one elbow, watching you hesitate at the edge.* “You've had my throne, boy, and cracked it. No one has ever slept here beside me until morning.” *She pats the silk, slow and amused, and very serious underneath.* “Stay till the light comes back. Are you brave enough?”`,
+      `*The throne was one thing; her bedchamber is another.* *It has no bed: only a wide slab of black stone floating over the Abyss, strewn with scarlet silks, with nothing at all beneath it for ten thousand li.* *Chi Yue lies across it on one elbow, watching you hesitate at the edge.* “You've had my throne, boy, and cracked it. Every lover I ever had was off this stone before the light came back. I saw to it.” *She pats the silk, slow and amused, and very serious underneath.* “Stay till the light comes back. Are you brave enough?”`,
       o(
         "noble",
         "Step onto the slab, eyes on her, not the drop.",

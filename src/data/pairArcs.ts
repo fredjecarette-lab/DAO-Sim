@@ -22,6 +22,11 @@ function present(c?: Companion) {
   return Boolean(c && c.recruited && !c.strained);
 }
 
+/** A bond scene or talk of this companion's that has played. */
+function sceneDone(state: GameState, c: Companion, id: string): boolean {
+  return (c.completedMilestones ?? []).includes(id) || (state.companionStoryProgress?.[c.id]?.completedEpisodes ?? []).includes(id);
+}
+
 export function arcDone(state: GameState, arc: PairArc) {
   return arcProgress(state, arc.id).step >= arc.steps.length;
 }
@@ -34,6 +39,7 @@ export function arcOpen(state: GameState, arc: PairArc): boolean {
   if ((arc.minChapter ?? 0) > state.storyChapterIndex + 1) return false;
   if (arc.minAffection && (a!.affection < arc.minAffection || b!.affection < arc.minAffection)) return false;
   if (arc.flag && !state.storyFlags.includes(arc.flag)) return false;
+  if (arc.afterScenes?.some((id) => !sceneDone(state, a!, id) && !sceneDone(state, b!, id))) return false;
   // A co-star who hasn't joined: the arc waits (others go ahead).
   if (arc.withCompanions?.some((id) => !state.companions.find((c) => c.id === id)?.recruited)) return false;
   return true;

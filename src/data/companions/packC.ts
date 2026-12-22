@@ -228,7 +228,7 @@ const duguxue: CompanionStoryPack = {
     "He told me where Duan Lie would step. I'd have found it myself. Eventually. Probably.",
     "Yan Ming says I break swords because I'm angry. I break them because they're weak.",
     "Four notes. I keep getting the fifth wrong.",
-    "Kissing is like duelling. You learn more from the ones you lose.",
+    "Duelling's like drinking. You learn more from the ones you lose.",
     "Ninety-nine names. I've remembered thirty-one so far.",
     "If Heaven wants me kneeling, it'll have to cut my legs off first. And then I'll bite.",
     "He looks so gentle in the main hall. I like knowing what he looks like when he isn't.",
@@ -319,7 +319,7 @@ const yanming: CompanionStoryPack = {
         storyPrompt:
           "You find her asleep over a drawing of the Ember Halberd, her own hand, perfect to the last fold. She admits the dream. Your Fate Sight shows the halberd's thread: gold, wound tight to the war-god the Script keeps trying to raise in Duan Lie, lucky or not, and her own, black. Bring Crimson Wyrm Scales and prove you can hold back an eruption's worth of fire.",
         completionReply:
-          "*She sets her hammer down when you tell her, which she never does mid-strike.* “So I make the war-god his toy and the mountain eats me. That's the story?” *Then, slowly, the old grin.* “You said 'give it a flaw'. A smith always knows where her own flaws are. Nobody else ever does.”",
+          "*She sets her hammer down when you tell her, which she never does mid-strike.* “So I make the war-god his toy and the mountain eats me. That's the story?” *Then, slowly, the old grin.* “You said 'give it a flaw'. A smith always knows where her own flaws are. It's everyone else who never looks.”",
         innerThought: "I've been afraid of that dream for three years. He made it sound like a commission.",
         reqAffection: 45,
         reqTrust: 32,
@@ -473,7 +473,7 @@ const tieshan: CompanionStoryPack = {
   sectRole: "Shield General",
   bio: "He held a volcanic breach alone for three days so a forge town could run. Heaven has already written the day he dies shielding the war-god. He has other plans.",
   backstory:
-    "Twenty years ago Tie Shan was shield-captain of the Northern Iron Legion during the starving siege of Grey Ford, where the throne they served forgot to send rations and two thirds of his men died holding a wall nobody came to relieve; a young officer called Yan Feiyan split the last ration with him. Ten years later he held the Iron Gate's breach at Marshal Yan Feiyan's side for nineteen more hungry days. Then he walked away from soldiering and took a little forge town in the Ashen Wastes as his charge, and when a beast tide came out of the Emberthroat breach he held it for three days so every family could leave. Duan Lie, then an orphan in that town, calls him Uncle Shan. In the Script, Uncle Shan dies at Ashfall Pass taking the arrow meant for the war-god, and his death is the spark that wakes Duan Lie's divine blood. Your Fate Sight shows his thread knotted to the boy's like a rope tied to an anchor. When you tell him plainly ('Heaven needs you to die for him; I would prefer you lived'), he takes a long time to answer, and what he finally says is: ‘Then who holds the wall?’",
+    "Twenty years ago Tie Shan was shield-captain of the Northern Iron Legion during the starving siege of Grey Ford, where the throne they served forgot to send rations and two thirds of his men died holding a wall nobody came to relieve; a young officer called Yan Feiyan split the last ration with him. Ten years later he held the Iron Gate's breach at Marshal Yan Feiyan's side for nineteen more hungry days. Then he walked away from soldiering and took a little forge town in the Ashen Wastes as his charge, and when a beast tide came out of the Emberthroat breach he held it for three days so every family could leave. Duan Lie, then an orphan in that town, calls him Uncle Shan. In the Script, Uncle Shan dies at Ashfall Pass taking the arrow meant for the war-god, and his death is the spark that wakes Duan Lie's divine blood. Your Fate Sight shows his thread knotted to the boy's like a rope tied to an anchor. When you tell him plainly ('Heaven needs you to die for him; I would prefer you lived'), he knocks twice on the table and listens before he answers, and what he says is: ‘Then who holds the wall?’",
   personalityTags: ["Patient as Bedrock", "Dry Camp Humour", "Will Not Leave a Man Behind"],
   favoriteThings: ["A pot of stew that feeds twenty", "Walls built by people who meant it", "Quiet watches before dawn"],
   petPeeves: ["Rations that don't come", "Commanders who send others to die first", "Shoddy rivets"],
@@ -583,7 +583,7 @@ const tieshan: CompanionStoryPack = {
         storyPrompt:
           "When the Script's next Correction comes for Cloudpeak (and it always comes for the gate first), Tie Shan asks for one thing: the Grand Mountain Gate, and every family of Redcinder behind it. Give him Earth Marrow for the foundations and the power to stand beside him through the night.",
         completionReply:
-          "*Dawn. Whatever Heaven sent against the gate in the night has broken on it and gone back to dust.* *Tie Shan sits on the threshold, shield across his knees, and laughs until he coughs.* “Twenty years ago I held a wall nobody came for.” *He knocks twice on your shoulder, then grips it.* “You came, little brother. You always come. That's the whole of it.”",
+          "*Dawn. Whatever Heaven sent against the gate in the night has broken on it and gone back to dust.* *Tie Shan sits on the threshold, shield across his knees, and laughs until he coughs.* “Twenty years ago I held a wall nobody came for.” *He knocks twice on your shoulder, then grips it, and doesn't let go.* “You came, Sect Master. You always come.” *He looks at the gate a while.* “There's a word for a man like that. Saying it soon. Up here. Proper.”",
         innerThought: "This time the wall held, and the man behind me was the one who sent the rations.",
         reqAffection: 75,
         reqTrust: 60,
@@ -668,8 +668,8 @@ const tieshan: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*After the siege at the gate, a night where nothing attacks. Somewhere past the second bell, sitting the watch beside you with his shield across his knees, Tie Shan falls asleep.* *He has never once slept on a wall. You take the shield off his knees, very gently, and stand the rest of the watch with it.* *At dawn he wakes with a start, sees the sun, sees his shield on your arm, and goes grey.* “Slept on watch.” *Hoarse.* “Fifty years. Never once. Court-martial me.” *You tell him nothing came. Nothing was ever going to come. Everyone behind the wall is asleep and fed.* *He stares at you, then at the quiet terraces, and starts to laugh, softly, so as not to wake the children.*",
-      innerThought: "Slept on the wall. Woke up with my brother holding my shield, and the wall still standing. That's what it was for. Took me fifty years.",
+        "*After the siege at the gate, a night where nothing attacks. Somewhere past the second bell, sitting the watch beside you with his shield across his knees, Tie Shan falls asleep.* *He has never once slept on a wall. You take the shield off his knees, very gently, and stand the rest of the watch with it.* *At dawn he wakes with a start, sees the sun, sees his shield on your arm, and goes grey.* “Slept on watch.” *Hoarse.* “Thirty years on walls. Never once. Court-martial me.” *You tell him nothing came. Nothing was ever going to come. Everyone behind the wall is asleep and fed.* *He stares at you, then at the quiet terraces, and starts to laugh, softly, so as not to wake the children.*",
+      innerThought: "Slept on the wall. Woke up with my brother holding my shield, and the wall still standing. I'd have flogged a man for it once. Best sleep of my life.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
   ],
@@ -726,8 +726,8 @@ const fengling: CompanionStoryPack = {
         storyPrompt:
           "Feng Ling won't take tribute for herself. She'll take it for the widows' ledger. Bring spirit stones and fresh game for her camp kitchens, and sit with her while she copies out this season's dead, one slow letter at a time.",
         completionReply:
-          "*She finishes the last name, blows on the ink, and shoves the ledger at you.* “Read them. Out loud. They deserve someone who reads properly.” *You do. Halfway through she turns away to refill her cup and stays turned away a long time.* “...You read well, villain. We'll keep you.”",
-        innerThought: "Nobody's ever read my ledger without wincing. He read it like a roll of honour.",
+          "*She finishes the last name, blows on the ink, and shoves the ledger at you.* *Your game meat feeds the camp kitchens for a week; your stones go into the widows' bags, a few to each, while the quartermaster ties them off.* *She pulls one bag back out of the line, older cloth, a name in a child's lopsided hand.* “Sun's mother. Furnace Town. First name in my ledger, and every season she sends half the silver back with a note: her boy was paid enough.” *She drops one of your stones in herself and knots the cord.* “She'll send yours back too. Let her. Some people keep a debt the way I keep a ledger.” *She slaps the bag into the rider's hand.* “You pay like a banner-lord, villain. Don't let it go to your head.”",
+        innerThought: "Sun's mother will send his share back and keep the note. I'll keep him. Near enough the same thing.",
         reqAffection: 30,
         reqTrust: 22,
         reqStones: 340,
@@ -784,7 +784,7 @@ const fengling: CompanionStoryPack = {
         storyPrompt:
           "The Script has sent its next Correction marching on the Wastes, and Feng Ling takes down the crooked thirteenth banner she sewed the night she swore to you. She refuses to have it remade: this, she says, is the first battle it gets to see. Bring Thunder Roc Feathers for new tassels, the only part she'll let anyone else touch, and the strength to carry it into the field at her side.",
         completionReply:
-          "*The banner is still crooked. The stitching is still terrible. The new tassels are perfect, which she resents.* “Twelve banners I took. This one I made, and now it's been somewhere.” *She plants it in front of her legions and turns to you, chin up.* “We march on the Upper Tribunal together, as equals. If anyone in that Citadel calls me your vassal, I'm allowed one beheading. That's the treaty.”",
+          "*The banner is still crooked. The stitching is still terrible. The new tassels are perfect, which she resents.* “Twelve banners I took. This one I made, and now it's been somewhere.” *She plants it in front of her legions and turns to you, chin up.* “We march on the Upper Tribunal together, as equals. If anyone in that Citadel calls me your vassal, I still get my one beheading. A treaty's a treaty.”",
         innerThought: "No one gave me this. No one forced me into it. I sewed it, I carried it into battle, and I'd do both again.",
         reqAffection: 75,
         reqTrust: 60,
@@ -880,8 +880,8 @@ const fengling: CompanionStoryPack = {
     "Leng Shuang's latest letter called me 'a bonfire in armour'. Framing it.",
     "Widows' silver went out on time. Good.",
     "Duan Lie sent a challenge. Third one. He spells 'destiny' wrong. Even I spell it right.",
-    "The villain sleeps in my tent like he owns it. He does own it. Annoying.",
-    "Four new names in the ledger this week. Learned to write 'Sun' properly.",
+    "The villain sits at my war council like he owns it. Half my captains think he does. Annoying.",
+    "Four new names in the ledger this week. Wrote all four myself. Blotted one.",
     "Twelve banners. Thinking about thirteen.",
     "Dugu Xue cut my practice post in half. Recruit attempt failed. Again.",
     "He's gentle with everyone in public. I'm the only one he lets see the knife. I like the knife.",
@@ -1000,7 +1000,7 @@ const meiying: CompanionStoryPack = {
           "Her eight lost tails were never destroyed. They hang in a reliquary in the Upper Citadel, rendered into the longevity elixir that keeps Patriarch Cang alive: his price for serving the Script. Bring Nether Bloodvine and talisman seals to break the reliquary, and stand with her when she sees them.",
         completionReply:
           "*She touches the glass where her tails hang, pale as moonlight, and for once there is no flourish, no purr.* “Two hundred years I've worn their ghosts.” *She could take them back. She could also take the elixir and ruin Patriarch Cang with a single sip.* *She turns to you.* “Tell me what you'd do. No, don't. I want to choose this one myself.”",
-        innerThought: "For nine hundred years everything I had was stolen or pretended. This choice is mine.",
+        innerThought: "Every face I ever wore was stolen and every tail was pretended. This choice is mine.",
         reqAffection: 60,
         reqTrust: 46,
         reqStones: 850,
@@ -1090,7 +1090,7 @@ const meiying: CompanionStoryPack = {
       reqTrust: 62,
       reqQuestStage: 4,
       sceneText:
-        "*The velvet chamber is dark except for a single plain candle: no fox-fire, no glamour, no scented wind.* *She's been seducing you since the day she arrived; tonight she does it with nothing up her sleeves, and very soon with no sleeves at all.* “Nine hundred years of perfect illusions,” she breathes, sliding the violet silk off her shoulders and letting it pool at her feet. “Look at the real thing, darling liar. Look properly.” *She guides your hand to the scar on her jaw, then lower, her one true tail coiling possessively around your thigh.* *Her laugh is breathless and real and wicked.* “Now touch it like you mean to keep it.”\n\n(Fade to black.)\n\n*At dawn she's curled against your chest, utterly unglamoured, and furious that you saw her sleep with her mouth open.*",
+        "*The velvet chamber is dark except for a single plain candle: no fox-fire, no glamour, no scented wind.* *She's been seducing you since the day she arrived; tonight she does it with nothing up her sleeves, and very soon with no sleeves at all.* “I've fooled an emperor's whole bedchamber with less than I'm wearing now,” she breathes, sliding the violet silk off her shoulders and letting it pool at her feet. “Look at the real thing, darling liar. Look properly.” *She guides your hand to the scar on her jaw, then lower, her one true tail coiling possessively around your thigh.* *Her laugh is breathless and real and wicked.* “Now touch it like you mean to keep it.”\n\n(Fade to black.)\n\n*At dawn she's curled against your chest, utterly unglamoured, and furious that you saw her sleep with her mouth open.*",
       innerThought: "No spells. No masks. Just my own heartbeat, too loud, against his.",
       deltas: { affection: 4, trust: 4, jealousy: -3 },
     },
@@ -1106,7 +1106,7 @@ const meiying: CompanionStoryPack = {
       elevationRank: "Imperial Concubine",
       sceneText:
         "*She arrives at the ceremony as herself (one tail, one scar, robes of violet and silver) and the court falls silent.* *As you tie the consort's ribbon she leans close.* “Ye Mo offered me a title once. I stole her earrings instead.” *She takes your hand and, in front of everyone, places it on her single tail.* “This one I'm giving away. Never let go of it, darling liar. I'd hate to have to haunt you; the ghost would be so jealous.”",
-      innerThought: "Nine hundred years of tricks, and the best one was letting him see me.",
+      innerThought: "Every trick the warren ever taught me, and the best one was letting him see me.",
       deltas: { affection: 4, trust: 4, awe: 2, jealousy: -4 },
     },
   ],
@@ -1114,7 +1114,7 @@ const meiying: CompanionStoryPack = {
     "Tried a new illusion on him at breakfast. He passed me the salt. The real me. Monster.",
     "Ye Mo sent a letter asking for her earrings back. Wore them to reply.",
     "Ye Xuan is still writing poems to my mirror. I've started correcting the rhymes.",
-    "The ghost said 'good morning' to me today. Four syllables! I'm practically courted.",
+    "The ghost said ‘good morning’ to me today. Three whole syllables! I'm practically courted.",
     "Eight tails of lies and one of truth. He only ever looks at the one.",
     "Patriarch Cang looked older at the last Tribunal session. I wonder why. (I don't wonder.)",
     "Dugu Xue cut through my best illusion with a practice sword. No sense of theatre at all.",
@@ -1229,7 +1229,7 @@ const shuyao: CompanionStoryPack = {
         storyPrompt:
           "On the night of a crimson eclipse, Heaven writes her old scene again: Wei Chenzhou walks out of the mist still twenty-two, still in his wedding red, smiling the smile she remembers: a copy drafted to call her back to the altar, holding out his hand as if no time had passed. Bring Nether Bloodvine and Moonlight Pearls to anchor her soul against his call.",
         completionReply:
-          "*She stands before him a long time. Then she hands him the letter, four hundred years unopened.* “You were called to your destiny. I was not called to anything. I waited because no one told me I could stop.” *The copy reads, and crumbles like ash in rain.* *She does not cry. She turns to you, and takes your hand with her cold one, and says,* “Someone told me.”",
+          "*She looks at him while the eclipse eats a finger's width of the moon. Then she hands him the letter, four hundred years unopened.* “You were called to your destiny. I was not called to anything. I waited because no one told me I could stop.” *The copy reads, and crumbles like ash in rain.* *She does not cry. She turns to you, and takes your hand with her cold one, and says,* “Someone told me.”",
         innerThought: "I finally sent it. Now I don't know what I'll do with my hands.",
         reqAffection: 60,
         reqTrust: 46,
@@ -1270,15 +1270,15 @@ const shuyao: CompanionStoryPack = {
     {
       id: "shuyao_m1",
       stageNum: 1,
-      title: "Four Syllables",
-      subtitle: "A ghost attempts small talk",
+      title: "Small Talk with a Scarecrow",
+      subtitle: "A ghost keeps practising",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*You're working late in the Scripture Tower when a cold voice beside your ear says,* “Good evening.” *You don't jump. She looks faintly disappointed.* “Mei Ying says one must make 'small talk' with the living. This one is practising.” *She thinks very hard.* “...The weather is dark.” *You agree that it is. She nods solemnly, satisfied, and drifts back through the bookshelf, then pokes her head out again.* “That went well, I think.”",
-      innerThought: "Four hundred years and I've forgotten how to be ordinary. He's very patient about it.",
+        "*Dusk on the Herb Terrace, and Shu Yao is making conversation with the scarecrow.* “Good evening. The weather is dark again.” *The scarecrow says nothing.* “...This one agrees.” *She sees you, and does not sink through the ground, which is progress.* “Lady Mei Ying says this one must practise on someone who cannot run away. He has been very patient.” *She turns to you with great formality.* “Sovereign. A question of the living sort. Did you sleep well?” *You tell her you did. She nods, gravely satisfied, and passes the news on to the scarecrow.* *Then, more quietly:* “This one thought of the question at midnight. She kept it until dusk, so it would still be fresh.”",
+      innerThought: "I forgot how to be ordinary somewhere in my second century. He's very patient while I remember.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1320,7 +1320,7 @@ const shuyao: CompanionStoryPack = {
       reqTrust: 62,
       reqQuestStage: 4,
       sceneText:
-        "*She comes to you without her veil for the first time, dark hair loose, a single silver bell at her wrist.* “This one has been cold so long she has forgotten what warm is.” *Her voice is barely a breath.* “Would you remind her? Slowly. Ghosts startle.” *You take her cold hands in yours and wait until she stops trembling, and then until she starts again for a different reason. The silver bell rings, once, very softly, and the lanterns dim themselves to give you privacy.*\n\n(Fade to black.)",
+        "*She comes to you without her veil for the first time, dark hair loose, a single silver bell at her wrist.* “This one has been cold so long she has forgotten what warm is.” *The bell at her wrist does not make a sound; she is holding it still.* “Would you remind her? Slowly. Ghosts startle.” *You take her cold hands in yours and wait until she stops trembling, and then until she starts again for a different reason. The silver bell rings, once, very softly, and the lanterns dim themselves to give you privacy.*\n\n(Fade to black.)",
       innerThought: "Warm. I remember now. I remember everything.",
       deltas: { affection: 4, trust: 4, jealousy: -3 },
     },
@@ -1433,7 +1433,7 @@ const yanluo: CompanionStoryPack = {
         storyPrompt:
           "A purse of Tribunal gold arrives at Yan Luo's door with a note: stand aside on the night of the coup. In the Script he takes it. You hand him the purse, unopened, and suggest he take it, and stand exactly where Ye Xuan will expect him, and do something else entirely. Prove your power so the plan can't fail.",
         completionReply:
-          "*He weighs the purse in his palm.* “You want me to accept a bribe in order to betray the man who bribed me.” *The rare, terrible laugh.* “Sect Master, that's the most honest thing anyone has ever asked of me. I'll need a receipt.” *He writes Cardinal Yin's name in his ledger, under 'pending'.*",
+          "*He pins the Cardinal's note to the purse, and the purse to the open ledger.* “Paid in full for a treachery I mean to deliver to the wrong man.” *The rare, terrible laugh.* “I've taken heads for less honest work.” *He writes Cardinal Yin's name under 'pending' and blots it.* “Tell the boy hero to climb the steps at whatever hour the Script likes, Sect Master. I'll be standing precisely where I'm written.”",
         innerThought: "He's not using me like a blade. He's handing me a verdict to deliver. There's a difference.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1522,14 +1522,14 @@ const yanluo: CompanionStoryPack = {
       id: "yanluo_m3",
       stageNum: 3,
       title: "The Second Name",
-      subtitle: "He judges himself",
+      subtitle: "He carries his sentence",
       kind: "fun",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*He hands you his ledger open to the page with his own name, and a blank space for the verdict.* “Two hundred years. Eleven heads I am not certain of. I've marked them.” *His voice doesn't change.* “Write the sentence, Sect Master.” *You read the eleven, close the book, and hand him back the brush.* “A man who still counts is not finished. Sentence: keep counting.” *He closes the ledger without making a mark, then bows lower than he has bowed to anyone, Empress included.*",
-      innerThought: "He sentenced me to live with it. That's harder. That's correct.",
+        "*Some days after his hearing, Yan Luo asks you to walk with him down the mountain road to the ferry landing, where a widow sells pickled turnips from a handcart.* *He buys one jar, pays three times its price, and says nothing to her of her husband, a deserter whose name is the fourth of his eleven.* *On the climb back he hands you the ledger.* “I didn't tell her. I couldn't find words that would help her rather than me.” *Beside the fourth name, in his precise, unlovely hand: ‘Found. Turnips, one jar. Paid. Not forgiven, and not asking.’* “Whatever you wrote under my name, Sect Master, this is how I carry it.” *He takes the ledger back and tucks the jar under his arm.* “Ten more to find. Two, I fear, are past finding.” *A pause.* “And the turnips are very good. That is not in the ledger.”",
+      innerThought: "Fourth of eleven. She'll never know who paid for the turnips. I'll know. That's the sentence.",
       deltas: { affection: 3, trust: 3, awe: 3 },
     },
     {
@@ -1635,7 +1635,7 @@ const yemo: CompanionStoryPack = {
         storyPrompt:
           "The eclipse was only the Cardinal's first page. Your Shadow Hall decodes the letters he left behind when he fled through the sky: eleven ministers who knelt to the Empress at dawn are still in his pay, and the Tribunal has promised them her court if they finish the job, with a new boy on the throne, any boy, in the name of a bloodline Heaven no longer has. Ye Mo reads them over wine. Prove your power to her ministers, because she has a question: why not simply have all eleven strangled?",
         completionReply:
-          "*She sets the letters in the brazier, one by one.* “You want me to let it happen.” *Not a question.* “Let their puppet sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.” *Her smile is slow and wicked.* “You are proposing that I lose on purpose. No one has had the nerve in twelve hundred years.”",
+          "*She sets the letters in the brazier, one by one.* “You want me to let it happen.” *Not a question.* “Let their puppet sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.” *She laughs into the smoke, low, as if at a move she should have seen.* “You are proposing that I lose on purpose. My ministers would faint. Say it again; I want to watch you do it with a straight face.”",
         innerThought: "I thought I was tired of ruling. I was only tired of being predictable.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1675,7 +1675,7 @@ const yemo: CompanionStoryPack = {
         storyPrompt:
           "Cardinal Yin fled upward to the Tribunal, and whether he is still hiding in its cloud-halls or already in chains, Ye Mo means to look him in the eye. She leaves her throne to her court for a season, the first time in twelve centuries, and asks to walk beside you up the Citadel stair to collect what she's owed. Bring Nether Bloodvine and incense for the oath she will swear, and the power to stand before the Tribunal.",
         completionReply:
-          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* “I haven't left the Abyss since I was tribute.” *She slips her arm through yours.* “Walk slowly, villain. I want the whole Citadel to watch us coming all the way up the stairs, and the Cardinal most of all.” *A pause.* “And I want to remember it. I'm told that's what people do with happy days.”",
+          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* “The last time I was on this stair, villain, I was going down it in a cage.” *She slips her arm through yours.* “Walk slowly, villain. I want the whole Citadel to watch us coming all the way up the stairs, and the Cardinal most of all.” *A pause.* “And I want to remember it. I'm told that's what people do with happy days.”",
         innerThought: "No throne under me. No chains on me. Only his arm, and a very long staircase.",
         reqAffection: 75,
         reqTrust: 60,
@@ -1718,7 +1718,7 @@ const yemo: CompanionStoryPack = {
       reqQuestStage: 2,
       sceneText:
         "*She tilts your chin up with one gilded nail.* “Tell me what you're scheming, villain.” *You begin to answer with something charming and untrue, and she kisses you before you can finish the lie, unhurried, imperious, utterly sure of her welcome.* *When she pulls back her eyes are amused and a little startled.* “Hm. I meant to stop you lying. I seem to have stopped myself thinking.” *She reaches for the ivory tablet.* “Two.”",
-      innerThought: "Twelve hundred years and I've never kissed anyone to shut them up who made me forget why.",
+      innerThought: "I've kissed men quiet before. Not one of them made me forget what I meant to say next.",
       deltas: { affection: 3, trust: 2, awe: 2 },
     },
     {
@@ -1731,7 +1731,7 @@ const yemo: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*Late, on the obsidian balcony, she tells you without being asked.* “I came to this palace in a gilded cage with eleven other girls, labelled like wine.” *She swirls her cup.* “I promised myself I'd never be anyone's gift again.” *Her nail rings once against the cup, and she lets the note die.* “Your Script… it wanted to give my court to that boy. Like wine.” *She sets the cup down very carefully.* “Thank you for not letting it. I've never said that to anyone. Don't make me regret it.”",
+        "*Late, on the obsidian balcony, she tells you without being asked.* “I came to this palace in a gilded cage with eleven other girls, labelled like wine.” *She swirls her cup.* “I promised myself I'd never be anyone's gift again.” *Her nail rings once against the cup, and she lets the note die.* “Your Script… it wanted to give my court to that boy. Like wine.” *She sets the cup down very carefully.* “Thank you for not letting it.” *She frowns at the words as though a servant had dropped them.* “We don't thank, villain. A thank-you is a debt with the price left blank. Don't make us regret signing it.”",
       innerThought: "I told him about the cage. I've had courtiers executed for knowing less.",
       deltas: { affection: 3, trust: 4, awe: 1, jealousy: -2 },
     },
@@ -1770,10 +1770,10 @@ const yemo: CompanionStoryPack = {
     "Mei Ying is wearing my earrings again. In his courtyard. Where I can see them. Bold.",
     "Three courtiers plotted against me this week. Badly. I'm almost insulted.",
     "The ivory tablet says eleven. He doesn't know what happens at twenty. Neither do I.",
-    "The ghost bride said good morning to me. Four hundred years. I nearly dropped my tea.",
+    "Bought a stick of hawthorn under the fourth rib today. Old Pang would have said too much sugar. He'd have been right. I couldn't taste it anyway.",
     "Ye Xuan is still alive and still in my city. The villain calls him a leek. I've started calling him that too. He hates it.",
-    "Hua Qing sent a treaty draft. The paper's poisoned. So is mine. Tradition.",
-    "Twelve hundred years and I've started looking forward to Tuesdays. Unsettling.",
+    "A letter from the clouds this morning. I read it in gloves, as one does. Nine hundred years of the same handwriting. I'd miss it.",
+    "Had the chessboard dusted twice before noon. It's only Tuesday. Unsettling.",
     "He bows so beautifully. I'm the only one in the room who knows he's counting exits.",
   ],
 };
@@ -1975,7 +1975,7 @@ const shenyi: CompanionStoryPack = {
       reqTrust: 62,
       reqQuestStage: 4,
       sceneText:
-        "*After the coronation trial she comes to your pavilion still in her white ceremonial robes and stands in the doorway, uncertain for the first time since you met her.* “The Pavilion forbade a great many things. This one obeyed every rule for twenty-five years.” *She closes the door behind her and slides the bolt, very deliberately.* “She has decided to find out what she was protected from.” *Her fingers fumble at the first white ribbon; she makes a sound of pure frustration and makes you do it, and then the next, and the next, her breath coming faster with each one.* “Slowly,” she whispers, scarlet to the collarbone. “I want to remember choosing every single one.” *The last ribbon falls. She stops apologising entirely.*\n\n(Fade to black.)\n\n*At dawn she wakes tangled in her own undone ribbons and your arms, and does not, for once, reach for the rites. She reaches for you.*",
+        "*After the coronation trial she comes to your pavilion still in her white ceremonial robes and stands in the doorway with her hands at her sides, no form for them, no rite to tell her where they go.* “The Pavilion forbade a great many things. This one obeyed every rule for twenty-five years.” *She closes the door behind her and slides the bolt, very deliberately.* “She has decided to find out what she was protected from.” *Her fingers fumble at the first white ribbon; she makes a sound of pure frustration and makes you do it, and then the next, and the next, her breath coming faster with each one.* “Slowly,” she whispers, scarlet to the collarbone. “I want to remember choosing every single one.” *The last ribbon falls. She stops apologising entirely.*\n\n(Fade to black.)\n\n*At dawn she wakes tangled in her own undone ribbons and your arms, and does not, for once, reach for the rites. She reaches for you.*",
       innerThought: "Pure, they called me. I chose this with my eyes open. No one wrote it. No one will ever take it back.",
       deltas: { affection: 4, trust: 4, jealousy: -3 },
     },
@@ -1991,7 +1991,7 @@ const shenyi: CompanionStoryPack = {
       elevationRank: "Dao Partner",
       sceneText:
         "*She wrote the rite herself; it took her three months and forty drafts.* *Before the sect she draws her unsealed sword and lays it beside yours, hilts together.* “Heaven wrote me as a reward for a hero. The Tribunal raised me as a blade for its verdicts.” *Her voice doesn't waver once.* “This one chooses to be neither. She chooses to be his partner, and his conscience, and his judge when he needs one.” *She bows, then, against every rite, grins.* “He will need one often.”",
-      innerThought: "Pure, they called me. I am. I just finally know what it's for.",
+      innerThought: "Forty drafts of the rite, and the only line I never revised was the last one. He will need a judge often. I'll be there.",
       deltas: { affection: 4, trust: 4, awe: 2, jealousy: -4, righteous: 3 },
     },
   ],
@@ -2182,7 +2182,7 @@ const qingmo: CompanionStoryPack = {
       reqQuestStage: 2,
       sceneText:
         "*The ink lotuses have crept from your wrist to the inside of your elbow. Tonight she pushes your sleeve higher, brush poised, and stops.* “I've run out of arm.” *You ask what she's annotating.* *She sets down the brush very precisely.* “A primary source.” *Then she leans in and kisses you, cool and thorough and deliberately unhurried, like a woman taking careful notes.* *When she pulls back there is ink on your jaw from her fingers.* “Hm. I'll need a second reading.”",
-      innerThought: "Six hundred years of recording other people's passions. I've never once been the source.",
+      innerThought: "I've catalogued every great passion of the Upper Court in a fair hand. I have never once been cited.",
       deltas: { affection: 3, trust: 2, jealousy: -2 },
     },
     {
@@ -2289,7 +2289,7 @@ const lingxiao: CompanionStoryPack = {
         "“Hang your banner in the Arena. You didn't desert a legion; you brought one, even if it's only folded cloth for now.”",
       replyLine:
         "*He unfolds the banner slowly. It's scorched along one edge.* “Riverbend.” *He hangs it with the scorched edge showing.* “I'll serve, Sect Master. Not as a blade. As a man who asks why. You may find that tiresome.” *A faint, rare smile.* “I'm told I'm very thorough.”",
-      innerThought: "First order in a hundred and fifty years I've asked the reason for. He gave it without blinking.",
+      innerThought: "Twenty generations of marshals took orders without reasons. I asked for one. He gave it without blinking.",
     },
   ],
   bondQuest: {
@@ -2363,7 +2363,7 @@ const lingxiao: CompanionStoryPack = {
         storyPrompt:
           "Before the next campaign, Ling Xiao asks to rebuild Riverbend, not as a memorial, but as a town. Bring Heaven Jade, Immortal Mulberry and the power to defend it, and hang the scorched banner over its new gate.",
         completionReply:
-          "*Children who were never born in the old Riverbend run through the new one's streets.* *Ling Xiao watches from the gate, the scorched banner snapping above him.* “When we reach whoever writes Heaven's orders, brother, I want to ask one question.” *He grips your forearm.* “‘Why?’ And I want to hear the answer standing next to the only man who ever gave me one.”",
+          "*Children who were never born in the old Riverbend run through the new one's streets.* *Ling Xiao watches from the gate, the scorched banner snapping above him.* “When we reach whoever writes Heaven's orders, Sect Master, I want to ask one question.” *He grips your forearm.* “‘Why?’ And I want to hear the answer standing next to the only man who ever gave me one.”",
         innerThought: "Twenty generations of marshals. I'm the first who knows what he's marching for.",
         reqAffection: 75,
         reqTrust: 60,
@@ -2391,8 +2391,8 @@ const lingxiao: CompanionStoryPack = {
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*You order the marshal to take a day off. He salutes, and goes.* *An hour later a written report arrives on your desk: ‘Hour one of leave. Sat under the plum tree. The tree required nothing of me. Report ends.’* *Hour two: ‘Watched the disciples at drill. Did not correct them. This was difficult. Report ends.’* *Hour three: ‘Looked at a pond.’* *By evening there are eleven reports. The last reads: ‘Requesting clarification. What is a day off for?’* *You find him by the pond and sit down beside him without a word.* *After a long while he says,* “This. I think it's for this.” *He doesn't write a report about the twelfth hour.*",
-      innerThought: "Two hundred years of orders and no one ever ordered me to sit still. I didn't write the last hour down. Some things aren't for the record.",
+        "*You order the marshal to take a day off. He salutes, and goes.* *An hour later a written report arrives on your desk: ‘Hour one of leave. Sat under the plum tree. The tree required nothing of me. Report ends.’* *Hour two: ‘Watched the disciples at drill. Did not correct them. This was difficult. Report ends.’* *Hour three: ‘Looked at a pond.’* *By evening there are eleven reports. The last reads: ‘Requesting clarification. What is a day off for?’* *You find him by the pond and sit down beside him without a word.* *When a carp has surfaced twice and the light has moved off the water, he says,* “This. I think it's for this.” *He doesn't write a report about the twelfth hour.*",
+      innerThought: "Twenty generations of marshals, and not one of us was ever ordered to sit still. I didn't write the last hour down. Some things aren't for the record.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2499,9 +2499,9 @@ const moqing: CompanionStoryPack = {
       desc: "Mo Qing will only speak of the stars over the right tea. Bring Jade Lotus and Blood Orchid to brew a midnight blend.",
       reqHerbs: { lotus: 1, orchid: 1 },
       dialogueLine:
-        "Pouring for him first, as a host does for an elder: “Your astrolabe is fifty years out of true. You've been reading it by memory.”",
+        "Pouring for him first, as a host does for an elder: “Your astrolabe is a finger's width out of true. You've been reading it by memory.”",
       replyLine:
-        "*He laughs softly into his cup.* “Seventy, young master. I recalibrated it the year I went blind and never again.” *He turns his blindfolded face toward the sky.* “There are things it's better not to see clearly. You, I suspect, have never had that luxury.”",
+        "*He laughs softly into his cup.* “Two hundred years of drift, young master. I recalibrated it the night I tied this on, and never again.” *He turns his blindfolded face toward the sky.* “There are things it's better not to see clearly. You, I suspect, have never had that luxury.”",
       innerThought: "He pours for the elder first. The stories say the founder did. Seven hundred years old, and at this table I am the elder only on paper.",
     },
     {
@@ -2525,10 +2525,10 @@ const moqing: CompanionStoryPack = {
         title: "I. The True Astrolabe",
         chapterTheme: "arrival",
         storyPrompt:
-          "Mo Qing asks you to help him recalibrate his astrolabe, for the first time in seventy years. Bring Astral Starsteel and Spirit Crystals for the rings, and spend a night on the ridge being taught constellations he describes but cannot see.",
+          "Mo Qing asks you to help him recalibrate his astrolabe, which he has not touched since the night he tied on the blindfold. Bring Astral Starsteel and Spirit Crystals for the rings, and spend a night on the ridge being taught constellations he describes but cannot see.",
         completionReply:
           "*At dawn the astrolabe hums true. He runs his fingers over the rings like a man reading a letter from home.* “It points here. To Cloudpeak. It always did.” *A pause.* “The disciples who fled the burning carried the founder's surname. They said: when the nameless star returns, give it back.” *He bows.* “I'm not ready to give it back yet. Give me a little time to get used to having someone to give it to.”",
-        innerThought: "Seventy years of reading by memory. Tonight I read by trust.",
+        innerThought: "Two hundred years of reading by memory. Tonight I read by trust.",
         reqAffection: 30,
         reqTrust: 22,
         reqStones: 650,
@@ -2586,7 +2586,7 @@ const moqing: CompanionStoryPack = {
         storyPrompt:
           "On Cloudpeak's ridge, under the nameless star, Mo Qing performs the rite his line has waited ten thousand years to perform: giving the founder's surname back to the nameless star, and to whoever stands beneath it. Bring a Dao Fruit for the offering and Jade Shell for the divination plate, and the strength to receive it.",
         completionReply:
-          "*He speaks the rite in the old Cloudpeak dialect nobody has used in ten millennia, facing the star, and holds out his hands, empty. Then he lowers them, slowly, until they point at you.* “The name is returned. To the star, as my line swore.” *He does not ask. An oracle who needs telling, he once said, is a poor oracle.* *His voice cracks into a laugh.* “Brother. I've decided on brother. A founder, if there were one standing here, would be too much for an old man to serve breakfast to.” *He ties the blindfold back on, smiling.* “I'll keep it for the dark days. I've seen what I needed.”",
+          "*He speaks the rite in the old Cloudpeak dialect nobody has used in ten millennia, facing the star, and holds out his hands, empty. Then he lowers them, slowly, until they point at you.* “The name is returned. To the star, as my line swore.” *He does not ask. An oracle who needs telling, he once said, is a poor oracle.* *His voice cracks into a laugh.* “Not founder. A founder, if there were one standing here, would be too much for an old man to serve breakfast to. I've decided what to call you instead, and I'll say it under that star with a cup in my hand, or not at all.” *He ties the blindfold back on, smiling.* “I'll keep it for the dark days. I've seen what I needed.”",
         innerThought: "Ten thousand years of disciples kept a name for a star. I gave it back. He didn't refuse it.",
         variants: [
           {
@@ -2594,7 +2594,7 @@ const moqing: CompanionStoryPack = {
             storyPrompt:
               "On Cloudpeak's ridge, under the nameless star, Mo Qing performs the rite his line has waited ten thousand years to perform: giving the founder back his surname, now that the Tribunal has knelt and the whole court knows whose it is. Bring a Dao Fruit for the offering and Jade Shell for the divination plate, and the strength to receive it.",
             completionReply:
-              "*He speaks the rite in the old Cloudpeak dialect nobody has used in ten millennia, and holds out his hands, empty.* “The name is returned, Sect Master. Founder.” *His voice cracks into a laugh.* “Brother. I've decided on brother. A founder is too much for an old man to serve breakfast to.” *He ties the blindfold back on, smiling.* “I'll keep it for the dark days. I've seen what I needed.”",
+              "*He speaks the rite in the old Cloudpeak dialect nobody has used in ten millennia, and holds out his hands, empty.* “The name is returned, Sect Master. Founder.” *His voice cracks into a laugh.* “No. A founder is too much for an old man to serve breakfast to. I've decided what to call you instead, and I'll say it under that star with a cup in my hand.” *He ties the blindfold back on, smiling.* “I'll keep it for the dark days. I've seen what I needed.”",
             innerThought: "Ten thousand years of disciples kept a name for him. I'm the lucky one who got to give it back.",
           },
         ],
@@ -2624,7 +2624,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*He brings the newly tuned astrolabe up to the ridge with a pot of the midnight blend, and asks you to describe the sky exactly as it is tonight.* *You do. He corrects you, gently, from seventy years of memory: the Weaver has drifted a finger west, the Ox has lost a star.* *Then you describe a ragged cluster low in the east, and he brightens.* “The Drunken Abbot! My master taught me that one the night I came to him.” *You tell him, carefully, that no chart in the Nine Provinces lists a Drunken Abbot.* *His tapping stops. Then he begins to laugh, tapping a rapid, delighted rhythm on the astrolabe's rim.* “Seventy years. The old fraud invented a constellation to cheer up a crying boy, and I've been teaching it to oracles ever since.”",
+        "*He brings the newly tuned astrolabe up to the ridge with a pot of the midnight blend, and asks you to describe the sky exactly as it is tonight.* *You do. He corrects you, gently, from two hundred years of memory: the Weaver has drifted a finger west, the Ox has lost a star.* *Then you describe a ragged cluster low in the east, and he brightens.* “The Drunken Abbot! My master taught me that one the night I came to him.” *You tell him, carefully, that no chart in the Nine Provinces lists a Drunken Abbot.* *His tapping stops. Then he begins to laugh, tapping a rapid, delighted rhythm on the astrolabe's rim.* “Six hundred and fifty years. The old fraud invented a constellation to cheer up a crying boy, and I've been teaching it to oracles ever since. I taught it to Xing Lan.”",
       innerThought: "He told me the truth about the Abbot, gently. My master would have liked him. My master would have lied.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
@@ -2638,7 +2638,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*A letter arrives from the Starfall Court, the first in a century he has opened, and he hands it to you because starlight ink cannot be read by touch.* *You read it aloud. It is one line: ‘Old man. Are you happy?’* *He laughs, and taps a fast, unsteady rhythm, and dictates his answer: ‘It is written.’* *You write something else.* *He asks, mildly, what you wrote.* *You tell him: ‘Ask me in person.’* *His fingers stop on the astrolabe's rim, mid-rhythm, and stay there.* “...She'll know the hand isn't mine,” *he says at last.* “She'll know exactly whose it is.” *He folds his hands.* “Send it.”",
+        "*A letter arrives from the Starfall Court, the first in a century he has let anyone open, and he hands it to you because starlight ink cannot be read by touch.* *You read it aloud. It is one line: ‘Old man. Are you happy?’* *He laughs, and taps a fast, unsteady rhythm, and dictates his answer: ‘It is written.’* *You write something else.* *He asks, mildly, what you wrote.* *You tell him: ‘Ask me in person.’* *His fingers stop on the astrolabe's rim, mid-rhythm, and stay there.* “...She'll know the hand isn't mine,” *he says at last.* “She'll know exactly whose it is.” *He folds his hands.* “Send it.”",
       innerThought: "He changed my answer to the truth. I let him. She'll come, and I'll have to say it to her face.",
       deltas: { affection: 3, trust: 3, awe: 1 },
     },
@@ -2667,7 +2667,7 @@ const moqing: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Sworn Brother",
       sceneText:
-        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* “My line waited on a star for a hundred generations. I don't want to wait on you.” *He holds out his cup.* “I'd rather drink with you. As brothers. An old fool and a young master who swears he's older than he looks.” *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* “Ah,” he says. “It approves. I was worried.”",
+        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* “My line waited on a star for a hundred generations. I don't want to wait on you.” *He holds out his cup.* “I'd rather drink with you. As brothers. An old fool and a young master who swears he's older than he looks.” *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* “Ah,” he says. “It approves. I was worried.” *He lifts his cup a second time, and his voice catches on the word he has been saving since the ridge.* “Brother.”",
       innerThought: "The last disciple of the lost line, and the first brother of the new one.",
       deltas: { affection: 3, trust: 4, awe: 3 },
     },
@@ -2681,15 +2681,15 @@ const moqing: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*On a clear night on the ridge he takes off his blindfold and spreads a blank star chart across the grass.* “Every chart I've made was a map of what had to happen.” *He hands you a brush.* “Tonight, one of what might. Badly drawn. With improvements.” *You draw constellations that don't exist: a dumpling, the Spirit Kitchen's crooked chimney, the Drunken Abbot's sober cousin. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
-      innerThought: "For the first time in seven hundred years, I don't know how it ends. It's glorious.",
+        "*On a clear night on the ridge he takes off his blindfold, folds the black silk into a neat square, and puts it in your hand.* “Keep it for me. I don't trust myself with it.” *Pinned to the observatory post behind him is a chart he began after the climb, and he has been adding to it every night: one small star for each day that nobody foretold.* *There are a great many already, and a few of them are shaped like dumplings.* “Seven hundred years I charted what had to happen.” *He lies back on the cold stone, hands folded on his chest.* “This one only records what did.” *He watches with both eyes until the Weaver has crossed the ridge, and does not ask for the silk back.*",
+      innerThought: "Every chart I ever drew told me the ending. This one doesn't know it. Neither do I. It's glorious.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
   ],
   idleThoughts: [
     "Fast rhythm today. Patriarch Cang's star dimmed. Slow rhythm after. I'm only human.",
     "Dugu Xue tried to cut my blindfold again. Twenty-third attempt. She's improving.",
-    "Xing Lan wrote: ‘Old man, are you happy?’ I wrote back: ‘It is written.’ She'll know I'm lying.",
+    "Letters from the Starfall Court, a century of them, tied in blue thread. I can tell which year each one is by its weight. The heavy years were the angry ones.",
     "The young master poured tea for me first again. The founder's manners, the stories say. I have stopped calling it a coincidence.",
     "The stars over Cloudpeak used to be very boring. Now I can't look away.",
     "Ling Xiao has forgiven me for predicting his defection. He still won't play blind Go with me.",
@@ -2826,7 +2826,7 @@ const huaqing: CompanionStoryPack = {
       reqQuestStage: 1,
       sceneText:
         "*At the second audience she keeps you bowing at the foot of the Cloud Throne while she reads a report she has plainly read already. The court counts under its breath. At nineteen you straighten, unbidden, and wait.* *A hundred courtiers stop breathing.* *The Empress turns a page.* “Nineteen,” *she says, without looking up.* “I once made the Patriarch wait twenty-two. He bowed for thirty.” *She sets the report aside.* “You may approach. You may also stop looking so pleased with yourself.” *As you climb the steps you hear, very faintly, the sound of an Empress not quite laughing.*",
-      innerThought: "Nineteen. He counted me while I counted him. Nobody has ever risen before I allowed it and been right to.",
+      innerThought: "Nineteen. He counted me while I counted him. Cang rose early once, in our first century. He was wrong. This one wasn't.",
       deltas: { affection: 1, trust: 2, awe: 2 },
     },
     {
@@ -2853,7 +2853,7 @@ const huaqing: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*She serves you tea from a plain, chipped set that clearly does not belong in the Cloud Palace.* “His. My partner's. I haven't used it in a thousand years.” *Her hands are perfectly steady pouring. They aren't, setting the pot down.* “I'm told grief fades. Mine simply learned to sit very still.” *You don't comfort her; you ask what he was like. She talks until the moon sets, the first time she's said his name aloud since the accident, and at the end lets her head rest, just briefly, against your shoulder.*",
+        "*She serves you tea from a plain, chipped set that clearly does not belong in the Cloud Palace.* “His. My partner's. I haven't used it in a thousand years.” *Her hands are perfectly steady pouring. They aren't, setting the pot down.* “I'm told grief fades. Mine simply learned to sit very still.” *You don't comfort her; you ask what he was like. She talks until the moon sets, of kites and bad tea and a laugh that carried down three flights of stairs, and never once says his name; she only calls him “he”, as if the name were the one cup she still can't lift. At the end she lets her head rest, just briefly, against your shoulder.*",
       innerThought: "I spoke of him and didn't break. I think it's because someone was finally holding the other end.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
@@ -2868,7 +2868,7 @@ const huaqing: CompanionStoryPack = {
       reqTrust: 62,
       reqQuestStage: 4,
       sceneText:
-        "*She dismisses the whole palace: not one finger this time; a single word that empties the Cloud Hall to its farthest pillar.* *Then she slowly lifts off the golden crown and sets it on your head instead, and studies the effect, unimpressed.* “It doesn't suit you either.” *She takes it back, sets it aside, and begins, unhurriedly, to unfasten the golden clasps of her court robe.* “No one has seen me without the crown since Wen Jue. Yuan never asked.” *Her voice drops.* “Take your time, villain. I have chosen this, and I mean to remember every moment of choosing it.” *The clouds close softly around the hall.*\n\n(Fade to black.)\n\n*In the morning she's already dressed, crowned and reading reports, and she has not let go of your hand under the table.*",
+        "*She dismisses the whole palace: not one finger this time; a single word that empties the Cloud Hall to its farthest pillar.* *Then she slowly lifts off the golden crown and sets it on your head instead, and studies the effect, unimpressed.* “It doesn't suit you either.” *She takes it back, sets it aside, and begins, unhurriedly, to untie the mulberry-silk ties of her court robe, knotted the old court way, one by one.* “No one has seen me without the crown since my first husband. Yuan never asked.” *Her voice drops.* “Take your time, villain. I have chosen this, and I mean to remember every moment of choosing it.” *The clouds close softly around the hall.*\n\n(Fade to black.)\n\n*In the morning she's already dressed, crowned and reading reports, and she has not let go of your hand under the table.*",
       innerThought: "I made him wait. I made myself wait. Both of us were worth it.",
       deltas: { affection: 4, trust: 3, awe: 2, jealousy: -3 },
     },
@@ -2889,14 +2889,14 @@ const huaqing: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "Ye Mo's latest treaty arrived. Poisoned paper. I responded in kind. We're very civil.",
-    "Gu Qingcheng bowed to me in the corridor. I bowed back. The court nearly fainted.",
-    "Jiang Wuya still has the crown. He sleeps with it. Someone should tell him it's paste.",
-    "The villain bows beautifully. I've started counting how many seconds he holds it. Nineteen. Insolent.",
-    "Shen Yi says the dumplings at Cloudpeak are 'beyond the rites'. I may need to verify this personally.",
-    "Three thousand years and I've never wanted to leave the Cloud Palace. Odd, this week.",
+    "Frost lotus in the ink again this month. Ye Mo will spend a week worrying. It does wonders for her complexion.",
+    "Rui of the Southern Clouds has written again. Thirty wives since, and he still signs it ‘your suitor’.",
+    "The Saint-Son kneels very prettily. Cang taught him that. Nobody ever taught him to stand up.",
+    "Lü asks why the guest chair stays below the throne between audiences. Because I said so, Lü.",
+    "Shen Yi's letters used to run to three lines. The last was a page and a half, and most of it was about a cook.",
+    "Wen Jue's tea set is in the cabinet where I left it. I keep checking that it's still there. It always is.",
     "Cang's star is dimming. I'm told it's undignified to gloat. I'm doing it quietly.",
-    "He didn't reach for the crown. I keep thinking about that.",
+    "Every hero Heaven sends kneels for my crown. The villain asked whether the chair was comfortable. It isn't.",
   ],
 };
 
@@ -2945,7 +2945,7 @@ const xinglan: CompanionStoryPack = {
         storyPrompt:
           "Xing Lan wants to test whether you can truly step outside the Script. She proposes a game: an evening of conversation in which neither of you may say anything the other foresees. Steady the Court's astrolabe pillars with stone and Starlit Rays so the Script can't listen in.",
         completionReply:
-          "*It takes four hours. You talk about rice prices, the smell of rain, a dog you had as a mortal boy in your second life.* *She predicts none of it.* *At the end she stares at the tea in her cup as though it has turned to gold.* “Do you know how long it's been since I didn't know what came next?” *Her voice is a whisper.* “Do it again tomorrow. Please. That's an order.”",
+          "*It takes four hours. You talk about rice prices, the smell of rain, a dog you had as a mortal boy in your second life.* *She predicts none of it.* *At the end she stares at the tea in her cup as though it has turned to gold.* “I asked you how long it had been since I didn't know what came next.” *She turns the cup a quarter-turn, the way she turns a page she means to read twice.* “I've just lost count. Do it again tomorrow. Please. That's an order.”",
         innerThought: "A dog named Turnip. I didn't see it coming. I'll never forget it.",
         reqAffection: 30,
         reqTrust: 22,
@@ -2962,10 +2962,10 @@ const xinglan: CompanionStoryPack = {
         title: "II. The Scribe's Draft",
         chapterTheme: "duty",
         storyPrompt:
-          "Xing Lan takes you into the Court's sealed observatory, where the Script's current draft hangs in the air as moving starlight. She shows you its author's signature: the Scribe of Ten Thousand Fates. And the line she has kept in the margin for five centuries. Prove your strength to hold the observatory against the Court's guardians.",
+          "Xing Lan takes you back into the Court's sealed observatory, past the hanging draft and the Scribe's gold signature, to one shelf the Court's guardians have been ordered to seal for good: hers. Prove your strength to hold the observatory against them while she shows you what she kept there.",
         completionReply:
-          "*She points to the burned page, and the one surviving line: 'and the villain refused.'* “Ten thousand years ago someone hid this so it wouldn't burn with the rest of you.” *She doesn't look at you.* “I've read it every night. I used to think it was a tragedy. A man who refused, and was erased for it.” *Finally she meets your eyes.* “Then you came back. Now I think it was a promise.”",
-        innerThought: "I've shown him the one page I've never shown anyone. He read it like a letter addressed to him.",
+          "*On the shelf is a plain ledger: five hundred years of nights, one stroke for every time she read the surviving line, ‘and the villain refused.’ Most of the strokes are underlined.* “The nights I thought it was a tragedy,” *she says, without looking at you.* “A man who refused, and was erased for it.” *She turns to the last page. The newest strokes are not underlined. They are circled.* “Since you came back.” *Finally she meets your eyes.* “I've decided what it means. It was a promise.”",
+        innerThought: "I showed him the tally. Five hundred years of nights, and he counted the circles first.",
         reqAffection: 45,
         reqTrust: 32,
         reqPower: 5600,
@@ -2984,7 +2984,7 @@ const xinglan: CompanionStoryPack = {
         storyPrompt:
           "Heaven Corrects its Daughter: the Starfall Court is ordered to bind Xing Lan in a star-seal and deliver her as a reward to whichever hero Heaven writes next. The order leaves the name blank; the Script is still deciding. This time she doesn't fight alone. Bring Phoenix Feathers and Moonlight Pearls to break the seal, and stand between her and Heaven.",
         completionReply:
-          "*The star-seal shatters. She stands in the falling light, unbound, staring at her own hands.* “Every time before, someone died for this.” *Her voice cracks.* “I stopped trying because I couldn't bear another one.” *She turns to you, and for the first time in five hundred years her cold composure simply breaks.* “Don't you dare die for me. Live for me. That's harder. I'm asking for the harder one.”",
+          "*The star-seal shatters. She stands in the falling light, unbound, staring at her own hands.* “Every time before, someone died for this.” *Her voice cracks.* “I stopped trying because I couldn't bear another one.” *She turns to you, and the clipped voice she has read prophecy aloud in for five centuries gives out halfway through a word.* “Don't you dare die for me. Live for me. That's harder. I'm asking for the harder one.”",
         innerThought: "Five hundred years of being a prize. Tonight someone fought to let me be a person.",
         reqAffection: 60,
         reqTrust: 46,
@@ -3004,7 +3004,7 @@ const xinglan: CompanionStoryPack = {
         storyPrompt:
           "Before the march beyond the sky, Xing Lan does something no Daughter of Destiny has ever done: she writes herself out of the Script. She needs a blank page made of World-Tree Bark, ink with a Dao Fruit ground into it, and your signature beside hers: two readers co-signing a story no one else has drafted.",
         completionReply:
-          "*Her page is short. ‘Xing Lan, who read everything, chose what to write.’ She signs. She holds out the brush.* *You sign beneath it. The starlight Script overhead stutters, and for one heartbeat, everywhere in the Starfall Court, every page goes blank.* *She laughs: a real laugh, unpractised, astonished.* “I'm twenty-two again. I mean… I'm ageing again.” *She touches her own face.* “I'll get old. With you. Do you understand what a gift that is?”",
+          "*Her page is short. ‘Xing Lan, who read everything, chose what to write.’ She signs. She holds out the brush.* *You sign beneath it. The starlight Script overhead stutters, and for one heartbeat, everywhere in the Starfall Court, every page goes blank.* *She laughs: a real laugh, unpractised, astonished.* “It can't even write my ending now. Not a line of me is left on its desk.” *She touches her own face.* “I'll get old. With you. Do you understand what a gift that is?”",
         innerThought: "Five hundred years without a next page. Now I'll have to write them all myself. With him.",
         reqAffection: 75,
         reqTrust: 60,
@@ -3046,7 +3046,7 @@ const xinglan: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*She's quoting your next line, as always, eyes half-closed, voice bored and precise…* *and you kiss her mid-sentence.* *Nothing in five hundred years has stopped her mouth before. She goes absolutely still. Then her fingers curl into your robe and she kisses you back, startled and hungry, like someone tasting a dish she didn't know existed.* *When she pulls away she's flushed to the ears.* “That,” she says unsteadily, “was not on the page.” *A pause.* “...Do it again. I want to see if I can predict it this time.” *She can't.*",
+        "*She's quoting your next line, as always, eyes half-closed, voice bored and precise…* *and you kiss her mid-sentence.* *Nothing in five hundred years has stopped her mouth before. The brush in her hand drops and rolls under the desk. Then her fingers curl into your robe and she kisses you back, startled and hungry, like someone tasting a dish she didn't know existed.* *When she pulls away she's flushed to the ears.* “That,” she says unsteadily, “was not on the page.” *A pause.* “...Do it again. I want to see if I can predict it this time.” *She can't.*",
       innerThought: "I've read every love scene Heaven ever wrote. None of them prepared me for that.",
       deltas: { affection: 3, trust: 2, jealousy: -2 },
     },
@@ -3167,7 +3167,7 @@ const chiyue: CompanionStoryPack = {
         storyPrompt:
           "Chi Yue will not speak of her granddaughter. But she has kept a letter to Chi Lian for three hundred years, unsent. Carry it to the Crimson Lotus Gorge; prove your strength against the Echo-ridden roads, and bring back whatever Chi Lian says, even if it is nothing.",
         completionReply:
-          "*You return with the letter, opened, and three words written on the back in Chi Lian's furious hand: ‘You never came.’* *Chi Yue reads them for a very long time.* “Her mother died in my war. I was too proud to go to the funeral.” *Her voice is calm; her hand is not.* “Thirty thousand years, boy. I've torn the sky. I've never once had the courage to knock on my granddaughter's door.” *She folds the letter.* “...Will you come with me, if I go?”",
+          "*You return with the letter, opened, and three words written on the back in Chi Lian's furious hand: ‘You never came.’* *Chi Yue reads them, then turns the letter over to see if there is more, then reads them again, as if three words might be a cipher.* “Her mother died in my war. I was too proud to go to the funeral.” *Her voice is calm; her hand is not.* “Thirty thousand years, boy. I've torn the sky. I've never once had the courage to knock on my granddaughter's door.” *She folds the letter.* “...Will you come with me, if I go?”",
         innerThought: "Three words. She answered. She's been waiting too. Of course she has; she's mine.",
         reqAffection: 45,
         reqTrust: 32,
@@ -3263,8 +3263,8 @@ const chiyue: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*She brings you to a small cairn at the Abyss's edge, the only thing in her domain that isn't scarlet.* “Chi Lian's mother. My daughter, Chi Hua.” *She arranges a single flame lily on the stones with surprising care.* “I told myself I tore the sky for everyone Heaven ever crushed. I didn't come to her funeral because I couldn't bear to be the one Heaven had crushed.” *She doesn't cry; thirty thousand years have worn that out of her.* *But she lets you hold her hand, and doesn't let go for a long time.*",
-      innerThought: "Thirty thousand years and I've told that to exactly one person. Of course it's him.",
+        "*She brings you to a small cairn at the Abyss's edge, the only thing in her domain that isn't scarlet.* “Chi Lian's mother. My daughter, Chi Hua.” *She arranges a single flame lily on the stones with surprising care.* “I told myself I tore the sky for everyone Heaven ever crushed. I didn't come to her funeral because I couldn't bear to be the one Heaven had crushed.” *She doesn't cry; thirty thousand years have worn that out of her.* *But she lets you hold her hand, and while the void-wind fails to touch the lilies she counts the stones under her breath, every one of them, as if checking none have been taken.*",
+      innerThought: "I've told the cairn, and now one person. Of course it's him.",
       deltas: { affection: 3, trust: 4, awe: 1 },
     },
     {
@@ -3299,12 +3299,12 @@ const chiyue: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "Sent Heaven's Daughter a mountain. She sent it back with a rude note. I like her more than I let on.",
-    "Chi Lian visited. Stayed an hour. Called me 'old woman'. I'm counting it as a reconciliation.",
+    "Sent Heaven's Daughter a mountain. I hear she has opinions about it. I would sooner eat my throne than ask which.",
+    "The Gorge's springs are cooling, I hear. Not that I listen for news of the Gorge. Every morning. Before wine.",
     "Told the disciples about the time he got lost leaving the Abyss. He'll get me back. I hope he gets me back.",
     "The Echoes are boring. Heroes always are, the second time.",
     "Thirty thousand years and the boy still makes me laugh. That's rarer than immortality.",
-    "Ye Mo sent me a chair. Just a chair. With a note: ‘Only a chair.’ Insolent child. I love it.",
+    "Ye Mo climbs the boy's mountain now, I'm told. A thousand years and the child still sits as if her throne might bite. My doing. I'm nearly sorry.",
     "The tear in the sky is humming. Soon.",
     "He bows to everyone. He sits next to me. I notice the difference, boy.",
   ],

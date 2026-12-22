@@ -204,7 +204,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 15,
       look: "travel",
       title: "Lucky Knuckles",
-      text: "At a tea stall where the ridge path meets the road, two porters are dicing on an upturned crate. Feng Ling watches one throw and snorts. “Loaded. Badly.” She fishes a pair of yellowed knucklebone dice from her belt. “First thing I ever stole. Eight years old, off a drunk sergeant. Weighted on the six.” She rolls them in her palm, grinning. “Won my first boots with these. Still won't play anyone fair. Fair's for people who can afford to lose.”",
+      text: "At a tea stall where the ridge path meets the road, two porters are dicing on an upturned crate. Feng Ling watches one throw and snorts. “Loaded. Badly.” She fishes a pair of yellowed knucklebone dice from her belt. “Won them off a drunk sergeant when I was eight. He'd weighted them on the six himself and never worked out why he kept losing.” She rolls them in her palm, grinning. “Won my first boots with them too. Still won't play anyone fair. Fair's for people who can afford to lose.”",
       choices: [
         { label: "Play her one honest game", tone: "right", r: 1, qi: 18, trust: 4, msg: "She played a single honest round, lost, and looked astonished that losing could feel so harmless." },
         { label: "Slip her dice into their game", tone: "demon", d: 2, qi: 22, affection: 5, msg: "The porters lost three rounds in a row to each other, and Feng Ling had to walk off to laugh." },
@@ -229,7 +229,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Girl Who Ran",
       text: "Dusk on a bare shoulder of the ridge, and a herd girl below runs her goats home, glancing back over her shoulder. Feng Ling watches her all the way. “The night I took the first banner, a girl from the carts saw me do it. Little Que. Ten, maybe.” Her thumb works at a callus. “Saw the blood. Ran. I looked for her three years.” She says it flat, like a casualty count. “Never found her. I hope she's alive. I'm afraid she's still running from me.”",
       choices: [
-        { label: "Send riders to find Little Que", tone: "right", r: 2, qi: 24, trust: 5, msg: "For a long while she said nothing; then she gave you every detail she remembered, down to the girl’s limp." },
+        { label: "Send riders to find Little Que", tone: "right", r: 2, qi: 24, trust: 5, msg: "She was quiet for half the ridge; then she gave you every detail she remembered, down to the girl’s limp." },
         { label: "“She was wise to run”", tone: "demon", d: 2, qi: 22, affection: 5, msg: "A surprised bark of laughter; she hoped the girl had grown up very wise and very far away." },
         { label: "Ask what she’d tell her now", tone: "neutral", qi: 28, affection: 2, trust: 3, msg: "“That the captain’s dead and the carts are free,” she said, and walked down the slope lighter." },
       ],
@@ -243,7 +243,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Keep watch on the drop for her", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She ate the whole flatbread with both hands, slowly, and licked her fingers like a girl at a fair." },
         { label: "Move the sabre further, sit closer", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She called it a siege tactic, laughed from the belly, and fed you the last bite herself." },
-        { label: "Trust the crickets as sentries", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "meditation", amount: 25 }, msg: "She listened to them a long while, said they were better sentries than hers, and finished her bread." },
+        { label: "Trust the crickets as sentries", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "meditation", amount: 25 }, msg: "She listened for a dozen breaths, said they were better sentries than hers, and finished her bread." },
       ],
     },
   ],

@@ -161,7 +161,7 @@ export const SEASONS_RUOXI: SeasonWriting = {
         },
         {
           label: `Bring them here. The road south is open now`,
-          reply: `*She frowns.* “Here.” *You remind her of the road she walked, nine days in the snow, and say that no child of that yard need ever walk it alone: send couriers, a sledge and food, and bring them up the mountain for a season.* *She is quiet.* “They would see the arena. The wall. Real masters.” *Her fingers loosen on the quilt.* “They would see that you can leave Frostveil and not freeze.” *She looks at you, and something in her face comes undone.* “That is better than me going. That is what I would have wanted at six.” *A pause.* “I will write tonight. You hold the lamp.”`,
+          reply: `*She frowns.* “Here.” *You remind her of the road she walked, nine days in the snow, and say that no child of that yard need ever walk it alone: send couriers, a sledge and food, and bring them up the mountain for a season.* *She is quiet.* “They would see the arena. The wall. Real masters.” *Her fingers loosen on the quilt.* “They would see that you can leave Frostveil and not freeze.” *She looks at you, and the jaw she has held set since the letter came lets go.* “That is better than me going. That is what I would have wanted at six.” *A pause.* “I will write tonight. You hold the lamp.”`,
         },
       ],
       close: `*The leaves go on falling past the open window until the moon is down.* *The silver lace stays on the spear, and the ice-blue ribbon stays in her hair, because she forgets it, or says she does.* *At dawn she is asleep on her stomach with one arm flung across you like a glaive across a doorway, the children’s letter folded under her pillow.*`,

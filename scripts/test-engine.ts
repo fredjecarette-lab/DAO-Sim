@@ -129,6 +129,7 @@ const BOOK_PLATE_PROMPTS: Record<string, string> = BOOK_PROMPTS;
 import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
+import { arcOpen } from "../src/data/pairArcs";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
 import { pictureLook, spineOf } from "../src/game/bookSpine";
 import { seasonWeekTime } from "../src/game/seasons";
@@ -1595,6 +1596,22 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
   assert.ok((r.inventoryGear[0].affixes?.length ?? 0) >= 2);
   const broke = { ...s, stones: 0 };
   assert.equal(rerollGear(broke, s.inventoryGear[0].uid), broke, "can't re-forge without the stones");
+});
+
+// ----------------------------------------------------------------------------- pair arcs that build on a scene
+test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after M3 and t09)", () => {
+  const arc = PAIR_ARCS.find((a) => a.id === "pa_bai_ke_letter")!;
+  assert.deepEqual(arc.afterScenes, ["baizhan_m3", "baizhan_t09"]);
+  const base = fresh();
+  const up = (c: GameState["companions"][number]) =>
+    c.id === arc.a || c.id === arc.b ? { ...c, recruited: true, strained: false, affection: 90, trust: 90 } : c;
+  const s = { ...base, storyChapterIndex: 11, companions: base.companions.map(up) } as GameState;
+  assert.equal(arcOpen(s, arc), false, "opens before the letter was first read");
+  const m3 = { ...s, companions: s.companions.map((c) => (c.id === "baizhan" ? { ...c, completedMilestones: ["baizhan_m3"] } : c)) };
+  assert.equal(arcOpen(m3, arc), false, "opens before t09");
+  const both = { ...m3, companionStoryProgress: { ...(m3.companionStoryProgress ?? {}), baizhan: { ...(m3.companionStoryProgress?.baizhan ?? {}), completedEpisodes: ["baizhan_t09"] } } } as GameState;
+  assert.equal(arcOpen(both, arc), true, "should open after both");
+  for (const a of PAIR_ARCS) for (const id of a.afterScenes ?? []) assert.ok(id.startsWith(`${a.a}_`) || id.startsWith(`${a.b}_`), `${a.id}: ${id} is neither companion's`);
 });
 
 // ----------------------------------------------------------------------------- smelting and fusing

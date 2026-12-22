@@ -120,7 +120,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "The trail drops past a mortal village holding its market fair, where a man sells candied hawthorn on sticks. Su Qingxue walks past without looking. Too quickly. “Point one: Azure Peak forbids sweets. Sugar is a softness the sword does not need.” Her eyes slide back to the stall. “Point two: I have never tasted one. Point three: I do not wish to, Sect Master {surname}, so you may stop smiling.”",
       choices: [
         { label: "Buy two and hand her one", tone: "right", r: 2, qi: 18, affection: 3, trust: 3, msg: "Four precise bites and it was gone. Then, very quietly: did anyone sell them near Cloudpeak?" },
-        { label: "Eat one slowly before her eyes", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She held out for eleven steps, then plucked it from your fingers and declared the matter closed." },
+        { label: "Eat one slowly before her eyes", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She held out for nine steps, then plucked it from your fingers and declared the matter closed." },
         { label: "“No elder is watching, you know”", tone: "neutral", qi: 24, trust: 4, msg: "She weighed the point, bought one herself, and logged it as an inspection of local goods." },
       ],
     },

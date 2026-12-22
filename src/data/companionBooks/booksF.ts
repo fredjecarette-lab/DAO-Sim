@@ -62,7 +62,7 @@ export const BOOKS_F: Record<string, CompanionBookText> = {
       },
       {
         title: "The Sworn Years",
-        text: "He did not play the hundred and first game for a long while, and when he did, the two of you settled how the games would be counted from then on. The Cloud Legions came home to a mountain whose plans he had drawn, his brother the Star Marquis wrote after a hundred and fifty years of silence, and one day you were wrong and he told you so to your face, and the brotherhood held, as he had said it would. At the desk beyond the sky he asked Heaven his one question, and then he came home and set up the board.",
+        text: "He did not play the hundred and first game for a long while, and when he did, the two of you settled how the games would be counted from then on. The Cloud Legions came home to a mountain whose plans he had drawn, his brother the Star Marquis wrote at last, after a lifetime of silence, and one day you were wrong and he told you so to your face, and the brotherhood held, as he had said it would. At the desk beyond the sky he asked Heaven his one question, and then he came home and set up the board.",
       },
     ],
     epilogue:
@@ -76,7 +76,7 @@ export const BOOKS_F: Record<string, CompanionBookText> = {
     parts: [
       {
         title: "A Second Cushion",
-        text: "You poured for him first, as a host does for an elder, and told him his astrolabe was out of true; he laughed and said seventy years, not fifty. You built him a platform on the highest ridge with no lamps and a second cushion, and there you learned that everyone cheats at blind Go and that a fast rhythm of his two fingers on the table meant bad news. One night he asked you to help him make the astrolabe true again.",
+        text: "You poured for him first, as a host does for an elder, and told him his astrolabe was a finger out of true; he laughed and said that was two hundred years of drift, since the night he tied on the blindfold. You built him a platform on the highest ridge with no lamps and a second cushion, and there you learned that everyone cheats at blind Go and that a fast rhythm of his two fingers on the table meant bad news. One night he asked you to help him make the astrolabe true again.",
       },
       {
         title: "One Star Moved",
@@ -122,7 +122,7 @@ export const BOOKS_F: Record<string, CompanionBookText> = {
       },
       {
         title: "Crown on the Floor",
-        text: "She had said his name aloud at last over his chipped tea set, and let her head rest on your shoulder while the moon went down. You had not reached for the crown on the floor, because it looked heavy, and the Empress of the Upper Heavens had laughed out loud in public for the first time in three thousand years. With Cang finished, only she could open the Sky Gate, sealed for three thousand years, and she found she kept thinking about who might walk through it beside her.",
+        text: "She had poured for you from his chipped tea set and talked of him until the moon went down, without once saying his name, and let her head rest on your shoulder at the end. You had not reached for the crown on the floor, because it looked heavy, and the Empress of the Upper Heavens had laughed out loud in public for the first time in three thousand years. With Cang finished, only she could open the Sky Gate, sealed for three thousand years, and she found she kept thinking about who might walk through it beside her.",
       },
       {
         title: "Neither Kneeling",
@@ -130,7 +130,7 @@ export const BOOKS_F: Record<string, CompanionBookText> = {
       },
       {
         title: "The Twelfth Frame",
-        text: "The twelfth frame in the Long Gallery was no longer empty, and the eleven rejected emperors had company. She made her first dumpling, and Tie Shan's rating of it became a state secret; she took tea with her sword and her spymaster, and all three pretended it was easy; and a thousand years late she opened Wen Jue's last letter and let you read it with her. Her dream was a stair: the Verdict Stair open to anyone in the Nine Provinces who wished to climb it, and a true answer waiting at the top.",
+        text: "The twelfth frame in the Long Gallery was no longer empty, and the eleven rejected emperors had company. She made her first dumpling, and Tie Shan's rating of it became a state secret; she took tea with her sword and her spymaster, and all three pretended it was easy; and a thousand years late she broke the Tribunal's wax on Wen Jue's last letter with you at her back. Her dream was a stair: the Verdict Stair open to anyone in the Nine Provinces who wished to climb it, and a true answer waiting at the top.",
       },
     ],
     epilogue:
@@ -190,7 +190,7 @@ export const BOOKS_F: Record<string, CompanionBookText> = {
       },
       {
         title: "Three Generations of Spite",
-        text: "She had laid a single flame lily on her daughter's cairn, the only thing in her domain that was not scarlet, and let you hold her hand for a long time. When the last Echo crumbled on the rim, Chi Lian stood beside her grandmother, and the Matriarch reached out and very awkwardly took her granddaughter's hand; you were not to mention it. Overhead the tear in the sky had begun to hum, and the blood moon was drifting toward the sun.",
+        text: "She had laid a single flame lily on her daughter's cairn, the only thing in her domain that was not scarlet, and let you hold her hand until the lily had closed for the night. When the last Echo crumbled on the rim, Chi Lian stood beside her grandmother, and the Matriarch reached out and very awkwardly took her granddaughter's hand; you were not to mention it. Overhead the tear in the sky had begun to hum, and the blood moon was drifting toward the sun.",
       },
       {
         title: "A Cracked Throne",

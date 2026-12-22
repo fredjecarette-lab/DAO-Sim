@@ -716,7 +716,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "lingxiao",
-    "*Ling Xiao sits at the Go board, alone, a game half-played.* “Sect Master.” *A stone placed.* “For a hundred and fifty years I followed orders without asking why. I swore I would ask, from now on.” *He looks up.* “So. Why?”",
+    "*Ling Xiao sits at the Go board, alone, a game half-played.* “Sect Master.” *A stone placed.* “Every year I wore the Tribunal's crest I followed orders without asking why. I swore I would ask, from now on.” *He looks up.* “So. Why?”",
     o(
       "Give him the why, all of it",
       "*He listens like a field commander receiving a report: still, attentive, missing nothing.* “Understood.” *He places a stone.* “I would have chosen otherwise. But I asked, and you answered. That is all I ever wanted from a commander. Brother.”",
@@ -724,7 +724,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Admit you had no good answer",
-      "*His hand stops over the bowl with a stone still in it.* “...In a hundred and fifty years, every commander I served had an answer. The answers were usually lies.” *He clears the board.* “Then we find a better one together. Sit. Your move.”",
+      "*His hand stops over the bowl with a stone still in it.* “...Every commander I ever served had an answer. The answers were usually lies.” *He clears the board.* “Then we find a better one together. Sit. Your move.”",
       4
     ),
     o(

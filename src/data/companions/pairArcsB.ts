@@ -1131,7 +1131,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Pay him and let the Empress hear it all.",
             outcome:
-              "He names the seal: Cardinal Yin's, on Patriarch Cang's order. Hua Qing goes utterly still. For nine years she has hated the wrong woman, and in three thousand years she has never once been wrong for nine. She does not speak for the whole ride home.",
+              "He names the seal: Cardinal Yin's, on Patriarch Cang's order. Hua Qing's hand closes on the carriage rail until the lacquer creaks. For nine years she has hated the wrong woman, and in three thousand years she has never once been wrong for nine. She does not speak for the whole ride home.",
             aTrust: 3,
             bTrust: 3,
             righteous: 2,
@@ -1161,7 +1161,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "What It Cost",
         hook: "The truth is out: Cang framed Qingcheng. The Empress has asked for a private audience with the woman she wronged, and asked you to stand at the door.",
         scene:
-          "*The Empress of the Upper Heavens stands, which she almost never does, at the window of your study.* “I do not apologise,” says Hua Qing. “In three thousand years I have never found it useful.” *Qingcheng waits, ledger under her arm, perfectly composed.* “Then Your Majesty may tell me what she would do about it instead. I've heard that's how you speak.” *A very long silence.* “I would give you the cipher of the Cloud Throne,” says Hua Qing at last, quietly. “The new one. The one nobody has. So that you can never again be blamed for knowing a thing you did not know.” *Qingcheng's hand tightens on the ledger until her knuckles whiten.*",
+          "*The Empress of the Upper Heavens stands, which she almost never does, at the window of your study.* “I do not apologise,” says Hua Qing. “In three thousand years I have never found it useful.” *Qingcheng waits, ledger under her arm, perfectly composed.* “Then Your Majesty may tell me what she would do about it instead. I've heard that's how you speak.” *Hua Qing turns one of her rings, all the way round, and back.* “I would give you the cipher of the Cloud Throne,” says Hua Qing at last, quietly. “The new one. The one nobody has. So that you can never again be blamed for knowing a thing you did not know.” *Qingcheng's hand tightens on the ledger until her knuckles whiten.*",
         req: { flag: "b_hq_gq_truth" },
         restHours: 30,
         choices: [
@@ -1620,7 +1620,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Whisper to Chi Yue how to win.",
             outcome:
-              "Chi Yue leans forward and murmurs something about the night Ye Mo was crowned. Ye Mo goes scarlet, stands up and walks out. She comes back an hour later, sits, and says, “Ask your question.” “Are you happy, pup?” says Chi Yue. The Empress does not answer for a very long time.",
+              "Chi Yue leans forward and murmurs something about the night Ye Mo was crowned. Ye Mo goes scarlet, stands up and walks out. She comes back an hour later, sits, and says, “Ask your question.” “Are you happy, pup?” says Chi Yue. The Empress unfastens one clasp of her sleeve, then fastens it again, and only then answers.",
             aAff: 4,
             bTrust: -1,
             setFlag: "b_cy_ym_question",
@@ -1926,7 +1926,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Cut",
         hook: "Attempt number fifty. Dugu Xue says it is the last; she has finally worked out how. The whole sect is on the walls.",
         scene:
-          "*Xue stands ten paces off with a real sword this time, and she is not looking at you, or at him, or at anything at all: her eyes are closed.* “You read where people look,” she says. “So I won't look.” *Mo Qing sets down his teacup very slowly, and for the first time in seven hundred years his face shows uncertainty.* *She moves. The blindfold parts with a whisper and drifts to the flagstones, and the courtyard goes dead silent. Underneath, the oracle's eyes are full of tiny, burning stars.*",
+          "*Xue stands ten paces off with a real sword this time, and she is not looking at you, or at him, or at anything at all: her eyes are closed.* “You read where people look,” she says. “So I won't look.” *Mo Qing sets down his teacup very slowly, and the face the whole sect has only ever seen serene shows uncertainty.* *She moves. The blindfold parts with a whisper and drifts to the flagstones, and the courtyard goes dead silent. Underneath, the oracle's eyes are full of tiny, burning stars.*",
         restHours: 20,
         choices: [
           {

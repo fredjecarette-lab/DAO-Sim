@@ -899,7 +899,7 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
         has(s, "lin_feng_released")
           ? "“Brother always said I was too soft for alchemy,” she pants. “He wrote last week to ask whether I still burn everything. Help me write back no.”"
           : has(s, "lin_feng_harvested")
-          ? "“Brother always said I was too soft for alchemy,” she pants, and for a moment her mouth tightens; her brother has said very little to anyone since Azure Mist. “Help me prove him wrong anyway.”"
+          ? "“Brother always said I was too soft for alchemy,” she pants, and her mouth tightens round the word; her brother has said very little to anyone since Azure Mist. “Help me prove him wrong anyway.”"
           : has(s, "lin_feng_exploited")
           ? "“Brother always said I was too soft for alchemy,” she pants. “He writes so proudly now, as if the whole world were his. Help me prove him wrong about me, at least.”"
           : "“Brother always said I was too soft for alchemy,” she pants. “Help me prove him wrong.”"

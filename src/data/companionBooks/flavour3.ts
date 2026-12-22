@@ -196,7 +196,7 @@ export const FLAVOUR_3: Record<string, CompanionBookFlavour> = {
       banquet:
         "He came to the banquet in plain robes rather than armour, which the court took a while to notice, and stood until he was ordered to sit, and then, with visible effort, to rest.",
       hotspring:
-        "He took to the hot spring like a soldier at the end of a long campaign, sinking to the shoulders without a word, and let a hundred and fifty years of marching soak out of him in silence.",
+        "He took to the hot spring like a soldier at the end of a long campaign, sinking to the shoulders without a word, and let twenty generations of marching soak out of him in silence.",
       council:
         "At the council he stood at the map, gave his assessment in short, clear sentences, and then, as he had learned to, asked why each order was being given before he agreed to carry it out.",
     },
@@ -206,7 +206,7 @@ export const FLAVOUR_3: Record<string, CompanionBookFlavour> = {
     gifts: {
       one: [
         "He accepted {item} without lifting his blindfold and turned it over in his long fingers, as if reading the stars written on it, then laughed softly at whatever he found there. His thanks came gently, as everything did.",
-        "You set {item} beside his teapot at the hour of the rat, and his two fingers tapped a slow, contented rhythm on the table, which the whole sect knew for good news. Then he spoke.",
+        "You set {item} beside his midnight teapot, and his two fingers tapped a slow, contented rhythm on the table, which the whole sect knew for good news. Then he spoke.",
       ],
       many: [
         "He kept {items} on the ridge above the sect, set out in a little constellation only he could see, and seemed pleased by the shape they were making. When you asked, he told you what he made of it.",

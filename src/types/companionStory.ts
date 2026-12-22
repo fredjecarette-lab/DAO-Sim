@@ -541,6 +541,11 @@ export interface PairArc {
   minAffection?: number;
   /** Optional: arc opens only after this story flag. */
   flag?: string;
+  /**
+   * Optional: arc opens only after each of these scenes of either companion: a bond scene (`baizhan_m3`) or a talk
+   * (`baizhan_t09`), so an arc that builds on them never plays before them.
+   */
+  afterScenes?: string[];
   /** Other companions the scenes bring in: the arc waits until they have joined (Session 6). */
   withCompanions?: string[];
   /** 3–5 steps. */

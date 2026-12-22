@@ -178,7 +178,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*A marshal learns an army from its supply lines, not its banners. On his ninth night at Cloudpeak Ling Xiao asks for the quartermaster’s books, and you hand them over without a word.*\n\n" +
           "*He reads them the way he reads a battlefield: fast, then slowly, then again.*\n\n" +
           "*At dawn he finds you on the drill ground with the ledger under his arm.* “The Tribunal’s file on you is forty pages. It says you strip the lower provinces to feed your sect.” *He opens the ledger.* “Your grain goes down the mountain, not up. Three border villages draw on your stores in winter. Your outer disciples eat what your inner disciples eat. And the Sect Master’s ration is entered in the same column as a third-year sweeper’s.”\n\n" +
-          "*He closes it.* “I have marched beside princes for a hundred and fifty years. Not one of them ate from the sweepers’ column. Not when anyone was counting.”\n\n" +
+          "*He closes it.* “I have marched beside princes since the year I could first lift a halberd. Not one of them ate from the sweepers’ column. Not when anyone was counting.”\n\n" +
           "“Nobody was counting,” *you say.*\n\n" +
           "“I was.” *He watches the disciples run the forms he taught them, sloppy and fierce.* “The Tribunal’s file is very thorough. It cites eleven sources. I am no longer certain it has met you.”\n\n" +
           "*He hands the ledger back and salutes, not quite the Tribunal’s salute.* “I’ll want next quarter’s books as well, Sect Master.”",
@@ -194,7 +194,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             tone: "charm",
             label: "Invite him to eat from the sweepers’ column",
             prompt: "“Dine with me tonight, Marshal. Third-year sweeper’s rations. I hear the soup is improving.”",
-            reply: "“A hundred and fifty years of banquets.” *The faintest twitch at the corner of his mouth.* “I accept. I shall report on the soup.”",
+            reply: "“Every victory banquet the Tribunal ever threw me, I sat at the high table.” *The faintest twitch at the corner of his mouth.* “I accept. I shall report on the soup.”",
             thought: "I ate the sweepers’ soup beside a man the Tribunal calls a demon. The soup was honest too.",
           },
           {
@@ -210,7 +210,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
         title: "The Second Sheet",
         sight: "Black, with three thousand black threads tied in file behind it",
         scene:
-          "*Ling Xiao has kept the sealed order for his death folded in his armour since the day you gave it to him. Tonight, by the Arena lamps, he notices what a hundred and fifty years of obedience taught him never to look for: the fold is thicker than one sheet.*\n\n" +
+          "*Ling Xiao has kept the sealed order for his death folded in his armour since the day you gave it to him. Tonight, by the Arena lamps, he notices what a lifetime of obedience taught him never to look for: the fold is thicker than one sheet.*\n\n" +
           "*The second sheet is a roster. The Third, Fifth and Ninth Cloud Legions, by name, to fall around their marshal at the coronation, ‘so that the Saint-Son’s grief has a field to stand in’.*\n\n" +
           "*He reads every name. He knew most of them as boys.*\n\n" +
           "“You saw this,” *he says.* “When your Shadow Hall stole it.”\n\n" +
@@ -334,7 +334,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
         title: "The Stars Around the Devourer",
         sight: "Gold still, but loose, as if the knot at Jiang Wuya’s end was tied in haste",
         scene:
-          "*Mo Qing has the true astrolabe on the ridge at the hour of the rat, his fingers on its rings, and he is frowning, which on him is a small event.*\n\n" +
+          "*Mo Qing has the true astrolabe on the ridge under a moonless sky, his fingers on its rings, and he is frowning, which on him is a small event.*\n\n" +
           "“Young master, describe the stars nearest your own.”\n\n" +
           "*You do. A scatter of small, dull lights, the kind every chart leaves unnamed: the stars of ordinary people.*\n\n" +
           "“Now describe them as they were last spring.” *He taps the rim.* “I kept notes. Forgive me.”\n\n" +
@@ -540,7 +540,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“This era’s page has a part for me too,” *you say.* “The villain storms the Cloud Hall and burns your court, so the boy can avenge it.”\n\n" +
           "*She turns her head.* “And?”\n\n" +
           "“I took the stair. I left your court standing.”\n\n" +
-          "*For the first time in three thousand years the Empress has nothing dry to say.*",
+          "*She opens her mouth, and closes it, and looks down the stair at her court, every window lit, as if counting them.*",
         options: [
           {
             tone: "noble",

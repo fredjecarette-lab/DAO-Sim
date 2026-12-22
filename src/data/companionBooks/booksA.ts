@@ -6,7 +6,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
   linyue: {
     title: "Not Anyone's Ending",
     prologue:
-      "Lin Yue grew up in exile at her brother's side, knitting his broken bones with a Gentle Dew vein before she could read, and for years she was only the quiet girl who boiled the medicine at Azure Mist. Nobody told her that the Script had already written her last night: a death in her brother's arms, so that his grief could wake his blood. She came to you in the rain, up the last broken steps of Cloudpeak's gate with a bruised wrist and torches laughing below her, and through your Fate Sight her thread was black and very short.",
+      "Lin Yue grew up in exile at her brother's side, knitting his broken bones with a Gentle Dew vein before she could read, and for years she was only the quiet girl who boiled the medicine at Azure Mist. Nobody told her that the Script had already written her last night: a death in her brother's arms, so that his grief could wake his blood. She came to you in the rain, up the last broken steps of Cloudpeak's gate with a bruised wrist and torches laughing below her, and through your Fate Sight her thread was red, bound to her brother's, with a black knot pulled tight a hand's breadth from her wrist.",
     parts: [
       {
         title: "The Pulse That Wouldn't Count",
@@ -18,7 +18,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
       },
       {
         title: "Lightning at the Lotus Rites",
-        text: "She called the kiss medicine, and you did not argue with the physician. But the Script had not given up on its page, and the black thread around her wrist drew taut as the Azure Mist lotus rites came near: the springs that raised her, where her brother would be standing in the crowd. You read what Heaven had written for that terrace, and you went anyway.",
+        text: "She called the kiss medicine, and you did not argue with the physician. But the Script had not given up on its page, and the black knot in her thread drew taut as the Azure Mist lotus rites came near: the springs that raised her, where her brother would be standing in the crowd. You read what Heaven had written for that terrace, and you went anyway.",
       },
       {
         title: "A Date Circled in Black",
@@ -30,7 +30,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
       },
       {
         title: "The Long Herbal",
-        text: "The black thread was gone, and in its place ran a colour the Heavenly Script had no word for. She stopped writing her herbal in a hurry: she meant to fill it plant by plant, drawn from life, and finish it only when she was very old, and she asked you to help her grow old. The years that followed were her answer to everyone who had written her as a tragedy: a clinic by the river, a fever chart with a single entry, and Flameberries fruiting every summer, just as she had promised.",
+        text: "The black knot was gone, and in its place ran a colour the Heavenly Script had no word for. She stopped writing her herbal in a hurry: she meant to fill it plant by plant, drawn from life, and finish it only when she was very old, and she asked you to help her grow old. The years that followed were her answer to everyone who had written her as a tragedy: a clinic by the river, a fever chart with a single entry, and Flameberries fruiting every summer, just as she had promised.",
       },
     ],
     epilogue:
@@ -74,11 +74,11 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
   waner: {
     title: "An Encore in Crimson",
     prologue:
-      "Ye Wan'er was the unacknowledged daughter of a Crimson Moon marquis, raised in a house where every smile hid a knife, and she had poisoned two suitors and ruined a minor sect mostly out of boredom. The Script had a page for her too, the wicked seductress who drugs Lin Feng and dies on his sword as a lesson, and your Fate Sight showed it to you, black and short. She saw none of it. On your first night as Sect Master she sat on your half-collapsed gate wall, swinging one bare foot and eating your only peach, and told you she had come to see the liar for herself.",
+      "Ye Wan'er was the unacknowledged daughter of a Crimson Moon marquis, raised in a house where every smile hid a knife, and she had poisoned two suitors and ruined a minor sect mostly out of boredom. The Script had a page for her too, the wicked seductress who drugs Lin Feng and dies on his sword as a lesson, and your Fate Sight showed it to you, black and short. She saw none of it. The morning after Lin Yue came, she sat on your half-collapsed gate wall under a red parasol, swinging one bare foot and eating your only peach, and told you she had come to see the liar for herself.",
     parts: [
       {
         title: "The Critic on the Wall",
-        text: "You let her sit on the rotten beam until the breath before it cracked, and she decided it was the most delicious thing anyone had ever done to her. She took the east courtyard and your travelling funds on the single condition that she ask before killing anyone, and appointed herself your only honest audience, along with your second-best teacup. Her first gift was three Azure Peak elders, each signing a confession against the other two, and she would not leave your desk until you said you liked it.",
+        text: "You let her sit on the rotten beam until the breath before it cracked, and she dropped to the flagstones laughing and decided on the spot that she was staying. She took the east courtyard and your travelling funds on the single condition that she ask before killing anyone, and appointed herself your only honest audience, along with your second-best teacup. Her first gift was three Azure Peak elders, each signing a confession against the other two, and she would not leave your desk until you said you liked it.",
       },
       {
         title: "A Hundred Concubines' Children",
@@ -86,7 +86,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
       },
       {
         title: "A Poor Dramatist",
-        text: "On the wall where you first met, you told her exactly what you would do if she betrayed you, and she called it the most romantic thing anyone had ever said to her. Your heartbeat never changed under her hand; she bit your lip for that. She had drafted a revenge on Heaven in three acts by then, and Heaven, being a poor dramatist, was about to hand her a stage.",
+        text: "On the wall where you first met, you told her exactly what you would do if she betrayed you, down to the dry well and the lantern left burning at its top, and she kissed you for the detail. Your heartbeat never changed under her hand; she bit your lip for that. She had drafted a revenge on Heaven in three acts by then, and Heaven, being a poor dramatist, was about to hand her a stage.",
       },
       {
         title: "Free of the Script",
@@ -176,7 +176,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
   ruoxi: {
     title: "Unbowed Frost",
     prologue:
-      "Bai Ruoxi was raised to inherit the Bai clan of Frostveil and its Shattered Glacier art, her grandmother's life's work, until her elders gave the art away to a wandering swordsman as a ‘chance encounter’ in the snow and named her a traitor for objecting. She fought her way south, duelling every master on the road, losing to none and trusting none. She came to Cloudpeak to challenge the master of its new arena, and three exchanges later she was still deciding whether she had lost.",
+      "Bai Ruoxi was raised to inherit the Bai clan of Frostveil and its Shattered Glacier art, her grandmother's life's work, until her elders gave the art away to a wandering swordsman as a ‘chance encounter’ in the snow and named her a traitor for objecting. She fought her way south through thirty-one masters, losing to none and trusting none, and it was a long while before she understood that none of them had truly tried. She came to Cloudpeak to challenge the master of its new arena, and three exchanges later she was still deciding whether she had lost.",
     parts: [
       {
         title: "Again. Tomorrow.",
@@ -184,7 +184,7 @@ export const BOOKS_A: Record<string, CompanionBookText> = {
       },
       {
         title: "Fourteen Duels, Seven Each",
-        text: "Forty-eight marks, then forty-nine, and you had asked her what she would do with a blank wall, the first question anyone had put to her that was not a challenge. She told you why she had walked south in eleven short sentences, then challenged you before you could reply. Then a letter came from Qin Shuang, as one did every season, insulting and affectionate in equal measure, and this one had a postscript.",
+        text: "Forty-eight marks, then forty-nine, and you had asked her what she would do with a blank wall, and she had frowned at it like a weapon she had never trained with: a question that was not a challenge. She told you why she had walked south in eleven short sentences, then challenged you before you could reply. Then a letter came from Qin Shuang, as one did every season, insulting and affectionate in equal measure, and this one had a postscript.",
       },
       {
         title: "Sixty-One",

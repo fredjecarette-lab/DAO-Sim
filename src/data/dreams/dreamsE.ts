@@ -513,7 +513,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Read the third one aloud, with all the feeling it deserves, and pause for gasps.",
             reply:
               "*You read: ‘A triumph. The enchantress is luminous; this reviewer wept into his hat.’* *She clutches her chest at every line and gasps exactly where you pause.* “Oh, he's very perceptive, that one. I'll invite him to the opening.” *Pause.* “He's me. I'll be there anyway.”",
-            thought: "He read my forgery like a love letter. Nine hundred years of illusions, and no audience ever played along that well. Not even me.",
+            thought: "He read my forgery like a love letter. Emperors watched my illusions for centuries, and no audience ever played along that well. Not even me.",
           },
           {
             tone: "villain",
@@ -625,7 +625,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Wear your own robe. The plain violet one.",
             prompt: "Wear your own violet robe for the curtain call. Let them clap for Mei Ying, not for a costume.",
             reply:
-              "*The costumes stop.* *She looks at you in the mirror for a long moment, then at herself.* “The plain one.” *She conjures it, and doesn't change it, and her shoulders slowly come down.* “I'd have chosen the empress. To hide behind.” *She turns and leans against you.* “Thank you for not letting me.”",
+              "*The costumes stop.* *She looks at you in the mirror, then at herself, as if checking you are both still there.* “The plain one.” *She conjures it, and doesn't change it, and her shoulders slowly come down.* “I'd have chosen the empress. To hide behind.” *She turns and leans against you.* “Thank you for not letting me.”",
             thought: "He chose the plainest thing I own and made me feel dressed for a coronation.",
           },
         ],
@@ -749,7 +749,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Start applauding loudly before she's even begun, and call for an encore.",
             reply:
               "*She stops dead in her pool of light.* “I haven't started.” *You keep clapping.* *She bursts out laughing, and the light-robe flickers.* “You ruin everything, you dreadful man.” *She jumps down off the stage, straight into your lap.* “Fine. Skip to the encore. It's my favourite part anyway.”",
-            thought: "He clapped before I'd done a thing. Nine hundred years of encores, and he applauded the entrance.",
+            thought: "He clapped before I'd done a thing. Kings paid for the encore. He applauded the entrance.",
           },
           {
             tone: "noble",
@@ -815,7 +815,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Pull him out and offer him a job. Every theatre needs a boy who knows the underneath of the stage.",
             reply:
               "*She drags him out by the collar, very gently, and he stares at her in terror and awe.* “You'll sweep, you'll fetch, and you'll watch every show from the wings,” *she tells him.* “Paid in noodles and silver. Honestly.” *He nods so hard his head might fall off.* *She looks at you over his head, eyes shining.* “I've got a kit.”",
-            thought: "I've hired the boy who was me. Nine hundred years, and the warren has one more under its roof.",
+            thought: "I've hired the boy who was me. The warren is ash, and it has one more under its roof.",
           },
           {
             tone: "intimate",

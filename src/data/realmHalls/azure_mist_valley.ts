@@ -100,7 +100,7 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
       id: "yunxi_t_demoness",
       title: "The Demoness of the Gorge",
       stage: "sworn",
-      text: "*At the name, the tea in her cup grows a thin skin of frost.* “Chi Lian and I have exchanged letters for a century, Sect Master. Not one of them has held a single rude word. That is how you know we are at war.” *She breaks the frost with her spoon.* “When I was first named guardian, she sent me a jar of her steam as a neighbourly gift. I sent back a jar of my mist. Neither of us has ever opened the other’s.” *A pause, very faint.* “Hers is on my windowsill. I am told mine is on hers.” *She sips.* “She once called me a glacier with good posture. I have been composing my reply for sixty years. When I have it right, you will know, because she will not come out of her spring for a month.”",
+      text: "*At the name, the tea in her cup grows a thin skin of frost.* “Chi Lian and I have exchanged letters for a century, Sect Master. Every one of them has been perfectly correct. That is how you know we are at war.” *She breaks the frost with her spoon.* “When I was first named guardian, she sent me a lacquer box of her spring salt as a neighbourly gift. I sent back a box of my frost. Neither of us has ever opened the other’s.” *A pause, very faint.* “Hers is on my windowsill. I am told mine is on hers.” *She sips.* “She once called me a glacier with good posture. I have been composing my reply for sixty years. When I have it right, you will know, because she will not come out of her spring for a month.”",
     },
     {
       id: "yunxi_t_blue",
@@ -118,7 +118,7 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
       id: "yunxi_t_mornings",
       title: "Mornings as his wife",
       stage: "wed",
-      text: "*She is still in her sleeping robe at an hour when, for a century, she was already at the top terrace with the kettle hot.* “I overslept again. The families went to their pools without me. Granny Wen hung out her washing. Elder Sister Qing rang the spring bell. The mist went on breathing.” *She sounds scandalised, and very pleased.* “Do you know what I did with the hour? I watched you sleep. A hundred and twenty years, husband, and that is the first hour I have ever wasted on purpose.” *She sets her cup on the windowsill beside the Demoness’s unopened jar of steam and climbs back under the quilt, cold feet first, onto your shins.* “I intend to waste a great many more. Do not get up. That is not a request from your wife. It is a ruling from the guardian of the valley.”",
+      text: "*She is still in her sleeping robe at an hour when, for a century, she was already at the top terrace with the kettle hot.* “I overslept again. The families went to their pools without me. Granny Wen hung out her washing. Elder Sister Qing rang the spring bell. The mist went on breathing.” *She sounds scandalised, and very pleased.* “Do you know what I did with the hour? I watched you sleep. A hundred and twenty years, husband, and that is the first hour I have ever wasted on purpose.” *She sets her cup on the windowsill beside the Demoness’s unopened box of salt and climbs back under the quilt, cold feet first, onto your shins.* “I intend to waste a great many more. Do not get up. That is not a request from your wife. It is a ruling from the guardian of the valley.”",
     },
     {
       id: "yunxi_t_mist",
@@ -165,7 +165,7 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
     {
       id: "yunxi_s_line",
       placeId: "mouth",
-      text: "*She walks you to the valley mouth, as she always does, and stops at the line where the mist ends.* *Then, as if testing ice, she sets one bare foot across it onto the grey road.* “Cold,” *she reports.* *She sets the other foot across. The mist behind her stretches after her like a sleeve caught on a nail, and holds.* “It is only a road.” *She sounds faintly offended by it.* “A hundred years I thought the world past this line would be very loud.” *She takes your arm.* “Walk me one li. Then send me back, before the valley notices.”",
+      text: "*She walks you to the valley mouth, as she always does, and stops at the line where the mist ends.* *Then, as if testing ice, she sets one bare foot across it onto the grey road.* “Cold,” *she reports.* *She sets the other foot across. The mist behind her stretches after her like a sleeve caught on a nail, and holds.* “It is only a road.” *She sounds faintly offended by it, as she does every time.* “A hundred years I thought the world past this line would be very loud.” *She takes your arm.* “Walk me one li. Then send me back, before the valley notices.”",
     },
   ],
 

@@ -320,7 +320,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             tone: "villain",
             label: "Tell her to keep the letter as evidence",
             prompt: "“Keep that letter, Saintess. One day you’ll want to lay it on the Grand Elder’s table.”",
-            reply: "*She studies the seal for the time frost takes to cross a cup.* “Point one: I will.” *Her voice is ice.* “Point two: he will not enjoy it.”",
+            reply: "*She studies the seal, Azure Peak’s crane in grey wax, for three slow breaths.* “Point one: I will.” *Her voice is ice.* “Point two: he will not enjoy it.”",
             thought: "Evidence. He thinks like a judge. I am beginning to think like one too.",
           },
           {
@@ -365,12 +365,12 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
         title: "Under the Well-Lid",
         sight: "Violet, clear as ice with a flame inside it, running straight to yours",
         scene:
-          "*The burned village is grass now, and a small shrine, and a well with an iron lid rusted half shut. Su Qingxue lays her lotuses on the shrine, then kneels by the well and sets both hands to the lid.*\n\n“Sixteen years,” *she says.* “I have dreamed of this lid every winter. The cold, and the dark, and waiting for someone to lift it.” *She heaves. It grates open. It is only a well: moss, still water, a coin of sky at the bottom.* “It is so small. I thought it was enormous.”\n\n*She sits back on her heels in the thin snow.*\n\n“The Alliance found me under here and told me they had saved me. The Script, you say, kept me alive for a boy.” *She looks at her own hands.* “Point one. Nobody saved me. I climbed out. I have been climbing ever since.”\n\n*Through your Fate Sight, the cut end of her old red thread stirs. It reaches for no one. It simply changes, frost to fire to something clearer than both, and when it settles it is your colour, running straight to you.*\n\n*You tell her. She listens with her eyes closed.*\n\n*At the inn on the road home she unbuckles her sword at the door, hesitates, and buckles it again, cheeks pink.*\n\n“Under my own roof,” *she says.* “Not an inn’s.”",
+          "*The burned village is grass now, and a small shrine, and a well with an iron lid rusted half shut. Su Qingxue lays her lotuses on the shrine, then kneels by the well and sets both hands to the lid.*\n\n“Sixteen years,” *she says.* “I have dreamed of this lid every winter. The cold, and the dark, and waiting for someone to lift it.” *She heaves. It grates open. It is only a well: moss, still water, a coin of sky at the bottom.* “It is so small. I thought it was enormous.”\n\n*She sits back on her heels in the thin snow.*\n\n“The Alliance found me under here and told me they had saved me. The Script, you say, kept me alive for a boy.” *She looks at her own hands.* “Point one. They lifted a lid. That is not the same as saving. I had held the knife all night. I have been climbing out ever since.”\n\n*Through your Fate Sight, the cut end of her old red thread stirs. It reaches for no one. It simply changes, frost to fire to something clearer than both, and when it settles it is your colour, running straight to you.*\n\n*You tell her. She listens with her eyes closed.*\n\n*At the inn on the road home she unbuckles her sword at the door, hesitates, and buckles it again, cheeks pink.*\n\n“Under my own roof,” *she says.* “Not an inn’s.”",
         options: [
           {
             tone: "noble",
             label: "Tell her she was never rescued, only watched",
-            prompt: "“You were never rescued, Qingxue. You climbed out at six, and you climbed out of Azure Peak. I only watched.”",
+            prompt: "“You were never rescued, Qingxue. You held the knife all night at six, and you climbed out of Azure Peak. I only watched.”",
             reply: "“You did more than watch.” *She opens her eyes.* “But I will let you claim only that much. It is accurate.”",
             thought: "He refuses the credit. Point two: that is exactly why I give it to him.",
           },

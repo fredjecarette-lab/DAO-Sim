@@ -661,7 +661,7 @@ export const JOINT_SCENES: JointScene[] = [
         guestLine:
           "*Qingxue, sword over her shoulder.* One: it is not the only reason. Two: I will win the spar. Three: then we will discuss the waterfall.",
         scene:
-          "*The spar is hard and fast and joyful, three swords flashing in the spring sunlight, and ends in a three-way draw that nobody will admit.* *Then the waterfall: cold, white and roaring, and Ruoxi strips and plunges in without hesitation, and Qingxue follows with her ears already scarlet.* *Under the roar of the water, Ruoxi presses close and says, roughly, her second compliment ever, too low for anyone but you and the saintess to hear.* *Both of you kiss her for it, and she shoves you both under the falls and then pulls you back up again, laughing for once.* *Afterwards, wet and shivering on the sun-warm rocks, the three of you warm each other the most practical way there is.*",
+          "*The spar is hard and fast and joyful, three swords flashing in the spring sunlight, and ends in a three-way draw that nobody will admit.* *Then the waterfall: cold, white and roaring, and Ruoxi strips and plunges in without hesitation, and Qingxue follows with her ears already scarlet.* *Under the roar of the water, Ruoxi presses close and says, roughly, the compliment she has rationed all winter, too low for anyone but you and the saintess to hear.* *Both of you kiss her for it, and she shoves you both under the falls and then pulls you back up again, laughing for once.* *Afterwards, wet and shivering on the sun-warm rocks, the three of you warm each other the most practical way there is.*",
       },
       {
         invitation:
@@ -671,7 +671,7 @@ export const JOINT_SCENES: JointScene[] = [
         guestLine:
           "*Qingxue, setting her pack down.* I asked for one room. One: she did not object. Two: neither did I. Three: neither will you.",
         scene:
-          "*The inn is small and creaky and smells of woodsmoke and rice wine, and the room is the same one Ruoxi slept in years ago, cold and alone, with her sword under her pillow.* *Tonight she puts the sword on the rack, beside Qingxue's, and stands for a long moment looking at the two blades together.* *Then she turns and kisses the saintess, and then you, slowly, without any of the fight she usually brings to everything.* *Qingxue unpins the duellist's hair with careful fingers, and Ruoxi lets her, and then lets you, and then lets herself.* *In the morning she leaves the innkeeper a whole silver tael and says nothing at all, but she's smiling.*",
+          "*The inn is small and creaky and smells of woodsmoke and rice wine, and the room is the same one Ruoxi slept in years ago, cold and alone, with her sword under her pillow.* *Tonight she puts the sword on the rack, beside Qingxue's, and stands looking at the two blades together, hilt by hilt, for the length of a held stance.* *Then she turns and kisses the saintess, and then you, slowly, without any of the fight she usually brings to everything.* *Qingxue unpins the duellist's hair with careful fingers, and Ruoxi lets her, and then lets you, and then lets herself.* *In the morning she leaves the innkeeper a whole silver tael and says nothing at all, but she's smiling.*",
       },
     ],
     minAffection: 78,
@@ -743,7 +743,7 @@ export const JOINT_SCENES: JointScene[] = [
         guestLine:
           "*Yan Ming, settling beside her.* She does this every time. Writes them all. Never lets anyone see her after. You're lucky, Sovereign. We both are.",
         scene:
-          "*The fortress walls are wet with storm and the tent is dim and quiet, only one lamp and the open ledger with its slow, careful letters drying in the lamplight.* *Feng Ling closes the book, and for a long moment she doesn't laugh or bark or tease; she just leans her head against Yan Ming's shoulder and reaches for your hand.* *Yan Ming kisses her temple, warm and patient, and the War-Queen turns and kisses her back, slow, like someone who has nothing to conquer tonight.* *There's no siege this time, only three people undressing each other with care, armour set aside piece by piece and placed neatly on the rack.* *The rain drums on the canvas until dawn, and for once Feng Ling sleeps all the way through it.*",
+          "*The fortress walls are wet with storm and the tent is dim and quiet, only one lamp and the open ledger with its slow, careful letters drying in the lamplight.* *Feng Ling closes the book, sets the brush across it like a sabre across a grave, and doesn't laugh or bark or tease; she just leans her head against Yan Ming's shoulder and reaches for your hand.* *Yan Ming kisses her temple, warm and patient, and the War-Queen turns and kisses her back, slow, like someone who has nothing to conquer tonight.* *There's no siege this time, only three people undressing each other with care, armour set aside piece by piece and placed neatly on the rack.* *The rain drums on the canvas until dawn, and for once Feng Ling sleeps all the way through it.*",
       },
       {
         invitation:
@@ -1028,7 +1028,7 @@ export const JOINT_SCENES: JointScene[] = [
     guestId: "yemo",
     title: "Only Chairs",
     invitation:
-      "Matriarch Chi Yue summons you to the scarlet throne at the rim of the Crimson Eclipse. Empress Ye Mo has been summoned too. Ye Mo has, for the first time in twelve centuries, obeyed.",
+      "Matriarch Chi Yue summons you to the scarlet throne at the rim of the Crimson Eclipse. Empress Ye Mo has been summoned too. Ye Mo, who as a rule answers summonses by sending an assassin back with her regrets, has come in person.",
     hostLine:
       "Boy. Twelve hundred years ago I told this one thrones are only chairs. She's never forgiven me. Tonight we'll prove it to her. Both of you, up here.",
     guestLine:
@@ -1040,7 +1040,7 @@ export const JOINT_SCENES: JointScene[] = [
     repeats: [
       {
         invitation:
-          "Empress Ye Mo has summoned you and Matriarch Chi Yue to her obsidian throne in the Velvet Abyss. It's her turn, she says, to prove something. Chi Yue has, for the first time in thirty thousand years, accepted an invitation instead of issuing one.",
+          "Empress Ye Mo has summoned you and Matriarch Chi Yue to her obsidian throne in the Velvet Abyss. It's her turn, she says, to prove something. Chi Yue, who has spent thirty thousand years issuing invitations that were really summonses, has accepted one.",
         hostLine:
           "You taught me thrones are only chairs, old woman. Now I'll teach you something. Sit down, {name}. You too, Matriarch. On mine.",
         guestLine:

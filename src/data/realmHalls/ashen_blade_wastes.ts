@@ -136,7 +136,7 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
       title: "The war-god’s turnips",
       stage: "sworn",
       req: { anyFlag: ["duan_lie_released"] },
-      text: "“He wrote to me.” *She hands you a letter in a hand like a child’s, full of crossings-out.* “Duan Lie. The war-god of the Wastes. He wants to know whether turnips are meant to be purple on top.” *She is trying very hard not to grin.* “You put two fingers to his brow and let ten thousand borrowed battles rest, and told him to try farming. He did. The idiot took you literally.” *She sobers.* “I knelt by that stone for him, villain, because Heaven wrote it. I spent three winters hating the boy for it.” *She folds the letter carefully, along its old creases.* “Then he came down the pass with a sack of the ugliest turnips in the Nine Provinces and gave them to my kitchens without a word. Auntie Rong made soup. It was terrible. I had two bowls.” *She tucks the letter into her armour.* “Yes, they’re meant to be purple. I’ll write back. Don’t you dare tell him I kept this.”",
+      text: "“He wrote to me.” *She hands you a letter in a hand like a child’s, full of crossings-out.* “Duan Lie. The war-god of the Wastes. He wants to know whether turnips are meant to be purple on top.” *She is trying very hard not to grin.* “You put two fingers to his brow and let ten thousand borrowed battles rest, and told him to try farming. He did. The idiot took you literally.” *She sobers.* “Heaven wrote me kneeling by that stone for him, villain. I spent three winters hating the boy for it.” *She folds the letter carefully, along its old creases.* “Then he came down the pass with a sack of the ugliest turnips in the Nine Provinces and gave them to my kitchens without a word. Auntie Rong made soup. It was terrible. I had two bowls.” *She tucks the letter into her armour.* “Yes, they’re meant to be purple. I’ll write back. Don’t you dare tell him I kept this.”",
     },
     {
       id: "fengling_t_lie_mule",
@@ -150,7 +150,7 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
       title: "The sergeant in your colours",
       stage: "sworn",
       req: { anyFlag: ["duan_lie_exploited"] },
-      text: "*From the parapet you can hear him: a bellow like a landslide, three hundred recruits stamping to it, every one on the beat.* “Your war-god,” *she says.* “Drills my banners twice a week, for nothing. Says he owes Cloudpeak a war.” *She leans her elbows on the stone.* “You showed him who wrote his battles and who paid for them, then offered him one worth fighting. Against the hand behind the clouds.” *A sidelong look.* “He swore his spear to Cloudpeak for the second time in ten thousand years and never once noticed you picked his battlefield before he did.” *She grins.* “I noticed. I liked it. Heaven aimed him at me for three winters; you aimed him at Heaven in an afternoon.” *Quieter:* “He asked me last week whether he’d ever been on the right side before. I told him not that I knew of. He went and drilled the lads till dark. Good sergeant. Bad liar. Keep him.”",
+      text: "*From the parapet you can hear him: a bellow like a landslide, three hundred recruits stamping to it, every one on the beat.* “Your war-god,” *she says.* “Drills my banners twice a week, for nothing. Says he owes Cloudpeak a war.” *She leans her elbows on the stone.* “You showed him who wrote his battles and who paid for them, then offered him one worth fighting. Against the hand behind the clouds.” *A sidelong look.* “He swore his spear to Cloudpeak, and said after that the oath felt old in his mouth, like one he’d sworn somewhere before. He never once noticed you picked his battlefield before he did.” *She grins.* “I noticed. I liked it. Heaven aimed him at me for three winters; you aimed him at Heaven in an afternoon.” *Quieter:* “He asked me last week whether he’d ever been on the right side before. I told him not that I knew of. He went and drilled the lads till dark. Good sergeant. Bad liar. Keep him.”",
     },
     {
       id: "fengling_t_fengzhi",
@@ -226,8 +226,8 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
       },
       {
         slot: "hands",
-        name: "Drumhide Gauntlets of Old Ou",
-        desc: "Old Drummer Ou’s war drum split after forty years of marches, and he gave its hide to the War-Queen; the Iron Mothers cut it into gloves and Gang plated the knuckles in wyrm-scale. Ou taught a baggage-train brat her numbers on that drum, and Feng Ling says your hands had better learn the beat.",
+        name: "Drumhide Gauntlets of Old Pang",
+        desc: "Old Drummer Pang’s war drum split after forty years of marches, and he left its hide to the War-Queen with one of his sticks; the Iron Mothers cut it into gloves and Gang plated the knuckles in wyrm-scale. Pang taught a baggage-train brat her numbers on that drum, and Feng Ling says your hands had better learn the beat.",
         art: "A pair of gauntlets of pale drum-hide leather, small dark red wyrm scales plated across the knuckles, faded red drum-paint still visible on the cuffs. Cut out on a plain background.",
       },
     ],

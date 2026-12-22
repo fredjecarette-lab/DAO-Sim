@@ -683,7 +683,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { heartWard: 0.04, gatherSpeed: 0.03 },
     effectText: "+4% Heart Demon ward, +3% gathering speed",
     reactions: [
-      { companionId: "tieshan", affection: 6, line: "“Farming. Good. I'll send him seeds.” *A rare pause.* “Well done, little brother.”" },
+      { companionId: "tieshan", affection: 6, line: "“Farming. Good. I'll send him seeds.” *A rare pause.* “Well done, Sect Master.”" },
       { companionId: "yanfeiyan", affection: 5, line: "“Ten thousand soldiers home, and no graves dug. How many? ...None. Noted. My Lord, for once I've nothing to carry on with.”" },
       { companionId: "yanming", affection: 3, line: "“A war-god with a hoe! I'll forge him a good one. First plough I've made in years, Sovereign.”" },
       { companionId: "fengling", affection: -2, line: "“You sent the god of war to plough a field? I had a whole victory speech ready. Ha. Fine.”" },
@@ -709,7 +709,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "duan_lie_exploited",
     title: "The War-God's Oath",
     ledger:
-      "Duan Lie swore his sword to Cloudpeak for a war against the sky that used him, never noticing that you chose his battlefield first. Your hunters march with a war-god's memory behind them.",
+      "Duan Lie swore his spear to Cloudpeak for a war against the sky that used him, never noticing that you chose his battlefield first. Your hunters march with a war-god's memory behind them.",
     effects: { huntAttack: 0.03, huntDefense: 0.03 },
     effectText: "+3% hunting attack, +3% hunting defence",
     reactions: [
@@ -729,12 +729,12 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "lantern_souls_freed",
     title: "A Thousand Lights over the Abyss",
     ledger:
-      "Every soul the Script killed off the page rose from Shu Yao's lantern like a festival. The Cloudpeak disciple who waited ten thousand years to apologise finally went on, and the ghost bride wept for the first time in four centuries.",
+      "Every soul the Script killed off the page rose from Shu Yao's lantern like a festival. The Cloudpeak disciple who waited ten thousand years to apologise finally went on, and the ghost bride wept four centuries of tears into an empty lantern.",
     effects: { heartWard: 0.06, powerMult: -0.02 },
     effectText: "+6% Heart Demon ward, −2% combat power",
     reactions: [
       { companionId: "shuyao", affection: 8, line: "*Every lantern in the hall glows at once.* “If it please you... this one has nothing left to keep. She would like to stay anyway.”" },
-      { companionId: "luchen", affection: 6, line: "“He didn't raise his sword against you, and now he's free. Big Brother {surname}, I'm not crying, it's the smoke!”" },
+      { companionId: "luchen", affection: 6, line: "“He waited all that time to say sorry, and he said it to you. I don't understand it, Big Brother {surname}, and I'm not going to ask. I'm not crying, it's the smoke!”" },
       { companionId: "linyue", affection: 5, line: "“Girls who died so a hero could grieve... I was meant to be one of them. Thank you for letting them go.”" },
       { companionId: "meiying", affection: 3, line: "*Plain, quiet.* “She wept. Four hundred years, and I never once made her weep the good way. ...Thank you, little villain.”" },
       { companionId: "xiewuyou", affection: -1, line: "“A thousand witnesses against Heaven, sent home before the trial. Sentimental, my lord. I shall record it as strategy, so that no one finds out.”" },
@@ -888,7 +888,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { breakBonus: 2, huntAttack: 0.03, powerMult: -0.01 },
     effectText: "+2% breakthrough chance, +3% hunting attack, −1% combat power",
     reactions: [
-      { companionId: "shenyi", affection: 8, line: "“This one was written to adore him. She answered him instead, in eleven strokes.” *She sheathes her sword with great care.* “No one has ever stepped aside for her before.”" },
+      { companionId: "shenyi", affection: 8, line: "“This one was written to adore him. She answered him instead, in eleven strokes.” *She sheathes her sword with great care.* “Every man in this one's life has stood in front of her. You stood aside.”" },
       { companionId: "lingxiao", affection: 4, line: "“Report: Saint-Son defeated by his own intended, eleven strokes, no wasted motion. That goes in the manual.”" },
       { companionId: "qingmo", affection: 4, line: "“Strictly speaking, the annals had her down as his bride. I have written ‘declined, in eleven strokes’ in the margin, and I am rather proud of the ink.”" },
       { companionId: "moqing", affection: 3, line: "“His star guttered the moment she drew, young master. No destiny survives the woman written to love it saying no.”" },
@@ -966,7 +966,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "xing_lan_unbound",
     title: "The Golden Chain Cut",
     ledger:
-      "Heaven's Daughter of Destiny is no one's heroine now. For the first time in five centuries Xing Lan grows a day older each day, and the Script has lost its favourite character.",
+      "Heaven's Daughter of Destiny is no one's heroine now. Xing Lan grows a day older each day, as if five centuries had only been waiting their turn, and the Script has lost its favourite character.",
     effects: { heartWard: 0.05, skillXp: 0.02 },
     effectText: "+5% Heart Demon ward, +2% skill XP",
     reactions: [
@@ -1030,7 +1030,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "chiyue_pact_free",
     title: "The Rebel's Promise, Renewed",
     ledger:
-      "You promised Matriarch Chi Yue to free every fate, hers included, and she opened the road. Chi Lian took her grandmother's hand for the first time in three centuries.",
+      "You promised Matriarch Chi Yue to free every fate, hers included, and she opened the road. Chi Lian took her grandmother's hand, three hundred years late.",
     effects: { heartWard: 0.05, huntDefense: 0.03 },
     effectText: "+5% Heart Demon ward, +3% hunting defence",
     reactions: [

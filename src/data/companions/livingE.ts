@@ -191,7 +191,7 @@ export const LIVING: LivingTogetherPack[] = [
         "*In her tea pavilion above the Sanctuary springs, Xuan Ji has set out three kettles, each filled from a different spring, and the same leaf in three cups.* “Mm. Taste, young man. Same tea. Different water.” *She folds her hands in her lap.* “I've done this every morning for a hundred and eighty years. You're the first person I've asked to join me.”",
         o("noble", "Taste each slowly and name the difference", "The first is bright. The second is heavy. The third tastes like rain on stone.",
           "*She lets the silence steep, as she would a leaf.* “The third comes up through granite older than the Sanctuary.” *She refills only that cup.* “Rain on stone. Mm. My husband used to say ‘wet roof’. You'll do much better, young man.”",
-          "He tasted the granite. Two centuries, and only one other person ever could. I'd stopped expecting a third.", { affection: 3, trust: 2 }),
+          "He tasted the granite. My mother could. No one since, not even Song Heng. I'd stopped expecting a third.", { affection: 3, trust: 2 }),
         o("charm", "Say they all taste of her company", "Honestly? They all taste of your company. I can't tell them apart.",
           "*She laughs, low and warm.* “Shameless.” *She pours you a fourth cup from the first kettle.* “That one is plain hot water, young man, and you didn't notice. I'll take it as praise of my company rather than an insult to your tongue.”",
           "He flattered me and failed my test in one breath. Somehow that was the best part of my morning.", { affection: 3 }),
@@ -209,7 +209,7 @@ export const LIVING: LivingTogetherPack[] = [
           "He didn't drag me into it and didn't pretend to let me win. A draw, with tea. Sensible boy. Old boy.", { affection: 1, trust: 1 }),
         o("charm", "Lunge at her, politely, and see what happens", "Lunge at her, very politely, and see what she does.",
           "*She tilts one shoulder a finger's width. Your own momentum carries you past her, off the edge of the court and into the lotus pool.* *When you surface, she is still sipping.* “Mm. That's why I don't move, young man. Everyone else does it for me.”",
-          "Two centuries of watching young men lunge. They always lunge. He laughed when he came up wet; that's the rare part.", { affection: 1, awe: 1 }),
+          "A lifetime of watching young men lunge. They always lunge. He laughed when he came up wet; that's the rare part.", { affection: 1, awe: 1 }),
         o("villain", "Tell her you won't go easy because she's old", "I won't go gently because you're old. Stand up.",
           "*For a moment the springs go perfectly still.* *She sets down her cup and rises, and the weight of two hundred and thirty years of cultivation rolls across the court like a tide coming in.* “Good. I'd have been insulted.” *She sits back down.* “That's enough, I think. My tea is getting cold.”",
           "He didn't treat me like porcelain. I showed him a little of the tide. A little was plenty, for both of us.", { affection: 1, awe: 2 })
@@ -268,7 +268,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*You sit. You drink. The shadows move along the porch.* *Somewhere in the second hour, the merchant simply wraps the teapot and sets it in her lap.* “Mm.” *She pays him more than the third price.* “You see? He wanted to be waited for. Most people do, young man.”",
           "He sat two hours on a porch for a teapot and didn't sigh once. I'm keeping him.", { affection: 2, trust: 1 }),
         o("charm", "Tell the merchant she's enjoying his company", "Master, you've misjudged her. She isn't haggling. She's enjoying your company.",
-          "*The merchant blinks. Xuan Ji turns her head slowly toward you, eyes glinting.* “Young man. You've undone two centuries of technique in one sentence.” *The flustered merchant drops his price on the spot. She sighs.* “...And improved it. Mm. I shall have to rethink everything.”",
+          "*The merchant blinks. Xuan Ji turns her head slowly toward you, eyes glinting.* “Young man. You've undone my mother's technique and mine in one sentence.” *The flustered merchant drops his price on the spot. She sighs.* “...And improved it. Mm. I shall have to rethink everything.”",
           "He told a stranger the truth about me and got me a better price. Infuriating. Charming. Both.", { affection: 2 }),
         o("villain", "Point out the merchant's tea comes from her springs", "Your tea, master. It's from her springs, isn't it? Bought cheap and sold dear.",
           "*The merchant goes white. Xuan Ji takes another sip, very slowly.* “Mm. So it is.” *She sets down her cup.* “The teapot as a gift, I think. And then we'll discuss your supplier.” *A sidelong look at you.* “You have a nose for theft, young man. I find it rather attractive.”",
@@ -280,7 +280,7 @@ export const LIVING: LivingTogetherPack[] = [
       "*Morning on the Sanctuary's open tea terrace, where pilgrims queue for a cup from the Matron's own hand.* *Xuan Ji pours yours in front of all of them, unhurried, the way she pours everyone's.* “Mm. The last time, young man, I let the tea go cold.” *She sets the cup aside, rounds the counter, and stops so close her sleeve brushes yours.* “This time it's hot, and it's morning, and I find I'm too old to keep good things in back rooms.”",
       o("noble", "Stand still and let her decide", "Stand still, in front of everyone, and let her choose.",
         "*She takes your face in both hands, in full sight of forty pilgrims and two scandalised disciples, and kisses you slowly, as if there were no queue at all.* *Then she goes back behind the counter and pours the next cup without spilling a drop.* “Mm. Next.”",
-        "Two hundred years they called me the widow at the springs. Let them find a new name. I'll answer to it.", { affection: 3, trust: 2 }),
+        "For three years they've called me the widow at the springs. Let them find a new name. I'll answer to it.", { affection: 3, trust: 2 }),
       o("charm", "Ask whether every cup comes with one", "Is this included with every cup, Matron?",
         "*Laughter runs down the queue.* “Mm. Certainly not.” *She kisses you anyway, unhurried, while the whole terrace watches.* “Tea is for pilgrims, young man.” *She hands you the cup, still hot.* “That was for regulars. There's only the one.”",
         "He made them laugh first, so they were laughing with me. Clever young man. I'll keep him.", { affection: 3, awe: 1 }),
@@ -292,7 +292,7 @@ export const LIVING: LivingTogetherPack[] = [
       v(
         "Never Interrupt a Pour",
         "*She is in the middle of pouring when you kiss the side of her neck.* *She doesn't spill a drop; she finishes the cup, sets the pot down, and only then turns her face up to yours.* “Mm. Never interrupt a pour, young man.” *Then she kisses you like a reward for waiting.*",
-        "Not a drop spilled. Two centuries of practice, for exactly this."
+        "Not a drop spilled. A lifetime of steady pouring, for exactly this."
       ),
       v(
         "On Her Own Schedule",
@@ -302,14 +302,14 @@ export const LIVING: LivingTogetherPack[] = [
       v(
         "In Front of Everyone",
         "*She arrives at Cloudpeak unannounced, and before the gate steward has finished his bow she has crossed the courtyard and kissed you in full view of forty disciples.* “Mm. The young ones kiss in corridors,” *she murmurs.* “I prefer courtyards.”",
-        "Forty disciples saw. Good. Let them talk. I was discreet for two hundred years."
+        "Forty disciples saw. Good. Let them talk. I was discreet through a hundred and forty years of marriage and three of mourning."
       ),
     ],
     firstNight: cs(
       "Rain on the Bamboo Roof",
       "*Night at the Sanctuary, and rain is drumming softly on the bamboo roof of her own chambers.* *Xuan Ji draws the pins from her hair one by one and lays them in a row on the lacquer table, never hurrying, until only one is left.* “Mm. At the warm spring, young man, the night belonged to the spring.” *She turns the last pin in her fingers.* “I have woken alone in this bed for a very long time. I'd like to find out whether I still remember how to wake beside someone. Stay until morning.”",
       o("noble", "Promise to be there when she wakes", "I'll be here when you wake. However early that is.",
-        "*She smiles at that and takes both your hands in hers.* “Early. Two centuries of habit.” *She leans over and turns down the lamp.* “I may reach for the springs out of habit, and find you instead. Let me.” *Then there is only the sound of the rain.*",
+        "*She smiles at that and takes both your hands in hers.* “Early. The fifth bell. Habit.” *She leans over and turns down the lamp.* “I may reach for the springs out of habit, and find you instead. Let me.” *Then there is only the sound of the rain.*",
         "He promised me the morning. Mornings are the hardest part of being alone. I'd never told anyone that.", { affection: 3, trust: 2 }),
       o("charm", "Ask where breakfast is served", "And breakfast? Served in bed, or at the springs?",
         "*She laughs, low and warm.* “Mm. In bed, young man, and late, and I'll pour.” *She pinches out the lamp, and the dark comes in soft as the rain.* “Don't expect it every morning. Only the ones you stay for.”",
@@ -322,12 +322,12 @@ export const LIVING: LivingTogetherPack[] = [
       v(
         "The Springs Can Wait",
         "*You wake to the smell of tea and find her at the window in a loose emerald robe, hair still down, pouring two cups.* “Mm. Good morning, young man.” *She hands you one and settles back beside you as though the Sanctuary could run itself for a morning.* “It can. I've decided.”",
-        "Two hundred years I rose at dawn for the springs. This morning they waited. They didn't mind."
+        "Every dawn since I came over the southern hills I rose for the springs. This morning they waited. They didn't mind."
       ),
       v(
         "The Guest Bed Is Too Narrow",
         "*Visiting Cloudpeak, she doesn't trouble with the guest pavilion.* *She simply appears at your door after the last bell with a single lantern in her hand and her robe loosely tied.* “Mm. The guest bed is far too narrow, young man. I checked.” *She blows out the lantern on the threshold, and the door slides shut behind her.*",
-        "Two centuries of propriety. I've decided it's overrated. He agrees."
+        "A whole life of propriety. I've decided it's overrated. He agrees."
       ),
     ],
     reactions: {
@@ -337,7 +337,7 @@ export const LIVING: LivingTogetherPack[] = [
       },
       breakthroughFailed: {
         text: "*Xuan Ji comes to Cloudpeak herself and sits down beside you without a word, pouring two cups.* “I've watched a great many young people fall short at the gate, young man. Most rush back at it the next morning, and break.” *She presses a cup into your hands.* “You won't. Drink. Water wears through stone in the end, and it never once runs.”",
-        thought: "He fell short and I came at once. Two centuries, and I've never travelled that fast for anyone. Don't tell him.",
+        thought: "He fell short and I came at once. I haven't hurried like that since the morning they took Song Heng to the tribunal. Don't tell him.",
       },
       welcomeBack: {
         text: "*A sealed note from the Sanctuary, smelling faintly of lotus.* “Mm. You've been away, young man. My springs have been sulking. So have I, rather more quietly.” *A single dried tea leaf is folded inside.* “Visit soon. I've saved the good leaves.”",
@@ -746,7 +746,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*He turns the plum over in his scarred fingers like an unfamiliar coin.* “Just good.” *He bites it, and juice runs into his beard.* “...Gods. It's very good, My Lord.” *He eats it slowly, which you have never seen him do with anything.*",
           "Ate something only because it tasted good. Can't remember the last time. Did it slowly, too.", { affection: 2 }),
         o("villain", "Note a ridge stripped bare beats a foraging army", "Good to know. An army living off a ridge can be beaten by stripping it first.",
-          "*He stops on the path and looks at you a long while.* “Yes, My Lord. That's how the horde meant to beat us. Burn the hills and wait.” *He grunts.* “It's a real strategy. I'd ask you never to use it. I know you might.”",
+          "*He stops on the path, and his eyes go to the ridgeline before they come back to you.* “Yes, My Lord. That's how the horde meant to beat us. Burn the hills and wait.” *He grunts.* “It's a real strategy. I'd ask you never to use it. I know you might.”",
           "He saw the starving tactic at once. Of course he did. Better on my side of the field than across it.", { affection: 1, awe: 2 })
       ),
       h(

@@ -1510,7 +1510,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Queen Leng Shuang and War-Queen Feng Ling have met in the narrow corridor to your study. Neither will step aside. The frost and the smoke have reached the ceiling.",
     lines: [
-      l("fengling", "Snow Queen. I hear you killed three uncles. I killed twelve banner-lords. Shall we compare?", "Mocking"),
+      l("fengling", "Snow Queen. I hear you killed three uncles. I took twelve banners off their lords. Shall we compare?", "Mocking"),
       l("lengshuang", "Your banner-lords were mercenaries. My uncles were family. It is not a contest. It is a grief.", "Icy"),
       l("fengling", "Everything's a contest. That's why Heaven handed you a pretty swordsman for a consort and handed me a reincarnated war-god. They wanted us tamed.", "Scornful"),
       l("lengshuang", "*A pause.* ...Duan Lie, too?", "Surprised"),
@@ -1969,7 +1969,7 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("yanluo", "You hone against the grain.", "Grave"),
       l("huaqian", "So it catches. Quick is kind.", "Flat"),
-      l("yanluo", "Three hundred years I took heads for the Empress. Never one that did not deserve it, by the law of the Abyss.", "Solemn"),
+      l("yanluo", "Two hundred years I took heads for the Empress. Every one judged first. Eleven I still judge.", "Solemn"),
       l("huaqian", "I took them for whoever paid. Until him. *A nod at the Sovereign.* He was the first one not worth killing.", "Dry"),
       l("yanluo", "*Inspects her edge.* High praise, in our trade.", "Approving"),
       l("huaqian", "It wasn't praise. He's more dangerous alive. I wanted to see why.", "Watchful"),

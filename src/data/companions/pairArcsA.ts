@@ -377,7 +377,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“She is not nine any more, Fairy.”",
             outcome:
-              "Yun Xi's hands go still in her lap. “No. She is nineteen, Sect Master, and her thread is black.” But she does not say no again. Lin Yue squeezes your sleeve under the table so hard it hurts.",
+              "Yun Xi's hands go still in her lap. “No. She is nineteen, Sect Master, and there is a black knot in her thread.” But she does not say no again. Lin Yue squeezes your sleeve under the table so hard it hurts.",
             aAff: -1,
             aTrust: 2,
             bAff: 4,
@@ -593,7 +593,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Let her strike. See if he flinches.",
             outcome:
-              "The petal blade stops a hair from his throat. He doesn't flinch; he just keeps holding out the tea. The girl stares at him, and her hand starts to shake so hard she drops the knife. Hua Qian lets out a breath she has been holding since you nodded.",
+              "The petal blade stops a hair from his throat. He doesn't flinch; he just keeps holding out the tea. The girl stares at him, and her hand starts to shake so hard she drops the knife. Hua Qian's thumb comes off her hilt for the first time since you nodded.",
             aAff: 2,
             bAff: 2,
             demon: 1,
@@ -1731,7 +1731,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Give it to Ruoxi. It's hers.”",
             outcome:
-              "Qin Shuang shoves the slip across the table. Ruoxi holds her clan's art for the first time in years, then sets it aside unread. “I have a better one now,” she says. “But thank you.” Qin Shuang nearly falls off the bench.",
+              "Qin Shuang shoves the slip across the table. Ruoxi holds her clan's art for the first time since the snow, weighs it on two fingers like a blade, then sets it aside unread. “I have a better one now,” she says. “But thank you.” Qin Shuang nearly falls off the bench.",
             aAff: 4,
             bAff: 2,
             righteous: 2,
@@ -1851,16 +1851,18 @@ export const PAIR_ARCS_A: PairArc[] = [
     a: "baizhan",
     b: "yanfeiyan",
     title: "The Rest of Bai Ke's Letter",
-    summary: "Bai Zhan has carried his brother's last letter for ten years without reading past the first line. He wants it read now, with the marshal who signed the ration list in the room.",
+    summary: "Bai Zhan knows every line of his brother's last letter now. The marshal who signed the ration list has never heard it, and Bai Zhan wants him to.",
     kind: "enemies",
     minChapter: 7,
     minAffection: 55,
+    // After you first read him the letter (his third bond scene) and he faced the marshal over the ration list (t09).
+    afterScenes: ["baizhan_m3", "baizhan_t09"],
     steps: [
       {
         title: "The Second Line",
-        hook: "For ten years Bai Zhan has carried his brother's last letter and never read past the first line. Tonight he brings it to you unopened and asks you to read the rest aloud, with Yan Feiyan in the room.",
+        hook: "Bai Zhan can read his brother's last letter himself now, slowly, with a finger under each character. Tonight he wants it read aloud once more, with Yan Feiyan in the room, and he wants the voice to be yours.",
         scene:
-          "*Bai Zhan sets the letter on the table like a spearhead, and Yan Feiyan, summoned without explanation, stands to attention out of habit.* “Road's long, Captain,” *Bai Zhan says to you, not looking at the marshal.* “Too long to carry this further. Read it.” *The first line, in a boy's careful hand: ‘Brother, we're at the Iron Gate, and the Marshal says we'll eat tomorrow.’* *Yan Feiyan's jaw tightens. He doesn't sit.* *You unfold the rest.*",
+          "*Bai Zhan sets the letter on the table like a spearhead, and Yan Feiyan, summoned without explanation, stands to attention out of habit.* “Road's long, Captain,” *Bai Zhan says to you, not looking at the marshal.* “I know it by heart. He doesn't. Read it to him. My voice won't hold for this one.” *The first line, in a boy's careful hand: ‘Big brother, the food's late again. The Marshal says we'll eat tomorrow.’* *Yan Feiyan's jaw tightens. He doesn't sit.* *You unfold the rest.*",
         choices: [
           {
             label: "Read every line aloud, exactly as written.",
@@ -1875,7 +1877,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Read it silently first. Choose what to say.",
             outcome:
-              "You read it, fold it, and tell them a gentler version, without the line about the marshal. Bai Zhan nods, unsatisfied. Yan Feiyan watches your face and knows exactly what you've left out.",
+              "You read it, fold it, and tell them a gentler version, without the line about the marshal. Bai Zhan, who knows every word, looks at you hard and says nothing. Yan Feiyan watches your face and knows exactly what you've left out.",
             aAff: -1,
             bAff: 2,
           },

@@ -89,7 +89,7 @@ export const WORK_TOGETHER_C: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Splitting Rounds at Dusk",
-        text: "By dusk the woodpile behind the barracks is taller than both of you. Yan Feiyan sets each round on the block and you split it, the axe sinking into the pale heart of the wood with a clean crack, the halves leaping apart. He stacks them in tight ranks, bark up, like men in formation. “At the Iron Gate we burned the wagon wheels,” he says, not looking up. “Then the wagons. Then we stopped burning anything.” He straightens one log that doesn’t need straightening. “Eight hundred men will sleep warm this winter. Half this pile is yours.” When the last round falls he takes your forearm in a soldier’s grip and holds it. “Never had a lord who carried timber, Brother. Don’t tell the men. They’ll start expecting it of me.”",
+        text: "By dusk the woodpile behind the barracks is taller than both of you. Yan Feiyan sets each round on the block and you split it, the axe sinking into the pale heart of the wood with a clean crack, the halves leaping apart. He stacks them in tight ranks, bark up, like men in formation. “At the Iron Gate we burned the wagon wheels,” he says, not looking up. “Then the wagons. Then we stopped burning anything.” He straightens one log that doesn’t need straightening. “Eight hundred men will sleep warm this winter. Half this pile is yours.” When the last round falls he takes your forearm in a soldier’s grip and holds it. “Never had a lord who carried timber. Don’t tell the men. They’ll start expecting it of me.”",
       },
     ],
     keepsake: {
@@ -127,7 +127,7 @@ export const WORK_TOGETHER_C: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Into the Quench",
-        text: "The blade comes out of the fire the colour of a sunset, and Dugu Xue goes quiet. You have folded it together thirteen times over long hours, her hammer and yours, and now she holds the tongs as if they might break. “I came out of the Tomb with my brother’s sword,” she says. “Mine had snapped. Every blade since was someone else’s idea.” She plunges it into the quench. The water screams and boils, and steam rolls over you both. When it clears, she is looking at you, not at the steel. “This one’s ours.” Then she grabs your collar and pulls you close, near enough to taste the smoke and iron on her breath, and does not let go for a long moment. She pulls back and considers you, head tilted. “Sloppy guard,” she says, breathless and grinning. “Again.”",
+        text: "The blade comes out of the fire the colour of a sunset, and Dugu Xue goes quiet. You have folded it together thirteen times over long hours, her hammer and yours, and now she holds the tongs as if they might break. “I came out of the Tomb with my brother’s sword,” she says. “Mine had snapped. Every blade since was someone else’s idea.” She plunges it into the quench. The water screams and boils, and steam rolls over you both. When it clears, she is looking at you, not at the steel. “This one’s ours.” Then she grabs your collar and knocks her forehead against yours, hard, the way Wastes soldiers do over a shared kill. She lets go and considers you, head tilted. “Good fold,” she says, breathless and grinning. “Again.”",
       },
     ],
     keepsake: {
@@ -157,19 +157,19 @@ export const WORK_TOGETHER_C: Record<string, WorkTogetherDef> = {
 
   tieshan: {
     craft: "mining",
-    join: "Good. Stone’s honest work, little brother. I knock first, then you swing.",
+    join: "Good. Stone’s honest work, Sect Master. I knock first, then you swing.",
     scenes: [
       {
         title: "Knock Twice",
-        text: "Tie Shan knocks twice on the tunnel wall, listens, and nods. “Good rock. Won’t fall on us.” He knocks again a few paces on and frowns. “That one would.” He sets a timber prop there with one hand, as if it weighed nothing, and only then lets you swing. The two of you work the seam in long, even strokes, your pick loosening the ore and his enormous hands clearing the rubble faster than you can make it. He says almost nothing all afternoon. At some point a pot of stew appears on a brazier at the tunnel mouth; you never see him put it there. When the light outside turns orange, he fills a bowl to the brim and hands it to you before taking his own. “Eat, little brother. Rock’s patient. Stew isn’t.”",
+        text: "Tie Shan knocks twice on the tunnel wall, listens, and nods. “Good rock. Won’t fall on us.” He knocks again a few paces on and frowns. “That one would.” He sets a timber prop there with one hand, as if it weighed nothing, and only then lets you swing. The two of you work the seam in long, even strokes, your pick loosening the ore and his enormous hands clearing the rubble faster than you can make it. He says almost nothing all afternoon. At some point a pot of stew appears on a brazier at the tunnel mouth; you never see him put it there. When the light outside turns orange, he fills a bowl to the brim and hands it to you before taking his own. “Eat, Sect Master. Rock’s patient. Stew isn’t.”",
       },
       {
         title: "Holding the Roof",
-        text: "The groan comes from above you both. Dust trickles, then a crack runs along the ceiling, and before you have finished turning Tie Shan has set his shoulder under the cross-beam. It bows; he does not. “Prop,” he says calmly. You wedge a fresh timber beside him and hammer it tight, and only then does he step out from under, rolling his shoulder as if he had been carrying a sack of rice. You sit together in the lamplight while the dust settles. “Thirty years I’ve held one wall or another,” he says after a long time. “Always alone at the worst part.” He knocks twice on the new prop, listens, and nods. Then he knocks twice on your shoulder, the same way. “Good wall,” he says. “Good brother. We hold it together now.”",
+        text: "The groan comes from above you both. Dust trickles, then a crack runs along the ceiling, and before you have finished turning Tie Shan has set his shoulder under the cross-beam. It bows; he does not. “Prop,” he says calmly. You wedge a fresh timber beside him and hammer it tight, and only then does he step out from under, rolling his shoulder as if he had been carrying a sack of rice. You sit together in the lamplight while the dust settles. “Thirty years I’ve held one wall or another,” he says when the last of the dust is down. “Always alone at the worst part.” He knocks twice on the new prop, listens, and nods. Then he knocks twice on your shoulder, the same way. “Good wall,” he says. “Good man. We hold it together now.”",
       },
     ],
     keepsake: {
-      name: "The Brothers’ Cornerstone",
+      name: "The Two-Knock Cornerstone",
       line: "A block from the seam you cut together, set into Cloudpeak’s wall; he knocks on it twice whenever he passes.",
     },
   },

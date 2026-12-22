@@ -216,7 +216,7 @@ export const BOOKS_D: Record<string, CompanionBookText> = {
     parts: [
       {
         title: "A Disgraceful Forge",
-        text: "She tucked your Blood Orchid behind her ear instead of in the furnace, looked you over like a blade on the rack, and allowed that you had good balance and a bit of a hidden edge. You gave her a room close enough to the forge to hear the coals, and she said, her smile dimming for only a breath, that she had wanted to make something that wasn't a weapon for a long time. Then she tore your forge down to the stones to build it back her way, and set out to see how you held a hammer.",
+        text: "She tucked your Blood Orchid behind her ear instead of in the furnace, looked you over like a blade on the rack, and allowed that you had good balance and a bit of a hidden edge. You gave her a room close enough to the forge to hear the coals, and she said, her smile dimming for only a breath, that she had wanted to make something that wasn't a weapon since her father's last bell. Then she tore your forge down to the stones to build it back her way, and set out to see how you held a hammer.",
       },
       {
         title: "What the Smith Dreams",

@@ -166,7 +166,7 @@ const LINYUE: CompanionStoryPack = {
       kind: "fun",
       sceneText:
         "*Lin Yue presents a cup with the solemnity of a sect elder. It is green-black and smells of regret.* “It's for your meridians. Drink it all. ...Please?” *You drink it all. She watches your face, waiting for the grimace that never comes, and finally bursts out laughing.* “You're impossible! Brother spat out my medicine for ten years and you just… thank you. Truly. I'll make it sweeter next time. Maybe.”",
-      innerThought: "He drank something terrible because I made it. Nobody has ever done that.",
+      innerThought: "He drank something terrible because I made it. Brother used to pour mine into the plum pots when he thought I wasn't looking.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -221,10 +221,10 @@ const LINYUE: CompanionStoryPack = {
     "Su Tang says half the sect is in love with him. I told her that's a very unscientific number.",
     "The well water tastes sweet again. I tested it four times anyway.",
     "Brother's last letter didn't sound like him. It sounded like an old man using his hand.",
-    "Shen Lian says I hold a scalpel like a calligraphy brush. I think it was a compliment.",
+    "New moon. I wrote to Fairy Yun Xi about the roof, the well and the tea. I didn't write about the way he looks at my wrist.",
     "If I'm fated to die young, I'd better finish this herbal before then. Out of principle.",
-    "Wan'er smiled at me in the corridor. I checked my tea for poison twice.",
-    "I used to be afraid of thunder. Now I just listen for his footsteps after it.",
+    "Wan'er asked me which of my jars is the bitterest. I moved that jar to a higher shelf.",
+    "Gentle Dew runs stronger in the rain. Fairy Yun Xi said the sky was lending a hand. I've decided this sky owes me several.",
   ],
 };
 
@@ -424,14 +424,14 @@ const SUTANG: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "Lu Chen tried to tip me with a sword manual. I'm keeping it. It's worth more than his allowance.",
+    "Granny Wu could read a man by which hand holds his cup. He holds it with whichever hand is farther from the door. I'm still working out what that means.",
     "Three teahouses in Qingyun Border Market say a 'gentle young master' rebuilt Cloudpeak. Gentle. Ha!",
-    "Xie Wuyou paid a porter double what I pay. I'll have to be twice as charming.",
+    "Porters can smell a man who's never carried anything. That's why the expensive spies get half the truth.",
     "Little Mushroom went scarlet when he walked past the herb terrace. I knew it. I KNEW it. Pay up, Han Feng.",
-    "Nobody notices the girl refilling the cups. That's the whole trick.",
+    "Willow Teahouse rule: pour from the left, so the guest's sword hand stays free. I pour from the left for him. Habit. Probably.",
     "I should learn to fight. Then again, I already have a Sect Master who glares people to death.",
-    "Wan'er tipped me in pearls today and asked what he dreams about. I told her I don't know. I do know.",
-    "A name is something you choose. I think I'm choosing Cloudpeak.",
+    "Wan'er tips in pearls and Han Feng in coppers. Han Feng's coppers buy more, because he never asks for anything back.",
+    "Every teahouse in Azure Mist has a girl like me. Not one of them is in anybody's story. I checked. I asked.",
   ],
 };
 
@@ -597,7 +597,7 @@ const WANER: CompanionStoryPack = {
       subtitle: "She asks what you'd do if she betrayed you. She likes the answer.",
       kind: "kiss",
       sceneText:
-        "*On the gate wall where you first met, she asks idly what you would do if she sold you to the Alliance.* *You tell her, calmly and in detail. Her eyes go very wide, then very soft.* “That is the most romantic thing anyone has ever said to me.” *She pulls you down by the collar and kisses you slow and deep, like she's tasting a vintage, one hand sliding inside your robe to feel your heartbeat. It doesn't change. She bites your lip for that.* “Not even a flutter? Cruel man.” *She licks plum wine from her own lip, eyes half-lidded.* “I'm not going to betray you, darling. I just wanted to hear you say it. And now I want a great deal more.”",
+        "*On the gate wall where you first met, she asks idly what you would do if she sold you to the Alliance.* *You tell her, calmly and in detail. Her eyes go very wide, then very soft.* “The part about the dry well, and the lantern you'd leave burning at the top so I could watch it go out.” *A shiver that is not fear.* “Poets have written me forty pages and never once a detail like that.” *She pulls you down by the collar and kisses you slow and deep, like she's tasting a vintage, one hand sliding inside your robe to feel your heartbeat. It doesn't change. She bites your lip for that.* “Not even a flutter? Cruel man.” *She licks plum wine from her own lip, eyes half-lidded.* “I'm not going to betray you, darling. I just wanted to hear you say it. And now I want a great deal more.”",
       innerThought: "He didn't threaten me. He just told me the truth. How did he know that's the only thing that works on me?",
       deltas: { affection: 3, trust: 2, awe: 2 },
     },
@@ -632,7 +632,7 @@ const WANER: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Corrupted Devotee",
       sceneText:
-        "*She kneels before your seat with a crimson ribbon across her palms, smiling like she's won.* “The orthodox will call it corrupted. Darling, I was rotten long before you climbed out of your grave.” *She ties the ribbon around your wrist instead of hers.* “Devoted, though. That part's new. Whoever touches you, I'll take apart slowly, and I'll make it beautiful.” *Somewhere in the hall, a visiting elder decides to leave early.*",
+        "*She kneels before your seat with a crimson ribbon across her palms, smiling like she's won.* “The orthodox will call it corrupted. Darling, I was rotten long before you climbed up into these ruins.” *She ties the ribbon around your wrist instead of hers.* “Devoted, though. That part's new. Whoever touches you, I'll take apart slowly, and I'll make it beautiful.” *Somewhere in the hall, a visiting elder decides to leave early.*",
       innerThought: "I spent my life wanting a front-row seat to something worth watching. I found it, and I'm never leaving.",
       deltas: { affection: 4, trust: 3, awe: 4, corruption: 6, demon: 3 },
     },
@@ -644,7 +644,7 @@ const WANER: CompanionStoryPack = {
     "My saint smiled at an elder today. The elder will be ruined by spring. What a lovely smile.",
     "Some invisible author wrote my death as a moral lesson. I'm going to be a terrible lesson.",
     "Gu Qingcheng says possessiveness is unbecoming. She says it while sharpening a hairpin.",
-    "I've been bored for twenty-four years. Not one day since the wall.",
+    "The little healer sings to her herbs, always a half-note flat. I've started humming the right note from the wall. She hasn't noticed. She sings louder.",
     "If anyone else ever sees through him, I'll be very jealous. And then very busy.",
   ],
 };
@@ -820,8 +820,8 @@ const QINGXUE: CompanionStoryPack = {
       subtitle: "She asks whether her whole life was written.",
       kind: "fun",
       sceneText:
-        "*She asks, very quietly, whether the raid that burned her village was in the Script. Whether she survived only so that someday a hero could have a sad, brave saintess to love.* *You don't lie to her; you never have.* *She doesn't cry. She sits with her knees drawn up and her sword across them until the stars come out. A blanket settles over her shoulders. Ye Wan'er is already walking away and does not look back.* “Tell her nothing,” *Qingxue says hoarsely.* “Ever. ...And stay. Until I tell you to go. I will not tell you to go.”",
-      innerThought: "If my survival was written, then everything after it is mine to take back. Starting with whom I want.",
+        "*Since the lotus rites she has stopped asking whether her elders lie. Tonight, very quietly, she asks the older question: whether the raid that burned Ash Creek was in the Script. Whether she survived only so that someday a hero could have a sad, brave saintess to love.* *You don't lie to her; you never have. Ash Creek is one line in the Script: a border village burns. Her name is not written anywhere until the morning after, when an elder lifts a lid and the page notes a candidate found.* *She doesn't cry. She sits with her knees drawn up and her sword across them until the stars come out. A blanket settles over her shoulders. Ye Wan'er is already walking away and does not look back.* “Tell her nothing,” *Qingxue says hoarsely.* “Ever. ...And stay. Until I tell you to go. I will not tell you to go.”",
+      innerThought: "One line for my village, and not even that for the girl in the well. They wrote me in only after I had lived through the night, so the surviving was mine. So is everything after it, starting with whom I want.",
       deltas: { affection: 3, trust: 4 },
     },
     {
@@ -944,7 +944,7 @@ const LUCHEN: CompanionStoryPack = {
         storyPrompt:
           "An Azure Peak envoy offers Lu Chen an inner discipleship, a famous master, everything he once wanted, in exchange for 'keeping an eye' on Cloudpeak. He walks straight to your hall and tells you. Prove your strength in the shieldwall drills he insists on running afterwards, and give him a Lightning Scroll for the juniors' defence.",
         completionReply:
-          "*He is still angry when the drills end.* “They wanted me to spy on my own brother! As if a sect of liars could buy a sword-errant's oath!” *He hesitates.* “...Big Brother, you weren't surprised. Why weren't you surprised?”",
+          "*He is still angry when the drills end.* “They wanted me to spy on Big Brother! On my own Sect Master! As if a sect of liars could buy a sword-errant's oath!” *He hesitates.* “...Big Brother, you weren't surprised. Why weren't you surprised?”",
         innerThought: "He just smiled and said 'thank you for telling me'. Like he'd been waiting years for someone to.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1063,7 +1063,7 @@ const LUCHEN: CompanionStoryPack = {
     "Miss Su Qingxue rated my form a six. A SIX!",
     "Master always said real heroes don't need luck. Big Brother doesn't even believe in it.",
     "I tried to redeem the assassin. She put a dead fly in my boot. Progress!",
-    "Whatever Big Brother really is, I'm his brother. That part's simple.",
+    "Whatever Big Brother really is, one day I'm going to be his brother properly. Incense, peach tree, the whole oath. That part's simple.",
   ],
 };
 
@@ -1325,7 +1325,7 @@ const YUNXI: CompanionStoryPack = {
         storyPrompt:
           "Sworn to you, Yun Xi wants something of Azure Mist growing towards your mountain. She has not set foot past the line where her mist ends in a hundred years, and does not mean to start for a flower; so she digs a lotus bed on the line itself, at the valley mouth, beside the Parting Thorn, and asks you to bring Cloudpeak's water down to meet hers. Supply Jade Lotuses and Dew Grass to settle the roots.",
         completionReply:
-          "*She kneels in the new bed with her sleeves in the water, white mist on one side of her and grey road on the other, entirely unbothered by the mud.* “A hundred years I guarded one valley. I had forgotten a guardian may also plant something new.” *She presses the last root down and looks along the Cloudpeak road, where the lotus runners already lean.* “They will grow that way. I should like to see how far.” *A small, surprised smile.* “It is strange to want things, Sect Master. I had better grow used to it.”",
+          "*She kneels in the new bed with her sleeves in the water, white mist on one side of her and grey road on the other, entirely unbothered by the mud.* “A hundred years I guarded one valley. I had forgotten a guardian may also plant something new.” *She presses the last root down and looks along the Cloudpeak road, where the lotus runners already lean.* “They will grow that way. I should like to see how far.” *A small, surprised smile.* “A guardian is not supposed to be curious about roads, Sect Master. I shall have to be curious quietly.”",
         innerThought: "He knelt in the mud beside me without being asked. People kneel before me. No one kneels beside me.",
         reqAffection: 30,
         reqHerbs: { lotus: 2 },
@@ -1426,8 +1426,8 @@ const YUNXI: CompanionStoryPack = {
       subtitle: "In a hundred years her mist has never once been rude to a guest.",
       kind: "fun",
       sceneText:
-        "*Offering day in Azure Mist. Yun Xi receives the villagers' rice on her terrace with a century of grave courtesy, and her mist, for the first time in living memory, does not stay where it is put. It drifts off the terrace, over the queue, and settles round your shoulders where you are pretending to admire the lotuses.* *Granny Wen turns to look. So does the whole queue.* “It is... surveying the guests,” *the Fairy says, with tremendous dignity.* *The mist curls under your chin like a cat.* “Thoroughly.” *She recalls it with a flick of her sleeve. It is back on you before she has finished thanking Granny Wen for the rice.* *At last she gives up, crosses the terrace, and receives the rest of the queue standing at your side, as though that had always been the custom.*",
-      innerThought: "Granny Wen winked at me. No one has winked at me in a century. My own mist has made me a scandal in my own valley, and I find I do not mind.",
+        "*Offering day in Azure Mist. Yun Xi receives the villagers' rice on her terrace with a century of grave courtesy, and her mist, for the first time anyone in the queue can remember, does not stay where it is put. It drifts off the terrace, over the queue, and settles round your shoulders where you are pretending to admire the lotuses.* *Granny Wen turns to look. So does the whole queue.* “It is... surveying the guests,” *the Fairy says, with tremendous dignity.* *The mist curls under your chin like a cat.* “Thoroughly.” *She recalls it with a flick of her sleeve. It is back on you before she has finished thanking Granny Wen for the rice.* *At last she gives up, crosses the terrace, and receives the rest of the queue standing at your side, as though that had always been the custom.*",
+      innerThought: "Granny Wen winked at me. No one has winked at me in a century. My own mist has made me a scandal in my own valley, and she will dine on it until spring.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
     {
@@ -1644,7 +1644,7 @@ const SHENLIAN: CompanionStoryPack = {
       subtitle: "The seventh nightly inspection. The physician is asleep.",
       kind: "fun",
       sceneText:
-        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *She stops grinding.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
+        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *Her brush hand twitches; a drop of ink lands on the formula.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
       innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A lifetime at the furnace, and I've been out-doctored in my own wing.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -1690,7 +1690,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Imperial Concubine",
       sceneText:
-        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and the Sanctuary physician's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
+        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and every apprentice on the mountain throwing petals and the Sanctuary physician's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
       innerThought: "Old as sin and blushing at my own ceremony. Disgraceful. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
@@ -1730,7 +1730,7 @@ const RUOXI: CompanionStoryPack = {
   likes: ["qingxue", "hanfeng", "luchen"],
   dislikes: ["xiewuyou", "qingcheng"],
   relations: [
-    { id: "qinshuang", kind: "rival", note: "Fought to a draw once. Three years of challenge letters since. Neither will admit they look forward to them." },
+    { id: "qinshuang", kind: "rival", note: "Fourteen duels since they were girls, seven won each, and a fifteenth on a frozen river that neither will call a draw. Three years of challenge letters since. Neither will admit they look forward to them." },
     { id: "qingxue", kind: "friend", note: "The only sword on the mountain that never flatters her. They spar in silence and call it friendship." },
     { id: "lengshuang", kind: "liege", note: "The Snow Queen did nothing when her elders sold her out. Ruoxi has not decided whether to forgive her." },
     { id: "hanfeng", kind: "friend", note: "Spars with the old guard daily; pushed him back a full step last month." },
@@ -1859,7 +1859,7 @@ const RUOXI: CompanionStoryPack = {
       subtitle: "She keeps score. Only her losses.",
       kind: "fun",
       sceneText:
-        "*You find forty-seven chalk marks on the arena wall by her rack. She catches you counting.* “My losses. To you.” *She adds the forty-eighth.* “When I win, I wipe them all.” *You ask what she'll do with the blank wall. She frowns as though nobody has ever asked her a question that wasn't a challenge.* “...Start again. Obviously. What else is a wall for?”",
+        "*You find forty-seven chalk marks on the arena wall by her rack. She catches you counting.* “My losses. To you.” *She adds the forty-eighth.* “When I win, I wipe them all.” *You ask what she'll do with the blank wall. She frowns, as though a question that is not a challenge were a weapon she has not trained with.* “...Start again. Obviously. What else is a wall for?”",
       innerThought: "He asked what I would do after winning. I have never thought that far. It was strangely difficult to answer.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
@@ -1990,7 +1990,7 @@ const MINGYUE: CompanionStoryPack = {
         title: "I. A New Neck for an Old Pipa",
         chapterTheme: "arrival",
         storyPrompt:
-          "Ming Yue's pipa, the one an old friend gave her on a pleasure boat in the Jade Metropolis, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
+          "Ming Yue's pipa, the one an old friend gave her on a pleasure boat on the Crimson river, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
         completionReply:
           "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, a single character: ‘Qing’.* “Thank you for not asking whose name that is. Or why I wouldn't just buy a new one.”",
         innerThought: "He didn't ask. He knew there was a name on it. He let it stay mine.",
@@ -2144,7 +2144,7 @@ const MINGYUE: CompanionStoryPack = {
   ],
   idleThoughts: [
     "Bai Ruoxi clanged straight through my afternoon practice again. I've written her a very passive-aggressive étude.",
-    "Su Tang says Liu Qing has become the best information broker in Jade Harbour. Of course she has.",
+    "Su Tang says Liu Qing has become the best information broker in the Jade Metropolis. Of course she has. She always did know which elder was lying.",
     "Chu Tianming's charm sounds like honey poured over a broken string. How do other women stand it?",
     "Wan'er hums when she schemes. Always in a minor key. I find it adorable. Don't tell her.",
     "Every lie in the hall below sounds like a flat note. The Azure Peak envoy was practically a dirge.",
@@ -2337,7 +2337,7 @@ const HUAQIAN: CompanionStoryPack = {
         storyPrompt:
           "The third moon rises, and the seal in Hua Qian's blood still waits on one thing: the end of the thread it was sealed against. Whatever the sky was told on the lantern night, it has noticed that the villain of Cloudpeak is still breathing, and a Tribunal clerk is on his way down to check his file. But the contract never named you. Fate Sight reads the line under the blood: ‘the villain of Cloudpeak, as written’. It named a part. For one night you mean to step out of it. Forge a blade fine enough to cut a written line, burn Lotus Incense to keep the Script's eye heavy, and put the knife in her hand.",
         completionReply:
-          "*At midnight she cuts the gold line that runs from your shoulder to the sky: one stroke, the way she was taught at nine. For one night the Script has no villain. The clerk stands in your courtyard, reads his file by lantern light, and writes ‘fulfilled’ with a shaking brush, and the poison leaves her veins before he reaches the gate. At dawn the line settles back across your shoulders, because Heaven has no one else to cast, and she climbs through your window and stands at the foot of your bed.* “Contract fulfilled. Villain's gone. Was. One night.” *She burns the last scrap of the contract over your candle.* “Guild's gone too. Burned the hall on the way back.” *Then, very softly:* “Off the books. Nobody owns me.” *She counts something on her fingers, and stops.* “...Choosing you anyway.”",
+          "*At midnight she cuts the gold line that runs from your shoulder to the sky: one stroke, the way she was taught at nine. For one night the Script has no villain. The clerk stands in your courtyard, reads his file by lantern light, and writes ‘fulfilled’ with a shaking brush; the file wants a funeral bell, so Xie Wuyou has the hall bell rung once for the villain of Cloudpeak, the only bell she has ever wanted to hear, and the poison leaves her veins before the clerk reaches the gate. At dawn the line settles back across your shoulders, because Heaven has no one else to cast, and she climbs through your window and stands at the foot of your bed.* “Contract fulfilled. Villain's gone. Was. One night.” *She burns the last scrap of the contract over your candle.* “Guild's gone too. Burned the hall on the way back.” *Then, very softly:* “Off the books. Nobody owns me.” *She counts something on her fingers, and stops.* “...Choosing you anyway.”",
         innerThought: "No number. No contract. No guild. Cut Heaven's line off him with my own hand, and he held still for it. Better than any fee.",
         reqAffection: 75,
         reqTrust: 55,
@@ -2399,7 +2399,7 @@ const HUAQIAN: CompanionStoryPack = {
       subtitle: "Every attempt leaves a plum blossom. She finally shows you the tree.",
       kind: "fun",
       sceneText:
-        "*She wakes you before dawn with two fingers on your collar, not a blade.* “Come.” *She leads you up the back of the ridge by a goat-path you did not know Cloudpeak had, to a ledge where a young plum tree grows out of bare rock, its roots wedged in a crack and its trunk tied up against the wind with old blade-wrap.* “First week. Before attempt three.” *She touches a branch.* “Every blossom. From here.” *In two lives on this mountain you have never seen this tree.* “Nobody plants things on cliffs.” *A pause.* “Planted one anyway. Wanted something that stayed.” *She does not look at you. She does not let go of your sleeve, either.*",
+        "*She wakes you before dawn with two fingers on your collar, not a blade.* “Come.” *She leads you up the back of the ridge by a goat-path you did not know Cloudpeak had, to a ledge where a young plum tree grows out of bare rock, its roots wedged in a crack and its trunk tied up against the wind with old blade-wrap.* “First week. Before attempt three.” *She touches a branch.* “Every blossom. From here.” *You have walked every path on this mountain and you have never seen this tree.* “Nobody plants things on cliffs.” *A pause.* “Planted one anyway. Wanted something that stayed.” *She does not look at you. She does not let go of your sleeve, either.*",
       innerThought: "Showed him the tree. Only thing I ever planted. He didn't ask what it means. Good. He knows.",
       deltas: { affection: 3, trust: 4 },
     },
@@ -2540,7 +2540,7 @@ const XIEWUYOU: CompanionStoryPack = {
         title: "III. The Exile Order",
         chapterTheme: "crisis",
         storyPrompt:
-          "Han Feng storms into the Shadow Hall with an old exile order bearing Xie Wuyou's seal, and 'execution' crossed out beneath it. The schemer does not reach for his fan. Imperial censors are also at the gate with a twelve-year-old warrant for the 'madman who burned the archive'. Prepare a Spirit Array Scroll for the censors and stand between your two brothers.",
+          "Han Feng storms into the Shadow Hall with an old exile order bearing Xie Wuyou's seal, and 'execution' crossed out beneath it. The schemer does not reach for his fan. Imperial censors are also at the gate with a twelve-year-old warrant for the 'madman who burned the archive'. Prepare a Spirit Array Scroll for the censors, and stand between the old guard and the man who saved his neck.",
         completionReply:
           "*The censors leave with a forged death certificate. Han Feng stays, staring at Xie Wuyou.* “Why?” *The schemer answers without a smile, for once.* “Because your case was in my Ledger, Captain. You were one of the few who struck a fortunate man and lived. I wanted one to live.” *Han Feng hands him the gourd. After a long moment, Xie Wuyou drinks.*",
         innerThought: "Twenty years I told no one. My lord made it safe to tell. That is a power the Emperor never had.",
@@ -2638,11 +2638,11 @@ const XIEWUYOU: CompanionStoryPack = {
   idleThoughts: [
     "Lu Chen checks his food after I smile at him. Wise boy. Unnecessary, but wise.",
     "Wan'er says my third act is dull. She's right, which is intolerable.",
-    "Han Feng drank from the same gourd as me. Twelve years of hatred, settled in one sip. Remarkable man.",
+    "Han Feng drank from the same gourd as me. Twenty years of hatred, settled in one sip. Remarkable man.",
     "The Ledger has a new entry today. Lin Feng. I've left plenty of room below him.",
     "Gu Qingcheng's ciphers are the second-best in the Nine Provinces. I have told her so. She was not grateful.",
     "Hua Qian smiled at me. I did not sleep for two nights.",
-    "My lord corrected a date from three hundred years ago. From memory. I have stopped asking.",
+    "My lord corrected a date from two hundred years ago. From memory. I have stopped asking.",
     "Heaven keeps accounts. So do I. Mine are more accurate.",
   ],
 };

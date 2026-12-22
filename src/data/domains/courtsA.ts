@@ -33,7 +33,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "*The lotus mark of your pact glows on her inner wrist as you cross the valley mouth.* “It warms when you are near. I have caught myself checking it like a girl waiting for letters.” *Her thumb strokes it.* “Do not laugh.”",
         "*Her mist draws the pavilion’s curtains before you have finished bowing.* “The petitioners can wait a little. I have not seen you in nine days, and I am done pretending that is a small number.”",
         "*Granny Wen has sent up eggs again, a whole basket, with a note that says only: ‘For the two of you.’* “She cannot write,” *Yun Xi says.* “She had a grandson write it. The whole terrace watched him.” *Her ears are pink.* “I have eaten three.”",
-        "*The jar of the Demoness’s steam still sits on her windowsill, unopened; beside it now stands a small pot of Cloudpeak soil with nothing yet growing in it.* “Do not ask,” *she says.* “I have not decided what to plant. I only wanted something of yours to wait for.”",
+        "*The Demoness’s lacquer box of spring salt still sits on her windowsill, unopened after a century; beside it now stands a small pot of Cloudpeak soil with nothing yet growing in it.* “Do not ask,” *she says.* “I have not decided what to plant. I only wanted something of yours to wait for.”",
         "“The petitions can be heard tomorrow.” *She says it to the elders, quite calmly, and the elders bow and leave as if the sky had spoken.* *When the doors close she lets out a breath.* “A hundred years I never once said that. It was very easy. I am a little frightened of how easy.”",
       ],
       wed: [
@@ -156,7 +156,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         options: [
           {
             label: "Forgive them and return their terraces.",
-            outcome: "They weep into the lotus mud. Yun Xi lets out a breath she seems to have held since the blockade. “Thank you. I could not have been the one to say it.”",
+            outcome: "They weep into the lotus mud. Yun Xi sets her cup down very gently, as if it might break. “Thank you. I could not have been the one to say it.”",
             affection: 5,
             trust: 3,
             righteous: 4,

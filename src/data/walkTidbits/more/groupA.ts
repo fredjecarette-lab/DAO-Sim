@@ -128,7 +128,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Fork in the Fog",
       text: "Fog closes over a fork in the trail, and Su Qingxue stops between the two paths with her hand on her hilt. “Point one: I was certain once. Of the Alliance, of the elders, of every word they taught me.” Her voice is level. “Point two: certainty was the thing they used. Point three: I am afraid of it now. If I was wrong about them, I can be wrong about anything.” She looks at you through the grey. “I am certain of you. That frightens me most.”",
       choices: [
-        { label: "“Keep questioning me. Always”", tone: "right", r: 3, qi: 32, trust: 6, msg: "She nodded once, then asked eleven questions before the fog lifted, and you answered every one." },
+        { label: "“Keep questioning me. Always”", tone: "right", r: 3, qi: 32, trust: 6, msg: "She nodded once, then asked nine questions before the fog lifted, and you answered every one." },
         { label: "Take her hand and choose", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She let you lead her down the left path, frowning at the fog, and never once let go of your hand." },
         { label: "Note both paths meet below", tone: "neutral", qi: 28, affection: 3, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "She weighed it with great seriousness, then wrote it in her notebook: the first entry there without a number." },
       ],

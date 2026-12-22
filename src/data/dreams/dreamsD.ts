@@ -1374,7 +1374,7 @@ export const DREAMS_D: Record<string, Dream> = {
         ask: "Nothing is left to fight. She has to wait for spring, and she'd like you to wait with her. She's terrible at it.",
         need: { kind: "time" },
         scene:
-          "*Winter. There is nothing to do but wait, and Dugu Xue is very bad at it.* *She goes out to the Wastes every few days and you go with her, and at first she paces the rows like a general before a battle that won't begin.* *Then, because the waiting has to be filled with something, she starts reading the names aloud. All of them. Every visit.* *The first time it takes her a long while and she stumbles. By midwinter she no longer needs the stones.* *One grey afternoon she sits cross-legged at the end of the row and recites all ninety-nine without stopping, eyes closed, and when she opens them she looks almost frightened.* “I know them,” *she says.* “All of them. I used to know thirty-one.” *She looks at the bare sticks, then at you.* “Is this what waiting's for? I thought it was just losing slowly.” *You sit with her until the light goes. On the walk back she takes your hand, which she never does in the open, and holds it the whole way.* *A week later, on the nearest sapling, there is a bud.* *She sees it, sits down in the ash, and laughs until she cries.*",
+          "*Winter. There is nothing to do but wait, and Dugu Xue is very bad at it.* *She goes out to the Wastes every few days and you go with her, and at first she paces the rows like a general before a battle that won't begin.* *Then, because the waiting has to be filled with something, she starts reading the names aloud. All of them. Every visit.* *The first time it takes her till dusk and she stumbles. By midwinter she no longer needs the stones.* *One grey afternoon she sits cross-legged at the end of the row and recites all ninety-nine without stopping, eyes closed, and when she opens them she looks almost frightened.* “I know them,” *she says.* “All of them. I used to know thirty-one.” *She looks at the bare sticks, then at you.* “Is this what waiting's for? I thought it was just losing slowly.” *You sit with her until the light goes. On the walk back she takes your hand, which she never does in the open, and holds it the whole way.* *A week later, on the nearest sapling, there is a bud.* *She sees it, sits down in the ash, and laughs until she cries.*",
       },
     ],
     celebration: {
@@ -1439,7 +1439,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Tell her it can tell she's sorry",
             prompt: "It can probably tell you're sorry. That counts for something.",
             reply:
-              "*She looks at the leaves a long moment.* “Sorry counts?” *She sounds doubtful.* “In the Tomb nothing counted but who was still standing.” *She brushes a speck of soil off one leaf with a fingertip, very gently.* “…Fine. Then I'm sorry. Every morning. It can keep count.”",
+              "*She counts the leaves with her eyes, the way she counts stones.* “Sorry counts?” *She sounds doubtful.* “In the Tomb nothing counted but who was still standing.” *She brushes a speck of soil off one leaf with a fingertip, very gently.* “…Fine. Then I'm sorry. Every morning. It can keep count.”",
             thought: "Sorry counts here. Nobody told me. A plant taught me. Him and a plant.",
           },
           {
@@ -1710,7 +1710,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Sit down beside her on the step",
             prompt: "Sit down beside her on the step and wait for her to speak.",
             reply:
-              "*She leans against you all at once.* “The Lady's tree,” *she says, muffled.* “They named a tree after me. A tree.” *Her voice cracks on a laugh.* “Nobody's ever named anything after me. Except Heaven, and it named me a blade.” *She takes your hand and holds it hard.* “I like the tree better.”",
+              "*She leans against you all at once.* “The Lady's tree,” *she says, muffled.* “They named a tree after me. A tree.” *Her voice cracks on a laugh.* “Heaven named me once. It named me a blade.” *She takes your hand and holds it hard.* “I like the tree better.”",
             thought: "The Lady's tree. Not a blade. A tree kids climb. I'll take that over every title in the Wastes.",
           },
         ],

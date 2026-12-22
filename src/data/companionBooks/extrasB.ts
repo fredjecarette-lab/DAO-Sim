@@ -47,7 +47,7 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       linyue:
         "Lin Yue was nine when Yun Xi first braided her hair, a hungry little exile with a scraped chin, and in Yun Xi's hands she had stayed nine ever since: Little Yue, who fidgeted at the third twist. The Fairy had raised two children. One had gone looking for fortune in a stranger's ring, and she had come down the mountain in plain grey robes to see what had become of the other, under your roof.",
       qingxue:
-        "Yun Xi had taught Su Qingxue every sword form she knew on the stones of her own terrace, correcting a wrist, a shoulder, the angle of a chin, and never once told the girl she was good. Heaven had since written them both into the same boy's fortune, which Yun Xi thought a coarse joke; the saintess had grown up straight and proud and cold as her name, and Yun Xi had never stopped watching her the way a teacher watches the student she was too sparing with.",
+        "Yun Xi had taught Su Qingxue the mist-step on the stones of her own terrace, back when Azure Peak and Azure Mist were friends, correcting a wrist, a shoulder, the angle of a chin, and never once told the girl she was good. Heaven had since written them both into the same boy's fortune, which Yun Xi thought a coarse joke; the saintess had grown up straight and proud and cold as her name, and Yun Xi had never stopped watching her the way a teacher watches the student she was too sparing with.",
     },
     design: { accent: "#1a6168", accentDark: "#86ccd2", motif: "cloud", glyph: "霧" },
   },

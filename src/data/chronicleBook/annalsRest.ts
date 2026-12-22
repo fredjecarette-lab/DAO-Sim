@@ -76,7 +76,7 @@ export const ANNALS_REST: Omit<ReignAnnals, "ruling"> = {
     xuanji:
       "Matron Xuan Ji had guarded the Sanctuary's healing springs for two centuries and buried her husband three years before you came, and she was far too proud to ask a stranger for help. Her granddaughter asked instead. When the springs were open again, the Matron poured you tea herself and pledged her house to your court, as if she had decided it some time ago and was only now letting you know.",
     qinshuang:
-      "Qin Shuang blocked the road to Frostveil with a thunder sabre and a wish to fight everyone, beginning with you. She was cousin to Qin Haoran, the Script's destined consort, and had duelled Bai Ruoxi since childhood to a tally of seven wins each. You obliged her, and went on obliging her, until she followed you home to keep count.",
+      "Qin Shuang blocked the road to Frostveil with a thunder sabre and a wish to fight everyone, beginning with you. She was cousin to Qin Haoran, the Script's destined consort, and had duelled Bai Ruoxi since childhood: fourteen bouts, seven wins each, and a fifteenth on a frozen river that neither would call a draw. You obliged her, and went on obliging her, until she followed you home to keep count.",
     yingxue:
       "Ying Xue, a tundra ranger sworn to the Snow Queen, led you down into the tomb beneath the glacier where the Frost Emperor's sword waited for Qin Haoran. In the last chamber she saw the Emperor's shade kneel to you. Her hand stopped on her bow; she asked nothing, then or afterwards, and followed your tracks south.",
     yanfeiyan:

@@ -27,7 +27,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Lady Ye Wan'er smiled at me in the corridor and said I'd look lovely in red. I checked my tea for poison twice. Then I wondered if she meant... your colour.”",
+      text: "“Lady Ye Wan'er stopped me in the corridor and said I'd look lovely in red. I sniffed my tea for bitter almond before I drank it. Then I wondered if she meant... your colour.”",
       thought: "She watches me like a cat watches a songbird. Lately the cat looks almost fond.",
     },
     {
@@ -47,12 +47,14 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
+      flag: "ms_linyue_2",
       text: "“{name}.” *The name is underlined twice, crossed out, and written again, firmer.* “I've warmed the healing oils. Your shoulders are a terrible knot of meridians and I refuse to let anyone else untie them.”",
       arrive: "*Her room smells of warm sesame and camphor, and she has a towel folded on the mat and both sleeves tied back.* “Lie down, {name}. Face down. No arguing with your healer.” *Her thumbs find the worst knot on the first try, and she laughs softly when you groan.* “There it is. A whole sect’s worth of other people’s battles, in one shoulder.”",
       thought: "Yun Xi would faint. Su Tang would cheer. I'm not asking either of them.",
     },
     {
       minAffection: 90,
+      flag: "ms_linyue_4",
       text: "“I'm wearing the thin lotus robe Su Tang dared me to buy, and nothing under it. My pulse is very fast. Come and diagnose it... I'm not going to apologise this time.”",
       arrive: "*The lotus robe is exactly as thin as Su Tang promised, and she is standing in the lamplight refusing to cover herself with her hands.* “I said I wouldn’t apologise.” *Her voice shakes anyway; her hands, when they find your collar, do not.* “Diagnose me, Senior Brother. Slowly. I want to remember every symptom.”",
       thought: "The girl who was written to die wants, very much, to be alive tonight.",
@@ -90,12 +92,14 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
+      flag: "ms_sutang_4",
       text: "“The kettle's on in my room, not the terrace. Nobody's getting poured for tonight except you. Bring your cup. Or don't; I've a better idea of what to do with my hands, and it isn't pouring.”",
       arrive: "*Her room smells of jasmine and the kettle is, in fact, cold.* “I lied about the tea.” *She takes your cup out of your hand, sets it down without looking, and pulls you in by the sash.* “Between you and me, Sect Master, I’ve been planning this conversation for weeks. It hasn’t got many words in it.”",
       thought: "The Script didn't even give me a name. Tonight I'm writing my own scene.",
     },
     {
       minAffection: 90,
+      flag: "ms_sutang_4",
       text: "“No gossip tonight.” *The next lines are short, flat, and underlined.* “None. I want you. Door's open. Come.”",
       arrive: "*The door is open, as promised. She is not gossiping, as promised.* *She is standing in the middle of the room in nothing but her apron, which she unties the moment you step in, and for once Su Tang has nothing at all to say.*",
       thought: "When I stop talking, it's because it matters. He knows that. He's the only one who does.",
@@ -134,12 +138,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      minTale: 2, text: "“I'm on your desk. I've moved your ledgers. I'm wearing your outer robe and very little else, and I've written you a scene. Come and learn your lines, my saint~”",
+      minTale: 2, flag: "ms_waner_4", text: "“I'm on your desk. I've moved your ledgers. I'm wearing your outer robe and very little else, and I've written you a scene. Come and learn your lines, my saint~”",
       arrive: "*She is, in fact, on your desk, in your outer robe and very little else, with a page of terrible poetry in her hand.* “Line one.” *She hooks a finger in your collar.* “You come closer. Line two is you not stopping. I wrote the rest in the margins, my saint. Read them with your hands~”",
-      thought: "Nobody has ever found me dull. He found my page dull. I am going to make him eat those words, slowly.",
+      thought: "I rewrote that page eleven times. If he laughs at the poetry, I shall make him eat it, slowly.",
     },
     {
       minAffection: 90,
+      flag: "ms_waner_4",
       text: "“{name}.” *No tilde. That's how you know.* “Every other man I've played was an audience. Come be my co-author. All night. And don't you dare be gentle with the script.”",
       arrive: "*No tilde, no theatre. She is sitting on the edge of the bed with her hair down and her stage paint washed off.* “Here I am. No mask.” *She draws you down by both hands.* “Co-author me, {name}. And don’t you dare be gentle with the script.”",
       thought: "I climbed his wall the first night. I'd climb every wall in the Nine Provinces to stay.",
@@ -155,7 +160,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“The ring on Lin Feng's hand spoke during the tournament. I heard it. You did not look surprised. I would like an explanation, at your earliest convenience, in writing.”",
-      thought: "The elders' foretelling says I fall for him in the snow. I felt nothing but cold.",
+      thought: "The elders write that his fortune is the Alliance’s concern, and mine. At the tournament I felt nothing for him but cold.",
       minChapter: 3,
     },
     {
@@ -365,13 +370,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Arena. Dawn. Bring a sword.”",
-      arrive: "*Dawn on the arena. She is already there, sword drawn, breath smoking.* “You came.” *She salutes.* “Good. Now I find out what you are.” *Afterwards, flat on her back on the cold stone, she finds out, and laughs for the first time you have heard.*",
+      arrive: "*Dawn on the arena. She is already there, sword drawn, breath smoking.* “You came.” *She salutes.* “Good. Now I find out what you are.” *Afterwards, flat on her back on the cold stone, she finds out, and lies there counting the dawn clouds aloud until she has the breath to say “Again.”*",
       thought: "He did not lose. I did not lose. I have not decided what happened.",
     },
     {
       minAffection: 15,
-      text: "“Three exchanges yesterday. I lost two. Again tonight. Do not hold back. If you hold back, I will know.”",
-      arrive: "*She is waiting at the arena edge with her sleeves tied back.* “Three exchanges. Do not hold back.” *You don’t. She loses two and wins one, and the one she wins she stands too close for afterwards, breathing hard.* “Again tomorrow.”",
+      text: "“Three exchanges yesterday. I lost three. Again tonight. Do not hold back. If you hold back, I will know.”",
+      arrive: "*She is waiting at the arena edge with her sleeves tied back.* “Three exchanges. Do not hold back.” *You don’t. She loses all three, and the third is so close that she stands too near you afterwards, breathing hard.* “Again tomorrow.”",
       thought: "He holds back anyway. I can feel the edge he isn't using. Infuriating.",
     },
     {
@@ -417,8 +422,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Bai Ruoxi's sabre clanged through my entire afternoon practice. I played a dirge at her. She didn't notice. Tragic, really. Come console me with your ears.”",
-      arrive: "*She is draped across the pavilion bench with the back of her wrist on her brow.* “Darling. Finally. I have suffered a whole afternoon of sabre practice.” *She puts her head in your lap.* “Console me. Ears first, then the rest of you, at your leisure.”",
+      text: "“Bai Ruoxi's glaive clanged through my entire afternoon practice. I played a dirge at her. She didn't notice. Tragic, really. Come console me with your ears.”",
+      arrive: "*She is draped across the pavilion bench with the back of her wrist on her brow.* “Darling. Finally. I have suffered a whole afternoon of glaive practice.” *She puts her head in your lap.* “Console me. Ears first, then the rest of you, at your leisure.”",
       thought: "She counts her strikes in perfect rhythm. I'll never tell her it's almost a song.",
     },
     {
@@ -473,8 +478,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Attempt forty. No blade. Your bed. Now.”",
-      thought: "Cold blade or warm hip. He never knows which. Tonight neither does he need to ask.",
+      text: "“Attempt forty. No blade. Roof. Now. Bring wine.”",
+      thought: "Cold blade or warm hip. He never knows which. Tonight it is a roof, his shoulder and his wine. Enough. For now.",
     },
     {
       minAffection: 90,
@@ -621,7 +626,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Bai Zhan refuses to let me pay for his drinks. Twenty years of refusing. I've started billing him for the refusals. He pays those. Let's call it a family arrangement.”",
+      text: "“Bai Zhan refuses to let me pay for his drinks. Ten years of refusing. I've started billing him for the refusals. He pays those. Let's call it a family arrangement.”",
       thought: "He swore over my father's body. Every coin I owe him, I can't pay.",
     },
     {
@@ -700,7 +705,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      needs: ["zhaolinyu"], text: "“Miss Zhao tried to pay my wages twice this month. Made her stop. Forty nicks on the spear now. Want one story? Only one. Rules.”",
+      needs: ["zhaolinyu"], text: "“Miss Zhao tried to pay my wages twice this month. Made her stop. Thirty-eight nicks on the spear now. Want one story? Only one. Rules.”",
       thought: "Old merchant Zhao took in a lame cavalryman. I owe that house more than a spear.",
     },
     {
@@ -717,18 +722,18 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“My brother's letter. Bai Ke's. Ten years and I can't read past the first line. ...Would you sit with me while I try?”",
-      arrive: "*He has the letter open on his knee and his thumb over the first line.* “Captain.” *He hands it to you.* “Read it to me. I can’t.” *You read it. He listens with his eyes shut, and at the end he folds it carefully and puts it back over his heart.*",
-      thought: "Hands that hold a spear through seven passes, shaking at a scrap of paper.",
+      arrive: "*He has the letter open on his knee and his thumb over the first line.* “Captain.” *He reads it aloud, the only line he has: ‘Big brother, the food's late again.’ Then his thumb stops, and stays stopped.* *After a while he folds the letter along its old creases and puts it back over his heart.* “Not tonight. When I'm ready, you read me the rest. Deal?”",
+      thought: "Ten years and I still stop at the food. Captain didn't push. Next time.",
     },
     {
       minAffection: 75,
-      text: "“The marshal. Yan Feiyan. My brother marched under him to the Iron Gate. I've questions, and a spear. Stand beside me when I ask them, Brother.”",
-      thought: "Brother. Didn't plan to say it. It's true, though. Road's long.",
+      text: "“The marshal. Yan Feiyan. My brother marched under him to the Iron Gate. I've questions, and a spear. Stand beside me when I ask them, Captain.”",
+      thought: "Wanted a bigger word than Captain. Not mine to use yet. Road rules: you swear it first.",
       minChapter: 6,
     },
     {
       minAffection: 90,
-      minChapter: 7, minTale: 3, text: "“Tie Shan's here. Twenty years and he still knocks twice on everything. Road's long, Brother. Glad I'm walking it with you.”",
+      minChapter: 7, minTale: 3, flag: "ms_baizhan_4", text: "“Tie Shan's here. Twenty years and he still knocks twice on everything. Road's long, Brother. Glad I'm walking it with you.”",
       thought: "Black thread, he said. Marked to die guarding a convoy nobody remembers. I'm still here. So's he.",
     },
   ],
@@ -1039,7 +1044,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 30,
       text: "“Han Feng and I drank to the old court's collapse. It hasn't collapsed yet. We'll keep drinking until it does. Might be a while. Bring cups.”",
-      arrive: "*Han Feng and Yan Feiyan are on the barracks roof with a jar between them and the old court’s map spread out, every province crossed through in wine.* “Brother!” *Yan Feiyan shifts over.* “Bring cups? Noted. Carry on. Next toast is the Ministry of Rites.”",
+      arrive: "*Han Feng and Yan Feiyan are on the barracks roof with a jar between them and the old court’s map spread out, every province crossed through in wine.* “My Lord!” *Yan Feiyan shifts over.* “Bring cups? Noted. Carry on. Next toast is the Ministry of Rites.”",
       thought: "Same rotten court burned us both. At least the wine here is honest.",
     },
     {
@@ -1049,17 +1054,18 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Tie Shan's still arguing about who ate more at Grey Ford. Twenty years. He did. I gave him mine. Don't tell him, Brother.”",
+      text: "“Tie Shan's still arguing about who ate more at Grey Ford. Twenty years. He did. I gave him mine. Don't tell him, My Lord.”",
       thought: "He'd give it back. With interest. And stew.",
       minChapter: 7,
     },
     {
       minAffection: 75,
-      minTale: 3, text: "“Bai Ke. Bai Zhan's brother. Bottom of my ration list at the Iron Gate. I signed it. Every time I see a gilded spear I remember the signature. Brother... how does a man carry a name like that?”",
+      minTale: 3, text: "“Bai Ke. Bai Zhan's brother. Bottom of my ration list at the Iron Gate. I signed it. Every time I see a gilded spear I remember the signature. My Lord... how does a man carry a name like that?”",
       thought: "Put the sick at the bottom. Every morning for nineteen days. I remember every name.",
     },
     {
       minAffection: 90,
+      flag: "ms_yanfeiyan_4",
       text: "“Brother. Eight hundred men, all fed, all home. I've still got a bun in my pocket. For the line. It's yours. Eat.”",
       thought: "How many? All of them. Finally, all of them.",
     },
@@ -1136,12 +1142,14 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
+      flag: "ms_duguxue_2",
       text: "“Sloppy guard last night. Your kiss. Again. Arena wall. Tonight. Don't be late; I'm already warm.”",
       arrive: "*The arena wall, as written. She is leaning against it in a sweat-damp shirt.* “Guard up.” *You don’t raise it. She grabs your collar and kisses you hard enough to bruise.* “Sloppy. Again.”",
       thought: "Graded it a six. It was a nine. Never tell him.",
     },
     {
       minAffection: 90,
+      flag: "ms_duguxue_4",
       text: "“My brother's sword. Carried it out of the Tomb. Never let anyone touch it. Come hold it while I sleep. Then wake me. Not gently.”",
       arrive: "*Her brother’s sword lies across her pillow.* “Hold it.” *You do, and she lies down beside it with her eyes on you until she sleeps. Toward dawn she wakes, and keeps her word about how.*",
       thought: "Asked for company. Didn't flinch. By the Tomb, that's a first.",
@@ -1180,10 +1188,11 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
       minAffection: 75,
       minChapter: 7, minTale: 3, text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. {name}... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
       arrive: "*She is sitting by the quench tank with her knees drawn up, still in her apron.* “Every fold perfect.” *She doesn’t look up.* “Sit by me. Talk about anything but halberds.” *You do. After a while her head comes to rest on your shoulder and her breathing slows.*",
-      thought: "'Then let's give it a flaw.' Nobody else ever said that. I'd give him anything for that sentence.",
+      thought: "'Then let's give it a flaw.' Five words, and I slept through the night. I'd give him anything for that sentence.",
     },
     {
       minAffection: 90,
+      flag: "ms_yanming_4",
       text: "“Forge is banked, apron's off, and I'm sweating for reasons that aren't the furnace. Your blade needs tempering, Sovereign. All night. Ha! Don't you dare blush.”",
       thought: "Fold, heat, quench, again. I know how to make things that last.",
     },
@@ -1225,7 +1234,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      minTale: 2, text: "*Two knocks on your shoulder.* “Little brother. Heaven wrote me dead at Ashfall. You wrote me a kitchen. I picked cooking.”",
+      minTale: 2, flag: "ms_tieshan_4", text: "*Two knocks on your shoulder.* “Little brother. Heaven wrote me dead at Ashfall. You wrote me a kitchen. I picked cooking.”",
       thought: "Then who holds the wall? We do. Both of us.",
     },
   ],
@@ -1267,6 +1276,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
+      flag: "ms_fengling_4",
       text: "“Pauldrons off. Tiger pelt's warm. We are not asking, Sovereign. We are laying siege. Surrender or don't. Either way, get in here.”",
       thought: "Thirteenth banner. Only one I ever wanted to fly over my own bed.",
     },
@@ -1545,7 +1555,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Sect Master. Report: your gate is well held. Your sentries are not. I have taken the liberty of correcting them.”",
-      thought: "Old habit. A hundred and fifty years of correcting sentries. Never once corrected an order.",
+      thought: "Old habit. I have corrected sentries on every wall the Tribunal ever gave me. Never once corrected an order.",
     },
     {
       minAffection: 15,
@@ -1570,12 +1580,12 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Mo Qing told me the day I would defect, forty years early. I laughed. I am not laughing now. I am, however, glad it was to you, Brother.”",
+      text: "“Mo Qing told me the day I would defect, forty years early. I laughed. I am not laughing now. I am, however, glad it was to you, Sect Master.”",
       thought: "The oracle said a nameless star. I took it for poetry. It was a report.",
     },
     {
       minAffection: 90,
-      needs: ["huaqing"], text: "“Brother. I have served an Empress and a Patriarch. I have never chosen. I choose now. The Cloud Legions are yours, and so is the rest of my life.”",
+      needs: ["huaqing"], text: "“Sect Master. I have served an Empress and a Patriarch. I have never chosen. I choose now. The Cloud Legions are yours, and so is the rest of my life.”",
       thought: "Honour is not obedience. It took me two hundred years and one Sovereign to learn it.",
     },
   ],
@@ -1615,7 +1625,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      minChapter: 11, minTale: 3, text: "“For two centuries I said 'it is written'. Tonight I say 'it was written'. Past tense. Thank you, Brother.”",
+      minChapter: 11, minTale: 3, text: "“For two centuries I said 'it is written'. Tonight I say 'it was written'. Past tense. Thank you, young master.”",
       thought: "The last page of every era is a Correction. Not this era. I have checked the stars twice.",
     },
   ],

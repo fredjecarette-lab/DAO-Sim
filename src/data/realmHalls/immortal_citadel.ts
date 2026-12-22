@@ -104,7 +104,7 @@ export const REALM_HALL_IMMORTAL_CITADEL: RealmHallDef = {
       id: "huaqing_t_shenyi",
       title: "Shen Yi’s empty rooms",
       stage: "sworn",
-      text: "“The servants talk, then.” *She sets down her brush.* “Yes. Her rooms are aired every morning and swept every night, and the sword-rack is oiled, though there is no sword on it.” *She folds her hands.* “She was twelve when she knelt in this hall with a blade taller than herself and swore it to me. I accepted, and then I was cold to her for thirteen years, because the Tribunal watched what I loved, and I had already learned what it did with that.” *Her voice does not change.* “Cold kept her alive. It also kept her from knowing.” *A long pause.* “I will not tell her about the rooms, and nor will you.” *Very dry:* “She would cry, and then she would apologise for crying, and I should have to watch both.”",
+      text: "“The servants talk, then.” *She sets down her brush.* “Yes. Her rooms are aired every morning and swept every night, and the sword-rack is oiled, though there is no sword on it.” *She folds her hands.* “She was twelve when she knelt in this hall with a blade taller than herself and swore it to me. I accepted, and then I was cold to her for thirteen years, because the Tribunal watched what I loved, and I had already learned what it did with that.” *Her voice does not change.* “Cold kept her alive. It also kept her from knowing.” *She straightens a brush that was already straight.* “I will not tell her about the rooms, and nor will you.” *Very dry:* “She would cry, and then she would apologise for crying, and I should have to watch both.”",
     },
     {
       id: "huaqing_t_wenjue",

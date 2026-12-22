@@ -880,62 +880,62 @@ export const DREAMS_G: Record<string, Dream> = {
     notes: [
       {
         stage: 0,
-        text: "*A letter sealed in frost-blue wax, in a stiff and perfect court hand:* “We have drafted the proclamation of the hearths eleven times. The court will hear it at the next audience. Stand at Our right hand. That is all.”",
+        text: "*Frost-blue wax, the Frostveil seal, and a stiff, perfect court hand:* “We have drafted the proclamation of the hearths eleven times. The court will hear it at the next audience. Stand at Our right hand. That is all.”",
         thought: "Eleven drafts. Fewer than thirty-one. I am improving.",
       },
       {
         stage: 0,
-        text: "*A letter sealed in frost-blue wax, carried by a Snow Guard rider who will not say how hard he rode:* “Captain Ruan asked which hold will have the first fire. We told him his own. He has not stopped standing very straight.”",
+        text: "*A Snow Guard rider brings this one, and will not say how hard he rode:* “Captain Ruan asked which hold will have the first fire. We told him his own. He has not stopped standing very straight.”",
         thought: "Ruan's family lost a grandmother to the ninth snowfall when he was a boy. I read the records. He does not know I know.",
       },
       {
         stage: 1,
-        text: "*A letter sealed in frost-blue wax:* “The court has survived the word ‘I’, and two ministers have taken to using it themselves, badly. Frostveil's pines are glass to the heart, Sovereign; the holds need southern timber, the kind that burns through a night.”",
+        text: "*Folded in three, the Frostveil way, so the seal sits over the heart of the page:* “The court has survived the word ‘I’, and two ministers have taken to using it themselves, badly. Frostveil's pines are glass to the heart, Sovereign; the holds need southern timber, the kind that burns through a night.”",
         thought: "Ministers saying ‘I’. It is like watching oxen learn to dance. I enjoy it more than I should.",
       },
       {
         stage: 1,
-        text: "*A letter sealed in frost-blue wax, a single line beneath the seal:* “Glacier Quartermaster Han calculates that a hold burns four cords a winter. We have asked him to calculate again, with more.”",
+        text: "*A single line beneath the blue seal:* “Glacier Quartermaster Han calculates that a hold burns four cords a winter. We have asked him to calculate again, with more.”",
         thought: "Han counts cold the way a miser counts coins. I want him to count warmth like a fool.",
       },
       {
         stage: 2,
-        text: "*A letter sealed in frost-blue wax, smelling faintly of woodsmoke:* “Two hundred holds have fuel; the rest must wait for the array, and the array must wait for you. It needs two of matched strength, and We will not light it with anyone else.”",
+        text: "*The paper smells faintly of woodsmoke, which Frostveil paper never used to:* “Two hundred holds have fuel; the rest must wait for the array, and the array must wait for you. It needs two of matched strength, and We will not light it with anyone else.”",
         thought: "Matched strength. Not a stronger man, not a weaker one. Only him.",
       },
       {
         stage: 2,
-        text: "*A letter sealed in frost-blue wax:* “The hold elder sent Us a bundle of kindling with a note: ‘For practice.’ We are told this is a joke. We have kept the kindling.”",
+        text: "*A splinter of kindling falls out of the fold:* “The hold elder sent Us a bundle of kindling with a note: ‘For practice.’ We are told this is a joke. We have kept the kindling.”",
         thought: "My people are making jokes about their queen. For ten years they would not say my name aloud.",
       },
       {
         stage: 3,
-        text: "*A letter sealed in frost-blue wax, the paper damp at one corner:* “Water runs on the citadel walls; the ministers call it an omen, and We call it plumbing. The holds need nine hundred starsteel braziers to catch the warmth, and only your forge burns hot enough to make them.”",
+        text: "*One corner of the page is damp; something near her desk has been thawing:* “Water runs on the citadel walls; the ministers call it an omen, and We call it plumbing. The holds need nine hundred starsteel braziers to catch the warmth, and only your forge burns hot enough to make them.”",
         thought: "I wrote ‘plumbing’ in a royal letter. He will laugh. I wanted him to laugh.",
       },
       {
         stage: 3,
-        text: "*A letter sealed in frost-blue wax:* “I sleep with the window open now. Do not tell the court.”",
+        text: "*The shortest letter she has ever sent:* “I sleep with the window open now. Do not tell the court.”",
         thought: "The window open, snow drifting in, and I am not cold. I lie awake enjoying it.",
       },
       {
         stage: 4,
-        text: "*A letter sealed in frost-blue wax, in a hand less perfect than usual:* “The braziers are lit, and the holds are sending petitioners to the citadel: not to complain, Captain Ruan says. We do not know what else petitioners do. Come and find out with Us.”",
+        text: "*Her court hand, less perfect than usual:* “The braziers are lit, and the holds are sending petitioners to the citadel: not to complain, Captain Ruan says. We do not know what else petitioners do. Come and find out with Us.”",
         thought: "Petitioners who do not complain. I do not know how to receive gratitude. He does. He always has.",
       },
       {
         stage: 4,
-        text: "*A letter sealed in frost-blue wax:* “Four hundred and twelve threads of smoke on the western glacier at dawn. I counted twice.”",
+        text: "*Sent before breakfast, the ink still beaded with cold:* “Four hundred and twelve threads of smoke on the western glacier at dawn. I counted twice.”",
         thought: "Tomorrow there will be more. I have started looking forward to dawn.",
       },
       {
         stage: 5,
-        text: "*A letter sealed in frost-blue wax, a tuft of grey wool caught under the seal:* “The holds have asked that the longest night be kept as a feast every year. We have decreed it. We did not decree that We should look forward to it.”",
+        text: "*A tuft of grey hold-wool caught under the blue seal:* “The holds have asked that the longest night be kept as a feast every year. We have decreed it. We did not decree that We should look forward to it.”",
         thought: "A feast, every year. I decreed it in my coldest voice so that no one would see how much I want it.",
       },
       {
         stage: 5,
-        text: "*A letter sealed in frost-blue wax:* “The physicians report that Our meridians are those of a woman who will live a very long time. I have decided to spend it. Come soon.”",
+        text: "*The last letter of the winter, the wax pressed firm:* “The physicians report that Our meridians are those of a woman who will live a very long time. I have decided to spend it. Come soon.”",
         thought: "I used to count the decades left. Now I don't count at all. It is the strangest freedom.",
       },
     ],
@@ -1066,7 +1066,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Keep the zigzags",
             prompt: "Keep the zigzags. A town on the black glass will be raided sooner or later. Let the streets fight for you.",
             reply:
-              "*She looks at you sideways, delighted.* “You'd turn a school into a killing ground.” *She redraws a street, crooked on purpose.* “Fine. Pretty on top, murder underneath. Like you.” *She plants a kiss on your cheek as loud as a drum.*",
+              "*She looks at you sideways, delighted.* “You'd turn a school into a killing ground.” *She redraws a street, crooked on purpose.* “Fine. Pretty on top, murder underneath. Like you.” *She jabs the charcoal at your chest like a sabre point, and leaves a black thumbprint on your robe she refuses to apologise for.*",
             thought: "He keeps the zigzags. A town with teeth. My kind of town. My kind of man.",
           },
         ],
@@ -1122,8 +1122,8 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Wash the ash from her back",
             prompt: "Wade in and scrub the ash from her shoulders, where she can't reach.",
             reply:
-              "*She goes quiet, which for her is a long silence of about four breaths.* “Scars there,” *she says.* “From the baggage train. Before the first banner.” *You keep scrubbing, gently.* *She leans back into your hands.* “Nobody's washed my back since my mother.”",
-            thought: "Told him about the baggage-train scars. Didn't mean to. The river does that. So does he.",
+              "*She goes quiet, which for her is a long silence of about four breaths.* “Scars there,” *she says.* “From the baggage train. Before the first banner.” *When your hand comes near them she catches your wrist, not hard.* “Not those. Not yet. Shoulders.” *You do her shoulders.* *She leans back into your hands.* “Last person who washed my back was my mother.”",
+            thought: "Told him the scars were there. Not what they are. One day. The river makes you say things. So does he.",
           },
           {
             tone: "villain",
@@ -1227,7 +1227,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Ask why a queen bothers",
             prompt: "You're a queen. A scribe could do this for you. Why bother?",
             reply:
-              "*She puts down the brush.* “Because every name in that ledger, I couldn't write myself.” *Her voice is flat.* “Eleven, the first night. Somebody else's hand, every stroke.” *She picks the brush up again.* “I'll have scribes for letters. Not for names.”",
+              "*She puts down the brush.* “Because every name in that ledger, I couldn't write myself.” *Her voice is flat.* “Eleven, the first night. The quartermaster spelled every stroke and I copied them like a dog fetching sticks.” *She picks the brush up again.* “I'll have scribes for letters. Not for names.”",
             thought: "He asked why I bother. Fair question. Good answer. He wanted to hear me say it. Sly villain.",
           },
         ],

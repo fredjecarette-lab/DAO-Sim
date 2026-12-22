@@ -31,7 +31,8 @@ import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
 import { lingerieUnlocked } from "../data/companionIllustrations";
 import { appendLog, clampStat } from "./engine";
 import { journal } from "./bookJournal";
-import { unwrittenReady } from "./unwritten";
+import { unwrittenProgress, unwrittenReady } from "./unwritten";
+import { concordMet, partnerOf } from "./concord";
 
 export const HALL_TUNING = {
   /** Favour for holding court, × her stage. */
@@ -420,27 +421,52 @@ export function hallPortraits(state: GameState, realmId: string): HallPortrait[]
     })),
     { key: "regalia", title: hall.regalia.setName, hint: "All five pieces of her regalia", open: regaliaHeldCount(state, realmId) >= 5 },
     { key: "secret", title: "Unguarded", hint: "Every note read, everything asked", open: allNotes && allTopics },
+    ...playKeys(hall.companionId).map((key) => ({
+      key,
+      title: PLAY_TITLES[`${hall.companionId}_${key}`] ?? "At Play",
+      hint: key === "play" ? "Her first summit of the Concord" : "Her couple sealed in the Concord",
+      open: key === "play" ? concordMet(state, hall.companionId) : !!partnerOf(state, hall.companionId),
+    })),
   ];
 }
+
+/** Her playful portraits (oils, 4:3), opened by the Concord of Thrones (game/concord.ts): one for each maiden, and a
+ *  second for Leng Shuang once her couple is sealed. */
+export const playKeys = (companionId: string): string[] => (companionId === "lengshuang" ? ["play", "play2"] : ["play"]);
+const PLAY_TITLES: Record<string, string> = {
+  yunxi_play: "On the Mist Swing",
+  chilian_play: "Bored of Being Feared",
+  fengzhi_play: "Behind the Silk",
+  xuanji_play: "The Matron Unbuttoned",
+  lengshuang_play: "Under the Aurora",
+  lengshuang_play2: "The Blue Bed",
+  fengling_play: "Off Duty",
+  yemo_play: "Velvet Mischief",
+  huaqing_play: "An Empress Lounging",
+  xinglan_play: "On the Crescent",
+  chiyue_play: "The Eclipse Throne",
+};
 
 export const portraitArtId = (companionId: string, key: string) => `${companionId}_${key}`;
 
 // ---------- Her nights in her chambers (data/realmNights) ----------
 
 /** The bond each night waits for; every night also waits for your first night together (her lingerie portraits). */
-export const NIGHT_STAGE: Record<RealmNightSet, DomainStage> = { robe: "sworn", silk: "pact", couture: "wed" };
+export const NIGHT_STAGE: Record<RealmNightSet, DomainStage> = { robe: "sworn", silk: "pact", couture: "wed", mirror: "wed" };
 
 export function realmNights(realmId: string): RealmNightDef[] {
   const hall = realmHall(realmId);
   return hall ? realmNightsOf(hall.companionId) : [];
 }
 
-/** Why a night is not open yet: "first" (no night together yet), "stage" (her bond), or null. */
-export function nightBlock(state: GameState, realmId: string, n: RealmNightDef): "first" | "stage" | null {
+/** Why a night is not open yet: "first" (no night together yet), "stage" (her bond), "unwritten" (the mirror night
+ *  waits for her to be off the Script for good), or null. */
+export function nightBlock(state: GameState, realmId: string, n: RealmNightDef): "first" | "stage" | "unwritten" | null {
   const hall = realmHall(realmId);
   const her = hall && state.companions.find((c) => c.id === hall.companionId);
   if (!her || !lingerieUnlocked(her)) return "first";
-  return stageAtLeast(domainStage(state, realmId), NIGHT_STAGE[n.set]) ? null : "stage";
+  if (!stageAtLeast(domainStage(state, realmId), NIGHT_STAGE[n.set])) return "stage";
+  return n.set === "mirror" && unwrittenProgress(state, hall.companionId).step < 4 ? "unwritten" : null;
 }
 export const nightSeen = (state: GameState, realmId: string, id: string) => (courtProgress(state, realmId).nightsSeen ?? []).includes(id);
 

@@ -1,0 +1,238 @@
+/* The Concord of Thrones (ConcordHall.tsx, ConcordScene.tsx): a night court of ten thrones in gold. Transforms and
+   opacity only; the starfield, the lines and the paintings stand still. */
+
+.concord {
+  --cc-gold: #e8c069;
+  --cc-gold-deep: #b98a2e;
+  --cc-night: #0b0908;
+  background:
+    radial-gradient(70% 38% at 50% 34%, rgb(232 192 105 / 0.13), transparent 70%),
+    radial-gradient(90% 30% at 50% 100%, rgb(150 60 40 / 0.16), transparent 70%),
+    var(--cc-night);
+}
+/* A still starfield: two scatterings of tiny lights, laid once. */
+.cc-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 240 210 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgb(255 240 210 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 8%, rgb(255 230 180 / 0.8), transparent 60%),
+    radial-gradient(1px 1px at 61% 41%, rgb(255 240 210 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 77% 22%, rgb(255 240 210 / 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 71%, rgb(255 230 180 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 6% 84%, rgb(255 240 210 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 53% 92%, rgb(255 240 210 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 94% 6%, rgb(255 240 210 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 36% 33%, rgb(255 240 210 / 0.35), transparent 60%);
+  background-size: 260px 260px;
+}
+
+/* The header over the hall: a dusk behind it. */
+.cc-head {
+  background: linear-gradient(to bottom, rgb(8 7 6 / 0.9), rgb(8 7 6 / 0.6) 60%, transparent);
+}
+.cc-gold {
+  color: var(--cc-gold);
+}
+.cc-rule {
+  background: linear-gradient(90deg, transparent, var(--cc-gold) 20%, var(--cc-gold) 80%, transparent);
+  opacity: 0.55;
+}
+
+/* The hero painting, fading into the night below it. */
+.cc-hero-fade {
+  background: linear-gradient(to bottom, rgb(11 9 8 / 0.35), transparent 30%, transparent 55%, var(--cc-night));
+}
+.cc-hero-locked {
+  filter: grayscale(0.85) brightness(0.42) blur(1.5px);
+}
+
+/* The weight bar: gold on lacquer. */
+.cc-bar {
+  background: rgb(255 255 255 / 0.12);
+}
+.cc-bar > span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--cc-gold-deep), var(--cc-gold));
+  box-shadow: 0 0 8px rgb(232 192 105 / 0.6);
+}
+
+/* ---- The constellation ---- */
+.cc-ring {
+  border: 1px dashed rgb(232 192 105 / 0.28);
+  will-change: transform;
+  animation: ccTurn 140s linear infinite;
+}
+.cc-ring-b {
+  border-style: dotted;
+  border-color: rgb(232 192 105 / 0.18);
+  animation-duration: 220s;
+  animation-direction: reverse;
+}
+@keyframes ccTurn {
+  to { transform: rotate(360deg); }
+}
+.cc-heart {
+  background: radial-gradient(circle, rgb(232 192 105 / 0.35), transparent 68%);
+  animation: ccBreathe 6s ease-in-out infinite;
+}
+@keyframes ccBreathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.cc-heart-seal {
+  background: linear-gradient(150deg, #f2d48a, #b98a2e);
+  color: #1b1712;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 18px rgb(232 192 105 / 0.45);
+}
+.cc-heart-seal-dim {
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 0 0 1px rgb(232 192 105 / 0.25);
+}
+
+/* A throne on the ring: her portrait in her ink; a throne not yet sworn, a dim seal. */
+.cc-throne {
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.25s ease-out;
+}
+.cc-throne-on {
+  transform: translate(-50%, -50%) scale(1.14);
+}
+.cc-throne-off {
+  opacity: 0.4;
+}
+.cc-throne-face {
+  box-shadow: 0 0 0 2px var(--cc-ink, var(--cc-gold)), 0 0 14px -2px var(--cc-ink, var(--cc-gold)), 0 6px 14px rgb(0 0 0 / 0.6);
+}
+.cc-throne-sealed {
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  color: rgb(255 255 255 / 0.35);
+}
+.cc-throne-glyph {
+  background: var(--cc-ink, var(--cc-gold));
+  color: #1b1712;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+.cc-dot {
+  background: var(--cc-gold);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.5), 0 0 10px var(--cc-gold);
+  animation: ccPulse 2.2s ease-in-out infinite;
+}
+@keyframes ccPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.8); }
+}
+/* The lines between thrones: hit areas wider than they look. */
+.cc-tie {
+  cursor: pointer;
+}
+.cc-tie-hit {
+  stroke: transparent;
+  stroke-width: 7;
+  pointer-events: stroke;
+}
+
+/* Motes drifting up through the hall. */
+.cc-mote {
+  background: radial-gradient(circle, rgb(255 226 160 / 0.95), rgb(232 192 105 / 0) 70%);
+  will-change: transform, opacity;
+  animation: ccMote 9s linear infinite;
+}
+@keyframes ccMote {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  15% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate3d(14px, -120px, 0); }
+}
+
+/* ---- The scenes ---- */
+.cc-tile {
+  border: 1px solid rgb(232 192 105 / 0.35);
+  background: #15110d;
+  box-shadow: 0 12px 26px -14px rgb(0 0 0 / 0.8);
+}
+.cc-tile-ready {
+  border-color: var(--cc-gold);
+  box-shadow: 0 0 0 1px rgb(232 192 105 / 0.35), 0 0 22px -6px rgb(232 192 105 / 0.55), 0 12px 26px -14px rgb(0 0 0 / 0.8);
+}
+.cc-tile-locked {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 0.16);
+}
+.cc-tile-shade {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.25) 55%, transparent 80%);
+}
+.cc-chip {
+  background: rgb(0 0 0 / 0.55);
+  color: rgb(255 255 255 / 0.8);
+}
+.cc-chip-ready {
+  background: var(--cc-gold);
+  color: #1b1712;
+}
+.cc-filter {
+  border: 1px solid rgb(232 192 105 / 0.4);
+  background: rgb(232 192 105 / 0.08);
+}
+
+/* Two (or three) of them, side by side, each in her own ink: a scene without its own painting. */
+.cc-pair-half {
+  background:
+    radial-gradient(80% 60% at 50% 30%, color-mix(in srgb, var(--cc-ink, #e8c069) 40%, transparent), transparent 75%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cc-ink, #e8c069) 22%, #120e0b), #0d0a08);
+}
+.cc-pair-seam {
+  background: linear-gradient(to bottom, transparent, var(--cc-gold), transparent);
+  opacity: 0.7;
+}
+
+/* ---- The scene player ---- */
+.cc-scene-back {
+  transform: scale(1.12);
+  filter: brightness(0.32) saturate(1.1) blur(2px);
+}
+.cc-plate {
+  border: 1px solid rgb(232 192 105 / 0.55);
+  box-shadow: 0 0 0 4px rgb(11 9 8 / 0.6), 0 20px 44px -18px rgb(0 0 0 / 0.9);
+}
+.cc-seal-row > * + * {
+  margin-left: -10px;
+}
+/* A kiss or the court: a slow gold bloom, petals drifting down through it. */
+.cc-bloom {
+  background: radial-gradient(circle, rgb(255 214 140 / 0.42), rgb(232 192 105 / 0.14) 40%, transparent 68%);
+  animation: ccBloom 4.5s cubic-bezier(0.2, 0.7, 0.3, 1) 0.3s both;
+}
+@keyframes ccBloom {
+  from { opacity: 0; transform: scale(0.3); }
+  40% { opacity: 1; }
+  to { opacity: 0.7; transform: scale(1.6); }
+}
+.cc-petal {
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #ffd9e0, #e88aa0);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ccPetal 7s linear infinite;
+}
+.cc-petal-gold {
+  background: linear-gradient(135deg, #fff0c2, #d9a640);
+}
+@keyframes ccPetal {
+  0% { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  10% { opacity: 0.95; }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(-40px, 105vh, 0) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-ring, .cc-heart, .cc-dot, .cc-mote, .cc-bloom, .cc-petal {
+    animation: none !important;
+  }
+  .cc-mote, .cc-petal {
+    display: none;
+  }
+}

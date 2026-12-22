@@ -88,4 +88,31 @@ export const REALM_NIGHTS_FENGLING: RealmNightDef[] = [
     ],
     close: `*The legions sing themselves hoarse under the fortress walls and fall quiet one banner at a time. Inside the tent the candles burn down to puddles on the table, beside a sabre nobody touches all night.* *At dawn she is awake before you, lying on her side and watching you with her chin on her fist.* “Thirty-five and a day,” *she says.* “Feels fine. Go back to sleep, husband. We’ve got years.”`,
   },
+  {
+    id: "fengling_mirror",
+    set: "mirror",
+    title: "Whose Face It Is",
+    pages: [
+      `*The braziers are banked high and roaring, and the tent smells of pine resin and hot iron.* *Feng Ling kneels on the tiger pelt before her banners, all thirteen hung in a row behind her with her captains’ shields propped beneath, and she has put herself there on purpose: knees on the stripes, back straight, a fur-trimmed red robe slipping off both shoulders.* *Under it is dark red lace stitched with gold, fine gold chains slung across her ribs and hips, and stockings to the thigh. Her hair is loose, auburn in the firelight, and there is no crown in it.* “Don’t gape, villain. You’ve never seen me kneel. Nobody has.” *She lifts her chin.* “This one’s on purpose. Look.”`,
+      `*You look.* *She holds it, hands on her thighs, longer than you would have thought she could keep still.* “Heaven wrote me on my knees at Ashfall,” *she says.* “Eighteen years I made sure nobody in the Wastes saw me kneel. Not to tie a boot. Not to a dead man.” *She tips her head at the pelt beneath her.* “Turns out it’s a different thing when nobody wrote it. My pelt, my tent, my husband. I kneel when I like.” *Then her eyes flick past you to the shields, to one at the end of the row that is new: plain steel, its face polished bright as still water.* “Yan Ming made that. Wedding present, six months late. Camp women don’t own mirrors, villain. Ma never had one. Neither did I, till this.”`,
+      `*She gets up, leaves the robe on the pelt, goes to the map table and leans on it with both hands, her back to you.* *The braziers throw her shadow long across the maps: gold chains crossing her bare back, the three pale scars on her shoulder blade, dark lace low on her hips, the stockings’ lace bands at the backs of her thighs.* *The maps are new. No front lines, no arrows, no banners pinned in red. Roads, inked in her bad hand. Wells. And all along the salt road, a little bowl drawn at every day’s march, with a pile of coins on each.* “Kitchens,” *she says.* “Like the Long Kitchens. Nobody turned away. First one goes where Ma died.” *She nudges a coin into place.* “I’m paying for these. Every one. Not tribute. Mine.”`,
+      `*She doesn’t turn round.* “Got up this morning and looked in Yan Ming’s shield. First time in my life I’ve checked.” *Her fingers stop on the coins.* “Know what I never told anyone? I didn’t stop looking because soldiers don’t primp. I stopped at twelve, in a bucket at a well, because I’d got her chin. Every year it got worse. Her mouth. Her eyebrows when she was cross.” *A breath, rough.* “Today I looked and there was all of her, villain. Lines at the eyes from laughing, like she had. And I didn’t want to smash the thing. I wanted to stand there.” *She looks back at you over her shoulder, firelight on her face.* “Thread’s gone. Script’s gone. All that’s left is a face.”`,
+    ],
+    ask: `“You’ve looked at me in every light this tent’s got. So tell me straight, husband, and don’t you dare be kind: whose face is it now?”`,
+    answers: [
+      {
+        label: "“Hers and yours. She’d know you anywhere.”",
+        reply: `*Her jaw works.* “Hers and mine.” *She turns and sits on the edge of the map table, scattering a kitchen’s worth of coins, and doesn’t pick them up.* “She’d know me.” *She says it the way she reads a casualty count, to be sure she has heard it right.* “I used to think if she saw me now she’d see a sabre and a crown and twelve banners, and not find her brat anywhere under it.” *A crooked grin, wet at the edges.* “But she’d find the chin. She’d have to. It’s right there.” *She holds out a hand to you.* “Come here and look at it, then. Properly. Then we sleep, and I dream about her for once without waking up angry.”`,
+      },
+      {
+        label: "“Yours. Nobody wore it like you.”",
+        reply: `*She snorts.* “Like what? Broken nose, burnt ear, wine stains.” *But she is listening.* “Ma’s face laughed at everything. Mine glares at the frozen fish across a border stone.” *She considers it with her head on one side, a war-queen reading a map she drew herself.* “She gave me the bones. I put the scars on. That’s my half.” *She crosses the carpet to the bright shield and looks into it a long moment, chin up.* “Huh. All these years and I never once checked whose it was.” *She grins at her reflection, the real grin, all teeth.* “Mine. Took it fair. Nobody’s getting it back.” *She turns to you.* “Kiss it before it goes to my head.”`,
+      },
+      {
+        label: "Hold the shield up behind her",
+        reply: `*You lift Yan Ming’s shield from the row and come to stand behind her at the table, and hold it so that she can see herself in the steel with you at her shoulder.* *She goes very still.* *For a long while neither of you speaks. The braziers crack. Her eyes move over the face in the shield as if it were a dispatch she has to learn by heart.* “There you are,” *she says at last, quietly, and you are not sure which of you, or of the three of you, she means.* *She reaches up and lays her hand over yours on the rim.* “Don’t put it down yet. I’m not done.” *A rough laugh.* “Gods. I’m going to be one of those queens who looks at herself.”`,
+      },
+    ],
+    close: `*In the end the shield goes back in the row, propped where she can see it from the pelt, and the red robe stays where she dropped it.* *The braziers burn down to embers; the coins lie scattered over the salt road, and nobody minds them.* *Towards dawn she wakes, props herself on one elbow and looks across at the bright steel for a long moment.* *Then she lies back down against you, grinning at nothing, and lets the drummers wake the camp without her.*`,
+  },
 ];

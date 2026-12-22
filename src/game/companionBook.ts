@@ -19,6 +19,7 @@ import { SOVEREIGN_VOWS } from "../data/household/court";
 import { courtProgress, getDomainCourtByCompanion } from "../data/domains";
 import { realmHallOf } from "../data/realmHalls";
 import { realmNightsOf } from "../data/realmNights";
+import { concordScene } from "./concord";
 import { BOOK_PLATES, bookPlateId } from "../data/bookArt";
 import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR, type BookDesign } from "../data/companionBooks";
 import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
@@ -46,6 +47,8 @@ export interface BookChapter {
   art?: string;
   /** A 16:9 painting (bond scenes, tales, shared nights); else 4:5. */
   wide?: boolean;
+  /** A painting of another shape, shown whole: the Concord's 4:3 scenes, its 3:4 court portraits. */
+  shape?: "4:3" | "3:4";
   /** How the chapter is set: a rift or its mending, her scenes with the court, a day together. */
   variant?: "rift" | "mend" | "court" | "together" | "gathering";
   /** Others in the chapter (their small portraits by the title). */
@@ -676,6 +679,16 @@ function leadIns(he: boolean): Record<string, string[]> {
 }
 const pickLead = (xs: string[], n: number) => xs[Math.abs(Math.floor(n)) % xs.length];
 
+/** A Concord scene's small caps in her book. */
+const CONCORD_LABEL: Record<string, string> = {
+  duo: "The Concord · a tie",
+  bath: "The Concord · the spirit bath",
+  couple: "The Concord · two thrones",
+  kiss: "The Concord · a couple sealed",
+  trio: "The Concord · three thrones",
+  court: "The Concord · the whole court",
+};
+
 interface JournalHelpers {
   tie: (other: string) => BookBlock[];
   lineBlocks: (lines: JournalLine[] | undefined) => BookBlock[];
@@ -868,6 +881,25 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
           ...(front && back ? [{ type: "plate" as const, plate: { key: `${rkey}_plate`, url: back, caption: n.title } }] : []),
         ]);
       }
+    } else if (e.k === "concord") {
+      // A summit of the Concord of Thrones (game/concord.ts): told from its own words, under its painting, in each
+      // member's book.
+      const s = concordScene(e.id);
+      if (!s || !s.members.includes(id)) continue;
+      const ckey = `j:concord:${e.id}`;
+      const a = e.answer != null ? s.answers[e.answer] : undefined;
+      const art = artFor("concord", e.id);
+      const others = s.members.filter((m) => m !== id);
+      push(ckey, e.at, () => ({
+        ...chapterOf(ckey, CONCORD_LABEL[s.id.startsWith("kiss_") ? "kiss" : s.kind], s.title, [
+          ...s.pages.map((x) => ({ kind: "prose" as const, text: x })),
+          ...(a ? [{ kind: "prose" as const, text: s.ask }, { kind: "you" as const, text: a.label }, { kind: "prose" as const, text: a.reply }] : []),
+          { kind: "prose", text: s.close },
+        ], art, false),
+        shape: art ? (e.id.startsWith("huddle") ? "3:4" : "4:3") : undefined,
+        variant: "court",
+        with: others,
+      }));
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
       const opener = flavour?.gatherings[e.occasion as keyof typeof flavour.gatherings];

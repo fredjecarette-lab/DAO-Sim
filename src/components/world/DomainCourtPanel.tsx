@@ -46,6 +46,8 @@ export interface DomainActions {
   handleAskTopic: (realmId: string, topicId: string) => void;
   handleTakeStroll: (realmId: string) => void;
   handleSpendNight: (realmId: string, nightId: string, answer?: number) => void;
+  /** The Concord of Thrones: hold a summit (its answer, the first time) or read it again. */
+  handleHoldSummit: (sceneId: string, answer?: number) => void;
   handleClaimRegalia: (realmId: string, slot: import("../../data/realmHalls/types").RegaliaSlot) => void;
   handleHoldCourt: (realmId: string) => void;
   handleClaimCourt: (realmId: string) => void;

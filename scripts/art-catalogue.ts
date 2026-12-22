@@ -6,6 +6,8 @@
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
 import { TRAIL_TREASURES } from "../src/data/trails/riddles";
+import { CONCORD_SCENES } from "../src/data/concord";
+import { playKeys } from "../src/game/realmHall";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
 import { TROPHIES } from "../src/data/collection";
@@ -140,8 +142,10 @@ export function buildCatalogue(): Record<string, string[]> {
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.
-    realmnights: REALM_HALLS.flatMap((h) => ["robe", "silk", "couture"].flatMap((n) => ["front", "back"].map((v) => `${h.companionId}_${n}_${v}`))),
-    realmportraits: REALM_HALLS.flatMap((h) => [...h.places.map((p) => p.id), "regalia", "secret"].map((k) => `${h.companionId}_${k}`)),
+    realmnights: REALM_HALLS.flatMap((h) => ["robe", "silk", "couture", "mirror"].flatMap((n) => ["front", "back"].map((v) => `${h.companionId}_${n}_${v}`))),
+    realmportraits: REALM_HALLS.flatMap((h) => [...h.places.map((p) => p.id), "regalia", "secret", ...playKeys(h.companionId)].map((k) => `${h.companionId}_${k}`)),
+    // The Concord of Thrones (data/concord; game/concord.ts): its painted scenes, 4:3 (the court 16:9 and 3:4).
+    concord: CONCORD_SCENES.filter((s) => !s.id.startsWith("couple_")).map((s) => s.id),
     refine: ["anvil", "temper", "reforge", "raise", "fuse", "pass", "smelt", "breakdown"],
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.

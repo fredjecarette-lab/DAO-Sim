@@ -17,6 +17,8 @@ export interface ReignAnnals {
   realm: Record<string, string>;
   /** A companion's fate thread turned violet (game/unwritten.ts): variants, 1-2 sentences with {who}. */
   unwritten?: string[];
+  /** The Concord of Thrones (game/concord.ts): a couple sealed (`kiss_<a>_<b>`) or the whole court met, by scene id. */
+  concord?: Record<string, string>;
 }
 
 import { ANNALS_RULINGS } from "./annalsRulings";

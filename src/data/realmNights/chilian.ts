@@ -88,4 +88,33 @@ export const REALM_NIGHTS_CHILIAN: RealmNightDef[] = [
     ],
     close: `*She rises from the cushions and comes to you in a soft clink of gold, and takes your face in both hands, and does not look away, and neither do you.* “Draw,” *she murmurs against your mouth.* “For tonight.” *The lanterns burn down until only the spring glows.* *At dawn she is still in your arms, her feet warm and tangled with yours. Her slippers, which you fetched up from the third step of the long stair before you slept, stand side by side at the bedside, facing in.*`,
   },
+
+  /* ---------------------------------------------------------------- mirror: the last thing she would not do */
+  {
+    id: "chilian_mirror",
+    set: "mirror",
+    title: "Her Mother’s Red",
+    pages: [
+      `*The old banquet hall at the top of the palace has stood shut for a century. Tonight it is open.* *Tall pointed windows run the length of it, and through every one the lava channels on the floor of the Gorge glow up red, so that the whole hall seems to stand on embers. A chandelier of black iron burns overhead, and candles crowd every ledge.* *Chi Lian kneels on a drift of crimson cushions in the middle of the floor. Kneels: the Demoness who never stands when she can sit.* *Red lace and fine gold chains, dark stockings, a sheer red robe slipping from both shoulders, and on her piled hair a crown of flame-lotus petals from the throne-spring, each one burning without burning.* “No game tonight, boy. I’m not kneeling first to win anything.” *Her smile is slow.* “I simply wanted to. Come and see how it looks.”`,
+      `*The petals of her crown flicker as she breathes; they last a single night, and then they fall to ash.* “Do you know what I did this month, darling? Nothing I had to.” *She counts it off on red-nailed fingers.* “I drank from the cup on the rim when I was thirsty, like a person. I slept the night through and found my slippers where I left them. I looked up at the scar over supper and said it wanted a cloud.” *Her voice is lazy, and for once it is all the way true.* “Three hundred years I built a woman out of things she wouldn’t do. Wouldn’t chase, wouldn’t stand, wouldn’t look. Now Heaven’s leash is ash, and I keep reaching for those refusals and finding nothing there.” *She holds out her hand.* “There’s one left. It’s downstairs. Carry the lamp.”`,
+      `*Below the palace, in the grotto where her spring steams among drifting lotus petals and incense threads up from a bronze burner on the rock, a mirror stands against the wall: tall, black-glassed, framed in gold worked with lotuses.* *It has stood with its face to the stone for three hundred years.* “Mother’s,” *Chi Lian says.* “From the Nightingale’s Pavilion. She painted her mouth in it every night before she sang to the scar. I had it turned round the night I nailed the doors shut.” *She sets both hands to the frame and turns it herself, and stands before it with her back to you: red straps and gold chains down her spine, the lace at her hips, the dark stockings, the burning crown. In the black glass her face looks back at you over her own shoulder.*`,
+      `“There.” *Her voice stays lazy, which is how you know.* “The Chi face. Every century I look more like her. That’s why there isn’t a mirror in my rooms, boy; I do my paint by the steam, where it’s kind and blurred.” *She studies herself the way she studies a rim sect’s envoy.* “Her mouth. Grandmother’s eyes, they tell me.” *Then, slowly:* “But that one isn’t looking at the door. Look at her. Wet hair, a ridiculous crown, and a man behind her she isn’t waiting for, because he’s already there.” *She takes a little lacquer pot from the ledge and opens it. Inside is red, freshly ground.* “Mother’s red. I had the old cake ground last week. I’ve worn red on every inch of me for three hundred years, darling. Never on my mouth. That was hers.”`,
+    ],
+    ask: "“So here it is, the last thing I’m afraid of, and it’s a pot of paint. Do I wear her red, boy, or keep my mouth my own?”",
+    answers: [
+      {
+        label: "Paint her mouth yourself, slowly",
+        reply: `*She holds perfectly still while you do it, which she has never done for anyone, and watches in the black glass rather than at you.* *The brush is fine; her mouth is not quite steady under it.* *When you lift it away she leans close to the mirror and looks for a long time.* “Huh.” *Her voice is rough.* “It’s a colour. That’s all it is. She doesn’t own it, any more than she owned the sky.” *She turns and kisses you, quick and hard, and leaves half of it on you.* “There. Now it’s ours. If anyone at court asks why the Sovereign is wearing Chi red, boy, you tell them you lost a game.”`,
+      },
+      {
+        label: "“Leave it bare. I’ll redden it.”",
+        reply: `*Her laugh starts low and comes out wicked.* “Oh, that’s cheating.” *She sets the pot down without closing it and turns from the mirror into your arms.* “You think I’m that easy? A line like that, in my own grotto, with my mother’s glass watching?” *You kiss her. It takes some time.* *When she draws back her mouth is red, and none of it came from the pot.* *She glances at the mirror and goes still, then smiles at the woman in it, slow and fierce.* “Look at that, Mother. My own colour. I didn’t even have to grind it.” *She pulls you down to the cushions by the spring.* “Again. I want to be sure it holds.”`,
+      },
+      {
+        label: "Hand her the brush, and wait",
+        reply: `*She looks at the brush in her hand as if it were a sword someone had offered her hilt first.* “My choice.” *Of course it is. It always is, with you.* *She paints her mouth herself, a little crooked, leaning into the glass, and then she does something you have never heard her do: she hums.* *It is the song from the Pavilion, the one her mother sang to the scar, and she sings the second verse aloud, quite badly.* *She stops, and laughs at herself, red-mouthed and delighted.* “I sing worse than she did. Isn’t that wonderful? Something of mine she can’t have.” *She sets the brush down.* “Come here and tell me it suits me. Lie, if you must.”`,
+      },
+    ],
+    close: `*The incense burns down. The petals drift on the spring, and the steam closes over the two of you like a curtain she does not trouble to draw.* *Some time before dawn her crown burns out and leaves a ring of red ash on the cushions.* *In the morning the mirror still faces the room. There is a smudge of red on its gold frame, the shape of a hand that steadied itself there, and no maid in the Gorge will ever be allowed to wipe it off.*`,
+  },
 ];

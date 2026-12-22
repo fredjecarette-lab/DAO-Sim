@@ -1,4 +1,6 @@
 import { DEED_WORDS, FEATURE_INFO, STORY_VERSION, featureOpen, featureScene, hallOpen, migrateStoryPlace, placeOpensWith, tabOpen, type StoryFeature } from "../src/game/storyUnlocks";
+import { CONCORD_COUPLES, CONCORD_SCENES } from "../src/data/concord";
+import { CONCORD_ORDER, CONCORD_TUNING, concordBlock, concordEffects, concordMet, concordOpen, concordScene, concordSeen, concordWeight, couplesSealed, holdSummit, partnerOf } from "../src/game/concord";
 import { BEAT_ORDER_V2, LEGACY_BEAT_ORDER } from "../src/data/story/legacyBeatOrder";
 import { applyWarSpoils, campaignStones, rollWarSpoils } from "../src/game/campaignSpoils";
 import { HEAVENS_FAVOUR_HEAL, heavensFavour, withInvaderTaunt, wornGearAvgTier } from "../src/game/invaderVoice";
@@ -4899,7 +4901,7 @@ test("realm halls: every realm maiden has a hall with five places, eight topics,
 test("realm nights: three per realm maiden, each painted, opening with the bond after the first night", () => {
   for (const h of REALM_HALLS) {
     const nights = realmNights(h.realmId);
-    assert.deepEqual(nights.map((n) => n.set), ["robe", "silk", "couture"], h.companionId);
+    assert.deepEqual(nights.map((n) => n.set), ["robe", "silk", "couture", "mirror"], h.companionId);
     for (const n of nights) {
       assert.equal(n.id, `${h.companionId}_${n.set}`);
       assert.equal(n.pages.length, 4, n.id);
@@ -5012,7 +5014,7 @@ test("realm halls: favour from notes, topics and strolls; regalia bought, ascend
   assert.equal(s.domainCourts![realmId].favour, 18);
   assert.equal(takeStroll(s, realmId, 2_000), null, "she walks again later");
   // Her portraits: the walked place's is found; regalia and the secret wait.
-  assert.equal(hallPortraits(s, realmId).length, 7);
+  assert.equal(hallPortraits(s, realmId).length, 8, "five places, regalia, secret, at play");
   assert.deepEqual(hallPortraits(s, realmId).filter((x) => x.open).map((x) => x.key), [h.strolls.find((x) => x.id === s.domainCourts![realmId].strollsTaken![0])!.placeId]);
   // Regalia: the crown is open at once; the weapon waits for the pact.
   s = { ...s, domainCourts: { ...s.domainCourts, [realmId]: { ...s.domainCourts![realmId], favour: 5_000 } } };
@@ -5308,4 +5310,113 @@ test("under your shadow: a threat is settled by real strength, won deeds reach t
   assert.equal(left.shadow!.threat, null);
   assert.equal(leaveThreat(st), st, "nothing to leave");
   assert.ok(SHADOW_TUNING.fleeGap > 0);
+});
+
+test("the Concord of Thrones: every scene written and painted, opened by bonds and earlier scenes, paid in favour", () => {
+  // Written: unique ids, the right members, three answers in three tones, short labels; every couple's three steps.
+  const ids = CONCORD_SCENES.map((x) => x.id);
+  assert.equal(new Set(ids).size, ids.length, "scene ids unique");
+  assert.equal(CONCORD_SCENES.length, 38);
+  for (const x of CONCORD_SCENES) {
+    const n = { duo: 2, bath: 2, couple: 2, trio: 3, court: 10 }[x.kind];
+    assert.equal(x.members.length, n, `${x.id} members`);
+    if (x.kind !== "court") assert.equal(x.id.replace(/_\d$/, "").split("_").slice(1).join("_"), x.members.join("_"), `${x.id} names its members`);
+    for (const m of x.members) assert.ok(CONCORD_ORDER.includes(m as (typeof CONCORD_ORDER)[number]), `${x.id}: ${m} is a realm maiden`);
+    assert.ok(x.pages.length >= 3 && x.pages.length <= 4, `${x.id} pages`);
+    assert.ok(x.title && x.place && x.ask && x.close, x.id);
+    assert.deepEqual([...x.answers.map((a) => a.tone)].sort(), ["demon", "neutral", "righteous"], `${x.id} tones`);
+    for (const a of x.answers) {
+      assert.ok(a.reply.length > 100, `${x.id} reply`);
+      assert.ok(a.label.split(/\s+/).length <= 7, `${x.id}: label too long: ${a.label}`);
+      if (a.warms) assert.ok(x.members.includes(a.warms), `${x.id}: warms a member`);
+    }
+    if (!x.id.startsWith("couple_")) assert.ok(existsSync(`src/art/gemini/concord/${x.id}.webp`), `${x.id} painted`);
+  }
+  for (const [a, b] of CONCORD_COUPLES) for (const id of [`couple_${a}_${b}_1`, `couple_${a}_${b}_2`, `kiss_${a}_${b}`]) assert.ok(ids.includes(id), id);
+  for (const id of CONCORD_ORDER) {
+    assert.ok(existsSync(`src/art/gemini/realmportraits/${id}_play.webp`), `${id} at play`);
+    for (const v of ["front", "back"]) assert.ok(existsSync(`src/art/gemini/realmnights/${id}_mirror_${v}.webp`), `${id} mirror ${v}`);
+  }
+
+  // Bonds: sworn opens the hall and the ties; the pact the baths, trios and courting; the court asks all ten.
+  const base = fresh();
+  const realms = REALM_HALLS.filter((h) => CONCORD_ORDER.includes(h.companionId as (typeof CONCORD_ORDER)[number]));
+  const setStage = (st: GameState, who: string[], stage: "sworn" | "pact" | "wed"): GameState => {
+    const hs = realms.filter((h) => who.includes(h.companionId));
+    return {
+      ...st,
+      realmStatus: { ...st.realmStatus, ...Object.fromEntries(hs.map((h) => [h.realmId, "allied"])) },
+      maidenQuests: { ...(st.maidenQuests ?? {}), ...Object.fromEntries(hs.map((h) => [h.companionId, 99])) },
+      domainCourts: {
+        ...(st.domainCourts ?? {}),
+        ...Object.fromEntries(hs.map((h) => [h.realmId, { visits: 0, lastVisitAt: 0, newsRead: [], resolvedPetitions: [], favour: 500, pact: stage !== "sworn", wed: stage === "wed" }])),
+      },
+    };
+  };
+  assert.equal(concordOpen(base), false);
+  let s = setStage(base, ["yunxi", "chilian"], "sworn");
+  assert.equal(concordOpen(s), true);
+  const duo = concordScene("duo_yunxi_chilian")!;
+  const bath = concordScene("bath_yunxi_lengshuang")!;
+  assert.equal(concordBlock(s, duo, 0), null);
+  assert.equal(concordBlock(s, bath, 0)?.k, "stage");
+  const t0 = 1_000_000_000;
+  const her0 = s.companions.find((c) => c.id === "chilian")!;
+  const warmIdx = duo.answers.findIndex((a) => a.warms === "chilian");
+  s = holdSummit(s, duo.id, Math.max(0, warmIdx), t0)!;
+  assert.ok(concordSeen(s, duo.id));
+  assert.equal(s.domainCourts![realms.find((h) => h.companionId === "yunxi")!.realmId].favour, 500 - CONCORD_TUNING.favour.duo, "favour paid");
+  assert.ok(s.companions.find((c) => c.id === "chilian")!.affection > her0.affection, "warmed");
+  assert.equal(holdSummit(s, duo.id, undefined, t0 + 1), s, "again: only the memory");
+  assert.ok(concordMet(s, "chilian") && hallPortraits(s, realms.find((h) => h.companionId === "chilian")!.realmId).some((p) => p.key === "play" && p.open), "her portrait at play");
+  // The court rests after a summit.
+  s = setStage(s, ["yunxi", "yemo"], "pact");
+  const spark = concordScene("couple_yunxi_yemo_1")!;
+  assert.equal(concordBlock(s, spark, t0 + 1000)?.k, "rest");
+  assert.equal(concordBlock(s, spark, t0 + CONCORD_TUNING.restMs), null);
+  // A couple's steps in order, then the kiss: a sealed couple, an annal, a bonus.
+  assert.equal(concordBlock(s, concordScene("kiss_yunxi_yemo")!, 0)?.k, "after");
+  s = syncReign(s, t0);
+  let t = t0;
+  for (const id of ["couple_yunxi_yemo_1", "couple_yunxi_yemo_2", "kiss_yunxi_yemo"]) {
+    t += CONCORD_TUNING.restMs;
+    const next = holdSummit(s, id, 0, t);
+    assert.ok(next, `${id} held`);
+    s = next!;
+  }
+  assert.deepEqual(couplesSealed(s), [["yunxi", "yemo"]]);
+  assert.equal(partnerOf(s, "yemo"), "yunxi");
+  assert.ok((concordEffects(s)?.qiMult ?? 0) > 0);
+  assert.equal(concordWeight(s), 1 + 1 + 1 + 2);
+  s = syncReign(s, t + 1);
+  assert.ok(annalEntries(s).some((e) => e.key === "concord:kiss_yunxi_yemo" && e.text.length > 20), "in the Chronicle");
+  // Too little favour: no summit.
+  const poor = { ...s, domainCourts: Object.fromEntries(Object.entries(s.domainCourts!).map(([k, v]) => [k, { ...v, favour: 0 }])) };
+  assert.equal(concordBlock(poor, concordScene("bath_yunxi_lengshuang")!, t + CONCORD_TUNING.restMs)?.k, "stage");
+  assert.equal(concordBlock(poor, concordScene("duo_lengshuang_yemo")!, t + CONCORD_TUNING.restMs)?.k, "stage");
+  const both = setStage(poor, ["lengshuang"], "sworn");
+  const noFavour = { ...both, domainCourts: { ...both.domainCourts!, [realms.find((h) => h.companionId === "lengshuang")!.realmId]: { ...both.domainCourts![realms.find((h) => h.companionId === "lengshuang")!.realmId], favour: 0 } } };
+  assert.equal(concordBlock(noFavour, concordScene("duo_lengshuang_yemo")!, t + CONCORD_TUNING.restMs)?.k, "favour");
+  // The court: the banquet waits for all ten sworn and five ties; the last scene for all ten wed.
+  const all = setStage(s, [...CONCORD_ORDER], "pact");
+  assert.equal(concordBlock(all, concordScene("banquet")!, t + CONCORD_TUNING.restMs)?.k, "ties");
+  assert.equal(concordBlock(all, concordScene("huddle_2")!, t + CONCORD_TUNING.restMs)?.k, "stage");
+});
+
+test("the mirror night waits for her wedding and for her to be Unwritten", () => {
+  const h = REALM_HALLS.find((x) => x.realmId === "azure_mist_valley")!;
+  const realmId = h.realmId;
+  const base = fresh();
+  const mirror = realmNights(realmId).find((n) => n.set === "mirror")!;
+  assert.ok(mirror && mirror.id === `${h.companionId}_mirror`);
+  let s: GameState = {
+    ...base,
+    realmStatus: { ...base.realmStatus, [realmId]: "allied" },
+    maidenQuests: { ...(base.maidenQuests ?? {}), [h.companionId]: 99 },
+    domainCourts: { [realmId]: { visits: 0, lastVisitAt: 0, pact: true, wed: true, newsRead: [], resolvedPetitions: [] } },
+    companions: base.companions.map((c) => (c.id === h.companionId ? { ...c, completedMilestones: ["a", "b", "c", "d"] } : c)),
+  };
+  assert.equal(nightBlock(s, realmId, mirror), "unwritten");
+  s = { ...s, unwritten: { [h.companionId]: { step: 4 } } };
+  assert.equal(nightBlock(s, realmId, mirror), null);
 });

@@ -87,4 +87,32 @@ const couture: RealmNightDef = {
   close: `*The ruby comes undone at last, and the lace collar after it, and the orchid falls from her hair onto the petals on the floor.* *The candles in their brass cups lean and drip and go out one by one, until only the lamps of the city glow through the lattice.* *At dawn she is asleep across your chest with her hair loose over both of you, a thing no one in the Abyss has seen in twelve centuries, and her fingers laced loosely through yours.*`,
 };
 
-export const REALM_NIGHTS_YEMO: RealmNightDef[] = [robe, silk, couture];
+const mirror: RealmNightDef = {
+  id: "yemo_mirror",
+  set: "mirror",
+  title: "The First Sweet Thing",
+  pages: [
+    `*Her chambers have changed.* *The twelve gilded cages that hung empty over the throne in the Hall of Gifts for twelve hundred years hang here now, from the beams, among violet chandeliers, and every one has had its door taken off and been filled with books.* *Ye Mo lies along a black velvet couch beneath them, among crimson cushions, in violet and black lace worked with gold, stockings to the thigh, and a sheer violet robe she has not troubled to close.* *Red flowers and gold pins stand in her black hair; the crown waits by the door.* *She has one leg drawn up and a novel face down on her stomach.* “Don’t stare at the cages, villain. Stare at me. I spent an hour on this. The cages took an afternoon.”`,
+    `*You stare at her, as instructed, and she lets you, slow and pleased, one gilded nail tracing the gold on her lace.* *Then she says, idly, as if remarking on the weather in a place that has none:* “The little black cup has not been filled for forty nights.” *She watches that land.* “This evening I went down to the Bone Bazaar, to Pang’s old stall under the fourth rib, and bought a stick of hawthorn with a coin worth the cart, as I do every year.” *She lifts the book and closes it on one finger.* “I left him the first bite. He always got the first bite. And then I ate the second.” *Her voice does not change at all.* “It was sweet, villain. Broker Wu saw my face and had to sit down.”`,
+    `*She rises and crosses to the tall mirror of black glass in its gilded frame, between the violet candles and the pots of orchids, and stands before it with her back to you; the robe slides from her shoulders to the floor.* *Purple smoke curls from the burner at her feet. In the glass she can see you behind her, and you can see her face: above a long pale back crossed with violet lace and thin gold, the red flowers trembling in her hair.* “The whole floor of my hall is a mirror, and I have never once looked down,” *she says.* “Twelve centuries of courtiers walking on their own faces, and I watched them instead. It is safer to look at people than at oneself.” *She lifts a hand and touches her own mouth in the glass.* “This mouth tasted sugar today. I wanted to see what that looks like.”`,
+    `*She studies the woman in the black glass with the attention she gives a board thirty moves deep.* “I thought that if I ever took off everything that kept me safe, there would be nothing underneath. A label on a cage, perhaps.” *A low, astonished laugh.* “Instead there is a woman who reads bad novels in birdcages and likes hawthorn. Who knew.” *The smoke drifts past her shoulder.* “I told the ghost to keep my lantern, that I no longer intended to need it. Now a sweet could kill me, or a fall on the stair, or a winter cough. I am as easy to lose as any girl in the bazaar.” *She meets your eyes in the mirror and does not look away.* “It is the most frightening thing I have ever done, villain. I did it for a stick of fruit, and for you, and I am not sure in which order.”`,
+  ],
+  ask: `“Twelve hundred years nothing could reach me, and now anything can. Look at her in the glass and tell me, villain: is she braver than the woman who drank the cup, or only softer?”`,
+  answers: [
+    {
+      label: "“Braver. Safe was never brave.”",
+      reply: `*She is quiet a moment, watching your face in the glass instead of her own.* “Safe was never brave.” *She turns it like a ring.* “No. I was safe the way a locked box is safe. Nothing got out, either.” *She turns from the mirror at last and comes to you, barefoot through the smoke.* “The girl in the cage was brave. She kept a useless violet cap alive in her sleeve through every coup.” *Her fingers find your collar.* “I shut her in a box for twelve centuries to keep her alive, and she very nearly suffocated.” *A slow, wicked, entirely unguarded smile.* “Well. She is out now, and she has opinions about sugar. Kiss me while I still taste of it.”`,
+    },
+    {
+      label: "Offer her a candied hawthorn",
+      reply: `*Her eyes find it in the mirror before she turns.* “You brought one.” *You bought it under the fourth rib on your way up, you tell her, from the same stall, at a fair price.* “A fair price.” *She looks scandalised.* “Wu will never recover.” *She does not take it from your hand. She bends and bites it there, slowly, red mouth and red fruit, and closes her eyes.* *For a long moment the Empress of the Velvet Abyss simply tastes something.* “Sweet,” *she says, as if reporting a coup.* “Twice in one day. I shall grow fat and careless and be assassinated with jam.” *She opens her eyes, very bright.* “Braver, softer, I don’t care. Give me the rest.”`,
+    },
+    {
+      label: "“Softer. Nobody alive would dare say so.”",
+      reply: `*She laughs aloud, the real one, head back, the red flowers shaking in her hair.* “Nobody alive.” *She turns from the glass to look at you, delighted.* “Except you, apparently, in my own bedchamber, with my headsman two floors down.” *She comes and stands over you, lace and gold and candlelight, and considers you as she would an earring Mei Ying has stolen.* “Softer.” *She tries the word like a new wine.* “Yes. I have been hard so long I had forgotten it was a choice.” *She sinks into your lap.* “Very well. Soft, in this room, for you. In the hall I shall go on being terrifying, and if you ever tell Mei Ying, I shall poison you with something delicious.”`,
+    },
+  ],
+  close: `*The violet candles burn down in their cups, and the smoke before the black glass thins to a single thread.* *Somewhere past midnight she reaches up and takes the gold pins from her own hair, one by one, and lets them fall wherever they like, and does not look to see where.* *At dawn Shu Yao’s blue lantern is still burning outside the door, and the Empress is asleep across your chest, a faint taste of hawthorn still on her mouth.*`,
+};
+
+export const REALM_NIGHTS_YEMO: RealmNightDef[] = [robe, silk, couture, mirror];

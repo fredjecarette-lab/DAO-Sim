@@ -129,6 +129,26 @@ export const ANNALS_REST: Omit<ReignAnnals, "ruling"> = {
       "The seal 星 went to {who} as Court Astrologer, to read the sky over Cloudpeak and warn the throne before the heavens moved against it.",
   },
 
+  concord: {
+    kiss_yunxi_yemo:
+      "The guardian of the Azure Mist and the Empress of the Velvet Abyss were joined in your presence, mist and dark together, and neither realm has had a quiet night of gossip since.",
+    kiss_chilian_lengshuang:
+      "Demoness Chi Lian and Queen Leng Shuang, written as fire and ice to melt and freeze each other forever, chose each other instead, in your arms and in the open. The Frostveil thawed a finger's width that winter.",
+    kiss_fengzhi_fengling:
+      "The Princess of the Jade Capital and the War-Queen of the Twelve Banners sealed a pact no treaty clerk drafted: each other, and you between them. The merchants called it the best bargain of the age.",
+    kiss_xuanji_huaqing:
+      "Matron Xuan Ji and Empress Hua Qing of the Upper Heavens were joined before your throne, the healer of the bamboo and the empress of the clouds, and the Immortal Citadel sent down blossom instead of decrees.",
+    kiss_xinglan_chiyue:
+      "Heaven's own Daughter of Destiny and the Matriarch who tore its sky became lovers in your court, the pairing the Script feared most. The stars over Starfall were seen, that night, to rearrange themselves.",
+    banquet:
+      "For the first time in the history of the realms, ten sovereigns sat at one table at your invitation, and none of them brought poison. The banquet ran until dawn.",
+    throne:
+      "Before your empty throne the ten realm sovereigns swore the Concord: not fealty, not alliance, but a family the Script had never written. The histories call it the Oath of Ten Thrones.",
+    huddle:
+      "A court painter was summoned to Cloudpeak to paint the ten sovereigns together, and was found the next morning weeping over the finished canvas, which he said had painted itself.",
+    huddle_2:
+      "The last page of the Script's story for the ten sovereigns was never written, because they wrote it themselves: wed, unwritten, and home, all ten of them, at your side.",
+  },
   unwritten: [
     "In those days {who} walked out of the part Heaven had written and did not look back. Where your Fate Sight had always seen the Script's colour, it saw violet: a thread no author held.",
     "The Script lost {who} quietly, with no thunder and no envoy. One morning the thread that had tied {who} to its story was simply violet, and the choice to stand beside you had been made in the open.",

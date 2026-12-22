@@ -22,6 +22,8 @@ import { ventureDuelSpoils } from "../game/ventureDuel";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
 import { SovereignCards } from "./world/SovereignCards";
+import { ConcordCard, ConcordHall } from "./concord/ConcordHall";
+import { concordOpen } from "../game/concord";
 import { CampaignPrepCard } from "./CampaignRunnerPanel";
 import { CampaignScene } from "./world/CampaignScene";
 import { domainArt, FRONTIER_ART } from "./world/art";
@@ -241,6 +243,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
   /** The realm whose campaign scene you stepped out of (✕); it waits on the Campaigns tab. */
   const [steppedOut, setSteppedOut] = useState<string | null>(null);
+  // The Concord of Thrones' hall (Realms tab), over everything while open.
+  const [concordHall, setConcordHall] = useState(false);
   const prevSubViewRef = useRef(subView);
 
   useLayoutEffect(() => {
@@ -483,6 +487,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
             {subView === "raids" && !showCombat && (
               <>
+                {section === "realms" && concordOpen(gameState) && <ConcordCard game={gameState} now={now} onOpen={() => setConcordHall(true)} />}
                 <ScrollHeader title="Sovereigns" meta={`${wonRealms}/${REALM_TARGETS.length}`} className="mb-0" />
                 {shownRealms.length === 0 && lockedRealms[0] && (
                   // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
@@ -730,6 +735,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           onHallClosed={onCloseRealmHall}
           onHerPage={onHerPage}
         />
+      )}
+
+      {section === "realms" && concordHall && domainActions && (
+        <ConcordHall game={gameState} now={now} onHold={domainActions.handleHoldSummit} onClose={() => setConcordHall(false)} />
       )}
 
       <CampaignPrepCard

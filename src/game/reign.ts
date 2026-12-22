@@ -36,6 +36,7 @@ export function reignKeys(state: GameState): string[] {
   for (const [office, id] of Object.entries(state.throne?.offices ?? {})) if (id) keys.push(`office:${office}:${id}`);
   for (const [id, p] of Object.entries(state.unwritten ?? {})) if (p.step >= 4) keys.push(`unwritten:${id}`);
   for (const r of shadowDeeds(state)) keys.push(`shadow:${r.at}`);
+  for (const id of state.concord?.seen ?? []) if (ANNALS.concord?.[id]) keys.push(`concord:${id}`);
   return keys;
 }
 
@@ -65,6 +66,7 @@ export function reignSignature(state: GameState): string {
     Object.entries(state.throne?.offices ?? {}).map(([o, id]) => `${o}=${id}`).join(","),
     Object.values(state.unwritten ?? {}).filter((p) => p.step >= 4).length,
     shadowDeeds(state).length,
+    (state.concord?.seen ?? []).length,
   ].join("|");
 }
 
@@ -77,7 +79,7 @@ export interface AnnalEntry {
   text: string;
 }
 
-const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命", shadow: "護" };
+const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命", shadow: "護", concord: "和" };
 
 /** The annals' words for one recorded event ({who} named), or undefined when none are written. */
 export function annalText(key: string, state: GameState): string | undefined {
@@ -93,6 +95,8 @@ export function annalText(key: string, state: GameState): string | undefined {
   else if (kind === "unwritten") {
     const xs = ANNALS.unwritten ?? [];
     t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(a)) : undefined;
+  } else if (kind === "concord") {
+    t = ANNALS.concord?.[a];
   } else if (kind === "shadow") {
     const r = shadowDeeds(state).find((x) => String(x.at) === a);
     const k = r && shadowKind(r.kind);

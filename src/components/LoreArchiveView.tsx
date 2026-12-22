@@ -280,6 +280,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const artWalkEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "The Spirit Walk"), [filteredEntries]);
   const artRealmEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Her Realm"), [filteredEntries]);
   const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
+  const artConcordEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "The Concord"), [filteredEntries]);
   const artItemEntries = useMemo(
     () =>
       filteredEntries.filter((e) => e.subCategory === "Items, Alchemy & Relics"),
@@ -458,6 +459,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             {gallerySection("Book illustrations", artBookEntries, "books", "grid grid-cols-3 gap-2", "aspect-[9/16]")}
             {gallerySection("The Spirit Walk", artWalkEntries, "sets", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
             {gallerySection("Her realm", artRealmEntries, "maidens", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
+            {gallerySection("The Concord", artConcordEntries, "scenes", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/3]")}
             {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
 
             {artCompanionEntries.some((e) => e.unlocked) && (

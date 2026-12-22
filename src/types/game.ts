@@ -1431,6 +1431,8 @@ export interface GameState {
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Each companion's turn from the Script's part to your side, by companion id (game/unwritten.ts). */
   unwritten?: Record<string, import("../game/unwritten").UnwrittenProgress>;
+  /** The Concord of Thrones (game/concord.ts): the realm maidens’ scenes together. */
+  concord?: import("../game/concord").ConcordState;
   /** Companions coming to you (game/callings.ts): what has come, what is remarked on, a craft's invitation boost. */
   callings?: import("../game/callings").CallingsState;
   /** The one who has come to you, waiting for your answer (CallingCard). */

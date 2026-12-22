@@ -3,12 +3,13 @@
 // two paintings of her (realmnights/<companion id>_<set>_<front|back>, 3:4). Played in Her Chambers
 // (components/world/RealmHall.tsx); rules in game/realmHall.ts (realmNights, spendNight).
 
-export type RealmNightSet = "robe" | "silk" | "couture";
+export type RealmNightSet = "robe" | "silk" | "couture" | "mirror";
 
 export interface RealmNightDef {
   /** `<companion id>_<set>`. */
   id: string;
-  /** robe: after she is sworn to you; silk: after the pact; couture: after the wedding (and after your first night). */
+  /** robe: after she is sworn to you; silk: after the pact; couture: after the wedding (and after your first night);
+   *  mirror: wed and Unwritten (her four steps away from the Script done), painted in oils before her mirror. */
   set: RealmNightSet;
   /** 2–5 words, her night's name: “What the Crown Weighs”. */
   title: string;

@@ -1,4 +1,4 @@
-# Gemini brief: keepsakes and heirlooms (63 pictures)
+# Gemini brief: keepsakes, heirlooms and stances (65 pictures)
 
 Hello Gemini! This is a standalone brief. Please send your work back as a zip with the folder layout under
 “What to deliver”.
@@ -84,5 +84,15 @@ recognisable at a glance as that person’s thing.
 | `gear/recipe/heirloom_ch11_crimson_eclipse.webp` | Eclipse-Walker Boots | feet | the Sovereign | They crossed the sky Matriarch Chi Yue tore open, and every Echo Heaven sent after them. |
 | `gear/recipe/heirloom_ch12_pen_of_heaven.webp` | Nib of the Pen of Heaven | weapon | the Sovereign | The point of the pen that wrote every story, broken off in your hand. It writes now only what you will. |
 
+## Also: the two fighting stances
+
+The skill icons for the two fighting stances still borrow other pictures. Paint them in the same set as the other
+skill icons (`references/skills/`): **square 1024 × 1024, transparent background**, one emblem, no text.
+
+| File | Stance | Notes |
+|---|---|---|
+| `skills/might.webp` | Might | the stance of the heavy blow: a raised fist or a cleaving blade-edge over a cracked stone, power held, not swung |
+| `skills/vitality.webp` | Vitality | the stance of endurance: a beating heart wrapped in jade-green Qi, or a lotus rooted in a body’s meridians |
+
 ## What to deliver
-A zip with `gear/recipe/<file>.webp` for each row above.
+A zip with `gear/recipe/<file>.webp` for each keepsake and heirloom row, and `skills/<id>.webp` for each stance.

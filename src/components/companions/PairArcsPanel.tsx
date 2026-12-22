@@ -9,7 +9,9 @@ import { arcProgress, arcRestRemaining, choiceLockHint, choiceVisible, stepGaps,
 import { REALMS } from "../../data/gameData";
 import { formatDuration } from "../../data/timedActions";
 import { Button, FoldToggle, Panel, ScrollHeader, SmoothCollapse } from "../ui";
-import { Collapse, PortraitPair, ReqChip } from "./shared";
+import { Collapse, PortraitPair, ReqChip, RomanceMark } from "./shared";
+import { arcRomanceShift } from "../../game/interRomance";
+import { Heart } from "lucide-react";
 import { AboutScriptLink } from "../story/AboutScriptLink";
 
 const KIND_LABEL: Record<PairArc["kind"], string> = {
@@ -76,6 +78,8 @@ export const PairArcsPanel: React.FC<{
           const gaps = stepGaps(gameState, arc, step);
           const ready = rest === 0 && gaps.every((g) => g.met);
           const isOpen = openId === arc.id;
+          // A romance can still bloom (or end) in what is left of the story.
+          const romantic = arc.steps.slice(p.step).some((st) => st.choices.some((ch) => arcRomanceShift(a, b, ch.romance)));
           return (
             <div key={arc.id} className="py-3 first:pt-0 last:pb-0">
               <button
@@ -88,7 +92,9 @@ export const PairArcsPanel: React.FC<{
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-heading text-[15px] leading-snug text-ink">{arc.title}</span>
                   <span className="block truncate text-[11.5px] tabular-nums text-ink-3">
-                    {KIND_LABEL[arc.kind]} · step {p.step + 1}/{arc.steps.length}
+                    {KIND_LABEL[arc.kind]}
+                    {romantic && <Heart aria-label="A romance can bloom" className="mx-1 inline-block h-3 w-3 -translate-y-px fill-current text-vermilion" />}
+                    {" "}· step {p.step + 1}/{arc.steps.length}
                     {ready ? (
                       <span className="font-semibold text-vermilion"> · Ready</span>
                     ) : rest > 0 ? (
@@ -130,8 +136,13 @@ export const PairArcsPanel: React.FC<{
                           className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left"
                           onClick={() => advance(arc.id, i)}
                         >
-                          {ch.req ? "✦ " : ""}
-                          {ch.label}
+                          <span className="flex w-full items-start gap-2">
+                            <span className="min-w-0 flex-1">
+                              {ch.req ? "✦ " : ""}
+                              {ch.label}
+                            </span>
+                            <RomanceMark shift={arcRomanceShift(a, b, ch.romance)} className="mt-[3px]" />
+                          </span>
                         </Button>
                       ) : choiceLockHint(gameState, arc, ch, (i) => REALMS[i]?.name ?? "a higher realm") ? (
                         <Button key={i} variant="ghost" block size="sm" disabled className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left opacity-60">

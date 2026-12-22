@@ -79,6 +79,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Entwined fates",
         paras: [
           "Your companions’ threads also cross each other’s. **Entwined fates** are the small stories that weave between two of them: rivalries, friendships and romances. They open as you grow close to both, move on a step at a time, and are shown on each companion’s page and in the Inner Court.",
+          "Some pairs of women can fall for each other, but never on their own: your choices decide it. A **heart** marks a story where a romance can bloom and each choice that brings them closer; a **broken heart**, a choice that parts them. Courtyard scenes between the two count too. In **Court bonds**, three small hearts show how far they have come: a secret crush, courting, lovers.",
         ],
       },
     ],

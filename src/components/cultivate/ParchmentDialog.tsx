@@ -111,7 +111,15 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         // A window opens under the top bar; a scene covers it but keeps clear of the camera cutout and the
         // gesture bar (it used to reach the status bar on tall phones).
         paddingTop: fullscreen ? 0 : windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : `calc(var(--safe-top) + ${center ? 10 : 0}px)`,
-        paddingBottom: fullscreen ? 0 : center ? "calc(var(--safe-bottom-ui) + 6px)" : undefined,
+        // A centred window sits midway between the top bar and the bottom menu, clear of both (owner, Dec 2026:
+        // the card overlapped the menu when centred on the whole screen).
+        paddingBottom: fullscreen
+          ? 0
+          : center
+          ? windowed
+            ? "calc(var(--nav-h) + max(var(--safe-bottom), 8px) + 12px)"
+            : "calc(var(--safe-bottom-ui) + 6px)"
+          : undefined,
       }}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
@@ -153,7 +161,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           maxHeight: fullscreen
             ? "none"
             : windowed
-            ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px - ${center ? "var(--safe-bottom-ui)" : "0px"}))`
+            ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? "22px - var(--nav-h) - max(var(--safe-bottom), 8px)" : "10px"}))`
             : `calc(100dvh - var(--safe-top) - ${center ? "var(--safe-bottom-ui) - 26px" : "10px"})`,
         }}
         // Solid from its first visible frame: a half-transparent card over the page reads as a flicker

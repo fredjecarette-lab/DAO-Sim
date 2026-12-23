@@ -13,7 +13,8 @@
    screen; what the cap trims comes off the sides and the foot, never the heads. */
 .mh.mh-tall {
   aspect-ratio: 4 / 5;
-  max-height: min(52vh, 460px);
+  /* …and short enough that the card keeps its words and buttons on screen between the top bar and the menu. */
+  max-height: min(52vh, 460px, calc(100dvh - var(--topbar-bottom, 0px) - var(--nav-h) - 340px));
   width: 100%;
 }
 .mh.mh-tall .mh-paint { object-position: 50% 18%; transform-origin: 50% 30%; }

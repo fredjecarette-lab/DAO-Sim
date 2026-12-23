@@ -32,6 +32,7 @@ import { SEASON_INFO, seasonWeekTime } from "./seasons";
 import { personalize } from "./playerName";
 import { rumoursOf } from "./rumours";
 import { bookEpoch, pictureLook, spineOf, type PictureSource } from "./bookSpine";
+import { keepsakeSlotId, workDef } from "./workTogether";
 
 export type BookBlock =
   | { kind: "prose"; text: string }
@@ -181,6 +182,9 @@ export function bookEventKeys(state: GameState, c: Companion): string[] {
   // The seasons: each Lantern Festival you kept with her, each Season's Eve you shared.
   for (const f of state.seasons?.festivals ?? []) if (f.id === id) keys.push(`lantern:${f.week}`);
   for (const n of state.seasons?.nights ?? []) if (n.id === id) keys.push(`eve:${n.week}`);
+  // Side by side at their craft (game/workTogether.ts): each scene, the second with the keepsake you made.
+  const worked = state.lifeSkills?.work?.scenes?.[id] ?? 0;
+  for (let n = 0; n < worked; n++) keys.push(`work:${n}`);
   return keys;
 }
 
@@ -443,6 +447,46 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         }),
       });
     }
+  }
+
+  // Side by side at their craft: the scene, and after the second the keepsake you made together, kept between the
+  // pages like the lantern's (the log's find gives its time when the book has none).
+  const work = workDef(id);
+  for (const key of keys) {
+    const [kind, ref] = key.split(":");
+    if (kind !== "work" || !work) continue;
+    const n = Number(ref);
+    const scene = work.scenes[n];
+    if (!scene) continue;
+    const slot = keepsakeSlotId(id);
+    const made = n >= 1 && (state.collection?.got?.[slot] ?? 0) > 0;
+    const foundAt = made ? state.collection?.finds?.find((x) => x.id === slot)?.at : undefined;
+    events.push({
+      key,
+      gate: 0,
+      rank: 1,
+      seq: ++seq,
+      at: foundAt,
+      build: () => null,
+      items: () => [
+        { type: "chapter", chapter: chapterOf(key, "Side by side", scene.title, [{ kind: "prose", text: scene.text }]) },
+        ...(made
+          ? [
+              {
+                type: "piece" as const,
+                key: `${key}_keepsake`,
+                piece: {
+                  kind: "keepsake" as const,
+                  lead: "Made together.",
+                  name: personalize(work.keepsake.name),
+                  desc: personalize(work.keepsake.line),
+                  art: artFor("keepsakes", id, true),
+                },
+              },
+            ]
+          : []),
+      ],
+    });
   }
 
   // The seasons' chapters (game/seasons.ts): the lanterns, then her nights seeing a season in.

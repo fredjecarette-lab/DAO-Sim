@@ -55,32 +55,86 @@ function nextHint(game: GameState, c: Companion, step: number): string {
   return need.join(" · ");
 }
 
-/** The thread drawn across the panel: the Script's colour giving way to violet, a knot at each step. */
-const Thread: React.FC<{ start: string; step: number }> = ({ start, step }) => {
+/** A lighter or darker shade of a thread colour, for the silk's sheen and shadow. */
+const shade = (hex: string, pct: number) =>
+  pct >= 0 ? `color-mix(in srgb, ${hex} ${100 - pct}%, #fff6dc)` : `color-mix(in srgb, ${hex} ${100 + pct}%, #120c18)`;
+
+/** The knots sit on these points of the strand (as a share of its width). */
+const KNOT_X = [0.125, 0.375, 0.625, 0.875];
+/** The strand's gentle sway: one slow wave, so the knots still sit on a line. */
+const strandY = (x: number) => 15 + Math.sin(x * Math.PI * 2 + 0.6) * 3;
+const STRAND = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const x = i / 40;
+    pts.push(`${i === 0 ? "M" : "L"}${(x * 400).toFixed(1)} ${strandY(x).toFixed(2)}`);
+  }
+  return pts.join(" ");
+})();
+
+/** The thread drawn across the panel: a strand of silk turning from the Script's colour to violet, from its start, as the steps
+ *  are shared, a sheen running along it, a knot at each step (shared ones tied in violet and gold, the waiting one
+ *  breathing). Only opacity and transform move. */
+const Thread: React.FC<{ start: string; step: number; id: string }> = ({ start, step, id }) => {
   const from = THREAD_HEX[start] ?? THREAD_HEX.grey;
   const to = THREAD_HEX.violet;
-  const share = Math.min(1, step / 4);
-  // The violet creeps in from the right as the steps are shared; at the last it holds the whole thread.
-  const bg =
-    step >= 4 ? to : step <= 0 ? from : `linear-gradient(90deg, ${from} 0%, ${from} ${Math.round((1 - share) * 100 - 12)}%, ${to} ${Math.round((1 - share) * 100 + 12)}%, ${to} 100%)`;
+  const free = step >= 4;
+  // The thread is rewritten from its start: violet up to just past the last knot shared, the Script's colour beyond
+  // (before the first step, only a trace of violet at the very start).
+  const turn = step <= 0 ? 0.04 : free ? 1 : KNOT_X[step - 1] + 0.1;
+  const g = `unw-${id}`;
   return (
-    <div className="relative mx-1 mb-1 h-[42px]" aria-hidden="true">
-      <div
-        className={cx("unw-thread absolute inset-x-0 top-[8px] h-[5px] rounded-full shadow-[0_0_0_1px_rgba(127,127,127,0.22)]", step >= 4 && "unw-thread-free")}
-        style={{ background: bg }}
-      />
-      {UNWRITTEN_STEPS.map((name, i) => (
-        <span key={name} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${12.5 + i * 25}%` }}>
+    <div className={cx("unw-strand relative mx-1 mb-1 h-[46px]", free && "unw-free")} aria-hidden="true">
+      <svg className="absolute inset-x-0 top-0 h-[30px] w-full overflow-visible" viewBox="0 0 400 30" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={`${g}-c`} x1="0" x2="1" y1="0" y2="0">
+            {free ? (
+              <>
+                <stop offset="0" stopColor={shade(to, -10)} />
+                <stop offset="0.5" stopColor={shade(to, 25)} />
+                <stop offset="1" stopColor="#d9b453" />
+              </>
+            ) : (
+              <>
+                <stop offset="0" stopColor={shade(to, -12)} />
+                <stop offset={Math.max(0, turn - 0.12)} stopColor={shade(to, 14)} />
+                <stop offset={Math.min(1, turn + 0.04)} stopColor={from} />
+                <stop offset="1" stopColor={shade(from, -22)} />
+              </>
+            )}
+          </linearGradient>
+        </defs>
+        {/* A soft halo under the silk, then the silk, then a hairline of light along its top. */}
+        <path d={STRAND} fill="none" stroke={`url(#${g}-c)`} strokeWidth={free ? 12 : 9} strokeOpacity={free ? 0.3 : 0.16} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d={STRAND} fill="none" stroke={`url(#${g}-c)`} strokeWidth={4} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d={STRAND} fill="none" stroke="#fff8e6" strokeOpacity={0.45} strokeWidth={1} strokeLinecap="round" vectorEffect="non-scaling-stroke" transform="translate(0 -1)" />
+      </svg>
+      <span className="unw-sheen" />
+      {UNWRITTEN_STEPS.map((name, i) => {
+        const shared = i < step;
+        const now = i === step;
+        const x = KNOT_X[i];
+        return (
           <span
-            className="block h-[21px] w-[21px] rounded-full border-2"
-            style={{
-              background: i < step ? to : "var(--paper-2)",
-              borderColor: i < step ? to : i === step ? from : "color-mix(in srgb, var(--ink-3) 40%, transparent)",
-            }}
-          />
-          <span className={cx("mt-0.5 whitespace-nowrap text-[10px] font-semibold", i < step ? "text-[#7b55c7]" : "text-ink-3")}>{name}</span>
-        </span>
-      ))}
+            key={name}
+            className="absolute flex -translate-x-1/2 flex-col items-center"
+            style={{ left: `${x * 100}%`, top: `${strandY(x) - 10}px` }}
+          >
+            <span
+              className={cx("unw-knot", shared ? "unw-knot-tied" : now ? "unw-knot-now" : "unw-knot-loose")}
+              style={{ ["--kc" as string]: shared ? to : from }}
+            />
+            <span
+              className={cx(
+                "mt-1 whitespace-nowrap text-[10px] font-semibold tracking-[0.02em]",
+                shared ? "unw-label-tied" : now ? "text-ink-2" : "text-ink-3"
+              )}
+            >
+              {name}
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -106,7 +160,7 @@ export const UnwrittenPanel: React.FC<{
     <Panel className={className}>
       {frame}
       <ScrollHeader title={`${own} thread`} meta={p.step > 0 ? UNWRITTEN_STEPS[p.step - 1] : colour === "black" ? "Marked" : "Script-bound"} />
-      <Thread start={arc.start} step={p.step} />
+      <Thread start={arc.start} step={p.step} id={c.id} />
       <p className="text-[12.5px] leading-snug text-ink-2">{personalize(threadSight(game, c.id) ?? arc.sight)}</p>
       {p.step === 0 && <p className="mt-1.5 text-[12px] leading-snug text-ink-3">{sceneText(personalize(arc.rumour), "text-ink-3")}</p>}
       {ready !== null ? (
@@ -124,7 +178,7 @@ export const UnwrittenPanel: React.FC<{
             <button
               key={s.title}
               type="button"
-              className="pressable rounded-full border border-[#7b55c7]/40 px-2.5 py-1 text-[11.5px] font-semibold text-ink-2"
+              className="unw-chip pressable rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-ink"
               onClick={() => setOpen({ step: i, replay: true })}
             >
               {s.title}

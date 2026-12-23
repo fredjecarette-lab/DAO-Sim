@@ -55,86 +55,146 @@ function nextHint(game: GameState, c: Companion, step: number): string {
   return need.join(" · ");
 }
 
-/** A lighter or darker shade of a thread colour, for the silk's sheen and shadow. */
+/** A lighter or darker shade of a thread colour. */
 const shade = (hex: string, pct: number) =>
   pct >= 0 ? `color-mix(in srgb, ${hex} ${100 - pct}%, #fff6dc)` : `color-mix(in srgb, ${hex} ${100 + pct}%, #120c18)`;
 
-/** The knots sit on these points of the strand (as a share of its width). */
+/** The knots sit on these points of the thread (as a share of its width). */
 const KNOT_X = [0.125, 0.375, 0.625, 0.875];
-/** The strand's gentle sway: one slow wave, so the knots still sit on a line. */
-const strandY = (x: number) => 15 + Math.sin(x * Math.PI * 2 + 0.6) * 3;
-const STRAND = (() => {
-  const pts: string[] = [];
-  for (let i = 0; i <= 40; i++) {
-    const x = i / 40;
-    pts.push(`${i === 0 ? "M" : "L"}${(x * 400).toFixed(1)} ${strandY(x).toFixed(2)}`);
+/** The thread's line at rest: tied up at each knot, it sags a little between them, and its loose ends droop. */
+const BASE_Y = 12;
+function sagY(x: number, w: number): number {
+  const pts = [0, ...KNOT_X.map((k) => k * w), w];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [a, b] = [pts[i], pts[i + 1]];
+    if (x > b) continue;
+    const t = (x - a) / Math.max(1, b - a);
+    // The loose ends hang from the first and last knot; between knots, a shallow catenary-like dip.
+    if (i === 0) return BASE_Y + (1 - t) * (1 - t) * 5;
+    if (i === pts.length - 2) return BASE_Y + t * t * 5;
+    return BASE_Y + 4 * t * (1 - t) * 5.5;
   }
-  return pts.join(" ");
-})();
+  return BASE_Y;
+}
+/** One fibre of the twisted thread: the sag, wound round the other fibre (phase 0 or π). */
+function fibre(w: number, phase: number, amp = 0.9): string {
+  const out: string[] = [];
+  for (let x = 0; x <= w; x += 2) out.push(`${x === 0 ? "M" : "L"}${x} ${(sagY(x, w) + Math.sin(x * 0.42 + phase) * amp).toFixed(2)}`);
+  return out.join(" ");
+}
 
-/** The thread drawn across the panel: a strand of silk turning from the Script's colour to violet, from its start, as the steps
- *  are shared, a sheen running along it, a knot at each step (shared ones tied in violet and gold, the waiting one
- *  breathing). Only opacity and transform move. */
+/** The width the thread is drawn at (real pixels, so its knots stay round). */
+function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => setW(Math.round(el.getBoundingClientRect().width));
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w];
+}
+
+/** A small overhand knot tied in the thread at (x, y): a loop over the line with the thread pulled through it. */
+const Knot: React.FC<{ x: number; y: number; colour: string; tight: boolean }> = ({ x, y, colour, tight }) => {
+  const r = tight ? 3.2 : 4.6;
+  return (
+    <g>
+      <path
+        d={`M${x - r - 2} ${y + 0.6} C ${x - r} ${y - r * 2.1}, ${x + r} ${y - r * 2.1}, ${x + 1} ${y - 0.4} S ${x + r + 1} ${y + r * 0.9}, ${x + r + 2} ${y + 0.4}`}
+        fill="none"
+        stroke={colour}
+        strokeWidth={tight ? 1.6 : 1.3}
+        strokeLinecap="round"
+      />
+      {tight && <circle cx={x + 0.5} cy={y - 0.2} r={1.7} fill="#e3c467" />}
+    </g>
+  );
+};
+
+/** The thread drawn across the panel: a fine red-string-of-fate cord of two twisted fibres, sagging between the
+ *  knots tied at each step. The part already walked with you is violet; ahead it keeps the Script's colour, its
+ *  loose end fading. A glint runs along it now and then; the knot waiting now breathes. Only opacity and
+ *  transform move. */
 const Thread: React.FC<{ start: string; step: number; id: string }> = ({ start, step, id }) => {
   const from = THREAD_HEX[start] ?? THREAD_HEX.grey;
   const to = THREAD_HEX.violet;
   const free = step >= 4;
-  // The thread is rewritten from its start: violet up to just past the last knot shared, the Script's colour beyond
-  // (before the first step, only a trace of violet at the very start).
-  const turn = step <= 0 ? 0.04 : free ? 1 : KNOT_X[step - 1] + 0.1;
+  const [ref, w] = useWidth();
+  // Violet up to just past the last knot tied; before the first step, only a trace at the very start.
+  const turn = step <= 0 ? 0.03 : free ? 1 : KNOT_X[step - 1] + 0.08;
   const g = `unw-${id}`;
+  const fibres = w > 0 ? [fibre(w, 0), fibre(w, Math.PI)] : [];
   return (
-    <div className={cx("unw-strand relative mx-1 mb-1 h-[46px]", free && "unw-free")} aria-hidden="true">
-      <svg className="absolute inset-x-0 top-0 h-[30px] w-full overflow-visible" viewBox="0 0 400 30" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id={`${g}-c`} x1="0" x2="1" y1="0" y2="0">
-            {free ? (
-              <>
-                <stop offset="0" stopColor={shade(to, -10)} />
-                <stop offset="0.5" stopColor={shade(to, 25)} />
-                <stop offset="1" stopColor="#d9b453" />
-              </>
-            ) : (
-              <>
-                <stop offset="0" stopColor={shade(to, -12)} />
-                <stop offset={Math.max(0, turn - 0.12)} stopColor={shade(to, 14)} />
-                <stop offset={Math.min(1, turn + 0.04)} stopColor={from} />
-                <stop offset="1" stopColor={shade(from, -22)} />
-              </>
-            )}
-          </linearGradient>
-        </defs>
-        {/* A soft halo under the silk, then the silk, then a hairline of light along its top. */}
-        <path d={STRAND} fill="none" stroke={`url(#${g}-c)`} strokeWidth={free ? 12 : 9} strokeOpacity={free ? 0.3 : 0.16} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        <path d={STRAND} fill="none" stroke={`url(#${g}-c)`} strokeWidth={4} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        <path d={STRAND} fill="none" stroke="#fff8e6" strokeOpacity={0.45} strokeWidth={1} strokeLinecap="round" vectorEffect="non-scaling-stroke" transform="translate(0 -1)" />
-      </svg>
-      <span className="unw-sheen" />
-      {UNWRITTEN_STEPS.map((name, i) => {
-        const shared = i < step;
-        const now = i === step;
-        const x = KNOT_X[i];
-        return (
-          <span
-            key={name}
-            className="absolute flex -translate-x-1/2 flex-col items-center"
-            style={{ left: `${x * 100}%`, top: `${strandY(x) - 10}px` }}
-          >
-            <span
-              className={cx("unw-knot", shared ? "unw-knot-tied" : now ? "unw-knot-now" : "unw-knot-loose")}
-              style={{ ["--kc" as string]: shared ? to : from }}
-            />
-            <span
-              className={cx(
-                "mt-1 whitespace-nowrap text-[10px] font-semibold tracking-[0.02em]",
-                shared ? "unw-label-tied" : now ? "text-ink-2" : "text-ink-3"
+    <div ref={ref} className={cx("unw-strand relative mx-1 mb-1 h-[42px]", free && "unw-free")} aria-hidden="true">
+      {w > 0 && (
+        <svg className="absolute left-0 top-0 overflow-visible" width={w} height={26} viewBox={`0 0 ${w} 26`}>
+          <defs>
+            <linearGradient id={`${g}-a`} x1="0" x2={w} y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              {free ? (
+                <>
+                  <stop offset="0" stopColor={to} stopOpacity={0.2} />
+                  <stop offset="0.08" stopColor={to} />
+                  <stop offset="0.6" stopColor={shade(to, 25)} />
+                  <stop offset="0.92" stopColor="#d9b453" />
+                  <stop offset="1" stopColor="#d9b453" stopOpacity={0.2} />
+                </>
+              ) : (
+                <>
+                  <stop offset="0" stopColor={to} stopOpacity={0.15} />
+                  <stop offset="0.07" stopColor={to} />
+                  <stop offset={Math.max(0.08, turn - 0.06)} stopColor={shade(to, 10)} />
+                  <stop offset={Math.min(0.98, turn + 0.05)} stopColor={from} />
+                  <stop offset="0.93" stopColor={shade(from, -12)} />
+                  <stop offset="1" stopColor={from} stopOpacity={0.1} />
+                </>
               )}
-            >
-              {name}
-            </span>
-          </span>
-        );
-      })}
+            </linearGradient>
+            {/* The second fibre catches the light: the same colours, paler. */}
+            <linearGradient id={`${g}-b`} x1="0" x2={w} y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor={shade(to, 35)} stopOpacity={0.15} />
+              <stop offset="0.07" stopColor={shade(to, 35)} />
+              <stop offset={free ? 0.92 : Math.max(0.08, turn - 0.06)} stopColor={shade(free ? "#d9b453" : to, 35)} />
+              <stop offset={free ? 0.95 : Math.min(0.98, turn + 0.05)} stopColor={shade(free ? "#d9b453" : from, 30)} />
+              <stop offset="1" stopColor={shade(free ? "#d9b453" : from, 30)} stopOpacity={0.1} />
+            </linearGradient>
+          </defs>
+          {/* A faint glow under the cord, then its two fibres twisted round each other. */}
+          <path d={fibres[0]} fill="none" stroke={`url(#${g}-a)`} strokeOpacity={free ? 0.28 : 0.14} strokeWidth={free ? 6 : 4.5} strokeLinecap="round" />
+          <path d={fibres[0]} fill="none" stroke={`url(#${g}-a)`} strokeWidth={1.35} strokeLinecap="round" />
+          <path d={fibres[1]} fill="none" stroke={`url(#${g}-b)`} strokeWidth={1.1} strokeLinecap="round" />
+          {KNOT_X.map((k, i) => {
+            const x = Math.round(k * w);
+            const y = sagY(x, w);
+            if (i < step) return <Knot key={i} x={x} y={y} colour={shade(to, -8)} tight />;
+            if (i === step)
+              return (
+                <g key={i}>
+                  <circle className="unw-now-glow" cx={x} cy={y - 2} r={7} fill={from} />
+                  <Knot x={x} y={y} colour={from} tight={false} />
+                </g>
+              );
+            return <circle key={i} cx={x} cy={y} r={1.5} fill="var(--ink-3)" opacity={0.55} />;
+          })}
+        </svg>
+      )}
+      <span className="unw-sheen" />
+      {UNWRITTEN_STEPS.map((name, i) => (
+        <span
+          key={name}
+          className={cx(
+            "absolute top-[25px] -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.02em]",
+            i < step ? "unw-label-tied" : i === step ? "text-ink-2" : "text-ink-3"
+          )}
+          style={{ left: `${KNOT_X[i] * 100}%` }}
+        >
+          {name}
+        </span>
+      ))}
     </div>
   );
 };

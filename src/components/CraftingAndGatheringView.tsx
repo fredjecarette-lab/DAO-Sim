@@ -53,9 +53,13 @@ import {
   cx,
 } from "./ui";
 import { Portrait } from "./companions/shared";
-import { ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
+import { ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon, byLevel } from "./sect/SectParts";
+
 import { Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
+
+/** The talismans in the order their levels open. */
+const SCROLLS_BY_LEVEL = byLevel(SCROLL_RECIPES, (r) => r.reqSkillLevel, (r) => r.minWorkshopLevel);
 
 /** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
 
@@ -457,7 +461,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     slotFilter === "tools"
       ? TOOLS.filter((t) => (kind === "all" || t.skill === kind) && toolReady(t)).length
       : filteredRecipes.filter((r) => (kind === "all" || gearKind(r) === kind) && recipeReady(r)).length;
-  const shownRecipes = filteredRecipes.filter((r) => (kind === "all" || gearKind(r) === kind) && (!readyOnly || recipeReady(r)));
+  const shownRecipes = byLevel(filteredRecipes, (r) => r.reqSkillLevel, (r) => r.minForgeLevel).filter((r) => (kind === "all" || gearKind(r) === kind) && (!readyOnly || recipeReady(r)));
   const shownTools = TOOLS.filter((t) => (kind === "all" || t.skill === kind) && (!readyOnly || toolReady(t)));
   // A blueprint above what you wear in its place (a weapon: of its own style) is marked, so an upgrade stands out.
   const wornTier = (r: (typeof FORGE_RECIPES)[number]) => {
@@ -913,7 +917,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const recruited = companions.filter((c) => c.recruited);
 
   const { now, later } = splitSoon(
-    SCROLL_RECIPES,
+    SCROLLS_BY_LEVEL,
     (r) => workshopBuildingLevel >= r.minWorkshopLevel && scribingProg.level >= r.reqSkillLevel
   );
   const row = (recipe: (typeof SCROLL_RECIPES)[number]) => {

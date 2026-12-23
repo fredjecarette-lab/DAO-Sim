@@ -1,7 +1,7 @@
 # Gemini brief: cut-out figures for the hunting, gathering and crafting scenes
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as
-zips with the folder layout under “What to deliver”. There are **11 pictures**; they can come over several
+zips with the folder layout under “What to deliver”. There are **1 pictures**; they can come over several
 batches (suggested order: Part A, then Part B for the first ten companions, then the rest).
 
 > Generated from the game data by `scripts/figures-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
@@ -42,25 +42,15 @@ say who they are and how they fight (their role and signature skill are listed; 
 Tacticians a fan, instrument, seal or bow, Supports a healing or warding gesture). A little simpler than their
 portraits is fine; the silhouette and colours must make them recognisable at a small size.
 
-_All done._
+| File | Companion | Role · signature skill (hunting effects) | Reference |
+|---|---|---|---|
+| `figures/companions/ruoxi.webp` | Bai Ruoxi | Vanguard · Shattered Glacier Thrust (Fights beside you, Quickens you) | `references/companions/char_ruoxi_base_1794906494014.webp` |
 
 ## Part C: the Sovereign gathering
 Same Sovereign, same robes (sleeves can be tied back), each tool in hand. Two poses per craft; the game swaps
 them on every action.
 
-| File | Pose |
-|---|---|
-| `figures/gather/cooking_stir.webp` | Spirit cooking: standing at a clay stove on the right, stirring a wok with long chopsticks, sleeves tied back. |
-| `figures/gather/cooking_toss.webp` | Spirit cooking: tossing the wok, the pan lifted and tilted up to the right (the food itself is drawn by the game). |
-| `figures/gather/alchemy_channel.webp` | Alchemy: standing before a cauldron on the right, the right palm held out towards it streaming qi (a soft glow at the palm), left hand behind the back. |
-| `figures/gather/alchemy_tend.webp` | Alchemy: leaning in to the cauldron on the right, lifting its lid a crack with one hand and peering in, the other hand fanning the fire. |
-| `figures/gather/forging_raise.webp` | Forging: a smith's hammer raised high over the right shoulder, tongs in the left hand holding something on an anvil to the right. |
-| `figures/gather/forging_strike.webp` | Forging: the hammer brought down onto the anvil to the right, the body leaning into the blow. |
-| `figures/gather/scribing_dip.webp` | Talisman scribing: seated at a low desk on the right, dipping a brush into vermilion ink, the left hand holding back the sleeve. |
-| `figures/gather/scribing_write.webp` | Talisman scribing: seated, the brush laying a stroke on a talisman paper on the desk to the right, absorbed. |
-| `figures/gather/tempering_stance.webp` | Body tempering: a deep horse stance, fists at the hips, breathing out, sweat and resolve. |
-| `figures/gather/tempering_strike.webp` | Body tempering: a palm strike or punch thrust forward to the right from the stance, the robe snapping. |
-| `figures/gather/farming_tend.webp` | Spirit farming: crouched by a herb bed on the right, a watering gourd tilted over the plants, sleeves rolled up, a contented look. |
+_All done._
 
 ## What to deliver
 ```

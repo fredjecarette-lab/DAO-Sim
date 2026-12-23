@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { markLoreSeen, tallyGains } from "./game/itemTally";
 import { ItemInfoSheet } from "./components/character/ItemInfoSheet";
 import { ItemFinderSheet } from "./components/shell/ItemFinderSheet";
+import { GlossarySheet } from "./components/shell/GlossarySheet";
 import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
@@ -711,6 +712,8 @@ export default function App() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const closeFinder = useCallback(() => setFinderOpen(false), []);
+  const [namesOpen, setNamesOpen] = useState(false);
+  const closeNames = useCallback(() => setNamesOpen(false), []);
   // “About the Script ›” and other links open the Guide at one chapter (handbook.ts openGuide), above any scene.
   const [guideChapter, setGuideChapter] = useState<string | null>(null);
   useEffect(() => {
@@ -5040,6 +5043,10 @@ export default function App() {
           setMenuOpen(false);
           setFinderOpen(true);
         }}
+        onOpenNames={() => {
+          setMenuOpen(false);
+          setNamesOpen(true);
+        }}
         onOpenVentures={() => {
           setMenuOpen(false);
           setVenturesOpen(true);
@@ -5288,6 +5295,7 @@ export default function App() {
       />
 
       <ItemFinderSheet open={finderOpen} game={game} onClose={closeFinder} />
+      <GlossarySheet open={namesOpen} onClose={closeNames} />
       <ItemInfoSheet game={game} onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))} />
       <LoreSheet />
       <GameplayGuideModal

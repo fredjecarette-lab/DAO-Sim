@@ -16,6 +16,8 @@ interface MenuSheetProps {
   onOpenCodex: () => void;
   /** Every item by name, with where to get it (ItemFinderSheet). */
   onOpenFinder: () => void;
+  /** Every name met so far, with its lore (GlossarySheet). */
+  onOpenNames: () => void;
   /** The ventures ledger (court patronage). */
   onOpenVentures?: () => void;
 }
@@ -61,6 +63,7 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenSamsara,
   onOpenCodex,
   onOpenFinder,
+  onOpenNames,
   onOpenVentures,
 }) => {
   const noVibration = Boolean(usePref("noVibration"));
@@ -68,6 +71,7 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
     <Row icon="search" label="Find an item" sub="Where each thing is made or found" onClick={onOpenFinder} />
+    <Row icon="journal" label="Names & lore" sub="People and places you have met" onClick={onOpenNames} />
     <Row
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}

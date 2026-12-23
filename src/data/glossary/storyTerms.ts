@@ -275,9 +275,9 @@ export const STORY_TERMS: StoryTerm[] = [
     from: 4,
     later: [
       {
-        from: 9,
+        from: 10,
         text:
-          "Head of the Upper Tribunal, and {name}’s first disciple: the boy he taught to hold a brush, and the boy with the torch on the last night of Cloudpeak. That night the Script offered him a bargain: betray the villain, and live as long as you serve the story. He served it for ten thousand years from a hall of stopped clocks, until his master walked into the Verdict Hall and he knelt.",
+          "Head of the Upper Tribunal, and {name}’s first disciple: the boy whose hand he held on the brush the summer he was too small to reach the desk, and the boy with the torch on the last night of Cloudpeak. That night the Script offered him a bargain: betray the villain, and live as long as you serve the story. He served it for ten thousand years from a hall of stopped clocks, until his master walked into the Verdict Hall and he knelt.",
       },
     ],
   },
@@ -293,7 +293,7 @@ export const STORY_TERMS: StoryTerm[] = [
       {
         from: 9,
         text:
-          "The imperial court of the Upper Heavens, where Empress Hua Qing has held the Cloud Throne for three thousand years beside Patriarch Cang, hating him with the patience of a glacier. Gu Qingcheng was once chosen there as a concubine. She walked out instead, with its cipher ledgers in her sleeves,.",
+          "The imperial court of the Upper Heavens, where Empress Hua Qing has held the Cloud Throne for three thousand years beside Patriarch Cang, hating him with the patience of a glacier. Gu Qingcheng was once chosen there as a concubine. She walked out instead, with its cipher ledgers in her sleeves.",
       },
     ],
   },
@@ -313,7 +313,7 @@ export const STORY_TERMS: StoryTerm[] = [
           "The Upper Tribunal’s private books, carried out of the Upper Court in Gu Qingcheng’s sleeves. Every accident in the Nine Provinces has a line: who paid, who died, which hero profited. Decoded, they showed Ye Xuan the Cardinal’s orders at the eclipse: a disposable heir, to be killed the moment he took the throne.",
       },
       {
-        from: 9,
+        from: 10,
         text:
           "The Upper Tribunal’s private books, carried out of the Upper Court in Gu Qingcheng’s sleeves. Every accident in the Nine Provinces has a line: who paid, who died, which hero profited. The last of them lists every bargain Patriarch Cang struck with the Script, every year of life he bought and every hero he planted. Empress Hua Qing read it very slowly.",
       },
@@ -417,7 +417,7 @@ export const STORY_TERMS: StoryTerm[] = [
           "Patriarch Cang’s enforcer, who arranges the accidents the Upper Tribunal pays for. In the Velvet Abyss he raised a foundling, Ye Xuan, to overthrow Empress Ye Mo, with orders to have the boy killed the moment he took the throne. When the coup broke at the eclipse he fled upward through a crack in the sky.",
       },
       {
-        from: 9,
+        from: 10,
         text:
           "Patriarch Cang’s enforcer, who arranged the accidents the Upper Tribunal paid for and raised Ye Xuan as a weapon to be thrown away. When the Tribunal broke he was caught in Qing Mo’s archive, scraping his own name out of the ledgers, and brought down the Verdict Stair in chains. Qing Mo’s ink does not scrape.",
       },
@@ -484,8 +484,15 @@ export const STORY_TERMS: StoryTerm[] = [
     kind: "lore",
     title: "The Citadel’s sword art",
     text:
-      "The sword art every child in the Citadel is told the Patriarch invented. {name} taught it, ten thousand years ago, to a boy with ink on his fingers, and never finished the seventh stance. There is still a gap in it the shape of that night, and {name} knows exactly where.",
+      "The sword art every child in the Citadel is told the Patriarch invented. Its seventh stance was never finished: there is a gap in it that every master has learned to step over without looking down. {name} watched it once and knew exactly where the gap was.",
     from: 9,
+    later: [
+      {
+        from: 10,
+        text:
+          "The sword art every child in the Citadel is told the Patriarch invented. {name} taught it, ten thousand years ago, to a boy with ink on his fingers, and never finished the seventh stance. There is still a gap in it the shape of that night, and {name} knows exactly where.",
+      },
+    ],
   },
   {
     id: "jade_hall",
@@ -512,6 +519,51 @@ export const STORY_TERMS: StoryTerm[] = [
     title: "Patriarch Cang’s hall",
     text:
       "Patriarch Cang’s own hall in the Citadel, where every clock stands still and nobody in the Tribunal remembers them ticking. A man who has bought his years one at a time has his reasons to dislike the sound.",
+    from: 9,
+  },
+
+  {
+    id: "upper_tribunal",
+    name: "Upper Tribunal",
+    aliases: ["Tribunal"],
+    kind: "faction",
+    title: "The judges above the clouds",
+    text:
+      "The court of the floating Citadel that judges the sects below: two hundred judges in white under Patriarch Cang, and a Verdict Stair their sentences walk down. Its seal is on assassins’ contracts and in Gu Qingcheng’s cipher ledgers, beside the accidents someone paid for. It has never lost a case, and it keeps the receipts.",
+    from: 4,
+    later: [
+      {
+        from: 10,
+        text:
+          "The court of the floating Citadel that judged the sects below for the Script, paying for its accidents and planting its heroes. Patriarch Cang built it out of a bargain he made the night Cloudpeak burned, and kept it for ten thousand years. Its first ledger is in his hand, written the way {name} once taught children to hold a brush. It knelt in its own Verdict Hall.",
+      },
+    ],
+  },
+  {
+    id: "song_heng",
+    name: "Song Heng",
+    kind: "person",
+    title: "Xuan Ji’s husband",
+    text:
+      "A formation patriarch of the Emerald Bamboo Sanctuary who could not brew soup, and Matron Xuan Ji’s husband for a hundred and forty years. Three years ago the Righteous Alliance executed him for ‘demonic arrays’. His oldest arrays are written in a grammar {name} has seen before: the Script’s own.",
+    from: 5,
+  },
+  {
+    id: "bai_ke",
+    name: "Bai Ke",
+    kind: "person",
+    title: "Bai Zhan’s brother",
+    text:
+      "Bai Zhan’s younger brother, who marched north with the Northern Iron Legion and starved with it at the Iron Gate ten years ago, in a siege of nineteen days. He left one letter. Bai Zhan has carried it ever since and could never read past its first line.",
+    from: 4,
+  },
+  {
+    id: "wen_jue",
+    name: "Wen Jue",
+    kind: "person",
+    title: "Hua Qing’s first husband",
+    text:
+      "Empress Hua Qing’s first husband, a long time dead. She keeps his name the way she keeps her rings: out of sight, and never taken off.",
     from: 9,
   },
 

@@ -318,7 +318,17 @@ export function setLootCountResolver(fn: ((name: string) => number | undefined) 
 
 /** The feed's bottom edge: just above the bottom bar (or the screen's foot when it is hidden). A scene over the bar
  *  (a realm's hall) keeps a strip at its foot for the feed (`data-loot-floor`), so its windows end above the loot. */
+/** Rows showing now (the render keeps it), so a feed hung from the top knows how far down it reaches. */
+let feedRows = 1;
 function feedBase(): number {
+  // A full-screen scene (it covers the bottom bar): the rows hang under its header, over its painting, clear of
+  // its words and its button.
+  const tops = document.querySelectorAll("[data-loot-top]");
+  const head = tops[tops.length - 1]?.getBoundingClientRect();
+  if (head && head.height > 0 && head.bottom > 0) {
+    const n = Math.max(1, feedRows);
+    return head.bottom + 10 + n * ROW_H + (n - 1) * ROW_GAP;
+  }
   const floors = document.querySelectorAll("[data-loot-floor]");
   const floor = floors[floors.length - 1]?.getBoundingClientRect();
   if (floor && floor.height > 0) return floor.top + 6 + ROW_H;
@@ -706,6 +716,7 @@ const RewardFlyOverlayInner: React.FC = () => {
   }
 
   // Row positions: index 0 is the lowest; rows glide when one is added or leaves.
+  feedRows = feed.filter((r) => !r.leaving).length;
   const base = feed.length ? feedBase() : 0;
   let slot = 0;
   return (

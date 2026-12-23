@@ -192,14 +192,16 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         {/* Full screen with a painting: it starts below the status bar and the camera, on a dark band, so the
             phone's icons never sit on a face and the whole picture shows (playtest); the top bar's lacquer and gold
             stardust, so it matches the app's header and the start-up screen. */}
-        {fullscreen && bare && <div aria-hidden="true" className="ui-lacquer shrink-0" style={{ height: "var(--safe-top)" }} />}
+        {fullscreen && bare && <div aria-hidden="true" data-loot-top="" className="ui-lacquer shrink-0" style={{ height: "var(--safe-top)" }} />}
         {!bare && (
           <div
             className={cx(
               "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
               !center && !hero ? "pt-2" : "pt-2.5"
             )}
-
+            // A full-screen scene covers the bottom bar: the loot feed sits under this header, over the painting,
+            // instead of over the scene's last lines and its button (RewardFlyOverlay feedBase).
+            data-loot-top={fullscreen ? "" : undefined}
           >
             {leading}
             <div className="min-w-0 flex-1">

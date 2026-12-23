@@ -10,9 +10,13 @@ import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { CROP_ORDER } from "../../data/skills/farming";
 import { Button, ItemHero, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
-import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, SubHeading, recipeNeeds, splitSoon } from "./SectParts";
+import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, SubHeading, recipeNeeds, splitSoon, byLevel } from "./SectParts";
+
 import { Tag } from "../world/parts";
 import { useSleek } from "../../utils/uiStyle";
+
+/** The pills in the order their levels open. */
+const PILLS_BY_LEVEL = byLevel(PILLS, (p) => p.reqSkillLevel, (p) => p.minAlchemyLevel);
 
 /** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
 const PILL_USES: Partial<Record<PillKey, string>> = {
@@ -66,7 +70,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   const [detail, setDetail] = useState<PillKey | null>(null);
   const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
   // The formulas you can brew and the next two stay in view; the rest fold under "Opens later".
-  const { now, later } = splitSoon(PILLS, (p) => skillLevel >= p.reqSkillLevel);
+  const { now, later } = splitSoon(PILLS_BY_LEVEL, (p) => skillLevel >= p.reqSkillLevel);
   const seen = useSeenLevel("alchemy", skillLevel);
   const sleek = useSleek();
 

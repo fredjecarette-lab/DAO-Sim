@@ -330,6 +330,17 @@ export const SkillLink: React.FC<{ skill: IdleSkillId; xp: number; className?: s
  * Splits a recipe list: everything open now plus the next `soon` that open later stay in view; the rest
  * fold under "Opens later (n) ›".
  */
+/** A recipe list in the order its levels open (skill level, then hall level), keeping the written order among equals. */
+export function byLevel<T>(items: readonly T[], ...levels: ((t: T) => number)[]): T[] {
+  return [...items].sort((a, b) => {
+    for (const lv of levels) {
+      const d = lv(a) - lv(b);
+      if (d) return d;
+    }
+    return 0;
+  });
+}
+
 export function splitSoon<T>(items: T[], isOpen: (t: T) => boolean, soon = 2): { now: T[]; later: T[] } {
   const now: T[] = [];
   const later: T[] = [];

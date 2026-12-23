@@ -5,14 +5,14 @@ with its own brief and references. **The parts do not share one style**: follow 
 
 | Folder | What | Pictures | Style |
 |---|---|---|---|
-| `1_concord/` | Leng Shuang & Feng Ling, “No Word for It” | 1 | **The Concord series' own style** (as in `references/concord_style/`): polished painterly realism, lace lingerie in realm colours under open cloaks |
-| `2_throne/` | Throne Audience cases | 13 | Guofeng ink and watercolour, 16:9 scenes |
-| `3_figure/` | Bai Ruoxi's fighting figure | 1 | Guofeng ink and watercolour, cut-out full figure |
-| `4_story/` | Chapter VIII: “The Empty Spoke” | 1 | Ink-wash painting, 16:9, like the other chapter paintings |
+| `1_concord/` | Leng Shuang & Feng Ling, “No Word for It” | 1 | **Your realm-maidens-oil-v3 series** (as in realm-maidens-oil-v3-specials.zip and -specials-wave2.zip): the eleventh duo |
+| `2_throne/` | Throne Audience cases | 13 | As your **throne-batch.zip**, **throne-batch-2.zip** and **throne-batch-3.zip**: guofeng ink and watercolour, 16:9 scenes |
+| `3_figure/` | Bai Ruoxi's fighting figure | 1 | As your **figures-batch-1.zip** to **figures-batch-4.zip**: guofeng ink and watercolour, cut-out full figure |
+| `4_story/` | Chapter VIII: “The Empty Spoke” | 1 | As your **scenes-batch** zips (the story paintings): ink-wash, 16:9 |
 
 Send them back in one zip (or several), keeping these paths:
 ```
-concord/duo_lengshuang_fengling.webp
+realm_maidens_oil_v3_specials2/duo_11_lengshuang_fengling.webp
 audience/aud_d_<case>.webp          (13, names in 2_throne/THRONE_BRIEF.md)
 figures/companions/ruoxi.webp
 story/ch8_wheel.webp
@@ -26,8 +26,8 @@ No text, letters, seals, frames or signatures in any picture.
 **Shape:** landscape 16:9, **1920 × 1080**, full painting. Shown behind the story beat (cropped to its centre on an
 upright phone), so keep the heart of the picture in the middle third.
 
-**Style:** the same Chinese ink-wash (shuimo) on warm rice paper as the chapter paintings beside it in
-`4_story/references/` (`ch8_b3`, `ch8_b5`): black ink in a few greys, mist fading into the paper, sparing accents of
+**Style:** the same Chinese ink-wash (shuimo) on warm rice paper as the story paintings you sent in the **scenes-batch**
+zips; its neighbours from Chapter VIII are in `4_story/references/` (`ch8_b3`, `ch8_b5`): black ink in a few greys, mist fading into the paper, sparing accents of
 gold and a cold spirit-blue. Elegant and a little eerie.
 
 **The moment:** night, the Sovereign's seclusion chamber in Cloudpeak. The old seal under the floor has worn through

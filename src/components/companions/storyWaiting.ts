@@ -7,6 +7,7 @@ import { getCompanionMilestones } from "../../data/guidedDialogue";
 import { getCompanionBondQuest } from "../../data/storyQuests";
 import { taleRestLeft } from "../../game/taleRest";
 import { unwrittenReady } from "../../game/unwritten";
+import { unwrittenNightWaiting } from "../../game/unwrittenNights";
 import { isMilestoneMet } from "./shared";
 import { REACH_OUTS } from "../../data/companions";
 
@@ -49,5 +50,5 @@ export function storyWaiting(state: GameState, c: Companion, alignment: Alignmen
   const scene = getCompanionMilestones(c).some(
     (m) => !done.has(m.id) && !(m.elevationRank && c.formalRank) && isMilestoneMet(m, c, state, alignment)
   );
-  return scene || taleChapterReady(state, c, playerPower, now) || unwrittenReady(state, c, now) !== null;
+  return scene || taleChapterReady(state, c, playerPower, now) || unwrittenReady(state, c, now) !== null || unwrittenNightWaiting(state, c);
 }

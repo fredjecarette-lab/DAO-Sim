@@ -50,6 +50,8 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { bondReadiness, getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { UnwrittenNightCard } from "./UnwrittenNightCard";
+import { unwrittenNightFor, unwrittenNightWaiting } from "../../game/unwrittenNights";
 import { SharedNightsPanel } from "./SharedNightsPanel";
 import { CompanionBookTile } from "./CompanionBook";
 import { DreamPanel } from "./DreamPanel";
@@ -157,6 +159,7 @@ export interface CompanionPageProps {
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   /** Replay a shared night already lived. */
   onReplayJoint?: (jointId: string) => void;
+  onSpendUnwrittenNight?: (companionId: string, answer: number) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
@@ -1159,16 +1162,24 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     }
     if (bondStep && p.onAdvanceCompanionBondQuest && bondReqsFor(bondStep).every((r) => r.met))
       return { text: `${c.gender === "male" ? "His" : "Her"} tale: ${bondStep.title}`, cta: "Go on", act: toStory };
+    // Her Unwritten night waits (game/unwrittenNights.ts): its card sits on Stats.
+    if (unwrittenNightWaiting(gameState, c))
+      return { text: `Unwritten night: ${unwrittenNightFor(c)?.title ?? ""}`, cta: "Open", act: () => { focusRibbon(); p.onTab("stats"); } };
     return null;
   })();
 
+  const nightWaits = unwrittenNightWaiting(gameState, c);
+  const nightCard = c.gender === "female" && c.recruited ? <UnwrittenNightCard c={c} game={gameState} onSpend={p.onSpendUnwrittenNight} /> : null;
   const body =
     tab === "stats"
       ? (
           // Her bond scenes and shared nights sit with the bond's numbers (owner, Dec 2026): Story keeps the book,
           // her tale, dream and venture.
           <div className="space-y-4">
+            {/* Her Unwritten night waiting comes first; otherwise it sits with the shared nights. */}
+            {nightWaits && nightCard}
             {canTalk && !bondScenesAllShared && bondScenesPanel}
+            {!nightWaits && nightCard}
             {c.gender === "female" && c.recruited && <SharedNightsPanel c={c} game={gameState} onReplay={p.onReplayJoint} />}
             {statsTab}
             {canTalk && bondScenesAllShared && bondScenesPanel}

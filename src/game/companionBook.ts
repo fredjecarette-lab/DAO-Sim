@@ -19,6 +19,7 @@ import { SOVEREIGN_VOWS } from "../data/household/court";
 import { courtProgress, getDomainCourtByCompanion } from "../data/domains";
 import { realmHallOf } from "../data/realmHalls";
 import { realmNightsOf } from "../data/realmNights";
+import { unwrittenNightOf } from "../data/unwrittenNights";
 import { concordScene } from "./concord";
 import { BOOK_PLATES, bookPlateId } from "../data/bookArt";
 import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR, type BookDesign } from "../data/companionBooks";
@@ -1054,6 +1055,26 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         variant: "court",
         with: others,
       }));
+    } else if (e.k === "unwrittenNight") {
+      // Her Unwritten night (game/unwrittenNights.ts): its words under her front painting, the back one as a plate.
+      const n = unwrittenNightOf(id);
+      if (!n) continue;
+      const ukey = `j:unwrittenNight:${id}`;
+      const front = artFor("unwrittennights", `${id}_front`);
+      const back = artFor("unwrittennights", `${id}_back`);
+      const a = e.answer != null ? n.answers[e.answer] : undefined;
+      const chapter = (): BookChapter => ({
+        ...chapterOf(ukey, "Unwritten · a night", n.title, [
+          ...n.pages.map((x) => ({ kind: "prose" as const, text: x })),
+          ...(a ? [{ kind: "prose" as const, text: n.ask }, { kind: "you" as const, text: a.label }, { kind: "prose" as const, text: a.reply }] : []),
+          { kind: "prose", text: n.close },
+        ], front ?? back, false, "night"),
+        variant: "together",
+      });
+      push(ukey, e.at, chapter, () => [
+        { type: "chapter", chapter: chapter() },
+        ...(front && back ? [{ type: "plate" as const, plate: { key: `${ukey}_plate`, url: back, caption: n.title, source: "night" as const } }] : []),
+      ]);
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
       const opener = flavour?.gatherings[e.occasion as keyof typeof flavour.gatherings];

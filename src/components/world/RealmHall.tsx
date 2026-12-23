@@ -53,6 +53,7 @@ import { Button, InkIcon, ItemIcon, Seal, Stagger, cx } from "../ui";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
+import { NIGHT_NUM, NightScene } from "../companions/NightScene";
 import { DomainCourtPanel, type DomainActions } from "./DomainCourtPanel";
 import { CourtScene } from "./CourtScene";
 import { ArtReveal } from "../ArtReveal";
@@ -460,11 +461,13 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           return (
             <NightScene
               night={n}
-              companionId={her.id}
+              front={artFor("realmnights", `${her.id}_${n.set}_front`)}
+              back={artFor("realmnights", `${her.id}_${n.set}_back`)}
               look={look}
               portrait={her.portraitUrl}
               herName={her.name}
-              first={!nightSeen(game, realmId, n.id)}
+              eyebrow={`A night with ${shortName(her.name)}`}
+              reward={nightSeen(game, realmId, n.id) ? undefined : `+${HALL_TUNING.night} favour · +4 Affection · +3 Trust`}
               onDone={(answer) => actions.handleSpendNight(realmId, n.id, answer)}
               onClose={() => setMoment(null)}
             />
@@ -729,7 +732,6 @@ const HallRoom: React.FC<{
   );
 };
 
-const NIGHT_NUM = ["壹", "貳", "參", "肆"];
 const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage" | "unwritten") =>
   block === "first" ? "After your first night" : block === "unwritten" ? "Wed · Unwritten" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`;
 
@@ -788,103 +790,6 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
     </div>
   </section>
 );
-
-/** A night with her, read a page at a time over her paintings: four pages, her question, your answer, the dawn. */
-const NightScene: React.FC<{
-  night: RealmNightDef;
-  companionId: string;
-  look: MaidenLook;
-  portrait?: string;
-  herName: string;
-  first: boolean;
-  onDone: (answer: number) => void;
-  onClose: () => void;
-}> = ({ night: n, companionId, look, portrait, herName, first, onDone, onClose }) => {
-  const [step, setStep] = useState(0);
-  const [answer, setAnswer] = useState<number | null>(null);
-  const [rewarded] = useState(first);
-  const front = nightArt(companionId, n, "front");
-  const back = nightArt(companionId, n, "back");
-  // Pages I-II and her question over the front painting; III-IV and the dawn over the back one.
-  const art = step < 2 || step === 4 ? front : back;
-  useEffect(() => {
-    if (art) markArtSeen(art);
-  }, [art]);
-  const pages = n.pages.length;
-  const asking = step === pages;
-  const ending = step > pages;
-  const chosen = answer !== null ? n.answers[answer] : null;
-  const next = () => setStep((s) => s + 1);
-  return (
-    <MaidenWindow
-      look={look}
-      momentKey={`night-${n.id}`}
-      pageKey={`${step}`}
-      art={art}
-      plate="tall"
-      title={n.title}
-      eyebrow={`A night with ${shortName(herName)}`}
-      portrait={portrait}
-      portraitAlt={herName}
-      seal="none"
-      onClose={onClose}
-      footer={
-        asking ? (
-          <div className="space-y-2">
-            {n.answers.map((a, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => {
-                  setAnswer(i);
-                  onDone(i);
-                  next();
-                }}
-                className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
-              >
-                <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
-                  {NIGHT_NUM[i]}
-                </span>
-                <span className="text-[13.5px] font-semibold leading-snug text-ink">{personalize(a.label)}</span>
-              </button>
-            ))}
-          </div>
-        ) : ending ? (
-          <>
-            {rewarded && <p className="mb-2 text-center text-[12px] font-semibold tabular-nums text-jade">+{HALL_TUNING.night} favour · +4 Affection · +3 Trust</p>}
-            <Button variant="primary" block onClick={onClose}>
-              Dawn
-            </Button>
-          </>
-        ) : (
-          <div className="flex items-center gap-3">
-            <span className="flex gap-1.5" aria-label={`Page ${step + 1} of ${pages}`}>
-              {n.pages.map((_, i) => (
-                <span key={i} className={cx("h-1.5 w-1.5 rounded-full", i <= step ? "bg-[color:var(--book-ink)]" : "bg-ink-3/30")} />
-              ))}
-            </span>
-            <Button variant="primary" className="flex-1" onClick={next}>
-              Go on
-            </Button>
-          </div>
-        )
-      }
-    >
-      {asking ? (
-        <MaidenProse text={personalize(n.ask)} />
-      ) : ending && chosen ? (
-        <div className="space-y-3">
-          <p className="text-[12.5px] font-semibold italic leading-snug text-ink-3">{personalize(chosen.label)}</p>
-          <MaidenProse text={personalize(chosen.reply)} />
-          <ThemeDivider theme={look.theme} small />
-          <MaidenProse text={personalize(n.close)} />
-        </div>
-      ) : (
-        <MaidenProse text={personalize(n.pages[step] ?? "")} />
-      )}
-    </MaidenWindow>
-  );
-};
 
 /** Her portraits of her realm: Easter eggs found by walking it with her, wearing her regalia, learning all of it. */
 const Portraits: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; herPortrait?: string }> = ({

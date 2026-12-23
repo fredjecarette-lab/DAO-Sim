@@ -5585,3 +5585,35 @@ test("the mirror night waits for her wedding and for her to be Unwritten", () =>
   s = { ...s, unwritten: { [h.companionId]: { step: 4 } } };
   assert.equal(nightBlock(s, realmId, mirror), null);
 });
+
+test("each woman's Unwritten night is written, painted, and waits for her thread and your first night", async () => {
+  const { UNWRITTEN_NIGHTS } = await import("../src/data/unwrittenNights");
+  const { unwrittenNightBlock, spendUnwrittenNight, unwrittenNightSeen } = await import("../src/game/unwrittenNights");
+  const base = fresh();
+  const women = base.companions.filter((c) => c.gender === "female" && !c.staysInDomain);
+  for (const c of women) {
+    const n = UNWRITTEN_NIGHTS[c.id];
+    if (!existsSync(`src/art/gemini/unwrittennights/${c.id}_front.webp`)) continue;
+    assert.ok(n, `${c.id}: night written`);
+    assert.equal(n.pages.length, 4, `${c.id}: four pages`);
+    assert.equal(n.answers.length, 3, `${c.id}: three answers`);
+    for (const v of ["front", "back"]) assert.ok(existsSync(`src/art/gemini/unwrittennights/${c.id}_${v}.webp`), `${c.id} ${v}`);
+  }
+  for (const id of Object.keys(UNWRITTEN_NIGHTS)) assert.ok(women.some((c) => c.id === id), `${id}: a woman outside the thrones`);
+  const id = Object.keys(UNWRITTEN_NIGHTS)[0];
+  if (!id) return;
+  let s: GameState = { ...base, companions: base.companions.map((c) => (c.id === id ? { ...c, recruited: true, completedMilestones: [] } : c)) };
+  const her = () => s.companions.find((c) => c.id === id)!;
+  assert.equal(unwrittenNightBlock(s, her()), "first");
+  s = { ...s, companions: s.companions.map((c) => (c.id === id ? { ...c, completedMilestones: ["a", "b", "c", "d", "e", "f"] } : c)) };
+  assert.equal(unwrittenNightBlock(s, her()), "unwritten");
+  s = { ...s, unwritten: { [id]: { step: 4 } } };
+  assert.equal(unwrittenNightBlock(s, her()), null);
+  const before = her().affection;
+  s = spendUnwrittenNight(s, id, 1, 1000);
+  assert.ok(unwrittenNightSeen(s, id));
+  assert.equal(her().affection, Math.min(100, before + 4));
+  assert.ok(s.bookJournal?.[id]?.some((e) => e.k === "unwrittenNight"), "kept in her book");
+  const again = spendUnwrittenNight(s, id, 0, 2000);
+  assert.equal(again.companions.find((c) => c.id === id)!.affection, her().affection, "only once");
+});

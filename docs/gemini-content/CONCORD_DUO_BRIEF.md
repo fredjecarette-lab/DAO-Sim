@@ -1,14 +1,22 @@
 # One Concord painting: Leng Shuang & Feng Ling, “No Word for It”
 
-**This picture is in the Concord series' own style, not the ink-wash style of the rest of the game.** Paint it exactly
-like the other realm-maiden duo paintings you made for this series (two of them are in `references/concord_style/`:
-`duo_lengshuang_yemo` shows Leng Shuang, `duo_fengling_chiyue` shows Feng Ling). Same hand, same finish, same level of
-intimacy and the same clothing as those two.
+**This picture belongs to your “realm-maidens-oil-v3” series, not to the ink-wash style of the rest of the game.** It is
+the eleventh duo, after `duo_01`–`duo_05` in **realm-maidens-oil-v3-specials.zip** and `duo_06`–`duo_10` in
+**realm-maidens-oil-v3-specials-wave2.zip**. Paint it exactly like those: the same hand, the same finish, the same level of
+intimacy and the same clothing. The series also includes **realm-maidens-oil-v3-kisses.zip**,
+**realm-maidens-oil-v3-spirit-bath.zip**, **realm-maidens-oil-v3-trios.zip**, **realm-maidens-oil-v3-playful-poses.zip**
+and **realm-maidens-oil-v3-20.zip** (the mirror nights).
 
-**File name:** `concord/duo_lengshuang_fengling.webp`, landscape 4:3, **2048 × 1536**, full painting (not a cut-out),
-no text, lettering, seals, frame or signature.
+References in `references/`, under their original names:
+- `realm_maidens_oil_v3_specials/duo_03_lengshuang_yemo.webp`: Leng Shuang in this series.
+- `realm_maidens_oil_v3_specials/duo_05_fengling_chiyue.webp`: Feng Ling in this series.
+- `realm_maidens_oil_v3_playful_poses/pose_06_fengling_fur_arch.webp` and `pose_10_lengshuang_aurora_bed.webp`: each of
+  them alone, with fur and winter light.
 
-## Style (as the series)
+**File name:** `realm_maidens_oil_v3_specials2/duo_11_lengshuang_fengling.webp` (to sit with its series), landscape 4:3,
+**2048 × 1536**, full painting (not a cut-out), no text, lettering, seals, frame or signature.
+
+## Style (as the rest of realm-maidens-oil-v3)
 - Rich, polished, painterly fantasy realism: smooth skin with soft glow, detailed lace, warm saturated light with deep
   shadows, glowing braziers or candles, a lavish setting with the two realms' motifs behind them.
 - Both women in **lace lingerie sets in their realm colours**: bra, briefs, garter belt and stockings, fine gold body

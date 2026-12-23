@@ -4,6 +4,7 @@ import { CONCORD_SCENES } from "./concord";
 import { artFor, artUrls } from "./artRegistry";
 import { realmHallOf } from "./realmHalls";
 import { realmNightsOf } from "./realmNights";
+import { unwrittenNightOf } from "./unwrittenNights";
 import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "./bookArt";
 import { WALK_TIDBITS } from "./walkTidbits";
 import { WALK_ROUTES } from "./walkRoutes";
@@ -465,7 +466,7 @@ export function galleryUniverse(): string[] {
     // Her portraits found in her realm (kept once tapped in her chambers).
     ...artUrls(["realmportraits", "realmnights"]),
     // The Unwritten: their open break with the Script, and the thread turned violet.
-    ...artUrls(["unwritten"]),
+    ...artUrls(["unwritten", "unwrittennights"]),
     // The Concord of Thrones: the realm maidens' scenes together.
     ...artUrls(["concord"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
@@ -1405,6 +1406,15 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         hint: "Appears as their thread turns",
       },
       { key: "realmnight", sub: "Her Realm", title: `${comp.name}: her nights`, plates: realmNightPlates(comp), hint: "Spent in her chambers" },
+      {
+        key: "unwrittennight",
+        sub: "The Unwritten",
+        title: `${comp.name}: ${unwrittenNightOf(comp.id)?.title ?? "her night"}`,
+        plates: (["front", "back"] as const)
+          .map((side) => ({ url: artFor("unwrittennights", `${comp.id}_${side}`) ?? "", label: unwrittenNightOf(comp.id)?.title ?? "Unwritten night", done: (state.unwrittenNights ?? []).includes(comp.id) }))
+          .filter((p) => p.url),
+        hint: "Unwritten · after your first night",
+      },
       {
         key: "lantern",
         sub: "The Seasons",

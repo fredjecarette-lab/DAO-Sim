@@ -2933,3 +2933,6 @@ em .scene-narr, em .scene-speech { color: inherit; }
   .unw-sheen { animation: none; }
   .unw-now-glow { animation: none; }
 }
+
+/* Loops pause while their card or scene is out of view (utils/offscreenPause.ts); nothing on screen changes. */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }

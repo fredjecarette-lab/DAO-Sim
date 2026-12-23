@@ -225,7 +225,7 @@ const NewsWave: React.FC = () => (
 );
 
 /** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
-const QI_DUST = Array.from({ length: 30 }, (_, i) => {
+const QI_DUST = Array.from({ length: 20 }, (_, i) => {
   const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
   const big = r(7) > 0.7;
   const swirl = r(8) > 0.6;

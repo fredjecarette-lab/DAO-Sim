@@ -6,6 +6,7 @@ import App from './App.tsx';
 import {installArtSeenCapture, setGalleryUniverse} from './game/artSeen';
 import {installPageScrollLock} from './utils/pageScrollLock';
 import {installDetailsMotion} from './utils/foldMotion';
+import {installOffscreenPause} from './utils/offscreenPause';
 import {galleryUniverse} from './data/loreArchive';
 
 // The gallery records each picture the first time it is shown (src/game/artSeen.ts).
@@ -75,3 +76,6 @@ void import('./utils/haptics').then((m) => m.installTapHaptics());
 if (IS_APP_BUILD) {
   void import('./utils/nativeApp').then((m) => m.installNativeApp());
 }
+
+// Loops in cards and scenes out of view pause (phone heat).
+installOffscreenPause();

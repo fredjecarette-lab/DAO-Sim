@@ -1,4 +1,5 @@
 import { unwrittenReady } from "../../game/unwritten";
+import { unwrittenNightWaiting } from "../../game/unwrittenNights";
 import { formalRankTitle } from "../../data/companionsRoster";
 import React from "react";
 import { REALM_TARGETS } from "../../data/gameData";
@@ -58,6 +59,8 @@ export function companionStatus(
     ? "New heart event ready"
     : unwrittenReady(gameState, c) !== null
     ? `${c.gender === "male" ? "His" : "Her"} thread stirs`
+    : unwrittenNightWaiting(gameState, c)
+    ? "Her Unwritten night waits"
     : !c.recruited && !c.staysInDomain && o.arrived
     ? "Waiting at your gate"
     : null;

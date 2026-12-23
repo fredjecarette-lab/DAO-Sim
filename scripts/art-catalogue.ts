@@ -23,6 +23,7 @@ import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
 import { TRAIL_TIERS } from "../src/game/trails";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { UNWRITTEN } from "../src/data/unwritten";
+import { UNWRITTEN_NIGHTS } from "../src/data/unwrittenNights";
 import { HALL_ASCENT } from "../src/data/hallAscent";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { ASCENT_REALMS } from "../src/data/cultivation/ascent";
@@ -145,6 +146,8 @@ export function buildCatalogue(): Record<string, string[]> {
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.
     realmnights: REALM_HALLS.flatMap((h) => ["robe", "silk", "couture", "mirror"].flatMap((n) => ["front", "back"].map((v) => `${h.companionId}_${n}_${v}`))),
+    // Each woman's Unwritten night (data/unwrittenNights; game/unwrittenNights.ts): two oil paintings, mostly 3:4.
+    unwrittennights: Object.keys(UNWRITTEN_NIGHTS).flatMap((id) => ["front", "back"].map((v) => `${id}_${v}`)),
     realmportraits: REALM_HALLS.flatMap((h) => [...h.places.map((p) => p.id), "regalia", "secret", ...playKeys(h.companionId)].map((k) => `${h.companionId}_${k}`)),
     // The Concord of Thrones (data/concord; game/concord.ts): its painted scenes, 4:3 (the court 16:9 and 3:4).
     concord: CONCORD_SCENES.filter((s) => !s.id.startsWith("couple_")).map((s) => s.id),

@@ -33,6 +33,8 @@ export type JournalEntry =
   /** In her realm's hall (game/realmHall.ts): a thing you asked her, a walk through her realm, a night in her chambers
    * (with the answer you gave). Only ids: the words are in data/realmHalls and data/realmNights. */
   | { k: "realm"; kind: "topic" | "stroll" | "night"; realmId: string; id: string; answer?: number; at: number }
+  /** Her Unwritten night (game/unwrittenNights.ts), with the answer you gave; the words are in data/unwrittenNights. */
+  | { k: "unwrittenNight"; answer?: number; at: number }
   /** A Concord scene (game/concord.ts), in each member’s book. */
   | { k: "concord"; id: string; answer?: number; at: number }
   /** A gathering she was at: who came and what was said. */

@@ -298,6 +298,25 @@ export const SEASON_THEMES: Record<"winter" | "spring" | "summer" | "autumn", Pa
 };
 
 
+const MOON = "<path d='M4 -9 A10 10 0 1 0 4 9 A8 8 0 1 1 4 -9 Z'/>";
+/**
+ * Her Unwritten night's page (game/unwrittenNights.ts), for every woman without a theme of her own, in her own ink:
+ * a crescent moon and plum blossom on rose paper by day, candlelight on wine-dark silk by night.
+ */
+export const NIGHT_THEME: PageTheme = {
+  paper: ["#faf3f2", "#efdfe1"],
+  paperDark: ["rgba(26,12,20,0.95)", "rgba(16,8,14,0.96)"],
+  glow: "radial-gradient(120% 40% at 50% 0%, rgba(150,60,90,0.12), transparent 70%)",
+  glowDark: "radial-gradient(120% 45% at 50% 0%, rgba(240,160,120,0.14), transparent 70%)",
+  tile: 130,
+  patternInk: "#8a3150",
+  patternInkDark: "#f0b4a0",
+  pattern: (ink, night) => `<g ${stroke(ink, night ? 0.16 : 0.12)}>${g(32, 34, MOON, 1.1)}${g(98, 96, PLUM, 1)}${g(104, 30, PLUM, 0.6)}${g(24, 104, PLUM, 0.55)}</g><g fill='${ink}' fill-opacity='${night ? 0.35 : 0.12}'>${dot(64, 64, 1.2)}${dot(116, 68, 1)}${dot(60, 118, 0.9)}</g>`,
+  corner: `${BRACKET}${g(24, 24, MOON, 1)}${g(50, 18, PLUM, 0.6)}${g(18, 50, PLUM, 0.6)}`,
+  divider: `${arms(26)}${g(120, 14, MOON, 0.8)}${g(96, 14, PLUM, 0.45)}${g(144, 14, PLUM, 0.45)}`,
+  cap: "tint",
+};
+
 const svgUrl = (size: number, inner: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'>${inner}</svg>`)}")`;
 

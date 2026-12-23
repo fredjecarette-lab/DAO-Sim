@@ -1,6 +1,6 @@
 import React from "react";
 import { COMPANION_BOOK_EXTRAS } from "../../data/companionBooks";
-import { SEASON_THEMES, bookThemeFor, pageArt, themeStyle, type PageTheme } from "./bookThemes";
+import { NIGHT_THEME, SEASON_THEMES, bookThemeFor, pageArt, themeStyle, type PageTheme } from "./bookThemes";
 import { DaoImg } from "../DaoImg";
 import { smallArt } from "../../utils/smallArt";
 
@@ -52,6 +52,24 @@ export function seasonLook(companionId: string, season: keyof typeof SEASON_THEM
       "--book-ink-light": design?.accent ?? theme.patternInk,
       "--book-ink-dark": design?.accentDark ?? theme.patternInkDark,
       ...themeStyle(theme),
+    } as React.CSSProperties,
+    paper: "book-paper book-themed book-ink",
+  };
+}
+
+/** The look of her Unwritten night: a realm maiden's own look; anyone else wears the night's page (NIGHT_THEME) in her
+ *  own ink and glyph. */
+export function nightLook(companionId: string): MaidenLook {
+  const own = maidenLook(companionId);
+  if (own) return own;
+  const design = COMPANION_BOOK_EXTRAS[companionId]?.design;
+  return {
+    theme: NIGHT_THEME,
+    glyph: design?.glyph,
+    style: {
+      "--book-ink-light": design?.accent ?? NIGHT_THEME.patternInk,
+      "--book-ink-dark": design?.accentDark ?? NIGHT_THEME.patternInkDark,
+      ...themeStyle(NIGHT_THEME),
     } as React.CSSProperties,
     paper: "book-paper book-themed book-ink",
   };

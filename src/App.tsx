@@ -1,4 +1,5 @@
 import { shareUnwritten } from "./game/unwritten";
+import { spendUnwrittenNight } from "./game/unwrittenNights";
 import { gearArtKey } from "./game/gearArt";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { markLoreSeen, tallyGains } from "./game/itemTally";
@@ -4933,6 +4934,7 @@ export default function App() {
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
             onReplayJoint={handleReplayJoint}
+            onSpendUnwrittenNight={(id, answer) => setGame((prev) => spendUnwrittenNight(prev, id, answer))}
             household={{
               onPropose: (id) => { sound.breakthrough(); setGame((prev) => propose(prev, id) ?? prev); },
               onPrepare: () => setGame((prev) => prepare(prev) ?? prev),

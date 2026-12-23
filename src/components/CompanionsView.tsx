@@ -96,6 +96,8 @@ interface CompanionsViewProps {
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   /** Replay a shared night already lived (her Story page). */
   onReplayJoint?: (jointId: string) => void;
+  /** Her Unwritten night spent, with the answer you gave (game/unwrittenNights.ts). */
+  onSpendUnwrittenNight?: (companionId: string, answer: number) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
   /** The Sovereign's household (game/household.ts): propose, prepare, wed, take a consort, look in. */
   household?: {
@@ -172,6 +174,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onTriggerMilestone,
   onReplayMilestone,
   onReplayJoint,
+  onSpendUnwrittenNight,
   onToggleFavoriteCompanion,
   household,
   dreams,
@@ -681,6 +684,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
       onReplayJoint={onReplayJoint}
+      onSpendUnwrittenNight={onSpendUnwrittenNight}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}
       onToggleInnerCircle={onToggleInnerCircle}
       onGiftItem={onGiftItem}

@@ -44,6 +44,7 @@ export const MaidenWindow: React.FC<{
 }> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children, pageKey, seal = "stamp" }) => {
   const [titled, setTitled] = useState<string | null>(null);
   const [enlarged, setEnlarged] = useState(false);
+  const [wideArt, setWideArt] = useState<string | null>(null);
   const showTitle = titled !== momentKey;
   const { theme } = look;
 
@@ -63,13 +64,26 @@ export const MaidenWindow: React.FC<{
   return createPortal(
     <LoreScope>
     <div role="dialog" aria-modal="true" aria-label={title} className="campaign-scene book-ink fixed inset-0 z-[60] overflow-clip bg-[#0d0b09]" style={look.style}>
+      {art && wideArt === art && (
+        // A landscape painting behind a tall moment (a few of the nights are painted 4:3): shown whole at the top, over
+        // a soft, still copy of itself that fills the rest of the screen.
+        <img aria-hidden src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl" style={{ filter: artFilter }} />
+      )}
       {art && (
         <img
           key={art}
           src={art}
           alt=""
           decoding="async"
-          className={cx("cs-paint absolute inset-0 h-full w-full object-cover", plate === "tall" && "object-top")}
+          onLoad={(e) => {
+            const im = e.currentTarget;
+            if (plate === "tall" && im.naturalWidth > im.naturalHeight * 1.05) setWideArt(art);
+          }}
+          className={cx(
+            "cs-paint absolute inset-0 h-full w-full",
+            wideArt === art ? "object-contain object-[50%_18%]" : "object-cover",
+            plate === "tall" && wideArt !== art && "object-top"
+          )}
           style={{ filter: artFilter }}
         />
       )}

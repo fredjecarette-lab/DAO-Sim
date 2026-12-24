@@ -544,7 +544,13 @@ export const SleekCraftRow: React.FC<{
     // right edge. A long name takes two lines rather than an ellipsis; the facts stay on one line (a long last one
     // fades); needs that run long wrap inside their own column, never under the button.
     <li className="py-2.5 first:pt-1 last:pb-0">
-      <div className={cx("grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1", dim && "opacity-60")}>
+      <div
+        className={cx(
+          "grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1",
+          // A locked row fades, but not its "Needs …" line: faded grey on faded grey read at 2.6:1 in dark mode.
+          dim && "[&>*:not([data-need])]:opacity-60"
+        )}
+      >
         <div className="col-start-1 self-start" style={{ gridRow: tags ? "1 / span 2" : "1" }}>
           {info ? (
             <button
@@ -585,7 +591,7 @@ export const SleekCraftRow: React.FC<{
           </div>
         )}
         {lock ? (
-          <p className="col-span-2 col-start-2 text-[11.5px] font-medium text-ink-3" style={{ gridRow: String(needsRow) }}>
+          <p data-need className="col-span-2 col-start-2 text-[11.5px] font-semibold text-ink-2" style={{ gridRow: String(needsRow) }}>
             Needs {lock}
           </p>
         ) : needs ? (

@@ -4275,6 +4275,7 @@ export default function App() {
   );
 
   // The Realms tab is the campaigns' (World without them) and the sovereigns' halls; her page opens there too.
+  const [prepFor, setPrepFor] = useState<string | null>(null);
   const realmsTabProps: Partial<React.ComponentProps<typeof ExpeditionsView>> = {
     section: "realms",
     subView: "raids",
@@ -4873,7 +4874,14 @@ export default function App() {
             onLaunchCampaignBoss={handleLaunchCampaignBoss}
             onAbandonCampaign={handleAbandonCampaign}
             // A realm on the map: her hall (the journey there), else the Realms tab where her campaign waits.
-            onOpenRealm={(realmId) => (domainStage(game, realmId) ? openRealmHall(realmId) : setCurrentTab("sovereigns"))}
+            onOpenRealm={(realmId) => {
+              if (domainStage(game, realmId)) return openRealmHall(realmId);
+              // A realm still to be won: its campaign's preparation, not just the Realms list.
+              setPrepFor(realmId);
+              setCurrentTab("sovereigns");
+            }}
+            openPrepFor={currentTab === "sovereigns" ? prepFor : null}
+            onPrepOpened={() => setPrepFor(null)}
             {...(currentTab === "sovereigns" ? realmsTabProps : {})}
           />
         )}

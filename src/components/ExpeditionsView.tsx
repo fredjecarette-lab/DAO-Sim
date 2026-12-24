@@ -69,6 +69,9 @@ interface ExpeditionsViewProps {
   onEnterRealm?: (realmId: string) => void;
   /** A realm tapped on the World map: her hall on the Realms tab (or the tab itself, before her realm is yours). */
   onOpenRealm?: (realmId: string) => void;
+  /** A realm whose campaign preparation should open as the page shows (the map's “Campaign ›”). */
+  openPrepFor?: string | null;
+  onPrepOpened?: () => void;
   onCloseRealmHall?: () => void;
   onHerPage?: (companionId: string) => void;
   /** A realm laid waste: its place on the World map. */
@@ -164,6 +167,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   realmHall,
   onEnterRealm,
   onOpenRealm,
+  openPrepFor,
+  onPrepOpened,
   onCloseRealmHall,
   onHerPage,
   onRealmRuins,
@@ -241,6 +246,12 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   };
   const [now, setNow] = useState(() => Date.now());
   const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!openPrepFor) return;
+    setPrepTargetId(openPrepFor);
+    onPrepOpened?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openPrepFor]);
   /** The realm whose campaign scene you stepped out of (✕); it waits on the Campaigns tab. */
   const [steppedOut, setSteppedOut] = useState<string | null>(null);
   // The Concord of Thrones' hall (Realms tab), over everything while open.

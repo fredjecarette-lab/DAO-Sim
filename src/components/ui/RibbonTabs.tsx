@@ -183,18 +183,22 @@ export function RibbonTabs<T extends string>({
                 : "font-semibold text-ink-2 hover:text-ink"
             )}
           >
-            <span>{tab.label}</span>
-            {badge !== null && (
-              <span
-                aria-label={badge ? `${badge} waiting` : "new"}
-                className={cx(
-                  "inline-flex items-center justify-center rounded-full bg-vermilion font-bold text-white",
-                  badge ? "h-4 min-w-4 px-1 text-[10px] leading-none" : "h-2 w-2"
-                )}
-              >
-                {badge}
-              </span>
-            )}
+            {/* The count rides on the label's shoulder instead of beside it, so a row with badges still fits a
+                small phone without scrolling (the Journal's five tabs, playtest Dec 2026). */}
+            <span className="relative">
+              {tab.label}
+              {badge !== null && (
+                <span
+                  aria-label={badge ? `${badge} waiting` : "new"}
+                  className={cx(
+                    "absolute inline-flex items-center justify-center rounded-full bg-vermilion font-bold text-white",
+                    badge ? "-right-3.5 -top-2 h-4 min-w-4 px-1 text-[10px] leading-none" : "-right-2.5 -top-0.5 h-2 w-2"
+                  )}
+                >
+                  {badge}
+                </span>
+              )}
+            </span>
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink-2/20" />
           </button>
         );

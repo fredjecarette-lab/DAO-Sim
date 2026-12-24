@@ -14,6 +14,7 @@ import { heavensFavour, invaderFall } from "./game/invaderVoice";
 import { applyWarSpoils, rollWarSpoils, type WarSpoils } from "./game/campaignSpoils";
 import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
 import { WarSpoilsCard } from "./components/world/WarSpoilsCard";
+import { TributeCard } from "./components/world/TributeCard";
 import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
@@ -582,6 +583,8 @@ export default function App() {
     handleStartMission,
     handleClaimMission,
     handleReapDomainBenefit,
+    tribute,
+    closeTribute,
   } = useWorldActions(game, setGame);
   const domainActions = useDomainActions(game, setGame);
   const martialActions = useMartialActions(setGame, (id) => handleStartGroveCombat(id));
@@ -5224,6 +5227,7 @@ export default function App() {
         />
       )}
 
+      <TributeCard tribute={tribute} game={game} onClose={closeTribute} />
       <WarSpoilsCard
         spoils={warSpoils}
         open={Boolean(warSpoils) && !pivotalScene}

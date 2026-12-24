@@ -18,17 +18,26 @@ import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../
 import { sound } from "../utils/sound";
 import { canPay, payCost } from "../data/sectBuildings";
 import type { GameState } from "../types/game";
-import type { Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
 import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../game/domainTribute";
 import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
+/** One reaped tribute, as its spoils card shows it. */
+export interface DomainTribute {
+  realmId: string;
+  companionId?: string;
+  ruler: string;
+  stones: number;
+  qi: number;
+  items: string[];
+}
+
 export function useWorldActions(
   game: GameState,
   setGame: Dispatch<SetStateAction<GameState>>
 ) {
-  void game;
   const handleTogglePartyMember = (companionId: string) => {
     setGame((prev) => {
       if (prev.activeCombat) return prev;
@@ -579,71 +588,77 @@ export function useWorldActions(
     });
   };
 
+  // What the last tribute brought, for its spoils card (playtest: “Reap her gift” changed only the top-bar numbers,
+  // so nothing seemed to happen).
+  const [tribute, setTribute] = useState<DomainTribute | null>(null);
   const handleReapDomainBenefit = (realmId: string) => {
     const now = Date.now();
     const target = REALM_TARGETS.find((t) => t.id === realmId);
     if (!target) return;
+    const rStatus = game.realmStatus[realmId];
+    if (rStatus !== "allied" && rStatus !== "dominated") return;
+    if ((game.domainBenefitCooldowns[realmId] ?? 0) > now) return;
+
+    const rates = calculateEconomyRates(game);
+    const scale = rates.skillBonuses.domainBonusMult;
+    // A tribute, not a tap (audit, Dec 2026: every 90 s it gave ~24x idle Qi and skipped whole realms).
+    const cooldownMs = domainTributeCooldownMs(rates.skillBonuses.domainCooldownReductionSec);
+    // Stones keep pace with the sect's income (half an hour of it); a little Qi; herbs sized for the long wait.
+    const stonesGift = Math.round(Math.max(target.rewardStones * 3, rates.stonesPerSec * 1800) * scale);
+    const qiGift = qiFromPct(game, DOMAIN_TRIBUTE_QI_PCT * scale);
+    const n = (base: number) => Math.round(base * 5 * scale);
+    const herbs: Partial<Record<CropKey, number>> = {};
+    const pills: Partial<Record<PillKey, number>> = {};
+    const items: string[] = [];
+    let influence = 0;
+    if (realmId === "azure_mist_valley") {
+      herbs.grass = n(4);
+      items.push(`${n(4)}× Spirit Grass`);
+    } else if (realmId === "crimson_lotus_gorge") {
+      herbs.orchid = n(2);
+      pills.lotusIncense = 1;
+      items.push(`${n(2)}× Blood Orchid`, "1× Velvet Incense");
+    } else if (realmId === "jade_merchant_city") {
+      influence = Math.round(30 * scale);
+      items.push(`+${influence} Court Influence`);
+    } else if (realmId === "emerald_bamboo_sanctuary") {
+      herbs.lotus = n(2);
+      pills.breakPill = 1;
+      items.push(`${n(2)}× Jade Lotus`, "1× Breakthrough Elixir");
+    } else if (realmId === "frostveil_domain") {
+      herbs.lotus = n(2);
+      items.push(`${n(2)}× Jade Lotus`);
+    } else if (realmId === "ashen_blade_wastes") {
+      herbs.orchid = n(3);
+      pills.demonPill = 1;
+      items.push(`${n(3)}× Blood Orchid`, "1× Blood-Marrow Pill");
+    } else if (realmId === "velvet_abyss_citadel") {
+      pills.lotusIncense = 1;
+      pills.demonPill = 1;
+      items.push("1× Velvet Incense", "1× Blood-Marrow Pill");
+    } else {
+      pills.tribulationPill = 1;
+      items.push("1× Heaven-Defying Pill");
+    }
+
+    sound.harvest();
+    queueRewardBurst("stones", stonesGift, 0);
+    queueRewardBurst("qi", qiGift, 110);
+    setTribute({ realmId, companionId: target.linkedCompanionId, ruler: target.rulerName, stones: stonesGift, qi: qiGift, items });
+
     setGame((prev) => {
-      const rStatus = prev.realmStatus[realmId];
-      if (rStatus !== "allied" && rStatus !== "dominated") return prev;
       if ((prev.domainBenefitCooldowns[realmId] ?? 0) > now) return prev;
-
-      sound.harvest();
-      const rates = calculateEconomyRates(prev);
-      const scale = rates.skillBonuses.domainBonusMult;
-      // A tribute, not a tap (audit, Dec 2026: every 90 s it gave ~24x idle Qi and skipped whole realms).
-      const cooldownMs = domainTributeCooldownMs(rates.skillBonuses.domainCooldownReductionSec);
-
-      // Stones keep pace with the sect's income (half an hour of it); a little Qi; herbs sized for the long wait.
-      const stonesGift = Math.round(Math.max(target.rewardStones * 3, rates.stonesPerSec * 1800) * scale);
-      const qiGift = qiFromPct(prev, DOMAIN_TRIBUTE_QI_PCT * scale);
       const nextHerbs = { ...prev.herbs };
+      for (const [k, v] of Object.entries(herbs)) nextHerbs[k as CropKey] = (nextHerbs[k as CropKey] ?? 0) + (v ?? 0);
       const nextPills = { ...prev.pills };
-      let extraText = "";
-      const n = (base: number) => Math.round(base * 5 * scale);
-
-      if (realmId === "azure_mist_valley") {
-        nextHerbs.grass += n(4);
-        extraText = `+${n(4)} Spirit Grass`;
-      } else if (realmId === "crimson_lotus_gorge") {
-        nextHerbs.orchid += n(2);
-        nextPills.lotusIncense += 1;
-        extraText = `+${n(2)} Blood Orchids, +1 Velvet Incense`;
-      } else if (realmId === "jade_merchant_city") {
-        extraText = `+${n(6)} Court Influence`;
-      } else if (realmId === "emerald_bamboo_sanctuary") {
-        nextHerbs.lotus += n(2);
-        nextPills.breakPill += 1;
-        extraText = `+${n(2)} Jade Lotuses, +1 Breakthrough Elixir`;
-      } else if (realmId === "frostveil_domain") {
-        nextHerbs.lotus += n(2);
-        extraText = `+${n(2)} Jade Lotuses & Astral Qi`;
-      } else if (realmId === "ashen_blade_wastes") {
-        nextHerbs.orchid += n(3);
-        nextPills.demonPill += 1;
-        extraText = `+${n(3)} Orchids, +1 Blood-Marrow Pill`;
-      } else if (realmId === "velvet_abyss_citadel") {
-        nextPills.lotusIncense += 1;
-        nextPills.demonPill += 1;
-        extraText = "+1 Velvet Incense, +1 Blood-Marrow Pill";
-      } else {
-        nextPills.tribulationPill += 1;
-        extraText = "+1 Heaven-Defying Pill";
-      }
-
-      queueRewardBurst("stones", stonesGift, 0);
-      queueRewardBurst("qi", qiGift, 110);
-
+      for (const [k, v] of Object.entries(pills)) nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) + (v ?? 0);
       return {
         ...prev,
         stones: prev.stones + stonesGift,
         ...qiGainFields(prev, qiGift),
         herbs: nextHerbs,
         pills: nextPills,
-        fame:
-          realmId === "jade_merchant_city"
-            ? { ...prev.fame, influence: prev.fame.influence + Math.round(30 * scale) }
-            : prev.fame,
+        fame: influence ? { ...prev.fame, influence: prev.fame.influence + influence } : prev.fame,
         domainBenefitCooldowns: {
           ...prev.domainBenefitCooldowns,
           [realmId]: now + cooldownMs,
@@ -661,7 +676,7 @@ export function useWorldActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Visited ${target.rulerName}'s Domain Sanctuary (+${stonesGift} Stones, +${qiGift} Qi, ${extraText}).`
+          `Visited ${target.rulerName}'s Domain Sanctuary (+${stonesGift} Stones, +${qiGift} Qi, ${items.join(", ")}).`
         ),
       };
     });
@@ -683,5 +698,7 @@ export function useWorldActions(
     handleStartMission,
     handleClaimMission,
     handleReapDomainBenefit,
+    tribute,
+    closeTribute: () => setTribute(null),
   };
 }

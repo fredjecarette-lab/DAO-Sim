@@ -192,6 +192,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   you are on, and the system windows (menu, a place on the map, gear/gift/seed pickers, a skill, spots, Settings,
   Guide, Samsara); **small centred card** for a short notice that asks one thing (a companion seeking you out, your
   court's word, something newly unlocked, a masterwork received).
+  Cards that open by themselves are few (owner, Dec 2026: too many pop-ups): story, the gate, a threat, rare finds and
+  moments you just earned, through `useCardTurn` (2.5 min apart, held while the away report is fresh). Anything that can
+  wait (someone seeking you, an invitation, venture trouble, the season's greeting, an outfit find) goes in the Abode's
+  Waiting row (`shell/WaitingRow.tsx`, `quietOpen` in App) and opens on a tap.
 - Spacing (one scale, so every screen reads alike; owner, Dec 2026: “predictable everywhere”): 16 px page gutter and
   between blocks on a page (`space-y-4`); 16 px inside a Panel (`p-4`); 12 px between groups inside a block (a header
   and its content, a list and its button: `ScrollHeader` gives this); 8 px between tiles in a grid and between buttons

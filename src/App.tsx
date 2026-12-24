@@ -111,7 +111,7 @@ import { WordOfYouSheet, WordOfYouSlip } from "./components/rumours/WordOfYou";
 import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet, SeasonSlips } from "./components/seasons/SeasonScenes";
-import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonNow } from "./game/seasons";
+import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
 import { lanternHost, shareEve, takeFestival } from "./game/seasonFeasts";
 import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
 import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
@@ -133,6 +133,7 @@ import { MinigameId, MinigameParams, MinigameResult } from "./components/minigam
 import { ActiveJobsStrip } from "./components/JobProgressCard";
 import { AwaySummaryCard } from "./components/AwaySummaryCard";
 import { AwaySummary, buildAwaySummary, hasAnythingToReport } from "./data/awaySummary";
+import { WaitingRow, type QuietKind, type WaitingItem } from "./components/shell/WaitingRow";
 import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, injuryDurationMs } from "./data/timedActions";
 
 /** AI free chat: messages per companion per calendar day that can still change stats. */
@@ -161,7 +162,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
 import { useCardTurn } from "./hooks/useCardTurn";
 import { getPref, setPref } from "./game/prefs";
-import { onJumpRequest } from "./utils/windowNav";
+import { holdCards, onJumpRequest } from "./utils/windowNav";
 import { bondScenePace } from "./game/bondPacing";
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
@@ -781,7 +782,11 @@ export default function App() {
     if (awaySummaryRef.current) {
       const summary = awaySummaryRef.current;
       awaySummaryRef.current = null;
-      if (hasAnythingToReport(summary)) setOfflineGainNotice(summary);
+      if (hasAnythingToReport(summary)) {
+        setOfflineGainNotice(summary);
+        // Read what happened first: nothing opens by itself for a minute, or until the report is closed.
+        holdCards(60_000);
+      }
     }
   }, [game]);
 
@@ -4183,24 +4188,35 @@ export default function App() {
   const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;
   // Court patronage: trouble at a venture announces itself once with a small card, taking its turn like the others.
   const troubleAnnounce = troubleToAnnounce(game);
-  const troubleKey =
-    troubleAnnounce && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleSceneId && !venturesOpen
-      ? troubleAnnounce
-      : null;
-  const troubleTurn = useCardTurn(troubleKey);
-  const troubleCardComp = troubleKey && troubleTurn ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
-  // A new season: the companion closest to you greets it with a small card, taking its turn after the others.
-  const seasonKey =
-    boot.phase === "done" && seasonGreetDue(game) && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey
-      ? `season-${seasonNow().week}`
-      : null;
-  const seasonTurn = useCardTurn(seasonKey);
-  // Someone come to you (CallingCard): takes its turn after a visit and the others.
-  const callKey =
-    game.pendingCalling && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey && !seasonKey
-      ? `call-${game.pendingCalling.at}`
-      : null;
-  const callTurn = useCardTurn(callKey);
+  // Cards that are not urgent (someone seeking you, an invitation, a venture's trouble, the season's greeting, a found
+  // outfit piece) no longer open by themselves: they wait on the Abode (WaitingRow) and open when tapped (owner, Dec
+  // 2026: too many pop-ups, too fast). quietOpen is the one the player tapped.
+  const [quietOpen, setQuietOpen] = useState<QuietKind | null>(null);
+  const troubleKey = troubleAnnounce && quietOpen === "trouble" && !troubleSceneId && !venturesOpen ? troubleAnnounce : null;
+  const troubleCardComp = troubleKey ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
+  const seasonDue = boot.phase === "done" && seasonGreetDue(game);
+  const seasonKey = seasonDue && quietOpen === "season" ? `season-${seasonNow().week}` : null;
+  const callKey = game.pendingCalling && quietOpen === "call" ? `call-${game.pendingCalling.at}` : null;
+  const [outfitFind, closeOutfitFind] = useOutfitFind(game);
+  // What waits on the Abode (WaitingRow), in the order it is shown.
+  const CALL_LABEL: Record<string, string> = { walk: "A walk", work: "Work", notes: "Notes", notice: "Noticed" };
+  const waitingItems: WaitingItem[] = [];
+  if (game.pendingVisit && visitComp) waitingItems.push({ kind: "visit", c: visitComp, label: "Seeks you" });
+  if (game.pendingCalling) {
+    const c = game.companions.find((x) => x.id === game.pendingCalling!.companionId) ?? null;
+    waitingItems.push({ kind: "call", c, label: CALL_LABEL[game.pendingCalling.kind] ?? "Calls" });
+  }
+  if (troubleAnnounce) waitingItems.push({ kind: "trouble", c: game.companions.find((x) => x.id === troubleAnnounce) ?? null, label: "Trouble" });
+  if (seasonDue) {
+    const sn = seasonNow().season;
+    waitingItems.push({ kind: "season", c: seasonGreeter(game), label: sn.charAt(0).toUpperCase() + sn.slice(1) });
+  }
+  if (outfitFind) waitingItems.push({ kind: "outfit", glyph: "衣", label: "Outfit piece" });
+  const waitingKinds = waitingItems.map((w) => w.kind).join(",");
+  useEffect(() => {
+    // The card the player opened has been answered (or gone): nothing is open any more.
+    if (quietOpen && !waitingKinds.split(",").includes(quietOpen)) setQuietOpen(null);
+  }, [quietOpen, waitingKinds]);
   const answerCall = () => {
     const call = game.pendingCalling;
     if (!call) return;
@@ -4215,7 +4231,7 @@ export default function App() {
   const [wordSheetOpen, setWordSheetOpen] = useState(false);
   const threatAt = game.shadow?.threat?.at ?? null;
   const shadowKey =
-    threatAt && threatAt !== shadowDeferred && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey && !seasonKey && !callKey
+    threatAt && threatAt !== shadowDeferred && !somethingOpen && !discovery && !wordShown && !momentOpen && !quietOpen
       ? `shadow-${threatAt}`
       : null;
   const shadowTurn = useCardTurn(shadowKey);
@@ -4393,7 +4409,10 @@ export default function App() {
   const awayCard = offlineGainNotice ? (
     <AwaySummaryCard
       summary={offlineGainNotice}
-      onDismiss={() => setOfflineGainNotice(null)}
+      onDismiss={() => {
+        setOfflineGainNotice(null);
+        holdCards(0);
+      }}
       onHarvest={() => {
         setOfflineGainNotice(null);
         handleActionJump("sect", "farm");
@@ -4409,6 +4428,7 @@ export default function App() {
     <>
       {/* The away report belongs to the Abode only (not Path, Meridians or Walk). */}
       {cultivateSubView === "abode" && awayCard}
+      {cultivateSubView === "abode" && <WaitingRow items={waitingItems} onOpen={setQuietOpen} />}
       <NextStepSlip
         game={game}
         // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
@@ -4433,10 +4453,8 @@ export default function App() {
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
   const [masteryNews, closeMasteryNews] = useMasteryCard(levelUpNews);
-  const [outfitFind, closeOutfitFind] = useOutfitFind(game);
   // Cards that open by themselves take turns, with a breath between them (useCardTurn).
   const masteryTurn = useCardTurn(masteryNews ? masteryNews.key : null);
-  const outfitTurn = useCardTurn(!masteryNews && outfitFind ? `${outfitFind.skill}:${outfitFind.piece}` : null);
   const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
   // Looks already earned when the game opens are announced quietly (the log and the Wardrobe badge): the
   // banner covered the top bar for seconds after every launch. Only vestments that arrive in play get it.
@@ -4992,7 +5010,7 @@ export default function App() {
       <BottomNav
         current={currentTab}
         onSelect={handleSelectTab}
-        badges={{ companions: unreadCompCount, sovereigns: realmsBadge }}
+        badges={{ companions: unreadCompCount, sovereigns: realmsBadge, cultivate: waitingItems.length }}
         open={navOpen}
         fresh={navFresh}
       />
@@ -5080,7 +5098,7 @@ export default function App() {
       />
       <SeasonCard
         game={game}
-        open={Boolean(seasonKey && seasonTurn)}
+        open={Boolean(seasonKey)}
         onLater={() => setGame((prev) => markSeasonGreeted(prev))}
         onSeason={() => {
           setGame((prev) => markSeasonGreeted(prev));
@@ -5446,12 +5464,12 @@ export default function App() {
       />
       <CallingCard
         game={game}
-        call={callKey && callTurn ? game.pendingCalling ?? null : null}
+        call={callKey ? game.pendingCalling ?? null : null}
         onLater={() => setGame((prev) => dismissCalling(prev))}
         onAnswer={answerCall}
       />
       <VisitCard
-        visit={!somethingOpen && !discovery && !wordShown ? game.pendingVisit ?? null : null}
+        visit={quietOpen === "visit" ? game.pendingVisit ?? null : null}
         companion={visitComp}
         talkReady={visitTalkReady}
         storyReady={visitStoryReady}
@@ -5481,11 +5499,11 @@ export default function App() {
           openCompanionChat(cid);
         }}
       />
-      <OutfitFindCard game={game} find={outfitTurn ? outfitFind : null} onClose={closeOutfitFind} />
+      <OutfitFindCard game={game} find={quietOpen === "outfit" ? outfitFind : null} onClose={closeOutfitFind} />
       <GroveRunCard run={groveRunDone} onClose={() => setGroveRunDone(null)} />
-      <TotalLevelCard game={game} setGame={setGame} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
-      <CollectionLogHost game={game} setGame={setGame} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
-      <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
+      <TotalLevelCard game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
+      <CollectionLogHost game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
+      <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
       <MasteryCard
         news={masteryTurn ? masteryNews : null}
         onClose={closeMasteryNews}

@@ -1,4 +1,4 @@
-# Gemini brief: everything for the Spirit Walk (1 pictures)
+# Gemini brief: everything for the Spirit Walk (0 pictures)
 
 Hello Gemini! This is one brief for every picture the game's Spirit Walk still needs. **No reference files this time:
 you already hold them** from earlier batches (each companion's portrait, figure and outfits; the hero Mo Xuanye; the
@@ -10,7 +10,6 @@ under “What to deliver”, any number per batch.
 
 | Part | What | Count | Canvas |
 |---|---|---|---|
-| 4 | Intimate moments: her own paintings | 1 | 4:5, 1200 × 1500 |
 
 ## What the Walk is
 Mo Xuanye, the Sovereign, walks a mountain ridge above Cloudpeak and the roads beyond it to the world's fourteen
@@ -31,44 +30,6 @@ closer they grow.
   illegible.
 - Story CGs, not poses: every scene shows someone **doing** something, in a real place, with depth, light and weather.
   Vary angle, distance, time of day and palette from picture to picture.
-
----
-
-## 4. Intimate moments: `walkintimate/<companion>_<moment>.webp` (1)
-
-**4:5, 1200 × 1500.** Private moments between a woman and Mo Xuanye on the road, after their first night together. Every
-woman here is an adult (19 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
-women.
-
-**Please read this carefully: in the last batch most intimate pictures came back covered up** (thick robes,
-blankets, steam or water hiding everything, arms crossed over the chest). That is not what we want. This time:
-- **Show the lingerie clearly**: it is the point of the picture. Each painting names the set she wears; paint that set,
-  visible and detailed (lace, silk, embroidery, sheer fabric).
-- **Diverse lingerie**: every woman wears five different sets across her five paintings, and different women wear
-  different sets. Never default to the same white robe.
-- **Show skin**: bare shoulders, back, arms, legs and thighs, midriff, décolletage and cleavage. Robes slip off or hang
-  open; water reaches the waist, not the chin; steam softens, it does not hide.
-- Sensual, confident and inviting (or shy and inviting, as suits her), with her own expression and personality.
-- **Not explicit**: no visible nipples or genitals, no sex acts. Lingerie, sheer fabric and bare skin, yes.
-- Mo Xuanye may appear as in the scene (a hand, a shoulder, seen from behind); she leads.
-
-The five moments (the same for every woman):
-
-| Moment | Scene |
-|---|---|
-| `moonspring` · Moonlit Spring | sitting at the edge of a steaming spring under the full moon, feet in the water, a thin bathing robe slipped off one shoulder, inviting him to cultivate with her |
-| `waterfall` · Behind the Falls | in a warm pool hidden behind a thin waterfall, hair loose and wet, bare shoulders beaded with spray, turning to him as he ducks through the falls |
-| `storm` · Storm Shelter | in a hunter's lodge in a storm, wringing the rain from her hair by the fire, rain-soaked, a red-curtained bed behind her, a frank look at him |
-| `ribbon` · Red Ribbons | among cushions in a candlelit ridge pavilion hung with red silk ribbons, in red lingerie of her own, the last ribbon looped loosely around her wrist for him to untie |
-| `borrowedrobe` · The Borrowed Robe | by a campfire wrapped in his black-and-gold robe, far too big for her, knees drawn up, the robe slipping open over her lingerie, sipping tea with an innocent look |
-
-What each woman wears:
-
-| File | Woman | Lingerie |
-|---|---|---|
-| `walkintimate/yanming_waterfall.webp` | Yan Ming | an embroidered silk dudou (halter bodice) tied only at the neck and the small of the back, bare back and sides, and short silk briefs, soaked and clinging, the water at her waist |
-
-Colours: where a set names no colour, use her own colours from her references.
 
 ---
 

@@ -57,6 +57,10 @@ export interface AmountPickerProps {
   /** The button's words ("Sell ×12"). */
   confirmLabel: (n: number) => React.ReactNode;
   onConfirm: (n: number) => void;
+  /** Quick picks in place of the usual 1 · 10 · ¼ · ½ · All (an overseer's cap: 100 · 500 · 1K…). */
+  quick?: number[];
+  /** A second button beside the confirm ("No cap"); closes the sheet. */
+  secondary?: { label: React.ReactNode; onClick: () => void };
 }
 
 export const AmountPicker: React.FC<AmountPickerProps> = ({
@@ -71,6 +75,8 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
   summary,
   confirmLabel,
   onConfirm,
+  quick: quickPicks,
+  secondary,
 }) => {
   const top = Math.max(min, max);
   const clamp = (n: number) => Math.max(min, Math.min(top, Math.round(n)));
@@ -93,9 +99,9 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
   };
 
   const quick = Array.from(
-    new Set([min, 10, Math.floor(top / 4), Math.floor(top / 2), top].filter((n) => n >= min && n <= top))
+    new Set((quickPicks ?? [min, 10, Math.floor(top / 4), Math.floor(top / 2), top]).filter((n) => n >= min && n <= top))
   ).sort((a, b) => a - b);
-  const quickLabel = (n: number) => (n === top && top > min ? "All" : n === Math.floor(top / 2) && n > 10 ? "½" : n === Math.floor(top / 4) && n > 10 ? "¼" : `${formatNum(n)}`);
+  const quickLabel = (n: number) => (quickPicks ? formatNum(n) : n === top && top > min ? "All" : n === Math.floor(top / 2) && n > 10 ? "½" : n === Math.floor(top / 4) && n > 10 ? "¼" : `${formatNum(n)}`);
 
   return (
     <Sheet
@@ -105,16 +111,30 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
       leading={leading}
       subtitle={subtitle}
       footer={
-        <Button
-          variant="gold"
-          className="w-full"
-          onClick={() => {
-            onConfirm(value);
-            onClose();
-          }}
-        >
-          {confirmLabel(value)}
-        </Button>
+        <div className={cx(secondary && "grid grid-cols-2 gap-2")}>
+          {secondary && (
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => {
+                secondary.onClick();
+                onClose();
+              }}
+            >
+              {secondary.label}
+            </Button>
+          )}
+          <Button
+            variant="gold"
+            className="w-full"
+            onClick={() => {
+              onConfirm(value);
+              onClose();
+            }}
+          >
+            {confirmLabel(value)}
+          </Button>
+        </div>
       }
     >
       <div className="flex items-center justify-center gap-3">

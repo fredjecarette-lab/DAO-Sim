@@ -21,7 +21,9 @@ import { masteryProgress } from "../../data/skills/xp";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { FORGED_TOOL_SPEED, TOOLS, getTool, toolSpeedOf, type ToolSkill } from "../../data/skills/tools";
-import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
+import { OVERSEER_QUEUE_MAX, canUseNode, overseerQueue, overseerSpeed, overseerStock, overseerTarget, skillLevel } from "../../game/skillsEngine";
+import type { OverseerQueueEntry } from "../../types/skills";
+import { formatNum } from "../../utils/formatNum";
 import { NewTag, OutgrownTag, xpLabel } from "./skillUi";
 import { GazetteerStrip } from "../world/Gazetteer";
 import { gazetteerReady } from "../../game/gazetteers";
@@ -36,9 +38,9 @@ import { regionIndexOf } from "../../data/regions";
 import { REGION_GATHERING } from "../../data/skills/secondSpots";
 import { regionMastery, regionNotes } from "../../game/gatheringLore";
 import { personalize } from "../../game/playerName";
-import { Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { AmountPicker, Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
-import { Lock } from "lucide-react";
+import { ChevronDown, ChevronUp, Lock, X } from "lucide-react";
 import { openItemInfo } from "../../utils/itemInfo";
 import type { ItemKind } from "../ui";
 import { GatherStage } from "./GatherStage";
@@ -331,7 +333,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   // works there with you).
   const overseerSlot = game.lifeSkills.overseers?.[skill];
   const overseer = overseerSlot ? game.companions.find((c) => c.id === overseerSlot.companionId && c.recruited) ?? null : null;
-  const overseerNode = overseerSlot ? nodes.find((n) => n.id === overseerSlot.nodeId) ?? null : null;
+  // The spot they work now (their queue's first one below its cap); resting, the last one they worked.
+  const overseerNow = overseerSlot ? overseerTarget(game, skill) : null;
+  const overseerResting = !!overseerSlot && !overseerNow;
+  const overseerNode = overseerNow ?? (overseerSlot ? nodes.find((n) => n.id === overseerSlot.nodeId) ?? null : null);
   const active = activeNode ? speedOf(activeNode) : null;
   const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
   // Where the current action stands, read when the bar mounts (it then runs on its own).
@@ -442,7 +447,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <div className="flex w-[64px] shrink-0 flex-col items-center gap-0.5 text-center" title={`Overseer ${overseer.name} · ${nodeItemName(overseerNode)}`}>
                 <DaoImg src={smallArt(rosterPortrait(overseer)) ?? rosterPortrait(overseer)} alt={overseer.name} className="h-10 w-10 rounded-full border border-gold object-cover object-top" />
                 <span className="text-[9.5px] font-bold uppercase tracking-[0.06em] text-ink-3">Overseer</span>
-                <span className="w-full truncate text-[10.5px] leading-tight text-ink-2">{nodeItemName(overseerNode)}</span>
+                <span className="w-full truncate text-[10.5px] leading-tight text-ink-2">{overseerResting ? "Resting" : nodeItemName(overseerNode)}</span>
               </div>
             )}
           </div>
@@ -475,15 +480,17 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
               <div className="truncate text-[15px] font-bold leading-tight text-ink">{overseer.name}</div>
               <div className="truncate text-[11.5px] text-ink-3">
-                {nodeItemName(overseerNode)} · {overseerNode.name}
+                {overseerResting ? "Resting · all stocked" : `${nodeItemName(overseerNode)} · ${overseerNode.name}`}
               </div>
-              <CycleBar
-                key={`${overseerNode.id}_${syncKey}`}
-                className="mt-2"
-                durationMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
-                elapsedMs={overseerSlot.progressMs}
-                label={`${overseer.name} at work`}
-              />
+              {!overseerResting && (
+                <CycleBar
+                  key={`${overseerNode.id}_${syncKey}`}
+                  className="mt-2"
+                  durationMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
+                  elapsedMs={overseerSlot.progressMs}
+                  label={`${overseer.name} at work`}
+                />
+              )}
             </div>
           </div>
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
@@ -685,6 +692,115 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
   );
 };
 
+/** Caps offered at a tap on the wheel's sheet. */
+const CAP_PICKS = [100, 500, 1000, 5000];
+const CAP_MAX = 50_000;
+
+/**
+ * The overseer's spots in order (owner, Dec 2026: “set a queue and cap for an overseer instead of just a single
+ * item”): each row its material, the stock now against its cap, the cap (the amount wheel) and ▲ ▼ ✕; the spot
+ * worked now is marked, and a line says when every spot is stocked. Rules in game/skillsEngine.ts (overseerTarget).
+ */
+const OverseerQueueList: React.FC<{ game: GameState; skill: GatheringSkillId; nodes: GatheringNodeDef[]; actions: LifeSkillActions }> = ({
+  game,
+  skill,
+  nodes,
+  actions,
+}) => {
+  const queue = overseerQueue(game, skill);
+  const target = overseerTarget(game, skill);
+  const [capFor, setCapFor] = useState<string | null>(null);
+  const set = (q: OverseerQueueEntry[]) => actions.setOverseerQueue(skill, q);
+  const move = (i: number, d: -1 | 1) => {
+    const q = [...queue];
+    [q[i], q[i + d]] = [q[i + d], q[i]];
+    set(q);
+  };
+  const free = nodes.filter((n) => !queue.some((e) => e.nodeId === n.id));
+  // After a spot with no cap the rest are never reached.
+  const openEnd = queue.findIndex((e) => e.cap == null);
+  const editing = capFor ? queue.find((e) => e.nodeId === capFor) : undefined;
+  const editNode = editing ? nodes.find((n) => n.id === editing.nodeId) : undefined;
+  return (
+    <div className="space-y-3">
+      {!target && <div className="text-[12px] font-semibold text-jade">Resting · all stocked</div>}
+      <ol className="divide-y divide-[color:var(--hairline)]">
+        {queue.map((e, i) => {
+          const node = nodes.find((n) => n.id === e.nodeId);
+          if (!node) return null;
+          const stock = overseerStock(game, node);
+          const now = target?.id === node.id;
+          const unreached = openEnd >= 0 && i > openEnd;
+          return (
+            <li key={e.nodeId} className={cx("flex items-center gap-2 py-1.5 first:pt-0 last:pb-0", unreached && "opacity-55")}>
+              <span className={cx("shrink-0 rounded-full p-0.5", now ? "ring-2 ring-gold" : "ring-1 ring-ink-2/20")}>
+                <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={32} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[13px] font-semibold leading-tight text-ink">{nodeItemName(node)}</div>
+                <div className="truncate text-[11.5px] tabular-nums text-ink-3">
+                  {formatNum(stock)} / {e.cap == null ? "∞" : formatNum(e.cap)}
+                  {now && <span className="font-semibold text-gold"> · now</span>}
+                  {unreached && " · not reached"}
+                </div>
+              </div>
+              <Button variant="ghost" size="sm" className="min-w-[52px] !px-2 tabular-nums" aria-label={`Cap for ${nodeItemName(node)}`} onClick={() => setCapFor(e.nodeId)}>
+                {e.cap == null ? "∞" : formatNum(e.cap)}
+              </Button>
+              <div className="flex shrink-0">
+                <Button variant="quiet" size="sm" className="!w-8 !px-0 !text-ink-3" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button variant="quiet" size="sm" className="!w-8 !px-0 !text-ink-3" aria-label="Move down" disabled={i === queue.length - 1} onClick={() => move(i, 1)}>
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button
+                  variant="quiet"
+                  size="sm"
+                  className="!w-8 !px-0 !text-ink-3"
+                  aria-label={`Remove ${nodeItemName(node)}`}
+                  disabled={queue.length <= 1}
+                  onClick={() => set(queue.filter((_, j) => j !== i))}
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {queue.length < OVERSEER_QUEUE_MAX && free.length > 0 && (
+        <ChoicePicker
+          key={queue.length}
+          label="Add a spot"
+          placeholder="Add a spot"
+          value=""
+          onChange={(id) => set([...queue, { nodeId: id }])}
+          options={free.map((n) => ({
+            value: n.id,
+            label: nodeItemName(n),
+            sub: n.name,
+            icon: <ItemIcon kind="resource" itemKey={n.primaryDrop.key} size={36} />,
+          }))}
+        />
+      )}
+      <AmountPicker
+        open={!!editing && !!editNode}
+        onClose={() => setCapFor(null)}
+        title="Keep in stock"
+        leading={editNode ? <ItemIcon kind="resource" itemKey={editNode.primaryDrop.key} size={36} /> : undefined}
+        subtitle={editNode ? `${nodeItemName(editNode)} · ${formatNum(overseerStock(game, editNode))} held` : undefined}
+        max={CAP_MAX}
+        initial={editing?.cap ?? 500}
+        quick={CAP_PICKS}
+        confirmLabel={(n) => `Cap ${n.toLocaleString("en-GB")}`}
+        onConfirm={(n) => set(queue.map((e) => (e.nodeId === capFor ? { nodeId: e.nodeId, cap: n } : e)))}
+        secondary={{ label: "No cap", onClick: () => set(queue.map((e) => (e.nodeId === capFor ? { nodeId: e.nodeId } : e))) }}
+      />
+    </div>
+  );
+};
+
 const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: LifeSkillActions }> = ({ game, skill, actions }) => {
   const slot = game.lifeSkills.overseers[skill];
   const comp = slot ? game.companions.find((c) => c.id === slot.companionId) : null;
@@ -700,10 +816,10 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
       <Panel animate>
         <ScrollHeader title="Overseer" meta={comp ? `${Math.round(overseerSpeed(comp.level) * 100)}% of your speed` : undefined} />
         <p className="mb-2 text-[12px] leading-snug text-ink-3">
-          One spot · offline too · materials, no XP
+          Up to {OVERSEER_QUEUE_MAX} spots · offline too · materials, no XP
         </p>
         {comp && slot ? (
-          <div className="space-y-2">
+          <div className="space-y-3">
             <div className="flex items-center gap-3">
               <DaoImg src={comp.portraitUrl} alt="" className="h-11 w-11 shrink-0 rounded-full border border-gold object-cover object-top" />
               <div className="min-w-0 flex-1">
@@ -717,18 +833,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
                 Dismiss
               </Button>
             </div>
-            <div className="text-[12px] font-semibold text-ink-2">Works at</div>
-            <ChoicePicker
-              label="Works at"
-              value={slot.nodeId}
-              onChange={(id) => actions.setOverseerNode(skill, id)}
-              options={nodes.map((n) => ({
-                value: n.id,
-                label: n.name,
-                sub: nodeItemName(n),
-                icon: <ItemIcon kind="resource" itemKey={n.primaryDrop.key} size={36} />,
-              }))}
-            />
+            <OverseerQueueList game={game} skill={skill} nodes={nodes} actions={actions} />
           </div>
         ) : roster.length === 0 ? (
           <EmptyState glyph="監" title="No companions yet" body="Recruit at the Mountain Gate" />

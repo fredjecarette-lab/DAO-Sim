@@ -54,6 +54,20 @@ const CLAIM_MS = 1500;
 export function claimCardTurn(): void {
   claimedAt = performance.now();
 }
+/** Cards that come by themselves are spaced out (owner, Dec 2026: “too many pop-ups, too fast”): after one has had
+ *  its turn, the next waits this long, however quickly the first was closed. Cards you just caused don't wait. */
+export const CARD_GAP_MS = 150_000;
+/** While the away report is fresh, nothing opens by itself: you read what happened first. */
+let heldUntil = -Infinity;
+export function holdCards(ms: number): void {
+  heldUntil = ms > 0 ? performance.now() + ms : -Infinity;
+}
+/** For cards that open by themselves (useCardTurn): everything cardMustWait checks, plus the gap and the hold. */
+export function autoCardMustWait(): boolean {
+  if (cardMustWait()) return true;
+  if (performance.now() < heldUntil) return true;
+  return performance.now() - claimedAt < CARD_GAP_MS;
+}
 // The last tap anywhere: a card that pops up mid-tap takes the tap meant for the page (playtest: a calling opened over
 // a companion's page just as Talk was pressed, and swallowed it). Cards wait until the hands have been still a moment.
 let lastTapAt = -Infinity;

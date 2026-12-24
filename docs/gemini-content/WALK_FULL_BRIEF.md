@@ -179,9 +179,20 @@ Colours: where a set names no colour, use her own colours from her references.
 
 ---
 
+## Also in this batch: two redraws outside the Walk
+
+- **`talks/waner_t04.webp`** (4:5, 1200 × 1500): Ye Wan'er's fourth talk, as in your references for her talks. The last
+  one came back with three hands (one holding a cup, another at her lips); paint her with two.
+- **`keepsakes/lantern_qingmo.webp`** (square 1024 × 1024, cut out on a plain background): Qingmo's Lantern Festival
+  keepsake, as in your references for the other lantern keepsakes. Redo it clean and sharp.
+
+---
+
 ## What to deliver
 ```
 walk-batch-N.zip
+  talks/waner_t04.webp
+  keepsakes/lantern_qingmo.webp
   walk/<region>_<sky|far|mid|near|fore>.webp
   together/<companion>.webp
   walkstories/<story id>.webp

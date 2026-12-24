@@ -83,6 +83,27 @@ function fibre(w: number, phase: number, amp = 0.9): string {
   return out.join(" ");
 }
 
+/** The glint's run along the thread: it follows the sag and the drooping ends, not a straight line (owner, Dec 2026).
+ *  Keyframes of translate only (sampled from sagY), so it stays on the compositor; a CSS animation, so it pauses with
+ *  the rest when the card is out of view (.anim-off). Out of 7 s it runs in the first half, then rests. */
+const GLINT_W = 44;
+const GLINT_H = 12;
+function glintKeyframes(name: string, w: number): string {
+  const steps: string[] = [];
+  const N = 24;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const x = -0.04 * w + t * 1.08 * w;
+    const y = sagY(Math.max(0, Math.min(w, x)), w);
+    const pct = (t * 50).toFixed(2);
+    const op = pct === "0.00" ? 0 : t < 0.16 ? Math.min(1, t / 0.16) : t > 0.84 ? Math.max(0, (1 - t) / 0.16) : 1;
+    steps.push(`${pct}%{transform:translate3d(${(x - GLINT_W / 2).toFixed(1)}px,${(y - GLINT_H / 2).toFixed(1)}px,0);opacity:${op.toFixed(2)}}`);
+  }
+  const end = -0.04 * w + 1.08 * w;
+  steps.push(`100%{transform:translate3d(${(end - GLINT_W / 2).toFixed(1)}px,${(sagY(w, w) - GLINT_H / 2).toFixed(1)}px,0);opacity:0}`);
+  return `@keyframes ${name}{${steps.join("")}}`;
+}
+
 /** The width the thread is drawn at (real pixels, so its knots stay round). */
 function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -182,7 +203,12 @@ const Thread: React.FC<{ start: string; step: number; id: string }> = ({ start, 
           })}
         </svg>
       )}
-      <span className="unw-sheen" />
+      {w > 0 && (
+        <>
+          <style>{glintKeyframes(`${g}-glint`, w)}</style>
+          <span className="unw-sheen" style={{ width: GLINT_W, height: GLINT_H, animationName: `${g}-glint` }} />
+        </>
+      )}
       {UNWRITTEN_STEPS.map((name, i) => (
         <span
           key={name}

@@ -2899,19 +2899,14 @@ em .scene-narr, em .scene-speech { color: inherit; }
 /* Unwritten (components/companions/UnwrittenPanel.tsx): the fate thread, a fine twisted cord. A glint runs along it
    now and then; the knot waiting now breathes; a thread no Script holds glows. Transform and opacity only. */
 .unw-strand { isolation: isolate; }
+/* The glint follows the thread's curve: its keyframes are written per width in UnwrittenPanel (glintKeyframes). */
 .unw-sheen {
-  position: absolute; left: 0; top: 7px; width: 14%; height: 12px; pointer-events: none;
+  position: absolute; left: 0; top: 0; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(255, 248, 225, 0.85), rgba(255, 248, 225, 0) 70%);
   mix-blend-mode: soft-light; opacity: 0;
-  animation: unw-sheen 7s ease-in-out 1.2s infinite;
+  animation: unw-sheen 7s linear 1.2s infinite;
 }
 .unw-free .unw-sheen { animation-duration: 4.5s; mix-blend-mode: screen; }
-@keyframes unw-sheen {
-  0% { transform: translate3d(-40%, 0, 0); opacity: 0; }
-  8% { opacity: 1; }
-  42% { opacity: 1; }
-  50%, 100% { transform: translate3d(720%, 0, 0); opacity: 0; }
-}
 .unw-now-glow { transform-box: fill-box; transform-origin: center; opacity: 0.2; animation: unw-breathe 2.8s ease-in-out infinite; }
 @keyframes unw-breathe {
   0%, 100% { transform: scale(0.7); opacity: 0.12; }

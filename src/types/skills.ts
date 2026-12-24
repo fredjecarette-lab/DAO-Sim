@@ -80,10 +80,20 @@ export interface ActiveBuff {
 }
 
 /** A companion working a gathering location in the background. */
+/** One spot in an overseer's queue: worked until the bag holds `cap` of its material (no cap: worked for good). */
+export interface OverseerQueueEntry {
+  nodeId: string;
+  cap?: number;
+}
+
 export interface OverseerSlot {
   companionId: string;
+  /** The spot being worked now (or last, while resting). */
   nodeId: string;
   progressMs: number;
+  /** In order: they work the first spot whose material is below its cap, and rest when all are stocked.
+   *  Optional: older saves (and a single spot with no cap) work `nodeId` for good. */
+  queue?: OverseerQueueEntry[];
 }
 
 export interface SkillsState {

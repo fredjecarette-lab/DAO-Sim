@@ -26,7 +26,7 @@ import {
   ResourceKey,
   ScrollKey,
 } from "../types/game";
-import type { BuffSource, ConsumableEffect } from "../types/skills";
+import type { BuffSource, ConsumableEffect, OverseerQueueEntry, OverseerSlot } from "../types/skills";
 import {
   JobStation,
   JobUnitCost,
@@ -493,7 +493,8 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
     }
   }
 
-  // 2) Overseers (companions working a location; drops only).
+  // 2) Overseers (companions working a location; drops only). With a queue, they work the first spot whose
+  // material is below its cap, move on when it is stocked, and rest when all are (stepOverseerQueue).
   const overseers = state.lifeSkills.overseers;
   const entries = Object.entries(overseers) as [GatheringSkillId, NonNullable<(typeof overseers)[GatheringSkillId]>][];
   if (entries.length > 0) {
@@ -501,15 +502,21 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
     for (const [skill, slot] of entries) {
       const comp = state.companions.find((c) => c.id === slot.companionId && c.recruited);
       const node = GATHERING_NODES.find((n) => n.id === slot.nodeId && n.skill === skill);
-      if (!comp || !node) {
+      if (!comp || (!node && !slot.queue?.length)) {
         delete nextOverseers[skill];
         continue;
       }
       const speed = overseerSpeed(comp.level);
-      const actionMs = gatherActionMs(state, node, b) / speed;
+      if (slot.queue?.length) {
+        const r = stepOverseerQueue(state, skill, slot, speed, elapsedMs, b, now);
+        state = r.state;
+        nextOverseers[skill] = r.slot;
+        continue;
+      }
+      const actionMs = gatherActionMs(state, node!, b) / speed;
       const total = slot.progressMs + elapsedMs;
       const cycles = Math.min(GATHER_STEP_CAP, Math.floor(total / actionMs));
-      if (cycles > 0) state = performGatherActions(state, node, cycles, { player: false }, now).state;
+      if (cycles > 0) state = performGatherActions(state, node!, cycles, { player: false }, now).state;
       nextOverseers[skill] = { ...slot, progressMs: total - cycles * actionMs };
     }
     state = { ...state, lifeSkills: { ...state.lifeSkills, overseers: nextOverseers } };
@@ -566,6 +573,85 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
   return state;
 }
 
+/** Most spots an overseer's queue holds. */
+export const OVERSEER_QUEUE_MAX = 5;
+
+/** How much of a spot's material is in the bag (what a queue's cap is measured against). */
+export function overseerStock(state: GameState, node: GatheringNodeDef): number {
+  return state.resources[node.primaryDrop.key] ?? 0;
+}
+
+/** The overseer's spots in order: their queue, or the one spot they work for good (older saves). */
+export function overseerQueue(state: GameState, skill: GatheringSkillId): OverseerQueueEntry[] {
+  const slot = state.lifeSkills?.overseers?.[skill];
+  if (!slot) return [];
+  return slot.queue?.length ? slot.queue : [{ nodeId: slot.nodeId }];
+}
+
+/** The spot the overseer works now, or null while they rest (every spot stocked to its cap, or no overseer). */
+export function overseerTarget(state: GameState, skill: GatheringSkillId): GatheringNodeDef | null {
+  for (const e of overseerQueue(state, skill)) {
+    const node = GATHERING_NODES.find((n) => n.id === e.nodeId && n.skill === skill);
+    if (!node) continue;
+    if (e.cap == null || overseerStock(state, node) < e.cap) return node;
+  }
+  return null;
+}
+
+/** Most passes over a queue in one step: each pass works one stretch at one spot (see stepOverseerQueue). */
+const OVERSEER_QUEUE_PASSES = 96;
+
+/**
+ * An overseer with a queue, over `elapsedMs`. Time is worked in stretches: each pass picks the spot again
+ * (overseerTarget) and, below a cap, works only about half of what is missing (at the spot's average yield, so even
+ * a step where every find doubles lands on the cap), so a long absence closes in on a cap and stops there instead of
+ * running far past it. Stocked everywhere: they rest, and the rest of the time is not banked.
+ */
+function stepOverseerQueue(
+  state: GameState,
+  skill: GatheringSkillId,
+  slot: OverseerSlot,
+  speed: number,
+  elapsedMs: number,
+  b: LifeBonuses,
+  now: number
+): { state: GameState; slot: OverseerSlot } {
+  let nodeId = slot.nodeId;
+  let progress = slot.progressMs;
+  let left = elapsedMs;
+  for (let pass = 0; pass < OVERSEER_QUEUE_PASSES && left > 0; pass += 1) {
+    const node = overseerTarget(state, skill);
+    if (!node) {
+      left = 0;
+      break;
+    }
+    if (node.id !== nodeId) {
+      nodeId = node.id;
+      progress = 0;
+    }
+    const cap = overseerQueue(state, skill).find((e) => e.nodeId === node.id)?.cap;
+    const actionMs = gatherActionMs(state, node, b) / speed;
+    const total = progress + left;
+    const can = Math.min(GATHER_STEP_CAP, Math.floor(total / actionMs));
+    if (can <= 0) {
+      progress = total;
+      left = 0;
+      break;
+    }
+    let cycles = can;
+    if (cap != null) {
+      const avg = (node.primaryDrop.min + node.primaryDrop.max) / 2;
+      cycles = Math.min(can, Math.max(1, Math.ceil((cap - overseerStock(state, node)) / (2 * avg))));
+    }
+    state = performGatherActions(state, node, cycles, { player: false }, now).state;
+    const spent = cycles * actionMs;
+    left = Math.max(0, total - spent);
+    progress = 0;
+  }
+  // The pass limit only stops an endless loop; any time it left is kept as progress on the spot.
+  return { state, slot: { ...slot, nodeId, progressMs: progress + left } };
+}
+
 export function overseerSpeed(companionLevel: number): number {
   return Math.min(T.overseerMaxSpeed, T.overseerBaseSpeed + companionLevel * T.overseerSpeedPerLevel);
 }
@@ -608,7 +694,9 @@ export function assignOverseer(
       overseers[skill]?.nodeId ??
       GATHERING_NODES.filter((n) => n.skill === skill && canUseNode(state, n)).slice(-1)[0]?.id;
     if (!target) return state;
-    overseers[skill] = { companionId, nodeId: target, progressMs: 0 };
+    // A new companion at the same post keeps its queue.
+    const queue = nodeId ? undefined : state.lifeSkills.overseers[skill]?.queue;
+    overseers[skill] = queue ? { companionId, nodeId: target, progressMs: 0, queue } : { companionId, nodeId: target, progressMs: 0 };
     state = { ...state, stewards };
   }
   return { ...state, lifeSkills: { ...state.lifeSkills, overseers } };
@@ -620,8 +708,37 @@ export function setOverseerNode(state: GameState, skill: GatheringSkillId, nodeI
   if (!slot || !node || !canUseNode(state, node)) return state;
   return {
     ...state,
-    lifeSkills: { ...state.lifeSkills, overseers: { ...state.lifeSkills.overseers, [skill]: { ...slot, nodeId, progressMs: 0 } } },
+    lifeSkills: { ...state.lifeSkills, overseers: { ...state.lifeSkills.overseers, [skill]: { ...slot, nodeId, progressMs: 0, queue: undefined } } },
   };
+}
+
+/**
+ * Sets the overseer's queue: spots in order, each with an optional stock cap (spots you can't use yet, repeats and
+ * anything past OVERSEER_QUEUE_MAX are dropped). A single spot without a cap is stored as the plain spot, as before.
+ */
+export function setOverseerQueue(state: GameState, skill: GatheringSkillId, queue: OverseerQueueEntry[]): GameState {
+  const slot = state.lifeSkills.overseers[skill];
+  if (!slot) return state;
+  const seen = new Set<string>();
+  const clean: OverseerQueueEntry[] = [];
+  for (const e of queue) {
+    const node = GATHERING_NODES.find((n) => n.id === e.nodeId && n.skill === skill);
+    if (!node || seen.has(node.id) || !canUseNode(state, node)) continue;
+    seen.add(node.id);
+    const cap = typeof e.cap === "number" && Number.isFinite(e.cap) && e.cap > 0 ? Math.floor(e.cap) : undefined;
+    clean.push(cap != null ? { nodeId: node.id, cap } : { nodeId: node.id });
+    if (clean.length >= OVERSEER_QUEUE_MAX) break;
+  }
+  if (clean.length === 0) return state;
+  if (clean.length === 1 && clean[0].cap == null) return setOverseerNode(state, skill, clean[0].nodeId);
+  const next: OverseerSlot = { ...slot, queue: clean };
+  // Their spot now: the progress made at the old one doesn't carry over.
+  const now = overseerTarget({ ...state, lifeSkills: { ...state.lifeSkills, overseers: { ...state.lifeSkills.overseers, [skill]: next } } }, skill);
+  if (now && now.id !== slot.nodeId) {
+    next.nodeId = now.id;
+    next.progressMs = 0;
+  }
+  return { ...state, lifeSkills: { ...state.lifeSkills, overseers: { ...state.lifeSkills.overseers, [skill]: next } } };
 }
 
 export function equipTool(state: GameState, toolId: string): GameState | null {
@@ -1117,6 +1234,10 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
   const station = (Object.keys(STATION_SKILL) as JobStation[]).find((s) => STATION_SKILL[s] === skill);
   const job = station ? (state.jobs ?? []).find((j) => j.station === station && j.startedAt <= now) : null;
   if (job) return job.label;
-  if (over) return `Overseer at ${GATHERING_NODES.find((n) => n.id === over.nodeId)?.name ?? "work"}`;
+  if (over) {
+    // A queue all stocked: they rest ("Lin Yue at rest" on the Spirit Vein).
+    const at = overseerTarget(state, skill as GatheringSkillId);
+    return at ? `Overseer at ${at.name}` : "Overseer at rest";
+  }
   return null;
 }

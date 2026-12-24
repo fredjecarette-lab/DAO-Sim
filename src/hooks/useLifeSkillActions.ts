@@ -3,6 +3,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../types/game";
+import type { OverseerQueueEntry } from "../types/skills";
 import { lightLantern, type LanternSize } from "../game/lanterns";
 import { claimGazetteer } from "../game/gazetteers";
 import type { JobStation } from "../data/timedActions";
@@ -19,6 +20,7 @@ import {
   offerItems,
   sellItems,
   setOverseerNode,
+  setOverseerQueue,
   setProvisionDish,
   startCraft,
   startGathering,
@@ -43,6 +45,8 @@ export interface LifeSkillActions {
   buyTool: (toolId: string) => void;
   assignOverseer: (skill: GatheringSkillId, companionId: string | null) => void;
   setOverseerNode: (skill: GatheringSkillId, nodeId: string) => void;
+  /** The overseer's spots in order, each with an optional stock cap (game/skillsEngine.ts). */
+  setOverseerQueue: (skill: GatheringSkillId, queue: OverseerQueueEntry[]) => void;
   /** Ask a companion to work beside you (null: alone) (game/workTogether.ts). */
   setWorkmate: (skill: IdleSkillId, companionId: string | null) => void;
   eatDish: (dishId: string) => void;
@@ -113,6 +117,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
       ),
     assignOverseer: (skill, companionId) => run((g) => assignOverseer(g, skill, companionId), () => sound.harvest()),
     setOverseerNode: (skill, nodeId) => run((g) => setOverseerNode(g, skill, nodeId)),
+    setOverseerQueue: (skill, queue) => run((g) => setOverseerQueue(g, skill, queue)),
     setWorkmate: (skill, companionId) => run((g) => setWorkmate(g, skill, companionId), () => sound.harvest()),
     eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),

@@ -759,7 +759,7 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
         {realmNights(realmId).map((n, i) => {
           const block = nightBlock(game, realmId, n);
           const seen = nightSeen(game, realmId, n.id);
-          const art = !block ? nightArt(companionId, n, "front", true) : undefined;
+          // No painting on the door: a night's paintings are seen only once it is entered (owner, Dec 2026).
           return (
             <button
               key={n.id}
@@ -768,25 +768,19 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
               onClick={() => onOpen(n.id)}
               className={cx(
                 "rh-portrait pressable relative grid place-items-center overflow-hidden rounded-md text-center disabled:cursor-not-allowed",
-                // Four nights stand two by two: one still locked needs no full painting's height.
-                block && realmNights(realmId).length === 4 ? "aspect-[3/2]" : "aspect-[3/4]",
+                realmNights(realmId).length === 4 ? "aspect-[3/2]" : "aspect-[4/5]",
                 block && "rh-portrait-locked"
               )}
             >
-              {art && <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />}
-              {art ? (
-                <span className="cs-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-1.5 pb-1.5 pt-6 text-left">
-                  <span className="block font-heading text-[12px] leading-tight text-white">{n.title}</span>
-                  <span className="mt-0.5 block text-[10px] font-semibold text-white/75">{seen ? "Again" : `New · +${HALL_TUNING.night} favour`}</span>
+              <span className="relative flex flex-col items-center gap-1 p-1.5">
+                <span className="grid h-7 w-7 place-items-center rounded-[4px] font-heading text-[14px] text-[color:var(--book-ink)]">
+                  {block ? <InkIcon name="lock" size={14} /> : NIGHT_NUM[i]}
                 </span>
-              ) : (
-                <span className="relative flex flex-col items-center gap-1 p-1.5">
-                  <span className="grid h-7 w-7 place-items-center rounded-[4px] font-heading text-[14px] text-ink-3">
-                    {block ? <InkIcon name="lock" size={14} /> : NIGHT_NUM[i]}
-                  </span>
-                  <span className="text-[10.5px] font-semibold leading-tight text-ink-2">{block ? NIGHT_NEEDS(n, block) : n.title}</span>
-                </span>
-              )}
+                <span className="text-[10.5px] font-semibold leading-tight text-ink-2">{block ? NIGHT_NEEDS(n, block) : n.title}</span>
+                {!block && (
+                  <span className="text-[10px] font-semibold text-ink-3">{seen ? "Again" : `New · +${HALL_TUNING.night} favour`}</span>
+                )}
+              </span>
               {!block && !seen && <span aria-hidden className="rh-dot absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-vermilion" />}
             </button>
           );

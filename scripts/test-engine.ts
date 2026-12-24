@@ -4684,6 +4684,96 @@ test("a long absence at the fastest gathering pace is paid in the catch-up, not 
   assert.ok((after.activeTask as { progressMs: number }).progressMs < actionMs * 2, "progress held back for the next tick");
 });
 
+// ----------------------------------------------------------------------------- overseer queues (owner, Dec 2026)
+/** A mining overseer who may work copper and cold iron, the bag empty of both. */
+async function overseerSetup(queue?: { nodeId: string; cap?: number }[]) {
+  const { assignOverseer, setOverseerQueue } = await import("../src/game/skillsEngine");
+  const base = fresh();
+  const comp = base.companions[0];
+  let s = {
+    ...base,
+    realmIndex: Math.max(base.realmIndex, 1),
+    skillXp: { ...base.skillXp, mining: XP_TABLE[10] },
+    companions: base.companions.map((c) => (c.id === comp.id ? { ...c, recruited: true } : c)),
+    resources: { ...base.resources, copper_ore: 0, cold_iron: 0 },
+  } as GameState;
+  s = assignOverseer(s, "mining", comp.id, "mine_copper");
+  if (queue) s = setOverseerQueue(s, "mining", queue);
+  return s;
+}
+
+test("an overseer works the first spot to its cap, then the next", async () => {
+  const { overseerTarget } = await import("../src/game/skillsEngine");
+  let s = await overseerSetup([{ nodeId: "mine_copper", cap: 20 }, { nodeId: "mine_iron" }]);
+  assert.equal(s.lifeSkills.overseers.mining?.queue?.length, 2);
+  assert.equal(overseerTarget(s, "mining")?.id, "mine_copper");
+  const now = Date.now();
+  for (let i = 0; i < 40 && (s.resources.copper_ore ?? 0) < 20; i += 1) s = stepLifeSkills(s, 60_000, now + i * 60_000);
+  assert.ok((s.resources.copper_ore ?? 0) >= 20, "copper reached its cap");
+  assert.equal(overseerTarget(s, "mining")?.id, "mine_iron", "on to the next spot");
+  const copper = s.resources.copper_ore ?? 0;
+  s = stepLifeSkills(s, 10 * 60_000, now + 3_600_000);
+  assert.equal(s.lifeSkills.overseers.mining?.nodeId, "mine_iron", "nodeId names the spot worked now");
+  assert.ok((s.resources.cold_iron ?? 0) > 0, "iron gathered");
+  assert.ok((s.resources.copper_ore ?? 0) <= copper + 2, "copper left alone (only a stray bonus find)");
+});
+
+test("an overseer rests when every spot is stocked, and goes back when stock is used", async () => {
+  const { overseerTarget } = await import("../src/game/skillsEngine");
+  let s = await overseerSetup([{ nodeId: "mine_copper", cap: 30 }, { nodeId: "mine_iron", cap: 30 }]);
+  s = { ...s, resources: { ...s.resources, copper_ore: 30, cold_iron: 40 } };
+  assert.equal(overseerTarget(s, "mining"), null, "all stocked: resting");
+  const rested = stepLifeSkills(s, 30 * 60_000, Date.now());
+  assert.equal(rested.resources.copper_ore, 30, "no copper while resting");
+  assert.equal(rested.resources.cold_iron, 40, "no iron while resting");
+  // You spend some copper: they go back to it by themselves.
+  const used = { ...rested, resources: { ...rested.resources, copper_ore: 5 } };
+  assert.equal(overseerTarget(used, "mining")?.id, "mine_copper");
+  const back = stepLifeSkills(used, 30 * 60_000, Date.now());
+  assert.ok((back.resources.copper_ore ?? 0) >= 30, "copper topped up again");
+  assert.ok((back.resources.copper_ore ?? 0) <= 34, `stops near the cap (${back.resources.copper_ore})`);
+  // The queue survives a save.
+  assert.deepEqual(normalizeState(JSON.parse(JSON.stringify(back))).lifeSkills.overseers.mining?.queue, back.lifeSkills.overseers.mining?.queue);
+});
+
+test("an overseer from an older save (no queue) works their one spot as before", async () => {
+  const { overseerTarget } = await import("../src/game/skillsEngine");
+  const s = await overseerSetup();
+  const old = normalizeState(JSON.parse(JSON.stringify({ ...s, lifeSkills: { ...s.lifeSkills, overseers: { mining: { companionId: s.companions.find((c) => c.recruited)!.id, nodeId: "mine_copper", progressMs: 0 } } } })));
+  assert.equal(old.lifeSkills.overseers.mining?.queue, undefined);
+  assert.equal(overseerTarget(old, "mining")?.id, "mine_copper");
+  const after = stepLifeSkills({ ...old, resources: { ...old.resources, copper_ore: 1_000_000 } }, 30 * 60_000, Date.now());
+  assert.ok((after.resources.copper_ore ?? 0) > 1_000_000, "no cap: works on however much is held");
+  assert.equal(after.lifeSkills.overseers.mining?.nodeId, "mine_copper");
+});
+
+test("twelve hours away don't run an overseer far past a cap", async () => {
+  const { gatherActionMs, overseerSpeed } = await import("../src/game/skillsEngine");
+  const s = await overseerSetup([{ nodeId: "mine_copper", cap: 150 }, { nodeId: "mine_iron", cap: 100 }]);
+  const node = GATHERING_NODES.find((n) => n.id === "mine_copper")!;
+  const comp = s.companions.find((c) => c.recruited)!;
+  // One 10-minute chunk at this pace would be dozens of actions; the cap must hold well inside that.
+  const perChunk = Math.floor(600_000 / (gatherActionMs(s, node) / overseerSpeed(comp.level)));
+  assert.ok(perChunk > 20, `a chunk is ${perChunk} actions`);
+  const away = stepLifeSkills(s, 12 * 3_600_000, Date.now());
+  const copper = away.resources.copper_ore ?? 0;
+  const iron = away.resources.cold_iron ?? 0;
+  assert.ok(copper >= 150 && copper <= 150 + 6, `copper ${copper} for a cap of 150`);
+  assert.ok(iron >= 100 && iron <= 100 + 6, `iron ${iron} for a cap of 100`);
+  assertFinite(away.lifeSkills.overseers, "overseers");
+  // A queue keeps at most five spots, only ones you can use, each once.
+  const { setOverseerQueue, OVERSEER_QUEUE_MAX } = await import("../src/game/skillsEngine");
+  const q = setOverseerQueue(s, "mining", [
+    { nodeId: "mine_copper", cap: 10 },
+    { nodeId: "mine_copper" },
+    { nodeId: "mine_starsteel" },
+    { nodeId: "log_bamboo" },
+    { nodeId: "mine_iron", cap: -3 },
+  ]);
+  assert.deepEqual(q.lifeSkills.overseers.mining?.queue, [{ nodeId: "mine_copper", cap: 10 }, { nodeId: "mine_iron" }]);
+  assert.equal(OVERSEER_QUEUE_MAX, 5);
+});
+
 test("time away pays what the same time played does, levels gained on the way included", () => {
   const s: GameState = { ...fresh(), activeTask: { kind: "gather", nodeId: "mine_copper", progressMs: 0 } };
   const now = Date.now();

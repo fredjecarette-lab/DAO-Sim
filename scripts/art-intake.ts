@@ -194,6 +194,17 @@ if (placedWebp.length) {
   } catch (e) {
     console.warn("cutout-gaps.py did not run (python3 with numpy, scipy and Pillow needed):", (e as Error).message.split("\n")[0]);
   }
+  // Cream paper the colour-only cutters left inside loops (between strands, inside a ring or belt), found
+  // with a background-removal model (scripts/cutout-clean.py; pip install "rembg[cpu]").
+  try {
+    const log = execFileSync("python3", ["-I", path.join(ROOT, "scripts/cutout-clean.py"), ...placedWebp], { encoding: "utf8" });
+    for (const line of log.split("\n").filter(Boolean)) {
+      const it = placeable.find((i) => line.startsWith(`${i.cat}/${i.id}:`));
+      if (it) it.notes.push(line.split(": ")[1]);
+    }
+  } catch (e) {
+    console.warn("cutout-clean.py did not run (pip install \"rembg[cpu]\"):", (e as Error).message.split("\n")[0]);
+  }
 }
 
 if (!DRY && texts.length) {

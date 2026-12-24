@@ -41,11 +41,12 @@ export const UnwrittenNightCard: React.FC<{ c: Companion; game: GameState; onSpe
     );
   }
 
-  const tile = unwrittenNightArt(c.id, "front", true) ?? unwrittenNightArt(c.id, "back", true);
+  // The door shows her portrait, not the night's painting: that is seen only once the night is entered (owner, Dec 2026).
+  const tile = c.portraitUrl;
   return (
     <Panel padding="none" className="overflow-hidden">
       <button type="button" onClick={() => setOpen(true)} className="pressable relative block aspect-[16/9] w-full overflow-hidden text-left" aria-label={`${night.title}: ${seen ? "replay" : "spend the night"}`}>
-        {tile && <img src={tile} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_22%]" />}
+        {tile && <img src={tile} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_16%]" />}
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
         <span className="cs-dark absolute inset-x-0 bottom-0 flex items-end gap-2.5 p-3">
           <Seal glyph="夜" tone={seen ? "vermilion" : "gold"} size={34} stamp={seen} />

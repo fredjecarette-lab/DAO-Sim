@@ -62,6 +62,13 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
           nodeId: s.nodeId,
           progressMs: typeof s.progressMs === "number" ? s.progressMs : 0,
         };
+        // The queue (optional): spots in order, each with a stock cap.
+        if (Array.isArray(s.queue)) {
+          const queue = s.queue
+            .filter((q): q is { nodeId: string; cap?: number } => isObj(q) && typeof q.nodeId === "string")
+            .map((q) => (typeof q.cap === "number" && Number.isFinite(q.cap) && q.cap > 0 ? { nodeId: q.nodeId, cap: Math.floor(q.cap) } : { nodeId: q.nodeId }));
+          if (queue.length > 0) overseers[skill as GatheringSkillId]!.queue = queue;
+        }
       }
     }
   }

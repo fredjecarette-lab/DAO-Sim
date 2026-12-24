@@ -401,11 +401,11 @@ const SeasonSheetView: React.FC<{
         {choosing && (eveDone || s.eve) && eves.length > 0 && (
           <div className="grid grid-cols-3 gap-2">
             {eves.map((c) => {
-              const set = seasonBoudoir(c, s.season)[0];
               return (
                 <button key={c.id} type="button" onClick={() => onEve(c.id)} className="pressable flex min-w-0 flex-col gap-1">
                   <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md ring-1 ring-gold/50">
-                    <DaoImg src={set ?? smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                    {/* Her portrait, not the eve's painting: that shows only once the eve is entered (owner, Dec 2026). */}
+                    <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
                     {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-ink/60 py-0.5 text-center text-[10px] font-bold text-white">Again</span>}
                   </span>
                   <span className="w-full truncate text-center text-[11.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>

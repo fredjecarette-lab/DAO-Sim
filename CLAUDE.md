@@ -42,7 +42,14 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   flags names the game doesn't know (with the closest real id), and writes a review sheet to
   `art-review/<zip>.html/.png` for the owner. It also clears white background left inside cut-outs (under an arm,
   inside a rope loop: white patches in dark mode) with `scripts/cutout-gaps.py`; painted white that looks like a gap
-  goes in its EXCLUDE list. Run it once per picture (a second run can eat painted white beside a cleared gap). `npm run art-coverage` lists what's still missing
+  goes in its EXCLUDE list. Run it once per picture (a second run can eat painted white beside a cleared gap).
+  Then `scripts/cutout-clean.py` (needs `pip install "rembg[cpu]"`; the isnet model, 170 MB, downloads on first use) asks a
+  background-removal model which pixels are the subject. It clears cream paper the colour-only cutters left inside
+  loops (between a pendant's strands, inside a ring or belt, between ribbons) and page scraps at the border, and
+  unmixes the edge from the paper. Painted white the model calls subject stays; paper-filled smoke that is the
+  subject goes in its EXCLUDE list. Judge on the light page: paper vanishes there, painted white keeps its outline.
+  A cut that ate painted white (the bamboo panda's face, Dec 2026): `--restore` gives the alpha back, in the colours
+  of the picture's last paper-background version in git; add `--hull` for a round vignette. `npm run art-coverage` lists what's still missing
   (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.
 - Other pictures (portraits, illustrations) live in `src/assets/images`; `npm run optimize-images` converts
   JPG/PNG to WebP at quality 90 without shrinking.

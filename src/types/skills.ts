@@ -130,6 +130,8 @@ export interface SkillsState {
   insightCarrySec?: number;
   /** Partial Meditation XP carried between ticks. */
   meditationXpCarry?: number;
+  /** Partial gathering XP per skill, carried between completions (your own action). Optional: older saves. */
+  gatherXpCarry?: Partial<Record<IdleSkillId, number>>;
   /**
    * What your own gathering action brought in at its last completion (the gathering scene shows each
    * item coming out of the vein, tree, herb patch, water or snare). Kept only for the screen.

@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { bringToTop, settle } from "../../utils/pageScroll";
 import { LoreLinked, LoreScope } from "../ui/LoreText";
 import type { GameState, JumpTarget } from "../../types/game";
 import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
@@ -33,6 +34,16 @@ export const StoryScene: React.FC<{
   const conds = sceneConditions(beat, game, playerPower);
   const extras = conds.length > 1 ? conds : [];
   const wait = progress.met ? null : recruitHint(beat, game, playerPower);
+  // Back at a scene already read, its task now done: open at the task and its button, not at the top of the
+  // text read before (playtest: "Continue the story" sat a long scroll down, under the scroll's footer).
+  const goalRef = useRef<HTMLDivElement>(null);
+  const returning = progress.met && Boolean(game.storyBeatsSeen?.includes(beat.id));
+  useEffect(() => {
+    if (!returning) return;
+    return settle(() => bringToTop(goalRef.current, 16));
+    // Once per scene: a later re-render must not pull the page back.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [beat.id]);
   // The chapter's echo of a past life: the first rebirth's, then a second and a third telling (echoes.ts).
   const lives = game.pastLives?.length ?? 0;
   const echoText =
@@ -109,7 +120,7 @@ export const StoryScene: React.FC<{
         </div>
       )}
 
-      <div className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
+      <div ref={goalRef} className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
           <span className="min-w-0">{objectiveText(beat, progress, game)}</span>
           <span className="shrink-0 tabular-nums">

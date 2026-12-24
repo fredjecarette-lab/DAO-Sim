@@ -151,7 +151,7 @@ import { bookEventsBetween } from "./game/companionBook";
 import { journalGathering } from "./game/bookJournal";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
-import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
+import { addSkillXp, canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
 import { autoDuelPicks, spendDuelSupply } from "./game/duelSupplies";
 import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { SKILL_DEFS } from "./data/skills/skillDefs";
@@ -172,7 +172,7 @@ import { MAIDEN_QUESTLINES } from "./data/skillsAndQuests";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
-import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
+import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst, tickStepMs } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
 import { addPillToxicity, comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
@@ -921,13 +921,15 @@ export default function App() {
           if (summary) awaySummaryRef.current = summary;
           return next;
         }
+        const stepMs = tickStepMs(prev.lastTickAt, tickNow);
         const rates = calculateEconomyRates(prev);
-        const nextStones = prev.stones + rates.stonesPerSec;
+        const nextStones = prev.stones + (rates.stonesPerSec * stepMs) / 1000;
         const baseTick: GameState = {
           ...prev,
           stones: nextStones,
-          techniqueMastery: addTechniqueMastery(prev, 1),
-          lastTickAt: tickNow,
+          techniqueMastery: addTechniqueMastery(prev, stepMs / 1000),
+          // Never back in time: with the clock set back an hour and then right again, that hour was paid twice.
+          lastTickAt: Math.max(prev.lastTickAt, tickNow),
         };
         // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
         // What the second brought in counts toward each item's lore (game/itemTally.ts).
@@ -935,7 +937,7 @@ export default function App() {
           prev,
           stepTravel(
             completeFinishedJobs(
-              stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
+              stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, stepMs, runSteward), stepMs, tickNow), tickNow),
               tickNow
             ),
             tickNow
@@ -1951,6 +1953,9 @@ export default function App() {
     const safetyLogs: string[] = [];
     let totalHeal = 0;
     let playerMaxHp = combat.playerMaxHp;
+    // Healing stops at full health, but a campaign that marched in above it (its squad at up to 120%) keeps the extra
+    // until blows wear it down (it used to be cut back to full on the first round).
+    const hpCap = () => Math.max(playerMaxHp, curHp);
 
     if (woodRegenPct > 0) {
       totalHeal += Math.max(2, Math.round(playerMaxHp * woodRegenPct));
@@ -2166,7 +2171,7 @@ export default function App() {
           guardCd,
           dodgeCd,
           enemyHp: 0,
-          playerHp: Math.min(playerMaxHp, curHp + totalHeal),
+          playerHp: Math.min(hpCap(), curHp + totalHeal),
           activeActorId: actingId,
           lastSkillText: `${enemyName} falls before ${prev.protagonist.name}'s blade!`,
           enemyWeakenPct: totalWeakenPct,
@@ -2206,7 +2211,7 @@ export default function App() {
     const enemyDmg = didDodge || curShield || foeMissed ? 0 : rawEnemyDmg;
     const nextPlayerHp = Math.max(
       0,
-      Math.min(playerMaxHp, curHp + totalHeal) - enemyDmg
+      Math.min(hpCap(), curHp + totalHeal) - enemyDmg
     );
     const counterLine = didDodge
       ? `Sidestepped ${enemyName}'s ${wasTelegraphed ? "Heavy Strike" : "attack"} completely!`
@@ -3860,11 +3865,6 @@ export default function App() {
           (nextPills.lotusIncense ?? 0) - step.reqIncense
         );
       }
-      const nextSkillXp = { ...prev.skillXp };
-      if (step.xpBonus) {
-        nextSkillXp[step.xpBonus.skill] =
-          (nextSkillXp[step.xpBonus.skill] ?? 0) + step.xpBonus.amount;
-      }
       const nextFlags =
         step.setFlag && !prev.storyFlags.includes(step.setFlag)
           ? [...prev.storyFlags, step.setFlag]
@@ -3877,7 +3877,6 @@ export default function App() {
         resources: nextResources,
         scrolls: nextScrolls,
         pills: nextPills,
-        skillXp: nextSkillXp,
         insightPoints: prev.insightPoints + step.rewardInsight,
         storyFlags: nextFlags,
         companionQuests: {
@@ -3905,7 +3904,9 @@ export default function App() {
           `${comp.name}’s tale (${nextStage}/${totalStages}): “${step.title.replace(/^[IVXL]+\.\s*/, "")}” · +${step.rewardInsight} Dao Insight, +${stonesReward} Stones`
         ),
       };
-      return keepsake ? grantKeepsake(after, companionId, "tale", keepsake) : after;
+      // Skill XP through addSkillXp, so a level it crosses is announced and its milestone paid (added raw, it never was).
+      const withXp = step.xpBonus ? addSkillXp(after, step.xpBonus.skill, step.xpBonus.amount) : after;
+      return keepsake ? grantKeepsake(withXp, companionId, "tale", keepsake) : withXp;
     });
 
     showTaleScene(comp, nextStage - 1, false, stonesReward, keepsake);
@@ -4462,7 +4463,9 @@ export default function App() {
     return id ? GATHERING_NODES.find((n) => n.id === id) ?? null : null;
   })();
   // Gathering is worked at the Spirit Vein (fishing at the Kitchen pond): no top-bar reminder while there.
-  const onOwnGatherPage = currentTab === "sect" && (sectSubView === "gather" || sectSubView === "kitchen");
+  // (The Kitchen only for fishing: trapping's reminder vanished at the stove.)
+  const onOwnGatherPage =
+    currentTab === "sect" && (sectSubView === "gather" || (sectSubView === "kitchen" && activeGatherNode?.skill === "fishing"));
   // The running hunt, too: it carries on in the background, so it shows in the top bar like gathering
   // (playtest: "I was hunting in the background and I had no idea"). Hidden on the Hunt tab itself.
   const huntTask = game.activeTask?.kind === "hunt" ? game.activeTask : null;
@@ -4962,10 +4965,11 @@ export default function App() {
       </main>
 
       {shutNote && (
-        // A place the tale hasn't opened yet: when it opens, just above the bottom bar.
+        // A place the tale hasn't opened yet: when it opens, just above the bottom bar (over an open window, which a
+        // jump from inside it leaves open).
         <div
           role="status"
-          className="anim-fade pointer-events-none fixed inset-x-0 z-[31] flex justify-center px-4"
+          className="anim-fade pointer-events-none fixed inset-x-0 z-[51] flex justify-center px-4"
           style={{ bottom: "calc(var(--nav-h) + max(var(--safe-bottom), 8px) + 10px)" }}
         >
           <span className="flex items-center gap-2 rounded-full border border-gold/50 bg-[#1f1a16] px-3.5 py-2 text-[12.5px] font-semibold text-[#f3e9d6] shadow-lg">
@@ -5040,7 +5044,8 @@ export default function App() {
               }
             : undefined
         }
-        onOpenCodex={() => handleActionJump("sect", "compendium")}
+        // The Archive Pavilion stands once the tale reaches it (its note of when hid under the menu: a tap did nothing).
+        onOpenCodex={!game.storyLed || placeOpen(game, "sect", "compendium") ? () => handleActionJump("sect", "compendium") : undefined}
         onOpenFinder={() => {
           setMenuOpen(false);
           setFinderOpen(true);

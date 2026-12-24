@@ -7,7 +7,7 @@ import { TOTAL_LEVEL_MILESTONES, totalLevelMilestonesReached, type TotalLevelMil
 import { totalSkillLevel } from "../../game/skillsEngine";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Seal } from "../ui";
-import { cardMustWait } from "../../utils/windowNav";
+import { cardMustWait, claimCardTurn } from "../../utils/windowNav";
 import { milestoneVoice } from "../../game/callings";
 import { artFor } from "../../data/artRegistry";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
@@ -30,6 +30,7 @@ export const TotalLevelCard: React.FC<{ game: GameState; setGame: React.Dispatch
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }
+    claimCardTurn();
     setShown(top);
     haptic.fanfare();
     setVoice(milestoneVoice(game, "total", { n: String(top.at) }, top.at));

@@ -75,8 +75,9 @@ export interface HuntStageProps {
   monster: MonsterDef;
   /** A square portrait (shown as a standee) until a cut-out figure exists. */
   heroPortrait?: string;
-  /** Cut-out figures (transparent PNG/WebP): `strike` is shown at the moment of the hit. */
-  heroFigure?: { ready: string; strike?: string };
+  /** Cut-out figures (transparent PNG/WebP): `strike` is shown at the moment of the hit, `walk` while you walk on,
+   *  `hurt` for a moment when the creature's blow lands. */
+  heroFigure?: { ready: string; strike?: string; walk?: string; hurt?: string };
   /** Your swing interval and the creature's, in ms. */
   heroMs: number;
   foeMs: number;
@@ -188,6 +189,7 @@ interface Rig {
   heroTint: HTMLDivElement | null;
   heroReadyImg: HTMLImageElement | null;
   heroStrikeImg: HTMLImageElement | null;
+  heroHurtImg: HTMLImageElement | null;
   shield: HTMLDivElement | null;
   compSlot: HTMLDivElement | null;
   compAct: HTMLDivElement | null;
@@ -228,10 +230,14 @@ interface Live {
   foeMaxHp: number;
   /** Where the fight is (for the health bar between ticks). */
   sync: { done: number; at: number; perMs: number };
+  /** Your swing runs until then (performance.now()): the hurt pose waits, so two poses never show at once. */
+  swingUntil: number;
+  /** The hurt pose's flash, cut short when you swing. */
+  hurt: Animation[];
 }
 
 const NO_RIG: Rig = {
-  world: null, fx: null, heroSlot: null, heroAct: null, heroReact: null, heroTint: null, heroReadyImg: null, heroStrikeImg: null, shield: null,
+  world: null, fx: null, heroSlot: null, heroAct: null, heroReact: null, heroTint: null, heroReadyImg: null, heroStrikeImg: null, heroHurtImg: null, shield: null,
   compSlot: null, compAct: null, foeSlot: null, foeAct: null, foeReact: null, foeWeaken: null, foeWhite: null, foeRed: null,
   strike: null, strikeCrit: null, allyStrike: null, missile: null, missileCrit: null, spark: null, mark: null, seal: null,
   barFill: null, barGhost: null, barNum: null,
@@ -361,7 +367,10 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
     );
   }
   // The cut-out swaps to its striking pose around the hit.
-  // One pose at a time: the ready stance gives way while the strike shows.
+  // One pose at a time: the ready stance gives way while the strike shows (a hurt pose still showing ends now).
+  live.hurt.forEach((a) => a.cancel());
+  live.hurt = [];
+  live.swingUntil = performance.now() + total;
   if (rig.heroStrikeImg) {
     play(rig.heroStrikeImg, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.36 }, { opacity: 1, offset: 0.7 }, { opacity: 0, offset: 0.76 }], { duration: total });
     play(rig.heroReadyImg, [{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.36 }, { opacity: 0, offset: 0.7 }, { opacity: 1, offset: 0.76 }], { duration: total });
@@ -512,6 +521,14 @@ function foeSwing(rig: Rig, live: Live, later: Later) {
         { duration: 300, easing: "ease-out" }
       );
     }
+    // Your hurt pose (figures/hero/hurt) for a moment, unless you are mid-swing; it stands in for the red flash.
+    const hurtPose = !guard && rig.heroHurtImg && rig.heroReadyImg && performance.now() >= live.swingUntil;
+    if (hurtPose) {
+      const frames = (from: number, to: number) => [{ opacity: from }, { opacity: to, offset: 0.12 }, { opacity: to, offset: 0.78 }, { opacity: from }];
+      live.hurt = [play(rig.heroHurtImg, frames(0, 1), { duration: 420 }), play(rig.heroReadyImg, frames(1, 0), { duration: 420 })].filter(
+        (a): a is Animation => !!a
+      );
+    }
     if (guard) {
       play(
         rig.shield,
@@ -523,7 +540,7 @@ function foeSwing(rig: Rig, live: Live, later: Later) {
         ],
         { duration: 560, easing: "ease-out" }
       );
-    } else {
+    } else if (!hurtPose) {
       play(rig.heroTint, [{ opacity: 0 }, { opacity: 0.45, offset: 0.2 }, { opacity: 0 }], { duration: 300 });
     }
     const h = boxIn(rig.heroSlot, rig.world);
@@ -672,6 +689,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     bar: 1,
     foeMaxHp: foeHp ?? 0,
     sync: { done: 0, at: 0, perMs: 0 },
+    swingUntil: 0,
+    hurt: [],
   }).current;
   Object.assign(live, { style, heroMs, foeMs, hit, foeHit, crit: clamp(crit, 0, 1), perk, reduced, foeMaxHp: foeHp ?? 0 });
 
@@ -793,17 +812,20 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   }, [progressMs, fightMs, fightDone, propWalking]);
 
   // A kill counted that the clock did not show (several fights in one tick): show a death anyway.
-  const lastKills = useRef(kills);
+  const lastKills = useRef({ id: monster.id, kills });
   useEffect(() => {
     const before = lastKills.current;
-    lastKills.current = kills;
-    if (kills == null || before == null || kills <= before) return;
+    lastKills.current = { id: monster.id, kills };
+    // Another creature chosen: its own count, no death (switching to one hunted more played a death and a walk while
+    // the game already fought the new one).
+    if (before.id !== monster.id) return;
+    if (kills == null || before.kills == null || kills <= before.kills) return;
     if (sceneRef.current.phase !== "fight") return;
     if (performance.now() - fightSince.current < 2500) return;
     // Counted late (a phone waking): only the rest of the walk is left.
     runSequence(propWalking ? Math.max(1800, respawn - walkElapsed) : respawn, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kills]);
+  }, [kills, monster.id]);
 
   useLayoutEffect(() => {
     if (scene.phase === "fight") fightSince.current = performance.now();
@@ -934,7 +956,15 @@ export const HuntStage: React.FC<HuntStageProps> = ({
       const fh = isHero ? 132 : 108;
       return (
         <div className="relative" style={{ height: fh, width: fh * 0.7 }}>
-          <img ref={isHero ? (el) => void (rig.heroReadyImg = el) : undefined} src={cut} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+          <img
+            ref={isHero ? (el) => void (rig.heroReadyImg = el) : undefined}
+            src={cut}
+            alt=""
+            decoding="async"
+            className={cx("absolute inset-0 h-full w-full object-contain object-bottom", isHero && heroFigure?.walk && "hs-pose-ready")}
+          />
+          {isHero && heroFigure?.walk && <img src={heroFigure.walk} alt="" decoding="async" className="hs-pose-walk absolute inset-0 h-full w-full object-contain object-bottom" />}
+          {isHero && heroFigure?.hurt && <img ref={(el) => void (rig.heroHurtImg = el)} src={heroFigure.hurt} alt="" decoding="async" className="hs-pose-hurt absolute inset-0 h-full w-full object-contain object-bottom" />}
           {isHero && heroFigure?.strike && <img ref={(el) => void (rig.heroStrikeImg = el)} src={heroFigure.strike} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
           {isHero && <div ref={(el) => void (rig.heroTint = el)} className="hs-tint hs-tint-red" style={mask(cut)} />}
         </div>

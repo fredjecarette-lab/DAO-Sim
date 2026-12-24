@@ -7,6 +7,7 @@ import { getJournalCounts } from "../shell/nextStep";
 import { DaoPathTab } from "./DaoPathTab";
 import { MandatesTab } from "./MandatesTab";
 import { MessagesTab } from "./MessagesTab";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 // The Bestiary, the Collection and the Lore live in the Archive Pavilion in the Sect (one home each).
 export type JournalTab = "path" | "messages" | "mandates" | "unlocks" | "chronicle";
@@ -39,7 +40,7 @@ interface DaoJournalProps {
 }
 
 /** The Dao Journal: story, mandates, unlocks and the chronicle (the Bestiary, Collection and Lore are in the Archive Pavilion). */
-export const DaoJournal: React.FC<DaoJournalProps> = ({
+const DaoJournalView: React.FC<DaoJournalProps> = ({
   open,
   tab,
   onChangeTab,
@@ -151,3 +152,6 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
     </FullScreenPage>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const DaoJournal = React.memo(DaoJournalView, skipWhileClosed);

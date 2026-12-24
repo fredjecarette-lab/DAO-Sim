@@ -6,6 +6,9 @@ import { duelBelt } from "../game/duelSupplies";
 import { DISHES } from "../data/skills/recipes";
 import { ArtThumb } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
+import { SKILL_PLACE } from "./skills/skillPlaces";
+import { requestJump } from "../utils/windowNav";
+import type { IdleSkillId } from "../types/game";
 
 interface CampaignPrepCardProps {
   /** Sheet visibility; keep passing the last target while it animates closed. */
@@ -15,7 +18,7 @@ interface CampaignPrepCardProps {
   playerPower: number;
   onCancel: () => void;
   onEmbark: (targetId: string) => void;
-  /** Where to fix a gap: the hunting grounds, or a craft's sheet (forge, kitchen, alchemy, talismans). */
+  /** Where to fix a gap: the hunting grounds, or a craft's hall (forge, kitchen, alchemy, talismans). */
   onHunt?: () => void;
   onOpenSkill?: (skill: import("../types/game").IdleSkillId) => void;
   /** Choose the food eaten first in the duel (the same choice as the hunt's). */
@@ -40,6 +43,9 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   if (!t) return <Sheet open={false} onClose={onCancel} title="">{null}</Sheet>;
 
   const report = evaluateCampaignPrep(game, t, playerPower);
+  // "Forge T3", "Cook", "Brew", "Scribe" go to the hall where the work is done (they opened the skill's Life sheet
+  // over this one, a second sheet with one more button to press).
+  const toWork = (skill: IdleSkillId) => requestJump(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub);
   const ruler = game.companions.find((c) => c.id === t.linkedCompanionId);
   const checks = [
     {
@@ -55,7 +61,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       ok: report.gearOk,
       tip: `${report.needPieces} pieces of tier ${report.gearTier}+ you can wear · missing: −10% HP, foe +10%`,
       fix: [
-        ...(onOpenSkill ? [{ label: `Forge T${report.gearTier}`, go: () => onOpenSkill("forging") }] : []),
+        ...(onOpenSkill ? [{ label: `Forge T${report.gearTier}`, go: () => toWork("forging") }] : []),
         ...(onHunt ? [{ label: "Hunt its line", go: onHunt }] : []),
       ],
     },
@@ -64,7 +70,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       value: report.dishTooWeak ? "Your dish: too weak" : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
       tip: `Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+ dishes · missing: foe +5%`,
-      fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
+      fix: onOpenSkill ? [{ label: "Cook", go: () => toWork("cooking") }] : [],
       foods: true,
     },
     !(report.waived.pills && report.waived.scrolls) && {
@@ -79,8 +85,8 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       tip: `${[!report.waived.pills && "Qi Pills or war pills", !report.waived.scrolls && "ward, strike or war talismans"].filter(Boolean).join(" · ")} · missing: −15% HP on the march`,
       fix: onOpenSkill
         ? [
-            ...(report.waived.pills ? [] : [{ label: "Brew", go: () => onOpenSkill("alchemy") }]),
-            ...(report.waived.scrolls ? [] : [{ label: "Scribe", go: () => onOpenSkill("scribing") }]),
+            ...(report.waived.pills ? [] : [{ label: "Brew", go: () => toWork("alchemy") }]),
+            ...(report.waived.scrolls ? [] : [{ label: "Scribe", go: () => toWork("scribing") }]),
           ]
         : [],
       belt: true,

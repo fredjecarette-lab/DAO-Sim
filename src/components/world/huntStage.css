@@ -108,6 +108,13 @@
   50% { transform: scale(1.012, 1.028); }
 }
 
+/* Your walking pose (figures/hero/walk) takes over from the stance while you walk on, and gives it back as you face the
+   next creature. The hurt pose only flashes, on the Web Animations API (HuntStage foeSwing). */
+.hs-pose-ready, .hs-pose-walk { transition: opacity 160ms ease; }
+.hs-pose-walk, .hs-pose-hurt { opacity: 0; }
+.hs-walking .hs-pose-ready { opacity: 0; }
+.hs-walking .hs-pose-walk { opacity: 1; }
+
 /* Walking on: the hero and companion bob in step. */
 .hs-walking .hs-bob { animation: hsWalkBob 440ms ease-in-out infinite; transform-origin: 50% 100%; }
 .hs-walking .hs-bob-b { animation-delay: -220ms; }

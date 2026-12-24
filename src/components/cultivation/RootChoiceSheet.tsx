@@ -3,6 +3,7 @@ import type { Element, SpiritRoot } from "../../types/cultivation";
 import { BASIC_ELEMENTS, ELEMENTS, PURITY_NAMES, chosenRoot, rollRoots } from "../../data/cultivation/roots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { Button, ArtSeal, Seal, Sheet, cx } from "../ui";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 interface RootChoiceSheetProps {
   open: boolean;
@@ -17,7 +18,7 @@ interface RootChoiceSheetProps {
  * One-time spirit root awakening: choose one root (Common purity), or roll fate for
  * 1–3 random roots with a chance of high purity or a rare Thunder / Ice root. A roll is final.
  */
-export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose, onConfirm, savedRoll, onRoll }) => {
+const RootChoiceSheetView: React.FC<RootChoiceSheetProps> = ({ open, onClose, onConfirm, savedRoll, onRoll }) => {
   const [pick, setPick] = useState<Element>("earth");
   const [localRoll, setRolled] = useState<SpiritRoot[] | null>(null);
   const rolled = savedRoll?.length ? savedRoll : localRoll;
@@ -115,3 +116,6 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const RootChoiceSheet = React.memo(RootChoiceSheetView, skipWhileClosed);

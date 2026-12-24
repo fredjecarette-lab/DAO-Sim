@@ -22,6 +22,7 @@ import { FullScreenPage, Panel, ScrollHeader, cx } from "../ui";
 import { Portrait } from "./shared";
 import { ventureArt, ventureArtStyle } from "./VentureScenes";
 import { fmtStones } from "./PatronagePanel";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 const LABEL: Record<keyof BuffEffects, string> = {
   qiMult: "idle Qi",
@@ -68,7 +69,7 @@ export function returnsPerDay(game: GameState): { deliveries: number; stones: nu
 
 type Row = { v: (typeof VENTURES)[number]; rank: number };
 
-export const VenturesLedger: React.FC<{ open: boolean; game: GameState; onClose: () => void; onGo: (companionId: string) => void }> = ({
+const VenturesLedgerView: React.FC<{ open: boolean; game: GameState; onClose: () => void; onGo: (companionId: string) => void }> = ({
   open,
   game,
   onClose,
@@ -218,3 +219,6 @@ export const VenturesLedger: React.FC<{ open: boolean; game: GameState; onClose:
     </FullScreenPage>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const VenturesLedger = React.memo(VenturesLedgerView, skipWhileClosed);

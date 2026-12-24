@@ -97,7 +97,13 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
 
   if (!job && keepWhenIdle && scene && statusShown) {
-    return <Panel padding="sm">{scene}</Panel>;
+    // The scene in the same wrapper, first in the card, as while a job runs: else React builds a new scene each time
+    // an order starts or ends (its stances blank while their pictures decode, the last piece never shown).
+    return (
+      <Panel padding="sm">
+        <div>{scene}</div>
+      </Panel>
+    );
   }
   if (!job && keepWhenIdle) {
     return (

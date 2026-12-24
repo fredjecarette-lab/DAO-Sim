@@ -2,6 +2,7 @@ import React from "react";
 import { haptic } from "../../utils/haptics";
 import { InkIcon, InkIconName, Sheet } from "../ui";
 import { setPref, usePref } from "../../game/prefs";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 interface MenuSheetProps {
   open: boolean;
@@ -13,7 +14,8 @@ interface MenuSheetProps {
   onOpenWardrobe: () => void;
   /** Unset while the tale hasn't shown the wheel yet (a story-led game). */
   onOpenSamsara?: () => void;
-  onOpenCodex: () => void;
+  /** Unset while the tale hasn't opened the Archive Pavilion (a story-led game). */
+  onOpenCodex?: () => void;
   /** Every item by name, with where to get it (ItemFinderSheet). */
   onOpenFinder: () => void;
   /** Every name met so far, with its lore (GlossarySheet). */
@@ -52,7 +54,7 @@ const Toggle: React.FC<{ on: boolean }> = ({ on }) => (
 );
 
 /** The ☰ menu: rarely-used tools that used to crowd the header. */
-export const MenuSheet: React.FC<MenuSheetProps> = ({
+const MenuSheetView: React.FC<MenuSheetProps> = ({
   open,
   onClose,
   muted,
@@ -91,8 +93,11 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
     {onOpenVentures && <Row icon="stones" label="Ventures" sub="Court patronage" onClick={onOpenVentures} />}
-    <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />
+    {onOpenCodex && <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />}
     {onOpenSamsara && <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />}
   </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const MenuSheet = React.memo(MenuSheetView, skipWhileClosed);

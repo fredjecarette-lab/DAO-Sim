@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./campaign.css";
 import { LOG_SLOT_BY_ID, TROPHIES } from "../../data/collection";
@@ -500,6 +500,12 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
   // The defeated Son of Destiny, brought to his knees and dimmed, if he has a painting (invaders/<realm id>).
   const fallen = artFor("invaders", target.id, "mid");
   const lastWord = invaderLine(target.id, "fall");
+  // Escape and Android's back button close it, like a tap (back did nothing here).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onDone();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onDone]);
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${target.name} conquered`} className="cq-scene fixed inset-0 z-[58] overflow-hidden bg-[#120e0b]" onClick={onDone}>
       {artFor("domains", target.id) && <img src={artFor("domains", target.id)} alt="" decoding="async" className="cq-art absolute inset-0 h-full w-full object-cover" />}

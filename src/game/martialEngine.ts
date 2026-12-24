@@ -927,8 +927,11 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
 
   // Ready for the next fight before it starts, not when it ends (owner, Dec 2026: the scene ran your health to 0 and
   // the fight went on, the food eaten only once it was over): eat if allowed, else fall back before stepping in.
+  // A fight that costs more than your whole health can't be eaten through: fall back without touching the food (it
+  // used to eat the whole larder, thousands of dishes, in one tick before falling back from a creature far too strong).
+  const outmatched = fp.dmgPerFight >= p.maxHp;
   const ready = (): boolean => {
-    while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
+    while (!outmatched && hp <= fp.dmgPerFight && m0.autoEat && eat()) {
       /* keep eating */
     }
     return hp > fp.dmgPerFight;
@@ -942,10 +945,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
   while (!retreated && total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep && report.kills < stopAt) {
     // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
-    while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
-      /* keep eating */
-    }
-    if (hp <= fp.dmgPerFight) {
+    if (!ready()) {
       report.deaths += 1;
       retreated = true;
       break;
@@ -1054,7 +1054,9 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
           ? `Slew ${monster.name} (+${Math.round(killXp * shownXp)} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
           : `Slew ${monster.name} ×${report.kills} (+${Math.round(report.xp * shownXp).toLocaleString()} XP)`,
     });
-  if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: out of food and nearly spent.` });
+  // Why you fell back: a creature no food can carry you through, Auto-eat off, or the larder empty.
+  const fellBack = outmatched ? "it outmatches you" : !m0.autoEat ? "nearly spent, with Auto-eat off" : "out of food and nearly spent";
+  if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: ${fellBack}.` });
   const discovered = new Set(prev.discoveredIds);
   if (report.kills > 0) discovered.add(grove ? `grove:${grove.id}` : `mon:${monster.id}`);
   groveGear.forEach((id) => discovered.add(`recipe:${id}`));
@@ -1084,7 +1086,15 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     },
   };
   if (retreated)
-    state = { ...state, log: logLine(state, `Fell back from ${mid(monster.name)} in ${mid(grove ? grove.name : zone.name)}: out of food. Cook more, or hunt something easier.`) };
+    state = {
+      ...state,
+      log: logLine(
+        state,
+        `Fell back from ${mid(monster.name)} in ${mid(grove ? grove.name : zone.name)}: ${
+          outmatched ? "it outmatches you. Grow stronger, or hunt something easier." : !m0.autoEat ? "nearly spent, with Auto-eat off. Turn it on, or hunt something easier." : "out of food. Cook more, or hunt something easier."
+        }`
+      ),
+    };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
   if (trophies > 0) {
     const name = TROPHIES[monster.id]?.name ?? `${monster.name}’s keepsake`;

@@ -194,7 +194,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
                     disabled={!open || (!on && (full || devotion < 1))}
                     onClick={() => actions.toggleBlessing(b.id)}
                   >
-                    {on ? "End" : full ? "Slots full" : "Invoke"}
+                    {on ? "End" : full ? "Slots full" : open && devotion < 1 ? "No Devotion" : "Invoke"}
                   </Button>
                 </li>
               );

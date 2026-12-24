@@ -39,6 +39,7 @@ import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHead
 import { useSleek } from "../utils/uiStyle";
 import { smallArt } from "../utils/smallArt";
 import { Lock } from "lucide-react";
+import { skipWhileClosed } from "../utils/closedSheet";
 
 /** Compact "have / need" chips with item art for a cost. Red when short. (Also used by Expeditions.) */
 export const CostChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => <CostChipRow lines={lines} />;
@@ -292,7 +293,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 // Hall Master picker (a sheet, from the hall's header strip)
 // ---------------------------------------------------------------------------
 
-export const HallMasterPicker: React.FC<{
+const HallMasterPickerView: React.FC<{
   open: boolean;
   onClose: () => void;
   buildingId: string;
@@ -860,3 +861,6 @@ const LevelPips: React.FC<{ level: number; max: number }> = ({ level, max }) => 
     })}
   </span>
 );
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const HallMasterPicker = React.memo(HallMasterPickerView, skipWhileClosed);

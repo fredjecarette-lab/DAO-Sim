@@ -18,6 +18,7 @@ import { VENTURES } from "../data/patronage/ventures";
 import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks } from "./patronage";
 import type { CropKey } from "../types/game";
 import { levelForXp } from "../data/skills/xp";
+import { hallOpen } from "./storyUnlocks";
 
 export interface StoneSink {
   id: string;
@@ -56,14 +57,15 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
     go: "ventures",
   });
 
-  // Sect halls.
-  const builds = BUILDINGS.filter((b) => (state.buildings[b.id] ?? 0) < b.maxLevel).map((b) => getBuildingUpgradeCost(b.id, state.buildings[b.id] ?? 0, state));
+  // Sect halls (only those the tale has opened, as on the Sect page).
+  const builds = BUILDINGS.filter((b) => hallOpen(state, b.id) && (state.buildings[b.id] ?? 0) < b.maxLevel).map((b) => getBuildingUpgradeCost(b.id, state.buildings[b.id] ?? 0, state));
   rows.push({
     id: "buildings",
     glyph: "殿",
     title: "Halls",
     line: builds.length ? `${builds.length} to upgrade · from ${k(min(builds.map((c) => c.stones ?? 0))!)}◆ + materials` : "All at their peak",
-    ready: builds.filter((c) => canPay(state, c)).length,
+    // One hall is restored at a time: none can start while another is under way.
+    ready: (state.jobs ?? []).some((j) => j.station === "build") ? 0 : builds.filter((c) => canPay(state, c)).length,
     cheapest: min(builds.map((c) => c.stones ?? 0)),
     go: { tab: "sect", sub: "city" },
   });

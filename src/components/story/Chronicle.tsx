@@ -16,6 +16,7 @@ import { annalEntries, type AnnalEntry } from "../../game/reign";
 import { CHRONICLE_PLATES, chroniclePlateId } from "../../data/bookArt";
 import { artFor } from "../../data/artRegistry";
 import { pictureLook, romanNumeral } from "../../game/bookSpine";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
@@ -52,7 +53,7 @@ const Annals: React.FC<{ entries: AnnalEntry[] }> = ({ entries }) => (
     </ul>
   </aside>
 );
-export const Chronicle: React.FC<{
+const ChronicleView: React.FC<{
   open: boolean;
   onClose: () => void;
   game: GameState;
@@ -250,3 +251,6 @@ export const Chronicle: React.FC<{
     </LoreScope>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const Chronicle = React.memo(ChronicleView, skipWhileClosed);

@@ -162,8 +162,10 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                       <span className="shrink-0 text-[12px] font-bold tabular-nums text-gold">Lv.{prog.level}</span>
                     </span>
                     <span className={cx("block truncate text-[11.5px]", activity ? "font-semibold text-jade" : "text-ink-3")}>
-                      {activity ?? "Resting"}
-                      {ov ? ` · overseer ${ov.name}` : ""}
+                      {/* "Han Feng at Spirit-Stone Vein", not "Overseer at Spirit-Stone Vein · overseer Han Feng" (the name was cut off). */}
+                      {ov && activity?.startsWith("Overseer at ")
+                        ? `${ov.name} at ${activity.slice("Overseer at ".length)}`
+                        : `${activity ?? "Resting"}${ov ? ` · overseer ${ov.name}` : ""}`}
                     </span>
                   </span>
                   <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />

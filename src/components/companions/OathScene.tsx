@@ -101,6 +101,12 @@ const SwornCeremony: React.FC<{ scene: OathSceneData; onClose: () => void }> = (
     const t = window.setTimeout(() => emitGearCelebration(k), 2600);
     return () => window.clearTimeout(t);
   }, [s.keepsake]);
+  // Escape and Android's back button close it, like the ✕ (back did nothing here).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${c.name} sworn to you`} className="cq-scene fixed inset-0 z-[60] overflow-y-auto bg-[#120e0b]">
       {art && <img src={art} alt="" decoding="async" className="cq-art fixed inset-0 h-full w-full object-cover" />}

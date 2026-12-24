@@ -396,20 +396,26 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   }, [elapsedMs]);
   useEffect(() => {
     let timer = 0;
-    let last = -1;
+    // The stroke slot we were in last time round, and when the last stroke began. A stroke plays as the clock enters
+    // a new slot. (It used to be keyed by the action's count since the anchor, but the anchor moves back by whole
+    // actions each time the game reports in; once actions grew shorter than a tick, every stroke after the first
+    // looked like one already played, and the figure stood still until the page was opened again.)
+    let prevK = -1;
+    let lastAt = 0;
     const loop = () => {
       const { actionMs: ams, stroke: doStroke } = live.current;
       const n = strokesPer(ams, skill);
       const now = performance.now();
       const pos = (((now - anchor.current) % ams) + ams) % ams;
-      const cycle = Math.floor((now - anchor.current) / ams);
       const gap = ams / n;
       // Strokes land at k/n of the action (k = 1..n), so the last one lands as it completes.
       const k = Math.floor((pos + STROKE_MS * CONTACT) / gap);
-      const id = cycle * 100 + k;
-      if (k >= 1 && k <= n && id !== last && !document.hidden) {
-        last = id;
-        doStroke(k, n);
+      if (k !== prevK) {
+        prevK = k;
+        if (k >= 1 && k <= n && now - lastAt > Math.min(gap, STROKE_MS) * 0.6 && !document.hidden) {
+          lastAt = now;
+          doStroke(k, n);
+        }
       }
       timer = window.setTimeout(loop, 50);
     };

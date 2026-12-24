@@ -111,6 +111,9 @@ closer they grow.
 ## Style (all parts)
 - Hand-painted Chinese ink-and-watercolour (guofeng), as in the references: confident ink, soft washes, a touch of gold.
 - Every companion must look **exactly** like their references (face, hair, colours, figure).
+- **Paint at full size** (the canvas sizes below), never a small picture enlarged: some of the last intimate batch came
+  back soft and blurred, and those are asked for again here. Count hands and arms: each person has two, from their own
+  sleeves (a few story paintings came back with a third hand or a second copy of someone and were taken out).
 - Mo Xuanye may appear where the scene has him; usually seen from behind, half turned or at the frame's edge, so the
   companion leads.
 - **No text of any kind:** no captions, subtitles, speech bubbles, quoted lines from the story, labels or inset boxes

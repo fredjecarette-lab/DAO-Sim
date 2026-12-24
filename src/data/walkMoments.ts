@@ -19,7 +19,7 @@ import { COMPANION_TALKS, getCompanionPack } from "./companions";
 import { WALK_TIDBITS } from "./walkTidbits";
 import type { WalkTidbit } from "./walkTidbits/types";
 import { bondRung } from "../game/bondLadder";
-import { pickFresh } from "../game/freshPick";
+import { pickFresh, pickLeastSeen } from "../game/freshPick";
 import { pastRevealed } from "../game/reveal";
 import { currentSeason, type Season } from "../game/seasons";
 import { getShadow, shadowKind } from "../game/shadow";
@@ -78,7 +78,10 @@ export const WALK_MOMENT_TUNING = {
 };
 
 /** Moment keys the Walk notes as seen (GameState.walkSeen), so untold stories and unshown paintings come first. */
-export const isWalkSeenKey = (key: string) => key.startsWith("walktid:") || key.startsWith("walkart:") || key.startsWith("walkhook:");
+export const isWalkSeenKey = (key: string) =>
+  key.startsWith("walktid:") || key.startsWith("walkart:") || key.startsWith("walkhook:") || key.startsWith("walk:") || key.startsWith("walkwith:");
+/** A moment with this companion, in the Walk's long record (each has its turn before any comes round again). */
+const withKey = (c: Companion, id: string) => `walkwith:${c.id}:${id}`;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Everyday, a sister of the sect
@@ -1133,7 +1136,7 @@ function memoryMoment(state: GameState, c: Companion, list: Memory[]): Built | n
   const seen = new Set(state.walkSeen ?? []);
   const key = (m: Memory) => `walkart:${m.category}/${m.id}`;
   const fresh = list.filter((m) => !seen.has(key(m)));
-  const m = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : pickFresh(list, key, state.recentEventIds, Math.min(8, list.length - 1));
+  const m = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : pickLeastSeen(list, key, state.walkSeen);
   if (!m) return null;
   const w = words(c);
   const { ref, mood } = memoryRefOf(m);
@@ -1284,7 +1287,7 @@ export function generateWalkMoment(
     const untold = tidbits.filter((t) => !seen.has(`walktid:${t.id}`));
     if (untold.length && kindRoll < T.tidbit) return tidbitMoment(state, c, untold[Math.floor(Math.random() * untold.length)]);
     if (!untold.length && tidbits.length && kindRoll < T.tidbitRetold) {
-      const t = pickFresh(tidbits, (x) => `walktid:${x.id}`, state.recentEventIds, Math.min(4, tidbits.length - 1));
+      const t = pickLeastSeen(tidbits, (x) => `walktid:${x.id}`, state.walkSeen);
       if (t) return tidbitMoment(state, c, t);
     }
     if (kindRoll >= 1 - T.memory && !opts.noMemory && !memoryLately(state.recentEventIds)) {
@@ -1313,7 +1316,7 @@ export function generateWalkMoment(
     const fit = pool.filter((x) => fits(x, kinds, season, opts.road));
     if (fit.length) pool = fit;
   }
-  const m = intimate ? intimateTurn(state, c, opts.road) : pickFresh(pool, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.min(4, pool.length - 1));
+  const m = intimate ? intimateTurn(state, c, opts.road) : pickLeastSeen(pool, (x) => withKey(c, x.id), state.walkSeen);
   if (!m) return null;
   const spouse = female ? walkSpouse(state, c.id) : null;
   const b = m.build(c, { revealed: pastRevealed(state), spouse, road: opts.road });
@@ -1335,7 +1338,7 @@ export function generateWalkMoment(
     moment: tier,
     templateKey: `walkwith:${m.id}`,
     // Her private pictures take turns: the one shown longest ago (or never) comes next.
-    seenKey: intimate && art ? `walkart:${art.category}/${art.id}` : undefined,
+    seenKey: intimate && art ? `walkart:${art.category}/${art.id}` : intimate ? undefined : withKey(c, m.id),
   };
 }
 

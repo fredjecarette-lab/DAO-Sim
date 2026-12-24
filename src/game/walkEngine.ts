@@ -11,11 +11,13 @@
 // One stride is pure (`walkStride`) so the button, Auto and the idle tick share it.
 import type {
   Companion,
+  CropKey,
   GameState,
   IdleSkillId,
   ResourceKey,
   SpiritWalkChoice,
   SpiritWalkEncounter,
+  WalkDigestEntry,
   WalkFinds,
   WalkJourney,
   WalkSpoils,
@@ -23,7 +25,7 @@ import type {
 import { ZONES } from "../data/martial/zones";
 import { GEAR_LINE_RECIPES, SECONDARY } from "../data/martial/gearLines";
 import { RESOURCES, createGearInstance, rollDropRarity } from "../data/craftingData";
-import { REALM_TARGETS, calculateEconomyRates } from "../data/gameData";
+import { CROPS, REALM_TARGETS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { gatheringInRegion } from "../data/regions";
 import { WORK_TOGETHER } from "../data/companions/workTogether";
 import { routeFor, type RouteLore } from "../data/walkRoutes";
@@ -32,10 +34,14 @@ import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { generateWalkMoment, isWalkSeenKey } from "../data/walkMoments";
 import { openLooks } from "../data/companionIllustrations";
 import { artFor } from "../data/artRegistry";
-import { walkEncounterDue } from "./walkRewards";
+import { scaleWalkChoice, walkEncounterDue, walkMessage, walkRewardLine } from "./walkRewards";
+import { ROAD_MASTERY_TUNING, roadProgress, walkRank } from "./walkMastery";
+import { addSkillXp } from "./skillsEngine";
+import { SKILL_DEFS } from "../data/skills/skillDefs";
+import { personalize } from "./playerName";
 import { zoneUnlocked } from "./martialEngine";
 import { canHoldSlip, rollSlip, tierForZone } from "./trails";
-import { addDiscoveries, advanceQuestProgress, appendLog } from "./engine";
+import { addDiscoveries, advanceQuestProgress, appendLog, clampStat } from "./engine";
 import { remember } from "./freshPick";
 import { qiGainFields } from "./qi";
 
@@ -60,9 +66,11 @@ export const WALK_JOURNEY_TUNING = {
   /** Walking while away: one li every this many ms, at this share of a stride's Qi. */
   idleMsPerLi: 10_000,
   idleQiShare: 0.5,
-  /** Encounters that wait on the road (the stages of a journey and the 1,000 li always wait). */
-  queueMax: 3,
+  /** Moments that wait on the road (the stages of a journey and the li together always wait). */
+  queueMax: 5,
   queueHardMax: 8,
+  /** Finds that settled themselves, kept in the Road digest. */
+  digestMax: 24,
 };
 
 export const TOGETHER_MILESTONES = [100, 300, 1000, 3000, 10000] as const;
@@ -582,21 +590,41 @@ export interface StrideResult {
   stones: number;
   /** The encounters this stride brought (in view or waiting). */
   encounters: SpiritWalkEncounter[];
+  /** Finds that settled themselves (Auto, walking while away). */
+  settled: WalkDigestEntry[];
 }
 
 /**
- * One li: Qi (applied), now and then three Stones (applied), the day's walking mandate, li together, the journey's
- * stages, and now and then an encounter. `idle`: walking while away (less Qi, no log line for every find).
+ * What waits for you on the road, when you walk on Auto or away: the moments with the one beside you (and anyone you
+ * meet), the li together, and a journey's setting out and end. The rest (a find, a creature, a stele, the weather, a
+ * waypoint) settles itself and goes into the Road digest (owner, Dec 2026: “not easy to just let it walk and come back”).
+ */
+export const isWalkMoment = (e: SpiritWalkEncounter) =>
+  e.kind === "companion" || e.kind === "together" || (e.kind === "road" && (Boolean(e.spoils) || e.id.startsWith("walk_depart")));
+
+/** The choice a find settles itself with: the first that is not a dark one. */
+const settleIndex = (e: SpiritWalkEncounter) => Math.max(0, e.choices.findIndex((c) => c.tone !== "demon"));
+
+/**
+ * One li: Qi (applied), now and then Stones (applied), the day's walking mandate, li together, the journey's stages,
+ * and now and then an encounter. `idle`: walking while away (less Qi, no log line for every find); `idle` or `auto`:
+ * finds settle themselves (isWalkMoment) and only moments wait.
  */
 export function walkStride(
   prev: GameState,
-  opts: { idle?: boolean; rng?: () => number; tapQi?: number } = {}
+  opts: { idle?: boolean; auto?: boolean; rng?: () => number; tapQi?: number; stonesPerSec?: number; now?: number } = {}
 ): StrideResult {
   const rng = opts.rng ?? Math.random;
-  const tapQi = opts.tapQi ?? calculateEconomyRates(prev).tapQi;
+  const now = opts.now ?? Date.now();
+  const rates = opts.tapQi === undefined || opts.stonesPerSec === undefined ? calculateEconomyRates(prev) : null;
+  const tapQi = opts.tapQi ?? rates!.tapQi;
+  const stonesPerSec = opts.stonesPerSec ?? rates!.stonesPerSec;
   const steps = (prev.spiritWalkSteps ?? 0) + 1;
-  const qi = Math.max(opts.idle ? 2 : 4, Math.round(tapQi * 0.55 * (opts.idle ? WALK_JOURNEY_TUNING.idleQiShare : 1)));
-  const stones = rng() < 0.35 ? 3 : 0;
+  const rank = walkRank(steps);
+  const qi = Math.max(opts.idle ? 2 : 4, Math.round(tapQi * 0.55 * (opts.idle ? WALK_JOURNEY_TUNING.idleQiShare : 1) * (1 + rank.qi)));
+  // Now and then a few Stones by the road: a few seconds of your income (never less than 3).
+  const stones = rng() < 0.35 ? Math.max(3, Math.round(Math.max(0, stonesPerSec) * 8)) : 0;
+  const settle = Boolean(opts.idle || opts.auto);
   let state: GameState = {
     ...prev,
     ...qiGainFields(prev, qi),
@@ -642,48 +670,164 @@ export function walkStride(
     state = { ...state, walkJourney: null };
   }
 
-  // Now and then an encounter (not when the road is already full of them).
-  const roomy = !state.activeWalkEvent || (state.walkQueue?.length ?? 0) < WALK_JOURNEY_TUNING.queueMax;
-  if (roomy && walkEncounterDue(prev, steps, rng())) {
-    const enc = state.walkJourney ? journeyEncounter(state, state.walkJourney, rng) : generateSpiritWalkEncounter(state);
-    evs.push(enc);
-    if (enc.moment === "memory" && state.walkJourney) state = { ...state, walkJourney: { ...state.walkJourney, remembered: true } };
-    state = {
-      ...state,
-      walkLastEncounterAt: steps,
-      recentEventIds: enc.templateKey ? remember(state.recentEventIds, enc.templateKey) : state.recentEventIds,
-    };
+  // Now and then an encounter. When the road already holds all the moments it can, only a find comes (it settles
+  // itself on Auto or away; walking by hand it waits its turn), so no story of theirs is spent unseen.
+  const T = WALK_JOURNEY_TUNING;
+  const waiting = (state.activeWalkEvent ? 1 : 0) + (state.walkQueue?.length ?? 0);
+  const full = waiting > T.queueMax;
+  if ((settle || !full) && walkEncounterDue(prev, steps, rng())) {
+    const plain: GameState = full ? { ...state, walkWith: undefined } : state;
+    const enc = state.walkJourney
+      ? journeyEncounter(plain, full ? { ...state.walkJourney, mate: undefined } : state.walkJourney, rng)
+      : generateSpiritWalkEncounter(plain);
+    if (!(full && isWalkMoment(enc))) {
+      evs.push(enc);
+      if (enc.moment === "memory" && state.walkJourney) state = { ...state, walkJourney: { ...state.walkJourney, remembered: true } };
+      state = {
+        ...state,
+        walkLastEncounterAt: steps,
+        recentEventIds: enc.templateKey ? remember(state.recentEventIds, enc.templateKey) : state.recentEventIds,
+      };
+    }
   }
-  for (const e of evs) {
-    // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts).
+  const settled: WalkDigestEntry[] = [];
+  const kept: SpiritWalkEncounter[] = [];
+  // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts); only what you see
+  // (settled, or in view or waiting) counts as told.
+  const seen = (e: SpiritWalkEncounter) => {
     const k = e.seenKey ?? e.templateKey;
     if (k && isWalkSeenKey(k)) state = { ...state, walkSeen: [...(state.walkSeen ?? []).filter((x) => x !== k), k].slice(-2000) };
+  };
+  for (const e of evs) {
+    if (settle && !isWalkMoment(e)) {
+      seen(e);
+      const r = settleWalkChoice(state, e, settleIndex(e), { now, log: false });
+      state = r.state;
+      settled.push(r.entry);
+      continue;
+    }
+    kept.push(e);
     if (!opts.idle || isStage(e)) state = { ...state, log: appendLog(state.log, state.day, `Spirit Walk (${steps} li): ${e.title}.`) };
   }
-  if (evs.length) state = deliver(state, evs, isStage);
-  return { state, qi, stones, encounters: evs };
+  if (settled.length) state = addToDigest(state, settled);
+  if (kept.length) {
+    const before = new Set([state.activeWalkEvent?.id, ...(state.walkQueue ?? []).map((e) => e.id)]);
+    state = deliver(state, kept, isStage);
+    const shown = new Set([state.activeWalkEvent?.id, ...(state.walkQueue ?? []).map((e) => e.id)]);
+    for (const e of kept) if (shown.has(e.id) && !before.has(e.id)) seen(e);
+  }
+  return { state, qi, stones, encounters: kept, settled };
 }
 
-/** Walking while away or at other work (stepLifeSkills): strides for the time, in one go. */
+function addToDigest(state: GameState, entries: WalkDigestEntry[]): GameState {
+  const d = state.walkDigest ?? { entries: [], unread: 0 };
+  return {
+    ...state,
+    walkDigest: {
+      entries: [...entries.slice().reverse(), ...d.entries].slice(0, WALK_JOURNEY_TUNING.digestMax),
+      unread: Math.min(WALK_JOURNEY_TUNING.digestMax, d.unread + entries.length),
+    },
+  };
+}
+
+/** The digest looked at: nothing unread. */
+export const readWalkDigest = (state: GameState): GameState =>
+  state.walkDigest?.unread ? { ...state, walkDigest: { ...state.walkDigest, unread: 0 } } : state;
+
+/** Walking while away or at other work (stepLifeSkills): strides for the time, in one go, at the pace of your legs. */
 export function stepWalkTask(state: GameState, playerMs: number): GameState {
   const task = state.activeTask;
   if (task?.kind !== "walk" || playerMs <= 0) return state;
-  const T = WALK_JOURNEY_TUNING;
+  const per = walkRank(state.spiritWalkSteps ?? 0).msPerLi;
   const total = task.progressMs + playerMs;
-  const strides = Math.min(5000, Math.floor(total / T.idleMsPerLi));
-  const rem = strides >= 5000 ? 0 : total - strides * T.idleMsPerLi;
+  const strides = Math.min(5000, Math.floor(total / per));
+  const rem = strides >= 5000 ? 0 : total - strides * per;
   let s = state;
   if (strides > 0) {
-    const tapQi = calculateEconomyRates(state).tapQi;
-    for (let i = 0; i < strides; i += 1) s = walkStride(s, { idle: true, tapQi }).state;
+    const rates = calculateEconomyRates(state);
+    for (let i = 0; i < strides; i += 1) s = walkStride(s, { idle: true, tapQi: rates.tapQi, stonesPerSec: rates.stonesPerSec }).state;
   }
   return { ...s, activeTask: { kind: "walk", progressMs: Math.max(0, rem) } };
 }
 
 // ------------------------------------------------------------------------------------------- choosing
 
-/** What an encounter adds once chosen: Insight, a slip, the Road journal, a journey's chest, a keepsake. */
-export function applyWalkOutcome(state: GameState, ev: SpiritWalkEncounter, ch: SpiritWalkChoice, now = Date.now()): GameState {
+/**
+ * A choice made on the road, everything it brings: its rewards grown to your realm and income (walkRewards.ts; bonds
+ * as written), the Road journal, a journey's chest, a keepsake, a road now known end to end. Does not move the queue.
+ */
+export function settleWalkChoice(
+  prev: GameState,
+  ev: SpiritWalkEncounter,
+  idx: number,
+  opts: { now?: number; log?: boolean } = {}
+): { state: GameState; ch: SpiritWalkChoice; written: SpiritWalkChoice; rewardLine: string; entry: WalkDigestEntry } {
+  const now = opts.now ?? Date.now();
+  const written = ev.choices[idx] ?? ev.choices[0];
+  const ch = scaleWalkChoice(prev, written);
+  const bondWith = ch.companionId ? prev.companions.find((c) => c.id === ch.companionId) : undefined;
+  const rewardLine = walkRewardLine(ch, {
+    skill: (id) => SKILL_DEFS[id]?.name ?? id,
+    item: (k) => RESOURCES[k as ResourceKey]?.name ?? CROPS[k as CropKey]?.name ?? k,
+    bond: bondWith?.gender === "male" ? "Brotherhood" : "Affection",
+  });
+  const herbs = { ...prev.herbs };
+  for (const [k, n] of Object.entries(ch.herbs ?? {}) as [CropKey, number][]) herbs[k] = (herbs[k] ?? 0) + n;
+  const resources = { ...prev.resources };
+  for (const [k, n] of Object.entries(ch.resources ?? {}) as [ResourceKey, number][]) resources[k] = (resources[k] ?? 0) + n;
+  const companions = ch.companionId
+    ? prev.companions.map((c) => {
+        if (c.id !== ch.companionId) return c;
+        const updated: Companion = {
+          ...c,
+          affection: clampStat(c.affection + (ch.affection ?? 0)),
+          trust: clampStat(c.trust + (ch.trust ?? 0)),
+          awe: clampStat(c.awe + (ch.awe ?? 0)),
+        };
+        updated.romanceStage = computeRomanceStage(updated);
+        return updated;
+      })
+    : prev.companions;
+  const msg = walkMessage(personalize(ch.msg));
+  let s: GameState = {
+    ...prev,
+    ...qiGainFields(prev, ch.qi ?? 0),
+    stones: prev.stones + (ch.stones ?? 0),
+    righteous: prev.righteous + (ch.r ?? 0),
+    demon: prev.demon + (ch.d ?? 0),
+    herbs,
+    resources,
+    storyFlags: ch.setFlag && !prev.storyFlags.includes(ch.setFlag) ? [...prev.storyFlags, ch.setFlag] : prev.storyFlags,
+    companions,
+    log: opts.log === false ? prev.log : appendLog(prev.log, prev.day, `[Spirit Walk] ${msg}${rewardLine ? ` (${rewardLine})` : ""}`),
+  };
+  // Skill XP through addSkillXp, so a level it crosses is announced and its milestone paid.
+  if (ch.skillXp) s = addSkillXp(s, ch.skillXp.skill, ch.skillXp.amount, now);
+  s = walkOutcomeExtras(s, ev, ch, now);
+  const entry: WalkDigestEntry = {
+    title: ev.title,
+    kind: ev.kind,
+    did: personalize(written.label),
+    msg,
+    gains: rewardLine,
+    ...(ch.qi ? { qi: ch.qi } : {}),
+    ...(ch.stones || ev.spoils?.stones ? { stones: (ch.stones ?? 0) + (ev.spoils?.stones ?? 0) } : {}),
+    at: now,
+  };
+  return { state: s, ch, written, rewardLine, entry };
+}
+
+/** The encounter in view, chosen: settled, and the next one waiting comes into view. */
+export function resolveActiveWalk(prev: GameState, idx: number, now = Date.now()) {
+  const ev = prev.activeWalkEvent;
+  if (!ev || !ev.choices[idx]) return null;
+  const r = settleWalkChoice(prev, ev, idx, { now });
+  const queue = r.state.walkQueue ?? [];
+  return { ...r, ev, state: { ...r.state, activeWalkEvent: queue[0] ?? null, walkQueue: queue.slice(1) } };
+}
+
+/** What an encounter adds once chosen: Insight, a slip, the Road journal, a journey's chest, a keepsake, a road known. */
+function walkOutcomeExtras(state: GameState, ev: SpiritWalkEncounter, ch: SpiritWalkChoice, now: number): GameState {
   let s = state;
   const insight = (ch.insight ?? 0) + (ev.spoils?.insight ?? 0);
   if (insight) s = { ...s, insightPoints: (s.insightPoints ?? 0) + insight };
@@ -714,7 +858,24 @@ export function applyWalkOutcome(state: GameState, ev: SpiritWalkEncounter, ch: 
       discoveredIds: addDiscoveries(s.discoveredIds, [...sp.chest.map((c) => `res:${c.key}`), ...(sp.gear ? [`recipe:${sp.gear.recipeId}`] : [])]),
     };
   }
-  // The next encounter waiting on the road comes into view.
+  // A road known end to end (game/walkMastery.ts): its lasting gift starts, and Dao Insight the first time.
+  const zoneId = ev.zoneId;
+  const f = getWalkFinds(s);
+  if (zoneId && !(f.known ?? []).includes(zoneId) && roadProgress(s, zoneId).known) {
+    const name = ZONES.find((z) => z.id === zoneId)?.name ?? "the road";
+    s = {
+      ...s,
+      insightPoints: (s.insightPoints ?? 0) + ROAD_MASTERY_TUNING.insight,
+      walkFinds: { ...f, known: [...(f.known ?? []), zoneId] },
+      log: appendLog(s.log, s.day, `[Spirit Walk] You know the road to ${inSentence(name)} end to end: every stele read, every creature seen (+${ROAD_MASTERY_TUNING.insight} Dao Insight).`),
+    };
+  }
+  return s;
+}
+
+/** Kept for callers that settle and move on in one go (the next waiting encounter comes into view). */
+export function applyWalkOutcome(state: GameState, ev: SpiritWalkEncounter, ch: SpiritWalkChoice, now = Date.now()): GameState {
+  const s = walkOutcomeExtras(state, ev, ch, now);
   const queue = s.walkQueue ?? [];
   return { ...s, activeWalkEvent: queue[0] ?? null, walkQueue: queue.slice(1) };
 }

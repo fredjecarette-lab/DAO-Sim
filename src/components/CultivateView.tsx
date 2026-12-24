@@ -100,7 +100,8 @@ interface CultivateViewProps {
   fateCharges?: { have: number; nextInMs: number };
   onWeaveDynamicFate: () => void;
   onResolveChoice: (index: number) => void;
-  onSpiritWalkStride: () => void;
+  onSpiritWalkStride: (auto?: boolean) => void;
+  onReadWalkDigest: () => void;
   onResolveWalkEncounter: (choiceIdx: number) => void;
   /** Who walks the ridge with you (null: alone). */
   onSetWalkWith: (companionId: string | null) => void;
@@ -189,6 +190,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onWeaveDynamicFate,
   onResolveChoice,
   onSpiritWalkStride,
+  onReadWalkDigest,
   onResolveWalkEncounter,
   onSetWalkWith,
   onStartJourney,
@@ -783,6 +785,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             game={gameState}
             onStartJourney={onStartJourney}
             onToggleWalkTask={onToggleWalkTask}
+            onReadDigest={onReadWalkDigest}
           />
         )}
       </FadeSwitch>

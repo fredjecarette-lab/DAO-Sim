@@ -10,10 +10,10 @@ import { endingFlag, endingTier } from "../game/consequences";
 import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { RESOURCES, createInitialResources, createInitialScrolls } from "../data/craftingData";
-import { abandonJourney, applyWalkOutcome, startJourney, walkStride } from "../game/walkEngine";
+import { abandonJourney, readWalkDigest, resolveActiveWalk, startJourney, walkStride } from "../game/walkEngine";
 import { journal } from "../game/bookJournal";
 import { remember } from "../game/freshPick";
-import { scaleWalkChoice, walkMessage, walkRewardLine } from "../game/walkRewards";
+import { walkMessage } from "../game/walkRewards";
 import { personalize } from "../game/playerName";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from "../game/socialClock";
@@ -107,18 +107,22 @@ export function useCultivationActions(
   setGame: Dispatch<SetStateAction<GameState>>
 ) {
   void game;
-  const handleSpiritWalkStride = () => {
-    sound.meditate();
+  /** One li by hand, or on Auto (`auto`: finds settle themselves and the walk goes on while a moment waits). */
+  const handleSpiritWalkStride = (auto = false) => {
+    if (!auto) sound.meditate();
     setGame((prev) => {
-      if (prev.activeWalkEvent) return prev;
+      if (prev.activeWalkEvent && !auto) return prev;
       // One li (game/walkEngine.ts): Qi, a find now and then, li together, the journey's stages, an encounter.
-      const r = walkStride(prev);
+      const r = walkStride(prev, { auto });
       queueRewardBurst("qi", r.qi, 0);
       queueRewardBurst("stones", r.stones, 100);
       if (r.encounters.length) sound.message();
       return r.state;
     });
   };
+
+  /** The Road digest looked at (its unread count clears). */
+  const handleReadWalkDigest = () => setGame((prev) => readWalkDigest(prev));
 
   /** Set out on the road to a region (game/walkEngine.ts), or turn back. */
   const handleStartJourney = (zoneId: string | null) => {
@@ -142,81 +146,18 @@ export function useCultivationActions(
   const handleResolveWalkEncounter = (choiceIdx: number) => {
     sound.harvest();
     setGame((prev) => {
-      const ev = prev.activeWalkEvent;
-      if (!ev) return prev;
-      const written = ev.choices[choiceIdx];
-      if (!written) return prev;
-      // Grown to your realm and income (game/walkRewards.ts); the bonds stay as written.
-      const ch = scaleWalkChoice(prev, written);
-      const bondWith = ch.companionId ? prev.companions.find((c) => c.id === ch.companionId) : undefined;
-      const rewardLine = walkRewardLine(ch, {
-        skill: (id) => SKILL_DEFS[id]?.name ?? id,
-        item: (k) => RESOURCES[k as ResourceKey]?.name ?? CROPS[k as CropKey]?.name ?? k,
-        bond: bondWith?.gender === "male" ? "Brotherhood" : "Affection",
-      });
-
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const nextHerbs = { ...prev.herbs };
-      if (ch.herbs) {
-        (Object.entries(ch.herbs) as [CropKey, number][]).forEach(([k, amt]) => {
-          nextHerbs[k] = (nextHerbs[k] ?? 0) + amt;
-        });
-      }
-      const nextResources = { ...prev.resources };
-      if (ch.resources) {
-        (Object.entries(ch.resources) as [ResourceKey, number][]).forEach(([k, amt]) => {
-          nextResources[k] = (nextResources[k] ?? 0) + amt;
-        });
-      }
-      const nextFlags =
-        ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
-          ? [...prev.storyFlags, ch.setFlag]
-          : prev.storyFlags;
-
-      const nextCompanions = ch.companionId
-        ? prev.companions.map((c) => {
-            if (c.id !== ch.companionId) return c;
-            const updated: Companion = {
-              ...c,
-              affection: clampStat(c.affection + (ch.affection ?? 0)),
-              trust: clampStat(c.trust + (ch.trust ?? 0)),
-              awe: clampStat(c.awe + (ch.awe ?? 0)),
-            };
-            updated.romanceStage = computeRomanceStage(updated);
-            return updated;
-          })
-        : prev.companions;
-
-      const herbSum = ch.herbs
-        ? Object.values(ch.herbs).reduce((sum, n) => sum + (n ?? 0), 0)
-        : 0;
+      // Rewards grown to your realm and income, the journal, a chest, a road known (game/walkEngine.ts).
+      const r = resolveActiveWalk(prev, choiceIdx);
+      if (!r) return prev;
+      const { ev, ch, written } = r;
+      const herbSum = Object.values(ch.herbs ?? {}).reduce((sum, n) => sum + (n ?? 0), 0);
       queueRewardBurst("stones", ch.stones ?? 0, 0);
       queueRewardBurst("qi", ch.qi ?? 0, 90);
       queueRewardBurst("herbs", herbSum, 170);
-
-      const next: GameState = {
-        ...prev,
-        ...qiGainFields(prev, (ch.qi ?? 0)),
-        stones: prev.stones + (ch.stones ?? 0),
-        righteous: prev.righteous + (ch.r ?? 0),
-        demon: prev.demon + (ch.d ?? 0),
-        herbs: nextHerbs,
-        resources: nextResources,
-        storyFlags: nextFlags,
-        companions: nextCompanions,
-        activeWalkEvent: null,
-        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(personalize(ch.msg))}${rewardLine ? ` (${rewardLine})` : ""}`),
-      };
-      // Insight, a slip, the Road journal, a journey's chest, a keepsake; then the next waiting encounter.
-      // Skill XP through addSkillXp, so a level it crosses is announced and its milestone paid (added raw, it never was).
-      const sk: IdleSkillId | undefined = ch.skillXp?.skill;
-      const after = applyWalkOutcome(sk ? addSkillXp(next, sk, ch.skillXp!.amount) : next, ev, ch);
-      if (ev.spoils) {
-        queueRewardBurst("stones", ev.spoils.stones, 240);
-      }
+      if (ev.spoils) queueRewardBurst("stones", ev.spoils.stones, 240);
       // A moment with the one beside you goes into their book (game/bookJournal.ts), as it was shown.
       return ev.withId && ev.moment
-        ? journal(after, ev.withId, {
+        ? journal(r.state, ev.withId, {
             k: "walk",
             kind: ev.moment,
             title: ev.title,
@@ -227,7 +168,7 @@ export function useCultivationActions(
             ...(ev.keepsake ? { keepsake: ev.keepsake } : {}),
             at: Date.now(),
           })
-        : after;
+        : r.state;
     });
   };
 
@@ -705,6 +646,7 @@ export function useCultivationActions(
     handleStartJourney,
     handleToggleWalkTask,
     handleResolveWalkEncounter,
+    handleReadWalkDigest,
     handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,

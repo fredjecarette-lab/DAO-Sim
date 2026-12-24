@@ -20,6 +20,7 @@
 //   seals/<officeId>, petitioners/<figure>   office seals (cut-out squares) and petitioners (cut-out full figures)
 //   sworn/<companionId>.webp        a realm sovereign sworn to you (the Sworn ceremony; SWORN_BRIEF.md; 9:16)
 //   looks/<companionId>_<outfit>, boudoir/<companionId>_<theme>, nights/<companionId>_<theme>   more of each companion (companionWardrobe.ts)
+import { SOFT_ART } from "./softArt";
 
 // Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
 let FILES: Record<string, string> = {};
@@ -93,7 +94,8 @@ const BY_KEY = new Map<string, string>();
 const RANK_OF = new Map<string, number>();
 for (const [path, url] of Object.entries(FILES)) {
   const m = /\.\.\/art\/gemini\/(.+)\.(svg|webp|png|jpg)$/.exec(path);
-  if (!m) continue;
+  // Saved small and stretched up (data/softArt.ts): not shown until redrawn; its place falls back as if unpainted.
+  if (!m || SOFT_ART.has(m[1])) continue;
   const rank = RANK[m[2]] ?? 0;
   if ((RANK_OF.get(m[1]) ?? -1) > rank) continue;
   BY_KEY.set(m[1], url);

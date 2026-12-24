@@ -510,6 +510,7 @@ export default function App() {
     handleStartJourney,
     handleToggleWalkTask,
     handleResolveWalkEncounter,
+    handleReadWalkDigest,
     handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,
@@ -4664,9 +4665,10 @@ export default function App() {
             fateCharges={fateCharges(game)}
             onWeaveDynamicFate={handleWeaveDynamicFate}
             onResolveChoice={handleResolveChoice}
-            onSpiritWalkStride={() => {
-              if (!inSeclusion(game)) handleSpiritWalkStride();
+            onSpiritWalkStride={(auto) => {
+              if (!inSeclusion(game)) handleSpiritWalkStride(auto);
             }}
+            onReadWalkDigest={handleReadWalkDigest}
             onResolveWalkEncounter={handleResolveWalkEncounter}
             onSetWalkWith={handleSetWalkWith}
             onStartJourney={handleStartJourney}

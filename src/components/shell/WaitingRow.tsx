@@ -18,7 +18,7 @@ export interface WaitingItem {
 export const WaitingRow: React.FC<{ items: WaitingItem[]; onOpen: (kind: QuietKind) => void }> = ({ items, onOpen }) => {
   if (!items.length) return null;
   return (
-    <Panel aria-label="Waiting for you" padding="sm" animate>
+    <Panel aria-label="Waiting for you" className="mb-3" padding="sm" animate>
       <p className="mb-2 font-heading text-[13px] font-bold text-ink">
         Waiting <span className="font-sans text-[12px] font-semibold text-ink-3">· {items.length}</span>
       </p>

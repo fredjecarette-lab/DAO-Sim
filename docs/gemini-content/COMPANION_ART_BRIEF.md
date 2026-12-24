@@ -1,4 +1,4 @@
-# Gemini brief: the companions, in full (2 pictures)
+# Gemini brief: the companions, in full (1 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
@@ -11,7 +11,7 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 |---|---|---|---|
 | 1 | Work poses | 1 | 4:5 cut-out, 1000 × 1250 |
 | 2 | Court tales | 0 | 16:9, 1920 × 1080 |
-| 3 | Talks | 1 | 4:5, 1080 × 1350 |
+| 3 | Talks | 0 | 4:5, 1080 × 1350 |
 | 4 | Outfits | 0 | 3:4, at least 900 × 1200 |
 | 5 | Boudoir portraits | 0 | 3:4, at least 900 × 1200 |
 | 6 | Nights | 0 | 4:5, 1080 × 1350 |
@@ -52,17 +52,11 @@ Mo Xuanye may be in it, from behind or in profile; she leads. Part III is her oa
 | File | Sovereign | Scene | The moment |
 |---|---|---|---|
 
-## 3. Talks (1)
+## 3. Talks (0)
 Each companion's talks play in the dialogue screen over a painting that fills the phone. The text card covers the
 bottom third, so faces go in the upper middle, below the top 10% (the phone's bar). `t01`…`t10` are the bond
 story; `life01`…`life10` are married life after the wedding (warmer, domestic, may be tender). The companion
 large, in the scene; the Sovereign at the edge or implied, as if sitting across. The mood follows the scene.
-
-### Ye Wan'er (`waner`)
-
-| File | Talk | The scene |
-|---|---|---|
-| `talks/waner_t04.webp` | Applause for the Wet Grass | Wan'er is waiting in your study with a fresh cup of plum wine and the expression of a critic after opening night. “I've heard the whole thing, my saint. |
 
 ## 4. Outfits (0)
 New everyday looks that rotate with each companion's usual portraits. Same framing as their portraits (full or

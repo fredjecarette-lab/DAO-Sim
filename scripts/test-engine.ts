@@ -912,6 +912,26 @@ test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and 
   assert.equal(normalizeState(JSON.parse(JSON.stringify(ten))).collection?.got[LOG_SLOTS[0].id], 1, "the log was lost on load");
 });
 
+test("a creature no food can carry you through: the hunt falls back and keeps the larder", () => {
+  const dish = DISHES.filter((d) => d.heal > 0)[0];
+  const base = { ...fresh(), buildings: { ...fresh().buildings, grand_gate: 99 } } as GameState;
+  const fed = { ...base, lifeSkills: { ...base.lifeSkills, dishes: { [dish.id]: 500 } } } as GameState;
+  const strong = { ...fed, skillXp: { ...fed.skillXp, blade: 200_000, might: 200_000, ironbody: 200_000, vitality: 200_000 } } as GameState;
+  const cost = (g: GameState, id: string) => fightPreview(huntProfile(g), groveHunt(id)!.monster, huntFoeStats(groveHunt(id)!)).dmgPerFight;
+  const far = ALL_GROVES.map((g) => g.id).find((id) => cost(fed, id) >= huntProfile(fed).maxHp)!;
+  const near = ALL_GROVES.map((g) => g.id).find((id) => cost(strong, id) < huntProfile(strong).maxHp * 0.5)!;
+  assert.ok(far && near, "need one grove far beyond a new cultivator and one within a seasoned hunter's reach");
+  // Far beyond you: you fall back at once, and not one dish is eaten (it used to eat all of them first).
+  const { state: fled, report } = stepHunt(startGroveHunt(fed, far)!, 1000);
+  assert.equal(fled.activeTask, null, "the hunt went on against a creature that outmatches you");
+  assert.equal(report.eaten, 0, `ate ${report.eaten} dishes before falling back`);
+  assert.equal(fled.lifeSkills.dishes[dish.id], 500);
+  // Within reach but hurt: you still eat to fight on.
+  const hurt = startGroveHunt(strong, near)!;
+  const { state: fought, report: r2 } = stepHunt({ ...hurt, martial: { ...hurt.martial!, hp: 1 } } as GameState, 1000);
+  assert.ok(r2.eaten > 0 && fought.activeTask?.kind === "hunt", "a hurt hunter with food fell back instead of eating");
+});
+
 test("guardian marks, cubs and total level milestones", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const z0 = ZONES[0];
@@ -4630,6 +4650,118 @@ test("campaigns: each Son of Destiny's Fated Relic, the war chest, income-scaled
   const opened = withInvaderTaunt(duel, t);
   assert.equal(opened.speech?.kind, "taunt");
   assert.ok(opened.battleLog[0].startsWith(t.enemyName));
+});
+
+// ----------------------------------------------------------------------------- the idle engine (Dec 2026 audit)
+test("gathering XP keeps its fraction: one action a tick earns what the same actions in one go do", async () => {
+  const { performGatherActions, skillLevel } = await import("../src/game/skillsEngine");
+  const base = fresh();
+  // A spot well below the level, so each action is worth a fraction of XP (outgrown work) and no level is crossed.
+  const node = GATHERING_NODES.find((n) => n.skill === "mining" && n.reqLevel === 1)!;
+  const s = { ...base, skillXp: { ...base.skillXp, mining: XP_TABLE[40] } } as typeof base;
+  const lv = skillLevel(s, "mining");
+  let one = s;
+  for (let i = 0; i < 200; i += 1) one = performGatherActions(one, node, 1, { player: true }).state;
+  const batch = performGatherActions(s, node, 200, { player: true }).state;
+  assert.equal(skillLevel(one, "mining"), lv, "no level crossed (the test assumes one XP rate)");
+  const a = (one.skillXp.mining ?? 0) - (s.skillXp.mining ?? 0);
+  const b = (batch.skillXp.mining ?? 0) - (s.skillXp.mining ?? 0);
+  assert.ok(Math.abs(a - b) <= 1, `one at a time ${a} XP, in one go ${b}`);
+  const carry = one.lifeSkills.gatherXpCarry?.mining ?? 0;
+  assert.ok(carry >= 0 && carry < 1, `carry ${carry}`);
+  // Older saves load without it, and it survives a save.
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(one))).lifeSkills.gatherXpCarry?.mining, carry);
+});
+
+test("a long absence at the fastest gathering pace is paid in the catch-up, not on the next tick", async () => {
+  const { gatherActionMs } = await import("../src/game/skillsEngine");
+  const node = GATHERING_NODES.find((n) => n.id === "mine_copper")!;
+  const s = { ...fresh(), activeTask: { kind: "gather" as const, nodeId: node.id, progressMs: 0 } };
+  const actionMs = gatherActionMs(s, node);
+  // Twelve hours of 600 ms actions (72,000), handed over as banked progress: a cap of 50,000 kept a third back.
+  const banked = { ...s, activeTask: { ...s.activeTask, progressMs: 72_000 * actionMs } };
+  const after = stepLifeSkills(banked, 1000, Date.now());
+  assert.ok((after.activeTask as { progressMs: number }).progressMs < actionMs * 2, "progress held back for the next tick");
+});
+
+test("time away pays what the same time played does, levels gained on the way included", () => {
+  const s: GameState = { ...fresh(), activeTask: { kind: "gather", nodeId: "mine_copper", progressMs: 0 } };
+  const now = Date.now();
+  // No lucky finds (a spirit pet or a piece of garb speeds the work): the two runs see the same luck.
+  const random = Math.random;
+  Math.random = () => 0.999;
+  let away: GameState, played: GameState;
+  try {
+    away = stepLifeSkills(s, 12 * 3_600_000, now);
+    played = s;
+    for (let i = 719; i >= 0; i -= 1) played = stepLifeSkills(played, 60_000, now - i * 60_000);
+  } finally {
+    Math.random = random;
+  }
+  const a = away.lifeSkills.actions.mining ?? 0;
+  const p = played.lifeSkills.actions.mining ?? 0;
+  // One 12 h step kept the level-1 speed throughout: 5,932 actions against 7,429 played.
+  assert.ok(Math.abs(a - p) <= p * 0.01, `away ${a} actions, played ${p}`);
+});
+
+test("cancelling an order in the middle of a queue brings the next one forward", async () => {
+  const { cancelJob } = await import("../src/game/skillsEngine");
+  const { finishJob } = await import("../src/game/engine");
+  const base = fresh();
+  const rich = { ...base, skillXp: { ...base.skillXp, cooking: 1e9 }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) } as typeof base;
+  let q = startCraft(rich, "cooking", DISHES[0].id, 3)!;
+  q = startCraft(q, "cooking", DISHES[0].id, 3)!;
+  q = startCraft(q, "cooking", DISHES[0].id, 3)!;
+  const [a, b, c] = q.jobs!;
+  assert.equal(c.startedAt, b.endsAt);
+  const after = cancelJob(q, b.id, finishJob, a.startedAt + 10);
+  const c2 = after.jobs!.find((j) => j.id === c.id)!;
+  assert.equal(c2.startedAt, a.endsAt, "the third order still waits out the cancelled one's time");
+  assert.equal(c2.endsAt - c2.startedAt, c.durationMs);
+});
+
+test("a twelve-hour crafting order catches up quickly", () => {
+  const base = fresh();
+  const rich = { ...base, skillXp: { ...base.skillXp, cooking: 1e9 }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) } as typeof base;
+  const q = startCraft(rich, "cooking", DISHES[0].id, BULK_ORDER)!;
+  const job = q.jobs![0];
+  const t = performance.now();
+  const done = completeFinishedJobs(q, job.endsAt + 1);
+  const ms = performance.now() - t;
+  assert.equal(done.jobs!.length, 0);
+  // Each unit recomputed the economy (a 4,000-dish order: 2.4 s on a desktop, far more on a phone).
+  assert.ok(ms < 1500, `${job.count} units took ${Math.round(ms)} ms`);
+  assertFinite(done.lifeSkills, "lifeSkills");
+});
+
+test("a study's skill XP pays the levels it crosses", async () => {
+  const { finishJob } = await import("../src/game/engine");
+  const { LIBRARY_STUDIES } = await import("../src/data/sectBuildings");
+  const def = LIBRARY_STUDIES.find((d) => d.reward.skillXp?.skill === "forging")!;
+  const base = fresh();
+  const s = { ...base, skillXp: { ...base.skillXp, forging: XP_TABLE[2] - 1 } } as typeof base;
+  const job = createJob("library", def.id, def.name, 1000, 0);
+  const after = finishJob(s, job);
+  const lv = levelForXp(after.skillXp.forging ?? 0);
+  assert.ok(lv >= 2, "the study crossed a level");
+  assert.equal(after.lifeSkills.rewardedLevels.forging, lv, "the level was never paid");
+  assert.ok(after.lifeSkills.levelUps.some((u) => u.skill === "forging" && u.level === lv), "the level was never announced");
+});
+
+test("selling or offering a non-number amount changes nothing", async () => {
+  const { sellItems, offerItems } = await import("../src/game/skillsEngine");
+  const s = { ...fresh(), resources: { ...fresh().resources, copper_ore: 10 } };
+  assert.equal(sellItems(s, "resource", "copper_ore", NaN), null);
+  assert.equal(offerItems(s, "resource", "copper_ore", NaN), null);
+  assert.ok(Number.isFinite(sellItems(s, "resource", "copper_ore", 3)!.stones));
+});
+
+test("the 1 s tick covers the real time since the last one", async () => {
+  const { tickStepMs } = await import("../src/game/engine");
+  assert.equal(tickStepMs(1_000_000, 1_001_000), 1000);
+  assert.equal(tickStepMs(1_000_000, 1_001_350), 1350, "a late tick lost the extra");
+  assert.equal(tickStepMs(1_000_000, 1_012_000), 12_000, "a glance away under 20 s was lost");
+  assert.equal(tickStepMs(1_000_000, 400_000), 1000, "a clock set back still moves on a second");
 });
 
 // ----------------------------------------------------------------------------- report

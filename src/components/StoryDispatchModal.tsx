@@ -6,6 +6,7 @@ import { Button, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { laterText } from "../data/storyQuests";
+import { choiceWords } from "./story/storyShared";
 
 /** *Actions* in italics (house style). */
 const Actions: React.FC<{ text: string }> = ({ text }) => (
@@ -85,7 +86,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
           <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-ink-2"><Actions text={d.text} /></p>
           {picked && picked.id === d.id ? (
             <div className="mt-3 border-l-2 border-gold/60 pl-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">{d.choices[picked.idx]?.tag}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">{choiceWords(d.choices[picked.idx]?.tag ?? "")}</p>
               <p className="mt-1 text-[13.5px] leading-relaxed text-ink">
                 <Actions text={laterText(d.choices[picked.idx]?.msg ?? "", d.choices[picked.idx]?.msgAfter, picked.flags)} />
               </p>

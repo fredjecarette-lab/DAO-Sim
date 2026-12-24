@@ -16,6 +16,7 @@ import { ArtSeal, Button, ProgressBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { Portrait } from "../companions/shared";
 import { THRONE_FALLBACK_ART } from "./MountainSectMap";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 /** The throne painting drawn inside a page ("mid"): with an Empress, her seat at the throne's left; with three or more
  *  realm courts allied, their sovereigns along the ministers' rows; or the stand-in. */
@@ -27,7 +28,7 @@ export const throneHallArt = (game?: GameState) =>
 
 const personal = (name: string) => name.split(" ").slice(-2).join(" ");
 
-export const ThroneHallSheet: React.FC<{
+const ThroneHallSheetView: React.FC<{
   open: boolean;
   game: GameState;
   onClose: () => void;
@@ -231,3 +232,6 @@ const AppointSheet: React.FC<{
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const ThroneHallSheet = React.memo(ThroneHallSheetView, skipWhileClosed);

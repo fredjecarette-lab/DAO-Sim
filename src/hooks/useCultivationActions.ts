@@ -27,6 +27,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
 import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
+import { addSkillXp } from "../game/skillsEngine";
 
 /** The state after a rebirth on the Wheel (null if it isn't open yet): what the soul keeps, and the new life. */
 export function rebirthState(prev: GameState, heirloomUid?: string): GameState | null {
@@ -167,11 +168,6 @@ export function useCultivationActions(
           nextResources[k] = (nextResources[k] ?? 0) + amt;
         });
       }
-      const nextSkillXp = { ...prev.skillXp };
-      if (ch.skillXp) {
-        const sk: IdleSkillId = ch.skillXp.skill;
-        nextSkillXp[sk] = (nextSkillXp[sk] ?? 0) + ch.skillXp.amount;
-      }
       const nextFlags =
         ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
           ? [...prev.storyFlags, ch.setFlag]
@@ -206,14 +202,15 @@ export function useCultivationActions(
         demon: prev.demon + (ch.d ?? 0),
         herbs: nextHerbs,
         resources: nextResources,
-        skillXp: nextSkillXp,
         storyFlags: nextFlags,
         companions: nextCompanions,
         activeWalkEvent: null,
         log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(personalize(ch.msg))}${rewardLine ? ` (${rewardLine})` : ""}`),
       };
       // Insight, a slip, the Road journal, a journey's chest, a keepsake; then the next waiting encounter.
-      const after = applyWalkOutcome(next, ev, ch);
+      // Skill XP through addSkillXp, so a level it crosses is announced and its milestone paid (added raw, it never was).
+      const sk: IdleSkillId | undefined = ch.skillXp?.skill;
+      const after = applyWalkOutcome(sk ? addSkillXp(next, sk, ch.skillXp!.amount) : next, ev, ch);
       if (ev.spoils) {
         queueRewardBurst("stones", ev.spoils.stones, 240);
       }

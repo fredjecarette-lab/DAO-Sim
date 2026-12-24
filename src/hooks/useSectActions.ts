@@ -23,6 +23,7 @@ import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDuratio
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
+import { tallyGains } from "../game/itemTally";
 import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
@@ -200,7 +201,8 @@ export function useSectActions(
       if (harvestedTotal === 0) return prev;
       queueRewardBurst("herbs", herbTotal, 0);
       const trained = gainFarmingHarvest(prev, harvests);
-      return {
+      // Counted toward each herb's lore, as a single hand harvest is (it was missing here).
+      return tallyGains(prev, {
         ...trained,
         herbs: nextHerbs,
         seeds: nextSeeds,
@@ -217,7 +219,7 @@ export function useSectActions(
           prev.day,
           `Harvested ${harvestedTotal} plot(s): +${herbTotal} herbs${seedTotal > 0 ? `, +${seedTotal} seeds back` : ""}.`
         ),
-      };
+      });
     });
   };
 

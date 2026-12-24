@@ -10,6 +10,7 @@ import { Seal } from "../ui";
 import { rumoursOf, twoNames, type Rumour } from "../../game/rumours";
 import { haptic } from "../../utils/haptics";
 import "../companions/moments.css";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 /** One card of the deck: a telling, how often it has gone round, and whether it is new to you. */
 export interface WordCard {
@@ -209,7 +210,7 @@ const WordDeck: React.FC<{ cards: WordCard[] }> = ({ cards }) => {
   );
 };
 
-export const WordOfYouSheet: React.FC<{ game: GameState; open: boolean; onClose: () => void }> = ({ game, open, onClose }) => {
+const WordOfYouSheetView: React.FC<{ game: GameState; open: boolean; onClose: () => void }> = ({ game, open, onClose }) => {
   // Read once as it opens, so the “new” dots stay while you leaf through (closing marks them heard).
   const [cards, setCards] = useState<WordCard[]>([]);
   const [opened, setOpened] = useState(0);
@@ -277,3 +278,6 @@ export const WordOfYouLink: React.FC<{ game: GameState; onOpen: () => void }> = 
     </button>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const WordOfYouSheet = React.memo(WordOfYouSheetView, skipWhileClosed);

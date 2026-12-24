@@ -5,8 +5,9 @@ import type { GameState, JumpTarget } from "../../types/game";
 import { stoneSinks } from "../../game/stoneSinks";
 import { Button, Seal, Sheet, cx } from "../ui";
 import { formatStones } from "./TopBar";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
-export const StonesSheet: React.FC<{
+const StonesSheetView: React.FC<{
   open: boolean;
   game: GameState;
   onClose: () => void;
@@ -48,3 +49,6 @@ export const StonesSheet: React.FC<{
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const StonesSheet = React.memo(StonesSheetView, skipWhileClosed);

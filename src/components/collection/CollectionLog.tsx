@@ -25,7 +25,7 @@ import { Button, FullScreenPage, ItemIcon, Panel, ProgressBar, Seal, Sheet, cx }
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { OutfitPieceArt } from "../skills/Outfits";
 import { Portrait } from "../companions/shared";
-import { cardMustWait } from "../../utils/windowNav";
+import { cardMustWait, claimCardTurn } from "../../utils/windowNav";
 
 const RECIPES = new Map([...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES].map((r) => [r.id, r]));
 const PCT = (n: number) => `${Math.round(n * 100)}%`;
@@ -338,6 +338,7 @@ const RareFindCard: React.FC<{ game: GameState; setGame: React.Dispatch<React.Se
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }
+    claimCardTurn();
     setShown(top);
     haptic.rare();
     setMore(pending.length - 1);

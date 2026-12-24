@@ -10,7 +10,7 @@ import { RewardFlyOverlay } from "../components/RewardFlyOverlay";
 import { PILLS } from "../data/gameData";
 import { FORGE_RECIPES, SCROLL_RECIPES } from "../data/craftingData";
 import { DISHES } from "../data/skills/recipes";
-import type { TimedJob } from "../data/timedActions";
+import { jobUnitsDue, type TimedJob } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import { SPIRIT_PETS } from "../data/skills/milestones";
 
@@ -25,7 +25,8 @@ const Stage: React.FC<{ station: TimedJob["station"]; ms: number; target?: strin
   };
   const [job, setJob] = useState<TimedJob>(make);
   useEffect(() => {
-    const id = window.setInterval(() => setJob((j) => (Date.now() > j.endsAt + 1500 ? make() : j)), 500);
+    // As the game does: count the units made (the scene shows a piece when unitsDone rises), drop the order at its end.
+    const id = window.setInterval(() => setJob((j) => (Date.now() > j.endsAt + 1500 ? make() : Date.now() >= j.endsAt ? j : { ...j, unitsDone: jobUnitsDue(j) })), 500);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

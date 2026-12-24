@@ -9,6 +9,7 @@ import { openLore } from "../../utils/loreInfo";
 import { GlossaryContext } from "../ui/LoreText";
 import { FilterChips, InkIcon, Seal, Sheet } from "../ui";
 import type { SealTone } from "../ui/Seal";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 type Group = "all" | "people" | "places" | "lore";
 
@@ -58,7 +59,7 @@ const SHOWN = 80;
 /** A lower-case story term (“villain of Cloudpeak”) heads its row capitalised, as on its card. */
 const cap = (s: string) => s.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 
-export const GlossarySheet: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
+const GlossarySheetView: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
   const g = useContext(GlossaryContext);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<Group>("all");
@@ -124,3 +125,6 @@ export const GlossarySheet: React.FC<{ open: boolean; onClose: () => void }> = (
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const GlossarySheet = React.memo(GlossarySheetView, skipWhileClosed);

@@ -11,6 +11,7 @@ import { openItemInfo } from "../../utils/itemInfo";
 import { formatNum } from "../../utils/formatNum";
 import { FilterChips, InkIcon, ItemIcon, Sheet, type ItemKind } from "../ui";
 import { ITEM_GO_EVENT } from "./SourceList";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 type Group = "all" | "materials" | "herbs" | "pills" | "dishes" | "talismans" | "tools" | "gear";
 
@@ -91,7 +92,7 @@ function matches(row: Row, query: string): boolean {
   return query.split(/\s+/).every((w) => words.some((x) => x.startsWith(w)));
 }
 
-export const ItemFinderSheet: React.FC<{ open: boolean; game: GameState; onClose: () => void }> = ({ open, game, onClose }) => {
+const ItemFinderSheetView: React.FC<{ open: boolean; game: GameState; onClose: () => void }> = ({ open, game, onClose }) => {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<Group>("all");
   // Going somewhere from the item sheet on top closes the finder as well.
@@ -152,3 +153,6 @@ export const ItemFinderSheet: React.FC<{ open: boolean; game: GameState; onClose
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const ItemFinderSheet = React.memo(ItemFinderSheetView, skipWhileClosed);

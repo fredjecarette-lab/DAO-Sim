@@ -671,6 +671,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     const canComplete = reqs.every((r) => r.met);
     const resting = taleRestLeft(gameState, c.id) > 0;
     return (
+      // data-tale-step: a "Ready to fulfil · Open" link scrolls here (CompanionsView).
+      <div data-tale-step="">
       <Panel>
         <ScrollHeader title={bondDef.title} meta={`${bondStage}/${total}`} />
         <ProgressBar value={bondStage / total} tone="gold" size="sm" label={`Chapter ${bondStage} of ${total}`} />
@@ -716,6 +718,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Button>
         {lived}
       </Panel>
+      </div>
     );
   })();
 

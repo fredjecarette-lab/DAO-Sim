@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gearArtKey } from "../../game/gearArt";
 import { showWhereToFind } from "../../data/itemSources";
 import { createPortal } from "react-dom";
@@ -170,9 +170,13 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  // Each room opens at its top.
-  useEffect(() => {
-    scroller.current?.scrollTo({ top: 0 });
+  // Each room opens at its top; back in the hall (or her realm, from one of its places) you are where you left it, by the
+  // rooms (it opened at the top, above the long welcome, every time).
+  const leftAt = useRef<Partial<Record<Room, number>>>({});
+  useLayoutEffect(() => {
+    const y = leftAt.current[room] ?? 0;
+    delete leftAt.current[room];
+    scroller.current?.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
   }, [room, placeId]);
 
   const stage = domainStage(game, realmId);
@@ -182,6 +186,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const place = hall.places.find((p) => p.id === placeId);
 
   const go = (r: Room, pid?: string) => {
+    if (scroller.current) leftAt.current[room] = scroller.current.scrollTop;
     if (pid) setPlaceId(pid);
     setRoom(r);
   };

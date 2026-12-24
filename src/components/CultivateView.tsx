@@ -3,7 +3,7 @@ import { currentSeason } from "../game/seasons";
 import { artFor } from "../data/artRegistry";
 import { SeasonChip } from "./seasons/SeasonScenes";
 import { SeasonWeather } from "./seasons/SeasonWeather";
-import { scrollPageTop, settle } from "../utils/pageScroll";
+import { bringToTop, scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSleek } from "../utils/uiStyle";
 import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
@@ -280,6 +280,16 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const nextRealm = REALMS[realmIndex + 1];
 
   const fateBusy = Boolean(activeEvent) || isGeneratingFate;
+  // Seek Fate (or a woven Encounter) puts its card at the top of the page, a screen above the button: bring it into
+  // view when it comes (playtest-style: the tap only greyed the buttons).
+  const fateRef = useRef<HTMLDivElement>(null);
+  const shownFate = useRef<string | null>(activeEvent?.title ?? null);
+  useEffect(() => {
+    const title = activeEvent?.title ?? null;
+    if (title === shownFate.current) return;
+    shownFate.current = title;
+    if (title) settle(() => bringToTop(fateRef.current));
+  }, [activeEvent?.title]);
   // The Abode's one hero action: the breakthrough once Qi and every offering are ready, else Meditate.
   const heroBreak = canBreak && allReady;
   const meditateButton = (hero: boolean) =>
@@ -382,6 +392,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             )}
 
             {activeEvent && (
+              <div ref={fateRef}>
               <Panel animate aria-label="Fate encounter">
                 <ScrollHeader
                   title="Fate Encounter"
@@ -396,6 +407,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   onChoose={onResolveChoice}
                 />
               </Panel>
+              </div>
             )}
 
             {seasonSlips}

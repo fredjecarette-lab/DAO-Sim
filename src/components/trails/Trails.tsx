@@ -27,7 +27,7 @@ import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { ArtSeal, Button, FoldToggle, ProgressBar, Seal, Sheet, SmoothCollapse, cx } from "../ui";
-import { cardMustWait } from "../../utils/windowNav";
+import { cardMustWait, claimCardTurn } from "../../utils/windowNav";
 
 type SetGame = React.Dispatch<React.SetStateAction<GameState>>;
 const OPEN_EVENT = "dao:open-trails";
@@ -317,6 +317,7 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }
+    claimCardTurn();
     setShown(pending.tier);
     setGame(markSlipSeen);
     // eslint-disable-next-line react-hooks/exhaustive-deps

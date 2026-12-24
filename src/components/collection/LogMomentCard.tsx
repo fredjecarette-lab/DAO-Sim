@@ -13,7 +13,7 @@ import { LOG_PAGES, LOG_RANKS } from "../../data/collection";
 import { artFor } from "../../data/artRegistry";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { currentSeason } from "../../game/seasons";
-import { cardMustWait } from "../../utils/windowNav";
+import { cardMustWait, claimCardTurn } from "../../utils/windowNav";
 import { MomentHero } from "../companions/MomentHero";
 import { openCollectionLog } from "./CollectionLog";
 
@@ -28,6 +28,7 @@ export const LogMomentCard: React.FC<{ game: GameState; setGame: React.Dispatch<
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }
+    claimCardTurn();
     setShown(next);
     haptic.fanfare();
     setGame((g) => markLogMoment(g, next));

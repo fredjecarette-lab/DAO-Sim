@@ -12,7 +12,7 @@
 import { workmate } from "../../game/workTogether";
 import React, { useEffect, useRef } from "react";
 import type { GameState, IdleSkillId } from "../../types/game";
-import { JobStation, TimedJob, jobUnitsDue, stationBuildingLevel } from "../../data/timedActions";
+import { JobStation, TimedJob, stationBuildingLevel } from "../../data/timedActions";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { STATION_BUILDING } from "../../data/timedActions";
 import { FORGE_RECIPES } from "../../data/craftingData";
@@ -459,9 +459,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const poseRefA = useRef<HTMLImageElement>(null);
   const poseRefB = useRef<HTMLImageElement>(null);
   const poseRefYield = useRef<HTMLImageElement>(null);
+  const poseRefRest = useRef<HTMLImageElement>(null);
   const mateRefA = useRef<HTMLImageElement>(null);
   const mateRefB = useRef<HTMLImageElement>(null);
-  /** The finished-piece stance is showing until then (beats leave the poses alone meanwhile); and when it last did. */
+  /** The finished-piece stance is showing until then (the work waits meanwhile); and when it last did. */
   const holdUntil = useRef(0);
   const lastShown = useRef(0);
   const spot = useRef<HTMLDivElement>(null);
@@ -662,7 +663,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     return () => window.removeEventListener(CRAFT_FAILED_EVENT, on);
   }, [station]);
 
-  const deliver = () => {
+  /** `last`: the order's final piece, which you always hold up unless you just did. */
+  const deliver = (last = false) => {
     if (pendingFail.current > 0) {
       pendingFail.current -= 1;
       fail();
@@ -674,13 +676,16 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     // Now and then you hold up what you made (figures/gather/<skill>_yield), a moment before going on.
     const now = performance.now();
     const yp = poseRefYield.current;
-    if (yp && poseRefA.current && !reduced && now - lastShown.current > YIELD_EVERY_MS) {
+    if (yp && poseRefA.current && !reduced && now - lastShown.current > (last ? YIELD_HOLD_MS + 1000 : YIELD_EVERY_MS)) {
       lastShown.current = now;
       holdUntil.current = now + YIELD_HOLD_MS;
       poseRefB.current?.getAnimations().forEach((a) => a.cancel());
-      poseRefA.current.getAnimations().forEach((a) => a.cancel());
       play(yp, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], { duration: YIELD_HOLD_MS });
-      play(poseRefA.current, [{ opacity: 0 }, { opacity: 0, offset: 0.88 }, { opacity: 1 }], { duration: YIELD_HOLD_MS });
+      // Whichever stance shows (at work, or the breather once the order is done) steps aside for it and comes back
+      // to what it was (no first or last keyframe: from and to its own value). It used to bring the work stance back
+      // even when the order had ended, over the breather: two of you at once.
+      for (const el of [poseRefA.current, poseRefRest.current])
+        play(el, [{ opacity: 0, offset: 0.1 }, { opacity: 0, offset: 0.88 }], { duration: YIELD_HOLD_MS });
     }
     // The finished piece itself flies from the station into the loot feed (craftLoot.ts, raised by the engine
     // when the unit is done, so the last one shows too); here the station plays its finishing flourish.
@@ -719,38 +724,48 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     }
   };
 
-  // The rhythm: beats every BEAT_MS; a unit delivered when the job's own clock says so.
+  // The rhythm: beats every BEAT_MS; a unit delivered when the game has made it (the job's unitsDone, or the job gone
+  // at its end). Not by the job's own clock: the game makes the piece on its next second, and only then says whether
+  // it failed (CRAFT_FAILED_EVENT) and sends it flying to the loot feed; read ahead of it, a burnt dish showed as the
+  // next one, and the last one's failure waited for the next order.
+  const made = (j: TimedJob | null | undefined) => j?.unitsDone ?? 0;
+  // A breath later, so the word of a failure sent with the same second (a timer of its own) is surely in.
+  const deliverSoon = (last: boolean) => window.setTimeout(() => deliver(last), 60);
   useEffect(() => {
     let timer = 0;
     let lastBeat = performance.now();
     let k = 0;
-    let lastUnits = live.current ? jobUnitsDue(live.current) : 0;
-    let lastJob = live.current?.id;
+    let lastUnits = made(live.current);
+    let lastJob = live.current;
     const every = BEAT_MS[station] ?? 1400;
     const loop = () => {
       const j = live.current;
+      if (j?.id !== lastJob?.id) {
+        // The order ended: its last piece (a one-piece order's only one) is made as the game takes it away, and shown
+        // now; a cancelled order shows nothing. (It used to be missed: the scene was rebuilt as the order ended.)
+        if (lastJob && Date.now() >= lastJob.endsAt && lastUnits < (lastJob.count ?? 1)) deliverSoon(true);
+        lastUnits = made(j);
+        k = 0;
+      }
+      lastJob = j; // the latest copy (Focus moves its end)
       // Idle: the scene rests until the next order.
       if (!j) {
-        lastJob = undefined;
         timer = window.setTimeout(loop, 400);
         return;
       }
-      if (j.id !== lastJob) {
-        lastJob = j.id;
-        lastUnits = jobUnitsDue(j);
-        k = 0;
-      }
       const now = performance.now();
-      if (now - lastBeat >= every && !document.hidden) {
+      // While you hold up a finished piece the work waits, and picks up as you lower it. Scrolled out of view
+      // (utils/offscreenPause.ts marks the card), no beats either.
+      if (now - lastBeat >= every && now >= holdUntil.current && !document.hidden && !world.current?.closest(".anim-off")) {
         lastBeat = now;
         k += 1;
         beat(k);
       }
-      const units = jobUnitsDue(j);
+      const units = made(j);
       if (units > lastUnits) {
         lastUnits = units;
         k = 0;
-        window.setTimeout(deliver, 200);
+        deliverSoon(units >= (j.count ?? 1));
       }
       timer = window.setTimeout(loop, 80);
     };
@@ -779,6 +794,20 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   // Your breather while the station is idle, and the finished piece held up now and then.
   const extra = heroExtraPoses(STATION_SKILL[station]);
   const resting = !job && !!extra.rest;
+  // The breather and the work stance cross-fade as an order ends or starts. With the Web Animations API, not a CSS
+  // transition: a running transition outranks every animation, so the held-up piece could not hide them meanwhile.
+  const wasResting = useRef(resting);
+  useEffect(() => {
+    if (wasResting.current === resting || reduced) return;
+    wasResting.current = resting;
+    // The beat's swing stops where it is (else its action stance stayed up over the breather for a moment).
+    poseRefB.current?.getAnimations().forEach((a) => a.cancel());
+    // Holding up the last piece: it already hands over to the right stance as it ends.
+    if (performance.now() < holdUntil.current) return;
+    poseRefA.current?.getAnimations().forEach((a) => a.cancel());
+    play(poseRefA.current, [{ opacity: resting ? 1 : 0 }, { opacity: resting ? 0 : 1 }], { duration: 500, easing: "ease-in-out" });
+    play(poseRefRest.current, [{ opacity: resting ? 0 : 1 }, { opacity: resting ? 1 : 0 }], { duration: 500, easing: "ease-in-out" });
+  }, [resting, reduced]);
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (
@@ -897,9 +926,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             <div className="hs-idle">
               {poseA ? (
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
-                  <img ref={poseRefA} src={poseA} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", resting && "opacity-0")} />
+                  <img ref={poseRefA} src={poseA} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom", resting && "opacity-0")} />
                   {poseB && <img ref={poseRefB} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
-                  {extra.rest && <img src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", !resting && "opacity-0")} style={extra.restStyle} />}
+                  {extra.rest && <img ref={poseRefRest} src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom", !resting && "opacity-0")} style={extra.restStyle} />}
                   {extra.yield && <img ref={poseRefYield} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" style={extra.yieldStyle} />}
                   {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
                 </div>

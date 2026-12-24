@@ -550,12 +550,12 @@ const ActiveHunt: React.FC<{
   const m = getMartial(game);
   const comp = huntCompanion(game);
   const stageRef = useRef<HTMLDivElement>(null);
-  // Your cut-out figure (Gemini, figures/hero/*) once it exists: the ready pose and this style's strike.
+  // Your cut-out figure (Gemini, figures/hero/*) once it exists: the ready pose, this style’s strike, the walk and the flinch.
   const heroFigure = useMemo(() => {
     const ready = artFor("figures/hero", "ready", "mid");
     if (!ready) return undefined;
     const strikeId = prof.style === "blade" ? "blade_strike" : prof.style === "flyingsword" ? "flyingsword_cast" : "spellcraft_cast";
-    return { ready, strike: artFor("figures/hero", strikeId, "mid") };
+    return { ready, strike: artFor("figures/hero", strikeId, "mid"), walk: artFor("figures/hero", "walk", "mid"), hurt: artFor("figures/hero", "hurt", "mid") };
   }, [prof.style]);
   // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly into the loot feed.
   const lastSpoilsAt = useRef(m.lastSpoils?.at ?? 0);

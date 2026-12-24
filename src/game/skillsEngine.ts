@@ -129,10 +129,19 @@ export function totalSkillLevel(state: GameState): number {
   return (Object.keys(SKILL_DEFS) as IdleSkillId[]).reduce((s, k) => s + skillLevel(state, k), 0);
 }
 
+/** Rates and bonuses held while many small steps run in one go: a batch of craft units (engine.ts
+ *  completeFinishedJobs) or a piece of time away (stepLifeSkills). Each step makes a new state, so each recomputed the
+ *  economy (a 12 h cooking order took 2 s to catch up on a desktop). */
+let heldRates: { rates: ReturnType<typeof calculateEconomyRates>; bonuses: LifeBonuses } | null = null;
+export function holdRates(ctx: typeof heldRates): void {
+  heldRates = ctx;
+}
+const ratesOf = (state: GameState) => heldRates?.rates ?? calculateEconomyRates(state);
+
 /** Multiplier on XP earned in `skill`. */
 export function skillXpMult(state: GameState, skill: IdleSkillId, b?: LifeBonuses): number {
-  const bonuses = b ?? collectLifeBonuses(state);
-  const rates = calculateEconomyRates(state);
+  const bonuses = b ?? heldRates?.bonuses ?? collectLifeBonuses(state);
+  const rates = ratesOf(state);
   return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses)) * paceXpMult(skill, skillLevel(state, skill));
 }
 
@@ -266,8 +275,8 @@ export function canUseNode(state: GameState, node: GatheringNodeDef): boolean {
 
 /** Milliseconds per action at this location, with every bonus. */
 export function gatherActionMs(state: GameState, node: GatheringNodeDef, b?: LifeBonuses): number {
-  const bonuses = b ?? collectLifeBonuses(state);
-  const rates = calculateEconomyRates(state);
+  const bonuses = b ?? heldRates?.bonuses ?? collectLifeBonuses(state);
+  const rates = ratesOf(state);
   const sp = gatherSpeedBreakdown(state, node.skill, node.id, rates.gatherSpeedMult, bonuses);
   return Math.max(600, Math.round(node.durationMs / sp.mult));
 }
@@ -298,8 +307,8 @@ export function performGatherActions(
 ): { state: GameState; gains: GatherGains } {
   const gains: GatherGains = { resources: {}, herbs: {}, seeds: {}, stones: 0, xp: 0, rare: 0 };
   if (count <= 0) return { state, gains };
-  const b = collectLifeBonuses(state, now);
-  const rates = calculateEconomyRates(state);
+  const b = heldRates?.bonuses ?? collectLifeBonuses(state, now);
+  const rates = ratesOf(state);
   const sp = gatherSpeedBreakdown(state, node.skill, node.id, rates.gatherSpeedMult, b);
   const bonusMin = sp.masteryLevel >= T.masteryBonusMinLevel ? 1 : 0;
   const rareMult = (sp.masteryLevel >= T.masteryRareLevel ? 2 : 1) * gazetteerRareMult(state, node.id);
@@ -362,13 +371,18 @@ export function performGatherActions(
 
   if (opts.player) {
     const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b)) * paceXpMult(node.skill, skillLevel(state, node.skill));
-    gains.xp = Math.round(node.xp * count * xpMult * outgrownXpMult(skillLevel(state, node.skill), node.reqLevel));
+    // The fraction is carried to the next completion: at ~1.5 s an action, the 1 s tick completes one at a time, and
+    // rounding each one alone gave 1 XP for 1.29 (a quarter less than the same time away) or 2 for 1.54.
+    const carry = next.lifeSkills.gatherXpCarry?.[node.skill] ?? 0;
+    const rawXp = node.xp * count * xpMult * outgrownXpMult(skillLevel(state, node.skill), node.reqLevel) + carry;
+    gains.xp = Math.floor(rawXp);
     const masteryXp = (node.durationMs / 1000) * T.masteryXpPerSec * count;
     next = {
       ...next,
       lifeSkills: {
         ...next.lifeSkills,
         mastery: { ...next.lifeSkills.mastery, [node.id]: (next.lifeSkills.mastery[node.id] ?? 0) + masteryXp },
+        gatherXpCarry: { ...next.lifeSkills.gatherXpCarry, [node.skill]: rawXp - gains.xp },
       },
       dailyQuests: next.dailyQuests.map((q) =>
         q.action === "gather" && !q.claimed ? { ...q, progress: Math.min(q.target, q.progress + count) } : q
@@ -398,8 +412,34 @@ export function applyLiveGather(state: GameState, quality: number, now = Date.no
 // The tick: gathering task, overseers, meditation, blessings, buffs
 // -----------------------------------------------------------------------------
 
+/** Most gathering actions one step pays (a safety cap): the offline window at the fastest action, with room to spare. */
+const GATHER_STEP_CAP = Math.ceil((T.offlineCapHours * 3_600_000) / 600) + 1000;
+
+/** Time away is stepped in pieces this long (as stepCultivation does): the speed, XP pace and blessings are read once
+ *  per step, so in one 12 h step the levels gained early in the absence never sped up the rest (a new player's time
+ *  away paid a fifth less than the same time played) and blessings that ran dry an hour in sped up all twelve. */
+const LIFE_STEP_CHUNK_MS = 600_000;
+
 /** Advances every life-skill activity by `elapsedMs` (works for 1s ticks and the 12h offline catch-up). */
 export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.now()): GameState {
+  if (elapsedMs <= LIFE_STEP_CHUNK_MS) return stepLifeSkillsOnce(prev, elapsedMs, now);
+  let state = prev;
+  const outer = heldRates;
+  try {
+    for (let t = now - elapsedMs; t < now; ) {
+      const step = Math.min(LIFE_STEP_CHUNK_MS, now - t);
+      t += step;
+      // Each piece reads the economy once (it changes little in ten minutes; levels show in the next piece).
+      heldRates = state.lifeSkills ? { rates: calculateEconomyRates(state), bonuses: collectLifeBonuses(state, t) } : null;
+      state = stepLifeSkillsOnce(state, step, t);
+    }
+  } finally {
+    heldRates = outer;
+  }
+  return state;
+}
+
+function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): GameState {
   let state = prev;
   if (!state.lifeSkills || elapsedMs <= 0) return state;
   const b = collectLifeBonuses(state, now);
@@ -428,7 +468,9 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
     if (node) {
       const actionMs = gatherActionMs(state, node, b);
       const total = state.activeTask.progressMs + playerMs;
-      const cycles = Math.min(50000, Math.floor(total / actionMs));
+      // The cap covers the whole offline window at the fastest action (600 ms): a lower one (50,000) held back part of
+      // a long absence and paid it on the next tick, after the welcome-back report.
+      const cycles = Math.min(GATHER_STEP_CAP, Math.floor(total / actionMs));
       const rem = total - cycles * actionMs;
       if (cycles > 0) {
         const done = performGatherActions(state, node, cycles, { player: true }, now);
@@ -466,7 +508,7 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
       const speed = overseerSpeed(comp.level);
       const actionMs = gatherActionMs(state, node, b) / speed;
       const total = slot.progressMs + elapsedMs;
-      const cycles = Math.min(20000, Math.floor(total / actionMs));
+      const cycles = Math.min(GATHER_STEP_CAP, Math.floor(total / actionMs));
       if (cycles > 0) state = performGatherActions(state, node, cycles, { player: false }, now).state;
       nextOverseers[skill] = { ...slot, progressMs: total - cycles * actionMs };
     }
@@ -673,7 +715,7 @@ export function removeItems(state: GameState, kind: OfferKind, key: string, qty:
 /** Offer items at the Ancestral Shrine: Dao Rites XP + Devotion. */
 export function offerItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState | null {
   const n = Math.min(Math.floor(qty), ownedCount(state, kind, key));
-  if (n <= 0) return null;
+  if (!(n > 0)) return null; // also refuses NaN, which would have made the stones NaN
   const lvl = skillLevel(state, "rites");
   const value = itemOfferValue(kind, key) * n * (1 + (lvl - 1) * 0.005) * (1 + skillOwnSpeed(state, "rites"));
   let next = removeItems(state, kind, key, n);
@@ -695,7 +737,7 @@ export function offerItems(state: GameState, kind: OfferKind, key: string, qty: 
 /** Sell surplus to a city merchant. */
 export function sellItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState | null {
   const n = Math.min(Math.floor(qty), ownedCount(state, kind, key));
-  if (n <= 0) return null;
+  if (!(n > 0)) return null; // also refuses NaN, which would have made the stones NaN
   const stones = itemSellPrice(kind, key) * n;
   const next = removeItems(state, kind, key, n);
   return { ...next, stones: next.stones + stones };
@@ -776,7 +818,7 @@ export const STATION_SKILL: Partial<Record<JobStation, CraftingSkillId>> = {
 export function planCraft(state: GameState, station: JobStation, targetId: string): CraftPlan | null {
   const skill = STATION_SKILL[station];
   if (!skill) return null;
-  const b = collectLifeBonuses(state);
+  const b = heldRates?.bonuses ?? collectLifeBonuses(state);
   const speed = craftSpeedMult(state, skill, b);
   const lvl = skillLevel(state, skill);
   const need = (req: number) => (lvl < req ? `Needs ${SKILL_DEFS[skill].name} Lv.${req}` : null);
@@ -967,13 +1009,12 @@ export function cancelJob(
   let rechained = remaining;
   if (stationJobs.length > 0) {
     const first = stationJobs[0];
-    if (first.startedAt > now) {
-      const shifted = { ...first, startedAt: now, endsAt: now + first.durationMs };
-      rechained = rechainStation(
-        remaining.map((j) => (j.id === first.id ? shifted : j)),
-        job.station
-      );
-    }
+    const shifted = first.startedAt > now ? { ...first, startedAt: now, endsAt: now + first.durationMs } : first;
+    // Always re-chain: cancelling an order in the middle of the queue left the ones after it waiting out its time.
+    rechained = rechainStation(
+      remaining.map((j) => (j.id === first.id ? shifted : j)),
+      job.station
+    );
   }
   return { ...next, jobs: rechained, log: log(next.log, next.day, `Cancelled ${job.label}.`) };
 }

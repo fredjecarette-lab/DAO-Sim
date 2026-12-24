@@ -1,5 +1,5 @@
 import { subTabOpen } from "../game/storyUnlocks";
-import { scrollPageTop, settle } from "../utils/pageScroll";
+import { bringToTop, scrollPageTop, settle } from "../utils/pageScroll";
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SlidersHorizontal, Landmark } from "lucide-react";
@@ -291,6 +291,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const prevPageTabRef = useRef(pageTab);
   const pageOpenedRef = useRef<string | null>(null);
 
+  const taleWanted = useRef(false);
   // Each time a companion page opens, start on the most useful tab and reset scroll to page top.
   useEffect(() => {
     if (!openId) return;
@@ -300,6 +301,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     // A link can ask for a tab (a commission opens her Quests tab); otherwise a new page starts on the default.
     if (requestedPageTab) {
       setPageTab(requestedPageTab);
+      // Her request ("Ready to fulfil · Open"): bring the chapter to hand, not the page's top (it sat a screen below).
+      if (requestedPageTab === "quests") taleWanted.current = true;
       onRequestedPageTabUsed?.();
     } else if (pageOpenedRef.current !== openId) {
       // Her story first (playtest: story and quests matter most, bond numbers and the day's pastimes less).
@@ -309,6 +312,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     pageOpenedRef.current = openId;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openId, requestedPageTab]);
+  // (After the effect above, which sets the wish in the same pass.)
+  useEffect(() => {
+    if (!taleWanted.current || !openId || pageTab !== "quests") return;
+    taleWanted.current = false;
+    // After the page's own jump to its top and the tab's first layout.
+    const t = window.setTimeout(() => bringToTop(document.querySelector("[data-tale-step]")), 120);
+    return () => window.clearTimeout(t);
+  }, [openId, pageTab]);
 
   useLayoutEffect(() => {
     const wasOpen = Boolean(prevOpenIdRef.current);

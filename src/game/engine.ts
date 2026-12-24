@@ -17,7 +17,8 @@ import { mandateStatus, tendGardenMandate } from "./gardenMandate";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { outgrownXpMult, paceXpMult } from "../data/skills/xp";
-import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
+import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, holdRates, stepLifeSkills } from "./skillsEngine";
+import { collectLifeBonuses } from "../data/skills/bonuses";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
@@ -38,6 +39,13 @@ export function addTechniqueMastery(prev: GameState, seconds: number): Record<st
   // Phase 8: Comprehension speeds up technique mastery (+1% per point).
   const mult = spotMult * (1 + effectiveComprehension(prev) * CULTIVATION_TUNING.comprehensionMasteryPerPoint);
   return { ...cur, [id]: (cur[id] ?? 0) + seconds * mult };
+}
+
+/** Game time the 1 s tick covers (App.tsx): the real time since the last tick, not a flat second. A late tick (a busy
+ *  frame, a scene loading) or a glance away under 20 s used to lose the difference, and the work bars, which read
+ *  progress + (now - lastTickAt), jumped back. A clock set back keeps the old second; 20 s or more is a catch-up. */
+export function tickStepMs(lastTickAt: number, now: number): number {
+  return now >= lastTickAt ? now - lastTickAt : 1000;
 }
 
 export function clampStat(val: number, min = 0, max = 100): number {
@@ -410,19 +418,11 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const rates = batchRates ?? calculateEconomyRates(prev);
     const r = def.reward;
     const techId = prev.activeTechniqueId;
-    const skillXp = r.skillXp
-      ? {
-          ...prev.skillXp,
-          [r.skillXp.skill]:
-            (prev.skillXp[r.skillXp.skill] ?? 0) +
-            Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult),
-        }
-      : prev.skillXp;
     const parts: string[] = [];
     if (r.insight) parts.push(`+${r.insight} Dao Insight`);
     if (r.masterySec) parts.push(`+${Math.round(r.masterySec / 60)} min mastery`);
     if (r.skillXp) parts.push(`+${r.skillXp.amount} ${r.skillXp.skill} XP`);
-    return {
+    const studied: GameState = {
       ...prev,
       insightPoints: prev.insightPoints + (r.insight ?? 0),
       techniqueMastery: r.masterySec
@@ -431,9 +431,10 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
             [techId]: (prev.techniqueMastery?.[techId] ?? 0) + r.masterySec,
           }
         : prev.techniqueMastery,
-      skillXp,
       log: appendLog(prev.log, prev.day, `Finished studying ${def.name} (${parts.join(", ")})${focusNote}.`),
     };
+    // Through addSkillXp: added raw, a level it crossed was never announced nor its milestone paid.
+    return r.skillXp ? addSkillXp(studied, r.skillXp.skill, Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult)) : studied;
   }
   if (job.station === "training") {
     const def = TRAINING_DRILLS.find((d) => d.id === job.targetId);
@@ -511,10 +512,12 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     const gearBefore = job.station === "forge" ? new Set(next.inventoryGear.map((g) => g.uid)) : null;
     const failedBefore = next.counters?.failedCrafts ?? 0;
     batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
+    holdRates(batchRates ? { rates: batchRates, bonuses: collectLifeBonuses(next, now) } : null);
     try {
       for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
     } finally {
       batchRates = null;
+      holdRates(null);
     }
     const failed = (next.counters?.failedCrafts ?? 0) - failedBefore;
     // Now and then a sealed slip for a treasure trail (game/trails.ts), about once an hour of crafting.

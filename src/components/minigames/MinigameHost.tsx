@@ -67,6 +67,16 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
   // can be read and tapped (playtest: it vanished before Continue could be pressed); the Continue
   // button shows the time running out.
   const closeMs = autoCloseMs ? Math.max(autoCloseMs, AUTO_CLOSE_MIN_MS) : 0;
+  // Escape, and Android's back button (utils/nativeApp.ts sends Escape while a dialog is open), cancels the game or
+  // takes the result, like the ✕ and Continue: back did nothing here.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      onFinish(result ?? { success: false, quality: 0, detail: "Cancelled" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [result, onFinish]);
   useEffect(() => {
     if (!result || !closeMs) return;
     const t = window.setTimeout(() => onFinish(result), closeMs);

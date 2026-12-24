@@ -23,6 +23,7 @@ import { ThemeDivider } from "../companions/bookThemes";
 import { seasonLook, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
 import "../world/campaign.css";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 const NUM = ["壹", "貳", "參"];
 const DAY = ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -320,7 +321,7 @@ const SeasonPainting: React.FC<{ src: string; season: Season }> = ({ src, season
 );
 
 // ---------------------------------------------------------------------------------------------- the season sheet
-export const SeasonSheet: React.FC<{
+const SeasonSheetView: React.FC<{
   game: GameState;
   open: boolean;
   onClose: () => void;
@@ -553,3 +554,6 @@ export const SeasonSlips: React.FC<{ game: GameState; onFestival: () => void; on
     </>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const SeasonSheet = React.memo(SeasonSheetView, skipWhileClosed);

@@ -2936,3 +2936,6 @@ em .scene-narr, em .scene-speech { color: inherit; }
 
 /* Loops pause while their card or scene is out of view (utils/offscreenPause.ts); nothing on screen changes. */
 .anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+/* …except the bars that keep real time (a craft's progress, a gathering action's cycle): paused, they fell behind the
+   work and stayed behind once back in view. */
+.anim-off .timed-fill, .anim-off .cycle-fill { animation-play-state: running !important; }

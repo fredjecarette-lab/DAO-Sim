@@ -284,12 +284,13 @@ interface SectAndAlchemyViewProps {
   onOpenChronicle?: () => void;
 }
 
-/** Whether each building's next level is affordable right now. */
-function upgradeReadyMap(game: GameState, buildings: Record<string, number>): Record<string, boolean> {
+/** Whether each building's next level can be started right now (affordable, and no hall already being restored: the
+ *  map kept every 升 and "8 to upgrade" while each hall's button read "Another hall restoring"). */
+function upgradeReadyMap(game: GameState, buildings: Record<string, number>, builderBusy: boolean): Record<string, boolean> {
   const out: Record<string, boolean> = {};
   BUILDINGS.forEach((b) => {
     const lvl = buildings[b.id] ?? 0;
-    out[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl, game));
+    out[b.id] = !builderBusy && lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl, game));
   });
   return out;
 }
@@ -365,7 +366,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   // A story-led game shows a hall once the tale reaches it (game/storyUnlocks.ts).
   const hiddenHalls = new Set(BUILDINGS.filter((b) => !hallOpen(game, b.id)).map((b) => b.id));
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
-  const upgradeReady = upgradeReadyMap(game, buildings);
+  const upgradeReady = upgradeReadyMap(game, buildings, Boolean(buildJob));
   const busyStations = new Set(jobs.map((j) => j.station));
   const now = Date.now();
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
@@ -408,10 +409,12 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
 
   // What the folded hall list would show, in one line ("2 ready · 1 working").
   const hallsSummary = (() => {
-    const states = BUILDINGS.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
+    // Only the halls the list shows: a hall the tale hasn't opened counted "11 to upgrade" under "All halls (8)".
+    const shown = BUILDINGS.filter((b) => !hiddenHalls.has(b.id));
+    const states = shown.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
     const working = states.filter((st) => st.label === "Working" || st.label === "Restoring").length;
     // Every hall you can pay for, the Herb Terrace included even while its herbs wait (the Stones sheet counts the same).
-    const upgrades = BUILDINGS.filter((b) => upgradeReady[b.id]).length;
+    const upgrades = shown.filter((b) => upgradeReady[b.id]).length;
     return [readyPlots > 0 && `${readyPlots} ${readyPlots === 1 ? "herb" : "herbs"} ready`, working > 0 && `${working} working`, upgrades > 0 && `${upgrades} to upgrade`]
       .filter(Boolean)
       .join(" · ");

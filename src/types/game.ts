@@ -643,6 +643,26 @@ export interface WalkJourney {
   remembered?: boolean;
 }
 
+/** What settled itself on the road while you walked on Auto or away (game/walkEngine.ts): the latest few, and how much
+ *  of each has not been looked at yet. */
+export interface WalkDigestEntry {
+  title: string;
+  kind: SpiritWalkEncounter["kind"];
+  /** What was done, and how it went (the choice's message). */
+  did: string;
+  msg: string;
+  /** “+1,200 Qi · +3 Iron Ore”. */
+  gains: string;
+  qi?: number;
+  stones?: number;
+  at: number;
+}
+export interface WalkDigest {
+  entries: WalkDigestEntry[];
+  /** Entries not yet looked at (the newest ones). */
+  unread: number;
+}
+
 /** The Road journal: what the Walk has found. */
 export interface WalkFinds {
   steles?: string[];
@@ -651,6 +671,8 @@ export interface WalkFinds {
   journeys?: Record<string, number>;
   /** Given at 1,000 li together. */
   keepsakes?: Record<string, { name: string; desc: string; at: number }>;
+  /** Roads known end to end (game/walkMastery.ts), in the order they were. */
+  known?: string[];
 }
 
 export type QuestActionType =
@@ -1532,6 +1554,8 @@ export interface GameState {
   walkMilestones?: string[];
   /** The Road journal. */
   walkFinds?: WalkFinds;
+  /** Finds that settled themselves on the road (Auto, walking while away). */
+  walkDigest?: WalkDigest;
   /** Encounters waiting on the road (walking while away, or two at once). */
   walkQueue?: SpiritWalkEncounter[];
   /** Running timed actions (one per station). See data/timedActions.ts */

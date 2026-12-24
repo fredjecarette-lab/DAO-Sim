@@ -1,5 +1,5 @@
 import { getCompanionPack } from "./companions";
-import { pickFresh } from "../game/freshPick";
+import { pickLeastSeen } from "../game/freshPick";
 import { GameState, SpiritWalkEncounter } from "../types/game";
 import { REALMS } from "./gameData";
 import { WALK_MOMENT_TUNING, generateWalkMoment } from "./walkMoments";
@@ -1221,17 +1221,15 @@ export function generateSpiritWalkEncounter(state: GameState, opts: { road?: str
   if (heard && heard.condition?.(state) && Math.random() < 0.6) {
     return { ...onRoad(heard.build(state)), id: `walk_${heard.id}_${tag()}`, templateKey: `walk:${heard.id}` };
   }
-  const eligible = WALK_TEMPLATES.filter((t) => (!t.condition || t.condition(state)) && (!opts.road || ROAD_SAFE.has(t.id)));
-  // Not a chance meeting with the one already at your side.
-  for (let tries = 0; tries < 4; tries += 1) {
-    const picked =
-      pickFresh(eligible, (t) => `walk:${t.id}`, state.recentEventIds, 10) ??
-      WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
-      WALK_TEMPLATES[0];
-    const built = onRoad(picked.build(state));
-    if (mate && built.speakerId === mate.id && tries < 3) continue;
-    return { ...built, id: `walk_${picked.id}_${tag()}`, templateKey: `walk:${picked.id}` };
-  }
-  const stele = WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ?? WALK_TEMPLATES[0];
-  return { ...stele.build(state), id: `walk_${stele.id}_${tag()}`, templateKey: `walk:${stele.id}` };
+  // Walking with someone: only they are with you (owner, Dec 2026: “other companions snuck in while I was walking with
+  // another”), so no chance meetings with anyone else of the sect.
+  const eligible = WALK_TEMPLATES.filter(
+    (t) => (!t.condition || t.condition(state)) && (!opts.road || ROAD_SAFE.has(t.id)) && !(mate && t.kind === "companion")
+  );
+  // The one seen longest ago (GameState.walkSeen): every encounter has its turn before any comes round again.
+  const picked =
+    pickLeastSeen(eligible, (t) => `walk:${t.id}`, state.walkSeen) ??
+    WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
+    WALK_TEMPLATES[0];
+  return { ...onRoad(picked.build(state)), id: `walk_${picked.id}_${tag()}`, templateKey: `walk:${picked.id}` };
 }

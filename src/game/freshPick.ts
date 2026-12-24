@@ -15,3 +15,15 @@ export function pickFresh<T>(pool: T[], keyOf: (t: T) => string, recent: string[
 export function remember(recent: string[] | undefined, key: string): string[] {
   return [...(recent ?? []).filter((k) => k !== key), key].slice(-RECENT_MEMORY);
 }
+
+/**
+ * A random item among those seen longest ago in a long record (`seen`, oldest first; never seen comes first): every
+ * item has its turn before any comes round again (owner, Dec 2026: the Walk's events repeated within minutes).
+ */
+export function pickLeastSeen<T>(pool: readonly T[], keyOf: (t: T) => string, seen: readonly string[] = []): T | undefined {
+  if (pool.length === 0) return undefined;
+  const at = (t: T) => seen.lastIndexOf(keyOf(t));
+  const oldest = Math.min(...pool.map(at));
+  const turn = pool.filter((t) => at(t) === oldest);
+  return turn[Math.floor(Math.random() * turn.length)];
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import walkPaper from "../../art/walk-paper.webp";
 import { artFor } from "../../data/artRegistry";
 
@@ -806,54 +806,87 @@ export function usePrefersReducedMotion(): boolean {
 }
 
 interface Travel {
+  /** Where the layer rests, inside its first tile. */
   x: number;
+  /** Gliding to it now. */
   glide: boolean;
+  /** The layer's strip (its transform is driven here, not by React). */
+  ref: React.RefObject<SVGSVGElement | null>;
 }
 
+const translate = (x: number) => `translate3d(${-x}px,0,0)`;
+/** A glide that starts already moving: a stride taken while the last one still glides carries its speed on. */
+const GLIDE_EASE_CHAIN = "cubic-bezier(0.22, 0.45, 0.3, 1)";
+
 /**
- * Turns unbounded travel (steps × speed) into an offset inside the tiled strip.
- * Always glides forward (past the tile seam if needed), then quietly settles back
- * into the first tile once the glide ends, so the wrap is never visible.
+ * Moves a tiled strip one stride at a time (owner, Dec 2026: tapping fast broke the layers apart). Each stride starts a
+ * Web Animation from where the strip is now (read once, mid-glide or at rest) to where it should be; the strip repeats
+ * every tile, so both ends are brought back into the first tile without any visible jump, and every layer keeps
+ * gliding forward together however fast the strides come. Only transform is animated (compositor work).
  */
 function useTravel(distance: number, layer: LayerDef, reduced: boolean): Travel {
   const T = layer.tile;
-  const [state, setState] = useState<Travel>(() => ({ x: mod(distance, T), glide: false }));
-  const last = useRef({ distance, x: mod(distance, T) });
+  const ref = useRef<SVGSVGElement | null>(null);
+  const last = useRef<{ distance: number; x: number } | null>(null);
+  const anim = useRef<Animation | null>(null);
+  const [glide, setGlide] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     const prev = last.current;
-    if (distance === prev.distance) return;
-    const raw = mod(distance, T);
-    const delta = distance - prev.distance;
-    let next: Travel;
-    if (reduced || delta <= 0 || delta > T / 2) {
-      next = { x: raw, glide: false };
-    } else {
-      let x = raw;
-      while (x < prev.x) x += T;
-      next = x > T + layer.speed * 2 ? { x: raw, glide: false } : { x, glide: true };
+    const rest = (x: number) => {
+      anim.current?.cancel();
+      anim.current = null;
+      el.style.transform = translate(x);
+      last.current = { distance, x };
+    };
+    if (!prev) {
+      rest(mod(distance, T));
+      return;
     }
-    last.current = { distance, x: next.x };
-    setState(next);
-  }, [distance, T, layer.speed, reduced]);
+    if (distance === prev.distance) return;
+    const delta = distance - prev.distance;
+    if (reduced || delta <= 0 || delta > T || typeof el.animate !== "function") {
+      rest(mod(distance, T));
+      setGlide(false);
+      return;
+    }
+    const running = anim.current?.playState === "running";
+    let from = prev.x;
+    if (running) {
+      const m = getComputedStyle(el).transform;
+      if (m && m !== "none") from = -new DOMMatrixReadOnly(m).m41;
+    }
+    // Into the first tile (a whole tile further on looks exactly the same), and never more than a tile ahead.
+    const shift = Math.floor(from / T) * T;
+    from -= shift;
+    let to = prev.x - shift + delta;
+    while (to - from > T) to -= T;
+    while (to < from) to += T;
+    anim.current?.cancel();
+    el.style.transform = translate(to);
+    const a = el.animate([{ transform: translate(from) }, { transform: translate(to) }], {
+      duration: GLIDE_MS,
+      easing: running ? GLIDE_EASE_CHAIN : GLIDE_EASE,
+    });
+    anim.current = a;
+    last.current = { distance, x: to };
+    setGlide(true);
+    a.onfinish = () => {
+      if (anim.current !== a) return;
+      anim.current = null;
+      const x = mod(to, T);
+      el.style.transform = translate(x);
+      last.current = { distance, x };
+      setGlide(false);
+    };
+  }, [distance, T, reduced]);
 
-  useEffect(() => {
-    if (!state.glide || state.x < T) return;
-    const id = window.setTimeout(() => {
-      const x = mod(state.x, T);
-      last.current = { ...last.current, x };
-      setState({ x, glide: false });
-    }, GLIDE_MS + 80);
-    return () => window.clearTimeout(id);
-  }, [state, T]);
+  useEffect(() => () => anim.current?.cancel(), []);
 
-  return state;
+  return { x: mod(distance, T), glide, ref };
 }
-
-const glideStyle = (t: Travel, extra = ""): React.CSSProperties => ({
-  transform: `translate3d(${-t.x}px,0,0)${extra}`,
-  transition: t.glide ? `transform ${GLIDE_MS}ms ${GLIDE_EASE}` : "none",
-});
 
 const TiledLayer: React.FC<{
   layer: LayerDef;
@@ -865,7 +898,8 @@ const TiledLayer: React.FC<{
   art?: string;
 }> = ({ layer, travel, width, render, className, art }) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const copies = Math.max(2, Math.ceil((width + layer.tile + layer.speed * 2) / layer.tile));
+  // Room for the strip to rest anywhere in its first tile and glide up to a tile further.
+  const copies = Math.max(3, Math.ceil((width + 2 * layer.tile) / layer.tile));
   const content = useMemo(
     () => (art ? <image href={art} width={layer.tile} height={SCENE_H} preserveAspectRatio="none" /> : render(id)),
     [render, id, art, layer.tile]
@@ -879,7 +913,7 @@ const TiledLayer: React.FC<{
       width={W}
       height={SCENE_H}
       viewBox={`0 0 ${W} ${SCENE_H}`}
-      style={glideStyle(travel)}
+      ref={travel.ref}
     >
       <defs>
         <clipPath id={`${id}clip`}>

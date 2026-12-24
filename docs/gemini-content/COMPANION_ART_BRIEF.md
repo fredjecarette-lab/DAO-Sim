@@ -1,4 +1,4 @@
-# Gemini brief: the companions, in full (0 pictures)
+# Gemini brief: the companions, in full (2 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
@@ -9,9 +9,9 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 
 | Part | What | Pictures | Shape |
 |---|---|---|---|
-| 1 | Work poses | 0 | 4:5 cut-out, 1000 × 1250 |
+| 1 | Work poses | 1 | 4:5 cut-out, 1000 × 1250 |
 | 2 | Court tales | 0 | 16:9, 1920 × 1080 |
-| 3 | Talks | 0 | 4:5, 1080 × 1350 |
+| 3 | Talks | 1 | 4:5, 1080 × 1350 |
 | 4 | Outfits | 0 | 3:4, at least 900 × 1200 |
 | 5 | Boudoir portraits | 0 | 3:4, at least 900 × 1200 |
 | 6 | Nights | 0 | 4:5, 1080 × 1350 |
@@ -20,7 +20,7 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 All the women and men are adults. The intimate parts (5 and 6) are sensual and romantic, never explicit: bare
 shoulders, slipping silk, steam, an embrace, a kiss about to happen; no nudity and nothing graphic.
 
-## 1. Work poses (0)
+## 1. Work poses (1)
 Cut-out figures for the gathering and crafting scenes, exactly like your earlier ones in `figures/gather/` (Mo Xuanye at
 work) and `figures/companions/`: one full figure, side view facing right (the work is on the right), on a
 **1000 × 1250 transparent canvas, feet on the line 60 px above the bottom**, same scale as before. No ground, no
@@ -28,12 +28,13 @@ shadow, no text. Shown about 110 px tall, so a clear silhouette. The tools are i
 draws the rock, tree, cauldron and effects itself. Fishing poses: the rod in the same place as in his
 `fishing_cast` / `fishing_reel` (the game draws the line from its tip).
 
-### Mo Xuanye: two more stances per craft (0)
+### Mo Xuanye: two more stances per craft (1)
 Same jade novice robes as his work poses. `_rest` shows now and then and while a station stands idle; `_yield`
 when an action brings something in.
 
 | File | Craft | The pose |
 |---|---|---|
+| `figures/gather/alchemy_yield.webp` | Alchemy | holding a fresh glowing pill between two fingers, studying it (redraw: the last one was cut off at the knees; full length, feet on the ground) |
 
 ### Each companion at their own craft (0)
 Each companion works one craft beside him; until now they stood there in their fighting stance. They are the only
@@ -51,11 +52,17 @@ Mo Xuanye may be in it, from behind or in profile; she leads. Part III is her oa
 | File | Sovereign | Scene | The moment |
 |---|---|---|---|
 
-## 3. Talks (0)
+## 3. Talks (1)
 Each companion's talks play in the dialogue screen over a painting that fills the phone. The text card covers the
 bottom third, so faces go in the upper middle, below the top 10% (the phone's bar). `t01`…`t10` are the bond
 story; `life01`…`life10` are married life after the wedding (warmer, domestic, may be tender). The companion
 large, in the scene; the Sovereign at the edge or implied, as if sitting across. The mood follows the scene.
+
+### Ye Wan'er (`waner`)
+
+| File | Talk | The scene |
+|---|---|---|
+| `talks/waner_t04.webp` | Applause for the Wet Grass | Wan'er is waiting in your study with a fresh cup of plum wine and the expression of a critic after opening night. “I've heard the whole thing, my saint. |
 
 ## 4. Outfits (0)
 New everyday looks that rotate with each companion's usual portraits. Same framing as their portraits (full or

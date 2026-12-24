@@ -10,6 +10,7 @@ import { inscriptionBonus } from "./cultivation/inscriptions";
 import { fameBonuses } from "./fameRanks";
 import { householdBonuses } from "../game/household";
 import { dreamBonuses } from "../game/dreams";
+import { roadBonuses } from "../game/walkMastery";
 import { bondEconomy, bondRung } from "../game/bondLadder";
 import { normalizeThrone, throneTributeMult } from "../game/throneBonus";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
@@ -2948,7 +2949,9 @@ function computeEconomyRates(state: GameState) {
   const homeB = householdBonuses(state);
   // Dreams come true (game/dreams.ts): each leaves a lasting gift.
   const dreamB = dreamBonuses(state);
-  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult * dreamB.qiMult;
+  // Roads walked end to end (game/walkMastery.ts).
+  const roadB = roadBonuses(state);
+  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult * dreamB.qiMult * roadB.qiMult;
   const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
   const samsaraGatherBonus = marks.gather + dreamB.gather;
 
@@ -3121,6 +3124,7 @@ function computeEconomyRates(state: GameState) {
     { source: "Workshop steward", value: workshopSteward ? 0.2 : 0 },
     { source: "Archive records", value: compendiumBonus.gatherSpeedBonus },
     { source: "Samsara marks", value: samsaraGatherBonus },
+    { source: "Roads known", value: roadB.gather },
     { source: "Dao Tree", value: skillBonuses.gatherSpeedBonus },
     { source: "Hall overseers", value: hallMasterBonuses.gatherSpeedBonus },
     {

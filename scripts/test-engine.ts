@@ -5118,7 +5118,7 @@ import { rumoursOf as rumoursOfState } from "../src/game/rumours";
 // Walk III (Dec 2026): roads to the regions, finds on the way, li together, walking while away.
 import { WALK_ROUTES, routeFor } from "../src/data/walkRoutes";
 import { WALK_TOGETHER } from "../src/data/walkTogether";
-import { WALK_JOURNEY_TUNING, applyWalkOutcome, journeyLength, startJourney, stepWalkTask, walkStride } from "../src/game/walkEngine";
+import { WALK_JOURNEY_TUNING, applyWalkOutcome, journeyLength, startJourney, steleKey, stepWalkTask, walkStride } from "../src/game/walkEngine";
 import { bountyProgress } from "../src/game/bounties";
 
 /** Strides until the road is walked, taking each encounter's first choice as it comes. */
@@ -5223,6 +5223,79 @@ test("walk III: a journey bounty counts arrivals from when it was posted", () =>
   const slot = { id: b.id, baseline: 2, since: 0 };
   assert.equal(bountyProgress(s, slot).ready, false);
   assert.equal(bountyProgress({ ...s, walkFinds: { journeys: { bamboo_hollows: 3 } } }, slot).ready, true);
+});
+
+// The Walk overhaul (Dec 2026): only your companion, no repeats until all have come, Auto settles finds, ranks and roads.
+import { ROAD_MASTERY_TUNING, WALK_RANKS, roadBonuses, roadProgress, walkRank } from "../src/game/walkMastery";
+import { isWalkMoment, resolveActiveWalk } from "../src/game/walkEngine";
+
+test("walk: with someone beside you, nobody else walks into the road", () => {
+  const s = fresh();
+  const mate = s.companions[0];
+  let st: GameState = { ...s, walkWith: mate.id, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
+  for (let i = 0; i < 400; i += 1) {
+    const e = generateSpiritWalkEncounter(st);
+    assert.ok(!e.speakerId || e.speakerId === mate.id, `${e.title} brought ${e.speakerId} on ${mate.id}'s walk`);
+    const k = e.seenKey ?? e.templateKey;
+    if (k && isWalkSeenKey(k)) st = { ...st, walkSeen: [...(st.walkSeen ?? []).filter((x) => x !== k), k] };
+  }
+});
+
+test("walk: an encounter comes back only after every other has had its turn", () => {
+  let st: GameState = { ...fresh(), walkWith: undefined };
+  const titles: string[] = [];
+  for (let i = 0; i < 60; i += 1) {
+    const e = generateSpiritWalkEncounter(st);
+    titles.push(e.templateKey ?? e.title);
+    const k = e.templateKey;
+    if (k) st = { ...st, walkSeen: [...(st.walkSeen ?? []).filter((x) => x !== k), k] };
+  }
+  const first = titles.indexOf(titles[0], 1);
+  const distinct = new Set(titles.slice(0, first)).size;
+  assert.ok(first === -1 || distinct === first, "a repeat came before the others had their turn");
+  assert.ok(distinct >= 10, `only ${distinct} different encounters before the first came back`);
+});
+
+test("walk: on Auto finds settle themselves into the digest; moments wait; the walk goes on", () => {
+  const s = fresh();
+  const mate = s.companions[0];
+  let st: GameState = { ...s, walkWith: mate.id, companions: s.companions.map((c) => (c.id === mate.id ? { ...c, recruited: true } : c)) };
+  for (let i = 0; i < 600; i += 1) st = walkStride(st, { auto: true, tapQi: 10, stonesPerSec: 1 }).state;
+  assert.equal(st.spiritWalkSteps, 600, "Auto walks on while a moment waits");
+  assert.ok((st.walkDigest?.entries.length ?? 0) > 10, "finds settled themselves");
+  assert.ok(st.walkDigest!.entries.length <= WALK_JOURNEY_TUNING.digestMax);
+  const waiting = [st.activeWalkEvent, ...(st.walkQueue ?? [])].filter(Boolean) as NonNullable<GameState["activeWalkEvent"]>[];
+  assert.ok(waiting.length > 0 && waiting.every(isWalkMoment), "only moments wait");
+  assert.ok(waiting.length <= WALK_JOURNEY_TUNING.queueHardMax);
+  const r = resolveActiveWalk(st, 0)!;
+  assert.ok(r && r.state.activeWalkEvent?.id !== st.activeWalkEvent!.id, "choosing brings the next one into view");
+  assertFinite(r.state);
+});
+
+test("walk: total li raise the walking rank, which walks faster while away", () => {
+  assert.equal(walkRank(0).name, WALK_RANKS[0].name);
+  assert.ok(walkRank(30000).msPerLi < walkRank(0).msPerLi);
+  for (let i = 1; i < WALK_RANKS.length; i += 1) assert.ok(WALK_RANKS[i].li > WALK_RANKS[i - 1].li && WALK_RANKS[i].msPerLi < WALK_RANKS[i - 1].msPerLi);
+  let st: GameState = { ...fresh(), spiritWalkSteps: 10000, activeTask: { kind: "walk", progressMs: 0 } };
+  st = stepWalkTask(st, 3600_000);
+  assert.equal((st.spiritWalkSteps ?? 0) - 10000, Math.floor(3600_000 / walkRank(10000).msPerLi));
+});
+
+test("walk: a road known end to end gives Insight once and a lasting gift", () => {
+  const z = ZONES[0].id;
+  const r = routeFor(z)!;
+  const base = fresh();
+  const p0 = roadProgress(base, z);
+  assert.equal(p0.known, false);
+  const known: GameState = {
+    ...base,
+    walkFinds: { journeys: { [z]: 1 }, steles: r.steles.map((_, i) => steleKey(z, i)), beasts: [...ZONES[0].monsters.map((m) => m.id), ...(ZONES[0].elite ? [ZONES[0].elite.id] : [])] },
+  };
+  const p = roadProgress(known, z);
+  assert.ok(p.arrived && p.steles === p.totalSteles && p.beasts === p.totalBeasts && p.known, JSON.stringify(p));
+  assert.ok(roadBonuses(known).qiMult > 1 && roadBonuses(known).gather > 0);
+  assert.equal(roadBonuses(base).roads, 0);
+  assert.ok(ROAD_MASTERY_TUNING.insight > 0);
 });
 
 test("auto-equip takes your stance's own weapon over a stronger one of another stance", () => {

@@ -4,8 +4,9 @@ import { keepInView } from "../utils/pageScroll";
 import { revealSpan } from "../utils/reveal";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
-import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
+import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter, WalkDigest } from "../types/game";
 import { journeyRoads, roadJournal, steleKey, TOGETHER_MILESTONES } from "../game/walkEngine";
+import { ROAD_MASTERY_TUNING, roadBonuses, roadProgress, walkRank } from "../game/walkMastery";
 import { routeFor } from "../data/walkRoutes";
 import { ZONES } from "../data/martial/zones";
 import { SpoilChips } from "./world/SpoilsCard";
@@ -45,8 +46,11 @@ interface SpiritWalkPanelProps {
   activeEncounter: SpiritWalkEncounter | null;
   storyBeatTitle?: string;
   storyObjectiveLabel?: string;
-  onStride: () => void;
+  /** One li; `auto`: on Auto (finds settle themselves, the walk goes on while a moment waits). */
+  onStride: (auto?: boolean) => void;
   onResolveEncounter: (choiceIdx: number) => void;
+  /** The Road digest looked at. */
+  onReadDigest: () => void;
   /** Who walks the ridge with you (a companion id), and choosing them. */
   walkWith?: string;
   onSetWalkWith: (companionId: string | null) => void;
@@ -74,6 +78,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   game,
   onStartJourney,
   onToggleWalkTask,
+  onReadDigest,
 }) => {
   const journey = game.walkJourney ?? null;
   const route = journey ? routeFor(journey.zoneId) : undefined;
@@ -88,11 +93,13 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   const stride = useRef(onStride);
   stride.current = onStride;
 
+  // Auto walks on while a moment waits to be read: finds settle themselves and go into the digest (owner, Dec 2026:
+  // “not easy to just let it walk and come back”).
   useEffect(() => {
-    if (!autoStroll || activeEncounter) return;
-    const id = window.setInterval(() => stride.current(), 2200);
+    if (!autoStroll) return;
+    const id = window.setInterval(() => stride.current(true), 2200);
     return () => window.clearInterval(id);
-  }, [autoStroll, activeEncounter]);
+  }, [autoStroll]);
 
   // Measured scene width: the tiled ink layers cover it and the walkers sit on the path.
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -273,9 +280,34 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           </p>
         </div>
 
-        {/* A moment on the road: it stops the walk, so it takes the controls' place, right under the scene. */}
-        {activeEncounter ? (
-          <section ref={encounterRef} aria-label="Ridge encounter" className="anim-fade border-t border-ink-2/15 p-4">
+        {/* The walk's controls stay: by hand a moment stops you until it is read; on Auto the road goes on. */}
+        <div className="flex items-center gap-2.5 p-3.5">
+          <Button
+            variant="primary"
+            size="lg"
+            className="flex-1"
+            onClick={() => onStride()}
+            disabled={Boolean(activeEncounter)}
+            icon={<Footprints className="h-[18px] w-[18px]" />}
+          >
+            {activeEncounter ? "A moment waits" : "Stride Forward"}
+          </Button>
+          <Button
+            variant={autoStroll ? "jade" : "ghost"}
+            size="lg"
+            aria-pressed={autoStroll}
+            onClick={() => {
+              // The first stride at once, so the tap is answered; then one every couple of seconds.
+              if (!autoStroll) onStride(true);
+              setAutoStroll(!autoStroll);
+            }}
+            icon={autoStroll ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          >
+            {autoStroll ? "Pause" : "Auto"}
+          </Button>
+        </div>
+        {activeEncounter && (
+          <section ref={encounterRef} aria-label="Ridge encounter" className="anim-fade border-y border-ink-2/15 p-4">
 
           <div className="flex items-start gap-3">
             {encounterSpeaker ? (
@@ -320,33 +352,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           />
           {waiting > 0 && <p className="mt-2 text-[11.5px] text-ink-3">{waiting} more waiting on the road</p>}
           </section>
-        ) : (
-        /* Trail controls: one main action (Stride), auto-stroll toggle beside it */
-        <div className="flex items-center gap-2.5 p-3.5">
-          <Button
-            variant="primary"
-            size="lg"
-            className="flex-1"
-            onClick={onStride}
-            icon={<Footprints className="h-[18px] w-[18px]" />}
-          >
-            Stride Forward
-          </Button>
-          <Button
-            variant={autoStroll ? "jade" : "ghost"}
-            size="lg"
-            aria-pressed={autoStroll}
-            onClick={() => {
-              // The first stride at once, so the tap is answered; then one every couple of seconds.
-              if (!autoStroll) onStride();
-              setAutoStroll(!autoStroll);
-            }}
-            icon={autoStroll ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          >
-            {autoStroll ? "Pause" : "Auto"}
-          </Button>
-        </div>
         )}
+        <RoadDigest digest={game.walkDigest} onRead={onReadDigest} />
         {journey && route && journeyZone && (
           <div className="px-3.5 pb-3.5">
             <JourneyBanner zoneId={journey.zoneId} road={route.road} place={journeyZone.name} li={journey.li} length={journey.length} fit={Boolean(journey.fit)} mateName={journey.mate ? allCompanions.find((c) => c.id === journey.mate)?.name : undefined} onTurnBack={() => onStartJourney(null)} />
@@ -552,6 +559,55 @@ const JourneyBanner: React.FC<{
   );
 };
 
+/** What settled itself on the road (Auto, walking while away): the newest first, what is new marked. */
+const RoadDigest: React.FC<{ digest?: WalkDigest; onRead: () => void }> = ({ digest, onRead }) => {
+  if (!digest?.entries.length) return null;
+  const fresh = digest.entries.slice(0, digest.unread);
+  const qi = fresh.reduce((n, e) => n + (e.qi ?? 0), 0);
+  const stones = fresh.reduce((n, e) => n + (e.stones ?? 0), 0);
+  return (
+    <details
+      className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2"
+      onToggle={(e) => {
+        if (e.currentTarget.open) onRead();
+      }}
+    >
+      <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 truncate">
+          Along the road
+          {digest.unread > 0 ? (
+            <span className="font-normal text-ink-3">
+              {" "}
+              · {[qi && `+${formatNum(qi)} Qi`, stones && `+${formatNum(stones)} Stones`].filter(Boolean).join(" · ") || "new finds"}
+            </span>
+          ) : null}
+        </span>
+        <span className="flex shrink-0 items-center gap-2">
+          {digest.unread > 0 && <span className="rounded-full bg-vermilion px-1.5 text-[10.5px] font-bold leading-[18px] text-[#f8f7f3]">{digest.unread}</span>}
+          <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+        </span>
+      </summary>
+      <ul className="space-y-3 pb-4">
+        {digest.entries.map((e, i) => (
+          <li key={`${e.at}_${i}`} className="flex items-start gap-2.5">
+            <ArtSeal category="encounters" id={e.kind} glyph={KIND_GLYPH[e.kind] ?? "遇"} tone={i < digest.unread ? "vermilion" : "ink"} size={26} stamp="moment" />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="truncate font-semibold text-ink">{e.title}</span>
+              </span>
+              {e.gains && <span className="block text-[11.5px] font-semibold text-jade">{e.gains}</span>}
+              <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">
+                <span className="text-ink-3">{e.did}. </span>
+                {e.msg}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+};
+
 /** The Road journal: steles read, creatures seen, regions reached, what they gave you. */
 const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = ({ game, allCompanions }) => {
   const j = roadJournal(game);
@@ -569,7 +625,10 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
     .map(([id, li]) => ({ c: allCompanions.find((c) => c.id === id), li }))
     .filter((x) => x.c && x.li > 0)
     .sort((a, b) => b.li - a.li);
-  if (!j.steles && !j.beasts && !j.journeys && !together.length) return null;
+  const rank = walkRank(game.spiritWalkSteps ?? 0);
+  const bonus = roadBonuses(game);
+  const roads = ZONES.filter((z) => routeFor(z.id)).map((z) => ({ z, p: roadProgress(game, z.id) })).filter(({ z, p }) => p.arrived || p.steles || p.beasts || (finds.journeys?.[z.id] ?? 0));
+  if (!j.steles && !j.beasts && !j.journeys && !together.length && !game.spiritWalkSteps) return null;
   return (
     <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
       <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
@@ -582,6 +641,42 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
         <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
       </summary>
       <div className="space-y-4 pb-4">
+        <section className="rounded-md bg-paper-3 px-3 py-2.5 shadow-[0_0_0_1px_var(--thread)]">
+          <p className="flex items-baseline justify-between gap-2">
+            <span className="font-heading text-[14px] font-bold text-ink">{rank.name}</span>
+            <span className="text-[11px] tabular-nums text-ink-3">{formatNum(game.spiritWalkSteps ?? 0)} li</span>
+          </p>
+          <p className="text-[11.5px] text-ink-2">
+            Away · 1 li / {rank.msPerLi / 1000} s{rank.qi ? ` · +${Math.round(rank.qi * 100)}% Qi a stride` : ""}
+            {rank.next ? ` · ${rank.next.name} at ${formatNum(rank.next.li)} li` : ""}
+          </p>
+          {rank.next && <ProgressBar className="mt-1.5" value={((game.spiritWalkSteps ?? 0) - rank.li) / (rank.next.li - rank.li)} size="sm" label={`${rank.name} to ${rank.next.name}`} />}
+        </section>
+        {roads.length > 0 && (
+          <section>
+            <p className="mb-1.5 flex items-baseline justify-between text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">
+              <span>Roads known</span>
+              <span className="normal-case tracking-normal">
+                {bonus.roads}/{ZONES.filter((z) => routeFor(z.id)).length}
+                {bonus.roads ? ` · +${(bonus.roads * ROAD_MASTERY_TUNING.qiPerRoad * 100).toFixed(1)}% Qi · +${Math.round(bonus.roads * ROAD_MASTERY_TUNING.gatherPerRoad * 100)}% gathering` : ""}
+              </span>
+            </p>
+            <ul className="space-y-1.5">
+              {roads.map(({ z, p }) => (
+                <li key={z.id} className="flex items-center gap-2">
+                  <RegionThumb zoneId={z.id} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[12px] font-semibold text-ink">{z.name}</span>
+                    <span className="block text-[11px] tabular-nums text-ink-3">
+                      路 {p.arrived ? "✓" : "–"} · 碑 {p.steles}/{p.totalSteles} · 獸 {p.beasts}/{p.totalBeasts}
+                    </span>
+                  </span>
+                  {p.known && <Seal glyph="通" size={24} tone="gold" />}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {steles.length > 0 && (
           <section>
             <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Steles read</p>
@@ -616,22 +711,6 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
                   </li>
                 );
               })}
-            </ul>
-          </section>
-        )}
-        {j.journeys > 0 && (
-          <section>
-            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Roads walked</p>
-            <ul className="grid grid-cols-2 gap-2">
-              {Object.entries(finds.journeys ?? {}).map(([zid, n]) => (
-                <li key={zid} className="flex items-center gap-2">
-                  <RegionThumb zoneId={zid} />
-                  <span className="min-w-0">
-                    <span className="block truncate text-[12px] font-semibold text-ink">{ZONES.find((z) => z.id === zid)?.name ?? zid}</span>
-                    <span className="block text-[11px] text-ink-3">×{n}</span>
-                  </span>
-                </li>
-              ))}
             </ul>
           </section>
         )}

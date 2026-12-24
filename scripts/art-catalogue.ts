@@ -5,6 +5,7 @@
 //   npx tsx scripts/art-catalogue.ts            prints coverage per category
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
+import { SOFT_ART } from "../src/data/softArt";
 import { KEEPSAKE_OBJECTS } from "../src/game/taleKeepsake";
 import { STORY_HEIRLOOMS } from "../src/data/storyHeirlooms";
 import { TRAIL_TREASURES } from "../src/data/trails/riddles";
@@ -276,6 +277,8 @@ export function existingArt(): Map<string, Set<string>> {
         const rel = path.relative(ART_DIR, p).replace(/\\/g, "/");
         const cat = path.posix.dirname(rel);
         const id = path.posix.basename(rel).replace(/\.[^.]+$/, "");
+        // Saved small and stretched up (src/data/softArt.ts): the game hides it, so the briefs ask for it again.
+        if (SOFT_ART.has(`${cat}/${id}`)) continue;
         if (!out.has(cat)) out.set(cat, new Set());
         out.get(cat)!.add(id);
       }

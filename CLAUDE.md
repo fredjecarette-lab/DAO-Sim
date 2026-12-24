@@ -48,6 +48,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   loops (between a pendant's strands, inside a ring or belt, between ribbons) and page scraps at the border, and
   unmixes the edge from the paper. Painted white the model calls subject stays; paper-filled smoke that is the
   subject goes in its EXCLUDE list. Judge on the light page: paper vanishes there, painted white keeps its outline.
+  A picture Gemini saved small and stretched up reads blurry on the phone: `python3 scripts/soft-art.py [categories]` (default
+  walkintimate) lists those under 600 px of real detail in `src/data/softArt.ts`; `artFor` treats them as unpainted (the
+  place falls back, the briefs ask again) until a redraw lands and the script is re-run.
   A cut that ate painted white (the bamboo panda's face, Dec 2026): `--restore` gives the alpha back, in the colours
   of the picture's last paper-background version in git; add `--hull` for a round vignette. `npm run art-coverage` lists what's still missing
   (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.

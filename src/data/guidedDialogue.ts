@@ -3166,7 +3166,19 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
     const who = told && state.companions.find((x) => x.id === told[1]);
     return who ? `once ${who.name}'s tale is told` : "later in the main story";
   }
-  if (talkWaitsForCostar(t, c, state)) return `once someone ${c.gender === "male" ? "he" : "she"} mentions has joined your sect`;
+  if (talkWaitsForCostar(t, c, state)) {
+    // Name who the talk waits for (playtest: "someone she mentions" left the player guessing for days).
+    const absent = absentCostars(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), state.companions, [c.id], state.chatHistory)
+      .map((id) => state.companions.find((x) => x.id === id))
+      .filter((x): x is Companion => Boolean(x));
+    if (absent.length) {
+      const names = absent.map((x) => x.name).join(" and ");
+      const ch = Math.max(...absent.map((x) => joinChapter(x)));
+      const when = ch > state.storyChapterIndex + 1 ? ` (Chapter ${ch})` : "";
+      return absent.some((x) => x.staysInDomain) ? `once you have met ${names}${when}` : `once ${names} ${absent.length > 1 ? "have" : "has"} joined your sect${when}`;
+    }
+    return `once someone ${c.gender === "male" ? "he" : "she"} mentions has joined your sect`;
+  }
   if (u.flag || u.notFlag) return "depends on a choice you made";
   if (u.alignment) return "only on a certain path (Righteous / Demonic)";
   return "tomorrow (one new conversation a day)";

@@ -2809,9 +2809,10 @@ test("every Wardrobe outfit has all five stances painted, and a look never chang
   assert.equal(reloaded.protagonist.poseId, "tea", "a new stance survives a reload");
 });
 
-test("every lingerie portrait in the rotation exists, three extras per woman", () => {
+test("every lingerie portrait in the rotation exists, up to three extras per woman", () => {
+  // Up to three: a misshapen or off-model one is taken out (portrait audit, Dec 2026) until its redraw lands.
   for (const [id, list] of Object.entries(COMPANION_LINGERIE)) {
-    assert.equal(list!.length, 3, `${id} has three extra portraits`);
+    assert.ok(list!.length >= 1 && list!.length <= 3, `${id} has one to three extra portraits`);
     for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
   }
 });
@@ -5794,8 +5795,10 @@ test("the Concord of Thrones: every scene written and painted, opened by bonds a
   }
   for (const [a, b] of CONCORD_COUPLES) for (const id of [`couple_${a}_${b}_1`, `couple_${a}_${b}_2`, `kiss_${a}_${b}`]) assert.ok(ids.includes(id), id);
   for (const id of CONCORD_ORDER) {
-    assert.ok(existsSync(`src/art/gemini/realmportraits/${id}_play.webp`), `${id} at play`);
-    for (const v of ["front", "back"]) assert.ok(existsSync(`src/art/gemini/realmnights/${id}_mirror_${v}.webp`), `${id} mirror ${v}`);
+    // Taken out for a redraw (portrait audit, Dec 2026: big heads); the tile shows her portrait and seal meanwhile.
+    if (!["huaqing", "yemo"].includes(id)) assert.ok(existsSync(`src/art/gemini/realmportraits/${id}_play.webp`), `${id} at play`);
+    // The back may wait for a redraw (portrait audit, Dec 2026): the night then shows its front painting throughout.
+    assert.ok(["front", "back"].some((v) => existsSync(`src/art/gemini/realmnights/${id}_mirror_${v}.webp`)), `${id} mirror painted`);
   }
 
   // Bonds: sworn opens the hall and the ties; the pact the baths, trios and courting; the court asks all ten.

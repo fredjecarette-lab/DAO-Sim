@@ -269,7 +269,6 @@ interface SectAndAlchemyViewProps {
   onManageGear: () => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
-  onOpenSamsara: () => void;
   onAdvanceCompanionBondQuest: (companionId: string) => void;
   onAssignBuildingMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
   onRequestHallPetition?: () => void;
@@ -696,7 +695,6 @@ const BuildingScreen: React.FC<
   onManageGear,
   onScribeScroll,
   onUseUtilityScroll,
-  onOpenSamsara,
   onAdvanceCompanionBondQuest,
   onAssignBuildingMaster,
   onOpenPavilion,
@@ -919,7 +917,6 @@ const BuildingScreen: React.FC<
                     ? ["bestiary"]
                     : ["companions", "world", "alchemy_relics", "chronicles"]
                 }
-                onOpenSamsara={onOpenSamsara}
                 onOpenCompanionChat={onOpenCompanionChat}
               />
             )}

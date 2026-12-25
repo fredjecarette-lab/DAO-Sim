@@ -1075,7 +1075,6 @@ interface CompendiumPanelProps {
   initialCategory?: LoreCategoryId;
   /** Only these archive sections (the Archive Pavilion splits Archive, Bestiary and Gallery into tabs). */
   categories?: LoreCategoryId[];
-  onOpenSamsara: () => void;
   onOpenCompanionChat?: (companionId: string) => void;
 }
 
@@ -1083,14 +1082,12 @@ export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
   game,
   initialCategory,
   categories,
-  onOpenSamsara,
   onOpenCompanionChat,
 }) => (
   <LoreArchiveView
     game={game}
     initialCategory={initialCategory}
     categories={categories}
-    onOpenSamsara={onOpenSamsara}
     onOpenCompanionChat={onOpenCompanionChat}
   />
 );

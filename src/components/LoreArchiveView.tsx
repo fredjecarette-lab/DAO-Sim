@@ -7,11 +7,11 @@ import {
   hasMetCompanion,
 } from "../data/loreArchive";
 import { AlbumShelf, CollectionPanel } from "./archive/CollectionAlbum";
-import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../data/craftingData";
+import { CARD_KINDS, collectionCounts } from "../data/galleryCollection";
+import { compendiumCount, getCompendiumMilestones } from "../data/craftingData";
 import { GameState } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import {
-  Button,
   EmptyState,
   FadeSwitch,
   FilterChips,
@@ -24,7 +24,9 @@ import {
   Stagger,
   cx,
 } from "./ui";
-import { About, ArtThumb } from "./world/parts";
+import { ArtThumb } from "./world/parts";
+import { Segmented } from "./ui/Segmented";
+import { bringToTop } from "../utils/pageScroll";
 import { Lightbox, LightboxPlate } from "./world/Lightbox";
 import { pauseArtSeen } from "../game/artSeen";
 import { thumbFor } from "../data/artRegistry";
@@ -63,6 +65,33 @@ const SHORT_SUB: Record<string, string> = {
   "The Heavenly Script": "The Script",
 };
 
+/** The Archive's four kinds of record, short enough to sit side by side on a phone. */
+const CATEGORY_TAB: Partial<Record<LoreCategoryId, string>> = {
+  companions: "Companions",
+  world: "World",
+  alchemy_relics: "Relics",
+  chronicles: "Chronicles",
+};
+
+const TAB_ORDER: LoreCategoryId[] = ["companions", "world", "alchemy_relics", "chronicles", "bestiary", "art_gallery"];
+/** A kind's name: the Gallery's own card names first (the hub and its sections say the same thing). */
+const subLabel = (sub: string) => CARD_KINDS.find((k) => k.sub === sub)?.label ?? SHORT_SUB[sub] ?? sub;
+
+/** How each kind of painting is laid out in the Gallery (2 across on a phone; books tall, items small). */
+const DEFAULT_LOOK = { grid: "grid grid-cols-2 gap-2", aspect: "aspect-[4/5]", top: true };
+const GALLERY_LOOK: Record<string, { grid: string; aspect: string; top?: boolean }> = {
+  "Milestone Event Scenes": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-video" },
+  Tales: { grid: "grid grid-cols-2 gap-2", aspect: "aspect-video" },
+  "The Spirit Walk": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-video" },
+  "Story Paintings": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-video" },
+  "Sect Architecture & Restoration": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-video" },
+  "Sect & Nine Provinces Vistas": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-[16/10]" },
+  "The Concord": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-[4/3]" },
+  "Book Illustrations": { grid: "grid grid-cols-3 gap-2", aspect: "aspect-[9/16]" },
+  "Items, Alchemy & Relics": { grid: "grid grid-cols-3 gap-2", aspect: "aspect-square" },
+  "The Unwritten": { grid: "grid grid-cols-2 gap-2", aspect: "aspect-[3/4]", top: true },
+};
+
 /** A tile shows the painting's tile copy (432 px short side) or the portrait's small copy; the lightbox opens the original. */
 const tileArt = (url: string) => smallArt(thumbFor(url)) ?? url;
 
@@ -73,7 +102,6 @@ interface LoreArchiveViewProps {
   categories?: LoreCategoryId[];
   /** Hide the compendium-mastery header (the Journal shows it once). */
   hideHeader?: boolean;
-  onOpenSamsara?: () => void;
   onOpenCompanionChat?: (companionId: string) => void;
 }
 
@@ -133,11 +161,13 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   initialCategory,
   categories,
   hideHeader = false,
-  onOpenSamsara,
   onOpenCompanionChat,
 }) => {
   const categoryList = useMemo(
-    () => LORE_CATEGORY_META.filter((c) => !categories || categories.includes(c.id)),
+    () =>
+      LORE_CATEGORY_META.filter((c) => !categories || categories.includes(c.id)).sort(
+        (a, b) => TAB_ORDER.indexOf(a.id) - TAB_ORDER.indexOf(b.id)
+      ),
     [categories]
   );
   const [activeCategory, setActiveCategory] = useState<LoreCategoryId>(
@@ -146,7 +176,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const [subFilter, setSubFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
-  const [catPick, setCatPick] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ plates: LightboxPlate[]; index: number } | null>(null);
 
   useEffect(() => {
@@ -174,11 +204,6 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     return () => pauseArtSeen(false);
   }, []);
   const milestone = getCompendiumMilestones(compendiumCount(game.discoveredIds));
-  const canSamsara = game.realmIndex >= 7;
-
-  const categoryMeta =
-    LORE_CATEGORY_META.find((c) => c.id === activeCategory) ??
-    LORE_CATEGORY_META[0];
 
   const categoryEntries = useMemo(
     () => allEntries.filter((e) => e.category === activeCategory),
@@ -213,9 +238,6 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const sheetEntry = selectedEntry ?? lastEntry.current;
 
   const unlockedInCategory = categoryEntries.filter((e) => e.unlocked).length;
-  // The gallery fills up: plates seen so far, of all it can hold.
-  const galleryTotal = categoryEntries.reduce((n, e) => n + (e.galleryTotal ?? 0), 0);
-  const gallerySeen = categoryEntries.reduce((n, e) => n + (e.unlocked ? e.galleryImages?.length ?? 1 : 0), 0);
 
   // Flattened plates list for the currently filtered Art Gallery view so Lightbox arrows browse everything smoothly
   const galleryAllPlates = useMemo<LightboxPlate[]>(() => {
@@ -280,60 +302,28 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     }
   };
 
-  const artCompanionEntries = useMemo(
-    () =>
-      filteredEntries.filter(
-        (e) => e.subCategory === "Companion Portraits & Attire"
-      ),
-    [filteredEntries]
-  );
-  const artMilestoneEntries = useMemo(
-    () =>
-      filteredEntries.filter((e) => e.subCategory === "Milestone Event Scenes"),
-    [filteredEntries]
-  );
-  const artVistaEntries = useMemo(
-    () =>
-      filteredEntries.filter(
-        (e) => e.subCategory === "Sect & Nine Provinces Vistas"
-      ),
-    [filteredEntries]
-  );
-  const artArchitectureEntries = useMemo(
-    () =>
-      filteredEntries.filter(
-        (e) => e.subCategory === "Sect Architecture & Restoration"
-      ),
-    [filteredEntries]
-  );
-  const artTaleEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Tales"), [filteredEntries]);
-  const artWeddingEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Weddings"), [filteredEntries]);
-  const artDreamEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Dreams Come True"), [filteredEntries]);
-  const artBookEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Book Illustrations"), [filteredEntries]);
-  const artWalkEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "The Spirit Walk"), [filteredEntries]);
-  const artRealmEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Her Realm"), [filteredEntries]);
-  const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
-  const artConcordEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "The Concord"), [filteredEntries]);
-  const artItemEntries = useMemo(
-    () =>
-      filteredEntries.filter((e) => e.subCategory === "Items, Alchemy & Relics"),
-    [filteredEntries]
-  );
+  // The Gallery, one kind at a time: the hub (kinds and albums) until a kind is picked or a search is typed.
+  const galleryKinds = useMemo(() => {
+    const by = new Map<string, LoreArchiveEntry[]>();
+    for (const e of filteredEntries) {
+      const list = by.get(e.subCategory) ?? [];
+      list.push(e);
+      by.set(e.subCategory, list);
+    }
+    return by;
+  }, [filteredEntries]);
 
-
-
-  const gallerySection = (
-    title: string,
-    entries: LoreArchiveEntry[],
-    unit: string,
-    gridClass: string,
-    aspect: string
-  ) =>
-    entries.length > 0 && (
-      <Panel>
-        <ScrollHeader title={title} meta={`${entries.filter((e) => e.unlocked).length}/${entries.length} ${unit}`} />
-        <Stagger className={gridClass}>
-          {entries.filter((e) => e.unlocked).map((entry) =>
+  const gallerySection = (sub: string, entries: LoreArchiveEntry[]) => {
+    if (entries.length === 0) return null;
+    if (sub === "Companion Portraits & Attire") return portraitFolios(entries);
+    const look = GALLERY_LOOK[sub] ?? DEFAULT_LOOK;
+    const unlocked = entries.filter((e) => e.unlocked);
+    const { seen, total } = collectionCounts(entries); // paintings, as the hub counts them
+    return (
+      <Panel key={sub}>
+        <ScrollHeader title={subLabel(sub)} meta={total ? `${seen}/${total}` : undefined} />
+        <Stagger className={look.grid}>
+          {unlocked.map((entry) =>
             entry.imageUrl ? (
               <PlateTile
                 key={entry.id}
@@ -341,8 +331,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 alt={entry.title}
                 title={entry.title}
                 sub={entry.subtitle}
-                aspect={aspect}
+                aspect={look.aspect}
                 filter={entry.imageFilter}
+                top={look.top}
                 onOpen={() =>
                   (entry.galleryImages?.length ?? 0) > 1
                     ? openEntryLightbox(entry)
@@ -351,254 +342,253 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               />
             ) : null
           )}
-          {entries.some((e) => !e.unlocked) && <LockedTile key="locked" aspect={aspect} count={entries.filter((e) => !e.unlocked).length} />}
+          {unlocked.length < entries.length && <LockedTile key="locked" aspect={look.aspect} count={entries.length - unlocked.length} />}
         </Stagger>
       </Panel>
     );
+  };
+
+  const portraitFolios = (entries: LoreArchiveEntry[]) => {
+    const shown = entries.filter((e) => e.unlocked);
+    if (shown.length === 0) return null;
+    return (
+      <Panel key="folios">
+        <ScrollHeader title="Portraits" meta={`${shown.length} characters`} />
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {shown.map((entry) => {
+            const plates = entry.galleryImages ?? [];
+            return (
+              <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
+                <div className="flex items-baseline gap-2">
+                  <span className="min-w-0 flex-1 truncate font-heading text-[14.5px] font-extrabold text-ink">{entry.title}</span>
+                  <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">
+                    {plates.length}/{entry.galleryTotal ?? plates.length}
+                  </span>
+                </div>
+                <div className="no-scrollbar smooth-scroll -mx-1 mt-2 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
+                  {plates.map((plate, pIdx) => (
+                    <PlateTile
+                      key={`${entry.id}_${pIdx}`}
+                      src={plate.imageUrl}
+                      alt={`${entry.title}: ${plate.label}`}
+                      title={plate.label}
+                      aspect="aspect-[3/4]"
+                      top
+                      className="w-[112px] shrink-0 snap-start"
+                      onOpen={() => openPlateInGalleryLightbox(plate.imageUrl, `${entry.title} · ${plate.label}`)}
+                    />
+                  ))}
+                  {(entry.galleryTotal ?? 0) > plates.length && (
+                    <LockedTile aspect="aspect-[3/4]" count={(entry.galleryTotal ?? 0) - plates.length} className="w-[112px] shrink-0 snap-start" />
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
+    );
+  };
+
+  // Records grouped by their kind (a header per group) while nothing narrows the list.
+  const recordGroups = useMemo(() => {
+    const groups: { sub: string; entries: LoreArchiveEntry[] }[] = [];
+    for (const e of filteredEntries) {
+      const g = groups.find((x) => x.sub === e.subCategory);
+      if (g) g.entries.push(e);
+      else groups.push({ sub: e.subCategory, entries: [e] });
+    }
+    return groups;
+  }, [filteredEntries]);
 
   const catIndex = Math.max(0, categoryList.findIndex((c) => c.id === activeCategory));
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const pickCategory = (id: LoreCategoryId) => {
     setActiveCategory(id);
     setSubFilter("ALL");
     setSearchQuery("");
     setSelectedEntryId(null);
-    setCatPick(false);
   };
+  const pickSub = (sub: string) => {
+    setSubFilter(sub);
+    setSelectedEntryId(null);
+    setFilterOpen(false);
+    // The chosen kind opens under the toolbar, not wherever the hub had been scrolled to.
+    requestAnimationFrame(() => bringToTop(toolbarRef.current));
+  };
+
+  const isGallery = activeCategory === "art_gallery";
+  const searching = searchQuery.trim().length > 0;
+  const galleryHub = isGallery && subFilter === "ALL" && !searching;
+  const subCounts = (sub: string) => {
+    const es = categoryEntries.filter((e) => e.subCategory === sub);
+    return { got: es.filter((e) => e.unlocked).length, all: es.length };
+  };
+
+  const recordRow = (entry: LoreArchiveEntry) => (
+    <li key={entry.id}>
+      <button
+        type="button"
+        onClick={() => setSelectedEntryId(entry.id)}
+        className={cx("pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left", !entry.unlocked && "opacity-70")}
+      >
+        {entry.imageUrl ? (
+          <ArtThumb
+            src={tileArt(entry.imageUrl)}
+            alt=""
+            style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
+            className={cx("h-12 w-12 shrink-0", !entry.unlocked && "grayscale")}
+            imgClassName="object-top"
+          />
+        ) : (
+          <Seal glyph="錄" tone="muted" size={48} />
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-heading text-[14px] font-extrabold leading-snug text-ink">{entry.title}</span>
+          <span className="block truncate text-[11.5px] font-medium leading-snug text-[#8a6418]">{entry.subtitle}</span>
+          <span className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{entry.summary}</span>
+        </span>
+        {!entry.unlocked && (
+          <span className="shrink-0 text-ink-3">
+            <InkIcon name="lock" size={16} />
+          </span>
+        )}
+      </button>
+    </li>
+  );
 
   return (
     // data-no-art-seen: browsing the archive never counts as having seen a picture (game/artSeen.ts).
     <div className="space-y-4" data-no-art-seen>
-      {!hideHeader && (
-        <Panel>
-          <ScrollHeader
-            title="Compendium"
-            meta={`${compendiumCount(game.discoveredIds)}/${TOTAL_COMPENDIUM_TARGETS}`}
-            right={
-              <span className="text-[11.5px] font-semibold text-jade">
-                +{Math.round((milestone.powerMult - 1) * 100)}% Power &amp; Qi
-              </span>
-            }
+      {/* One toolbar: the kind of record (when there are several), search and a filter. No banners, no wheel. */}
+      <div ref={toolbarRef}>
+      <Panel padding="sm" className="space-y-2.5">
+        {categoryList.length > 1 && (
+          <Segmented
+            label="Records"
+            value={activeCategory}
+            onChange={pickCategory}
+            options={categoryList.map((c) => ({ id: c.id, label: CATEGORY_TAB[c.id] ?? c.shortLabel }))}
           />
-          <ProgressBar tone="gold" value={milestone.pct / 100} label="Compendium mastery" />
-          <div className="mt-2 flex items-center gap-2">
-            <p className="min-w-0 flex-1 text-[12px] text-ink-3">
-              +{Math.round(milestone.gatherSpeedBonus * 100)}% gathering from your records
-            </p>
-            {onOpenSamsara && (
-              <Button variant="gold" size="sm" onClick={onOpenSamsara} icon={<InkIcon name="wheel" size={16} />} className="shrink-0">
-                {canSamsara ? "Reincarnate" : `Samsara · ${game.daoMarks} Marks`}
-              </Button>
-            )}
+        )}
+        <div className="flex items-center gap-2">
+          <label className="relative block min-w-0 flex-1">
+            <span className="sr-only">Search the archive</span>
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3">
+              <InkIcon name="archive" size={15} />
+            </span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isGallery ? "Search paintings" : "Search records"}
+              className="dao-input min-h-[44px] w-full rounded-lg pl-9 pr-3 text-[13px] text-ink placeholder:text-ink-3"
+            />
+          </label>
+          {subCategories.length > 2 && (
+            <button
+              type="button"
+              onClick={() => setFilterOpen(true)}
+              aria-label="Filter"
+              className={cx(
+                "pressable inline-flex min-h-[44px] max-w-[46%] shrink-0 items-center gap-1 rounded-lg border px-3 text-[12.5px] font-semibold",
+                subFilter === "ALL" ? "border-ink-2/20 bg-paper-4 text-ink-2" : "border-gold/60 bg-gold/10 text-ink"
+              )}
+            >
+              <span className="truncate">{subFilter === "ALL" ? "Filter" : subLabel(subFilter)}</span>
+              <span aria-hidden className="text-[11px] text-ink-3">▾</span>
+            </button>
+          )}
+        </div>
+        {!isGallery && !hideHeader && (
+          <div className="flex items-center gap-2 text-[11.5px] tabular-nums text-ink-3">
+            <span className="shrink-0 font-semibold text-ink-2">
+              {unlockedInCategory}/{categoryEntries.length} recorded
+            </span>
+            <ProgressBar tone="gold" size="sm" value={categoryEntries.length ? unlockedInCategory / categoryEntries.length : 0} label="Recorded" className="min-w-0 flex-1" />
+            <span className="shrink-0 font-semibold text-jade">+{Math.round((milestone.powerMult - 1) * 100)}% Power &amp; Qi</span>
           </div>
-        </Panel>
-      )}
+        )}
+      </Panel>
+      </div>
 
-      <FadeSwitch switchKey={activeCategory} index={catIndex} className="space-y-4">
-        {/* Category banner, intro, filters */}
-        <Panel padding="none">
-          <div className="relative h-32 w-full">
-            <DaoImg src={categoryMeta.bannerUrl} alt="" className="h-full w-full object-cover" fallback={<div className="h-full w-full bg-paper-3" />} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/40 to-transparent" />
-            <div className="absolute inset-x-3.5 bottom-3 flex items-end gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] text-[#e3dfd4]">{categoryMeta.subtitle}</p>
-                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#fbfaf6]">{categoryMeta.shortLabel ?? categoryMeta.label}</h3>
-              </div>
-              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
-                {activeCategory === "art_gallery"
-                  ? `${gallerySeen}/${galleryTotal} plates seen`
-                  : `${unlockedInCategory}/${categoryEntries.length} recorded`}
-              </span>
-            </div>
-          </div>
-          <div className="px-3.5 pb-3 pt-1">
-            <About>{categoryMeta.loreIntro}</About>
-            {/* The category is a picker chip at the head of the filter row, so the Archive has two rows of tabs at
-                most (audit: four rows). */}
-            {(categoryList.length > 1 || subCategories.length > 2) && (
-              <div className="mb-2 flex items-center gap-1">
-                {categoryList.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setCatPick(true)}
-                    aria-label={`Archive category: ${categoryMeta.shortLabel}`}
-                    className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
-                  >
-                    <span className="inline-flex h-8 items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 text-ink">
-                      {categoryMeta.shortLabel}
-                      <span aria-hidden="true" className="text-[11px] text-ink-3">▾</span>
-                    </span>
-                  </button>
-                )}
-                {subCategories.length > 2 && (
-                  <div className="min-w-0 flex-1 [&>div]:mb-0">
-                    <FilterChips
-                      label="Filter records"
-                      value={subFilter}
-                      onChange={(v) => {
-                        setSubFilter(v);
-                        setSelectedEntryId(null);
-                      }}
-                      options={subCategories.map((sub) => ({ id: sub, label: sub === "ALL" ? "All" : SHORT_SUB[sub] ?? sub }))}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-            <label className="relative block">
-              <span className="sr-only">Search the archive</span>
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3">
-                <InkIcon name="archive" size={15} />
-              </span>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={activeCategory === "art_gallery" ? "Search plates…" : "Search records…"}
-                className="dao-input min-h-[44px] w-full rounded-lg pl-9 pr-3 text-[13px] text-ink placeholder:text-ink-3"
+      <FadeSwitch switchKey={`${activeCategory}|${subFilter}`} index={catIndex} className="space-y-4">
+        {isGallery ? (
+          galleryHub ? (
+            <>
+              <CollectionPanel entries={categoryEntries} onPickKind={pickSub} />
+              <AlbumShelf
+                entries={categoryEntries}
+                companions={gameRef.current.companions}
+                met={(c) => hasMetCompanion(gameRef.current, c)}
+                onOpenPlates={(plates, index) => setLightbox({ plates, index })}
               />
-            </label>
-          </div>
-        </Panel>
-
-        {activeCategory === "art_gallery" ? (
-          <>
-            {filteredEntries.length === 0 && (
-              <Panel>
-                <EmptyState glyph="畫" title="No plates found" />
-              </Panel>
-            )}
-            {subFilter === "ALL" && !searchQuery.trim() && (
-              <>
-                <CollectionPanel
-                  entries={categoryEntries}
-                  onPickKind={(sub) => {
-                    setSubFilter(sub);
-                    setSelectedEntryId(null);
-                  }}
-                />
-                <AlbumShelf
-                  entries={categoryEntries}
-                  companions={gameRef.current.companions}
-                  met={(c) => hasMetCompanion(gameRef.current, c)}
-                  onOpenPlates={(plates, index) => setLightbox({ plates, index })}
-                />
-              </>
-            )}
-            {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
-            {gallerySection("Tales", artTaleEntries, "tales", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
-            {gallerySection("Weddings", artWeddingEntries, "brides", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
-            {gallerySection("Dreams come true", artDreamEntries, "dreams", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
-            {gallerySection("Book illustrations", artBookEntries, "books", "grid grid-cols-3 gap-2", "aspect-[9/16]")}
-            {gallerySection("The Spirit Walk", artWalkEntries, "sets", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
-            {gallerySection("Her realm", artRealmEntries, "maidens", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
-            {gallerySection("The Concord", artConcordEntries, "scenes", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/3]")}
-            {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
-
-            {artCompanionEntries.some((e) => e.unlocked) && (
-              <Panel>
-                <ScrollHeader title="Companion folios" meta={`${artCompanionEntries.filter((e) => e.unlocked).length} characters`} />
-                <ul className="divide-y divide-[color:var(--hairline)]">
-                  {artCompanionEntries.filter((e) => e.unlocked).map((entry) => {
-                    const plates = entry.galleryImages ?? [];
-                    return (
-                      <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
-                        <div className="flex items-center gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="line-clamp-2 leading-snug font-heading text-[14.5px] font-extrabold text-ink">{entry.title}</div>
-                            <div className="text-[11.5px] leading-snug text-ink-3">
-                              {entry.subtitle}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="no-scrollbar smooth-scroll -mx-1 mt-2 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
-                          {plates.map((plate, pIdx) => (
-                            <PlateTile
-                              key={`${entry.id}_${pIdx}`}
-                              src={plate.imageUrl}
-                              alt={`${entry.title}: ${plate.label}`}
-                              title={plate.label}
-                              sub={`Plate ${pIdx + 1}/${entry.galleryTotal ?? plates.length}`}
-                              aspect="aspect-[3/4]"
-                              top
-                              className="w-[104px] shrink-0 snap-start"
-                              onOpen={() => openPlateInGalleryLightbox(plate.imageUrl, `${entry.title} · ${plate.label}`)}
-                            />
-                          ))}
-                          {(entry.galleryTotal ?? 0) > plates.length && (
-                            <LockedTile aspect="aspect-[3/4]" count={(entry.galleryTotal ?? 0) - plates.length} className="w-[104px] shrink-0 snap-start" />
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </Panel>
-            )}
-
-            {gallerySection("Vistas", artVistaEntries, "vistas", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[16/10]")}
-            {gallerySection("Sect architecture", artArchitectureEntries, "plates", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-video")}
-            {gallerySection("Items & relics", artItemEntries, "plates", "grid grid-cols-3 gap-2 sm:grid-cols-4", "aspect-square")}
-          </>
+            </>
+          ) : (
+            <>
+              {subFilter !== "ALL" && (
+                <button type="button" onClick={() => pickSub("ALL")} className="pressable inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-vermilion">
+                  ‹ All paintings
+                </button>
+              )}
+              {filteredEntries.length === 0 ? (
+                <Panel>
+                  <EmptyState glyph="畫" title="No paintings found" />
+                </Panel>
+              ) : (
+                Array.from(galleryKinds.entries()).map(([sub, es]) => gallerySection(sub, es))
+              )}
+            </>
+          )
         ) : (
           <Panel padding="sm">
             {filteredEntries.length === 0 ? (
               <EmptyState glyph="錄" title="No records found" />
+            ) : subFilter === "ALL" && !searching && recordGroups.length > 1 ? (
+              <div className="space-y-4">
+                {recordGroups.map((g) => (
+                  <section key={g.sub}>
+                    <div className="flex items-baseline gap-2 border-b border-[color:var(--hairline)] pb-1.5 pt-1">
+                      <h4 className="min-w-0 flex-1 truncate text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a6418]">{subLabel(g.sub)}</h4>
+                      <span className="shrink-0 text-[11px] tabular-nums text-ink-3">
+                        {g.entries.filter((e) => e.unlocked).length}/{g.entries.length}
+                      </span>
+                    </div>
+                    <ul className="divide-y divide-[color:var(--hairline)]">{g.entries.map(recordRow)}</ul>
+                  </section>
+                ))}
+              </div>
             ) : (
               <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-                {filteredEntries.map((entry) => (
-                  <li key={entry.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedEntryId(entry.id)}
-                      className="pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left"
-                    >
-                      {entry.imageUrl ? (
-                        <ArtThumb
-                          src={tileArt(entry.imageUrl)}
-                          alt=""
-                          style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
-                          className={cx("h-12 w-12", !entry.unlocked && "opacity-60 grayscale")}
-                          imgClassName="object-top"
-                        />
-                      ) : (
-                        <Seal glyph="錄" tone="muted" size={48} />
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 leading-snug font-heading text-[14px] font-extrabold text-ink">{entry.title}</span>
-                        <span className="block text-[11.5px] font-medium leading-snug text-[#8a6418]">{entry.subtitle}</span>
-                        <span className="block text-[11.5px] leading-snug text-ink-3">{entry.summary}</span>
-                      </span>
-                      <span className="shrink-0 text-ink-3">
-                        {entry.unlocked ? <Seal glyph="錄" tone="jade" size={20} label="Recorded" /> : <InkIcon name="lock" size={18} />}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+                {filteredEntries.map(recordRow)}
               </Stagger>
             )}
           </Panel>
         )}
       </FadeSwitch>
 
-      <Sheet open={catPick} onClose={() => setCatPick(false)} title="Records">
+      <Sheet open={filterOpen} onClose={() => setFilterOpen(false)} title="Filter">
         <ul className="divide-y divide-[color:var(--hairline)]">
-          {categoryList.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                aria-pressed={c.id === activeCategory}
-                onClick={() => pickCategory(c.id)}
-                className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className={cx("block text-[13.5px] font-semibold", c.id === activeCategory ? "text-gold" : "text-ink")}>{c.label}</span>
-                  <span className="block truncate text-[11.5px] text-ink-3">{c.subtitle}</span>
-                </span>
-                {c.id === activeCategory && <span className="shrink-0 text-[13px] font-bold text-gold">✓</span>}
-              </button>
-            </li>
-          ))}
+          {subCategories.map((sub) => {
+            const on = sub === subFilter;
+            const n = sub === "ALL" ? null : subCounts(sub);
+            return (
+              <li key={sub}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => pickSub(sub)}
+                  className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
+                >
+                  <span className={cx("min-w-0 flex-1 truncate text-[13.5px] font-semibold", on ? "text-gold" : "text-ink")}>
+                    {sub === "ALL" ? "All" : sub}
+                  </span>
+                  {n && <span className="shrink-0 text-[12px] tabular-nums text-ink-3">{n.got}/{n.all}</span>}
+                  <span aria-hidden className={cx("w-4 shrink-0 text-[13px] font-bold text-gold", !on && "invisible")}>✓</span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </Sheet>
 

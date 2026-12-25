@@ -1214,6 +1214,11 @@ export default function App() {
     window.clearTimeout(shutTimer.current);
     shutTimer.current = window.setTimeout(() => setShutNote(null), 2600);
   };
+  // Dev only: jump anywhere from a test script (window.__daoJump("sect", "compendium")).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    (window as unknown as { __daoJump?: unknown }).__daoJump = (t: JumpTarget, s?: string) => jumpRef.current(t, s);
+  }, []);
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
     // Any navigation closes an in-place skill sheet.
     setSkillSheet(null);
@@ -4769,7 +4774,6 @@ export default function App() {
             onManageGear={() => handleActionJump("character", "hero")}
             onScribeScroll={handleScribeScroll}
             onUseUtilityScroll={handleUseUtilityScroll}
-            onOpenSamsara={() => setSamsaraOpen(true)}
             onOpenCompanionChat={openCompanionChat}
             onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
             onAssignBuildingMaster={handleAssignBuildingMaster}

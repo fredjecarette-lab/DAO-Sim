@@ -11,6 +11,22 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src", "art", "gemini")
 CATS = sys.argv[1:] or ["walkintimate"]
 MIN_SIDE = 600
+# Share of the picture's detail in its finest half of frequencies, measured at 1300 px or less. An upscale that was
+# sharpened afterwards passes the shrink test above but has almost none (soft ones under 0.001, sharp ones 0.005
+# and up, walk paintings Dec 2026).
+MIN_FINE = 0.002
+
+
+def fine_detail(path):
+    im = Image.open(path).convert("L")
+    if im.width > 1300:
+        im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
+    a = np.asarray(im, dtype=np.float32)
+    h, w = a.shape
+    f = np.abs(np.fft.fftshift(np.fft.fft2(a - a.mean()))) ** 2
+    yy, xx = np.ogrid[:h, :w]
+    r = np.sqrt(((yy - h // 2) / (h / 2)) ** 2 + ((xx - w // 2) / (w / 2)) ** 2)
+    return float(f[r > 0.5].sum() / f.sum())
 
 def true_side(path):
     im = Image.open(path).convert("L")
@@ -33,7 +49,7 @@ if os.path.exists(out_path):
 soft = set(keep)
 for cat in CATS:
     for p in sorted(glob.glob(os.path.join(ROOT, cat, "*.webp"))):
-        if true_side(p) < MIN_SIDE:
+        if true_side(p) < MIN_SIDE or fine_detail(p) < MIN_FINE:
             soft.add(f"{cat}/{os.path.splitext(os.path.basename(p))[0]}")
 lines = "\n".join(f'  "{k}",' for k in sorted(soft))
 open(out_path, "w").write(

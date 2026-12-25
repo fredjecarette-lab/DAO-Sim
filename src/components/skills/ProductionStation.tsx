@@ -122,7 +122,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           {STATION_INFO[station] && <span className="mb-1 block">{STATION_INFO[station]}</span>}
           {bulk
             ? `All: as many as materials allow, up to ${SKILL_TUNING.offlineCapHours}h an order.`
-            : `Up to ${max} an order; a higher hall makes more.`}{" "}
+            : `Up to ${max} an order (${Math.round((SKILL_TUNING.offlineCapHours / capacity) * 10) / 10}h of work at most); a higher hall makes more.`}{" "}
           Runs while you are away · materials paid up front · cancelling refunds the rest.
           {station === "scribe" && ` Workshop: saves ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
         </>

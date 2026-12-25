@@ -102,6 +102,8 @@ export interface LoreArchiveEntry {
   spoilsOrEffects: string;
   imageUrl?: string;
   imageFilter?: string;
+  /** A cut-out (a creature, an item): shown whole on a soft glow, never cropped to fill a wide box. */
+  cutout?: boolean;
   galleryImages?: LoreGalleryPlate[];
   /** Art gallery: how many plates this entry can hold in all (seen or not). */
   galleryTotal?: number;
@@ -245,6 +247,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
     traitsOrSpecs: ["Keen Spirit-Herb Scent", "Illusion-Puff Escape", "Fond of Honeyed Spirit Fruit"],
     spoilsOrEffects: "Leads disciples to untouched Spirit Grass & River Spirit Stones",
     imageUrl: artFor("creatures", "bamboo_hollows_silver_kit") ?? SCENE_BACKDROPS.garden,
+    cutout: true,
     accentColor: "jade",
   },
   {
@@ -263,6 +266,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
     traitsOrSpecs: ["Wood-Qi Aura", "Bounding Mist Leap", "Sheds Jade Antler Velvet"],
     spoilsOrEffects: "Beast Hides · Spirit Ink · Beast Cores",
     imageUrl: artFor("creatures", "misty_thickets_jade_stag") ?? ITEM_ART.timber,
+    cutout: true,
     accentColor: "jade",
   },
   {
@@ -281,6 +285,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
     traitsOrSpecs: ["Soul-Noise Shriek", "Demonic Qi Tracking", "Fire-Resistant Plumage"],
     spoilsOrEffects: "Spirit Ink · Demon Cores · Crimson Plumes",
     imageUrl: artFor("creatures", "lotus_marshes_blood_crow") ?? ITEM_ART.monster,
+    cutout: true,
     accentColor: "crimson",
   },
 ];
@@ -530,6 +535,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       ],
       spoilsOrEffects: `+${grove.rewardStones} Spirit Stones · ${dropSummary}`,
       imageUrl: groveArt(grove.id),
+      cutout: true,
       galleryImages: [
         {
           label: grove.enemyName,
@@ -586,6 +592,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
           .map((d) => (d.key === "stones" ? "Spirit Stones" : RESOURCES[d.key as ResourceKey]?.name ?? d.key))
           .join(" · "),
         imageUrl: (kills > 0 && artFor("creatures", mon.id)) || ITEM_ART.monster,
+        cutout: true,
         accentColor: mon.rank >= 9 ? "crimson" : "amber",
       });
     });
@@ -996,6 +1003,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       ],
       spoilsOrEffects: "Primary reagent for Nine-Tripod Alchemy & Gate Recruitment Gifts",
       imageUrl: getCropIllustration(cropKey),
+      cutout: true,
       accentColor: "jade",
     });
   }
@@ -1024,6 +1032,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       ],
       spoilsOrEffects: pill.desc,
       imageUrl: getPillIllustration(pill.key),
+      cutout: true,
       imageFilter: getPillImageFilter(pill.key),
       accentColor: pill.key === "lotusIncense" ? "amethyst" : "amber",
     });
@@ -1047,6 +1056,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       traitsOrSpecs: [`Material Tier: T${res.tier}`, `Vault Stock: ${state.resources?.[res.key] ?? 0}`],
       spoilsOrEffects: "Used in Artifact Forge & Scribe Workshop recipes",
       imageUrl: getResourceIllustration(res.key, res.category),
+      cutout: true,
       accentColor: "amber",
     });
   }
@@ -1077,6 +1087,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       ],
       spoilsOrEffects: `+${bs.power} Base Power · +${bs.qiPerSecBonus} Qi/s (scales with Rarity & Tempering)`,
       imageUrl: getGearIllustration(recipe.slot),
+      cutout: true,
       accentColor: "crimson",
     });
   }
@@ -1099,6 +1110,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       traitsOrSpecs: [`Scroll Type: ${scroll.kind}`, `Cost: ${scroll.costStones} Stones`],
       spoilsOrEffects: scroll.desc,
       imageUrl: getScrollIllustration(scroll.key),
+      cutout: true,
       accentColor: "amethyst",
     });
   }

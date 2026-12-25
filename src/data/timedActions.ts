@@ -228,6 +228,13 @@ export function stationBatchMax(station: JobStation, state?: GameState): number 
   return SKILL_TUNING.batchBase + SKILL_TUNING.batchPerBuildingLevel * stationBuildingLevel(state, station);
 }
 
+/** Most pieces of one forge order: the hall's ceiling, and no more than its share of the offline window (the queue's
+ *  orders together fill the time away), so a long recipe isn't queued for days. */
+export function forgeOrderUnits(unitMs: number, state?: GameState): number {
+  const share = (SKILL_TUNING.offlineCapHours * 3_600_000) / stationCapacity("forge", state);
+  return Math.max(1, Math.min(stationBatchMax("forge", state), Math.floor(share / Math.max(1, unitMs))));
+}
+
 /** Most units of one order at a bulk station: what it makes in bulkOrderHours (the offline window), so an order
  *  never outlasts time away and catching up stays quick. */
 export const bulkOrderUnits = (unitMs: number) => Math.max(1, Math.floor((SKILL_TUNING.offlineCapHours * 3_600_000) / Math.max(1, unitMs)));

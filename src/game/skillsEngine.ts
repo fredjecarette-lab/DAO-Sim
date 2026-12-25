@@ -42,6 +42,7 @@ import {
   stationBuildingLevel,
   isBulkStation,
   bulkOrderUnits,
+  forgeOrderUnits,
   stationFull,
   stationLevelMult,
 } from "../data/timedActions";
@@ -1086,7 +1087,7 @@ export function startCraft(state: GameState, station: JobStation, targetId: stri
   if (!plan || plan.blocked) return null;
   if (stationFull(state, station)) return null;
   const isTool = station === "forge" && Boolean(getTool(targetId));
-  const max = isTool ? 1 : isBulkStation(station) ? bulkOrderUnits(plan.unitMs) : stationBatchMax(station, state);
+  const max = isTool ? 1 : isBulkStation(station) ? bulkOrderUnits(plan.unitMs) : station === "forge" ? forgeOrderUnits(plan.unitMs, state) : stationBatchMax(station, state);
   const n = Math.max(1, Math.min(Math.floor(count), max, affordableUnits(state, plan.unitCost)));
   if (affordableUnits(state, plan.unitCost) < 1) return null;
   // A tool already queued can't be queued twice.

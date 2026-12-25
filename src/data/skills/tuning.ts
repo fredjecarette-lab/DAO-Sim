@@ -80,9 +80,10 @@ export const SKILL_TUNING = {
   overseerMaxSpeed: 0.5,
 
   // --- Crafting batches & queues -------------------------------------------
-  /** Max units per queued crafting job = base + per station-building level. */
-  batchBase: 5,
-  batchPerBuildingLevel: 2,
+  /** The forge's most pieces in one order = base + per Forge level (owner, Dec 2026: 13 an order was slow; the other
+   *  stations take all you can afford). An order also stops at its share of the offline window (timedActions). */
+  batchBase: 50,
+  batchPerBuildingLevel: 15,
   /** Queue slots: 3, +1 at station building Lv.5 and Lv.10. */
   queueBonusLevels: [5, 10],
 

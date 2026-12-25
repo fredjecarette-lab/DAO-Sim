@@ -79,7 +79,7 @@ import { hasNewLore, itemLoreView, markLoreSeen, tallyGains } from "../src/game/
 import { REALM_OUTPOSTS } from "../src/data/worldData";
 import { completeFinishedJobs, setCraftLootListener, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
-import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
+import { BULK_ORDER, createJob, forgeOrderUnits, stationBatchMax } from "../src/data/timedActions";
 import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
 import { failChance, sureLevel } from "../src/data/skills/failure";
 import { outgrownDropMult, outgrownXpMult } from "../src/data/skills/xp";
@@ -553,7 +553,12 @@ test("crafting: a bulk station takes all you can afford (up to the offline windo
   const job = q.jobs![0];
   assert.ok((job.count ?? 1) > 100, `All made only ${job.count}`);
   assert.ok(job.durationMs <= SKILL_TUNING.offlineCapHours * 3_600_000 + 1000, "an order outlasts the offline window");
-  assert.ok(stationBatchMax("forge", base) < 50, "the forge lost its batch size");
+  // The forge keeps a ceiling per order (each piece rolls its own rarity), far above the old 13, and an order stops at
+  // its share of the offline window.
+  const forgeCap = stationBatchMax("forge", base);
+  assert.ok(forgeCap >= 50 && forgeCap <= 250, `forge order ceiling ${forgeCap}`);
+  assert.ok(forgeOrderUnits(60_000, base) === forgeCap, "a quick recipe fills the ceiling");
+  assert.ok(forgeOrderUnits(30 * 60_000, base) * 30 * 60_000 <= (SKILL_TUNING.offlineCapHours * 3_600_000) / 3, "a slow order outlasts its share of time away");
 });
 
 test("outgrown work teaches less, and weak food doesn't count for a campaign", () => {

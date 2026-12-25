@@ -75,7 +75,11 @@ const CATEGORY_TAB: Partial<Record<LoreCategoryId, string>> = {
 
 const TAB_ORDER: LoreCategoryId[] = ["companions", "world", "alchemy_relics", "chronicles", "bestiary", "art_gallery"];
 /** A kind's name: the Gallery's own card names first (the hub and its sections say the same thing). */
-const subLabel = (sub: string) => CARD_KINDS.find((k) => k.sub === sub)?.label ?? SHORT_SUB[sub] ?? sub;
+const subLabel = (sub: string) =>
+  CARD_KINDS.find((k) => k.sub === sub)?.label ??
+  SHORT_SUB[sub] ??
+  // The Bestiary's kinds are all hunting grounds: the ground's own name is enough ("Bamboo Hollows").
+  sub.replace(/^Hunting grounds · /, "").replace(/^The /, "");
 
 /** How each kind of painting is laid out in the Gallery (2 across on a phone; books tall, items small). */
 const DEFAULT_LOOK = { grid: "grid grid-cols-2 gap-2", aspect: "aspect-[4/5]", top: true };
@@ -126,9 +130,11 @@ const PlateTile: React.FC<{
   aspect: string;
   filter?: string;
   top?: boolean;
+  /** A cut-out: shown whole, not cropped to fill. */
+  contain?: boolean;
   className?: string;
   onOpen: () => void;
-}> = ({ src, alt, title, sub, aspect, filter, top, className, onOpen }) => (
+}> = ({ src, alt, title, sub, aspect, filter, top, contain, className, onOpen }) => (
   <button
     type="button"
     onClick={onOpen}
@@ -144,8 +150,9 @@ const PlateTile: React.FC<{
         alt={alt}
         style={filter ? { filter } : undefined}
         className={cx(
-          "h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]",
-          top && "object-top"
+          "h-full w-full transition-transform duration-300 group-hover:scale-[1.04]",
+          contain ? "object-contain p-2" : "object-cover",
+          top && !contain && "object-top"
         )}
       />
     </span>
@@ -438,7 +445,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             alt=""
             style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
             className={cx("h-12 w-12 shrink-0", !entry.unlocked && "grayscale")}
-            imgClassName="object-top"
+            imgClassName={entry.cutout ? "object-contain p-0.5" : "object-top"}
           />
         ) : (
           <Seal glyph="錄" tone="muted" size={48} />
@@ -581,7 +588,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                   className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
                 >
                   <span className={cx("min-w-0 flex-1 truncate text-[13.5px] font-semibold", on ? "text-gold" : "text-ink")}>
-                    {sub === "ALL" ? "All" : sub}
+                    {sub === "ALL" ? "All" : subLabel(sub)}
                   </span>
                   {n && <span className="shrink-0 text-[12px] tabular-nums text-ink-3">{n.got}/{n.all}</span>}
                   <span aria-hidden className={cx("w-4 shrink-0 text-[13px] font-bold text-gold", !on && "invisible")}>✓</span>
@@ -611,13 +618,27 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 type="button"
                 onClick={() => openEntryLightbox(sheetEntry, 0)}
                 aria-label={`Enlarge artwork: ${sheetEntry.title}`}
-                className="pressable relative block h-52 w-full overflow-hidden rounded-lg border border-ink-2/20 bg-[#18191e]"
+                className={cx(
+                  "pressable relative block w-full overflow-hidden rounded-lg border border-ink-2/20",
+                  sheetEntry.cutout ? "h-60 bg-paper-3" : "h-52 bg-[#18191e]"
+                )}
               >
+                {sheetEntry.cutout && (
+                  // A cut-out stands whole in a soft glow, as on the hunting grounds (owner: creatures were cropped).
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ background: "radial-gradient(ellipse at 50% 60%, rgba(185,140,60,0.22), transparent 70%)" }}
+                  />
+                )}
                 <DaoImg
                   src={sheetEntry.imageUrl}
                   alt={sheetEntry.title}
                   style={sheetEntry.imageFilter ? { filter: sheetEntry.imageFilter } : undefined}
-                  className="h-full w-full object-cover object-top"
+                  className={cx(
+                    "relative h-full w-full",
+                    sheetEntry.cutout ? "object-contain p-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]" : "object-cover object-top"
+                  )}
                 />
                 <span className="absolute bottom-2 right-2 rounded-full bg-[#16171c]/70 px-2.5 py-1 text-[11px] font-semibold text-[#fbfaf6]">
                   Tap to enlarge
@@ -626,7 +647,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             )}
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a6418]">
-                {sheetEntry.subCategory} · {sheetEntry.regionOrOrigin}
+                {subLabel(sheetEntry.subCategory) === sheetEntry.regionOrOrigin.replace(/^The /, "")
+                  ? sheetEntry.regionOrOrigin
+                  : `${subLabel(sheetEntry.subCategory)} · ${sheetEntry.regionOrOrigin}`}
               </div>
               <div className="mt-0.5 text-[12.5px] font-semibold tabular-nums text-jade">{sheetEntry.threatOrTier}</div>
             </div>
@@ -655,6 +678,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                       aspect="aspect-[3/4]"
                       filter={plate.imageFilter}
                       top
+                      contain={sheetEntry.cutout}
                       onOpen={() => openEntryLightbox(sheetEntry, idx)}
                     />
                   ))}

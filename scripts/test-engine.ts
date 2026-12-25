@@ -2810,9 +2810,10 @@ test("every Wardrobe outfit has all five stances painted, and a look never chang
 });
 
 test("every lingerie portrait in the rotation exists, up to three extras per woman", () => {
-  // Up to three: a misshapen or off-model one is taken out (portrait audit, Dec 2026) until its redraw lands.
+  // Up to three: a misshapen or off-model one is taken out (portrait audits, Dec 2026) until its redraw lands, which
+  // can leave a woman none for a while (Gu Qingcheng and Yao Ling after the likeness audit; LIKENESS_BRIEF.md).
   for (const [id, list] of Object.entries(COMPANION_LINGERIE)) {
-    assert.ok(list!.length >= 1 && list!.length <= 3, `${id} has one to three extra portraits`);
+    assert.ok(list!.length <= 3, `${id} has at most three extra portraits`);
     for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
   }
 });
@@ -5339,6 +5340,44 @@ test("realm halls: every realm maiden has a hall with five places, eight topics,
   assert.equal(REGALIA_RECIPES.length, REALM_HALLS.length * 15);
 });
 
+/**
+ * Paintings taken out for looking like someone else (likeness audit, 25 Dec 2026) and asked of Gemini again
+ * (docs/gemini-content/LIKENESS_BRIEF.md). Until they land, a test of "every night is painted" lets these be missing.
+ * Remove each line as its redraw is placed.
+ */
+const AWAITING_REDRAW = new Set<string>([
+  "src/art/gemini/realmportraits/xuanji_secret.webp",
+  "src/art/gemini/realmportraits/lengshuang_play2.webp",
+  "src/art/gemini/realmportraits/lengshuang_play.webp",
+  "src/art/gemini/realmnights/lengshuang_mirror_front.webp",
+  "src/art/gemini/unwrittennights/xiuyin_front.webp",
+  "src/art/gemini/unwrittennights/xiuyin_back.webp",
+  "src/art/gemini/unwrittennights/waner_front.webp",
+  "src/art/gemini/unwrittennights/waner_back.webp",
+  "src/art/gemini/realmnights/huaqing_mirror_front.webp",
+  "src/art/gemini/realmnights/fengling_mirror_front.webp",
+  "src/art/gemini/realmnights/fengling_mirror_back.webp",
+  "src/art/gemini/realmportraits/fengling_play.webp",
+  "src/art/gemini/realmportraits/fengling_secret.webp",
+  "src/art/gemini/realmnights/fengzhi_mirror_front.webp",
+  "src/art/gemini/realmnights/fengzhi_mirror_back.webp",
+  "src/art/gemini/realmportraits/fengzhi_play.webp",
+  "src/art/gemini/realmportraits/fengzhi_secret.webp",
+  "src/art/gemini/unwrittennights/qingmo_back.webp",
+  "src/art/gemini/realmportraits/chilian_play.webp",
+  "src/art/gemini/realmnights/chilian_mirror_front.webp",
+  "src/art/gemini/realmportraits/yemo_secret.webp",
+  "src/art/gemini/unwrittennights/yingxue_front.webp",
+  "src/art/gemini/unwrittennights/yingxue_back.webp",
+  "src/art/gemini/realmnights/chiyue_couture_front.webp",
+  "src/art/gemini/realmnights/chiyue_couture_back.webp",
+  "src/art/gemini/realmnights/chiyue_robe_front.webp",
+  "src/art/gemini/realmnights/chiyue_robe_back.webp",
+  "src/art/gemini/realmnights/chiyue_silk_front.webp",
+  "src/art/gemini/realmnights/chiyue_silk_back.webp",
+]);
+const painted = (path: string) => existsSync(path) || AWAITING_REDRAW.has(path);
+
 test("realm nights: three per realm maiden, each painted, opening with the bond after the first night", () => {
   for (const h of REALM_HALLS) {
     const nights = realmNights(h.realmId);
@@ -5348,7 +5387,7 @@ test("realm nights: three per realm maiden, each painted, opening with the bond 
       assert.equal(n.pages.length, 4, n.id);
       assert.equal(n.answers.length, 3, n.id);
       assert.ok(n.ask && n.close && n.answers.every((a) => a.label && a.reply), n.id);
-      assert.ok(["front", "back"].some((v) => existsSync(`src/art/gemini/realmnights/${h.companionId}_${n.set}_${v}.webp`)), `${n.id} painted`);
+      assert.ok(["front", "back"].some((v) => painted(`src/art/gemini/realmnights/${h.companionId}_${n.set}_${v}.webp`)), `${n.id} painted`);
     }
   }
   const h = REALM_HALLS.find((x) => x.realmId === "azure_mist_valley")!;
@@ -5795,8 +5834,8 @@ test("the Concord of Thrones: every scene written and painted, opened by bonds a
   }
   for (const [a, b] of CONCORD_COUPLES) for (const id of [`couple_${a}_${b}_1`, `couple_${a}_${b}_2`, `kiss_${a}_${b}`]) assert.ok(ids.includes(id), id);
   for (const id of CONCORD_ORDER) {
-    assert.ok(existsSync(`src/art/gemini/realmportraits/${id}_play.webp`), `${id} at play`);
-    for (const v of ["front", "back"]) assert.ok(existsSync(`src/art/gemini/realmnights/${id}_mirror_${v}.webp`), `${id} mirror ${v}`);
+    assert.ok(painted(`src/art/gemini/realmportraits/${id}_play.webp`), `${id} at play`);
+    for (const v of ["front", "back"]) assert.ok(painted(`src/art/gemini/realmnights/${id}_mirror_${v}.webp`), `${id} mirror ${v}`);
   }
 
   // Bonds: sworn opens the hall and the ties; the pact the baths, trios and courting; the court asks all ten.
@@ -5889,11 +5928,11 @@ test("each woman's Unwritten night is written, painted, and waits for her thread
   const women = base.companions.filter((c) => c.gender === "female" && !c.staysInDomain);
   for (const c of women) {
     const n = UNWRITTEN_NIGHTS[c.id];
-    if (!existsSync(`src/art/gemini/unwrittennights/${c.id}_front.webp`)) continue;
+    if (!painted(`src/art/gemini/unwrittennights/${c.id}_front.webp`)) continue;
     assert.ok(n, `${c.id}: night written`);
     assert.equal(n.pages.length, 4, `${c.id}: four pages`);
     assert.equal(n.answers.length, 3, `${c.id}: three answers`);
-    for (const v of ["front", "back"]) assert.ok(existsSync(`src/art/gemini/unwrittennights/${c.id}_${v}.webp`), `${c.id} ${v}`);
+    for (const v of ["front", "back"]) assert.ok(painted(`src/art/gemini/unwrittennights/${c.id}_${v}.webp`), `${c.id} ${v}`);
   }
   for (const id of Object.keys(UNWRITTEN_NIGHTS)) assert.ok(women.some((c) => c.id === id), `${id}: a woman outside the thrones`);
   const id = Object.keys(UNWRITTEN_NIGHTS)[0];

@@ -41,9 +41,15 @@ export function addToInbox(state: GameState, item: Omit<InboxItem, "id"> & { id?
   return { ...state, inbox };
 }
 
-/** Unread messages (and parcels still to collect), the court's unread word after a breakthrough included. */
+/** Unread messages, the court's unread word after a breakthrough included; every parcel still to collect counts
+ *  once together (they are one Deliveries block in Messages). */
 export function unreadMessages(state: Pick<GameState, "inbox" | "companionWord">): number {
-  return (state.inbox ?? []).filter((m) => !m.read || uncollected(m)).length + (state.companionWord && !state.companionWord.seen ? 1 : 0);
+  const inbox = state.inbox ?? [];
+  return (
+    inbox.filter((m) => !m.read && m.kind !== "parcel").length +
+    (inbox.some(uncollected) ? 1 : 0) +
+    (state.companionWord && !state.companionWord.seen ? 1 : 0)
+  );
 }
 
 const DAY = 24 * 3600 * 1000;

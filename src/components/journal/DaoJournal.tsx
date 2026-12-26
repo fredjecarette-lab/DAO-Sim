@@ -37,6 +37,7 @@ interface DaoJournalProps {
   onMarkMessagesRead: () => void;
   onClearReadMessages: () => void;
   onCollectParcel?: (id: string) => void;
+  onCollectAllParcels?: () => void;
 }
 
 /** The Dao Journal: story, mandates, unlocks and the chronicle (the Bestiary, Collection and Lore are in the Archive Pavilion). */
@@ -63,6 +64,7 @@ const DaoJournalView: React.FC<DaoJournalProps> = ({
   onMarkMessagesRead,
   onClearReadMessages,
   onCollectParcel,
+  onCollectAllParcels,
 }) => {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -121,6 +123,7 @@ const DaoJournalView: React.FC<DaoJournalProps> = ({
           onOpenCompanionPage={onOpenCompanionPage}
           onClearRead={onClearReadMessages}
           onCollectParcel={onCollectParcel}
+          onCollectAllParcels={onCollectAllParcels}
         />
       )}
       {tab === "mandates" && (

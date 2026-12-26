@@ -23,6 +23,7 @@ import { Portrait } from "./shared";
 import { ventureArt, ventureArtStyle } from "./VentureScenes";
 import { fmtStones } from "./PatronagePanel";
 import { skipWhileClosed } from "../../utils/closedSheet";
+import { DeliveriesBlock } from "./Deliveries";
 
 const LABEL: Record<keyof BuffEffects, string> = {
   qiMult: "idle Qi",
@@ -69,12 +70,13 @@ export function returnsPerDay(game: GameState): { deliveries: number; stones: nu
 
 type Row = { v: (typeof VENTURES)[number]; rank: number };
 
-const VenturesLedgerView: React.FC<{ open: boolean; game: GameState; onClose: () => void; onGo: (companionId: string) => void }> = ({
-  open,
-  game,
-  onClose,
-  onGo,
-}) => {
+const VenturesLedgerView: React.FC<{
+  open: boolean;
+  game: GameState;
+  onClose: () => void;
+  onGo: (companionId: string) => void;
+  onCollectAll?: () => void;
+}> = ({ open, game, onClose, onGo, onCollectAll }) => {
   const rows = useMemo<Row[]>(() => {
     if (!open) return [];
     return VENTURES.map((v) => {
@@ -185,10 +187,11 @@ const VenturesLedgerView: React.FC<{ open: boolean; game: GameState; onClose: ()
           )}
           {ret.deliveries > 0 && (
             <p className="mt-2 text-[11.5px] text-ink-3">
-              {ret.deliveries} deliveries a day{ret.stones > 0 ? ` · ${Math.round(ret.stones).toLocaleString()}◆ a day` : ""} · goods in Messages
+              {ret.deliveries} deliveries a day{ret.stones > 0 ? ` · ${Math.round(ret.stones).toLocaleString()}◆ a day` : ""}
             </p>
           )}
         </Panel>
+        {open && onCollectAll && <DeliveriesBlock game={game} onCollectAll={onCollectAll} />}
         <Panel>
           <ScrollHeader title="Every venture" meta={`${PATRONAGE_RULES.costs.map(fmtStones).join(" · ")}◆`} />
           {live.length ? (

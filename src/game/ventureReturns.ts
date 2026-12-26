@@ -250,3 +250,28 @@ export function parcelLine(m: InboxItem): string {
   for (const g of m.gear ?? []) parts.push(`${g.rarity} ${g.name}`);
   return parts.join(" · ");
 }
+
+/** Every parcel still waiting, and their goods summed (owner, Dec 2026: one row per venture made a huge list). */
+export function waitingParcels(state: GameState): { parcels: InboxItem[]; deliveries: number; goods: Amount[]; gear: GearInstance[] } {
+  const parcels = (state.inbox ?? []).filter(uncollected);
+  let goods: Amount[] = [];
+  const gear: GearInstance[] = [];
+  let deliveries = 0;
+  for (const m of parcels) {
+    goods = mergeGoods(goods, m.goods ?? []);
+    gear.push(...(m.gear ?? []));
+    deliveries += m.count ?? 1;
+  }
+  // Stones as they will land (the Grand Chancellor’s share included) come first, then Insight, then the rest by amount.
+  goods = goods.map((g) => (g.kind === "stones" ? { ...g, n: Math.round(g.n * throneVentureMult(state)) } : g));
+  const order = (g: Amount) => (g.kind === "stones" ? 0 : g.kind === "insight" ? 1 : 2);
+  goods.sort((a, b) => order(a) - order(b) || b.n - a.n);
+  return { parcels, deliveries, goods, gear };
+}
+
+/** Collect every waiting parcel at once. */
+export function collectAllParcels(state: GameState): GameState {
+  let next = state;
+  for (const m of (state.inbox ?? []).filter(uncollected)) next = collectParcel(next, m.id);
+  return next;
+}

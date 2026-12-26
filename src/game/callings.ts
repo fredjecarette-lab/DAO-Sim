@@ -16,7 +16,7 @@ import { ZONES } from "../data/martial/zones";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { skillLevel } from "./skillsEngine";
 import { groundMastered } from "./martialEngine";
-import { setWorkmate, WORK_CRAFTS } from "./workTogether";
+import { overseerCraft, setWorkmate, WORK_CRAFTS } from "./workTogether";
 import { featureOpen, type StoryFeature } from "./storyUnlocks";
 import { appendLog } from "./engine";
 import { collectionProgress, pageProgress } from "./collectionLog";
@@ -252,7 +252,8 @@ export function nextCalling(state: GameState, now = Date.now()): PendingCalling 
 
   // Once a day: come and work with me.
   if (cs.workDay !== today) {
-    const n = neglected(state, people);
+    // An overseer stays at their post (each in one place at a time).
+    const n = neglected(state, people.filter((c) => !overseerCraft(state, c.id)));
     if (n) return { kind: "work", companionId: n.who.id, skill: n.skill, text: CALLINGS[n.who.id].invite!, at: now };
   }
 

@@ -13,11 +13,14 @@ import { acupointCostFor, acupointStatus, canOpenAcupoint } from "../../game/cul
 import { Button, Panel, ProgressBar, ScrollHeader, Seal, TimedBar } from "../ui";
 import { ChannelGlyph, ChartChannel, MeridianChart } from "./MeridianChart";
 import { cx } from "../ui/cx";
+import { Toggle } from "../ui/Toggle";
 import { formatQi } from "./format";
 
 interface MeridiansViewProps {
   game: GameState;
   onOpenAcupoint: (id: string) => void;
+  /** "Open in turn": the next ready acupoint starts as each one finishes. */
+  onSetOpenInTurn?: (on: boolean) => void;
 }
 
 function itemName(kind: string, key: string): string {
@@ -27,7 +30,7 @@ function itemName(kind: string, key: string): string {
 }
 
 /** Meridians & extraordinary vessels: the body chart and the selected channel's acupoints. */
-export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoint }) => {
+export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoint, onSetOpenInTurn }) => {
   const c = game.cultivation;
   const [selected, setSelected] = useState<ChannelId | null>(() => {
     const firstOpenable = CHANNELS.find((ch) => [0, 1, 2].some((i) => acupointStatus(game, acupointId(ch.id, i)) === "available"));
@@ -95,6 +98,15 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
             </div>
           ) : (
             <p className="text-[12.5px] leading-snug text-ink-3">{sleek ? "Nothing to open" : "Nothing to open · channels open in order, some need a higher realm"}</p>
+          )}
+          {onSetOpenInTurn && (readyPoints > 1 || c.openInTurn) && (
+            <Toggle
+              className="mt-1 w-full border-t border-[color:var(--hairline)] pt-1"
+              on={Boolean(c.openInTurn)}
+              onChange={onSetOpenInTurn}
+              label="Open in turn"
+              sub={c.openInTurn ? "Each starts as the last opens" : "One after another, Qi and stones permitting"}
+            />
           )}
         </div>
         {(["meridian", "vessel"] as const).map((kind) => (

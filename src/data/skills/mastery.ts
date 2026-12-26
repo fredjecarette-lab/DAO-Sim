@@ -24,7 +24,7 @@ export const MASTERY: Record<string, MasteryCheckpoint[]> = {
   ],
   flyingsword: [
     { level: 15, name: "Thread of Intent", effect: "xp", percent: 6, flavour: "The sword answers a glance instead of a hand-seal." },
-    { level: 35, name: "Swallow's Turn", effect: "speed", percent: 8, flavour: "It banks on the wind without losing a sliver of momentum." },
+    { level: 35, name: "Swallow’s Turn", effect: "speed", percent: 8, flavour: "It banks on the wind without losing a sliver of momentum." },
     { level: 60, name: "Nine-Li Keenness", effect: "combat", percent: 5, flavour: "Distance ceases to be a shelter for anything that flies." },
     { level: 90, name: "Sword-Light Like Rain", effect: "rare_find", percent: 2, flavour: "Clean strikes leave rare pelts and cores unspoiled." },
   ],
@@ -65,7 +65,7 @@ export const MASTERY: Record<string, MasteryCheckpoint[]> = {
   mining: [
     { level: 15, name: "Reading the Seam", effect: "speed", percent: 6, flavour: "You hear where the vein runs before your pick finds it." },
     { level: 35, name: "Clean Cleave", effect: "double", percent: 5, flavour: "One stroke lifts two slabs where a novice shatters the rock." },
-    { level: 60, name: "Mountain's Pulse", effect: "rare_find", percent: 2, flavour: "Deep earth-marrow betrays itself by a faint warmth under your palm." },
+    { level: 60, name: "Mountain’s Pulse", effect: "rare_find", percent: 2, flavour: "Deep earth-marrow betrays itself by a faint warmth under your palm." },
     { level: 90, name: "The Ore Sings", effect: "double", percent: 10, flavour: "Every vein on Cloudpeak opens to your rhythm like an old vault." },
   ],
   logging: [
@@ -78,12 +78,12 @@ export const MASTERY: Record<string, MasteryCheckpoint[]> = {
     { level: 15, name: "Dew Before Sun", effect: "xp", percent: 7, flavour: "You learn which slopes wake first when the morning fog lifts." },
     { level: 35, name: "Gentle Root-Knife", effect: "double", percent: 6, flavour: "Lifted whole with its hair-roots intact, every stalk gives double." },
     { level: 60, name: "Scent on the Mist", effect: "rare_find", percent: 2, flavour: "A ten-thousand-year lingzhi cannot hide its perfume from you." },
-    { level: 90, name: "Mountain Apothecary's Walk", effect: "speed", percent: 14, flavour: "Your basket fills in half a turn of the ridge." },
+    { level: 90, name: "Mountain Apothecary’s Walk", effect: "speed", percent: 14, flavour: "Your basket fills in half a turn of the ridge." },
   ],
   fishing: [
     { level: 15, name: "Still Float", effect: "speed", percent: 6, flavour: "A calm hand draws curious spirit fish to the shadow of the bank." },
     { level: 35, name: "Reading the Ripple", effect: "double", percent: 5, flavour: "Where one carp rises, its twin is never far behind." },
-    { level: 60, name: "Pearl-Diver's Luck", effect: "rare_find", percent: 3, flavour: "Moon pearls and omen-carved shells turn up tangled in your line." },
+    { level: 60, name: "Pearl-Diver’s Luck", effect: "rare_find", percent: 3, flavour: "Moon pearls and omen-carved shells turn up tangled in your line." },
     { level: 90, name: "Dragon-Gate Patience", effect: "double", percent: 10, flavour: "Even the shy creatures of the cloud rivers answer your hook." },
   ],
   hunting: [

@@ -3,7 +3,8 @@ import { flushSync } from "react-dom";
 import { clampGlide } from "../../utils/foldMotion";
 import React from "react";
 import { sceneText } from "../ui/SceneText";
-import { Check, ChevronDown, Heart, HeartCrack, Lock, Swords } from "lucide-react";
+import { faceFor } from "../../data/artRegistry";
+import { Check, Heart, HeartCrack, Lock, Swords } from "lucide-react";
 import { pulseRomanceShift, type RomanceShift } from "../../game/interRomance";
 import { usePref } from "../../game/prefs";
 import { bondScenePace } from "../../game/bondPacing";
@@ -19,7 +20,7 @@ import type {
 import type { TailoredGiftKey } from "../../data/gameData";
 import { COMPANION_GIFT_CATALOG } from "../../data/gameData";
 import { DaoImg } from "../DaoImg";
-import { ItemIcon, cx } from "../ui";
+import { FoldToggle, ItemIcon, cx } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import "../../styles/sleek-companions.css";
 
@@ -95,9 +96,10 @@ export const Portrait: React.FC<{
   className?: string;
   round?: boolean;
 }> = ({ c, src, alt, className, round }) => (
-  // Drawn at 128 px or less everywhere: the 256 px copy (a phone decoded the 896×1200 portrait for every 40 px face).
+  // Drawn at 128 px or less everywhere: the 256 px copy (a phone decoded the 896×1200 portrait for every 40 px face);
+  // a drop-in look or boudoir portrait its smallest copy (faceFor), not the 1200×1600 original.
   <DaoImg
-    src={smallArt(src ?? c.portraitUrl) ?? ""}
+    src={smallArt(faceFor(src ?? c.portraitUrl)) ?? ""}
     alt={alt ?? c.name}
     className={cx("shrink-0 object-cover object-top", round ? "rounded-full" : "rounded-md", className)}
     fallback={
@@ -203,7 +205,7 @@ export const Collapse: React.FC<{
     <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
       <span className="min-w-0 flex-1 line-clamp-2 leading-snug font-heading text-[15px] font-extrabold text-ink">{title}</span>
       {meta != null && <span className="shrink-0 text-[11.5px] font-medium tabular-nums text-ink-3">{meta}</span>}
-      <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+      <FoldToggle />
     </summary>
     <div className="pb-1 pt-1">{children}</div>
   </details>
@@ -302,7 +304,7 @@ export const PulseEventView: React.FC<{
                 {spk && <Portrait c={spk} round className="mt-0.5 h-7 w-7 border border-gold/60" />}
                 <div
                   className={cx(
-                    "max-w-[84%] rounded-lg border px-3 py-1.5 shadow-[0_1px_3px_rgba(20,20,30,0.08)]",
+                    "ui-speech max-w-[84%] rounded-lg border px-3 py-1.5 shadow-[0_1px_3px_rgba(20,20,30,0.08)]",
                     second ? "rounded-tr-sm border-gold/35 bg-[#f6f3eb]" : "rounded-tl-sm border-ink/12 bg-paper-4"
                   )}
                 >
@@ -310,7 +312,7 @@ export const PulseEventView: React.FC<{
                     <span className="truncate">{line.speakerName}</span>
                     {line.emotion && <span className="shrink-0 font-semibold text-[#593b8b]">{line.emotion}</span>}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] italic leading-relaxed text-ink">{line.text}</p>
+                  <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink">{sceneText(line.text, "text-ink-3")}</p>
                 </div>
               </div>
             );
@@ -356,7 +358,7 @@ export const PulseEventView: React.FC<{
           <details className="group mt-1">
             <summary className="pressable inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
               Read the scene
-              <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+              <FoldToggle size="sm" />
             </summary>
             <div>{scene}</div>
           </details>
@@ -439,7 +441,8 @@ export const GiftTile: React.FC<{
           loved ? "text-vermilion" : liked ? "text-jade" : "text-ink-3"
         )}
       >
-        {loved ? "Loved" : liked ? "Liked" : count > 0 ? "Gift" : "None"}
+        {/* Only what tells something; a plain gift leaves the line blank (it kept the tiles even). */}
+        {loved ? "Loved" : liked ? "Liked" : count > 0 ? "\u00a0" : "None"}
       </span>
     </button>
   );

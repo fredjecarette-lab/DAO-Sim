@@ -9,11 +9,14 @@ import { ownedCount, removeItems, skillLevel } from "./skillsEngine";
 import { zoneUnlocked } from "./martialEngine";
 import { grantLanterns } from "./lanterns";
 import { orderBoost } from "./throneBonus";
+import { featureOpen } from "./storyUnlocks";
 
 export const petitionDone = (state: GameState, id: string) => (state.petitionsDone ?? []).includes(id);
 
-/** Petitions you can see now: the open regions', the second of a region after its first. */
+/** Petitions you can see now: the open regions', the second of a region after its first. In a story-led game, none
+ *  before the tale opens the hunting grounds (audit, Dec 2026: a Bamboo Hollows letter asking for Cooking 3 at minute 12). */
 export function openPetitions(state: GameState): PetitionDef[] {
+  if (!featureOpen(state, "hunt")) return [];
   return PETITIONS.filter((p) => {
     if (petitionDone(state, p.id) || !zoneUnlocked(state, p.region)) return false;
     const first = PETITIONS.find((q) => q.region === p.region);

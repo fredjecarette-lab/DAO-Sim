@@ -36,7 +36,7 @@ export function mandateStatus(state: GameState): { ok: boolean; master: Companio
     { label: master ? `${master.name} as Hall Master` : "A Hall Master", met: Boolean(master) },
     { label: "Born for the garden (S)", met: tier === "S" },
     { label: `${GARDEN_MANDATE.minHearts}♥ with her`, met: hearts >= GARDEN_MANDATE.minHearts },
-    { label: `Herb Terrace Lv.${GARDEN_MANDATE.minTerrace}`, met: terrace >= GARDEN_MANDATE.minTerrace },
+    { label: `Garden Lv.${GARDEN_MANDATE.minTerrace}`, met: terrace >= GARDEN_MANDATE.minTerrace },
   ];
   return { ok: needs.every((n) => n.met), master, needs };
 }

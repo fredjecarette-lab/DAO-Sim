@@ -42,6 +42,7 @@ import {
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
 import { Button, FadeSwitch, FoldToggle, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
+import { readyTributes } from "../game/domainTribute";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { ArtThumb, LockedList, SupplyChips, Tag } from "./world/parts";
@@ -135,10 +136,6 @@ interface ExpeditionsViewProps {
   onToggleAutoScrolls?: () => void;
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
   onResolveGroveVictory: () => void;
-  onHuntGroveAgain?: (groveId: string) => void;
-  /** Keep hunting turned on or off (off ends the run and shows its tally: App, GroveRunCard). */
-  onGroveRepeatChange?: (on: boolean) => void;
-  groveRunWins?: number;
   onStartMission: (missionId: string) => void;
   onClaimMission: (missionIndex: number) => void;
   onVisitDomain: (companionId: string) => void;
@@ -148,6 +145,8 @@ interface ExpeditionsViewProps {
   openCourt?: string | null;
   onCourtOpened?: () => void;
   onReapDomainBenefit: (realmId: string) => void;
+  /** Every ready sovereign's gift at once (Sovereigns header, Reap all). */
+  onReapAllDomainBenefits?: () => void;
   gameState: GameState;
   onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
   onBuyMerchantItem: (item: MerchantStockItem) => void;
@@ -214,9 +213,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onToggleAutoScrolls,
   onResolveVictory,
   onResolveGroveVictory,
-  onHuntGroveAgain,
-  onGroveRepeatChange,
-  groveRunWins,
   onStartMission,
   onClaimMission,
   onVisitDomain,
@@ -225,6 +221,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   openCourt,
   onCourtOpened,
   onReapDomainBenefit,
+  onReapAllDomainBenefits,
   gameState,
   onStartTravel,
   onBuyMerchantItem,
@@ -244,7 +241,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     setInternalSubView(view);
     onChangeSubView?.(view);
   };
-  const [now, setNow] = useState(() => Date.now());
+  // The game's own tick is the tab's clock (it moves every second): a second 1 s clock here re-rendered the whole
+  // Hunt and Realms tabs twice a second (perf audit, Dec 2026).
+  const [openedAt] = useState(() => Date.now());
+  const now = Math.max(gameState.lastTickAt ?? 0, openedAt);
   const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
   useEffect(() => {
     if (!openPrepFor) return;
@@ -264,11 +264,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     if (ribbonTapJustHappened()) return;
     return settle(() => scrollPageTop());
   }, [subView]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   // A duel or a campaign replaces the tab's content: start it at the top, where its scene is, instead of wherever the
   // list had been scrolled (playtest: the page jumped about). Leaving it returns to where you were in the list, by the
@@ -341,6 +336,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   };
   const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t) && !realmWon(t));
   const wonRealms = REALM_TARGETS.filter(realmWon).length;
+  // Sovereigns whose gift has come in (game/domainTribute.ts): Reap all takes them at once.
+  const readyGifts = readyTributes(gameState, now).length;
   const prepTarget: RealmTarget | null = prepTargetId
     ? REALM_TARGETS.find((t) => t.id === prepTargetId) ?? null
     : null;
@@ -407,9 +404,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         onToggleAutoScrolls={onToggleAutoScrolls}
         onResolveVictory={onResolveVictory}
         onResolveGroveVictory={onResolveGroveVictory}
-        onHuntGroveAgain={onHuntGroveAgain}
-        onRepeatChange={onGroveRepeatChange}
-        runWins={groveRunWins}
       />
     ) : null;
 
@@ -474,12 +468,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
         {(subView === "raids" || subView === "groves") && (
           <>
-            {showCombat ? (
-              combatPanel
-            ) : subView === "raids" && !campaignDuel && campaign ? (
-              // The campaign party (below the sovereigns while no campaign is under way); the Hunt tab has its own companion.
-              partyBar
-            ) : null}
+            {showCombat && combatPanel}
 
             {subView === "raids" && campaign && campTarget && (
               <>
@@ -522,7 +511,15 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   meta={`${wonRealms}/${REALM_TARGETS.length}`}
                   className="mb-0"
                   right={
-                    shownRealms.length > 1 ? (
+                    shownRealms.length > 1 || readyGifts > 1 ? (
+                      <span className="flex items-center gap-1">
+                      {/* Ten thrones were twenty taps and ten cards a day (owner, Dec 2026): every gift at once, on one card. */}
+                      {readyGifts > 1 && onReapAllDomainBenefits && (
+                        <Button size="sm" variant="gold" onClick={onReapAllDomainBenefits}>
+                          Reap all · {readyGifts}
+                        </Button>
+                      )}
+                      {shownRealms.length > 1 && (
                       <button
                         type="button"
                         aria-label={thronesFolded ? "Show the thrones in full" : "Fold the thrones"}
@@ -532,6 +529,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       >
                         <FoldToggle open={!thronesFolded} />
                       </button>
+                      )}
+                      </span>
                     ) : undefined
                   }
                 />
@@ -563,14 +562,16 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     </div>
                   </Panel>
                 )}
-                {!campaign && partyBar}
+                {/* The party keeps its place below the thrones while a campaign is under way (it jumped to the top, so the page
+                    re-laid itself at every embark and return); the Hunt tab has its own companion. */}
+                {!campaignDuel && partyBar}
                 {lockedRealms.length > 0 && (
                   <LockedList
                     title="Sealed realms"
                     rows={lockedRealms.map((t) => ({
                       id: t.id,
                       name: t.name,
-                      sub: `${t.realmTier} · Rec. Combat Lv ${t.recommendedPower}`,
+                      sub: `${t.realmTier} · Lv\u00a0${t.recommendedPower}`,
                       req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Story · ${campaignCallBeat(t)?.title ?? `Chapter ${t.minChapter}`}`,
                     }))}
                   />

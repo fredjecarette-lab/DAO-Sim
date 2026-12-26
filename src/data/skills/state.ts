@@ -72,6 +72,7 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
       }
     }
   }
+  const overseeing = new Set(Object.values(overseers).map((o) => o?.companionId));
   return {
     mastery: numRecord(r.mastery),
     toolsOwned: strArray(r.toolsOwned),
@@ -101,15 +102,18 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
     outfitFinds: Array.isArray(r.outfitFinds) ? (r.outfitFinds as SkillsState["outfitFinds"])!.slice(0, 10) : [],
     // The highest total level milestone already announced (data/skills/totalLevel.ts).
     ...(typeof r.totalMilestone === "number" ? { totalMilestone: r.totalMilestone } : {}),
-    // Working side by side (game/workTogether.ts): who works beside you and the hours you have shared.
+    // Working side by side (game/workTogether.ts): who works beside you and the hours you have shared. Each in one
+    // place at a time: an older save's overseer who was also beside you stays at the post and leaves your side.
     ...(isObj(r.work)
       ? {
           work: {
-            ...(typeof (r.work as Record<string, unknown>).mate === "string" ? { mate: (r.work as Record<string, unknown>).mate as string } : {}),
+            ...(typeof (r.work as Record<string, unknown>).mate === "string" && !overseeing.has((r.work as Record<string, unknown>).mate as string)
+              ? { mate: (r.work as Record<string, unknown>).mate as string }
+              : {}),
             ...(isObj((r.work as Record<string, unknown>).mates)
               ? {
                   mates: Object.fromEntries(
-                    Object.entries((r.work as Record<string, unknown>).mates as Record<string, unknown>).filter(([, v]) => typeof v === "string")
+                    Object.entries((r.work as Record<string, unknown>).mates as Record<string, unknown>).filter(([, v]) => typeof v === "string" && !overseeing.has(v))
                   ) as Partial<Record<IdleSkillId, string>>,
                 }
               : {}),

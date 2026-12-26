@@ -59,7 +59,7 @@ import { useWindowReady } from "./ui/useWindowReady";
 import { DaoImg } from "./DaoImg";
 import { ArtView } from "./ArtView";
 import { nightPainting, resolveConversationMoodIllustration } from "../data/companionIllustrations";
-import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
+import { Button, FoldToggle, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile, useSceneLayer } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 import "./world/campaign.css";
 import { maidenLook, ThemeCorner } from "./companions/maidenLook";
@@ -183,6 +183,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   // paper, then the scene and then her portrait faded in one after the other).
   const rootRef = useRef<HTMLDivElement | null>(null);
   const ready = useWindowReady(rootRef);
+  // The one scene entrance and exit; the page beneath rests while the talk covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const chatSettledRef = useRef(false);
 
@@ -399,11 +401,11 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeScene();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [closeScene]);
 
   const giftQuota = gameState.companionGiftQuota?.[companion.id];
   const giftsUsedToday =
@@ -526,7 +528,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     <LoreScope skip={[companionLoreId(companion.id)]}>
     <div
       ref={rootRef}
-      className={`fixed inset-0 z-[56] flex justify-center bg-[#120e0a] ${ready ? "anim-window-rise" : "opacity-0"}`}
+      className={`fixed inset-0 z-[56] flex justify-center bg-[#120e0a] ${ready ? sceneClass : "opacity-0"}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="companion-chat-name"
@@ -539,7 +541,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             : {
                 backgroundColor: "var(--paper)",
                 backgroundImage:
-                  "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
+                  "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, var(--paper-2) 0%, var(--paper) 55%, var(--paper-3) 100%)",
               }
         }
       >
@@ -609,7 +611,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         {/* ===== Header, one row: back, name & affection, gift, about, thoughts, the whole picture ===== */}
         <header className="relative z-10 px-3 pb-1" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           <div className="relative flex items-center gap-2">
-            <button type="button" onClick={onClose} aria-label="Close conversation" className={headerBtn}>
+            <button type="button" onClick={closeScene} aria-label="Close conversation" className={headerBtn}>
               <InkIcon name="back" size={22} />
             </button>
 
@@ -953,7 +955,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 {foldedDays.map((d) => (
                   <details key={d.key} className="group rounded-lg border border-[color:var(--hairline)] bg-paper-3/50">
                     <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center gap-2 px-3 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
-                      <ChevronDown className="h-3.5 w-3.5 -rotate-90 transition-transform group-open:rotate-0" aria-hidden="true" />
+                      <FoldToggle size="sm" />
                       <span className="flex-1">{d.label}</span>
                       <span className="tabular-nums">{d.msgs.length} lines</span>
                     </summary>

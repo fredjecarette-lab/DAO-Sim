@@ -92,6 +92,9 @@ const SKILLS: { id: GatheringSkillId; label: string; glyph: string }[] = [
   { id: "hunting", label: "Beast Trapping", glyph: "獵" },
 ];
 
+/** The Vein's gathering skills: Spirit Fishing has one home, the Spirit Kitchen's pond (skillPlaces.ts). */
+const VEIN_SKILLS = GATHERING_SKILLS.filter((id) => id !== "fishing");
+
 export const GatherPanel: React.FC<GatherPanelProps> = ({
   skillXp,
   resources,
@@ -142,9 +145,9 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
     <div className="space-y-4">
       {/* One row per gathering skill; each opens its page right here. */}
       <Panel animate>
-        <ScrollHeader title="Gathering skills" meta={`${GATHERING_SKILLS.length}`} />
+        <ScrollHeader title="Gathering skills" meta={`${VEIN_SKILLS.length}`} />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {GATHERING_SKILLS.map((id) => {
+          {VEIN_SKILLS.map((id) => {
             const prog = getIdleSkillProgress(skillXp[id] ?? 0);
             const activity = game ? currentActivity(game, id) : null;
             const ov = overseerOf(id);
@@ -246,6 +249,7 @@ interface ForgePanelProps {
   unlockedRecipes?: string[];
   commissions?: ActiveBondCommission[];
   onFulfillCommission?: (companionId: string) => void;
+  onDeliverAll?: (companionIds: string[]) => void;
   onUpgradeForgeHouse: () => void;
   onForgeItem: (recipeId: string) => void;
   /** Gathering tools already owned (Tools filter). */
@@ -267,9 +271,13 @@ interface ForgePanelProps {
   onEquipGear?: (slot: EquipPos, uid: string) => void;
 }
 
+/** Pieces forged before this were dismissed with the row's ×: kept for the session, so leaving the Forge and coming
+ *  back (or the next piece of a ×125 order) doesn't bring the row back one piece at a time. */
+let freshDismissedAt = 0;
+
 /**
- * A piece forged in the last minutes that you are not wearing: one slim row to put it on right away
- * (or, without an equip action here, to see it in Character).
+ * The best piece forged in the last minutes that beats what you wear (or fills an empty slot): one slim row to put
+ * it on right away (or, without an equip action here, to see it in Character). Worse pieces never offer an Equip.
  */
 const FreshGearRow: React.FC<{
   gear: GearInstance[];
@@ -277,25 +285,33 @@ const FreshGearRow: React.FC<{
   onEquip?: (slot: EquipPos, uid: string) => void;
   onManageGear: () => void;
 }> = ({ gear, worn, onEquip, onManageGear }) => {
-  const [hidden, setHidden] = useState<string | null>(null);
+  const [dismissedAt, setDismissedAt] = useState(freshDismissedAt);
   const wornUids = new Set(Object.values(worn).filter(Boolean) as string[]);
   const forgeable = new Set(FORGE_RECIPES.filter((r) => !r.dropOnly).map((r) => r.id));
   const now = Date.now();
-  const fresh = gear
-    .filter((g) => now - g.createdAt < 15 * 60_000 && !wornUids.has(g.uid) && forgeable.has(g.recipeId) && g.uid !== hidden)
-    .sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (!fresh) return null;
-  const slot: EquipPos = fresh.slot === "ring" && worn.ring && !worn.ring2 ? "ring2" : fresh.slot;
-  const current = worn[slot] ? gear.find((g) => g.uid === worn[slot]) : undefined;
-  const diff = fresh.stats.power - (current?.stats.power ?? 0);
+  const best = gear
+    .filter((g) => now - g.createdAt < 15 * 60_000 && g.createdAt > dismissedAt && !wornUids.has(g.uid) && forgeable.has(g.recipeId))
+    .map((g) => {
+      const slot: EquipPos = g.slot === "ring" && worn.ring && !worn.ring2 ? "ring2" : g.slot;
+      const current = worn[slot] ? gear.find((x) => x.uid === worn[slot]) : undefined;
+      return { g, slot, current, diff: g.stats.power - (current?.stats.power ?? 0) };
+    })
+    .filter((x) => x.diff > 0)
+    .sort((a, b) => b.diff - a.diff)[0];
+  if (!best) return null;
+  const { g: fresh, slot, current, diff } = best;
+  const dismiss = () => {
+    freshDismissedAt = Date.now();
+    setDismissedAt(freshDismissedAt);
+  };
   return (
     <div className="ui-panel anim-unroll flex items-center gap-3 px-3 py-2">
       <ItemIcon kind="gear" itemKey={fresh.slot} artKey={gearArtKey(fresh)} size={40} rarity={fresh.rarity} info />
       <div className="min-w-0 flex-1">
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Just forged</div>
         <div className="truncate text-[13.5px] font-bold leading-tight text-ink">{fresh.name}</div>
-        <div className={cx("text-[11.5px] font-semibold tabular-nums", diff > 0 ? "text-jade" : "text-ink-3")}>
-          {current ? `${diff >= 0 ? "+" : ""}${diff} Power vs ${current.name}` : `+${fresh.stats.power} Power · ${SLOT_LABEL[fresh.slot]} slot empty`}
+        <div className="truncate text-[11.5px] font-semibold tabular-nums text-jade">
+          {current ? `+${formatNum(diff)} Power vs ${current.name}` : `+${formatNum(fresh.stats.power)} Power · ${SLOT_LABEL[fresh.slot]} slot empty`}
         </div>
       </div>
       {onEquip ? (
@@ -309,9 +325,9 @@ const FreshGearRow: React.FC<{
       )}
       <button
         type="button"
-        onClick={() => setHidden(fresh.uid)}
+        onClick={dismiss}
         aria-label="Dismiss"
-        className="pressable -mr-1.5 grid h-11 w-8 shrink-0 place-items-center text-[16px] text-ink-3"
+        className="pressable -mr-1.5 grid h-11 w-10 shrink-0 place-items-center text-[16px] text-ink-3"
       >
         ×
       </button>
@@ -369,6 +385,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   unlockedRecipes = [],
   commissions = [],
   onFulfillCommission,
+  onDeliverAll,
   onForgeItem,
   onManageGear,
   toolsOwned = [],
@@ -581,7 +598,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
 
       {/* Side matters as two tiles (their lists open in sheets): the page opens on its blueprints. */}
       <HallTiles>
-        <CommissionsTile commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
+        <CommissionsTile commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} onDeliverAll={onDeliverAll} />
         {game && <ArmsLadderTile game={game} onShowLine={showLine} />}
       </HallTiles>
 
@@ -882,6 +899,7 @@ interface ScrollsPanelProps {
   companions: Companion[];
   commissions?: ActiveBondCommission[];
   onFulfillCommission?: (companionId: string) => void;
+  onDeliverAll?: (companionIds: string[]) => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   /** The desk's state ("Desk · idle · 0/3"), in the list's header. */
@@ -906,6 +924,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   companions,
   commissions = [],
   onFulfillCommission,
+  onDeliverAll,
   onScribeScroll,
   onUseUtilityScroll,
   status,
@@ -1051,7 +1070,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
+      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} onDeliverAll={onDeliverAll} />
 
       <Panel>
         <ScrollHeader title="Talismans" meta={status} right={<SkillLink skill="scribing" xp={skillXp.scribing ?? 0} />} />

@@ -672,7 +672,7 @@ ${
         msg: "The caravan master sang Cloudpeak's praises all the way to Jade Harbour (+10 Renown).",
       },
       {
-        tag: "[Fated Villain] Levy a courteous 'mountain fog maintenance toll'",
+        tag: "[Fated Villain] Levy a courteous ‘mountain fog maintenance toll’",
         type: "neutral",
         r: 4,
         d: 4,
@@ -974,7 +974,7 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
         msg: "Her music settled into your dantian like warm rain (+110 Qi, +65 Stones).",
       },
       {
-        tag: "[Leverage] Ask to see her ledger of the elders who bought her 'forbidden' elixirs",
+        tag: "[Leverage] Ask to see her ledger of the elders who bought her ‘forbidden’ elixirs",
         type: "neutral",
         r: 3,
         d: 4,
@@ -1381,7 +1381,7 @@ Your Shadow Intelligence Hall scout lays out the reports in a neat row. “My lo
         msg: "Every accusation collapsed in daylight. The province decided it liked Cloudpeak after all (+10 Renown).",
       },
       {
-        tag: "[Fated Villain] Let each 'accident' land on someone who deserves it",
+        tag: "[Fated Villain] Let each ‘accident’ land on someone who deserves it",
         type: "neutral",
         r: 4,
         d: 5,
@@ -1472,7 +1472,7 @@ It is warm to the touch, and it hums with stories that will now never happen.${
         msg: "Fairy Yun Xi's reply was brief and wary, but warmer than you expected (+Renown).",
       },
       {
-        tag: "[Let the Leeks Grow] Quietly arrange for a treasure to 'fall' in his path",
+        tag: "[Let the Leeks Grow] Quietly arrange for a treasure to ‘fall’ in his path",
         type: "demon",
         r: 1,
         d: 6,
@@ -2325,7 +2325,7 @@ export const REALM_UNLOCK_ROADMAP: {
     realmIndex: 2,
     title: "Qi Condensation II",
     unlocks:
-      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Travelling Comet Events · Small Intestine & Bladder Meridians",
+      "Companion Mentoring (Train/Corrupt) · Small Intestine & Bladder Meridians",
   },
   {
     realmIndex: 3,
@@ -2343,13 +2343,13 @@ export const REALM_UNLOCK_ROADMAP: {
     realmIndex: 5,
     title: "Golden Core",
     unlocks:
-      "Chapter VI · The Frost Crown · Golden Core grade · Frostveil & Ashen Wastes Campaigns · Dragon Scale / Starsteel Mastery · Liver Meridian",
+      "Chapter VI · The Frost Crown · Golden Core grade · Frostveil & Ashen Wastes Campaigns · Liver Meridian",
   },
   {
     realmIndex: 6,
     title: "Nascent Soul",
     unlocks:
-      "Chapter VII · Ash and Iron · Sovereign Title Evolution · Velvet Abyss & Upper Citadel Domains · Thrusting & Girdle Vessels",
+      "Chapter VII · Ash and Iron · Velvet Abyss & Upper Citadel Domains · Thrusting & Girdle Vessels",
   },
   {
     realmIndex: 7,
@@ -2569,7 +2569,9 @@ export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "stor
 
 export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState, playerPower: number, now = Date.now()): StoryObjectiveStatus {
   const conditions = storyConditionStatus(beat, state, playerPower);
-  const focus = conditions.find((c) => !c.met) ?? conditions[0];
+  // A hall still to raise comes first: the rest is done inside it ("Restore the Herb Terrace and harvest 2 herbs" sent
+  // a new player to the empty plots, with the restore on another tab; audit, Dec 2026).
+  const focus = conditions.find((c) => !c.met && c.objectiveType === "building") ?? conditions.find((c) => !c.met) ?? conditions[0];
   const restLeft = storyRestLeft(state, now);
   return { current: focus.current, target: focus.target, met: conditions.every((c) => c.met) && restLeft === 0, focus, conditions, restLeft };
 }
@@ -2652,6 +2654,7 @@ export function pickEligibleDispatch(state: GameState): StoryDispatchEvent | nul
 export interface ActiveBondCommission {
   companionId: string;
   companionName: string;
+  gender?: Companion["gender"];
   portraitUrl: string;
   questTitle: string;
   stepTitle: string;
@@ -2677,7 +2680,7 @@ export interface CommissionNeed {
 
 const HALL_DISPLAY_NAMES: Record<string, string> = {
   spirit_vein: "Spirit Vein Pavilion",
-  herb_terrace: "Mystic Herb Terrace",
+  herb_terrace: "Herb Terrace",
   alchemy_hall: "Nine-Tripod Alchemy Hall",
   scripture_tower: "Scripture & Technique Tower",
   martial_arena: "Celestial Martial Arena",
@@ -2943,6 +2946,7 @@ export function getActiveBondCommissions(
       needs,
       companionId: comp.id,
       companionName: comp.name,
+      gender: comp.gender,
       portraitUrl: comp.portraitUrl,
       questTitle: q.title,
       stepTitle: step.title,

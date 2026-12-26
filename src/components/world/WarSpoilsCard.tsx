@@ -2,6 +2,7 @@
 // the Stones, the war chest and its piece of gear, and the next hunting ground with a way there. A patrol's card
 // shows only when it found an echo of the relic.
 import { gearArtKey } from "../../game/gearArt";
+import { rarityKey } from "../character/gear";
 import React, { useRef } from "react";
 import type { WarSpoils, RelicKind } from "../../game/campaignSpoils";
 import { REALM_TARGETS } from "../../data/gameData";
@@ -59,7 +60,7 @@ export const WarSpoilsCard: React.FC<{
                 <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
                   {target?.enemyName ?? "Fated"}’s relic · {RELIC_LABEL[relic.kind]}
                 </span>
-                <span className="block font-heading text-[14.5px] font-extrabold leading-snug" style={{ color: RARITY_STYLE[relic.gear.rarity].text }}>
+                <span className="rarity-text block font-heading text-[14.5px] font-extrabold leading-snug" data-rarity={rarityKey(relic.gear.rarity)}>
                   {relic.gear.name}
                 </span>
                 <span className="block text-[11.5px] tabular-nums text-ink-3">

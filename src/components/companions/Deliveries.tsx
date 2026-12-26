@@ -2,16 +2,18 @@
 // collection list now”). Every waiting parcel's goods summed into one row of chips with one Collect all; the
 // parcels themselves fold away under it, one compact row each. Used in Messages (DeliveriesBlock) and from the
 // Abode's Waiting row (DeliveriesCard).
+import { FoldToggle } from "../ui/FoldToggle";
+import { rarityKey } from "../character/gear";
 import React from "react";
 import type { GameState } from "../../types/game";
 import { RARITY_STYLE } from "../../data/craftingData";
 import { gearArtKey } from "../../game/gearArt";
 import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
 import { ventureFor } from "../../game/patronage";
 import { goodName, waitingParcels } from "../../game/ventureReturns";
 import { formatNum } from "../../utils/formatNum";
 import { haptic } from "../../utils/haptics";
-import { ChevronDown } from "lucide-react";
 import { Button, ItemIcon, Panel, ScrollHeader, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { SpoilsCard } from "../world/SpoilsCard";
@@ -28,6 +30,8 @@ export function deliveriesMeta(t: Totals): string {
 
 /** The summed goods as chips; with `max`, the rest as one "+N" chip. */
 export const DeliveryChips: React.FC<{ totals: Totals; max?: number }> = ({ totals, max }) => {
+  // "+N" opens the rest in place (audit: the rest of the goods could not be seen at all).
+  const [all, setAll] = React.useState(false);
   const chips: React.ReactNode[] = totals.goods.map((g) => {
     const kind = ICON_KIND[g.kind];
     return (
@@ -54,20 +58,29 @@ export const DeliveryChips: React.FC<{ totals: Totals; max?: number }> = ({ tota
     chips.push(
       <li
         key={gi.uid}
-        className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
-        style={{ borderColor: RARITY_STYLE[gi.rarity].border, color: RARITY_STYLE[gi.rarity].text }}
+        className="rarity-text flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold" data-rarity={rarityKey(gi.rarity)}
+        style={{ borderColor: RARITY_STYLE[gi.rarity].border }}
       >
-        <ItemIcon kind="gear" itemKey={gi.slot} artKey={gearArtKey(gi)} size={22} rarity={gi.rarity} />
+        <ItemIcon kind="gear" itemKey={gi.slot} artKey={gearArtKey(gi)} size={22} rarity={null} />
         <span className="max-w-[150px] truncate">{gi.name}</span>
       </li>
     );
   }
-  const shown = max && chips.length > max + 1 ? chips.slice(0, max) : chips;
+  const shown = max && !all && chips.length > max + 1 ? chips.slice(0, max) : chips;
   return (
     <ul aria-label="Deliveries" className="flex flex-wrap gap-1.5">
       {shown}
       {shown.length < chips.length && (
-        <li className="flex items-center rounded-full bg-paper-4 px-2.5 py-1 text-[12.5px] font-semibold text-ink-3">+{chips.length - shown.length}</li>
+        <li>
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            aria-label={`Show ${chips.length - shown.length} more`}
+            className="pressable flex min-h-[30px] items-center rounded-full bg-paper-4 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2"
+          >
+            +{chips.length - shown.length}
+          </button>
+        </li>
       )}
     </ul>
   );
@@ -86,7 +99,7 @@ const ParcelRows: React.FC<{ game: GameState; totals: Totals; onCollect?: (id: s
               {ventureFor(m.companionId ?? "")?.name ?? "A venture"}
               {(m.count ?? 1) > 1 && <span className="font-normal text-ink-3"> · {m.count}</span>}
             </p>
-            {m.text && <p className="line-clamp-2 text-[12px] italic leading-snug text-ink-3">{personalize(m.text)}</p>}
+            {m.text && <p className="line-clamp-2 text-[12px] italic leading-snug text-ink-3">{sceneText(personalize(m.text), "not-italic text-ink-3")}</p>}
           </div>
           {onCollect && (
             <Button variant="quiet" size="sm" onClick={() => onCollect(m.id)}>
@@ -133,7 +146,7 @@ export const DeliveriesBlock: React.FC<{ game: GameState; onCollectAll: () => vo
             <span className="min-w-0 flex-1">
               Each venture <span className="tabular-nums text-ink-3">({totals.parcels.length})</span>
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            <FoldToggle size="sm" />
           </summary>
           <ParcelRows game={game} totals={totals} onCollect={onCollect} />
         </details>
@@ -177,14 +190,14 @@ export const DeliveriesCard: React.FC<{ game: GameState; open: boolean; onClose:
         </Button>
       }
     >
-      <DeliveryChips totals={totals} />
+      <DeliveryChips totals={totals} max={11} />
       {totals.parcels.length > 1 && (
         <details className="group border-t border-[color:var(--hairline)]">
           <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center gap-2 text-[12.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
             <span className="min-w-0 flex-1">
               Each venture <span className="tabular-nums text-ink-3">({totals.parcels.length})</span>
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            <FoldToggle size="sm" />
           </summary>
           <ParcelRows game={game} totals={totals} />
         </details>

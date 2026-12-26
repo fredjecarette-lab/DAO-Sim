@@ -60,9 +60,11 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
   const bodyRef = useRef<HTMLDivElement>(null);
   const book = useMemo(() => (open ? buildCompanionBook(game, c) : null), [open, game, c]);
   const people = useMemo(() => new Map(game.companions.map((x) => [x.id, x])), [game.companions]);
+  const barRef = useRef<HTMLDivElement>(null);
+  // The part's heading lands just under the pinned part buttons.
   const jump = (i: number) => {
     const el = bodyRef.current?.querySelector(`[data-part="${i}"]`) as HTMLElement | null;
-    if (el && bodyRef.current) bodyRef.current.scrollTop = el.offsetTop - 8;
+    if (el && bodyRef.current) bodyRef.current.scrollTop = el.offsetTop - (barRef.current?.offsetHeight ?? 0) - 8;
   };
   const motif = book?.design?.motif;
   // A realm maiden's book has pages of its own (bookThemes.tsx); the rest wear their ink and ornament on the shared paper.
@@ -81,7 +83,12 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       frame={theme ? <ThemeFrame theme={theme} /> : undefined}
       toolbar={
         book && book.parts.length > 1 ? (
-          <div className="book-ink no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2" style={inkVars(book.design)}>
+          // Pinned at the top of the page as it scrolls (a long book is tens of thousands of pixels; audit, Dec 2026).
+          <div
+            ref={barRef}
+            className="book-ink no-scrollbar sticky top-0 z-10 -mx-4 flex gap-1.5 overflow-x-auto border-b border-[color:var(--book-ink)]/15 bg-paper-2 px-4 py-2"
+            style={inkVars(book.design)}
+          >
             {book.parts.map((p) => (
               <button
                 key={p.index}

@@ -167,7 +167,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Write ‘eternal’ on her wrist", tone: "demon", d: 2, qi: 45, affection: 8, msg: "She studied it with a scholar’s frown, pronounced the hook wrong, and did not wipe it away." },
         { label: "Ask her to fix the hook", tone: "neutral", qi: 40, trust: 6, skillXp: { skill: "scribing", amount: 50 }, msg: "She tried on the pebbles for an hour, failed beautifully, and said the record would show a draw." },
       ],
-      keepsake: { name: "The Child's Brush", desc: "The small, chewed brush Qing Mo wrote ‘eternal’ with ten thousand times at five years old. It has never touched the binding star-dust ink, so nothing it has written was ever forced on the world." },
+      keepsake: { name: "The Child’s Brush", desc: "The small, chewed brush Qing Mo wrote ‘eternal’ with ten thousand times at five years old. It has never touched the binding star-dust ink, so nothing it has written was ever forced on the world." },
     },
   ],
 
@@ -269,7 +269,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "“It rings for you too”", tone: "demon", d: 3, qi: 50, affection: 8, msg: "Her eyes went crimson and delighted: a very bold thing, she said, to tell an old rebel." },
         { label: "Ask what General ate up top", tone: "neutral", qi: 40, trust: 6, stones: 60, msg: "A magistrate’s hat, once, she said, and laughed all the way down the ridge at the memory." },
       ],
-      keepsake: { name: "General's Bell", desc: "A dented copper goat-bell on a cord of braided goat hair, from General, the goat Chi Yue herded before she ever drew in qi. It has come with her through thirty thousand years and a torn sky." },
+      keepsake: { name: "General’s Bell", desc: "A dented copper goat-bell on a cord of braided goat hair, from General, the goat Chi Yue herded before she ever drew in qi. It has come with her through thirty thousand years and a torn sky." },
     },
   ],
 };

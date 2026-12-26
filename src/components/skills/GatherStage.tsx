@@ -72,6 +72,45 @@ const EXTRA_EVERY_MS = 7000;
 const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "34%", foraging: "29%", fishing: "6%", hunting: "8%" };
 /** Where the painted rod's tip sits in each fishing pose (fractions of the picture), so the line hangs from it. */
 const ROD_TIP = { cast: { x: 0.966, y: 0.144 }, reel: { x: 0.858, y: 0.23 } };
+/** The action pose's opacity through one stroke (offset, value), and the float's dip on a bite (offset, px). */
+const SWAP_IN: [number, number][] = [[0, 0], [0.38, 0], [0.44, 1], [0.8, 1], [0.86, 0], [1, 0]];
+const FLOAT_DIP: [number, number][] = [[0, 0], [0.25, 5], [0.55, -1], [1, 0]];
+
+/** A running animation's value now, from its keyframes (linear between them); its last value once it ends. */
+function keyAt(anim: Animation | null, pts: [number, number][]): number {
+  const last = pts[pts.length - 1][1];
+  const dur = Number(anim?.effect?.getTiming().duration);
+  const t = Number(anim?.currentTime);
+  if (!anim || anim.playState !== "running" || !(dur > 0) || !Number.isFinite(t)) return last;
+  const p = Math.min(1, Math.max(0, t / dur));
+  for (let i = 1; i < pts.length; i++) {
+    const [o1, v1] = pts[i];
+    const [o0, v0] = pts[i - 1];
+    if (p <= o1) return o1 === o0 ? v1 : v0 + ((v1 - v0) * (p - o0)) / (o1 - o0);
+  }
+  return last;
+}
+
+/** An endless ease-in-out CSS loop (0 → 1 at half time → 0) by its clock; 0 when it isn't running. */
+function wave(anim: Animation | undefined, periodMs: number): number {
+  const t = Number(anim?.currentTime);
+  if (!anim || !Number.isFinite(t)) return 0;
+  return (1 - Math.cos((2 * Math.PI * (t % periodMs)) / periodMs)) / 2;
+}
+
+/** An element's box inside the scene by layout offsets (transforms left out); measured once, not per frame. */
+function offsetIn(el: HTMLElement, world: HTMLElement): { x: number; y: number; w: number; h: number } {
+  let x = 0;
+  let y = 0;
+  let n: HTMLElement | null = el;
+  while (n && n !== world) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+    n = n.offsetParent as HTMLElement | null;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
 /** The spot's box (the drawings keep their own aspect inside it). */
 const SPOT_BOX: Record<GatheringSkillId, React.CSSProperties> = {
   mining: { right: "8%", bottom: 6, width: 138, height: 98 },
@@ -149,6 +188,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   useEffect(() => setHeap([]), [node.id]);
   // Marks that build up through an action (cracks, the notch) and are undone when it yields.
   const marks = useRef<Animation[]>([]);
+  // The pose swap and the float's dip now playing (the painted rod's line follows them by their clocks).
+  const poseBAnim = useRef<Animation | null>(null);
+  const floatAnim = useRef<Animation | null>(null);
   const picked = useRef(0);
 
   const [poseIdA, poseIdB] = POSES[skill];
@@ -168,35 +210,87 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
 
 
   // Fishing with the painted poses: the line runs from the rod tip in whichever pose shows to the float,
-  // following the figure as it breathes, swaps pose and the float bobs.
+  // following the figure as it breathes, swaps pose and the float bobs. No layout is read per frame (CLAUDE.md):
+  // the boxes are measured once (and on resize), and the motion on top (breathing, the swap, the bob and the dip)
+  // is worked out from the animations' own clocks. The loop sleeps while the scene is off screen or hidden.
   useEffect(() => {
     if (!paintedRod) return;
-    let raf = 0;
+    const world = rig.world;
+    const a = rig.poseA;
+    const line = rig.line;
+    const float = rig.float;
+    if (!world || !a || !line || !float) return;
+    const idle = a.closest<HTMLElement>(".hs-idle");
+    type Box = { x: number; y: number; w: number; h: number };
+    let geo: { pose: Box; idle: Box; float: Box } | null = null;
+    let breath: Animation | undefined;
+    let bob: Animation | undefined;
+    const named = (el: Element | null, name: string) =>
+      el?.getAnimations().find((x) => (x as Animation & { animationName?: string }).animationName === name);
+    const measure = () => {
+      const pose = offsetIn(a, world);
+      geo = { pose, idle: idle ? offsetIn(idle, world) : pose, float: offsetIn(float, world) };
+      breath = named(idle, "hsBreathe");
+      bob = named(float, "gsBob");
+    };
     const draw = () => {
       raf = requestAnimationFrame(draw);
-      const world = rig.world;
-      const a = rig.poseA;
-      if (!world || !a || !rig.line || !rig.float) return;
+      if (!geo) return;
       // A breather or a look at the catch: the rod is out of hand, no line.
       if (performance.now() < holdUntil.current) {
-        rig.line.setAttribute("d", "");
+        line.setAttribute("d", "");
         return;
       }
-      const k = rig.poseB ? Number(getComputedStyle(rig.poseB).opacity) || 0 : 0;
-      const img = boxIn(a, world);
-      const tx = img.x + img.w * (ROD_TIP.cast.x + (ROD_TIP.reel.x - ROD_TIP.cast.x) * k);
-      const ty = img.y + img.h * (ROD_TIP.cast.y + (ROD_TIP.reel.y - ROD_TIP.cast.y) * k);
-      const f = boxIn(rig.float, world);
-      const fx = f.x + f.w / 2;
-      const fy = f.y + f.h * 0.3;
+      const k = keyAt(poseBAnim.current, SWAP_IN);
+      // hsBreathe: scale(1.012, 1.028) at half time, from the figure's feet.
+      const b = wave(breath, 2800);
+      const { pose, idle: id, float: fl } = geo;
+      const ox = id.x + id.w / 2;
+      const oy = id.y + id.h;
+      const px = pose.x + pose.w * (ROD_TIP.cast.x + (ROD_TIP.reel.x - ROD_TIP.cast.x) * k);
+      const py = pose.y + pose.h * (ROD_TIP.cast.y + (ROD_TIP.reel.y - ROD_TIP.cast.y) * k);
+      const tx = ox + (px - ox) * (1 + 0.012 * b);
+      const ty = oy + (py - oy) * (1 + 0.028 * b);
+      // gsBob (1.5 px) and a bite's dip.
+      const fx = fl.x + fl.w / 2;
+      const fy = fl.y + fl.h * 0.3 + 1.5 * wave(bob, 2600) + keyAt(floatAnim.current, FLOAT_DIP);
       // Slack while waiting (it hangs from the tip and lies flat into the float), straight while reeling in.
       const cx = tx + (fx - tx) * (0.3 + 0.2 * k);
       const cy = fy + (ty - fy) * 0.5 * k;
-      rig.line.setAttribute("d", `M${tx.toFixed(1)} ${ty.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)}, ${fx.toFixed(1)} ${fy.toFixed(1)}`);
+      line.setAttribute("d", `M${tx.toFixed(1)} ${ty.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)}, ${fx.toFixed(1)} ${fy.toFixed(1)}`);
     };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, [paintedRod, rig]);
+    let raf = 0;
+    let onScreen = true;
+    const start = () => {
+      if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const io = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(([e]) => {
+          onScreen = e.isIntersecting;
+          if (onScreen) start();
+          else stop();
+        })
+      : null;
+    io?.observe(world);
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    ro?.observe(world);
+    const onVis = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVis);
+    a.addEventListener("load", measure);
+    measure();
+    start();
+    return () => {
+      stop();
+      io?.disconnect();
+      ro?.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      a.removeEventListener("load", measure);
+    };
+  }, [paintedRod, rig, poseA]);
 
   /** One blow (k of n in this action). */
   const stroke = (k: number, n: number) => {
@@ -215,7 +309,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         play(rig.mateA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
       }
       if (!rig.poseB) return;
-      play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
+      poseBAnim.current = play(rig.poseB, SWAP_IN.map(([offset, opacity]) => ({ opacity, offset })), { duration: STROKE_MS });
       play(rig.poseA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS });
     };
     const sp = boxIn(rig.spot, world);
@@ -299,7 +393,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       }, STROKE_MS * 0.5);
     } else if (skill === "fishing") {
       // A bite: the float dips, rings spread, the rod twitches.
-      play(rig.float, [{ transform: "none" }, { transform: "translate3d(0, 5px, 0)", offset: 0.25, easing: "ease-in" }, { transform: "translate3d(0, -1px, 0)", offset: 0.55 }, { transform: "none" }], { duration: 900 });
+      floatAnim.current = play(rig.float, FLOAT_DIP.map(([offset, y]) => ({ transform: `translate3d(0, ${y}px, 0)`, offset })), { duration: 900 });
       if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
       const f = boxIn(rig.float, world);
       ring(rig.fx, f.x + f.w / 2, f.y + f.h);

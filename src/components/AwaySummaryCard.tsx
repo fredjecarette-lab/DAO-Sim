@@ -21,19 +21,42 @@ interface AwaySummaryCardProps {
  * repeated here (the Herb Terrace and the next-step slip say so); missions to collect keep their button.
  */
 export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDismiss, onCollectMissions }) => {
-  const [open, setOpen] = React.useState(false);
+  // App renders every game tick with new callbacks; the card itself redraws only when its summary changes.
+  const latest = React.useRef({ onDismiss, onCollectMissions });
+  latest.current = { onDismiss, onCollectMissions };
+  const dismiss = React.useCallback(() => latest.current.onDismiss(), []);
+  const collect = React.useCallback(() => latest.current.onCollectMissions(), []);
   const sleek = useSleek();
+  return <AwayBody summary={summary} sleek={sleek} onDismiss={dismiss} onCollectMissions={collect} />;
+};
+
+const AwayBody = React.memo(function AwayBody({
+  summary,
+  sleek,
+  onDismiss,
+  onCollectMissions,
+}: {
+  summary: AwaySummary;
+  sleek: boolean;
+  onDismiss: () => void;
+  onCollectMissions: () => void;
+}) {
+  const [open, setOpen] = React.useState(false);
   const chips: { text: string; tone: string }[] = [];
   if (summary.qiGained > 0) chips.push({ text: `+${formatQi(summary.qiGained)} Qi`, tone: "text-jade" });
   if (summary.stonesGained > 0) chips.push({ text: `+${formatNum(summary.stonesGained)} Stones`, tone: "text-gold" });
-  (summary.skillLevels ?? []).forEach((l) => chips.push({ text: l, tone: "text-vermilion" }));
+  // Skills that levelled: one chip each when one or two, else a single count that opens the list (seven
+  // vermilion chips over three rows read as warnings).
+  const levels = summary.skillLevels ?? [];
+  const foldLevels = levels.length > 2;
+  if (!foldLevels) levels.forEach((l) => chips.push({ text: l, tone: "text-jade" }));
 
   const more: string[] = [];
+  if (foldLevels) levels.forEach((l) => more.push(l));
   (summary.cultivation ?? []).forEach((l) => more.push(l));
   summary.finished.forEach((f) => more.push(`Finished: ${f}`));
-  (summary.skillXp ?? []).slice(0, 3).forEach((l) => more.push(l));
-  summary.gains.slice(0, 8).forEach((g) => more.push(g));
-  if (summary.gains.length > 8) more.push(`…and ${summary.gains.length - 8} more`);
+  (summary.skillXp ?? []).forEach((l) => more.push(l));
+  summary.gains.forEach((g) => more.push(g));
   if (summary.combatSummary) more.push(summary.combatSummary);
   if (summary.arrivedAt) more.push(`Arrived at ${summary.arrivedAt}`);
   if (summary.injuryHealed) more.push("Your breakthrough injury has healed");
@@ -69,12 +92,24 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
               {c.text}
             </span>
           ))}
+          {foldLevels && (
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              className="pressable -my-2 inline-flex min-h-[40px] items-center text-[12px] font-semibold tabular-nums text-jade"
+            >
+              <span className={`${sleek ? "rounded-md bg-ink/[0.06] px-1.5" : "rounded-full bg-paper-4 px-2.5"} py-0.5`}>
+                {levels.length} skills levelled
+              </span>
+            </button>
+          )}
           {more.length > 0 && (
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
-              className="pressable rounded-full px-2 py-0.5 text-[12px] font-semibold text-vermilion"
+              className="pressable -my-2 inline-flex min-h-[40px] items-center rounded-full px-2 text-[12px] font-semibold text-vermilion"
             >
               {open ? "Less" : `More (${more.length})`}
             </button>
@@ -88,11 +123,11 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
       )}
       <SmoothCollapse open={open && more.length > 0}>
         <ul className="mt-1.5 space-y-0.5 border-t border-[color:var(--hairline)] pt-1.5 text-[12px] tabular-nums text-ink-2">
-          {more.map((l) => (
-            <li key={l}>· {l}</li>
+          {more.map((l, i) => (
+            <li key={i}>· {l}</li>
           ))}
         </ul>
       </SmoothCollapse>
     </Panel>
   );
-};
+});

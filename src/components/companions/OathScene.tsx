@@ -10,7 +10,7 @@ import type { SceneKeepsake } from "../../data/companionIllustrations";
 import { personalize } from "../../game/playerName";
 import { usePref, withoutStatNumbers } from "../../game/prefs";
 import { emitGearCelebration } from "../skills/craftLoot";
-import { Button, InkIcon, ItemIcon, Seal } from "../ui";
+import { Button, InkIcon, ItemIcon, Seal, useSceneLayer } from "../ui";
 import { WeddingFrame, WeddingProse } from "./WeddingPages";
 
 export interface OathSceneData {
@@ -101,19 +101,21 @@ const SwornCeremony: React.FC<{ scene: OathSceneData; onClose: () => void }> = (
     const t = window.setTimeout(() => emitGearCelebration(k), 2600);
     return () => window.clearTimeout(t);
   }, [s.keepsake]);
+  // The one scene entrance and exit; the page beneath rests while the ceremony covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
   // Escape and Android's back button close it, like the ✕ (back did nothing here).
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeScene();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [closeScene]);
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`${c.name} sworn to you`} className="cq-scene fixed inset-0 z-[60] overflow-y-auto bg-[#120e0b]">
+    <div role="dialog" aria-modal="true" aria-label={`${c.name} sworn to you`} className={`${sceneClass} fixed inset-0 z-[60] overflow-y-auto bg-[#120e0b]`}>
       {art && <img src={art} alt="" decoding="async" className="cq-art fixed inset-0 h-full w-full object-cover" />}
       <div className="fixed inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/25" aria-hidden="true" />
       <button
         type="button"
-        onClick={onClose}
+        onClick={closeScene}
         aria-label="Close"
         className="fixed right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white"
       >

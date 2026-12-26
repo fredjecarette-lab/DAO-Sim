@@ -12,7 +12,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
 import type { OfferKind } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { AmountPicker, Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, StatTile, cx } from "../ui";
+import { AmountPicker, Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, SmoothCollapse, Stagger, StatTile, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { fmtNum } from "./skillUi";
 import { DEFAULT_SURPLUS_KEEP, SURPLUS_KEEP, surplusTotals } from "../../game/surplus";
@@ -126,7 +126,17 @@ export function offerableRows(game: GameState, filter: OfferFilter): OfferRow[] 
   return rows.sort((a, b) => b.value * b.have - a.value * a.have);
 }
 
-export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; actions: LifeSkillActions }> = ({ game, tab, actions }) => {
+/** Offering rows shown before "More" (the stack worth most first; Surplus covers bulk). */
+const OFFER_SHOWN = 10;
+/** Offering this many or more at once asks on the amount wheel first (a mis-tap gave up a rare stack). */
+const OFFER_ALL_ASKS = 10;
+
+export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; actions: LifeSkillActions; onOpenShrine?: () => void }> = ({
+  game,
+  tab,
+  actions,
+  onOpenShrine,
+}) => {
   const lvl = skillLevel(game, "rites");
   const devotion = game.lifeSkills.devotion;
   const slots = blessingSlots(game);
@@ -137,6 +147,8 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   const [keep, setKeep] = useState<string>(String(DEFAULT_SURPLUS_KEEP));
   // The row whose amount is being chosen on the wheel (ui/AmountPicker), kept while the sheet closes.
   const [pickKey, setPickKey] = useState<string | null>(null);
+  const [pickAll, setPickAll] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const lastPick = useRef<(typeof rows)[number] | null>(null);
   const picked = rows.find((r) => `${r.kind}-${r.key}` === pickKey) ?? null;
   if (picked) lastPick.current = picked;
@@ -168,6 +180,16 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
         {header}
         <Panel>
           <ScrollHeader title="Blessings" meta={`${active.length}/${slots} active`} />
+          {devotion < 1 && (
+            <div className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[color:var(--hairline)] bg-paper-4/50 px-3 py-2 text-[12.5px]">
+              <span className="font-semibold text-ink-3">No Devotion</span>
+              {onOpenShrine && (
+                <button type="button" onClick={onOpenShrine} className="pressable min-h-[36px] font-semibold text-gold">
+                  Shrine ›
+                </button>
+              )}
+            </div>
+          )}
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {BLESSINGS.map((b) => {
               const open = lvl >= b.reqLevel && game.realmIndex >= b.reqRealm;
@@ -189,12 +211,12 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
                     )}
                   </div>
                   <Button
-                    variant={on ? "gold" : "jade"}
+                    variant={on ? "gold" : devotion < 1 ? "quiet" : "jade"}
                     size="sm"
                     disabled={!open || (!on && (full || devotion < 1))}
                     onClick={() => actions.toggleBlessing(b.id)}
                   >
-                    {on ? "End" : full ? "Slots full" : open && devotion < 1 ? "No Devotion" : "Invoke"}
+                    {on ? "End" : full ? "Slots full" : "Invoke"}
                   </Button>
                 </li>
               );
@@ -207,6 +229,44 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
       </div>
     );
   }
+
+  const choose = (r: OfferRow, all: boolean) => {
+    setPickAll(all);
+    setPickKey(`${r.kind}-${r.key}`);
+  };
+  // A table row: icon, name and count on one left edge, then three button columns of fixed width, so "1", the
+  // amount wheel and "All" line up down the list (a slot stays where the wheel is not needed). "All" on a big
+  // stack opens the wheel at the whole stack, one confirm (a one-tap "All" gave up ×33.7K by mistake).
+  const offerRow = (r: OfferRow) => (
+    <li key={`${r.kind}-${r.key}`} className="grid grid-cols-[38px_minmax(0,1fr)_40px_40px_48px] items-center gap-x-1.5 py-2 first:pt-0 last:pb-0">
+      <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
+      <div className="min-w-0 pl-1">
+        <div className="truncate text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
+        <div className="truncate text-[11px] tabular-nums text-ink-3">
+          ×{fmtNum(r.have)} · {r.value} each
+        </div>
+      </div>
+      <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
+        1
+      </Button>
+      {r.have > 2 ? (
+        <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => choose(r, false)} aria-label={`Choose how many ${r.name} to offer`}>
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+        </Button>
+      ) : (
+        <span aria-hidden="true" />
+      )}
+      <Button
+        variant="gold"
+        size="sm"
+        className="w-full !px-0"
+        onClick={() => (r.have >= OFFER_ALL_ASKS ? choose(r, true) : actions.offer(r.kind, r.key, r.have))}
+        aria-label={`Offer all ${r.name}`}
+      >
+        All
+      </Button>
+    </li>
+  );
 
   return (
     <div className="space-y-4">
@@ -248,37 +308,21 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
         {rows.length === 0 ? (
           <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing to offer yet</p>
         ) : (
-          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {rows.map((r) => (
-              // A table row: icon, name and count on one left edge, then three button columns of fixed width, so
-              // "1", the amount wheel and "All" line up down the list (a slot stays where the wheel is not needed).
-              <li
-                key={`${r.kind}-${r.key}`}
-                className="grid grid-cols-[38px_minmax(0,1fr)_40px_40px_48px] items-center gap-x-1.5 py-2 first:pt-0 last:pb-0"
-              >
-                <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
-                <div className="min-w-0 pl-1">
-                  <div className="truncate text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
-                  <div className="truncate text-[11px] tabular-nums text-ink-3">
-                    ×{fmtNum(r.have)} · {r.value} each
-                  </div>
-                </div>
-                <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
-                  1
+          <>
+            <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+              {rows.slice(0, OFFER_SHOWN).map(offerRow)}
+            </Stagger>
+            {rows.length > OFFER_SHOWN && (
+              <>
+                <SmoothCollapse open={moreOpen}>
+                  <ul className="mt-2 divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)] pt-2">{rows.slice(OFFER_SHOWN).map(offerRow)}</ul>
+                </SmoothCollapse>
+                <Button variant="quiet" size="sm" block className="mt-2" aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)}>
+                  {moreOpen ? "Fewer" : `More (${fmtNum(rows.length - OFFER_SHOWN)})`}
                 </Button>
-                {r.have > 2 ? (
-                  <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => setPickKey(`${r.kind}-${r.key}`)} aria-label={`Choose how many ${r.name} to offer`}>
-                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                ) : (
-                  <span aria-hidden="true" />
-                )}
-                <Button variant="gold" size="sm" className="w-full !px-0" onClick={() => actions.offer(r.kind, r.key, r.have)} aria-label={`Offer all ${r.name}`}>
-                  All
-                </Button>
-              </li>
-            ))}
-          </Stagger>
+              </>
+            )}
+          </>
         )}
         <AmountPicker
           open={Boolean(picked)}
@@ -287,7 +331,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
           leading={pick ? <ItemIcon kind={pick.icon} itemKey={pick.key} size={40} /> : undefined}
           subtitle={pick ? `×${fmtNum(pick.have)} held · ${pick.value} each` : undefined}
           max={pick?.have ?? 1}
-          initial={Math.max(1, Math.floor((pick?.have ?? 2) / 2))}
+          initial={pickAll ? pick?.have ?? 1 : Math.max(1, Math.floor((pick?.have ?? 2) / 2))}
           summary={(n) => (pick ? `${fmtNum(n * pick.value)} worth` : null)}
           confirmLabel={(n) => `Offer ×${n.toLocaleString("en-GB")}`}
           onConfirm={(n) => pick && actions.offer(pick.kind, pick.key, n)}

@@ -24,7 +24,9 @@ export function fightCampaignStage(
   stageIndex: number,
   choice: CampaignChoiceOutcome,
   combatLv: number,
-  now = Date.now()
+  now = Date.now(),
+  /** Her realm is yours already: the last of the foe's following, not his army (a patrol). */
+  patrol = false
 ): CampaignSkirmish {
   const party = state.companions.filter((c) => c.recruited && state.partyIds.includes(c.id));
   const gap = combatLv - target.recommendedPower;
@@ -34,7 +36,7 @@ export function fightCampaignStage(
   const first = party[0]?.name;
   const second = party[1]?.name;
   const lines = [
-    `${target.enemyName}’s ${foes} close ranks across the way.`,
+    patrol ? `The last of ${target.enemyName.replace(/^The /, "the ")}’s following bar the road.` : `${target.enemyName}’s ${foes} close ranks across the way.`,
     choice.resultText,
     first
       ? `${first} breaks ${line}${second ? ` while ${second} holds the flank` : ""}.`

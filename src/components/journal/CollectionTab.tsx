@@ -11,7 +11,7 @@ import { RARE_FIND } from "../../data/skills/nodes";
 import { whereToFind, type ItemSource } from "../../data/itemSources";
 import { SKILL_PLACE } from "../skills/skillPlaces";
 import { SourceList } from "../shell/SourceList";
-import { ItemIcon, Panel, ProgressBar, ScrollHeader, Sheet, Stagger, cx } from "../ui";
+import { ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 
 interface Entry {
@@ -98,7 +98,7 @@ const Grid: React.FC<{ title: string; entries: Entry[]; found: Set<string>; onOp
               ) : (
                 <span className="grid aspect-square w-full place-items-center rounded-lg border border-dashed border-ink-2/35 font-seal text-[22px] text-ink-3">?</span>
               )}
-              <span className={cx("mt-1 block truncate text-[11px] leading-tight", ok ? "font-medium text-ink-2" : "text-ink-3")}>
+              <span className={cx("mt-1 block line-clamp-2 [overflow-wrap:anywhere] text-[11px] leading-tight", ok ? "font-medium text-ink-2" : "text-ink-3")}>
                 {ok ? e.name : "Unknown"}
               </span>
               </button>
@@ -144,16 +144,9 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
     ...GATHERING_SKILLS.map((s) => ({ title: `${SKILL_DEFS[s].name} finds`, entries: materialsOf(s) })),
     { title: "Spirit dishes", entries: DISHES.map((d) => ({ id: `dish:${d.id}`, kind: "dish" as const, key: d.id, name: d.name })) },
     { title: "Gathering tools", entries: TOOLS.map((t) => ({ id: `tool:${t.id}`, kind: "tool" as const, key: t.id, name: t.name })) },
-    { title: "Spirit pets", entries: SPIRIT_PETS.map((p) => ({ id: `pet:${p.id}`, kind: "pet" as const, key: p.id, name: p.name })) },
   ];
-  const total = sections.reduce((s, x) => s + x.entries.length, 0);
-  const have = sections.reduce((s, x) => s + x.entries.filter((e) => found.has(e.id)).length, 0);
   return (
     <div className="space-y-4">
-      <Panel>
-        <ScrollHeader title="Life Skills collection" meta={`${have}/${total}`} />
-        <ProgressBar tone="gold" value={have / Math.max(1, total)} label="Collection progress" />
-      </Panel>
       {sections.map((s) => (
         <Grid key={s.title} title={s.title} entries={s.entries} found={found} onOpen={setOpenEntry} />
       ))}

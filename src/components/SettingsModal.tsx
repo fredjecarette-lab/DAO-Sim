@@ -1,9 +1,11 @@
 import { Capacitor } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
-import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
+import { Button, FoldToggle, InkIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
+import { Toggle } from "./ui/Toggle";
+import { haptic } from "../utils/haptics";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
@@ -29,30 +31,18 @@ interface SettingsModalProps {
 }
 
 /** An on/off row (sound, choice effects). */
+// A setting's switch: the one ui Toggle, in a bordered row like the other settings.
 const SwitchRow: React.FC<{ on: boolean; onToggle: () => void; title: string; sub: string }> = ({ on, onToggle, title, sub }) => (
-  <button
-    type="button"
-    role="switch"
-    aria-checked={on}
-    onClick={onToggle}
-    className="pressable flex min-h-[44px] w-full items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2 text-left"
-  >
-    <span className="min-w-0 flex-1">
-      <span className="block text-[13px] font-bold text-ink">{title}</span>
-      <span className="block text-[11.5px] leading-snug text-ink-3">{sub}</span>
-    </span>
-    <span aria-hidden="true" className={cx("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-jade" : "bg-ink/25")}>
-      <span
-        className={cx(
-          "absolute top-0.5 h-5 w-5 rounded-full bg-paper-2 shadow transition-transform",
-          on ? "translate-x-[22px]" : "translate-x-0.5"
-        )}
-      />
-    </span>
-  </button>
+  <Toggle
+    on={on}
+    onChange={() => onToggle()}
+    label={title}
+    sub={sub}
+    className="w-full rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2"
+  />
 );
 
-export const SettingsModal: React.FC<SettingsModalProps> = ({
+const SettingsModalView: React.FC<SettingsModalProps> = ({
   isOpen,
   serializedSave,
   onClose,
@@ -69,6 +59,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
   const showChoiceEffects = usePref("showChoiceEffects");
   const loreLinks = usePref("loreLinks");
+  // The same pref as the Menu's Vibration switch.
+  const noVibration = Boolean(usePref("noVibration"));
+  const fileRef = useRef<HTMLInputElement>(null);
   const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
   const [theme, setTheme] = useState<ThemeId>(readTheme);
   const [uiStyle, setUiStyle] = useState<UiStyleId>(readUiStyle);
@@ -273,6 +266,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             />
           )}
           <SwitchRow
+            on={!noVibration}
+            onToggle={() => {
+              setPref("noVibration", !noVibration);
+              // Turned on: one buzz, so you feel it is back.
+              if (noVibration) window.setTimeout(() => haptic.rumble(), 60);
+            }}
+            title={noVibration ? "Vibration off" : "Vibration on"}
+            sub="Taps, gains, strikes, breakthroughs"
+          />
+          <SwitchRow
             on={showChoiceEffects}
             onToggle={() => setPref("showChoiceEffects", !showChoiceEffects)}
             title="Show choice effects"
@@ -343,41 +346,46 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           })()}
         </p>
         <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="gold" size="sm" onClick={handleDownload} icon={<Download className="h-4 w-4" />}>
+          {/* One look for every save button: ghost, sentence case (the file picker opens from a ghost button). */}
+          <Button variant="ghost" size="sm" onClick={handleDownload} icon={<Download className="h-4 w-4" />}>
             {Capacitor.isNativePlatform() ? "Send file" : "Download"}
           </Button>
-          <label className="pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border-[1.5px] border-ink/35 px-3 text-[13px] font-bold text-ink hover:bg-paper-4/70">
-            <Upload className="h-4 w-4" />
+          <Button variant="ghost" size="sm" onClick={() => fileRef.current?.click()} icon={<Upload className="h-4 w-4" />}>
             Load file
-            <input
-              type="file"
-              accept="application/json,.json,text/plain"
-              className="hidden"
-              onChange={(e) => {
-                handleFile(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-            />
-          </label>
+          </Button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json,text/plain"
+            className="hidden"
+            aria-hidden="true"
+            tabIndex={-1}
+            onChange={(e) => {
+              handleFile(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
         </div>
       </section>
 
-      {feedback && (
-        <p
-          role="status"
-          className={cx(
-            "anim-unroll mt-2.5 border-l-[3px] py-1 pl-2.5 text-[12.5px] font-semibold",
-            feedback.type === "ok" ? "border-jade text-jade" : "border-vermilion text-vermilion"
-          )}
-        >
-          {feedback.msg}
-        </p>
-      )}
+      <SmoothCollapse open={Boolean(feedback)}>
+        {feedback && (
+          <p
+            role="status"
+            className={cx(
+              "mt-2.5 border-l-[3px] py-1 pl-2.5 text-[12.5px] font-semibold",
+              feedback.type === "ok" ? "border-jade text-jade" : "border-vermilion text-vermilion"
+            )}
+          >
+            {feedback.msg}
+          </p>
+        )}
+      </SmoothCollapse>
 
       <details className="group mt-3 border-y border-[color:var(--hairline)]">
         <summary className="pressable flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
           Copy or paste save text
-          <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+          <FoldToggle size="sm" />
         </summary>
         <div className="space-y-2.5 pb-3">
           <div>
@@ -414,7 +422,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className="w-full resize-none rounded-md border border-ink/20 bg-paper-4 p-2 text-[11px] text-ink outline-none placeholder:text-ink-3 focus:border-gold"
             />
             <Button
-              variant="jade"
+              variant="ghost"
               size="sm"
               block
               className="mt-1.5"
@@ -422,7 +430,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClick={handleImport}
               icon={<Upload className="h-4 w-4" />}
             >
-              Load Backup
+              Load backup
             </Button>
           </div>
         </div>
@@ -431,8 +439,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       <section className="mt-4">
         <ScrollHeader title="Danger" level={4} />
-        {confirmReset ? (
-          <div className="anim-unroll">
+        <SmoothCollapse open={confirmReset}>
+          <div>
             <p className="mb-2 text-[12.5px] font-semibold text-vermilion">
               This wipes every realm, building and companion. Are you sure?
             </p>
@@ -441,22 +449,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 Cancel
               </Button>
               <Button variant="primary" size="sm" onClick={handleReset} icon={<RotateCcw className="h-4 w-4" />}>
-                Confirm Reset
+                Confirm reset
               </Button>
             </div>
           </div>
-        ) : (
+        </SmoothCollapse>
+        <SmoothCollapse open={!confirmReset}>
           <button
             type="button"
             onClick={handleReset}
             className="pressable inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border-[1.5px] border-vermilion/50 px-3 text-[13px] font-bold text-vermilion hover:bg-vermilion/5"
           >
             <RotateCcw className="h-4 w-4" />
-            Reset Progress
+            Reset progress
           </button>
-        )}
+        </SmoothCollapse>
       </section>
       <p className="mt-4 text-center text-[11.5px] tabular-nums text-ink-3">Fated Dao {APP_VERSION}</p>
     </ParchmentDialog>
   );
 };
+
+/** Closed, it skips the game's ticks (App re-renders every tick; like utils/closedSheet.ts › skipWhileClosed). */
+export const SettingsModal = React.memo(SettingsModalView, (prev, next) => !prev.isOpen && !next.isOpen);

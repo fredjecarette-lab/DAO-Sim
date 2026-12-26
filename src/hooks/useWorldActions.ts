@@ -21,18 +21,11 @@ import type { GameState } from "../types/game";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
-import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../game/domainTribute";
-import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
+import { applyTribute, combineTributes, readyTributes, tributeFor, type DomainTribute } from "../game/domainTribute";
+import { inSeclusion } from "../game/cultivationEngine";
 
-/** One reaped tribute, as its spoils card shows it. */
-export interface DomainTribute {
-  realmId: string;
-  companionId?: string;
-  ruler: string;
-  stones: number;
-  qi: number;
-  items: string[];
-}
+/** One reaped tribute, as its spoils card shows it (game/domainTribute.ts). */
+export type { DomainTribute } from "../game/domainTribute";
 
 export function useWorldActions(
   game: GameState,
@@ -320,58 +313,6 @@ export function useWorldActions(
     }));
   };
 
-  const handleStartGroveCombat = (groveId: string) => {
-    // Phase 8: no battles or expeditions while sealed in seclusion.
-    if (inSeclusion(game)) return;
-    const grove = findDuelTarget(groveId);
-    if (!grove) return;
-    sound.meditate();
-    setGame((prev) => {
-      if (prev.activeCombat) return prev;
-      const rates = calculateEconomyRates(prev);
-      const maxHp = duelMaxHp(prev, rates);
-      return {
-        ...prev,
-        activeCombat: {
-          targetId: groveId,
-          mode: "grove",
-          playerHp: maxHp,
-          playerMaxHp: maxHp,
-          enemyHp: grove.enemyMaxHp,
-          enemyMaxHp: grove.enemyMaxHp,
-          turn: 1,
-          roundStamp: Date.now(),
-          // Duels started from the Hunt tab (groves, guardians) take your hunting companion, if any: one
-          // companion at most there, chosen in one place. Campaigns keep their party.
-          partyIds: (() => {
-            const c = huntCompanion(prev);
-            return c ? [c.id] : [];
-          })(),
-          comboReady: true,
-          autoBattle: true,
-          speed: duelSpeedPref(),
-          autoUseScrolls: true,
-          activeActorId: "protagonist",
-          heroSpirit: 25,
-          palmCd: 0,
-          guardCd: 0,
-          dodgeCd: 0,
-          counterReady: false,
-          enemyTelegraph: false,
-          lastPlayerDodged: false,
-          lastActionKind: "strike",
-          lastSkillText: `${prev.protagonist.name} stalks into ${grove.name} to duel ${grove.enemyName}!`,
-          enemyWeakenPct: 0,
-          battleLog: [
-            `Entered ${grove.name} against ${grove.enemyName}! The duel fights itself.`,
-          ],
-          outcome: "ongoing",
-          postResolved: false,
-        },
-      };
-    });
-  };
-
   /** A venture's trouble settled with steel (game/ventureDuel.ts): the trouble-maker's champion, about your level. */
   const handleStartVentureDuel = (companionId: string): boolean => {
     if (inSeclusion(game) || game.activeCombat) return false;
@@ -593,93 +534,33 @@ export function useWorldActions(
   const [tribute, setTribute] = useState<DomainTribute | null>(null);
   const handleReapDomainBenefit = (realmId: string) => {
     const now = Date.now();
-    const target = REALM_TARGETS.find((t) => t.id === realmId);
-    if (!target) return;
-    const rStatus = game.realmStatus[realmId];
-    if (rStatus !== "allied" && rStatus !== "dominated") return;
-    if ((game.domainBenefitCooldowns[realmId] ?? 0) > now) return;
-
-    const rates = calculateEconomyRates(game);
-    const scale = rates.skillBonuses.domainBonusMult;
-    // A tribute, not a tap (audit, Dec 2026: every 90 s it gave ~24x idle Qi and skipped whole realms).
-    const cooldownMs = domainTributeCooldownMs(rates.skillBonuses.domainCooldownReductionSec);
-    // Stones keep pace with the sect's income (half an hour of it); a little Qi; herbs sized for the long wait.
-    const stonesGift = Math.round(Math.max(target.rewardStones * 3, rates.stonesPerSec * 1800) * scale);
-    const qiGift = qiFromPct(game, DOMAIN_TRIBUTE_QI_PCT * scale);
-    const n = (base: number) => Math.round(base * 5 * scale);
-    const herbs: Partial<Record<CropKey, number>> = {};
-    const pills: Partial<Record<PillKey, number>> = {};
-    const items: string[] = [];
-    let influence = 0;
-    if (realmId === "azure_mist_valley") {
-      herbs.grass = n(4);
-      items.push(`${n(4)}× Spirit Grass`);
-    } else if (realmId === "crimson_lotus_gorge") {
-      herbs.orchid = n(2);
-      pills.lotusIncense = 1;
-      items.push(`${n(2)}× Blood Orchid`, "1× Velvet Incense");
-    } else if (realmId === "jade_merchant_city") {
-      influence = Math.round(30 * scale);
-      items.push(`+${influence} Court Influence`);
-    } else if (realmId === "emerald_bamboo_sanctuary") {
-      herbs.lotus = n(2);
-      pills.breakPill = 1;
-      items.push(`${n(2)}× Jade Lotus`, "1× Breakthrough Elixir");
-    } else if (realmId === "frostveil_domain") {
-      herbs.lotus = n(2);
-      items.push(`${n(2)}× Jade Lotus`);
-    } else if (realmId === "ashen_blade_wastes") {
-      herbs.orchid = n(3);
-      pills.demonPill = 1;
-      items.push(`${n(3)}× Blood Orchid`, "1× Blood-Marrow Pill");
-    } else if (realmId === "velvet_abyss_citadel") {
-      pills.lotusIncense = 1;
-      pills.demonPill = 1;
-      items.push("1× Velvet Incense", "1× Blood-Marrow Pill");
-    } else {
-      pills.tribulationPill = 1;
-      items.push("1× Heaven-Defying Pill");
-    }
-
+    // Worked out on the state you tapped, taken on the latest (game/domainTribute.ts); a second tap takes nothing.
+    const t = tributeFor(game, realmId, now);
+    if (!t) return;
     sound.harvest();
-    queueRewardBurst("stones", stonesGift, 0);
-    queueRewardBurst("qi", qiGift, 110);
-    setTribute({ realmId, companionId: target.linkedCompanionId, ruler: target.rulerName, stones: stonesGift, qi: qiGift, items });
-
-    setGame((prev) => {
-      if ((prev.domainBenefitCooldowns[realmId] ?? 0) > now) return prev;
-      const nextHerbs = { ...prev.herbs };
-      for (const [k, v] of Object.entries(herbs)) nextHerbs[k as CropKey] = (nextHerbs[k as CropKey] ?? 0) + (v ?? 0);
-      const nextPills = { ...prev.pills };
-      for (const [k, v] of Object.entries(pills)) nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) + (v ?? 0);
-      return {
-        ...prev,
-        stones: prev.stones + stonesGift,
-        ...qiGainFields(prev, qiGift),
-        herbs: nextHerbs,
-        pills: nextPills,
-        fame: influence ? { ...prev.fame, influence: prev.fame.influence + influence } : prev.fame,
-        domainBenefitCooldowns: {
-          ...prev.domainBenefitCooldowns,
-          [realmId]: now + cooldownMs,
-        },
-        companions: prev.companions.map((c) => {
-          if (c.id !== target.linkedCompanionId) return c;
-          const next = {
-            ...c,
-            affection: clampStat(c.affection + 3),
-            trust: clampStat(c.trust + 2),
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Visited ${target.rulerName}'s Domain Sanctuary (+${stonesGift} Stones, +${qiGift} Qi, ${items.join(", ")}).`
-        ),
-      };
-    });
+    queueRewardBurst("stones", t.stones, 0);
+    queueRewardBurst("qi", t.qi, 110);
+    setTribute(t);
+    setGame((prev) => applyTribute(prev, t, now));
+  };
+  /** Every ready sovereign's gift at once, on one card (owner, Dec 2026: ten thrones were twenty taps a day). */
+  const handleReapAllDomainBenefits = () => {
+    const now = Date.now();
+    const list: DomainTribute[] = [];
+    let s = game;
+    for (const id of readyTributes(game, now)) {
+      const t = tributeFor(s, id, now);
+      if (!t) continue;
+      list.push(t);
+      s = applyTribute(s, t, now);
+    }
+    const all = combineTributes(list);
+    if (!all) return;
+    sound.harvest();
+    queueRewardBurst("stones", all.stones, 0);
+    queueRewardBurst("qi", all.qi, 110);
+    setTribute(all);
+    setGame((prev) => list.reduce((acc, t) => applyTribute(acc, t, now), prev));
   };
 
   return {
@@ -691,13 +572,13 @@ export function useWorldActions(
     handleStartCampaign,
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
-    handleStartGroveCombat,
     handleStartVentureDuel,
     handleResolveGroveVictory,
     handleToggleCombatSpeed,
     handleStartMission,
     handleClaimMission,
     handleReapDomainBenefit,
+    handleReapAllDomainBenefits,
     tribute,
     closeTribute: () => setTribute(null),
   };

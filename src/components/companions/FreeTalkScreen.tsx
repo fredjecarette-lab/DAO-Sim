@@ -18,7 +18,7 @@ import {
 import { usePref } from "../../game/prefs";
 import { GROUP_MAX, addGroupTalk, buildGroupTalkPrompt, groupKey, requestGroupTalk } from "../../ai/groupTalk";
 import { personalize } from "../../game/playerName";
-import { Button, cx } from "../ui";
+import { Button, cx, useSceneLayer } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { ArtView, type ArtViewImage } from "../ArtView";
 
@@ -60,6 +60,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   // Re-render when the key is added in Settings.
   usePref("geminiKey");
   const ready = freeTalkAvailable();
+  // The one scene entrance and exit; the page beneath rests while Free talk covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose, { active: Boolean(companion) });
   // Escape, and Android's back button (utils/nativeApp.ts sends it as Escape): close what is on top first
   // (the whole-picture view handles its own), then the screen (the stability pass found it ignored back).
   React.useEffect(() => {
@@ -68,11 +70,11 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       if (e.key !== "Escape" || artOnly) return;
       if (picking) setPicking(false);
       else if (confirmAfresh) setConfirmAfresh(false);
-      else onClose();
+      else closeScene();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [companion, artOnly, picking, confirmAfresh, onClose]);
+  }, [companion, artOnly, picking, confirmAfresh, closeScene]);
   const c = companion;
   const members = c
     ? [c, ...guestIds.map((id) => game.companions.find((x) => x.id === id)).filter((x): x is Companion => Boolean(x))]
@@ -196,12 +198,12 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   return createPortal(
     <div
       ref={rootRef}
-      className={cx("fixed inset-0 z-[58] flex flex-col overflow-hidden", shown ? "anim-window-rise" : "opacity-0")}
+      className={cx("fixed inset-0 z-[58] flex flex-col overflow-hidden", shown ? sceneClass : "opacity-0")}
       role="dialog"
       aria-label={`Free talk with ${c.name}`}
       style={{
         backgroundColor: "var(--paper)",
-        backgroundImage: "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
+        backgroundImage: "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, var(--paper-2) 0%, var(--paper) 55%, var(--paper-3) 100%)",
       }}
     >
       {/* The illustration fills the top and fades into the paper, like the story chat; it changes with
@@ -226,7 +228,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
         <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeScene}
             aria-label="Back"
             className={`${HEADER_BTN} shrink-0`}
           >
@@ -339,7 +341,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       <div
         ref={listRef}
         className={cx(
-          "smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6 transition-[margin] duration-300",
+          // The margin changes at once (with the keyboard): animating it re-laid the list every frame.
+          "smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6",
           writing ? "mt-[6dvh]" : "mt-[24dvh]"
         )}
         style={{ WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 42px)", maskImage: "linear-gradient(to bottom, transparent 0, #000 42px)" }}

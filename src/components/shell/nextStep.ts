@@ -13,6 +13,7 @@ import {
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getActiveBondCommissions } from "../../data/storyQuests";
 import { taleRestLabel, taleRestLine } from "../../game/taleRest";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
+import { breakthroughHeld } from "../../game/breakthroughHold";
 import { breakthroughReadiness, BREAKTHROUGH_PLACE, type BreakthroughItem } from "../../data/breakthrough";
 import { CROP_DEFS } from "../../data/skills/farming";
 import type { CropKey } from "../../types/game";
@@ -270,7 +271,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "story" },
     });
   }
-  if (breakStage.stage === "ready") {
+  if (breakStage.stage === "ready" && !breakthroughHeld(game)) {
     out.push({
       id: "breakthrough",
       glyph: "破",
@@ -432,13 +433,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "草",
       tone: "jade",
       title: herbs > 1 ? `${herbs} herb plots ready` : "A herb plot is ready",
-      sub: "Harvest the Spirit Garden",
+      sub: "Harvest the Herb Terrace",
       cta: "Harvest",
       action: { kind: "jump", tab: "sect", sub: "farm" },
     });
   }
-  // Open garden plots with nothing growing (and no mandate tending them).
-  const fallow = game.plots.filter((p, i) => plotOpen(i, game.buildings.herb_terrace ?? 0) && !p.crop).length;
+  // Open garden plots with nothing growing (and no mandate tending them), as many as the seeds in the bag can fill
+  // (audit, Dec 2026: “4 plots lie fallow” with one seed left).
+  const seedsHeld = Object.values(game.seeds ?? {}).reduce((n, v) => n + Math.max(0, v ?? 0), 0);
+  const fallow = Math.min(
+    seedsHeld,
+    game.plots.filter((p, i) => plotOpen(i, game.buildings.herb_terrace ?? 0) && !p.crop).length
+  );
   if (fallow > 0 && !(game.gardenMandate?.seeds?.length ?? 0)) {
     out.push({
       id: "fallow",

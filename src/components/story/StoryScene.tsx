@@ -3,7 +3,6 @@ import { bringToTop, settle } from "../../utils/pageScroll";
 import { LoreLinked, LoreScope } from "../ui/LoreText";
 import type { GameState, JumpTarget } from "../../types/game";
 import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
-import { storyRoute } from "../shell/nextStep";
 import { CHAPTER_ECHOES, CHAPTER_ECHO_CYCLES } from "../../data/companions";
 import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
@@ -60,8 +59,6 @@ export const StoryScene: React.FC<{
   const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
   // A story-led game: what this scene opens, and where its task is done.
   const opened = game.storyLed ? featuresOpenedBy(beat) : [];
-  const route = !progress.met && progress.restLeft === 0 ? storyRoute(progress.focus.objectiveType, progress.focus.targetId) : null;
-  const go = route?.kind === "jump" && onGo && !progress.focus.met ? route : null;
   return (
     <LoreScope>
     <div>
@@ -84,7 +81,6 @@ export const StoryScene: React.FC<{
         </span>
       </div>
       <h3 className="mt-0.5 font-heading text-[21px] leading-tight text-ink">{beat.title}</h3>
-      <p className="mt-0.5 text-[11.5px] font-semibold text-gold">{chapter.realmTheme}</p>
       <SceneCast cast={sceneCompanions(beat, game.companions)} className="mt-3" />
 
       {echo && (
@@ -123,9 +119,12 @@ export const StoryScene: React.FC<{
       <div ref={goalRef} className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
           <span className="min-w-0">{objectiveText(beat, progress, game)}</span>
-          <span className="shrink-0 tabular-nums">
-            {Math.min(progress.current, progress.target)}/{progress.target}
-          </span>
+          {/* With several conditions each line below has its own count; one count here tracked only one of them. */}
+          {extras.length === 0 && (
+            <span className="shrink-0 tabular-nums">
+              {Math.min(progress.current, progress.target)}/{progress.target}
+            </span>
+          )}
         </div>
         <ProgressBar tone="gold" value={progress.current / Math.max(1, progress.target)} label="Story objective" />
         {extras.length > 0 && (
@@ -155,14 +154,8 @@ export const StoryScene: React.FC<{
           ) : (
             <p className="mt-1.5 text-[11.5px] italic text-ink-3">{wait.text}</p>
           ))}
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <p className="min-w-0 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
-          {go && (
-            <button type="button" onClick={() => onGo!(go.tab, go.sub)} className="pressable min-h-[32px] shrink-0 text-[13px] font-bold text-vermilion">
-              Go ›
-            </button>
-          )}
-        </div>
+        {/* Where the task is done: the scroll's footer button (it sat below the fold here). */}
+        <p className="mt-2 min-w-0 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
       </div>
 
       {progress.met && court === "waiting" && onCourt ? (

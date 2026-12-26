@@ -204,7 +204,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                         }}
                       >
                         <DaoImg
-                          src={comp.portraitUrl}
+                          src={smallArt(comp.portraitUrl) ?? comp.portraitUrl}
                           alt=""
                           className="h-6 w-6 rounded-full object-cover object-top shadow-[0_0_0_1.5px_#f8f7f3,0_0_0_2.5px_#15151a,0_2px_4px_rgba(21,21,26,0.35)]"
                         />
@@ -312,7 +312,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           <div className="flex items-start gap-3">
             {encounterSpeaker ? (
               <DaoImg
-                src={encounterSpeaker.portraitUrl}
+                src={smallArt(encounterSpeaker.portraitUrl) ?? encounterSpeaker.portraitUrl}
                 alt={encounterSpeaker.name}
                 className="h-14 w-14 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
               />
@@ -385,7 +385,16 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               onChange={(v) => onSetWalkWith(v || null)}
               options={[
                 { value: "", label: "Alone", sub: "Walking with no one", icon: <Seal glyph="獨" size={32} /> },
-                ...sect.map((c) => ({
+                ...[...sect]
+                  // The one beside you, then your favourite, then by the li you have walked together.
+                  .sort(
+                    (a, b) =>
+                      Number(b.id === mate?.id) - Number(a.id === mate?.id) ||
+                      Number(b.id === game.favoriteCompanionId) - Number(a.id === game.favoriteCompanionId) ||
+                      (together[b.id] ?? 0) - (together[a.id] ?? 0) ||
+                      b.affection - a.affection
+                  )
+                  .map((c) => ({
                   value: c.id,
                   label: c.name,
                   sub: `${c.romanceStage ?? ""}${c.romanceStage ? " · " : ""}${c.gender === "male" ? "Brotherhood" : "Affection"} ${Math.round(c.affection)}${together[c.id] ? ` · ${formatNum(together[c.id])} li together` : ""}`,
@@ -655,7 +664,7 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
         {roads.length > 0 && (
           <section>
             <p className="mb-1.5 flex items-baseline justify-between text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">
-              <span>Roads known</span>
+              <span>Roads mastered</span>
               <span className="normal-case tracking-normal">
                 {bonus.roads}/{ZONES.filter((z) => routeFor(z.id)).length}
                 {bonus.roads ? ` · +${(bonus.roads * ROAD_MASTERY_TUNING.qiPerRoad * 100).toFixed(1)}% Qi · +${Math.round(bonus.roads * ROAD_MASTERY_TUNING.gatherPerRoad * 100)}% gathering` : ""}
@@ -699,7 +708,7 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
         {beasts.length > 0 && (
           <section>
             <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Seen on the road</p>
-            <ul className="grid grid-cols-5 gap-2">
+            <ul className="grid grid-cols-4 gap-2">
               {beasts.map((m) => {
                 const url = artFor("creatures", m.id, true);
                 return (
@@ -707,7 +716,7 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
                     <div className="aspect-square overflow-hidden rounded-md bg-paper-3 shadow-[0_0_0_1px_var(--thread)]">
                       {url ? <img src={url} alt="" decoding="async" className="h-full w-full object-contain" /> : <Seal glyph="獸" size={28} />}
                     </div>
-                    <p className="mt-0.5 truncate text-[10px] text-ink-3">{m.name}</p>
+                    <p className="mt-0.5 line-clamp-2 break-words text-[10.5px] leading-tight text-ink-3">{m.name}</p>
                   </li>
                 );
               })}
@@ -754,7 +763,7 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
 
 /** What they give you at 1,000 li: its picture (roadgifts/<id>) once painted, its name and a line. */
 const RoadGift: React.FC<{ id: string; gift: { name: string; desc: string } }> = ({ id, gift }) => {
-  const url = artFor("roadgifts", id);
+  const url = artFor("roadgifts", id, true);
   return (
     <div className="mt-3 flex items-center gap-3 rounded-md bg-paper-3 p-3 shadow-[0_0_0_1px_var(--thread)]">
       {url ? <img src={url} alt="" decoding="async" className="h-16 w-16 shrink-0 object-contain" /> : <Seal glyph="贈" size={40} tone="gold" />}

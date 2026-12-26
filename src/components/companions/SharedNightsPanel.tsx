@@ -21,22 +21,30 @@ export const SharedNightsPanel: React.FC<{ c: Companion; game: GameState; onRepl
     .filter((r): r is { js: (typeof JOINT_SCENES)[number]; partner: Companion } => Boolean(r.partner && hasMetCompanion(game, r.partner.id)));
   if (rows.length === 0) return null;
   const lived = rows.filter((r) => game.storyFlags.includes(`joint_${r.js.id}`)).length;
+  // Each night's state; the locked nights with one partner show as one row ("With Xiu Yin · 2"), with only the first
+  // thing they wait for (audit, Dec 2026: identical rows, each with up to six lock chips).
+  const shown: { js: (typeof rows)[number]["js"]; partner: Companion; more: number; seen: boolean; ready: boolean; againAt?: number; gap?: string }[] = [];
+  for (const { js, partner } of rows) {
+    const seen = game.storyFlags.includes(`joint_${js.id}`);
+    const { needs, ready, againAt } = jointSceneNeeds(js, game.companions, chapter, game.storyFlags, game.sceneLog ?? {}, now);
+    const locked = !seen && !ready;
+    const twin = locked ? shown.find((x) => x.partner.id === partner.id && !x.seen && !x.ready) : undefined;
+    if (twin) twin.more += 1;
+    else shown.push({ js, partner, more: 0, seen, ready, againAt, gap: needs.find((n) => !n.met)?.label });
+  }
 
   return (
     <Panel>
       <ScrollHeader title="Shared nights" meta={`${lived}/${rows.length}`} />
       <ul className="space-y-2.5">
-        {rows.map(({ js, partner }) => {
-          const seen = game.storyFlags.includes(`joint_${js.id}`);
-          const { needs, ready, againAt } = jointSceneNeeds(js, game.companions, chapter, game.storyFlags, game.sceneLog ?? {}, now);
-          const gaps = needs.filter((n) => !n.met);
+        {shown.map(({ js, partner, more, seen, ready, againAt, gap }) => {
           const days = againAt ? Math.max(1, Math.ceil((againAt - now) / 86_400_000)) : 0;
           return (
             <li key={js.id} className="flex items-start gap-2.5">
               <Seal glyph="夜" tone={seen ? "vermilion" : ready ? "gold" : "muted"} size={26} stamp={seen} />
               <div className="min-w-0 flex-1">
                 <div className={cx("text-[13px] font-bold leading-snug", seen || ready ? "text-ink" : "text-ink-3")}>
-                  {seen || ready ? js.title : `With ${partner.name}`}
+                  {seen || ready ? js.title : `With ${partner.name}${more ? ` · ${more + 1}` : ""}`}
                 </div>
                 {(seen || ready) && (
                   <div className={cx("text-[11.5px] leading-snug", ready && !seen ? "font-semibold text-jade" : "text-ink-3")}>
@@ -45,11 +53,9 @@ export const SharedNightsPanel: React.FC<{ c: Companion; game: GameState; onRepl
                       : `with ${partner.name} · ready, watch the Pulse`}
                   </div>
                 )}
-                {!ready && !againAt && gaps.length > 0 && (
+                {!ready && !againAt && gap && (
                   <div className="mt-1 flex flex-wrap gap-1.5">
-                    {gaps.map((n) => (
-                      <ReqChip key={n.label} label={n.label} met={false} />
-                    ))}
+                    <ReqChip label={gap} met={false} />
                   </div>
                 )}
               </div>

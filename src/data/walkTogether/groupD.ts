@@ -69,7 +69,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Ask what Granny Hou would say", tone: "neutral", qi: 44, affection: 4, trust: 4, skillXp: { skill: "cooking", amount: 50 }, msg: "Granny Hou, she decided honestly, would have spat your tea into the stream, but kindly." },
       ],
       keepsake: {
-        name: "Granny Hou's Cup",
+        name: "Granny Hou’s Cup",
         desc: "A plain brown clay cup, chipped at the lip, from which old Granny Hou drank Xuan Ji's thousandth brew. Xuan Ji kept it for two centuries and let no one, not even her husband, drink from it.",
       },
     },
@@ -106,7 +106,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Ask what she’ll carry now", tone: "neutral", qi: 44, affection: 4, trust: 4, msg: "Nothing came to mind, she said, then admitted, scowling, that the answer was probably you." },
       ],
       keepsake: {
-        name: "Grandmother Qin's Whetstone",
+        name: "Grandmother Qin’s Whetstone",
         desc: "A palm-sized grey whetstone, worn hollow by years of strokes, given to Qin Shuang by her grandmother after the night in the snow cave. Every losing blade she ever carried was sharpened on it.",
       },
     },
@@ -143,7 +143,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Roast the hare for two", tone: "neutral", qi: 44, affection: 4, trust: 4, skillXp: { skill: "cooking", amount: 50 }, msg: "She ate her half on the ridge and never once said thank you, which meant it." },
       ],
       keepsake: {
-        name: "Ying Lu's Bone Whistle",
+        name: "Ying Lu’s Bone Whistle",
         desc: "A small whistle of yellowed caribou bone that Ying Xue's brother carved for her when she was six. She blew it for three years in the tomb and no one came. Now, when you blow it, she will.",
       },
     },
@@ -291,7 +291,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Cut today’s notch yourself", tone: "neutral", qi: 44, affection: 4, trust: 4, stones: 50, msg: "You cut it with her knife, crooked, and she inspected it and declared it worse than her handwriting." },
       ],
       keepsake: {
-        name: "Drummer Pang's Stick",
+        name: "Drummer Pang’s Stick",
         desc: "A worn drumstick of dark wood that old Drummer Pang left Feng Ling. One side is notched for every march she came home from; the other, in fresher cuts, for every walk she has taken with you.",
       },
     },

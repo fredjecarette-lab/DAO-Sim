@@ -27,7 +27,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       title: "The Seed Never Planted",
       text: "A thousand li, Yun Xi says, is farther than she walked in the whole of her first century. She has counted. At the ridge's highest cairn she unties a small silk pouch from inside her sleeve and tips a single lotus seed into your palm, dark and polished by handling. It is from her father's ponds, the last of a pod she picked the autumn he died. She has carried it ever since. “I never planted it. There was nowhere that was mine to plant it in.” She closes your fingers over it, one by one, as carefully as she once cracked shells for a child who could not. “Keep it until you know where the road ends, Sect Master. Then plant it there, and tell me. I should like to be standing beside you when it comes up.”",
       keepsake: {
-        name: "Her Father's Lotus Seed",
+        name: "Her Father’s Lotus Seed",
         desc: "A dark lotus seed from her father's ponds in Azure Mist, polished by a century in her sleeve. She never planted it, having nowhere of her own, and asks you to plant it where the road ends.",
       },
       choices: [
@@ -64,7 +64,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       title: "A Thousand Bars",
       text: "The walking song has a thousand bars now, and Ming Yue says it is finished. Not because the road is, she says, but because a song should end while you still want more of it. She plays it to the last bar at the head of the ridge, the wind carrying it down both slopes, and then she does something you have never seen her do. She unscrews a worn rosewood tuning peg from her pipa and fits a new one in its place. “It's held my lowest string since the boat. That string has been tuned to you since our first week.” She presses the peg into your hand, warm from hers. “Every other peg on this pipa was paid for, darling. This one never was. Keep it, and whenever you want the song, come and find me.”",
       keepsake: {
-        name: "The Low String's Peg",
+        name: "The Low String’s Peg",
         desc: "A worn rosewood tuning peg that held her pipa's lowest string from her days on the pleasure boat. She tuned that string to the note she hears in you, and gave you the peg so the song has a home.",
       },
       choices: [
@@ -175,7 +175,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       title: "The Top Bead",
       text: "On the thousandth li Zhao Linyu stops at the summit, takes out her golden abacus and, with a small knife she has plainly brought for the purpose, prises the top bead off its rod. The frame looks wrong without it: a gap at the head of the highest row. “This was my father's,” she says. “The bead for the largest sum. I've counted with it every day for ten years.” She does not click anything. She sets the bead in your palm, still warm from her hand. “It isn't a payment. I looked up the difference.” Her mouth twists, half a smile. “I'm leaving the gap. When the clerks ask, I'll tell them the largest sum isn't kept on the frame any more.” She closes your hand. “No receipt.”",
       keepsake: {
-        name: "Her Father's Top Bead",
+        name: "Her Father’s Top Bead",
         desc: "The worn gold bead from the highest row of her father's abacus, the one for the largest sum. She counted with it every day for ten years, prised it free to give you, and left the gap on purpose.",
       },
       choices: [
@@ -212,7 +212,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       title: "The Boatman's Promise",
       text: "Liu Qing marks the thousandth li at the rope bridge on the eastern trail, sitting on its anchor stone with the gorge breathing below. She takes a cord of crimson silk from her sleeve and ties it slowly, so you can watch: the fortieth and last knot old Uncle Pei taught her on Madam Rong's boat, the one he called the Boatman's Promise. It holds against any pull, she says, and gives way at once to the right tail. “I have tied this knot for nobody, my dear. Not a patron, not a lover, not a friend.” Three things, meaning one. She lays the cord across your palm and touches a single tail. “This one. Only you know now.” A soft hum. “Shall we say I've told you the last secret I had?”",
       keepsake: {
-        name: "The Boatman's Promise",
+        name: "The Boatman’s Promise",
         desc: "A crimson silk cord tied in old Uncle Pei's last knot, which holds against any pull and gives way at once to the right tail. She has tied it for nobody else, and showed only you which tail.",
       },
       choices: [

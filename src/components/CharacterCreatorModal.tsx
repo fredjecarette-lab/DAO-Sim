@@ -15,6 +15,8 @@ import { isStanceId, wardrobeProgress } from "../data/wardrobe";
 import type { CostumeDef } from "../types/game";
 import { GameState, ProtagonistPoseId } from "../types/game";
 import { DaoImg } from "./DaoImg";
+import { smallArt } from "../utils/smallArt";
+import { canonNameTaken } from "../game/canonNames";
 
 interface CharacterCreatorModalProps {
   isOpen: boolean;
@@ -71,7 +73,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
   const selectedOrigin =
     ORIGINS.find((o) => o.id === originDraft) ?? ORIGINS[0];
 
+  // A name the Script already wrote (its hero, a companion, a realm's ruler) would make the tale talk to itself.
+  const takenBy = canonNameTaken(nameDraft.trim());
   const handleApplyIdentity = () => {
+    if (takenBy) return;
     const cleanName = nameDraft.trim() || "Mo Xuanye";
     onSaveProfile(cleanName, originDraft, traitDraft);
     if (!isOpeningCreation) {
@@ -114,6 +119,8 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
     </li>
   );
 
+  const claimableLook = (c: CostumeDef) => !game.protagonist.unlockedCostumes.includes(c.id) && isCostumeEligible(c.id, game);
+
   return (
     <ParchmentDialog
       open={isOpen}
@@ -129,7 +136,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
             <span className={cx("min-w-0 flex-1 text-[12px] leading-snug", savedNotice ? "font-semibold text-jade" : "text-ink-3")}>
               {savedNotice ? "Identity saved." : "Companions use this name."}
             </span>
-            <Button variant="primary" size="md" className="shrink-0" onClick={handleApplyIdentity}>
+            <Button variant="primary" size="md" className="shrink-0" onClick={handleApplyIdentity} disabled={Boolean(takenBy)}>
               {isOpeningCreation ? "Begin Story" : "Save Identity"}
             </Button>
           </div>
@@ -194,7 +201,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               )}
             >
               <DaoImg
-                src={getProtagonistPortraitUrl(equippedCostume.id, pose.id)}
+                src={smallArt(getProtagonistPortraitUrl(equippedCostume.id, pose.id)) ?? ""}
                 alt=""
                 className="h-12 w-9 rounded-sm object-cover object-top"
               />
@@ -231,8 +238,18 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                 value={nameDraft}
                 onChange={(e) => setNameDraft(e.target.value)}
                 placeholder="Your cultivator name…"
-                className="min-h-[44px] w-full rounded-md border-[1.5px] border-ink/25 bg-paper-4 px-3 text-[15px] text-ink outline-none placeholder:text-ink-3 focus:border-gold"
+                aria-invalid={takenBy ? true : undefined}
+                aria-describedby={takenBy ? "dao-name-taken" : undefined}
+                className={cx(
+                  "min-h-[44px] w-full rounded-md border-[1.5px] bg-paper-4 px-3 text-[15px] text-ink outline-none placeholder:text-ink-3 focus:border-gold",
+                  takenBy ? "border-vermilion" : "border-ink/25"
+                )}
               />
+              {takenBy && (
+                <p id="dao-name-taken" role="alert" className="mt-1 text-[12px] font-semibold leading-snug text-vermilion">
+                  {takenBy} is already in the Script · choose your own
+                </p>
+              )}
             </div>
             <section>
               <ScrollHeader title="Bloodline origin" level={4} className="mb-0" />
@@ -252,7 +269,13 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
             {([
               ["Blessed vestments", "Each carries a blessing · the last one worn stays with any look", COSTUMES.filter((c) => !c.cosmetic)],
               ["Looks", "Earned through the life you live", COSTUMES.filter((c) => c.cosmetic)],
-            ] as [string, string, CostumeDef[]][]).map(([title, note, list]) => (
+            ] as [string, string, CostumeDef[]][])
+              // Ready to claim comes first, its section and its rows (it sat twenty rows down, under the robes you own).
+              .sort(([, , a], [, , b]) => Number(b.some(claimableLook)) - Number(a.some(claimableLook)))
+              .map(([title, note, all]) => {
+              const claimable = claimableLook;
+              const list = [...all.filter(claimable), ...all.filter((c) => !claimable(c))];
+              return (
               <section key={title}>
                 <ScrollHeader title={title} level={4} className="mb-0" />
                 <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">{note}</p>
@@ -265,7 +288,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                     return (
                       <li key={costume.id} className="flex gap-3 py-2.5">
                         <DaoImg
-                          src={getProtagonistPortraitUrl(costume.id, activePose)}
+                          src={smallArt(getProtagonistPortraitUrl(costume.id, activePose)) ?? ""}
                           alt={costume.name}
                           className={cx(
                             "h-[80px] w-[60px] shrink-0 rounded-md object-cover object-top",
@@ -317,7 +340,8 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                   })}
                 </Stagger>
               </section>
-            ))}
+              );
+            })}
           </div>
         )}
       </FadeSwitch>

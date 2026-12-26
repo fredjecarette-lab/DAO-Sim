@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
 import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
-import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
+import { Button, EmptyState, FoldToggle, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, PulseEventView, RomanceLadder, TapClamp } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
 import { PairArcsPanel } from "./PairArcsPanel";
 import { SOCIAL_PACING } from "../../game/socialClock";
+import { arcProgress, arcRestRemaining, stepGaps, visibleArcs } from "../../data/pairArcs";
 
 export interface CourtPair {
   a: Companion;
@@ -36,21 +37,48 @@ const PAIR_TONE: Record<string, string> = {
 /** A romance's place on the ladder (Court bonds names it Secret Crush, Courting or Lovers). */
 const LADDER: Record<string, number> = { "Secret Crush": 0, Courting: 1, Lovers: 2 };
 
-/** Court bonds by kind, in first-seen order; `shared` is the note when every pair of that kind has the same one. */
-const groupPairs = (pairs: CourtPair[]) => {
-  const groups: { status: string; list: CourtPair[]; shared: string | null }[] = [];
+/** The kinds of bond in the order they are shown: romances first, the many quiet sisterhoods last. */
+const KIND_ORDER = ["Lovers", "Courting", "Secret Crush", "Pillow-Sisters", "Harem Rivals", "Court Sisters"];
+
+const pairKey = (a: string, b: string) => [a, b].sort().join("_");
+
+/**
+ * Court bonds by kind; `shared` is the note when every pair of that kind has the same one. A pair whose entwined
+ * fate has a scene ready leads its kind, and that kind leads the list; then the closest pairs.
+ */
+const groupPairs = (pairs: CourtPair[], ready: Set<string>) => {
+  const groups: { status: string; list: CourtPair[]; shared: string | null; ready: number }[] = [];
   for (const pair of pairs) {
     const g = groups.find((x) => x.status === pair.status);
     if (g) g.list.push(pair);
-    else groups.push({ status: pair.status, list: [pair], shared: null });
+    else groups.push({ status: pair.status, list: [pair], shared: null, ready: 0 });
   }
-  for (const g of groups) g.shared = g.list.every((x) => x.note === g.list[0].note) ? g.list[0].note : null;
-  return groups;
+  const isReady = (p: CourtPair) => ready.has(pairKey(p.a.id, p.b.id));
+  for (const g of groups) {
+    g.shared = g.list.every((x) => x.note === g.list[0].note) ? g.list[0].note : null;
+    g.list.sort((x, y) => Number(isReady(y)) - Number(isReady(x)) || y.a.affection + y.b.affection - (x.a.affection + x.b.affection));
+    g.ready = g.list.filter(isReady).length;
+  }
+  const rank = (st: string) => (KIND_ORDER.includes(st) ? KIND_ORDER.indexOf(st) : KIND_ORDER.length);
+  return groups.sort((x, y) => Number(y.ready > 0) - Number(x.ready > 0) || rank(x.status) - rank(y.status));
 };
+
+/** A kind of bond opens by itself when it is short; long ones wait folded behind their header (91 rows unfolded). */
+const OPEN_UP_TO = 4;
 
 /** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
+  // Pairs whose entwined fate has its next scene ready now.
+  const readyPairs = new Set(
+    visibleArcs(gameState)
+      .filter(({ arc, status }) => {
+        if (status === "done") return false;
+        const step = arc.steps[arcProgress(gameState, arc.id).step];
+        return !!step && arcRestRemaining(gameState, arc) === 0 && stepGaps(gameState, arc, step).every((g) => g.met);
+      })
+      .map(({ arc }) => pairKey(arc.a, arc.b))
+  );
   // A scene you just answered stays open in place, showing how it turned out, until you leave the tab
   // (it used to fold away at once, so the outcome had to be dug out of "Earlier scenes").
   const [justAnswered, setJustAnswered] = useState<string[]>([]);
@@ -142,20 +170,23 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         ) : (
           // Grouped by kind of bond, its note said once when every pair shares it (owner, Dec 2026: the same
           // "Court Sisters" line six times over).
-          <div className="space-y-3">
-            {groupPairs(pairs).map(({ status, list, shared }) => (
-              <div key={status}>
-                <div className="flex items-baseline gap-2">
-                  <span className={`text-[12px] font-bold ${PAIR_TONE[status] ?? "text-ink-2"}`}>{status}</span>
+          <div className="divide-y divide-[color:var(--hairline)]">
+            {groupPairs(pairs, readyPairs).map(({ status, list, shared, ready }) => (
+              <details key={status} className="group" open={list.length <= OPEN_UP_TO}>
+                <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                  <span className={`text-[12.5px] font-bold ${PAIR_TONE[status] ?? "text-ink-2"}`}>{status}</span>
                   <span className="text-[11.5px] tabular-nums text-ink-3">{list.length}</span>
-                </div>
+                  {ready > 0 && <span className="text-[11.5px] font-semibold text-vermilion">· {ready} ready</span>}
+                  <span className="flex-1" />
+                  <FoldToggle size="sm" />
+                </summary>
                 {shared &&
                   (sleek ? (
-                    <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{shared}</TapClamp>
+                    <TapClamp lines={1} className="text-[12px] leading-relaxed text-ink-3">{shared}</TapClamp>
                   ) : (
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{shared}</p>
+                    <p className="text-[12px] leading-relaxed text-ink-3">{shared}</p>
                   ))}
-                <ul className="mt-1.5 divide-y divide-[color:var(--hairline)]">
+                <ul className="mt-1 divide-y divide-[color:var(--hairline)] pb-1">
                   {list.map((pair) => (
                     <li key={`${pair.a.id}-${pair.b.id}`} className="flex items-center gap-3 py-2">
                       <PortraitPair a={pair.a} b={pair.b} />
@@ -170,11 +201,14 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                             <p className="text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
                           ))}
                       </div>
+                      {readyPairs.has(pairKey(pair.a.id, pair.b.id)) && (
+                        <span className="shrink-0 text-[11px] font-semibold text-vermilion">Ready</span>
+                      )}
                       {pair.status in LADDER && <RomanceLadder stage={LADDER[pair.status]} />}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
         )}

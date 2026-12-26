@@ -134,11 +134,24 @@ export const MessagesTab: React.FC<{
                   {m.text && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(m.text), "text-ink-3")}</p>}
                   {!m.text && d && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{d.body}</p>}
                   {m.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(m.thought)}</p>}
-                  {d?.cta?.guide && (
-                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => openGuide(d.cta!.guide!)}>
-                      {d.cta.label} ›
-                    </Button>
-                  )}
+                  {(() => {
+                    // A note about something newly open leads to it (the card that once did this no longer pops up).
+                    const cta = d?.cta;
+                    if (!cta) return null;
+                    const companionId = cta.companion?.(game);
+                    const go = companionId
+                      ? onOpenCompanionPage && (() => onOpenCompanionPage(companionId))
+                      : cta.guide
+                        ? () => openGuide(cta.guide!)
+                        : cta.tab && nav && (nav.canGo?.(cta.tab, cta.sub) ?? true)
+                          ? () => nav.jump(cta.tab!, cta.sub)
+                          : null;
+                    return go ? (
+                      <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={go}>
+                        {cta.label} ›
+                      </Button>
+                    ) : null;
+                  })()}
                   {m.petitionId && nav && (nav.canGo?.("sect", "throne") ?? true) && (
                     <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => nav.jump("sect", "throne")}>
                       To the hall ›

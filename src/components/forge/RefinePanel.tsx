@@ -5,11 +5,12 @@
 // painting, 16:9) and `refine/<art>` icons (REFINE_BRIEF.md); until painted, a drawn forge glow and seals.
 
 import { gearArtKey } from "../../game/gearArt";
+import { rarityKey } from "../character/gear";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./refine.css";
 import type { EquipSlot, GameState, GearAffixStat, GearInstance, GearRarity, ResourceKey } from "../../types/game";
 import type { GearCareActions } from "../../hooks/useSectActions";
-import { RARITY_STYLE, RESOURCES, getEffectiveGearStats } from "../../data/craftingData";
+import { RESOURCES, getEffectiveGearStats } from "../../data/craftingData";
 import { artFor } from "../../data/artRegistry";
 import { canAfford, canReroll, nextRarity, reforgeCost, type ReforgeCost } from "../../game/reforge";
 import {
@@ -168,6 +169,9 @@ const Tile: React.FC<{ g: GearInstance; on?: boolean; worn?: boolean; fuse?: boo
   </button>
 );
 
+/** Tiles shown on a rack before "Show all" (four rows of five). */
+const RACK_SHOWN = 20;
+
 export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> = ({ game, care }) => {
   const forgeLv = forgeLevelOf(game);
   const worn = useMemo(() => wornByMap(game), [game]);
@@ -184,6 +188,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
   const [partners, setPartners] = useState<string[]>([]);
   const [passFrom, setPassFrom] = useState<string | null>(null);
   const [rack, setRack] = useState<Rack>("all");
+  const [rackAll, setRackAll] = useState(false);
   const [upTo, setUpTo] = useState<GearRarity>(() => [...SMELT_GRADES].find((r) => spareGear(game, r).length > 0) ?? "Common");
   const [strike, setStrike] = useState<{ n: number; text: string; color?: string } | null>(null);
   const anvilRef = useRef<HTMLDivElement>(null);
@@ -269,6 +274,11 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
     });
     return list.sort((a, b) => RANK.indexOf(b.rarity) - RANK.indexOf(a.rarity) || power(b) - power(a));
   }, [game.inventoryGear, rack, worn]);
+  const rackTile = (x: GearInstance) => (
+    <li key={x.uid} className="min-w-0">
+      <Tile g={x} on={x.uid === selUid} worn={worn.has(x.uid)} fuse={fusable.has(x.uid)} onClick={() => choose(x.uid)} />
+    </li>
+  );
   const spares = useMemo(() => Object.fromEntries(SMELT_GRADES.map((r) => [r, spareGear(game, r)])) as Record<GearRarity, GearInstance[]>, [game]);
   const spareList = spares[upTo] ?? [];
   const spareYield = totalYield(spareList, forgeLv);
@@ -422,13 +432,22 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         {racked.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">Nothing on this rack</p>
         ) : (
-          <ul className="grid grid-cols-5 gap-x-2 gap-y-2.5">
-            {racked.map((x) => (
-              <li key={x.uid} className="min-w-0">
-                <Tile g={x} on={x.uid === selUid} worn={worn.has(x.uid)} fuse={fusable.has(x.uid)} onClick={() => choose(x.uid)} />
-              </li>
-            ))}
-          </ul>
+          <>
+            {/* Four rows, the rest folded (a long game's 343 pieces made the rack ~5,700 px, Clear the racks below it). */}
+            <ul className="grid grid-cols-5 gap-x-2 gap-y-2.5">
+              {racked.slice(0, RACK_SHOWN).map(rackTile)}
+            </ul>
+            {racked.length > RACK_SHOWN && (
+              <>
+                <SmoothCollapse open={rackAll}>
+                  <ul className="mt-2.5 grid grid-cols-5 gap-x-2 gap-y-2.5">{racked.slice(RACK_SHOWN).map(rackTile)}</ul>
+                </SmoothCollapse>
+                <Button variant="quiet" size="sm" block className="mt-2" aria-expanded={rackAll} onClick={() => setRackAll((o) => !o)}>
+                  {rackAll ? "Show fewer" : `Show all (${formatNum(racked.length)})`}
+                </Button>
+              </>
+            )}
+          </>
         )}
         {fusable.size > 0 && (
           <p className="mt-2 text-[11px] text-ink-3">
@@ -602,7 +621,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         const cost = reforgeCost(g, "upgrade");
         return (
           <div className="space-y-2">
-            {line("Grade", <><span style={{ color: RARITY_STYLE[g.rarity]?.text }}>{g.rarity}</span> → <span style={{ color: RARITY_STYLE[to]?.text }}>{to}</span></>)}
+            {line("Grade", <><span className="rarity-text" data-rarity={rarityKey(g.rarity)}>{g.rarity}</span> → <span className="rarity-text" data-rarity={rarityKey(to)}>{to}</span></>)}
             {to === "Immortal" && <p className="text-[11.5px] text-ink-3">Immortal · a named masterwork</p>}
             {costChips(game, cost)}
             <Button
@@ -631,7 +650,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         return (
           <div className="space-y-2">
             <p className="text-[12.5px] text-ink-2">
-              Three alike → one <span className="font-semibold" style={{ color: RARITY_STYLE[to]?.text }}>{to}</span> · highest temper carries
+              Three alike → one <span className="rarity-text font-semibold" data-rarity={rarityKey(to)}>{to}</span> · highest temper carries
             </p>
             {pieces.length === 0 ? (
               <p className="text-[12.5px] text-ink-3">No other {g.baseName ?? g.name} of {g.rarity} grade yet</p>
@@ -651,7 +670,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                 ))}
               </ul>
             )}
-            {made && line("Makes", <span style={{ color: RARITY_STYLE[to]?.text }}>{made.name}{made.temperLevel ? ` +${made.temperLevel}` : ""} · {formatNum(power(made))} Power</span>)}
+            {made && line("Makes", <span className="rarity-text" data-rarity={rarityKey(to)}>{made.name}{made.temperLevel ? ` +${made.temperLevel}` : ""} · {formatNum(power(made))} Power</span>)}
             <Button
               variant="gold"
               block

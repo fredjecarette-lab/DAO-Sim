@@ -151,6 +151,9 @@ export function RibbonTabs<T extends string>({
     row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [value]);
 
+  // A row of one is no choice: it stays hidden until a second tab opens ("Abode" alone on Cultivate, "Dao Tree"
+  // alone on Character in a story-led game's first minutes).
+  if (tabs.length <= 1) return null;
   return (
     <div
       ref={rowRef}

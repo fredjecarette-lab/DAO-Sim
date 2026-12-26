@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { BUILDINGS, pavilionGatheringSeats, pavilionGatheringWarmth, pavilionGiftBonus } from "../data/gameData";
-import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade } from "../data/garden";
+import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade, plotOpen } from "../data/garden";
 import {
   BUILDING_ACTIVITY,
   BUILDING_FOR,
@@ -34,10 +34,11 @@ import { JobProgressCard, buildHurry } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
-import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
+import { BackLink, Button, ChoicePicker, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
 import { smallArt } from "../utils/smallArt";
+import { Portrait } from "./companions/shared";
 import { Lock } from "lucide-react";
 import { skipWhileClosed } from "../utils/closedSheet";
 
@@ -405,12 +406,20 @@ export const SoilUpgradesSection: React.FC<{
   onUpgradeSoil: (index: number) => void;
 }> = ({ game, onUpgradeSoil }) => {
   const terrace = game.buildings.herb_terrace ?? 0;
+  // One line while no soil can be worked yet, then only the plots that are open (it listed nine identical locked rows,
+  // plots not yet cleared among them; audit, Dec 2026).
+  const firstReq = getSoilUpgrade(0)?.reqTerrace ?? 0;
+  const shut = terrace < firstReq;
   return (
     <Panel>
       <ScrollHeader title="Plot soil" meta={`max ${MAX_SOIL_LEVEL}`} />
       <p className="mb-1 text-[12px] leading-snug text-ink-3">Richer soil, better crops on that plot</p>
+      {shut ? (
+        <LockNote>Herb Terrace Lv.{firstReq}</LockNote>
+      ) : (
       <ul className="divide-y divide-[color:var(--hairline)]">
         {game.plots.map((plot, i) => {
+          if (!plotOpen(i, terrace)) return null;
           const lvl = plot.level ?? 0;
           const up = getSoilUpgrade(lvl);
           const locked = up ? terrace < up.reqTerrace : false;
@@ -437,7 +446,7 @@ export const SoilUpgradesSection: React.FC<{
                 {!up ? (
                   <span className="shrink-0 text-[12px] font-semibold text-jade">Max</span>
                 ) : locked ? (
-                  <LockNote>Garden Lv.{up.reqTerrace}</LockNote>
+                  <LockNote>Herb Terrace Lv.{up.reqTerrace}</LockNote>
                 ) : (
                   <Button variant={ok ? "gold" : "ghost"} size="sm" disabled={!ok} onClick={() => onUpgradeSoil(i)}>
                     {up.label}
@@ -449,6 +458,7 @@ export const SoilUpgradesSection: React.FC<{
           );
         })}
       </ul>
+      )}
     </Panel>
   );
 };
@@ -632,36 +642,21 @@ export const TrainingGroundsPanel: React.FC<{
         {roster.length === 0 ? (
           <p className="text-[12px] text-ink-3">No companions yet · recruit at the Mountain Gate</p>
         ) : (
-          // A portrait grid, four to a row, so every trainee is in view (a sideways strip showed two and a half).
-          <div role="radiogroup" aria-label="Companion to train" className="grid grid-cols-4 gap-2">
-            {roster.map((c) => {
-              const active = picked?.id === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={`${c.name}, Lv.${c.level}`}
-                  onClick={() => setPickedId(c.id)}
-                  className={cx(
-                    "pressable flex min-w-0 flex-col items-stretch gap-1 rounded-lg border p-1 pb-1.5 text-center transition-colors",
-                    active ? "border-gold bg-paper-4 shadow-[0_0_0_1px_var(--gold)]" : "border-ink-2/20 bg-paper-4/50"
-                  )}
-                >
-                  <DaoImg
-                    src={smallArt(c.portraitUrl) ?? c.portraitUrl}
-                    alt=""
-                    className="aspect-square w-full rounded-md border border-ink-2/25 object-cover object-top"
-                  />
-                  <span className={cx("block truncate text-[11.5px] font-semibold leading-tight", active ? "text-gold" : "text-ink")}>
-                    {c.name}
-                  </span>
-                  <span className="block text-[11px] leading-tight tabular-nums text-ink-3">Lv.{c.level}</span>
-                </button>
-              );
-            })}
-          </div>
+          // One chip that unrolls the roster (like the Garden Keeper's), so the Drills sit right below it (a 4-wide
+          // grid of every companion pushed the Train buttons 1,500 px down). Highest level first.
+          <ChoicePicker
+            label="Trainee"
+            value={picked?.id ?? ""}
+            onChange={(id) => setPickedId(id)}
+            options={[...roster]
+              .sort((a, b) => b.level - a.level)
+              .map((c) => ({
+                value: c.id,
+                label: c.name,
+                sub: `Lv.${c.level}`,
+                icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+              }))}
+          />
         )}
       </Panel>
 
@@ -790,7 +785,9 @@ export const BuildingHeader: React.FC<{
   children?: React.ReactNode;
   /** Drawn over the art (a spirit pet sitting on the banner). */
   overlay?: React.ReactNode;
-}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, compact, children, overlay }) => {
+  /** What the hall is for, when it depends on what is open (else BUILDING_FOR). */
+  forLine?: string;
+}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, compact, children, overlay, forLine }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
@@ -800,7 +797,8 @@ export const BuildingHeader: React.FC<{
     {/* Back sits above the art like every page's back link (skills, places), not as a pill on the painting. */}
     <BackLink label="Sect" onClick={onBack} aria-label="Back to Sect map" />
     <Panel padding="none" animate>
-      <div className={cx("relative w-full bg-lacquer transition-[height] duration-300", compact ? "h-[76px]" : "h-[112px]")}>
+      {/* The height switches at once when work starts (an animated height re-laid the page below every frame). */}
+      <div className={cx("relative w-full bg-lacquer", compact ? "h-[76px]" : "h-[112px]")}>
         {imageSrc ? (
           <DaoImg
             src={imageSrc}
@@ -832,7 +830,7 @@ export const BuildingHeader: React.FC<{
               {usable ? `Lv.${level}` : "Ruins"}
             </span>
           </div>
-          <p className="truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_FOR[buildingId] ?? BUILDING_ACTIVITY[buildingId]}</p>
+          <p className="truncate text-[12px] leading-snug text-[#eadcc0]/90">{forLine ?? BUILDING_FOR[buildingId] ?? BUILDING_ACTIVITY[buildingId]}</p>
         </div>
       </div>
       {children}

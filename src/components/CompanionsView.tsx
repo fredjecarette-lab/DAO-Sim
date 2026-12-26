@@ -234,10 +234,15 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const livingEvents: SectPulseEvent[] = gameState.livingEvents;
 
+  // The clock only runs while a companion's page is open (its countdowns): the roster itself needs none, and a
+  // second re-render a second rebuilt every card (perf audit, Dec 2026).
+  const pageOpen = Boolean(openId);
   useEffect(() => {
+    if (!pageOpen) return;
+    setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [pageOpen]);
 
   const compMap = new Map(companions.map((c) => [c.id, c]));
 
@@ -438,6 +443,18 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const showCourt = recruitedLadies.length > 0 || unreadIds.length > 0;
   const householdPanel = household ? <HouseholdPanel game={gameState} embedded={showCourt} {...household} /> : null;
 
+  // Someone waiting (a new talk, a heart event, her thread, at the gate) comes first, then the Inner Circle.
+  const waitingIds = new Set(
+    filteredCompanions
+      .filter((c) => {
+        const info = cardInfo(c);
+        return companionStatus(c, gameState, { unread: unreadIds.includes(c.id), milestoneReady: info.milestoneReady, canTalk: info.canTalk, arrived: info.arrived }) !== null;
+      })
+      .map((c) => c.id)
+  );
+  const rosterOrder = (a: Companion, b: Companion) =>
+    Number(waitingIds.has(b.id)) - Number(waitingIds.has(a.id)) || Number(circle.includes(b.id)) - Number(circle.includes(a.id));
+
   const rosterList = (
     <div className="space-y-4">
       {showCourt ? (
@@ -542,7 +559,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           key={`${filter}_${realmFilter}_${genderFilter}_${rosterView}`}
           cols={rosterView === "grid4" ? 4 : rosterView === "grid3" ? 3 : 2}
           tiles={[...filteredCompanions]
-            .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
+            .sort(rosterOrder)
             .map((c) => {
               const info = cardInfo(c);
               return {
@@ -557,7 +574,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       ) : (
         <Stagger key={`${filter}_${realmFilter}_${genderFilter}`} className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[...filteredCompanions]
-            .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
+            .sort(rosterOrder)
             .map((c) => {
             const info = cardInfo(c);
             return (
@@ -690,6 +707,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onAutoEquipCompanion={onAutoEquipCompanion}
       onMendBond={onMendBond}
       onFundVenture={onFundVenture}
+      onOpenVentures={onOpenVentures}
       onSpendTime={onSpendTime}
       onCloseness={onCloseness}
       onTriggerMilestone={onTriggerMilestone}

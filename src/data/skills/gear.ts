@@ -52,7 +52,7 @@ export const LIFE_SCROLL_RECIPES: ScrollDef[] = [
     effect: { acupoints: 3 }, desc: "A pact sealed in World-Tree bark and dragon bone. Permanently opens your next 3 acupoints." },
   // --- Life-skill depth: hunting talismans and higher-tier utility, written on each tier's hides,
   //     timber and inks. Burn one before a hunt (one talisman buff at a time). ---
-  { key: "huntersMark", name: "Hunter's Mark Talisman", kind: "utility", minWorkshopLevel: 1, reqSkillLevel: 6, xp: 0,
+  { key: "huntersMark", name: "Hunter’s Mark Talisman", kind: "utility", minWorkshopLevel: 1, reqSkillLevel: 6, xp: 0,
     materials: { beast_hide: 1, spirit_bamboo: 1, spirit_ink: 2 }, costStones: 20,
     effect: { buff: { effects: { huntAttack: 0.08 }, minutes: 30 } }, desc: "A vermilion mark painted on hide and pinned to the bowstring. +8% hunting attack for 30 minutes." },
   { key: "ironBellWard", name: "Iron-Bell Body Ward", kind: "utility", minWorkshopLevel: 1, reqSkillLevel: 18, xp: 0,

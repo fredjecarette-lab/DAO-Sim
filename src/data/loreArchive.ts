@@ -100,6 +100,9 @@ export interface LoreArchiveEntry {
   loreText: string;
   traitsOrSpecs: string[];
   spoilsOrEffects: string;
+  /** The spoils as items, each drawn as a link to its sheet (the plain line stays for search); `spoilsLead` goes first. */
+  spoilsItems?: { kind: "resource"; key: string; name: string; note?: string }[];
+  spoilsLead?: string;
   imageUrl?: string;
   imageFilter?: string;
   /** A cut-out (a creature, an item): shown whole on a soft glow, never cropped to fill a wide box. */
@@ -538,7 +541,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       title: grove.enemyName,
       subtitle: `${grove.name} · ${grove.tierLabel}`,
       regionOrOrigin: eco?.habitat ?? grove.name,
-      threatOrTier: `Combat Lv ${grove.recommendedPower} · Gate Lv.${grove.minGateLevel}`,
+      threatOrTier: `Combat Lv.${grove.recommendedPower} · Gate Lv.${grove.minGateLevel}`,
       unlocked: isDiscovered,
       unlockHint: `Raise Mountain Gate to Lv.${grove.minGateLevel} or clear ${grove.name}`,
       summary: grove.desc,
@@ -550,6 +553,13 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
         `Elemental Weakness: ${eco?.weakness ?? "Overwhelming Martial Power"}`,
       ],
       spoilsOrEffects: `+${grove.rewardStones} Spirit Stones · ${dropSummary}`,
+      spoilsLead: `+${grove.rewardStones} Spirit Stones`,
+      spoilsItems: grove.drops.map((d) => ({
+        kind: "resource" as const,
+        key: d.key,
+        name: RESOURCES[d.key]?.name ?? d.key,
+        note: `${d.min}-${d.max} (${Math.round(d.chance * 100)}%)`,
+      })),
       imageUrl: groveArt(grove.id),
       cutout: true,
       galleryImages: [
@@ -588,7 +598,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
         category: "bestiary",
         subCategory: `Hunting grounds · ${zone.name}`,
         title: mon.name,
-        subtitle: `${mon.title} · ${role} · Lv ${st.level}`,
+        subtitle: `${mon.title} · ${role} · Lv.${st.level}`,
         regionOrOrigin: zone.name,
         threatOrTier: mon.rank === 10 ? "Duel" : `HP ${st.hp.toLocaleString()} · ATK ${st.atk.toLocaleString()}`,
         unlocked: kills > 0,
@@ -607,6 +617,10 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
         spoilsOrEffects: mon.drops
           .map((d) => (d.key === "stones" ? "Spirit Stones" : RESOURCES[d.key as ResourceKey]?.name ?? d.key))
           .join(" · "),
+        spoilsLead: mon.drops.some((d) => d.key === "stones") ? "Spirit Stones" : undefined,
+        spoilsItems: mon.drops
+          .filter((d) => d.key !== "stones" && RESOURCES[d.key as ResourceKey])
+          .map((d) => ({ kind: "resource" as const, key: d.key, name: RESOURCES[d.key as ResourceKey]!.name })),
         imageUrl: (kills > 0 && artFor("creatures", mon.id)) || ITEM_ART.monster,
         cutout: true,
         accentColor: mon.rank >= 9 ? "crimson" : "amber",
@@ -629,11 +643,11 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       title: target.enemyName,
       subtitle: `${target.enemyTitle} · ${target.name}`,
       regionOrOrigin: target.name,
-      threatOrTier: `Combat Lv ${target.recommendedPower} · ${
+      threatOrTier: `Combat Lv.${target.recommendedPower} · ${
         status ? `Status: ${status.toUpperCase()}` : "Unconquered"
       }`,
       unlocked: conquered || (state.buildings.grand_gate ?? 0) >= target.minGateLevel,
-      unlockHint: `March upon ${target.name} (Combat Lv ${target.recommendedPower})`,
+      unlockHint: `March upon ${target.name} (Combat Lv.${target.recommendedPower})`,
       summary: target.desc,
       loreText: `${target.enemyName} (${target.enemyTitle}) holds martial dominance over ${target.name}, contesting the authority of ${
         rulerComp?.name ?? target.rulerName
@@ -649,7 +663,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
         {
           label: `${target.name} Frontier`,
           imageUrl: SCENE_BACKDROPS.dragon,
-          caption: `${target.enemyName} · Combat Lv ${target.recommendedPower}`,
+          caption: `${target.enemyName} · Combat Lv.${target.recommendedPower}`,
         },
         ...(rulerComp?.portraitUrl
           ? [
@@ -866,9 +880,9 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       title: realmTarget.name,
       subtitle: status
         ? `Conquered Domain (${status.toUpperCase()})`
-        : `${realmTarget.realmTier} · Combat Lv ${realmTarget.recommendedPower}`,
+        : `${realmTarget.realmTier} · Combat Lv.${realmTarget.recommendedPower}`,
       regionOrOrigin: "Nine Provinces & Upper Heavens",
-      threatOrTier: `Garrison: Combat Lv ${realmTarget.recommendedPower}`,
+      threatOrTier: `Garrison: Combat Lv.${realmTarget.recommendedPower}`,
       unlocked: true,
       unlockHint: "Known across the Nine Provinces",
       summary: realmTarget.desc,

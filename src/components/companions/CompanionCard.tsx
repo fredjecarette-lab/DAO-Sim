@@ -67,7 +67,7 @@ export function companionStatus(
 }
 
 /** Roster card: portrait, name/title, hearts, compact stats and two actions (Talk, Profile). */
-export const CompanionCard: React.FC<CompanionCardProps> = ({
+const CompanionCardView: React.FC<CompanionCardProps> = ({
   c,
   gameState,
   isActiveChat,
@@ -105,20 +105,23 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
                 {isFavorite && <Crown className="h-3.5 w-3.5 shrink-0 text-[#8a6418]" aria-label="Crowned Favourite" role="img" />}
               </span>
               <span className="mt-0.5 block truncate text-[12px] text-ink-3">{c.title}</span>
-              <span className="mt-1.5 flex flex-wrap items-center gap-1">
-                <Tag tone={bondTone(c)}>
+              {/* One row whatever the tag says: a long disposition truncates rather than push Lv. below (audit). */}
+              <span className="mt-1.5 flex min-w-0 items-center gap-1">
+                <Tag tone={bondTone(c)} className="shrink-0">
                   <BondIcon c={c} className="h-3 w-3" />
                   {court.hearts}/10
                 </Tag>
                 {status ? (
-                  <Tag tone={c.strained ? "vermilion" : "jade"}>
+                  <Tag tone={c.strained ? "vermilion" : "jade"} className="shrink-0">
                     <span aria-hidden="true" className={cx("h-1.5 w-1.5 rounded-full", c.strained ? "bg-vermilion" : "bg-jade")} />
                     <span title={status}>{shortStatus(status)}</span>
                   </Tag>
                 ) : (
-                  <Tag>{court.dispositionStage}</Tag>
+                  <Tag className="min-w-0 overflow-hidden">
+                    <span className="truncate">{court.dispositionStage}</span>
+                  </Tag>
                 )}
-                {showStats && <Tag>Lv.{c.level}</Tag>}
+                {showStats && <Tag className="shrink-0">Lv.{c.level}</Tag>}
               </span>
             </span>
           </button>
@@ -224,3 +227,27 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
     </Panel>
   );
 };
+
+/**
+ * A card re-renders only when she, what is waiting with her, or the parts of the game it reads change, and at most
+ * once a minute otherwise (her talk's rest running out, the day's portrait): the game tick changes stones every
+ * second and rebuilt all forty cards each time (perf audit, Dec 2026). Its handlers only close over her id and these
+ * flags, so a stale closure does the same thing.
+ */
+const sameCard = (a: CompanionCardProps, b: CompanionCardProps): boolean =>
+  a.c === b.c &&
+  a.isActiveChat === b.isActiveChat &&
+  a.isFavorite === b.isFavorite &&
+  a.unread === b.unread &&
+  a.milestoneReady === b.milestoneReady &&
+  a.canTalk === b.canTalk &&
+  a.arrived === b.arrived &&
+  a.hasQuest === b.hasQuest &&
+  a.gameState.chatHistory?.[a.c.id] === b.gameState.chatHistory?.[b.c.id] &&
+  a.gameState.companionStoryProgress === b.gameState.companionStoryProgress &&
+  a.gameState.storyFlags === b.gameState.storyFlags &&
+  a.gameState.innerCircle === b.gameState.innerCircle &&
+  a.gameState.companionQuests === b.gameState.companionQuests &&
+  Math.floor((a.gameState.lastTickAt ?? 0) / 60_000) === Math.floor((b.gameState.lastTickAt ?? 0) / 60_000);
+
+export const CompanionCard = React.memo(CompanionCardView, sameCard);

@@ -14,7 +14,7 @@ import { MILESTONE_REWARDS, DAO_SEALS, SEAL_SKILL_BONUS, petForSkill } from "../
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { skillLevel } from "../../game/skillsEngine";
-import { ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 
 const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
   const lvl = skillLevel(game, skill);
@@ -84,7 +84,7 @@ const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = (
           <details className="group mt-3 border-t border-[color:var(--hairline)] pt-3" open={nextLevel === undefined}>
             <summary className="flex cursor-pointer list-none items-center justify-between text-[12.5px] font-bold text-ink-2">
               <span>Opened · {opened.length}</span>
-              <span className="text-ink-3 transition-transform group-open:rotate-180">⌄</span>
+              <FoldToggle size="sm" />
             </summary>
             <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
               {opened.map((l) => (

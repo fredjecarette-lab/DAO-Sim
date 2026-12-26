@@ -223,6 +223,21 @@ const PaintedLayer: React.FC<{ viewBox: string; w: number; h: number; src?: stri
   </svg>
 );
 
+/** A layer clipped to a cut-out painting's alpha, placed as the painting is (contain, bottom centre: xMidYMax meet). */
+function paintedMask(src: string): React.CSSProperties {
+  const url = `url("${src}")`;
+  return {
+    maskImage: url,
+    WebkitMaskImage: url,
+    maskSize: "contain",
+    WebkitMaskSize: "contain",
+    maskPosition: "50% 100%",
+    WebkitMaskPosition: "50% 100%",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+  };
+}
+
 export interface RockRefs {
   cracks: (SVGPathElement | null)[];
   glints: SVGGElement | null;
@@ -289,13 +304,11 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
     return (
       <>
         <PaintedLayer viewBox={vb} src={painted} w={140} h={100} shadow={{ cx: 70, cy: 96, rx: 60, ry: 4, o: 0.2 }} />
-        <svg viewBox={vb} className="gp-live absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          {/* The cracks and twinkles are drawn for the sketched rock's outline: drawn closer in to the middle here and
-              clipped to the painting itself (its alpha), so none runs off the rock (playtest). */}
-          <mask id={`pm${id}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="180" height="140" style={{ maskType: "alpha" }}>
-            <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
-          </mask>
-          <g mask={`url(#pm${id})`}>
+        {/* The cracks are drawn for the sketched rock's outline: drawn closer in to the middle here and clipped to the
+            painting itself (its alpha), so none runs off the rock (playtest). The clip is a CSS mask on this HTML layer,
+            not an SVG <mask> holding the picture: that re-rasterised the painting on every frame of a crack (Layers). */}
+        <div className="gp-live absolute inset-0" style={paintedMask(painted)}>
+          <svg viewBox={vb} className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
             <g transform="translate(70 64) scale(0.78) translate(-70 -64)">
               {cracks.map((d, i) => (
                 <path
@@ -312,8 +325,8 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
                 />
               ))}
             </g>
-          </g>
-        </svg>
+          </svg>
+        </div>
         {/* The twinkles are little stars of their own (not SVG), so they twinkle on the compositor and never redraw
             anything. Placed as the sketch's nuggets were, drawn in towards the middle (the box has the viewBox's shape). */}
         {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 4 : 2)).map(([x, y], i) => (

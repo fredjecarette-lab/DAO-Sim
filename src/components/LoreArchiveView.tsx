@@ -32,6 +32,7 @@ import { Lightbox, LightboxPlate } from "./world/Lightbox";
 import { pauseArtSeen } from "../game/artSeen";
 import { thumbFor } from "../data/artRegistry";
 import { smallArt } from "../utils/smallArt";
+import { ItemLink } from "./shell/ItemLink";
 
 /** The filter chips' short names (the long ones spilled out of their pills at phone width). */
 const SHORT_SUB: Record<string, string> = {
@@ -360,7 +361,17 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
 
   const portraitFolios = (entries: LoreArchiveEntry[], sub: string) => {
     const shown = entries.filter((e) => e.unlocked);
-    if (shown.length === 0) return null;
+    // None seen yet: the kind still says so, with what waits to be found (it was a blank page).
+    if (shown.length === 0) {
+      const { total } = collectionCounts(entries);
+      return (
+        <Panel key={`folios_${sub}`}>
+          <ScrollHeader title={subLabel(sub)} meta={total ? `0/${total}` : undefined} />
+          <p className="mb-3 text-[12.5px] text-ink-3">None seen yet</p>
+          <LockedTile aspect="aspect-[3/4]" count={total || entries.length} className="w-[112px]" />
+        </Panel>
+      );
+    }
     return (
       <Panel key={`folios_${sub}`}>
         <ScrollHeader title={subLabel(sub)} meta={`${shown.length} ${shown.length === 1 ? "character" : "characters"}`} />
@@ -506,7 +517,8 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               className="dao-input min-h-[44px] w-full rounded-lg pl-9 pr-3 text-[13px] text-ink placeholder:text-ink-3"
             />
           </label>
-          {subCategories.length > 2 && (
+          {/* The Archive's folds already group its records; the filter is for the Gallery's and Bestiary's many kinds. */}
+          {subCategories.length > 2 && (isGallery || activeCategory === "bestiary") && (
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
@@ -572,7 +584,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                   // Every group folds; a finished one starts folded (owner, Dec 2026), so what is left to find leads.
                   return (
                     <details key={`${activeCategory}_${g.sub}`} className="group" open={got < g.entries.length}>
-                      <summary className="pressable flex min-h-[36px] cursor-pointer list-none items-center gap-2 border-b border-[color:var(--hairline)] pb-1.5 pt-1 [&::-webkit-details-marker]:hidden">
+                      <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 border-b border-[color:var(--hairline)] pb-1.5 pt-1 [&::-webkit-details-marker]:hidden">
                         <h4 className="min-w-0 flex-1 truncate text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a6418]">{subLabel(g.sub)}</h4>
                         <span className={cx("shrink-0 text-[11px] tabular-nums", got === g.entries.length ? "font-semibold text-jade" : "text-ink-3")}>
                           {got}/{g.entries.length}
@@ -721,7 +733,24 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             )}
 
             <p className="rounded-md bg-jade/10 px-3 py-2 text-[12.5px] leading-snug text-jade">
-              <b>Spoils &amp; effects:</b> <span className="tabular-nums">{sheetEntry.spoilsOrEffects}</span>
+              <b>Spoils &amp; effects:</b>{" "}
+              {sheetEntry.spoilsItems?.length ? (
+                // Each item named is tappable: its sheet says where else to find it.
+                <span className="tabular-nums">
+                  {sheetEntry.spoilsLead && <>{sheetEntry.spoilsLead} · </>}
+                  {sheetEntry.spoilsItems.map((it, i) => (
+                    <React.Fragment key={it.key}>
+                      {i > 0 && " · "}
+                      <ItemLink kind={it.kind} itemKey={it.key}>
+                        {it.name}
+                      </ItemLink>
+                      {it.note ? ` ${it.note}` : ""}
+                    </React.Fragment>
+                  ))}
+                </span>
+              ) : (
+                <span className="tabular-nums">{sheetEntry.spoilsOrEffects}</span>
+              )}
             </p>
           </div>
         )}

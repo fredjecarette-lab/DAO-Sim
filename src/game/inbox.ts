@@ -41,15 +41,10 @@ export function addToInbox(state: GameState, item: Omit<InboxItem, "id"> & { id?
   return { ...state, inbox };
 }
 
-/** Unread messages, the court's unread word after a breakthrough included; every parcel still to collect counts
- *  once together (they are one Deliveries block in Messages). */
+/** Unread messages, the court's unread word after a breakthrough included. Venture parcels are not counted: they
+ *  have their own chip on the Abode's Waiting row (audit, Dec 2026: one set of deliveries lit five badges). */
 export function unreadMessages(state: Pick<GameState, "inbox" | "companionWord">): number {
-  const inbox = state.inbox ?? [];
-  return (
-    inbox.filter((m) => !m.read && m.kind !== "parcel").length +
-    (inbox.some(uncollected) ? 1 : 0) +
-    (state.companionWord && !state.companionWord.seen ? 1 : 0)
-  );
+  return (state.inbox ?? []).filter((m) => !m.read && m.kind !== "parcel").length + (state.companionWord && !state.companionWord.seen ? 1 : 0);
 }
 
 const DAY = 24 * 3600 * 1000;

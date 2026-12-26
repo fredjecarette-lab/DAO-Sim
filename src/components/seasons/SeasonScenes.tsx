@@ -2,7 +2,7 @@ import { SeasonWeather } from "./SeasonWeather";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Companion, GameState } from "../../types/game";
-import { artFor } from "../../data/artRegistry";
+import { artFor, thumbFor } from "../../data/artRegistry";
 import { CROPS } from "../../data/gameData";
 import { seasonWriting } from "../../data/seasons";
 import type { FestivalDef, Season, SeasonNightDef } from "../../data/seasons/types";
@@ -13,7 +13,7 @@ import { SEASON_INFO, SEASON_TUNING, cropsOfSeason, eveShared, eveTaken, festiva
 import { eveCompanions, lanternHost, wishRewards, type WishReward } from "../../game/seasonFeasts";
 import { formatNum } from "../../utils/formatNum";
 import { smallArt } from "../../utils/smallArt";
-import { Button, ItemIcon, Seal, Sheet, cx } from "../ui";
+import { Button, ItemIcon, Seal, Sheet, SmoothCollapse, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { ArtView } from "../ArtView";
 import { NewArtMark } from "../ArtReveal";
@@ -65,7 +65,7 @@ const DressThumb: React.FC<{ c: Companion; season: Season; className?: string }>
   const d = dressOf(c, season, seasonNow().week + c.id.length)[0];
   return (
     <span className={cx("block shrink-0 overflow-hidden rounded-md bg-paper-3", className)}>
-      <DaoImg src={d?.url ?? smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+      <DaoImg src={d ? thumbFor(d.full) : smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
     </span>
   );
 };
@@ -261,7 +261,7 @@ export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean
 };
 
 // ---------------------------------------------------------------------------------------------- the turning card
-export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () => void; onSeason: () => void }> = ({ game, open, onLater, onSeason }) => {
+const SeasonCardView: React.FC<{ game: GameState; open: boolean; onLater: () => void; onSeason: () => void }> = ({ game, open, onLater, onSeason }) => {
   const s = seasonNow();
   const info = SEASON_INFO[s.season];
   const who = seasonGreeter(game);
@@ -396,17 +396,19 @@ const SeasonSheetView: React.FC<{
               Choose
             </Button>
           ) : (
-            <span className="shrink-0 text-[12px] font-semibold text-ink-3">{DAY[SEASON_TUNING.eveDays[0]]}</span>
+            <span className="shrink-0 text-[12px] font-semibold text-ink-3">
+              {s.day > SEASON_TUNING.eveDays[SEASON_TUNING.eveDays.length - 1] ? "Passed" : DAY[SEASON_TUNING.eveDays[0]]}
+            </span>
           )}
         </div>
-        {choosing && (eveDone || s.eve) && eves.length > 0 && (
+        <SmoothCollapse open={choosing && (eveDone || s.eve) && eves.length > 0}>
           <div className="grid grid-cols-3 gap-2">
             {eves.map((c) => {
               return (
                 <button key={c.id} type="button" onClick={() => onEve(c.id)} className="pressable flex min-w-0 flex-col gap-1">
                   <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md ring-1 ring-gold/50">
                     {/* Her portrait, not the eve's painting: that shows only once the eve is entered (owner, Dec 2026). */}
-                    <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                    <DaoImg src={smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
                     {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-ink/60 py-0.5 text-center text-[10px] font-bold text-white">Again</span>}
                   </span>
                   <span className="w-full truncate text-center text-[11.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
@@ -414,7 +416,7 @@ const SeasonSheetView: React.FC<{
               );
             })}
           </div>
-        )}
+        </SmoothCollapse>
 
         {/* The season's dress */}
         <SeasonDress game={game} season={s.season} />
@@ -472,89 +474,83 @@ const SeasonSheetView: React.FC<{
 /** Everyone in this season's dress: a picture each (the two outfits turn by week); tap for both, whole. */
 const SeasonDress: React.FC<{ game: GameState; season: Season }> = ({ game, season }) => {
   const [viewing, setViewing] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
   const [, bump] = useState(0);
   const week = seasonNow().week;
-  const people = game.companions.flatMap((c) => {
-    const d = dressOf(c, season, week + c.id.length);
-    return d.length ? [{ c, d }] : [];
-  });
+  // Unseen ones first; one row shows, the rest unroll under "All".
+  const people = game.companions
+    .flatMap((c) => {
+      const d = dressOf(c, season, week + c.id.length);
+      return d.length ? [{ c, d, fresh: d.some((x) => isNewArt(x.full)) }] : [];
+    })
+    .sort((a, b) => Number(b.fresh) - Number(a.fresh));
   if (!people.length) return null;
   const open = people.find((p) => p.c.id === viewing);
+  const tile = ({ c, d, fresh }: (typeof people)[number]) => (
+    <button
+      key={c.id}
+      type="button"
+      data-art-tap
+      onClick={() => {
+        d.forEach((x) => markArtSeen(x.full));
+        setViewing(c.id);
+        bump((n) => n + 1);
+      }}
+      className="pressable flex min-w-0 flex-col gap-1"
+    >
+      <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
+        <DaoImg src={thumbFor(d[0].full)} alt="" className="h-full w-full object-cover object-top" />
+        {fresh && <NewArtMark />}
+      </span>
+      <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
+    </button>
+  );
   return (
     <div>
-      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">{SEASON_INFO[season].name}’s dress · {people.length}</p>
-      <div className="grid grid-cols-4 gap-2">
-        {people.map(({ c, d }) => (
+      <p className="mb-2 flex items-baseline justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">
+        <span>{SEASON_INFO[season].name}’s dress · {people.length}</span>
+        {people.length > DRESS_ROW && (
           <button
-            key={c.id}
             type="button"
-            data-art-tap
-            onClick={() => {
-              d.forEach((x) => markArtSeen(x.full));
-              setViewing(c.id);
-              bump((n) => n + 1);
-            }}
-            className="pressable flex min-w-0 flex-col gap-1"
+            onClick={() => setAll((v) => !v)}
+            aria-expanded={all}
+            className="pressable -my-3 min-h-[40px] px-1 text-[12px] font-bold normal-case tracking-normal cta-link text-vermilion"
           >
-            <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
-              <DaoImg src={d[0].url} alt="" className="h-full w-full object-cover object-top" />
-              {d.some((x) => isNewArt(x.full)) && <NewArtMark />}
-            </span>
-            <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
+            {all ? "Fewer" : `All ${people.length} ›`}
           </button>
-        ))}
-      </div>
+        )}
+      </p>
+      <div className="grid grid-cols-4 gap-2">{people.slice(0, DRESS_ROW).map(tile)}</div>
+      {people.length > DRESS_ROW && (
+        <SmoothCollapse open={all}>
+          <div className="grid grid-cols-4 gap-2 pt-2">{people.slice(DRESS_ROW).map(tile)}</div>
+        </SmoothCollapse>
+      )}
       {open && createPortal(<ArtView images={open.d.map((x) => ({ src: x.full }))} onClose={() => setViewing(null)} />, document.body)}
     </div>
   );
 };
+
+/** Tiles in one row of the season's dress, shown before "All". */
+const DRESS_ROW = 4;
 
 /** The season's seal on the Abode's painting, and the week's feasts as slips under it. */
 export const SeasonChip: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   const s = seasonNow();
   const info = SEASON_INFO[s.season];
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="pressable absolute right-2.5 top-2.5 z-[2] flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold-2/50 bg-[#16171c]/70 py-0.5 pl-1 pr-2.5 text-[12px] font-semibold text-[#faf3e3] backdrop-blur-[2px]"
-    >
-      <Seal glyph={info.glyph} tone={info.tone} size={20} />
-      {info.name} · {s.day}/7
+    // The pill is 32 px; the button around it takes a 44 px tap.
+    <button type="button" onClick={onOpen} className="pressable absolute right-1 top-1 z-[2] flex min-h-[44px] items-center p-1.5">
+      <span className="flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold-2/50 bg-[#16171c]/70 py-0.5 pl-1 pr-2.5 text-[12px] font-semibold text-[#faf3e3] backdrop-blur-[2px]">
+        <Seal glyph={info.glyph} tone={info.tone} size={20} />
+        {info.name} · {s.day}/7
+      </span>
     </button>
-  );
-};
-
-export const SeasonSlips: React.FC<{ game: GameState; onFestival: () => void; onSeason: () => void }> = ({ game, onFestival, onSeason }) => {
-  const s = seasonNow();
-  const host = s.festival && !festivalTaken(game) ? lanternHost(game) : null;
-  const eves = s.eve && !eveTaken(game) ? eveCompanions(game) : [];
-  const slip = "pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-gold bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]";
-  return (
-    <>
-      {host && (
-        <button type="button" onClick={onFestival} className={slip}>
-          <DressThumb c={host} season={s.season} className="h-12 w-9" />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] font-bold text-ink">Lantern Festival</span>
-            <span className="block truncate text-[11.5px] text-ink-3">{host.name} waits with a lantern</span>
-          </span>
-          <span className="shrink-0 pl-1 text-[13px] font-bold cta-link text-vermilion">Go ›</span>
-        </button>
-      )}
-      {eves.length > 0 && (
-        <button type="button" onClick={onSeason} className={slip}>
-          <Seal glyph="夜" tone="vermilion" size={32} />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] font-bold text-ink">{SEASON_INFO[s.season].name}’s Eve</span>
-            <span className="block truncate text-[11.5px] text-ink-3">{eves.map((c) => c.name.split(" ").slice(-1)[0]).join(" · ")}</span>
-          </span>
-          <span className="shrink-0 pl-1 text-[13px] font-bold cta-link text-vermilion">Choose ›</span>
-        </button>
-      )}
-    </>
   );
 };
 
 /** Closed, it skips the game's ticks (skipWhileClosed). */
 export const SeasonSheet = React.memo(SeasonSheetView, skipWhileClosed);
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const SeasonCard = React.memo(SeasonCardView, skipWhileClosed);

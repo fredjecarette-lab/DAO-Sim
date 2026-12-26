@@ -247,4 +247,42 @@ for (const c of CHECKS) {
   for (const h of SHOW_ALL ? hits : hits.slice(0, 6)) console.log(h);
   if (!SHOW_ALL && hits.length > 6) console.log(`  … ${hits.length - 6} more (--all)`);
 }
+// Names (items, gear, sets, perks, keepsakes) sit beside one another on a screen, so they share one apostrophe:
+// the curly ’ (“Jade Antler Wanderer's Garb” stood next to “Hua Qian’s Blade”). Wan'er is her name as written.
+{
+  const re = /\b(?:name|setName)\s*:\s*"([^"\n]*)"/g;
+  const hits: string[] = [];
+  for (const file of walk(path.join(ROOT, "src/data"))) {
+    fs.readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(re))
+        if (/[A-Za-z]'[A-Za-z]/.test(m[1].replace(/Wan'er/g, ""))) hits.push(`  ${path.relative(ROOT, file)}:${i + 1}  ${m[1]}`);
+    });
+  }
+  total += hits.length;
+  console.log(`${hits.length === 0 ? "✓" : "✗"} name-apostrophe: ${hits.length} — A straight apostrophe in a name (use ’)`);
+  for (const h of SHOW_ALL ? hits : hits.slice(0, 6)) console.log(h);
+  if (!SHOW_ALL && hits.length > 6) console.log(`  … ${hits.length - 6} more (--all)`);
+}
+// A phrase set off in straight single quotes in a short UI string (a choice's tag, a label, a title: “Levy a courteous
+// 'mountain fog toll'” on the first story event, audit Dec 2026); the house style is curly ‘ ’. The opening quote stands
+// after a space or bracket and before a letter, the closing one after a letter and before a space, a stop or the string's
+// end, with no other quote between, so apostrophes (Wan'er, the elders' hall, 'tis) never close a pair. (Prose in
+// talks and scenes still has many; this guards the short strings shown as UI.)
+{
+  const re = /\b(?:tag|label|title|subtitle|objectiveLabel|name|hint|desc)\s*:\s*"([^"\n]*)"/g;
+  const pair = /(?:^|[\s(\[“—])'([A-Za-z][^'\n“”]{0,60}?[A-Za-z])'(?=[\s”),.;:!?\]]|$)/;
+  const hits: string[] = [];
+  for (const file of walk(path.join(ROOT, "src/data"))) {
+    fs.readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(re)) {
+        const hit = m[1].match(pair);
+        if (hit) hits.push(`  ${path.relative(ROOT, file)}:${i + 1}  ${hit[0].trim()}`);
+      }
+    });
+  }
+  total += hits.length;
+  console.log(`${hits.length === 0 ? "✓" : "✗"} scare-quote: ${hits.length} — A phrase in straight single quotes in a tag, label or title (use ‘ ’)`);
+  for (const h of SHOW_ALL ? hits : hits.slice(0, 6)) console.log(h);
+  if (!SHOW_ALL && hits.length > 6) console.log(`  … ${hits.length - 6} more (--all)`);
+}
 console.log(`\n${all.length} strings checked, ${total} finding(s).`);

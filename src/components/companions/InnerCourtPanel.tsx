@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import type { Companion, SectPulseEvent } from "../../types/game";
-import { Button, FoldToggle, InkIcon, Panel, Seal } from "../ui";
+import { Button, FoldToggle, Panel, Seal } from "../ui";
 import { Portrait, PortraitPair } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
 
@@ -87,11 +87,6 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
     <SmoothCollapse open={Boolean(open)}>
     {open && (
     <div className="pt-3">
-    <div className="mb-2 flex justify-end">
-      <Button variant="quiet" size="sm" onClick={onListenIn} className="-my-2">
-        Listen in ›
-      </Button>
-    </div>
     <div className="flex items-center gap-3">
       {favorite ? (
         <Portrait c={favorite} className="h-12 w-12 border-2 border-gold" />
@@ -108,12 +103,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
             </div>
           </>
         ) : (
-          <>
-            <div className="text-[13px] font-semibold text-ink">No favourite crowned</div>
-            <div className="text-[11.5px] leading-snug text-ink-3">
-              Crown one from her page · +16% Qi · +85 Power
-            </div>
-          </>
+          <div className="text-[13px] font-semibold text-ink-3">No favourite</div>
         )}
       </div>
       {favorite && (
@@ -145,11 +135,13 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
       </div>
     )}
 
-    {latestEvent && (
+    {/* Overheard and Listen in share one row (Listen in sat alone on a row of its own above). */}
+    <div className="mt-3 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-2.5">
+    {latestEvent ? (
       <button
         type="button"
         onClick={onOpenPulse}
-        className="pressable mt-3 flex w-full items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5 text-left"
+        className="pressable flex min-w-0 flex-1 items-center gap-2.5 text-left"
       >
         <PortraitPair a={compMap.get(latestEvent.actorId)} b={compMap.get(latestEvent.targetId)} className="h-8 w-8" />
         <span className="min-w-0 flex-1">
@@ -163,9 +155,14 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
             Respond
           </span>
         )}
-        <InkIcon name="chevronRight" size={18} className="shrink-0 text-ink-3" />
       </button>
+    ) : (
+      <span className="flex-1" />
     )}
+      <Button variant="quiet" size="sm" onClick={onListenIn} className="shrink-0">
+        Listen in ›
+      </Button>
+    </div>
 
     {children}
     </div>

@@ -18,16 +18,16 @@ export interface OutfitDef {
 }
 
 export const OUTFITS: OutfitDef[] = [
-  { skill: "mining", name: "Deep-Vein Delver's Garb", flavour: "Worn thin at the knees by a hundred years of tunnels.", pieces: { head: "Lamp Hood", body: "Ore-Dust Jacket", sash: "Pick Sash", feet: "Iron-Toed Boots" } },
-  { skill: "logging", name: "Bamboo Hermit's Garb", flavour: "It smells of sap and rain, and the forest lets it pass.", pieces: { head: "Rain Hat", body: "Bark-Cloth Robe", sash: "Rope Belt", feet: "Straw Sandals" } },
-  { skill: "foraging", name: "Dew-Gatherer's Garb", flavour: "Herbs lean towards whoever wears it, as if to be picked.", pieces: { head: "Petal Veil", body: "Moss-Green Robe", sash: "Satchel Sash", feet: "Soft Slippers" } },
-  { skill: "fishing", name: "Mist Angler's Garb", flavour: "Fish rise to its shadow and do not ask whose it is.", pieces: { head: "Reed Hat", body: "Oilcloth Cape", sash: "Net Sash", feet: "River Sandals" } },
-  { skill: "hunting", name: "Moon Stalker's Garb", flavour: "Not a twig breaks under it, not a hare looks up.", pieces: { head: "Fur Hood", body: "Hide Coat", sash: "Snare Belt", feet: "Silent Boots" } },
-  { skill: "farming", name: "Terrace Keeper's Garb", flavour: "Faded by the sun of a thousand harvests on Cloudpeak's terraces.", pieces: { head: "Sun Hat", body: "Linen Robe", sash: "Seed Pouch", feet: "Mud Clogs" } },
-  { skill: "alchemy", name: "Cauldron Sage's Garb", flavour: "Singed at every hem, and still it smells faintly of cinnabar.", pieces: { head: "Smoke Cowl", body: "Cinnabar Robe", sash: "Vial Sash", feet: "Ash-Proof Shoes" } },
-  { skill: "forging", name: "Starfire Smith's Garb", flavour: "Sparks slide off it like rain off lotus leaves.", pieces: { head: "Soot Headband", body: "Leather Apron", sash: "Tongs Belt", feet: "Ember Boots" } },
-  { skill: "scribing", name: "Ink Hermit's Garb", flavour: "Every fold holds a stray character that never quite dried.", pieces: { head: "Scholar's Cap", body: "Ink-Stained Robe", sash: "Brush Sash", feet: "Paper Slippers" } },
-  { skill: "cooking", name: "Palace Cook's Garb", flavour: "Steam has bleached it white; no stain has ever stayed.", pieces: { head: "Cook's Cap", body: "Steam-Proof Robe", sash: "Ladle Sash", feet: "Kitchen Clogs" } },
+  { skill: "mining", name: "Deep-Vein Delver’s Garb", flavour: "Worn thin at the knees by a hundred years of tunnels.", pieces: { head: "Lamp Hood", body: "Ore-Dust Jacket", sash: "Pick Sash", feet: "Iron-Toed Boots" } },
+  { skill: "logging", name: "Bamboo Hermit’s Garb", flavour: "It smells of sap and rain, and the forest lets it pass.", pieces: { head: "Rain Hat", body: "Bark-Cloth Robe", sash: "Rope Belt", feet: "Straw Sandals" } },
+  { skill: "foraging", name: "Dew-Gatherer’s Garb", flavour: "Herbs lean towards whoever wears it, as if to be picked.", pieces: { head: "Petal Veil", body: "Moss-Green Robe", sash: "Satchel Sash", feet: "Soft Slippers" } },
+  { skill: "fishing", name: "Mist Angler’s Garb", flavour: "Fish rise to its shadow and do not ask whose it is.", pieces: { head: "Reed Hat", body: "Oilcloth Cape", sash: "Net Sash", feet: "River Sandals" } },
+  { skill: "hunting", name: "Moon Stalker’s Garb", flavour: "Not a twig breaks under it, not a hare looks up.", pieces: { head: "Fur Hood", body: "Hide Coat", sash: "Snare Belt", feet: "Silent Boots" } },
+  { skill: "farming", name: "Terrace Keeper’s Garb", flavour: "Faded by the sun of a thousand harvests on Cloudpeak's terraces.", pieces: { head: "Sun Hat", body: "Linen Robe", sash: "Seed Pouch", feet: "Mud Clogs" } },
+  { skill: "alchemy", name: "Cauldron Sage’s Garb", flavour: "Singed at every hem, and still it smells faintly of cinnabar.", pieces: { head: "Smoke Cowl", body: "Cinnabar Robe", sash: "Vial Sash", feet: "Ash-Proof Shoes" } },
+  { skill: "forging", name: "Starfire Smith’s Garb", flavour: "Sparks slide off it like rain off lotus leaves.", pieces: { head: "Soot Headband", body: "Leather Apron", sash: "Tongs Belt", feet: "Ember Boots" } },
+  { skill: "scribing", name: "Ink Hermit’s Garb", flavour: "Every fold holds a stray character that never quite dried.", pieces: { head: "Scholar's Cap", body: "Ink-Stained Robe", sash: "Brush Sash", feet: "Paper Slippers" } },
+  { skill: "cooking", name: "Palace Cook’s Garb", flavour: "Steam has bleached it white; no stain has ever stayed.", pieces: { head: "Cook's Cap", body: "Steam-Proof Robe", sash: "Ladle Sash", feet: "Kitchen Clogs" } },
 ];
 
 export const OUTFIT_BY_SKILL = new Map(OUTFITS.map((o) => [o.skill, o]));

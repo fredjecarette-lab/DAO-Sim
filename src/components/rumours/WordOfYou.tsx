@@ -188,7 +188,7 @@ const WordDeck: React.FC<{ cards: WordCard[] }> = ({ cards }) => {
             type="button"
             onClick={() => step("newer")}
             disabled={at === 0}
-            className="pressable flex h-9 min-w-[72px] items-center gap-1 rounded-full px-3 text-[12.5px] font-semibold text-ink-2 disabled:opacity-30"
+            className="pressable flex h-10 min-w-[72px] items-center gap-1 rounded-full px-3 text-[12.5px] font-semibold text-ink-2 disabled:opacity-30"
           >
             ‹ Newer
             {newer > 0 && <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-vermilion" aria-label="New" />}
@@ -200,7 +200,7 @@ const WordDeck: React.FC<{ cards: WordCard[] }> = ({ cards }) => {
             type="button"
             onClick={() => step("older")}
             disabled={at >= n - 1}
-            className="pressable flex h-9 min-w-[72px] items-center justify-end rounded-full px-3 text-[12.5px] font-semibold text-ink-2 disabled:opacity-30"
+            className="pressable flex h-10 min-w-[72px] items-center justify-end rounded-full px-3 text-[12.5px] font-semibold text-ink-2 disabled:opacity-30"
           >
             Older ›
           </button>
@@ -228,32 +228,6 @@ const WordOfYouSheetView: React.FC<{ game: GameState; open: boolean; onClose: ()
         {cards.length ? <WordDeck key={opened} cards={cards} /> : <p className="text-[12.5px] text-ink-3">No word of you yet.</p>}
       </div>
     </ParchmentDialog>
-  );
-};
-
-/** On the Abode, only while there is word you have not heard: who is talking, and how much. */
-export const WordOfYouSlip: React.FC<{ game: GameState; onOpen: () => void }> = ({ game, onOpen }) => {
-  const fresh = useMemo(() => wordDeck(game, 20).filter((c) => c.fresh), [game.reign?.events, game.rumoursSeen]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!fresh.length) return null;
-  const { who } = splitTelling(fresh[0].r.road);
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-gold bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
-    >
-      <span className="word-whisper relative shrink-0">
-        <Seal glyph="聞" tone="gold" size={32} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-[13.5px] font-bold text-ink">
-          Word of you
-          <span className="rounded-full bg-vermilion/12 px-1.5 py-px text-[10.5px] font-bold tabular-nums text-vermilion">{fresh.length} new</span>
-        </span>
-        <span className="block truncate text-[11.5px] italic text-ink-3">{who || "The roads are talking"}</span>
-      </span>
-      <span className="shrink-0 pl-1 text-[13px] font-bold cta-link text-vermilion">Hear ›</span>
-    </button>
   );
 };
 

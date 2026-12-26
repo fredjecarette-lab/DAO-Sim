@@ -50,6 +50,7 @@ interface AlchemyPanelProps {
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onDeliver: (companionId: string) => void;
+  onDeliverAll?: (companionIds: string[]) => void;
 }
 
 export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
@@ -66,6 +67,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   onBrewPill,
   onConsumePill,
   onDeliver,
+  onDeliverAll,
 }) => {
   const [detail, setDetail] = useState<PillKey | null>(null);
   const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
@@ -187,7 +189,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onDeliver} />
+      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onDeliver} onDeliverAll={onDeliverAll} />
 
       <Panel>
         <ScrollHeader

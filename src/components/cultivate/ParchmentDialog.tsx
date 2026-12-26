@@ -4,7 +4,8 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
 import { useDragToClose } from "../ui/Sheet";
-import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
+import { useIsPresent } from "motion/react";
+import { backdropCarriesOver, holdSceneCover, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 export interface ParchmentDialogProps {
   open: boolean;
@@ -99,6 +100,13 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   // A window (the default layer) sits under the top bar, which stays usable and closes it when tapped;
   // a story moment (z above 50) covers the whole screen instead (utils/windowNav.ts).
   const windowed = z <= 50;
+  // A full-screen scene covers the page (its loops pause and it stops drawing); a card above the scenes' line
+  // only pauses them. Lifted as it starts to leave, so its exit shows the page.
+  const present = useIsPresent();
+  const scene = fullscreen ? "cover" : windowed ? null : "still";
+  useLayoutEffect(() => (scene && present ? holdSceneCover(scene) : undefined), [scene, present]);
+  // A bottom sheet looks like ui/Sheet (same paper, gutters, header and body), whoever opens it.
+  const sheet = !center;
   useEffect(() => (windowed && onClose ? onCloseWindows(onClose) : undefined), [windowed, onClose]);
   return (
     <motion.div
@@ -146,13 +154,14 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cx(
-          "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
+          "relative flex w-full flex-col overflow-hidden shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
+          sheet ? "ui-sheet" : "bg-paper-2",
           fullscreen ? "h-full" : center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
           fullscreen ? "" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
           className
         )}
         style={{
-          backgroundImage: "var(--paper-noise)",
+          ...(sheet ? { backgroundColor: "var(--paper)" } : { backgroundImage: "var(--paper-noise)" }),
           // Its own layer from the start (see Sheet): painted before it moves, never black for a frame.
           willChange: center ? "transform, opacity" : "transform",
           backfaceVisibility: "hidden",
@@ -161,7 +170,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           maxHeight: fullscreen
             ? "none"
             : windowed
-            ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? "22px - var(--nav-h) - max(var(--safe-bottom), 8px)" : "10px"}))`
+            ? `min(${center ? 92 : 88}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? "22px - var(--nav-h) - max(var(--safe-bottom), 8px)" : "10px"}))`
             : `calc(100dvh - var(--safe-top) - ${center ? "var(--safe-bottom-ui) - 26px" : "10px"})`,
         }}
         // Solid from its first visible frame: a half-transparent card over the page reads as a flicker
@@ -169,18 +178,30 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         // wait (unseen) until the pictures and lettering are ready.
         // Whole transform strings (not x/y/scale), so it runs on the compositor and stays smooth
         // while the phone is busy building the content.
-        initial={center ? { opacity: 0, transform: "translateY(10px) scale(0.96)" } : { transform: "translateY(100%)" }}
+        // A full-screen scene rises 26 px into place and leaves with a short fade and drop, like every scene
+        // (ui/useSceneLayer: .anim-window-rise, .anim-scene-out).
+        initial={fullscreen ? { opacity: 0, transform: "translateY(26px)" } : center ? { opacity: 0, transform: "translateY(10px) scale(0.96)" } : { transform: "translateY(100%)" }}
         animate={
           !ready
-            ? center
+            ? fullscreen
+              ? { opacity: 0, transform: "translateY(26px)" }
+              : center
               ? { opacity: 0, transform: "translateY(10px) scale(0.96)" }
               : { transform: "translateY(100%)" }
+            : fullscreen
+            ? { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
             : center
             ? // Turns solid quickly (a half-transparent card over the page reads as text on text).
               { opacity: 1, transform: "translateY(0px) scale(1)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0.1 } } }
             : { transform: "translateY(0%)" }
         }
-        exit={center ? { opacity: 0, transform: "translateY(8px) scale(0.97)" } : { transform: "translateY(100%)" }}
+        exit={
+          fullscreen
+            ? { opacity: 0, transform: "translateY(12px)", transition: { duration: 0.2, ease: EASE_INK } }
+            : center
+            ? { opacity: 0, transform: "translateY(8px) scale(0.97)" }
+            : { transform: "translateY(100%)" }
+        }
         transition={{ duration: 0.26, ease: EASE_INK }}
       >
         <div {...(!center && !hero ? grab : {})} className={cx("shrink-0", !center && !hero && "cursor-grab select-none active:cursor-grabbing")}>
@@ -196,8 +217,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         {!bare && (
           <div
             className={cx(
-              "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
-              !center && !hero ? "pt-2" : "pt-2.5"
+              "flex shrink-0 items-center gap-3",
+              sheet ? "ui-sheet-head relative px-5 pb-3.5 pt-3" : "border-b border-[color:var(--hairline)] px-4 pb-2.5 pt-2.5"
             )}
             // A full-screen scene covers the bottom bar: the loot feed sits under this header, over the painting,
             // instead of over the scene's last lines and its button (RewardFlyOverlay feedBase).
@@ -205,10 +226,10 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           >
             {leading}
             <div className="min-w-0 flex-1">
-              <h2 id={titleId} className="font-heading text-[17px] font-extrabold leading-tight text-ink">
+              <h2 id={titleId} className={cx("font-heading text-[17px] font-extrabold text-ink", sheet ? "line-clamp-2 leading-snug" : "leading-tight")}>
                 {title}
               </h2>
-              {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
+              {subtitle && <p className={cx("mt-0.5 text-[12px] text-ink-3", sheet ? "line-clamp-2 leading-snug" : "truncate")}>{subtitle}</p>}
             </div>
             <button
               type="button"
@@ -228,11 +249,11 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
               {title}
             </h2>
           )}
-          <div className={cx("px-4 py-3", bodyClassName)}>{children}</div>
+          <div className={cx(sheet ? "px-5 pb-5 pt-4" : "px-4 py-3", bodyClassName)}>{children}</div>
         </div>
         {footer ? (
           <div
-            className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
+            className={cx("shrink-0 pt-3", sheet ? "ui-sheet-foot px-5" : "border-t border-[color:var(--hairline)] px-4")}
             style={{ paddingBottom: center && !fullscreen ? 12 : "calc(12px + var(--safe-bottom-ui))" }}
           >
             {footer}

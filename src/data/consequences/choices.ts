@@ -74,7 +74,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "lin_yue_rescued_by_villain",
     title: "The Kind Demon of Cloudpeak",
     ledger:
-      "By morning the whole valley said the 'demon' of Cloudpeak saved Lin Feng's sister. The Script's evening scene curdled, and your mask gained its first admirers.",
+      "By morning the whole valley said the ‘demon’ of Cloudpeak saved Lin Feng's sister. The Script's evening scene curdled, and your mask gained its first admirers.",
     effects: { gatherSpeed: 0.03, craftSpeed: 0.02 },
     effectText: "+3% gathering speed, +2% crafting speed",
     reactions: [
@@ -260,7 +260,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "hua_qian_turned",
     title: "Reported Dead",
     ledger:
-      "Your 'death' went back to an employer above the clouds in a report you dictated. Someone up there believes it, and the Corrections aimed at Cloudpeak have gone quiet for a while.",
+      "Your ‘death’ went back to an employer above the clouds in a report you dictated. Someone up there believes it, and the Corrections aimed at Cloudpeak have gone quiet for a while.",
     effects: { breakBonus: 2, gatherSpeed: 0.02 },
     effectText: "+2% breakthrough chance, +2% gathering speed",
     reactions: [
@@ -550,7 +550,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "yingxue", affection: 3, line: "“Left the bait in the trap. Patient. I like patient, Big Cat.”" },
       { companionId: "qinshuang", affection: -2, line: "“That's not a fair duel. Is it? It doesn't count if it's not fair! ...Does it?”" },
-      { companionId: "xiewuyou", affection: 4, line: "“A flaw placed in the opponent's strongest stone. The Annals of Ash call that 'the courteous ending', my lord.”" },
+      { companionId: "xiewuyou", affection: 4, line: "“A flaw placed in the opponent's strongest stone. The Annals of Ash call that ‘the courteous ending’, my lord.”" },
     ],
   },
   {
@@ -1082,7 +1082,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+5% Heart Demon ward, +4% gathering speed",
     reactions: [
       { companionId: "linyue", affection: 6, line: "“Lin Feng wrote to me. He said he woke up and wasn't angry any more... he doesn't know why. I do, {name}.”" },
-      { companionId: "qinshuang", affection: 4, line: "“My idiot cousin wrote that he 'feels free' and wants a rematch. A FAIR one. That's forty-two, and it'll count!”" },
+      { companionId: "qinshuang", affection: 4, line: "“My idiot cousin wrote that he ‘feels free’ and wants a rematch. A FAIR one. That's forty-two, and it'll count!”" },
       { companionId: "yunxi", affection: 5, line: "“The springs of Azure Mist ran warm this morning, Sect Master, the way they did when the Lin children were small. I think you know why.”" },
       { companionId: "shenyi", affection: 4, line: "“Jiang Wuya was among them. This one hopes he has a quiet spring.”" },
       { companionId: "moqing", affection: 3, line: "“Eight stars set on their own, young master. I took off my blindfold to watch.”" },

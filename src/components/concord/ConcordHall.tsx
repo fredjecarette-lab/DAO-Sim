@@ -24,7 +24,7 @@ import { formatDuration } from "../../data/timedActions";
 import { smallArt } from "../../utils/smallArt";
 import { haptic } from "../../utils/haptics";
 import { BOOK_THEMES, ThemeFrame } from "../companions/bookThemes";
-import { InkIcon, Stagger, cx } from "../ui";
+import { FoldToggle, InkIcon, SmoothCollapse, Stagger, cx, useSceneLayer } from "../ui";
 import { ConcordScene, CONCORD_STYLE } from "./ConcordScene";
 import { inkVars, MarriedDivider, MarriedFrame, MarriedGround, MemberFaces } from "./ConcordParts";
 import { blockWords, costWords, KIND_GLYPH, KIND_ORDER, KIND_TITLE, maidenGlyph, maidenInk, nameOf, namesOf, pairKey, sceneArt, sceneState, type SceneState } from "./concordView";
@@ -69,8 +69,10 @@ export const ConcordHall: React.FC<{
   const listRef = useRef<HTMLDivElement>(null);
   const playingRef = useRef(playing);
   playingRef.current = playing;
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // The one scene entrance and exit; the page beneath rests while the hall covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
+  const closeRef = useRef(closeScene);
+  closeRef.current = closeScene;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || playingRef.current) return;
@@ -150,7 +152,7 @@ export const ConcordHall: React.FC<{
         : namesOf(game, filter.key.split("_"));
 
   return createPortal(
-    <div ref={rootRef} role="dialog" aria-modal="true" aria-label="The Concord" className="concord campaign-scene book-ink fixed inset-0 z-[55] overflow-clip" style={CONCORD_STYLE}>
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label="The Concord" className={cx("concord campaign-scene book-ink fixed inset-0 z-[55] overflow-clip", sceneClass)} style={CONCORD_STYLE}>
       <div aria-hidden className="cc-stars pointer-events-none absolute inset-0" />
       <header className="cc-head cs-dark absolute inset-x-0 top-0 z-[3] flex items-start gap-2 px-3 pb-5" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
         <span className="h-11 w-11 shrink-0" />
@@ -158,7 +160,7 @@ export const ConcordHall: React.FC<{
           <p className="cc-gold truncate text-[10.5px] font-bold uppercase tracking-[0.3em]">Ten Thrones</p>
           <h1 className="truncate font-heading text-[19px] leading-tight text-white">The Concord</h1>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" data-haptic="none" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+        <button type="button" onClick={closeScene} aria-label="Close" data-haptic="none" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
           <InkIcon name="close" size={18} />
         </button>
       </header>
@@ -177,12 +179,10 @@ export const ConcordHall: React.FC<{
           </div>
           <div className="cs-dark relative -mt-10 px-4 text-center">
             <p className="font-heading text-[22px] leading-tight text-white">{rank?.title ?? "The Thrones Await"}</p>
-            <div className="mx-auto mt-2 flex max-w-[300px] items-center gap-2">
+            {/* The rank bar alone: its weight beside the scenes' count read as two totals for one thing. */}
+            <div className="mx-auto mt-2 flex max-w-[300px] items-center">
               <span className="cc-bar relative h-1.5 flex-1 overflow-hidden rounded-full" aria-label={`Concord ${weight} of ${CONCORD_MAX_WEIGHT}`}>
                 <span style={{ transform: `scaleX(${CONCORD_MAX_WEIGHT ? weight / CONCORD_MAX_WEIGHT : 0})` }} />
-              </span>
-              <span className="cc-gold shrink-0 text-[11.5px] font-bold tabular-nums">
-                {weight}/{CONCORD_MAX_WEIGHT}
               </span>
             </div>
             <p className="mt-1.5 text-[11.5px] font-semibold tabular-nums text-white/70">
@@ -435,6 +435,17 @@ const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDe
   onPlay,
 }) => {
   const seen = list.filter((s) => states.get(s.id)?.k === "seen").length;
+  const locked = (s: ConcordSceneDef) => states.get(s.id)?.k === "locked";
+  // Those still locked by the story fold into slim rows (about 1,700 px of grey cards stood under the ring, Dec 2026).
+  const couples = kind === "couple" ? couplesIn(list) : [];
+  const openCouples = couples.filter((steps) => !steps.every(locked));
+  const shutCouples = couples.filter((steps) => steps.every(locked));
+  const openTiles = kind === "couple" ? [] : list.filter((s) => !locked(s));
+  const shutTiles = kind === "couple" ? [] : list.filter(locked);
+  const shut = [
+    ...shutCouples.map((steps) => ({ key: steps[0].members.join("_"), s: steps[0], name: namesOf(game, steps[0].members) })),
+    ...shutTiles.map((s) => ({ key: s.id, s, name: s.title })),
+  ];
   return (
     <section className="cs-dark">
       <div className="mb-3 flex items-center gap-2.5">
@@ -444,20 +455,58 @@ const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDe
           {seen}/{list.length}
         </span>
       </div>
-      {kind === "couple" ? (
+      {openCouples.length > 0 && (
         <Stagger className="space-y-2">
-          {couplesIn(list).map((steps) => (
+          {openCouples.map((steps) => (
             <CoupleCard key={steps[0].members.join("_")} game={game} steps={steps} states={states} onPlay={onPlay} />
           ))}
         </Stagger>
-      ) : (
+      )}
+      {openTiles.length > 0 && (
         <Stagger className="grid grid-cols-2 gap-2">
-          {list.map((s) => (
+          {openTiles.map((s) => (
             <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
           ))}
         </Stagger>
       )}
+      {shut.length > 0 && <LockedRows game={game} rows={shut} states={states} spaced={openCouples.length + openTiles.length > 0} />}
     </section>
+  );
+};
+
+/** Ties and summits still locked by the story: one fold of slim rows, each with what it waits for. */
+const LockedRows: React.FC<{ game: GameState; rows: { key: string; s: ConcordSceneDef; name: string }[]; states: Map<string, SceneState>; spaced: boolean }> = ({
+  game,
+  rows,
+  states,
+  spaced,
+}) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={cx("rounded-lg bg-black/30", spaced && "mt-2")}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="pressable flex min-h-[44px] w-full items-center gap-2 px-3 text-left">
+        <InkIcon name="lock" size={13} className="shrink-0 text-white/60" />
+        <span className="min-w-0 flex-1 text-[12.5px] font-semibold text-white/80">
+          Locked · <span className="tabular-nums">{rows.length}</span>
+        </span>
+        <FoldToggle open={open} className="text-white/70" />
+      </button>
+      <SmoothCollapse open={open}>
+        <ul className="divide-y divide-white/10 border-t border-white/10 px-3">
+          {rows.map(({ key, s, name }) => {
+            const st = states.get(s.id);
+            return (
+              <li key={key} className="flex min-h-[40px] items-center gap-2 py-1.5">
+                <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-white/85">{name}</span>
+                {st?.k === "locked" && (
+                  <span className="cc-chip max-w-[55%] shrink-0 truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">{blockWords(game, s, st.block)}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </SmoothCollapse>
+    </div>
   );
 };
 

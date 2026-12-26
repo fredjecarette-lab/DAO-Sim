@@ -11,7 +11,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "Crimson Wyrm Trench",
     subtitle: "A forge-mouth torn in the black sand",
     realmIndex: 7,
-    desc: "South of the Ashen Blade Wastes the earth splits open into a fissure so deep its floor glows like a furnace door. War-Queen Feng Ling's legions cut wyrm scale from the upper ledges and sell the hearts to the forges; nothing that climbs lower comes back unburned. At the bottom, something enormous breathes, slow as a bellows.",
+    desc: "South of the Ashen Blade Wastes the earth splits open into a fissure so deep its floor glows like a furnace door. War-Queen Feng Ling’s legions cut wyrm scale from the upper ledges and sell the hearts to the forges; nothing that climbs lower comes back unburned. At the bottom, something enormous breathes, slow as a bellows.",
     material: "wyrm_ember_heart",
     monsters: [
       {
@@ -24,7 +24,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Fat red lizards that bask on the trench lip and lick cinders off the rock. Their meat is spicy enough to make a Nascent Soul elder weep, and the legion cooks prize it for exactly that reason.",
           "A salamander swallows hot coals to keep its belly warm, and the coals slowly harden into a nugget of wyrm-ember at its heart. Strike before it vomits fire; a salamander that has emptied its belly is just an angry lizard.",
-          "Yan Ming keeps a jar of them in her furnace rooms and claims they can taste a lie in forge-smoke. In the Heavenly Script they appear exactly once, as the humble beast whose ember-pearl wakes Duan Lie's buried war-memories. Heaven needed a lizard; it never cared whether the lizards survived the scene, and they seem to know it.",
+          "Yan Ming keeps a jar of them in her furnace rooms and claims they can taste a lie in forge-smoke. In the Heavenly Script they appear exactly once, as the humble beast whose ember-pearl wakes Duan Lie’s buried war-memories. Heaven needed a lizard; it never cared whether the lizards survived the scene, and they seem to know it.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.15 },
@@ -42,7 +42,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Knee-high demons of cooling slag that scurry through the forge tunnels stealing anything bright. They are cowards alone and a plague in packs, and they shriek like quenched iron when struck.",
           "Slag imps are born when a forge fire is fed with blood, which in the Wastes happens more often than anyone admits. They dart too fast for a heavy blade, but a flying sword pins them before they reach the cracks.",
-          "Every imp carries one stolen thing it will not drop even in death. The legion quartermasters once pried from a slag imp's claw a bronze Cloudpeak token ten thousand years old, stamped with a name that exists in no record anywhere. It was yours.",
+          "Every imp carries one stolen thing it will not drop even in death. The legion quartermasters once pried from a slag imp’s claw a bronze Cloudpeak token ten thousand years old, stamped with a name that exists in no record anywhere. It was yours.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.17 },
@@ -61,7 +61,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Hulking shapes of crusted basalt with rivers of magma for veins. They lumber along the trench walls, and wherever they stop, the rock softens and runs.",
           "No one made them; the trench did. When earth-fire pools long enough around a fallen weapon, the metal becomes a heart and the stone stands up around it. Swords sink and stick in their molten bodies, but a water-sealing talisman cracks the crust from within.",
-          "Every golem's heart is a weapon from an old war, and the oldest golems carry the oldest steel. Feng Ling once had one broken open and found the spearhead of Duan Lie's first life, buried here by the Script to be discovered in his hour of need. She hung it over the latrine.",
+          "Every golem’s heart is a weapon from an old war, and the oldest golems carry the oldest steel. Feng Ling once had one broken open and found the spearhead of Duan Lie’s first life, buried here by the Script to be discovered in his hour of need. She hung it over the latrine.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.2 },
@@ -78,8 +78,8 @@ export const ZONES_B: ZoneDef[] = [
         rank: 4,
         lore: [
           "Young flame wyrms the length of a horse, all teeth and ambition. They hunt in pairs on the middle ledges and fight one another over every scrap.",
-          "A wyrmling's scales have not yet hardened, and a good blade bites deep where the belly meets the legs. They shed constantly; the armourers of the Wastes pay well for the soft red scales, which take enchantment better than adult hide.",
-          "Wyrmlings hatch only when the old trench-wyrm stirs in its sleep, as if its dreams laid the eggs. Since you came to the Wastes the hatchings have doubled. The sect's star-readers think the trench is preparing for a war that was never in the Script, and has not yet decided whose side it is on.",
+          "A wyrmling’s scales have not yet hardened, and a good blade bites deep where the belly meets the legs. They shed constantly; the armourers of the Wastes pay well for the soft red scales, which take enchantment better than adult hide.",
+          "Wyrmlings hatch only when the old trench-wyrm stirs in its sleep, as if its dreams laid the eggs. Since you came to the Wastes the hatchings have doubled. The sect’s star-readers think the trench is preparing for a war that was never in the Script, and has not yet decided whose side it is on.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.22 },
@@ -115,8 +115,8 @@ export const ZONES_B: ZoneDef[] = [
         resist: "spellcraft",
         rank: 6,
         lore: [
-          "Lean, winged cousins of the flame wyrms that ride the trench's rising heat like hawks. They dive on anything that moves on the ledges and are gone before the screaming starts.",
-          "A drake's wing-membranes are thin as paper, and it must keep moving through the heat to stay aloft. Flying swords tear the membranes and bring it down, while its scales shrug off spellfire it has bathed in since the egg.",
+          "Lean, winged cousins of the flame wyrms that ride the trench’s rising heat like hawks. They dive on anything that moves on the ledges and are gone before the screaming starts.",
+          "A drake’s wing-membranes are thin as paper, and it must keep moving through the heat to stay aloft. Flying swords tear the membranes and bring it down, while its scales shrug off spellfire it has bathed in since the egg.",
           "Drakes nest on the oldest ledges, where the stone is cut into steps no wyrm could use. The steps are a stair, and at its top stands a blackened gate bearing the seal of a sect that taught fire arts to the Nine Provinces ten thousand years ago. Cloudpeak, before the burning, had a southern branch.",
         ],
         drops: [
@@ -135,8 +135,8 @@ export const ZONES_B: ZoneDef[] = [
         rank: 7,
         lore: [
           "Deserters from the old war-banners who came down into the trench to eat wyrm-hearts raw. It makes them strong. It also makes them something less than people.",
-          "A heart-eater's skin is hard as fired clay and turns aside thrown steel, but its insides are still burning. A heavy blade that breaks the crust ends the fight; anything less only makes it hungrier.",
-          "Most of them once followed Duan Lie, and they still bellow his name in battle. They came here because a prophecy in his camp promised that a hero who ate the trench-wyrm's heart would become a god. The prophecy was genuine. It was written for him, not for them, and the Script gives no refunds for misreading.",
+          "A heart-eater’s skin is hard as fired clay and turns aside thrown steel, but its insides are still burning. A heavy blade that breaks the crust ends the fight; anything less only makes it hungrier.",
+          "Most of them once followed Duan Lie, and they still bellow his name in battle. They came here because a prophecy in his camp promised that a hero who ate the trench-wyrm’s heart would become a god. The prophecy was genuine. It was written for him, not for them, and the Script gives no refunds for misreading.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.3 },
@@ -155,7 +155,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "A demon of white-hot iron with a furnace burning where its chest should be. It drags its victims into its own belly and smelts them for their Qi.",
           "Pyre fiends were summoned centuries ago to fuel the war-forges and were never sent back. A flying sword softens and droops before it strikes true, but an exorcism seal written in cold ink chokes the furnace inside them.",
-          "The summoning array that called them still burns on the trench floor, and it was drawn by a hand that had read the Heavenly Script. Someone wanted the Wastes at war forever, so that a war-god would always be needed. In the array's corner, half melted, is the seal of the Upper Tribunal.",
+          "The summoning array that called them still burns on the trench floor, and it was drawn by a hand that had read the Heavenly Script. Someone wanted the Wastes at war forever, so that a war-god would always be needed. In the array’s corner, half melted, is the seal of the Upper Tribunal.",
         ],
         drops: [
           { key: "wyrm_ember_heart", min: 1, max: 1, chance: 0.33 },
@@ -174,9 +174,9 @@ export const ZONES_B: ZoneDef[] = [
       resist: "blade",
       rank: 9,
       lore: [
-        "The great she-drake who rules the trench's rising winds, with wings broad enough to shade a war tent. When she screams, every drake in the trench takes flight at once.",
+        "The great she-drake who rules the trench’s rising winds, with wings broad enough to shade a war tent. When she screams, every drake in the trench takes flight at once.",
         "She has lived three hundred years and outlived four legions sent to kill her. Her scales are thick as shield-plate, but her wings are her pride and her weakness: a storm of flying swords will ground her, and grounded, she panics.",
-        "She raised her first clutch in the ruins of Cloudpeak's southern branch and still guards a sealed scripture case there with her body. Inside is a fire-art manual in your old handwriting. She screams at every hunter who comes near it, except, lately, you.",
+        "She raised her first clutch in the ruins of Cloudpeak’s southern branch and still guards a sealed scripture case there with her body. Inside is a fire-art manual in your old handwriting. She screams at every hunter who comes near it, except, lately, you.",
       ],
       drops: [
         { key: "wyrm_ember_heart", min: 2, max: 3, chance: 0.7 },
@@ -195,8 +195,8 @@ export const ZONES_B: ZoneDef[] = [
       rank: 10,
       lore: [
         "The ancient flame wyrm coiled at the bottom of the trench, the furnace that keeps every forge in the Wastes alive. Its breath is the heat of the Wastes; when it wakes, the black sand runs like water.",
-        "Huoluan has slept for eight centuries, waking only to drive off those who dig too deep. A war-god's spear broke three of its belly scales in some past age and they never grew back true; a blade driven there reaches the fire inside. Flying swords simply melt in its breath.",
-        "The Heavenly Script wrote Huoluan as Duan Lie's mount: the war-god would descend, tame the trench-wyrm with a single roar and ride it against the Upper Tribunal. It has waited eight hundred years for a rider who was outplayed before he ever arrived. When it fights you, it fights like something relieved.",
+        "Huoluan has slept for eight centuries, waking only to drive off those who dig too deep. A war-god’s spear broke three of its belly scales in some past age and they never grew back true; a blade driven there reaches the fire inside. Flying swords simply melt in its breath.",
+        "The Heavenly Script wrote Huoluan as Duan Lie’s mount: the war-god would descend, tame the trench-wyrm with a single roar and ride it against the Upper Tribunal. It has waited eight hundred years for a rider who was outplayed before he ever arrived. When it fights you, it fights like something relieved.",
       ],
       drops: [
         { key: "wyrm_ember_heart", min: 4, max: 6, chance: 1 },
@@ -212,8 +212,8 @@ export const ZONES_B: ZoneDef[] = [
       legendary: {
         slot: "weapon",
         style: "blade",
-        name: "Huoluan's Molten Fang",
-        desc: "A sabre ground from one of the trench-wyrm's fangs, its edge still glowing like a banked coal. It hisses when drawn in the rain, and the forges of the Wastes flare as its bearer passes. Yan Ming swears it is the only blade she has ever wanted and could never make.",
+        name: "Huoluan’s Molten Fang",
+        desc: "A sabre ground from one of the trench-wyrm’s fangs, its edge still glowing like a banked coal. It hisses when drawn in the rain, and the forges of the Wastes flare as its bearer passes. Yan Ming swears it is the only blade she has ever wanted and could never make.",
       },
     },
   },
@@ -226,7 +226,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "The Abyss Underways",
     subtitle: "The silk-hung dark beneath the Obsidian Throne",
     realmIndex: 8,
-    desc: "Below the Velvet Abyss Citadel a second city hangs upside down in the dark, a maze of galleries strung with night-black silk. Fox-fire burns where no fox walks, the ghost lanterns of the Dark Market drift down from above, and Cardinal Yin's broken blood altars still drip into the lower halls. Empress Ye Mo calls it the cellar; her executioners call it the drain.",
+    desc: "Below the Velvet Abyss Citadel a second city hangs upside down in the dark, a maze of galleries strung with night-black silk. Fox-fire burns where no fox walks, the ghost lanterns of the Dark Market drift down from above, and Cardinal Yin’s broken blood altars still drip into the lower halls. Empress Ye Mo calls it the cellar; her executioners call it the drain.",
     material: "abyssal_silk",
     monsters: [
       {
@@ -238,8 +238,8 @@ export const ZONES_B: ZoneDef[] = [
         rank: 1,
         lore: [
           "Spiders the size of hounds, their legs furred in violet. They string the upper galleries with silk so fine it is sold above as court gauze, and they eat the people who come down to steal it.",
-          "A crawler's silk is strongest when it is wet with fear, so they hunt by panicking prey into their webs rather than chasing it. Under the fur they are soft; a blade does the work quickly, provided it does not get tangled first.",
-          "Every gown at the Feast of Unmasking is spun from their silk, and the Empress's own veil comes from a single crawler she keeps in her private chambers. It was a gift from the old emperor, the only one of his gifts she did not destroy. She feeds it herself, and it is the one creature in the Abyss she has never threatened.",
+          "A crawler’s silk is strongest when it is wet with fear, so they hunt by panicking prey into their webs rather than chasing it. Under the fur they are soft; a blade does the work quickly, provided it does not get tangled first.",
+          "Every gown at the Feast of Unmasking is spun from their silk, and the Empress’s own veil comes from a single crawler she keeps in her private chambers. It was a gift from the old emperor, the only one of his gifts she did not destroy. She feeds it herself, and it is the one creature in the Abyss she has never threatened.",
         ],
         drops: [
           { key: "abyssal_silk", min: 1, max: 1, chance: 0.18 },
@@ -258,7 +258,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Pale moths whose wings glow like paper lanterns, drifting down from the Ghost-Lantern Market above. A swarm of them looks like a festival. Their dust makes the living forget the way home.",
           "Each moth hatches from a lantern that guttered out, carrying a sliver of its soul-light. They flit too quickly for heavy steel and pass through it besides; flying swords catch them on the wing.",
-          "Shu Yao's lanterns never gutter, and the moths avoid them as if ashamed. The ghost bride once told you that a lantern only goes out when the person it was lit for is finally forgotten. The moths, then, are what is left when someone is erased. Ten thousand years ago, she says, the sky over Cloudpeak was white with them.",
+          "Shu Yao’s lanterns never gutter, and the moths avoid them as if ashamed. The ghost bride once told you that a lantern only goes out when the person it was lit for is finally forgotten. The moths, then, are what is left when someone is erased. Ten thousand years ago, she says, the sky over Cloudpeak was white with them.",
         ],
         drops: [
           { key: "abyssal_silk", min: 1, max: 1, chance: 0.15 },
@@ -277,7 +277,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Shapes of blue fox-fire that wear the face of whoever their victim loves best. They lure travellers down side-galleries and leave them there to starve, smiling.",
           "A phantasm is a fox illusion that outlived its caster and kept casting itself. There is nothing to cut; a dispelling seal unravels it like a tugged thread, and what is left of the old spell drifts down as silk.",
-          "Most were cast by the nine-tailed clan on the night it was slaughtered, a last illusion to hide its children from Cardinal Yin's hunters. All but one of the children were found anyway. The illusions never learned which one escaped, and they are still hiding her.",
+          "Most were cast by the nine-tailed clan on the night it was slaughtered, a last illusion to hide its children from Cardinal Yin’s hunters. All but one of the children were found anyway. The illusions never learned which one escaped, and they are still hiding her.",
         ],
         drops: [
           { key: "abyssal_silk", min: 1, max: 1, chance: 0.2 },
@@ -293,7 +293,7 @@ export const ZONES_B: ZoneDef[] = [
         weak: "flyingsword",
         rank: 4,
         lore: [
-          "Lean black hounds with ember eyes that run the lower galleries in packs. They are the Abyss's debt collectors; anyone who owes the court blood is found by them eventually.",
+          "Lean black hounds with ember eyes that run the lower galleries in packs. They are the Abyss’s debt collectors; anyone who owes the court blood is found by them eventually.",
           "Nether hounds track by the scent of broken oaths and never stop once they have it. They are all speed and no armour, and a hunter with flying swords can drop a whole pack before it closes.",
           "Yan Luo breeds them and names every pup after a sentence he has carried out. The oldest hound, grey-muzzled and half blind, answers to a sentence that has not been carried out yet: the one passed on Cardinal Yin. It is the only hound Yan Luo still feeds by hand.",
         ],
@@ -306,7 +306,7 @@ export const ZONES_B: ZoneDef[] = [
       {
         id: "abyss_underways_altar_husk",
         name: "Blood-Altar Husk",
-        title: "Leftover of the Cardinal's Work",
+        title: "Leftover of the Cardinal’s Work",
         kind: "construct",
         weak: "spellcraft",
         resist: "blade",
@@ -314,7 +314,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Lumbering figures of red stone and old bone, cobbled together from the broken blood altars Ye Xuan raised at the outer gates. They wander the lower halls dripping, looking for something to fill.",
           "The altars were built to pour imperial blood into a hero a little at a time, and the husks still try to pour themselves into anything warm. Stone outside and blood within: steel only chips them, but a purifying seal turns their insides to dust.",
-          "Cardinal Yin did not invent the altar design. It is copied line for line from a chapter of the Heavenly Script describing how the demon-blooded hero's bloodline awakened. Heaven wrote a miracle; the Cardinal simply read ahead and built it with a chisel.",
+          "Cardinal Yin did not invent the altar design. It is copied line for line from a chapter of the Heavenly Script describing how the demon-blooded hero’s bloodline awakened. Heaven wrote a miracle; the Cardinal simply read ahead and built it with a chisel.",
         ],
         drops: [
           { key: "abyssal_silk", min: 1, max: 1, chance: 0.23 },
@@ -350,9 +350,9 @@ export const ZONES_B: ZoneDef[] = [
         resist: "spellcraft",
         rank: 7,
         lore: [
-          "Courtiers who lost the Empress's favour and fled downward instead of upward. They kept their masks, their knives and their manners, and they kill with all three.",
+          "Courtiers who lost the Empress’s favour and fled downward instead of upward. They kept their masks, their knives and their manners, and they kill with all three.",
           "They are trained to slip curses and read talismans before they are cast, but under the velvet they are still flesh. A plain heavy blade, swung without ceremony, offends them deeply and works very well.",
-          "Most fled during Cardinal Yin's coup, having chosen the wrong side, and they still believe a hero is coming to restore them. The Script promised it in so many words: a page about loyal exiles rising with the demon-blooded prince. They have been waiting in the dark for a chapter that was cancelled.",
+          "Most fled during Cardinal Yin’s coup, having chosen the wrong side, and they still believe a hero is coming to restore them. The Script promised it in so many words: a page about loyal exiles rising with the demon-blooded prince. They have been waiting in the dark for a chapter that was cancelled.",
         ],
         drops: [
           { key: "abyssal_silk", min: 1, max: 1, chance: 0.27 },
@@ -392,7 +392,7 @@ export const ZONES_B: ZoneDef[] = [
       lore: [
         "A great fox of mirror-silver fire with nine tails, each reflecting a different corridor. Hunters who chase her follow the wrong tail and walk into walls, pits and each other.",
         "She is no living fox but the gathered illusions of a slaughtered clan, grown a will of her own. She swallows talismans whole, being made of spell herself; only steel that moves faster than her reflections, flying swords from nine angles at once, finds the true tail.",
-        "She guards a sealed burrow at the heart of the Underways that holds nothing but a child's sleeping mat and a fox-tail hairpin. Mei Ying has asked you not to open it, and has never said why. The Vixen lets you pass that door every time, and then bares her teeth.",
+        "She guards a sealed burrow at the heart of the Underways that holds nothing but a child’s sleeping mat and a fox-tail hairpin. Mei Ying has asked you not to open it, and has never said why. The Vixen lets you pass that door every time, and then bares her teeth.",
       ],
       drops: [
         { key: "abyssal_silk", min: 2, max: 3, chance: 0.7 },
@@ -412,7 +412,7 @@ export const ZONES_B: ZoneDef[] = [
       lore: [
         "The spider-demoness who rules the Underways from a palace of hanging silk, older than the Velvet throne itself. Every thread in the dark ends in her fingers. The Empress tolerates her the way one tolerates a cellar.",
         "Yinsi weaves fate-silk, threads spun from the fate lines of whatever her web catches, and sells it to the Ghost-Lantern Market as lucky charms. Her silk plucks flying swords out of the air like flies. A blade wielded close, cutting each thread she pulls, is the only way to reach her body.",
-        "Cardinal Yin paid her in old imperial blood to weave a red thread of Heaven's favour into Ye Xuan's luck. Seen through Fate Sight, her web is gold and red and grey and black, the colours of a whole era. She has been stealing the Script's thread for centuries, one strand at a time, and she would very much like yours.",
+        "Cardinal Yin paid her in old imperial blood to weave a red thread of Heaven’s favour into Ye Xuan’s luck. Seen through Fate Sight, her web is gold and red and grey and black, the colours of a whole era. She has been stealing the Script’s thread for centuries, one strand at a time, and she would very much like yours.",
       ],
       drops: [
         { key: "abyssal_silk", min: 4, max: 6, chance: 1 },
@@ -427,8 +427,8 @@ export const ZONES_B: ZoneDef[] = [
       desc: "Abyssal silk woven in the dark below the Obsidian Throne; light slides off it like water.",
       legendary: {
         slot: "cape",
-        name: "The Underweaver's Fate-Veil",
-        desc: "A mantle of Yinsi's own fate-silk, black until it moves and then every colour of a fate thread at once. Blows aimed at its wearer drift a finger's width aside, as if the threads had other plans. Empress Ye Mo has asked to borrow it three times.",
+        name: "The Underweaver’s Fate-Veil",
+        desc: "A mantle of Yinsi’s own fate-silk, black until it moves and then every colour of a fate thread at once. Blows aimed at its wearer drift a finger’s width aside, as if the threads had other plans. Empress Ye Mo has asked to borrow it three times.",
       },
     },
   },
@@ -441,7 +441,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "Thunder Roc Peaks",
     subtitle: "The storm-road to the floating Citadel",
     realmIndex: 9,
-    desc: "A crown of black crags rises out of the Nine Provinces toward the Upper Realm, and every summit is a lightning rod. Thunder rocs nest on the peaks, storm-pilgrims climb the passes to be struck on purpose, and the Tribunal's sky-riders patrol the last ascent to the Citadel. The weather here is a gatekeeper, and it has opinions.",
+    desc: "A crown of black crags rises out of the Nine Provinces toward the Upper Realm, and every summit is a lightning rod. Thunder rocs nest on the peaks, storm-pilgrims climb the passes to be struck on purpose, and the Tribunal’s sky-riders patrol the last ascent to the Citadel. The weather here is a gatekeeper, and it has opinions.",
     material: "storm_talon",
     monsters: [
       {
@@ -471,9 +471,9 @@ export const ZONES_B: ZoneDef[] = [
         resist: "flyingsword",
         rank: 2,
         lore: [
-          "Crackling motes of storm-Qi that dance in the passes before a thunderhead. One stings. A swarm can stop a cultivator's heart.",
+          "Crackling motes of storm-Qi that dance in the passes before a thunderhead. One stings. A swarm can stop a cultivator’s heart.",
           "Sprites are born where lightning strikes the same rock twice. They ride the wind faster than any sword can turn and simply flow around it; a grounding seal, inked on the spot, draws them in and snuffs them out.",
-          "When a cultivator dies under his breakthrough tribulation, a squall sprite is born from the last bolt. They are the leftover will of Heaven's Corrections, small and stupid and still obeying. You have killed thousands of them, and by the Script's reckoning a good many were meant for you.",
+          "When a cultivator dies under his breakthrough tribulation, a squall sprite is born from the last bolt. They are the leftover will of Heaven’s Corrections, small and stupid and still obeying. You have killed thousands of them, and by the Script’s reckoning a good many were meant for you.",
         ],
         drops: [
           { key: "storm_talon", min: 1, max: 1, chance: 0.17 },
@@ -490,7 +490,7 @@ export const ZONES_B: ZoneDef[] = [
         rank: 3,
         lore: [
           "Year-old rocs already larger than a man, too heavy to soar and too proud to walk. They flap from crag to crag shrieking, and attack anything that comes near the nests.",
-          "A fledgling's feathers have not yet learned to carry lightning, and its wings are its only real defence. Flying swords harry it into a clumsy fall; on the ground it is merely clumsy, and loud.",
+          "A fledgling’s feathers have not yet learned to carry lightning, and its wings are its only real defence. Flying swords harry it into a clumsy fall; on the ground it is merely clumsy, and loud.",
           "Roc parents abandon one fledgling in every clutch to see if it can climb back to the nest alone. The ones that make it become storm-kings. In your first life, on a mountain road long before the Correction, you carried one of the abandoned ones up in your sleeve.",
         ],
         drops: [
@@ -510,7 +510,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Iron pillars carved like stern officials, planted along the ascent by the Upper Tribunal. When a trespasser passes, they wake, walk and call down the lightning.",
           "Each sentinel is a Tribunal verdict given a body, and its inscription names the crime it punishes. Steel rings off the iron, but a single altered character in the inscription confuses it, and a confused sentinel strikes itself.",
-          "The highest sentinels name only one crime, refusing one's written role, and their verdict is far older than the Tribunal. They were recast from older pillars that stood here ten thousand years ago, waiting for a man whose name they were not permitted to carry. You are the first to walk past who makes them hum.",
+          "The highest sentinels name only one crime, refusing one’s written role, and their verdict is far older than the Tribunal. They were recast from older pillars that stood here ten thousand years ago, waiting for a man whose name they were not permitted to carry. You are the first to walk past who makes them hum.",
         ],
         drops: [
           { key: "storm_talon", min: 1, max: 1, chance: 0.2 },
@@ -546,9 +546,9 @@ export const ZONES_B: ZoneDef[] = [
         resist: "spellcraft",
         rank: 6,
         lore: [
-          "A scaled, hoofed beast wreathed in blue fire that runs on the wind itself. Its appearance is said to herald a sage's birth; on these peaks it usually heralds being trampled.",
+          "A scaled, hoofed beast wreathed in blue fire that runs on the wind itself. Its appearance is said to herald a sage’s birth; on these peaks it usually heralds being trampled.",
           "Qilin are celestial beasts and drink spells like dew. They are swift but slender-legged, and a flying sword that cuts the air ahead of one forces it down. A downed qilin is no longer auspicious at all.",
-          "The qilin of the peaks once ran ahead of Heaven's chosen to mark their road to the Citadel. When Jiang Wuya made his first ascent they did not come, and the Tribunal hushed it up. The star-oracle Mo Qing claims they stopped answering Heaven on the night you were reborn.",
+          "The qilin of the peaks once ran ahead of Heaven’s chosen to mark their road to the Citadel. When Jiang Wuya made his first ascent they did not come, and the Tribunal hushed it up. The star-oracle Mo Qing claims they stopped answering Heaven on the night you were reborn.",
         ],
         drops: [
           { key: "storm_talon", min: 1, max: 1, chance: 0.27 },
@@ -586,7 +586,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "A grown roc, its wingspan wide enough to darken a village and its feathers crackling with stored storm. It hunts storm-pilgrims, ibex and, when hungry, Tribunal patrols.",
           "Rocs fight in the air and only in the air, with talons that shear through armour. A blade reaches only what the roc allows it to reach; a flying sword can follow it up into the storm, where it is proud and careless.",
-          "For three thousand years the rocs carried the Tribunal's sky-riders on contract, paid in spirit-fruit from the Citadel orchards. Lately they have begun refusing the contract, and the sky-riders have begun walking. Ling Xiao says the rocs finally learned what the Tribunal does with those it judges.",
+          "For three thousand years the rocs carried the Tribunal’s sky-riders on contract, paid in spirit-fruit from the Citadel orchards. Lately they have begun refusing the contract, and the sky-riders have begun walking. Ling Xiao says the rocs finally learned what the Tribunal does with those it judges.",
         ],
         drops: [
           { key: "storm_talon", min: 1, max: 2, chance: 0.35 },
@@ -606,8 +606,8 @@ export const ZONES_B: ZoneDef[] = [
       rank: 9,
       lore: [
         "Armoured lancers of the Upper Tribunal on grey roc-back, guarding the last ascent to the Citadel. Their lances throw lightning, and they deliver their verdicts at a gallop.",
-        "Their armour is warded against flying steel and they are drilled to knock swords from the air. Unhorsed, though, they are heavy and slow; cut the roc's harness and fight them on the rock with a blade.",
-        "Every sky-rider swears to carry Heaven's verdict, and every oath is kept on a jade slip in the Tribunal Hall. Since Marshal Ling Xiao defected, the slips have been cracking one by one, each on the night its rider began to doubt. The Tribunal counts the cracks every morning and never publishes the number.",
+        "Their armour is warded against flying steel and they are drilled to knock swords from the air. Unhorsed, though, they are heavy and slow; cut the roc’s harness and fight them on the rock with a blade.",
+        "Every sky-rider swears to carry Heaven’s verdict, and every oath is kept on a jade slip in the Tribunal Hall. Since Marshal Ling Xiao defected, the slips have been cracking one by one, each on the night its rider began to doubt. The Tribunal counts the cracks every morning and never publishes the number.",
       ],
       drops: [
         { key: "storm_talon", min: 2, max: 3, chance: 0.7 },
@@ -637,14 +637,14 @@ export const ZONES_B: ZoneDef[] = [
       ],
     },
     gear: {
-      setName: "Storm-Talon Skyrider's Panoply",
+      setName: "Storm-Talon Skyrider’s Panoply",
       prefix: "Storm-Talon",
       desc: "Roc talons bound with thunder-wood and storm-silk; it crackles an hour before the rain.",
       legendary: {
         slot: "weapon",
         style: "flyingsword",
         name: "Ninth-Thunder Pinion",
-        desc: "A flying sword grown from Kunlei's longest flight-feather, which it shed at your feet after the duel. It leaves the hand before it is thrown and returns like a bird to its keeper. In storms it hums an old Cloudpeak marching song that no one else alive remembers.",
+        desc: "A flying sword grown from Kunlei’s longest flight-feather, which it shed at your feet after the duel. It leaves the hand before it is thrown and returns like a bird to its keeper. In storms it hums an old Cloudpeak marching song that no one else alive remembers.",
       },
     },
   },
@@ -655,9 +655,9 @@ export const ZONES_B: ZoneDef[] = [
   {
     id: "cloud_sea",
     name: "The Sea of Clouds",
-    subtitle: "Where the Citadel's shadow swims",
+    subtitle: "Where the Citadel’s shadow swims",
     realmIndex: 10,
-    desc: "Beneath the floating Citadel of the Upper Realm an ocean of cloud rolls from horizon to horizon, deep enough to drown a mountain. Cloud whales sound in its billows, celestial sentinels stand on islands of white jade, and the Heavenly Hounds bay at anyone who climbs the Verdict Stair without leave. Look down and you see the Nine Provinces; look up and you see the Tribunal's foundations, and the chains.",
+    desc: "Beneath the floating Citadel of the Upper Realm an ocean of cloud rolls from horizon to horizon, deep enough to drown a mountain. Cloud whales sound in its billows, celestial sentinels stand on islands of white jade, and the Heavenly Hounds bay at anyone who climbs the Verdict Stair without leave. Look down and you see the Nine Provinces; look up and you see the Tribunal’s foundations, and the chains.",
     material: "cloudsea_scale",
     monsters: [
       {
@@ -726,7 +726,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Grey ghosts that drift up out of the cloud clutching petitions no one ever read. They were mortals and minor cultivators who climbed to beg the Tribunal for mercy, and fell.",
           "They are bound to the Cloud Sea by their unanswered appeals. Steel cannot touch them, but a seal that accepts their petition, even one written by a passing hunter, releases them; what remains is a scale of cloud-crystal and an awkward silence.",
-          "Qing Mo keeps a ledger of every petition the Upper Court ignored, in ink that binds history. She once showed you its oldest page: a Cloudpeak elder's appeal from ten thousand years ago, addressed to Heaven itself, begging it to stop a Correction. Someone had answered in red ink, with a single character: No.",
+          "Qing Mo keeps a ledger of every petition the Upper Court ignored, in ink that binds history. She once showed you its oldest page: a Cloudpeak elder’s appeal from ten thousand years ago, addressed to Heaven itself, begging it to stop a Correction. Someone had answered in red ink, with a single character: No.",
         ],
         drops: [
           { key: "cloudsea_scale", min: 1, max: 1, chance: 0.22 },
@@ -744,7 +744,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Tall white herons with crests of living jade that wade the cloud-shallows hunting cloud fish. They are sacred to the Citadel, and killing one was once a crime.",
           "Herons strike with beaks like spears and take flight at the first sign of trouble, which in their view means anyone. Flying swords catch them in the air; anything slower watches them leave.",
-          "The herons once carried letters between the young Empress and the brilliant cultivator Cang, in the years when they founded the Tribunal together. The birds still fly that route every evening, from the Cloud Hall to the Patriarch's empty tower, carrying nothing.",
+          "The herons once carried letters between the young Empress and the brilliant cultivator Cang, in the years when they founded the Tribunal together. The birds still fly that route every evening, from the Cloud Hall to the Patriarch’s empty tower, carrying nothing.",
         ],
         drops: [
           { key: "cloudsea_scale", min: 1, max: 1, chance: 0.25 },
@@ -763,7 +763,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Masked agents of Cardinal Yin who comb the Cloud Sea for fugitives, defectors and inconvenient witnesses. Their silver masks are blank except for a single eye.",
           "They carry warding charms that eat spells, and they never fight fair. Under the silver they are mortal, though, and a blade that breaks the mask breaks the nerve behind it; few of them have ever been seen bare-faced, even by each other.",
-          "Every mask is cast from the same mould, and the mould is a face from the Heavenly Script, the face Heaven gave to the loyal servants of the final hero. The Cardinal simply handed the Script's extras a uniform. When one of them kneels to you, as a few have, the mask cracks down the middle on its own.",
+          "Every mask is cast from the same mould, and the mould is a face from the Heavenly Script, the face Heaven gave to the loyal servants of the final hero. The Cardinal simply handed the Script’s extras a uniform. When one of them kneels to you, as a few have, the mask cracks down the middle on its own.",
         ],
         drops: [
           { key: "cloudsea_scale", min: 1, max: 1, chance: 0.25 },
@@ -780,7 +780,7 @@ export const ZONES_B: ZoneDef[] = [
         resist: "flyingsword",
         rank: 7,
         lore: [
-          "A pale sea-dragon of the clouds, long as a river, that coils among the Citadel's foundations. The cloud fishermen pray to it and leave it koi.",
+          "A pale sea-dragon of the clouds, long as a river, that coils among the Citadel’s foundations. The cloud fishermen pray to it and leave it koi.",
           "Its scales overlap like roof tiles and turn aside thrown steel, but it fights close, coiling and crushing. A blade drawn at the right moment opens the softer hide between the coils.",
           "Cloud serpents were once true dragons who bowed to the Tribunal for a place in the sky and paid with their horns. The horns are mounted on the walls of the Tribunal Hall. Since the Sky Gate began to hum, the serpents have been rising toward it, and the horns on the wall have begun to weep.",
         ],
@@ -799,8 +799,8 @@ export const ZONES_B: ZoneDef[] = [
         resist: "flyingsword",
         rank: 8,
         lore: [
-          "Towering armoured celestials of light who stand where the Cloud Sea meets the Citadel's walls. They do not speak, sleep or retreat.",
-          "A cloud-wall celestial is less a being than a law given armour: none shall rise uninvited. Flying swords shatter on its shield of light, but a talisman of invitation, written in the Citadel's script, unmakes it from within.",
+          "Towering armoured celestials of light who stand where the Cloud Sea meets the Citadel’s walls. They do not speak, sleep or retreat.",
+          "A cloud-wall celestial is less a being than a law given armour: none shall rise uninvited. Flying swords shatter on its shield of light, but a talisman of invitation, written in the Citadel’s script, unmakes it from within.",
           "They were raised by a pact with Heaven when the Tribunal was founded, and they guard not the Citadel but the Sky Gate behind it. Empress Hua Qing has quietly learned to write invitations. She has not yet decided whether to hand you the brush.",
         ],
         drops: [
@@ -820,8 +820,8 @@ export const ZONES_B: ZoneDef[] = [
       rank: 9,
       lore: [
         "The great white hound who leads the Heavenly Hounds, large as a war-horse and three thousand years old. When it bays at the moon, the moon dims.",
-        "Its hide is as hard as a warhorse's barding and turns blades. But it hunts by leaping, and a hound in the air is a target; flying swords that meet it mid-leap bring it down hard.",
-        "It was Cang's own hound in the years before he traded his conscience for longevity. When the Patriarch fled, it was left chained in the empty kennel. It hunts you because it was told to, and because it is lonely; the Empress has asked, quietly, that you make it quick.",
+        "Its hide is as hard as a warhorse’s barding and turns blades. But it hunts by leaping, and a hound in the air is a target; flying swords that meet it mid-leap bring it down hard.",
+        "It was Cang’s own hound in the years before he traded his conscience for longevity. When the Patriarch fled, it was left chained in the empty kennel. It hunts you because it was told to, and because it is lonely; the Empress has asked, quietly, that you make it quick.",
       ],
       drops: [
         { key: "cloudsea_scale", min: 2, max: 3, chance: 0.7 },
@@ -851,12 +851,12 @@ export const ZONES_B: ZoneDef[] = [
       ],
     },
     gear: {
-      setName: "Cloud-Tide Wayfarer's Vestments",
+      setName: "Cloud-Tide Wayfarer’s Vestments",
       prefix: "Cloud-Tide",
       desc: "Cloud-sea scales stitched with white-jade thread; it is never quite where a blow lands.",
       legendary: {
         slot: "armor",
-        name: "Taixu's Pearl-Hide Robe",
+        name: "Taixu’s Pearl-Hide Robe",
         desc: "A robe cut from hide Taixu sloughed around an old chain-wound, pale as pearl and cool as rain. Its wearer feels a vast, slow heartbeat beneath their own. It weighs nothing at all, as if it is still trying to carry something heavier.",
       },
     },
@@ -870,7 +870,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "Ruins of the Starfall Court",
     subtitle: "Where the mandate charts went dark",
     realmIndex: 11,
-    desc: "On the Starfall Court's broken outer rings, terraces of pale crystal float among the wreckage of fallen stars and toppled astrolabes. For ten thousand years astrologers read Heaven's mandate here; now the charts are dark, the outer observatories abandoned, and the things that once served the Script wander the ruins without orders. Some of them are still reading.",
+    desc: "On the Starfall Court’s broken outer rings, terraces of pale crystal float among the wreckage of fallen stars and toppled astrolabes. For ten thousand years astrologers read Heaven’s mandate here; now the charts are dark, the outer observatories abandoned, and the things that once served the Script wander the ruins without orders. Some of them are still reading.",
     material: "fallen_star_core",
     monsters: [
       {
@@ -883,7 +883,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Silver hares with tails of trailing starlight that race across the crystal terraces too fast to follow. They burrow into fallen stars and live on starlight moss.",
           "Comet hares are skittish and absurdly quick, and a blade only ever cuts their afterimage; a flying sword can match their speed. Roasted, they glow faintly on the plate, which the Starfall novices find either delightful or upsetting.",
-          "The star-maidens say a comet hare always runs toward where the next star will fall. On the night Heaven's Daughter was born, every hare in the Court ran south, to a village on the southern shore. They still run there every New Year, and lie down beside a lamp left burning in a window.",
+          "The star-maidens say a comet hare always runs toward where the next star will fall. On the night Heaven’s Daughter was born, every hare in the Court ran south, to a village on the southern shore. They still run there every New Year, and lie down beside a lamp left burning in a window.",
         ],
         drops: [
           { key: "fallen_star_core", min: 1, max: 1, chance: 0.15 },
@@ -919,7 +919,7 @@ export const ZONES_B: ZoneDef[] = [
         rank: 3,
         lore: [
           "Huge bristled boars with starlight in their tusks, rooting through the craters where stars have fallen. They eat star-fragments and grow as dense and heavy as iron.",
-          "A star-boar's tusks are starsteel and its hide is thick, but it charges in straight lines and turns slowly. A heavy blade in the flank as it wheels ends the fight. The meat is tough and faintly humming; cooks marinate it overnight in moon-pearl brine.",
+          "A star-boar’s tusks are starsteel and its hide is thick, but it charges in straight lines and turns slowly. A heavy blade in the flank as it wheels ends the fight. The meat is tough and faintly humming; cooks marinate it overnight in moon-pearl brine.",
           "The boars keep rooting in one crater on the southern rings, where a star fell five hundred years ago with a newborn girl inside it. They have dug it into a pit a hundred feet deep. When you told Xing Lan, she went very quiet, and then asked what they had found.",
         ],
         drops: [
@@ -939,7 +939,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Astrologers of the Starfall Court who could not bear the dark charts and fled into the ruins. They wander the terraces in tattered star-robes, reciting prophecies that no longer come true.",
           "Their minds are gone but their art remains: they read spells before they are cast and turn them aside. Close in with a blade before they finish reading you, and they fall like the old men they are.",
-          "They were the mandate's most faithful readers, and when the charts went dark they lost the only voice they had ever obeyed. Grand Astrologer Heng sends men to bring them home. They flee from his men, and walk without fear toward you, begging you to tell them what happens next.",
+          "They were the mandate’s most faithful readers, and when the charts went dark they lost the only voice they had ever obeyed. Grand Astrologer Heng sends men to bring them home. They flee from his men, and walk without fear toward you, begging you to tell them what happens next.",
         ],
         drops: [
           { key: "fallen_star_core", min: 1, max: 1, chance: 0.22 },
@@ -975,9 +975,9 @@ export const ZONES_B: ZoneDef[] = [
         weak: "flyingsword",
         rank: 6,
         lore: [
-          "Black-and-silver cranes marked with the seven stars of the Dipper, who once carried Heaven's mandate scrolls to the sects of the Nine Provinces. Now they circle the ruins with nowhere left to fly.",
+          "Black-and-silver cranes marked with the seven stars of the Dipper, who once carried Heaven’s mandate scrolls to the sects of the Nine Provinces. Now they circle the ruins with nowhere left to fly.",
           "They strike with beaks of starsteel and climb faster than any other bird alive. A flying sword can follow them up into the dark; a blade cannot.",
-          "Each crane remembers every scroll it ever carried. The oldest carried the mandate that named Cloudpeak's founder a villain to be corrected, ten thousand years ago. Once a year it still circles over Cloudpeak Ridge, and never lands.",
+          "Each crane remembers every scroll it ever carried. The oldest carried the mandate that named Cloudpeak’s founder a villain to be corrected, ten thousand years ago. Once a year it still circles over Cloudpeak Ridge, and never lands.",
         ],
         drops: [
           { key: "fallen_star_core", min: 1, max: 1, chance: 0.27 },
@@ -995,8 +995,8 @@ export const ZONES_B: ZoneDef[] = [
         rank: 7,
         lore: [
           "A towering figure of stars joined by lines of silver, shaped like the Archer constellation. It steps down from the dark charts and looses arrows of starfire across the ruins.",
-          "The constellation constructs were the Court's guardians, each drawn from a figure of the heavens and bound to the charts. Blades pass harmlessly between its stars; a talisman that redraws a single line of its constellation turns it into a different figure, and leaves it lost.",
-          "When the charts went dark the Archer was mid-shot, and its arrow still hangs in the sky above the Court, drawn and aimed. The star-oracle Mo Qing says it is aimed at whoever the Scribe chooses next. It has been drifting, very slowly, toward the Saintess's observatory.",
+          "The constellation constructs were the Court’s guardians, each drawn from a figure of the heavens and bound to the charts. Blades pass harmlessly between its stars; a talisman that redraws a single line of its constellation turns it into a different figure, and leaves it lost.",
+          "When the charts went dark the Archer was mid-shot, and its arrow still hangs in the sky above the Court, drawn and aimed. The star-oracle Mo Qing says it is aimed at whoever the Scribe chooses next. It has been drifting, very slowly, toward the Saintess’s observatory.",
         ],
         drops: [
           { key: "fallen_star_core", min: 1, max: 1, chance: 0.3 },
@@ -1013,9 +1013,9 @@ export const ZONES_B: ZoneDef[] = [
         resist: "spellcraft",
         rank: 8,
         lore: [
-          "A ray as wide as a courtyard whose back mirrors a night sky no one has ever charted. It swims the void between the Court's broken rings, feeding on falling starlight.",
-          "Its back is a living chart, and spells slide off it into its own stars. Its belly, though, is soft and pale as any fish's, and a blade that reaches under the wing as it skims a terrace cuts deep.",
-          "The sky on a ray's back shifts as it grows, and the astrologers have realised it shows the heavens as they will be a thousand years from now. The youngest rays show empty space where the Scribe's signature has always hung. Grand Astrologer Heng has ordered them all destroyed, and quietly keeps the skins.",
+          "A ray as wide as a courtyard whose back mirrors a night sky no one has ever charted. It swims the void between the Court’s broken rings, feeding on falling starlight.",
+          "Its back is a living chart, and spells slide off it into its own stars. Its belly, though, is soft and pale as any fish’s, and a blade that reaches under the wing as it skims a terrace cuts deep.",
+          "The sky on a ray’s back shifts as it grows, and the astrologers have realised it shows the heavens as they will be a thousand years from now. The youngest rays show empty space where the Scribe’s signature has always hung. Grand Astrologer Heng has ordered them all destroyed, and quietly keeps the skins.",
         ],
         drops: [
           { key: "fallen_star_core", min: 1, max: 2, chance: 0.33 },
@@ -1035,7 +1035,7 @@ export const ZONES_B: ZoneDef[] = [
       lore: [
         "A sinuous drake of black scales studded with stars that feeds on the light of dimmed chart-stars. When it coils around a fallen star, the star goes out.",
         "It is armoured in starsteel scale that blunts any blade. But it flies in long arcs between the rings, and a hunter with flying swords who waits for the top of the arc can strike its wings.",
-        "The stardrake swallowed the light of the chart that named Heaven's Daughter, and the chart's last star still burns in its gullet. Fate Sight shows the star's thread running to Xing Lan, gold fraying into grey. She has asked you to bring it back, and has not said what she means to do with it.",
+        "The stardrake swallowed the light of the chart that named Heaven’s Daughter, and the chart’s last star still burns in its gullet. Fate Sight shows the star’s thread running to Xing Lan, gold fraying into grey. She has asked you to bring it back, and has not said what she means to do with it.",
       ],
       drops: [
         { key: "fallen_star_core", min: 2, max: 3, chance: 0.7 },
@@ -1054,8 +1054,8 @@ export const ZONES_B: ZoneDef[] = [
       rank: 10,
       lore: [
         "The great orrery at the heart of the ruins, a machine of brass rings and captive stars a mile across, turning slowly in the void. It once drove every mandate chart at once. Now it guards itself.",
-        "Its rings are inscribed in Heaven's own script, and spells written by mortal hands wither against them. But the rings are only brass and starsteel, and a blade that breaks a bearing makes the whole engine shudder and lurch.",
-        "The Orrery was not built by the Starfall Court; the Court was built around it. At its centre, where the main star should be, stands a writing desk, and on the desk lies a single page in the Scribe's hand: the plan for this era. It is three chapters out of date, and there is a smudge where your name used to be.",
+        "Its rings are inscribed in Heaven’s own script, and spells written by mortal hands wither against them. But the rings are only brass and starsteel, and a blade that breaks a bearing makes the whole engine shudder and lurch.",
+        "The Orrery was not built by the Starfall Court; the Court was built around it. At its centre, where the main star should be, stands a writing desk, and on the desk lies a single page in the Scribe’s hand: the plan for this era. It is three chapters out of date, and there is a smudge where your name used to be.",
       ],
       drops: [
         { key: "fallen_star_core", min: 4, max: 6, chance: 1 },
@@ -1065,12 +1065,12 @@ export const ZONES_B: ZoneDef[] = [
       ],
     },
     gear: {
-      setName: "Fallen-Star Astrologer's Raiment",
+      setName: "Fallen-Star Astrologer’s Raiment",
       prefix: "Fallen-Star",
       desc: "Fallen-star cores set in starsteel and dark silk; it glimmers like a sky no one has charted.",
       legendary: {
         slot: "treasure",
-        name: "The Orrery's Last Star",
+        name: "The Orrery’s Last Star",
         desc: "A pendant holding the star that once burned at the heart of the Mandate Orrery, now small enough to close a hand around. It shows its wearer a sky that has not happened yet, and keeps changing its mind. Xing Lan likes to hold it and watch the future fail to decide.",
       },
     },
@@ -1084,7 +1084,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "Nine-Heavens Relic Ruins",
     subtitle: "A broken pagoda in the shadow of the Eclipse",
     realmIndex: 12,
-    desc: "Where the sky thins toward the Crimson Eclipse, the shattered Nine-Heavens Pagoda drifts on islands of floating rubble, each floor a ruin from a different age. Its bells still toll for immortals dead for ten thousand years, dragon bones lie coiled across its stairs, and since Heaven raised the Echo Legion the rewritten Sons of Destiny walk its halls in ink and ash. Matriarch Chi Yue's exiles call it the attic of history.",
+    desc: "Where the sky thins toward the Crimson Eclipse, the shattered Nine-Heavens Pagoda drifts on islands of floating rubble, each floor a ruin from a different age. Its bells still toll for immortals dead for ten thousand years, dragon bones lie coiled across its stairs, and since Heaven raised the Echo Legion the rewritten Sons of Destiny walk its halls in ink and ash. Matriarch Chi Yue’s exiles call it the attic of history.",
     material: "pagoda_relic_shard",
     monsters: [
       {
@@ -1095,8 +1095,8 @@ export const ZONES_B: ZoneDef[] = [
         weak: "spellcraft",
         rank: 1,
         lore: [
-          "Spirits that live inside the pagoda's great bronze bells and ring them at intruders. The sound alone can knock a mortal senseless and rattle an immortal's teeth.",
-          "A bell spirit is the echo of a temple ringer's devotion, still ringing long after the temple fell. Swords only make it ring louder; a silencing seal pasted on the bronze sends it to sleep mid-toll.",
+          "Spirits that live inside the pagoda’s great bronze bells and ring them at intruders. The sound alone can knock a mortal senseless and rattle an immortal’s teeth.",
+          "A bell spirit is the echo of a temple ringer’s devotion, still ringing long after the temple fell. Swords only make it ring louder; a silencing seal pasted on the bronze sends it to sleep mid-toll.",
           "Every bell in the pagoda was cast to toll when Heaven chose a new Son of Destiny. Since the Echo Legion rose they have rung without pause, one toll for every resurrection, and the spirits are exhausted. Some of them, when you silence them, seem to say thank you.",
         ],
         drops: [
@@ -1134,7 +1134,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Stone lions as large as elephants, a pair flanking every gate of the pagoda. They prowl when no one is looking and pounce when anyone is.",
           "Each lion is carved from a single block of relic-stone with a mane thick as rampart masonry. Flying swords skitter off it; a heavy blade that cracks the stone along its carving lines is what brings one down.",
-          "The male lions guard the front gates and the lionesses the back, and the lionesses are older. Under each lioness's paw is a stone ball carved with the name of the pagoda's founder, and every name has been scratched out. Heaven did to the founder of the Nine-Heavens Pagoda exactly what it did to you.",
+          "The male lions guard the front gates and the lionesses the back, and the lionesses are older. Under each lioness’s paw is a stone ball carved with the name of the pagoda’s founder, and every name has been scratched out. Heaven did to the founder of the Nine-Heavens Pagoda exactly what it did to you.",
         ],
         drops: [
           { key: "pagoda_relic_shard", min: 1, max: 1, chance: 0.22 },
@@ -1153,7 +1153,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Translucent figures of ancient immortals who walk the upper floors, still meditating, still teaching, still fighting duels long since finished. They take every visitor for a rival.",
           "These are not ghosts but imprints, left in the relic-stone by immortals too powerful to fade. Steel passes through them as through a reflection; a talisman that breaks the imprint scatters them like startled fish.",
-          "None of them have names, and the pagoda's records have been scraped clean. Fate Sight shows each of them wearing a black thread, the mark of the Corrected. The pagoda was never a temple: it was where Heaven stored the villains it had erased, so that it would not have to look at them.",
+          "None of them have names, and the pagoda’s records have been scraped clean. Fate Sight shows each of them wearing a black thread, the mark of the Corrected. The pagoda was never a temple: it was where Heaven stored the villains it had erased, so that it would not have to look at them.",
         ],
         drops: [
           { key: "pagoda_relic_shard", min: 1, max: 1, chance: 0.22 },
@@ -1169,7 +1169,7 @@ export const ZONES_B: ZoneDef[] = [
         weak: "flyingsword",
         rank: 5,
         lore: [
-          "Phoenixes of grey ash and dim embers that fly the pagoda's open floors in search of a fire hot enough to be reborn in. Their cries are thin, sad and very loud.",
+          "Phoenixes of grey ash and dim embers that fly the pagoda’s open floors in search of a fire hot enough to be reborn in. Their cries are thin, sad and very loud.",
           "A phoenix remnant failed its rebirth and cannot properly die either. It is quick and frail; flying swords scatter its ash, and if a hunter is lucky, a single true feather is left behind.",
           "These are the phoenixes of the three Immortal Monarchs, who flew to the Eclipse with their masters and failed with them. Chi Yue keeps their tail-feathers in a vase beside the Scarlet Throne. She says it was not the phoenixes' fault, and pours a cup for them too.",
         ],
@@ -1181,7 +1181,7 @@ export const ZONES_B: ZoneDef[] = [
       },
       {
         id: "relic_ruins_tomb_guard",
-        name: "Monarch's Tomb-Guard",
+        name: "Monarch’s Tomb-Guard",
         title: "Sentinel of a Drifting Tomb",
         kind: "undead",
         weak: "spellcraft",
@@ -1208,7 +1208,7 @@ export const ZONES_B: ZoneDef[] = [
         rank: 7,
         lore: [
           "A pale soldier of ink and ash wearing the face of Duan Lie, war-god of the Ashen Wastes, at the head of a column of Echo soldiers. It calls on its enemies to kneel as written.",
-          "Echoes fight the way the Script described their originals, not the way they truly were. The war-god's Echo meets blades with perfect written technique, but it was never written to face an enemy from above, and flying swords break it from the sky.",
+          "Echoes fight the way the Script described their originals, not the way they truly were. The war-god’s Echo meets blades with perfect written technique, but it was never written to face an enemy from above, and flying swords break it from the sky.",
           "War-Queen Feng Ling has broken it twice, complaining both times that it fought worse than the original. She is right: an Echo is only what the Script bothered to remember of a man, and the Script never cared why Duan Lie fought. It kept the arrogance and the march, and threw the rest away.",
         ],
         drops: [
@@ -1246,9 +1246,9 @@ export const ZONES_B: ZoneDef[] = [
       resist: "spellcraft",
       rank: 9,
       lore: [
-        "An Echo of Lin Feng, the first Son of Destiny of this era: young, furious and lit by a ring on his finger that holds an old man's ghost. Every time, it shouts the speech the Script wrote for his triumph.",
-        "The ring holds an echo of Elder Mo, which turns aside spells as it did in the original's legend. But Lin Feng was written as a swordsman of the ground who never learned to look up, and flying swords bring him down.",
-        "The real Lin Feng's fate is whatever you made of it; the Echo does not care. It is what Heaven believes he should have been. When it falls, the ring cracks, and the old man's echo inside says, very quietly, that he always wondered who would write the next one.",
+        "An Echo of Lin Feng, the first Son of Destiny of this era: young, furious and lit by a ring on his finger that holds an old man’s ghost. Every time, it shouts the speech the Script wrote for his triumph.",
+        "The ring holds an echo of Elder Mo, which turns aside spells as it did in the original’s legend. But Lin Feng was written as a swordsman of the ground who never learned to look up, and flying swords bring him down.",
+        "The real Lin Feng’s fate is whatever you made of it; the Echo does not care. It is what Heaven believes he should have been. When it falls, the ring cracks, and the old man’s echo inside says, very quietly, that he always wondered who would write the next one.",
       ],
       drops: [
         { key: "pagoda_relic_shard", min: 2, max: 3, chance: 0.7 },
@@ -1266,9 +1266,9 @@ export const ZONES_B: ZoneDef[] = [
       resist: "blade",
       rank: 10,
       lore: [
-        "Three Immortal Monarchs who each swore to end the Matriarch of the Eclipse, raised by Heaven and fused into a single towering revenant with three crowned heads. It guards the pagoda's ninth floor, where the sky is thinnest.",
-        "Each head commands a different art, and between them they have answered every sword ever raised against them. But they are stitched together by Heaven's script, and spellcraft that writes a single disagreement between the heads sets them fighting one another.",
-        "One of the three was your third disciple in your first life, one of the boys who carried a torch up Cloudpeak's stair when the Correction came, and who rose to Monarch on the luck he was paid for it. When the revenant falls his head is the last to close its eyes. He looks at you as if he has waited ten thousand years to say something, and still cannot.",
+        "Three Immortal Monarchs who each swore to end the Matriarch of the Eclipse, raised by Heaven and fused into a single towering revenant with three crowned heads. It guards the pagoda’s ninth floor, where the sky is thinnest.",
+        "Each head commands a different art, and between them they have answered every sword ever raised against them. But they are stitched together by Heaven’s script, and spellcraft that writes a single disagreement between the heads sets them fighting one another.",
+        "One of the three was your third disciple in your first life, one of the boys who carried a torch up Cloudpeak’s stair when the Correction came, and who rose to Monarch on the luck he was paid for it. When the revenant falls his head is the last to close its eyes. He looks at you as if he has waited ten thousand years to say something, and still cannot.",
       ],
       drops: [
         { key: "pagoda_relic_shard", min: 4, max: 6, chance: 1 },
@@ -1284,7 +1284,7 @@ export const ZONES_B: ZoneDef[] = [
       legendary: {
         slot: "head",
         name: "Crown of the Three Monarchs",
-        desc: "The Revenant's three crowns, fused into one dark circlet by the force of its fall. It whispers in three voices, each certain the other two are lying. Matriarch Chi Yue laughed until she wept the first time she saw you wear it.",
+        desc: "The Revenant’s three crowns, fused into one dark circlet by the force of its fall. It whispers in three voices, each certain the other two are lying. Matriarch Chi Yue laughed until she wept the first time she saw you wear it.",
       },
     },
   },
@@ -1297,7 +1297,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "The Unwritten Edge",
     subtitle: "Beyond the last page of the Heavenly Script",
     realmIndex: 13,
-    desc: "Past the Crimson Eclipse, where Matriarch Chi Yue's wound in the sky opens onto nothing, the world simply stops being written. Ash of burned pages drifts over half-finished mountains, Correction wardens patrol the margins in red lacquer, and the Echoes of every Son of Destiny march toward the one desk at the end of everything. Somewhere ahead the Scribe is still writing, and the ink is still wet.",
+    desc: "Past the Crimson Eclipse, where Matriarch Chi Yue’s wound in the sky opens onto nothing, the world simply stops being written. Ash of burned pages drifts over half-finished mountains, Correction wardens patrol the margins in red lacquer, and the Echoes of every Son of Destiny march toward the one desk at the end of everything. Somewhere ahead the Scribe is still writing, and the ink is still wet.",
     material: "script_ash",
     monsters: [
       {
@@ -1309,7 +1309,7 @@ export const ZONES_B: ZoneDef[] = [
         rank: 1,
         lore: [
           "Shapeless blots of living ink that ooze across the half-written ground, swallowing whatever they cover. Where a blot has passed, the rock beneath is simply gone, as if crossed out.",
-          "A blot is a slip of the Scribe's pen that was never cleaned up. Steel sinks into it and comes out stained; but a few written words, any words at all, give it something to be, and then it is only ink.",
+          "A blot is a slip of the Scribe’s pen that was never cleaned up. Steel sinks into it and comes out stained; but a few written words, any words at all, give it something to be, and then it is only ink.",
           "The blots cluster thickest where the Script was rewritten in a hurry. At the edge there is a great dark lake of them, larger than any province. Seen from above, its shoreline traces the shape of Cloudpeak Ridge.",
         ],
         drops: [
@@ -1328,7 +1328,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Many-legged things of grey paper and ash that live where the written world gives out. They scuttle along the lips of half-finished cliffs, eating whatever falls off.",
           "Margin crawlers are notes the Scribe scribbled in the margins and forgot, grown legs and an appetite. Their paper shells tear easily under a blade; they are dangerous only in numbers, and their numbers are those of every forgotten note.",
-          "Read a crawler's shell before it crumbles and you find the note it once was. Most are dull: more rain here, kill the uncle, a treasure in this cave. One said, in a cramped hand, he will refuse again, and was dated ten thousand years ago.",
+          "Read a crawler’s shell before it crumbles and you find the note it once was. Most are dull: more rain here, kill the uncle, a treasure in this cave. One said, in a cramped hand, he will refuse again, and was dated ten thousand years ago.",
         ],
         drops: [
           { key: "script_ash", min: 1, max: 1, chance: 0.18 },
@@ -1364,8 +1364,8 @@ export const ZONES_B: ZoneDef[] = [
         resist: "spellcraft",
         rank: 4,
         lore: [
-          "Tall, faceless figures in armour of red lacquer, Heaven's own enforcers, who patrol the margins of the Script. Wherever a story strays, wardens are sent to bring it back.",
-          "A warden's armour is lacquered in the Scribe's red ink and shrugs off any spell written in another hand. Under the lacquer, though, there is only paper, and a heavy blade that cracks the shell finds nothing to stop it.",
+          "Tall, faceless figures in armour of red lacquer, Heaven’s own enforcers, who patrol the margins of the Script. Wherever a story strays, wardens are sent to bring it back.",
+          "A warden’s armour is lacquered in the Scribe’s red ink and shrugs off any spell written in another hand. Under the lacquer, though, there is only paper, and a heavy blade that cracks the shell finds nothing to stop it.",
           "Every Correction in history was carried out by wardens: the accidents, the coincidences, the turning of disciples against their master. In your first life you cut down eleven wardens before Cloudpeak burned, and some of the armour here still bears those scars. They are the same wardens, and they remember.",
         ],
         drops: [
@@ -1396,13 +1396,13 @@ export const ZONES_B: ZoneDef[] = [
       {
         id: "unwritten_edge_saint_son_echo",
         name: "Echo of the Saint-Son",
-        title: "Heaven's Final Hero, Again",
+        title: "Heaven’s Final Hero, Again",
         kind: "celestial",
         weak: "flyingsword",
         resist: "blade",
         rank: 6,
         lore: [
-          "An Echo of Jiang Wuya, Saint-Son of the Tribunal, in shining armour beneath a crown of white light. It descends on intruders the way the Script wrote him: Heaven's last and greatest hero, unstoppable.",
+          "An Echo of Jiang Wuya, Saint-Son of the Tribunal, in shining armour beneath a crown of white light. It descends on intruders the way the Script wrote him: Heaven’s last and greatest hero, unstoppable.",
           "The Script made him invincible in single combat, and the Echo meets every blade with a perfect parry. It was never written to face more than one sword at a time, and a storm of flying swords from every side overwhelms its written perfection.",
           "The real Jiang Wuya once admitted that he had never fought a duel he did not already know he would win. His Echo knows it too. When it loses, it stands a long moment staring at its own hands, as if reading them for an ending that is not there.",
         ],
@@ -1423,7 +1423,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Moths of white paper the size of eagles that settle on people and eat their names. The victims are not hurt; they are simply forgotten, by everyone, all at once.",
           "Erasure moths eat writing, talismans included, and grow larger on every spell thrown at them. They are fragile and flutter erratically, and flying swords cut their paper wings before they can land.",
-          "These are the moths that ate your first life out of the world's memory, and nothing a moth eats is ever fully digested. Open enough of them and you find scraps of what Heaven took: a page of Cloudpeak's register, an oath, a letter from a disciple. You have pieced together three pages so far, and have not yet told anyone what they say.",
+          "These are the moths that ate your first life out of the world’s memory, and nothing a moth eats is ever fully digested. Open enough of them and you find scraps of what Heaven took: a page of Cloudpeak’s register, an oath, a letter from a disciple. You have pieced together three pages so far, and have not yet told anyone what they say.",
         ],
         drops: [
           { key: "script_ash", min: 1, max: 1, chance: 0.3 },
@@ -1441,7 +1441,7 @@ export const ZONES_B: ZoneDef[] = [
         rank: 8,
         lore: [
           "A tall, handsome cultivator in black and gold, with a courteous smile and dead eyes, who wanders the edge alone. He fights with your techniques, and is always a little worse at them.",
-          "He is one of the Scribe's drafts of this era's villain, written before the Script settled on you and then thrown away. Your sword arts are the ones he knows and parries best; a talisman written fresh, in a hand the Scribe never drafted, is the one thing he cannot read.",
+          "He is one of the Scribe’s drafts of this era’s villain, written before the Script settled on you and then thrown away. Your sword arts are the ones he knows and parries best; a talisman written fresh, in a hand the Scribe never drafted, is the one thing he cannot read.",
           "There are dozens of drafts, each a different villain Heaven tried before deciding you would do. In every one he dies to the Son of Destiny on schedule, smiling. This one has started asking the others why.",
         ],
         drops: [
@@ -1462,7 +1462,7 @@ export const ZONES_B: ZoneDef[] = [
       lore: [
         "A many-armed figure of brass and paper with a red brush in every hand, moving through the margins correcting things. It corrects mountains, rivers and passing cultivators with the same indifference.",
         "The Proofreader reads every spell as it is cast and corrects its grammar until it fizzles, which makes spellcraft useless against it. It is, however, a thing of brass hinges and paper joints, and a blade through the hinges silences one arm at a time.",
-        "It is the Scribe's oldest servant and has read every page of the Script. When you broke its first arm, it spoke for the first time in ten thousand years. It said that the first draft of this era had you as the hero, and that the Scribe crossed it out.",
+        "It is the Scribe’s oldest servant and has read every page of the Script. When you broke its first arm, it spoke for the first time in ten thousand years. It said that the first draft of this era had you as the hero, and that the Scribe crossed it out.",
       ],
       drops: [
         { key: "script_ash", min: 2, max: 3, chance: 0.7 },
@@ -1474,15 +1474,15 @@ export const ZONES_B: ZoneDef[] = [
     boss: {
       id: "unwritten_edge_last_correction",
       name: "The Last Correction",
-      title: "Heaven's Red Ink Made Flesh",
+      title: "Heaven’s Red Ink Made Flesh",
       kind: "celestial",
       weak: "spellcraft",
       resist: "flyingsword",
       rank: 10,
       lore: [
-        "The final guardian between the world and the Scribe's desk: a vast figure of red ink and burning pages whose face becomes that of whoever it is correcting. When it raises its brush, whatever stands before it is struck through.",
-        "The Last Correction is every Correction Heaven ever made, gathered into one hand. It rewrites flying swords in mid-air and sends them back, and blades it simply crosses out. Only spellcraft, words written against its words in the hunter's own hand, makes it hesitate long enough to fall.",
-        "It wears your first-life face when it fights you, and speaks your old sentence in the voices of every disciple who turned on you. It is not Heaven's anger; it is Heaven's habit, the thing the Scribe does instead of thinking. Defeat it often enough and it begins to stammer, and far ahead at the desk, for the first time in ten thousand years, the Scribe puts down the pen and looks up.",
+        "The final guardian between the world and the Scribe’s desk: a vast figure of red ink and burning pages whose face becomes that of whoever it is correcting. When it raises its brush, whatever stands before it is struck through.",
+        "The Last Correction is every Correction Heaven ever made, gathered into one hand. It rewrites flying swords in mid-air and sends them back, and blades it simply crosses out. Only spellcraft, words written against its words in the hunter’s own hand, makes it hesitate long enough to fall.",
+        "It wears your first-life face when it fights you, and speaks your old sentence in the voices of every disciple who turned on you. It is not Heaven’s anger; it is Heaven’s habit, the thing the Scribe does instead of thinking. Defeat it often enough and it begins to stammer, and far ahead at the desk, for the first time in ten thousand years, the Scribe puts down the pen and looks up.",
       ],
       drops: [
         { key: "script_ash", min: 4, max: 6, chance: 1 },
@@ -1492,14 +1492,14 @@ export const ZONES_B: ZoneDef[] = [
       ],
     },
     gear: {
-      setName: "Unwritten Sovereign's Regalia",
+      setName: "Unwritten Sovereign’s Regalia",
       prefix: "Unwritten",
       desc: "Forged from the ash of burned pages; the Script cannot find a word for whoever wears it.",
       legendary: {
         slot: "weapon",
         style: "spellcraft",
         name: "Nib of the Correcting Pen",
-        desc: "The broken nib of the Last Correction's brush, still wet with red ink after ten thousand years of striking out lives. In your hand it writes in your ink, not Heaven's. Whatever it signs, the Script cannot correct.",
+        desc: "The broken nib of the Last Correction’s brush, still wet with red ink after ten thousand years of striking out lives. In your hand it writes in your ink, not Heaven’s. Whatever it signs, the Script cannot correct.",
       },
     },
   },

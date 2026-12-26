@@ -217,7 +217,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Check the silk for clauses", tone: "neutral", qi: 40, affection: 5, trust: 4, stones: 55, msg: "There was a clause, she admitted, laughing, and she would not say where." },
       ],
       keepsake: {
-        name: "The Copyist's Brush",
+        name: "The Copyist’s Brush",
         desc: "The slim wolf-hair brush Gu Qingcheng copied the Patriarch's cipher ledgers with for nine years, carried out of the Citadel in her sleeve. Round it, on red silk, the only entry it ever made for her.",
       },
     },

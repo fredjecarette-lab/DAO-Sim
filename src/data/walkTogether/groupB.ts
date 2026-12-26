@@ -140,7 +140,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         { label: "Walk home at his pace", tone: "neutral", qi: 50, affection: 4, trust: 4, msg: "Neither of you mentioned the pace, and the evening came down slow and gold over the passes." },
       ],
       keepsake: {
-        name: "Ash's Bridle Ring",
+        name: "Ash’s Bridle Ring",
         desc: "A worn iron ring from the bridle of Ash, the warhorse who fell on Bai Zhan in the snow and kept him warm all night. He wore it on a thong for years. It belongs, he says, with a rider.",
       },
     },

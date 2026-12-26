@@ -68,7 +68,8 @@ const DaoJournalView: React.FC<DaoJournalProps> = ({
 }) => {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    bodyRef.current?.scrollTo({ top: 0 });
+    // A jump, not a smooth scroll (RibbonTabs keeping its row in view cut a smooth one short: tabs opened half way down).
+    bodyRef.current?.scrollTo({ top: 0, behavior: "instant" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
 
@@ -94,7 +95,7 @@ const DaoJournalView: React.FC<DaoJournalProps> = ({
             { id: "messages", label: "Messages", badge: counts.messages },
             { id: "mandates", label: "Mandates", badge: counts.mandates },
             { id: "unlocks", label: "Unlocks" },
-            { id: "chronicle", label: "Annals" },
+            { id: "chronicle", label: "Log" },
           ]}
         />
         </div>

@@ -15,6 +15,7 @@ import { CULTIVATION_TUNING } from "./cultivation/tuning";
 import { AWAY_ADDRESS, AWAY_FALLBACK, AWAY_VOICES, type AwayKind } from "./awayVoices";
 import { mateMap, getWork } from "../game/workTogether";
 import { currentSeason } from "../game/seasons";
+import { formatNum } from "../utils/formatNum";
 
 export interface AwaySummary {
   elapsedText: string;
@@ -93,7 +94,7 @@ function diffLines<K extends string>(
   return (Object.keys(after) as K[])
     .map((k) => [k, (after[k] ?? 0) - (before?.[k] ?? 0)] as const)
     .filter(([, d]) => d > 0)
-    .map(([k, d]) => `+${Math.floor(d).toLocaleString()} ${name(k)}`);
+    .map(([k, d]) => `+${formatNum(Math.floor(d))} ${name(k)}`);
 }
 
 export function buildAwaySummary(
@@ -129,7 +130,7 @@ export function buildAwaySummary(
     const la = levelForXp(a);
     const lb = levelForXp(b);
     if (lb > la) skillLevels.push(`${SKILL_DEFS[sk].name} Lv.${la} → ${lb}`);
-    else skillXp.push(`+${Math.floor(b - a).toLocaleString()} ${SKILL_DEFS[sk].name} XP`);
+    else skillXp.push(`+${formatNum(Math.floor(b - a))} ${SKILL_DEFS[sk].name} XP`);
   });
   const newPets = (after.lifeSkills?.pets ?? []).filter((p) => !(before.lifeSkills?.pets ?? []).includes(p));
   newPets.forEach((p) => gains.unshift(`New spirit pet: ${SPIRIT_PETS.find((x) => x.id === p)?.name ?? p}!`));
@@ -165,11 +166,11 @@ export function buildAwaySummary(
     if (sr && sr.endedAt > before.lastTickAt && sr !== bc.lastSeclusion) {
       cultivation.push(
         sr.deviated
-          ? `Seclusion broke after ${sr.spentHours}h: Qi deviation, lost ${sr.qiLost.toLocaleString()} Qi and injured`
-          : `Emerged from ${sr.hours}h seclusion: +${sr.qiGained.toLocaleString()} bonus Qi${sr.guardName ? ` (${sr.guardName} kept watch)` : ""}`
+          ? `Seclusion broke after ${sr.spentHours}h: Qi deviation, lost ${formatNum(sr.qiLost)} Qi and injured`
+          : `Emerged from ${sr.hours}h seclusion: +${formatNum(sr.qiGained)} bonus Qi${sr.guardName ? ` (${sr.guardName} kept watch)` : ""}`
       );
     } else if (ac.seclusion) {
-      cultivation.push(`Still in seclusion: +${Math.floor(ac.seclusion.bonusQi).toLocaleString()} bonus Qi so far`);
+      cultivation.push(`Still in seclusion: +${formatNum(Math.floor(ac.seclusion.bonusQi))} bonus Qi so far`);
     }
     ac.acupoints
       .filter((id) => !bc.acupoints.includes(id))
@@ -178,7 +179,7 @@ export function buildAwaySummary(
         if (p) cultivation.push(`Opened the ${p.channel.acupoints[p.index]} acupoint (${p.channel.name})`);
       });
     if (bc.toxicity >= 1 && ac.toxicity < bc.toxicity - 1) cultivation.push(`Pill toxicity eased ${Math.round(bc.toxicity)} → ${Math.round(ac.toxicity)}`);
-    if (ac.reserve > bc.reserve + 1) cultivation.push(`Dantian reserve +${Math.floor(ac.reserve - bc.reserve).toLocaleString()} Qi`);
+    if (ac.reserve > bc.reserve + 1) cultivation.push(`Dantian reserve +${formatNum(Math.floor(ac.reserve - bc.reserve))} Qi`);
   }
   // The biggest news, for the line someone says about it.
   const layerBefore = layerOf(before.realmIndex, before.qi);

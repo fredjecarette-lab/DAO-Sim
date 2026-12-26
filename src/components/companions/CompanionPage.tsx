@@ -93,7 +93,7 @@ import {
   StatTile,
   cx,
 } from "../ui";
-import { rarityColor, wornByMap } from "../character/gear";
+import { rarityKey, wornByMap } from "../character/gear";
 import {
   Collapse,
   GiftTile,
@@ -153,6 +153,8 @@ export interface CompanionPageProps {
   /** Make amends with a strained companion (always possible). */
   onMendBond?: (companionId: string, optionIndex: number) => void;
   onFundVenture?: (companionId: string, answer?: import("../../types/patronage").TroubleChoice) => void;
+  /** The Ventures ledger, where waiting deliveries are collected. */
+  onOpenVentures?: () => void;
   onSpendTime?: (companionId: string, activity: HangoutId, optionIndex: number) => void;
   onCloseness?: (companionId: string, kind: ClosenessKind, optionIndex: number) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
@@ -566,16 +568,19 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
         <Panel>
           <ScrollHeader title="Cultivation" />
-          <div className="grid grid-cols-2 gap-2">
-            <Button
-              variant="jade"
-              size="sm"
-              disabled={qiPillCount <= 0 || giftLimitReached}
-              onClick={() => p.onGiftPill(c.id)}
-              icon={<Gift className="h-4 w-4" />}
-            >
-              {giftLimitReached ? "Limit reached" : `Qi Pill ×${formatNum(qiPillCount)}`}
-            </Button>
+          {/* The Qi Pill is given from Gifts when that panel shows (same daily limit; it was here twice). */}
+          <div className={p.onGiftItem ? "grid-fill-3" : "grid grid-cols-2 gap-2"}>
+            {!p.onGiftItem && (
+              <Button
+                variant="jade"
+                size="sm"
+                disabled={qiPillCount <= 0 || giftLimitReached}
+                onClick={() => p.onGiftPill(c.id)}
+                icon={<Gift className="h-4 w-4" />}
+              >
+                {giftLimitReached ? "Limit reached" : `Give Qi Pill · ${formatNum(qiPillCount)}`}
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -828,8 +833,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             </p>
           ) : activeQuestStep ? (
             <>
+              {/* The title and what it needs, as her tale's chapter shows; the step's words fold to a line (a tap opens them). */}
               <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{activeQuestStep.title}</h4>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{activeQuestStep.desc}</p>
+              <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{activeQuestStep.desc}</TapClamp>
               <div className="mt-2 flex flex-wrap gap-1">
                 {maidenReqs.map((r) => (
                   <ReqChip key={r.label} {...r} />
@@ -872,7 +878,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
-      {p.onFundVenture && (c.recruited || c.staysInDomain) && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
+      {p.onFundVenture && (c.recruited || c.staysInDomain) && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} onOpenVentures={p.onOpenVentures} />}
 
       {taleTold && bondQuestPanel}
 
@@ -1039,7 +1045,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             {visits.map((v) => (
               <li key={v.at} className="py-2">
                 <p className="text-[11px] text-ink-3">{new Date(v.at).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(v.text), "text-ink-3")}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">
+                  {/* Some visits were stored as bare speech (the Walk's invitations): quote them like the rest. */}
+                  {sceneText(/[“*]/.test(v.text) ? personalize(v.text) : `“${personalize(v.text).trim()}”`, "text-ink-3")}
+                </p>
                 {v.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(v.thought)}</p>}
               </li>
             ))}
@@ -1252,11 +1261,12 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               {!canTalk && isFavorite && <Seal glyph="后" size={24} label="Crowned Favourite" stamp />}
             </div>
             <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
-            <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
+            {/* One line each: her rank in court on its own, so the facts never wrap a lone word (audit). */}
+            <p className="mt-0.5 truncate text-[11.5px] leading-snug text-ink-3">
               Lv.{c.level} · {c.combatRole}
               {bestHall ? <span className="font-semibold text-[#8a6418]"> · {bestHall}</span> : null}
-              {c.formalRank ? <span className="font-semibold text-jade"> · {formalRankTitle(c)}</span> : null}
             </p>
+            {c.formalRank ? <p className="truncate text-[11.5px] font-semibold leading-snug text-jade">{formalRankTitle(c)}</p> : null}
             {!sleek && (
             <div className="mt-2 flex items-center gap-1.5">
               <BondIcon c={c} className={cx("h-3.5 w-3.5", c.gender === "male" ? "text-jade" : "text-vermilion")} />
@@ -1400,7 +1410,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                         {g.name}
                         {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
                       </div>
-                      <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
+                      <div className="rarity-text truncate text-[11px] font-semibold" data-rarity={rarityKey(g.rarity)}>
                         {g.rarity} · +{getEffectiveGearStats(g).power} Pwr
                         {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
                       </div>

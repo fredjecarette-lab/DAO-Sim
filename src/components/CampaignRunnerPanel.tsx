@@ -4,11 +4,12 @@ import { evaluateCampaignPrep, PROVISION_LEVEL_SPAN } from "../data/worldData";
 import { Button, ItemIcon, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
 import { duelBelt } from "../game/duelSupplies";
 import { DISHES } from "../data/skills/recipes";
-import { ArtThumb } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
 import { SKILL_PLACE } from "./skills/skillPlaces";
 import { requestJump } from "../utils/windowNav";
 import type { IdleSkillId } from "../types/game";
+import { formatNum } from "../utils/formatNum";
+import { smallArt } from "../utils/smallArt";
 
 interface CampaignPrepCardProps {
   /** Sheet visibility; keep passing the last target while it animates closed. */
@@ -47,6 +48,10 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   // over this one, a second sheet with one more button to press).
   const toWork = (skill: IdleSkillId) => requestJump(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub);
   const ruler = game.companions.find((c) => c.id === t.linkedCompanionId);
+  // Her realm is yours already: riding back is a patrol, not the conquest again (it read “Break Lin Feng…”, Dec 2026).
+  const patrol = game.conqueredRealms.includes(t.id);
+  // A need met reads as what you hold (9.85K), not “9850/3”.
+  const tally = (have: number, need: number) => (have >= need ? formatNum(have) : `${formatNum(have)}/${need}`);
   const checks = [
     {
       label: "Combat Level",
@@ -67,7 +72,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
     },
     !report.waived.dishes && {
       label: "Provisions",
-      value: report.dishTooWeak ? "Your dish: too weak" : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
+      value: report.dishTooWeak ? "Your dish: too weak" : `${tally(report.dishCount, report.spec.minDishes)} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
       tip: `Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+ dishes · missing: foe +5%`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => toWork("cooking") }] : [],
@@ -76,8 +81,8 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
     !(report.waived.pills && report.waived.scrolls) && {
       label: "Supplies",
       value: [
-        !report.waived.pills && `${report.pillsCount}/${report.spec.minPills} pills`,
-        !report.waived.scrolls && `${report.scrollsCount}/${report.spec.minScrolls} talismans`,
+        !report.waived.pills && `${tally(report.pillsCount, report.spec.minPills)} pills`,
+        !report.waived.scrolls && `${tally(report.scrollsCount, report.spec.minScrolls)} talismans`,
       ]
         .filter(Boolean)
         .join(" · "),
@@ -102,22 +107,36 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       open={open}
       onClose={onCancel}
       title={t.name}
-      subtitle={`Campaign · ${t.realmTier}`}
-      leading={<ArtThumb src={ruler?.portraitUrl ?? FRONTIER_ART} alt="" className="h-11 w-11" imgClassName="object-top" />}
+      subtitle={`${patrol ? "Patrol" : "Campaign"} · ${t.realmTier}`}
+      leading={
+        <img
+          src={ruler?.portraitUrl ? smallArt(ruler.portraitUrl) : FRONTIER_ART}
+          alt=""
+          decoding="async"
+          className="h-11 w-11 shrink-0 rounded-full object-cover object-top shadow-[0_0_0_1.5px_var(--gold)]"
+        />
+      }
       footer={
         <div className="flex gap-2">
           <Button variant="ghost" onClick={onCancel}>
             Back
           </Button>
           <Button variant="primary" block onClick={() => onEmbark(t.id)} className="flex-1">
-            {report.unpreparedRisk ? "March unprepared" : "Embark"}
+            {report.unpreparedRisk ? "March unprepared" : patrol ? "Ride out" : "Embark"}
           </Button>
         </div>
       }
     >
       <p className="text-[12.5px] leading-relaxed text-ink-2">
-        Break <b className="text-ink">{t.enemyName}</b> ({t.enemyTitle}) and reach <b className="text-ink">{t.rulerName}</b> in
-        three stages.
+        {patrol ? (
+          <>
+            Ride the roads of {t.name} for <b className="text-ink">{t.rulerName}</b> and clear the last of {t.enemyName.replace(/^The /, "the ")}’s following.
+          </>
+        ) : (
+          <>
+            Break <b className="text-ink">{t.enemyName}</b> ({t.enemyTitle}) and reach <b className="text-ink">{t.rulerName}</b> in three stages.
+          </>
+        )}
       </p>
 
       <div className="mt-3">
@@ -144,7 +163,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                   {belt.map(({ supply, count }) => (
                     <span key={supply.id} title={supply.name} className="flex items-center gap-1 rounded-md bg-paper-4 py-0.5 pl-0.5 pr-1.5 text-[11px] font-semibold tabular-nums text-ink-2">
                       <ItemIcon kind={supply.kind} itemKey={supply.key} size={22} />
-                      {count}
+                      {formatNum(count)}
                     </span>
                   ))}
                 </div>
@@ -177,7 +196,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                           )}
                         >
                           <ItemIcon kind="dish" itemKey={d.id} size={22} />
-                          {held(d.id)}
+                          {formatNum(held(d.id))}
                         </button>
                       );
                     })}

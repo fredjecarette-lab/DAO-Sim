@@ -12,6 +12,7 @@ import { useGameNav } from "../shell/navContext";
 import { AboutScriptLink } from "./AboutScriptLink";
 import { ClimaxScene } from "../sect/ClimaxScene";
 import { climaxFor, getThrone } from "../../game/throne";
+import { storyRoute } from "../shell/nextStep";
 
 /**
  * The story scroll: the current scene to read, and where it goes on. A scene without a choice turns
@@ -41,6 +42,13 @@ export const StoryScroll: React.FC<{
   const climax = beatId ? climaxFor(beatId) : undefined;
   const climaxSeen = Boolean(beatId && getThrone(game).climaxSeen?.includes(beatId));
   const [court, setCourt] = useState(false);
+  // Where the scene's open task is done: the footer's button (the scene's own "Go ›" sat below the fold).
+  const progress = story?.progress;
+  const route =
+    progress && !progress.met && progress.restLeft === 0 && !progress.focus.met
+      ? storyRoute(progress.focus.objectiveType, progress.focus.targetId)
+      : null;
+  const go = route?.kind === "jump" && nav ? route : null;
   useEffect(() => {
     if (open && beatId && !game.storyBeatsSeen?.includes(beatId)) onSeenBeat?.(beatId);
   }, [open, beatId, game.storyBeatsSeen, onSeenBeat]);
@@ -67,9 +75,27 @@ export const StoryScroll: React.FC<{
         }
         footer={
           <div className="flex items-center gap-2">
-            <Button variant="ghost" className="flex-1" onClick={onOpenChronicle}>
-              The story so far
-            </Button>
+            {go ? (
+              <>
+                <Button
+                  variant="primary"
+                  className="flex-1"
+                  onClick={() => {
+                    onClose();
+                    nav!.jump(go.tab, go.sub);
+                  }}
+                >
+                  Go there ›
+                </Button>
+                <Button variant="ghost" className="shrink-0" onClick={onOpenChronicle}>
+                  So far
+                </Button>
+              </>
+            ) : (
+              <Button variant="ghost" className="flex-1" onClick={onOpenChronicle}>
+                The story so far
+              </Button>
+            )}
             <AboutScriptLink className="shrink-0 px-2" />
           </div>
         }

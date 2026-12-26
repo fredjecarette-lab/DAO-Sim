@@ -114,8 +114,8 @@
 }
 
 /* Flavour text inside a card folds to two lines; a tap opens it (utils/sleekFolds.ts). Story scenes are not in
-   cards on the page, so they always read in full. */
-:root[data-ui="sleek"] main .ui-panel p.italic:not(.sleek-open) {
+   cards on the page, so they always read in full; nor does dialogue (a speech bubble, `.ui-speech`) in a card. */
+:root[data-ui="sleek"] main .ui-panel p.italic:not(.sleek-open):not(.ui-speech p) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

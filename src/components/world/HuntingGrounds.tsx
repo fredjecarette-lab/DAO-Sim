@@ -45,6 +45,7 @@ import {
   zoneCreatures,
   zoneKills,
   groundWritCost,
+  isGuardianUnlocked,
   zoneLockReason,
   zoneUnlocked,
 } from "../../game/martialEngine";
@@ -178,7 +179,8 @@ export const HuntingGrounds: React.FC<{
   const dishCount = dish ? game.lifeSkills.dishes[dish.id] ?? 0 : 0;
   const totalFood = Object.values(game.lifeSkills?.dishes ?? {}).reduce((s, v) => s + (v ?? 0), 0);
   const sets = Object.entries(rates.protoGearBonus.sets).filter(([, c]) => c >= 2);
-  const foodLabel = totalFood === 0 ? "No food" : dish ? `${dish.name} ×${formatNum(dishCount)}` : `${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"}`;
+  // The count is on the food tile beside it (with it here too, the line cut off your hunting companion).
+  const foodLabel = totalFood === 0 ? "No food" : dish ? dish.name : "Best first";
   const huntMate = huntCompanion(game);
   const companionLabel = huntMate ? `with ${shortName(huntMate.name)}` : "Alone";
   // What a companion's effects are measured against: the creature you hunt, or the first of your best open region.
@@ -305,6 +307,11 @@ export const HuntingGrounds: React.FC<{
         const open = zoneUnlocked(game, zi);
         const lock = open ? null : zoneLockReason(game, zi);
         const writCost = open ? null : groundWritCost(game, zi);
+        // Shut by the last ground's guardian, which is ready to be hunted: the way to it from here (the climb on a
+        // mastered ground stalled on the elite, with nothing pointing at the guardian, Dec 2026).
+        const prevZone = zi > 0 ? ZONES[zi - 1] : undefined;
+        const guardianFirst =
+          !open && prevZone && !m.bossesDefeated.includes(prevZone.id) && isGuardianUnlocked(game, zi - 1) && hunt?.monsterId !== prevZone.boss.id ? prevZone : undefined;
         if (!open && zi > highestOpen + 1) return null; // show only the next locked zone
         const expanded = open && openZone === zi;
         const first = monsterStats(zi, 1).level;
@@ -367,6 +374,14 @@ export const HuntingGrounds: React.FC<{
               )}
               {open && <FoldToggle open={expanded} />}
             </button>
+            {guardianFirst && (
+              <div className="mt-2 flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2">
+                <p className="min-w-0 flex-1 truncate text-[11.5px] leading-snug text-ink-3">{guardianFirst.boss.name}</p>
+                <Button size="sm" variant="gold" onClick={() => setSheet({ zi: zi - 1, monster: guardianFirst.boss })}>
+                  Hunt the guardian ›
+                </Button>
+              </div>
+            )}
             {writCost !== null && (
               // A hunting writ: press on with the sword before your realm reaches the ground (owner, Dec 2026). Two taps,
               // so a stray one doesn't spend a fortune.
@@ -656,9 +671,10 @@ const ActiveHunt: React.FC<{
           }
         />
       </div>
-      {/* The last kill, on one line of its own (the space is kept, so nothing below moves when it changes). */}
+      {/* The last kill, on one line of its own (the space is kept, so nothing below moves when it changes); only this
+          creature's, so a new hunt doesn't carry the last one's line until its first kill. */}
       <p className="mt-2 h-[17px] truncate text-[11.5px] leading-[17px] text-ink-3">
-        {m.recent[0] && (
+        {m.recent[0]?.monsterId === mon.id && (
           <span key={m.recent[0].at} className="anim-fade">
             {m.recent[0].text}
           </span>
@@ -685,6 +701,8 @@ const MonsterRow: React.FC<{
   const fp = fightPreview(prof, monster, ms, kills);
   const isBoss = monster.rank === 10;
   const isElite = monster.rank === 9;
+  // A guardian not yet felled still holds the next ground shut: no "outgrown" note on it, which read as "don't bother".
+  const fade = isBoss && !m.bossesDefeated.includes(zone.id) ? false : fp.xpFade < 1 || fp.xpPace < 0.9;
   const lockText = isElite
     ? `Slay ${T.eliteUnlockKills} here (${Math.min(zoneKills(game, zone), T.eliteUnlockKills)}/${T.eliteUnlockKills})`
     : `Slay the elite ${T.bossUnlockEliteKills}× (${Math.min(m.kills[zone.elite.id] ?? 0, T.bossUnlockEliteKills)}/${T.bossUnlockEliteKills})`;
@@ -697,13 +715,12 @@ const MonsterRow: React.FC<{
         className="pressable flex w-full items-center gap-2.5 py-2.5 text-left"
       >
         {unlocked ? (
-          // Sleek: mastery is a small gold seal on the creature's corner, so every row keeps one chip line.
+          // Sleek: mastery is a small gold dot on the creature's corner, so every row keeps one chip line (a square seal
+          // there hid part of the creature).
           <span className="relative shrink-0">
             <CreatureArt monster={monster} tone={hunting ? "vermilion" : isBoss ? "gold" : isElite ? "jade" : "ink"} size={34} />
             {sleek && kills >= MASTERY_KILLS && (
-              <span className="absolute -bottom-1 -right-1">
-                <Seal glyph="精" tone="gold" size={16} label="Mastered" />
-              </span>
+              <span role="img" aria-label="Mastered" className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper" />
             )}
           </span>
         ) : (
@@ -725,12 +742,12 @@ const MonsterRow: React.FC<{
               <Tag>Lv {ms.level}</Tag>
               <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
               {fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
-              {(fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
+              {fade && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
             </span>
           ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
-              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${kills >= MASTERY_KILLS ? " · mastered" : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
+              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${kills >= MASTERY_KILLS ? " · mastered" : ""}${fade ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
           )}
@@ -800,6 +817,7 @@ const MonsterSheet: React.FC<{
   const fp = mon && ms ? fightPreview(prof, mon, ms, kills) : null;
   const tier = bestiaryTier(kills);
   const isBoss = mon?.rank === 10;
+  const unfelled = Boolean(isBoss && zone && !m.bossesDefeated.includes(zone.id));
   // The creature itself, large across the top of the sheet (playtest: it was a small icon by the name); its
   // cut-out stands in a soft glow, a dark silhouette until you have met it.
   const heroArt = mon ? artFor("creatures", mon.id) : undefined;
@@ -859,7 +877,7 @@ const MonsterSheet: React.FC<{
               <StatTile label="XP / hour" value={n(fp.xpPerHour * combatXpSpread(game))} tone="jade" />
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
-          {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
+          {!unfelled && (fp.xpFade < 1 || fp.xpPace < 0.9) && (
             <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
               <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</b> ·{" "}
               {fp.xpFade < 1 ? `full XP within ${T.huntXpGrace} Lv of your Combat Lv ${combatLevel(game)}` : "felled faster than it teaches"}
@@ -868,7 +886,12 @@ const MonsterSheet: React.FC<{
           <IdleBadge game={game} prof={prof} fp={fp} />
           {isBoss && (
             <p className="text-[12px] leading-snug text-ink-3">
-              Rises again in {fmtSec(T.guardianRespawnMs)} · {zone && !getMartial(game).bossesDefeated.includes(zone.id) ? "first kill opens the next ground and drops its legendary" : `gear 1 in ${Math.round(1 / T.guardianGearChance)} · cub 1 in ${CUB_ODDS}`}
+              Rises again in {fmtSec(T.guardianRespawnMs)} ·{" "}
+              {unfelled
+                ? ZONES[zi + 1]
+                  ? `first kill opens ${ZONES[zi + 1].name} and drops its legendary`
+                  : "first kill drops its legendary"
+                : `gear 1 in ${Math.round(1 / T.guardianGearChance)} · cub 1 in ${CUB_ODDS}`}
             </p>
           )}
           {isBoss && <GuardianMarks kills={kills} />}

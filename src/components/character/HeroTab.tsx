@@ -4,7 +4,7 @@ import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
 import { fameStanding } from "../../data/fameRanks";
 import { WordOfYouLink } from "../rumours/WordOfYou";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { calculateEconomyRates } from "../../data/gameData";
@@ -19,7 +19,7 @@ import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
 import { ArmsLadderRow } from "../forge/ArmsLadder";
 import { Button, EmptyState, InkIcon, ItemHero, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
-import { gearStatLine, rarityColor, wornByMap } from "./gear";
+import { gearStatLine, rarityColor, rarityKey, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
 
 export interface HeroStats {
@@ -162,34 +162,40 @@ export const HeroTab: React.FC<HeroTabProps> = ({
     );
   };
 
-  // The picker: the piece worn in the slot, then the others for it, strongest for this style first.
+  // The picker: the piece worn in the slot, then the others for it. What each would change (your attack, guard and
+  // health with it on instead, sets counted) is worked out once per opening and when your gear changes, not on every
+  // tick (it re-runs the fight profile for each piece).
   const sheetWorn = sheetSlot ? game.inventoryGear.find((g) => g.uid === game.protagonistGear[sheetSlot]) ?? null : null;
-  const pickerItems = sheetSlot
-    ? game.inventoryGear
-        .filter((g) => g.slot === posSlot(sheetSlot) && g.uid !== sheetWorn?.uid)
-        .sort((a, b) => gearScore(b, style) - gearScore(a, style))
-    : [];
-  // What each piece would change: your attack, guard and health with it on instead (sets counted), and the best.
-  const swaps = useMemo(() => {
-    const out = new Map<string, { atk: number; def: number; hp: number; value: number; set?: string }>();
-    if (!sheetSlot) return { out, best: null as string | null };
-    const zone = huntingZone(game);
-    const baseV = fightValue(prof, zone);
+  const live = useRef(game);
+  live.current = game;
+  const zoneNow = huntingZone(game);
+  type Swaps = { out: Map<string, { atk: number; def: number; hp: number; value: number; set?: string }>; best: string | null };
+  // While the sheet slides shut (and after), the last reckoning stands: nothing is worked out for a closed picker.
+  const lastSwaps = useRef<Swaps | null>(null);
+  const swaps = useMemo((): Swaps => {
+    const out: Swaps["out"] = new Map();
+    if (!sheetSlot) return { out, best: null };
+    if (!openSlot && lastSwaps.current) return lastSwaps.current;
+    const g0 = live.current;
+    const r0 = calculateEconomyRates(g0);
+    const base = huntProfile(g0, r0);
+    const wornUid = g0.protagonistGear[sheetSlot];
+    const baseV = fightValue(base, zoneNow);
     let best: string | null = null;
     let bestV = baseV * 1.002;
-    for (const g of pickerItems) {
-      if (!canWear(game, g)) continue;
-      const next = { ...game.protagonistGear };
+    for (const g of g0.inventoryGear) {
+      if (g.slot !== posSlot(sheetSlot) || g.uid === wornUid || !canWear(g0, g)) continue;
+      const next = { ...g0.protagonistGear };
       (Object.keys(next) as EquipPos[]).forEach((p) => next[p] === g.uid && delete next[p]);
       next[sheetSlot] = g.uid;
-      const p = profileWith(game, next, rates);
-      const v = fightValue(p, zone);
+      const p = profileWith(g0, next, r0);
+      const v = fightValue(p, zoneNow);
       const key = setKeyOf(g);
-      const inSet = key ? Object.values(next).filter((u) => u && setKeyOf(game.inventoryGear.find((x) => x.uid === u) ?? { recipeId: "" }) === key).length : 0;
+      const inSet = key ? Object.values(next).filter((u) => u && setKeyOf(g0.inventoryGear.find((x) => x.uid === u) ?? { recipeId: "" }) === key).length : 0;
       out.set(g.uid, {
-        atk: Math.round(p.atk - prof.atk),
-        def: Math.round(p.def - prof.def),
-        hp: Math.round(p.maxHp - prof.maxHp),
+        atk: Math.round(p.atk - base.atk),
+        def: Math.round(p.def - base.def),
+        hp: Math.round(p.maxHp - base.maxHp),
         value: v,
         set: key ? `${setShortName(key)} ${inSet}/${setTiers(key).slice(-1)[0].pieces}` : undefined,
       });
@@ -198,9 +204,24 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         best = g.uid;
       }
     }
-    return { out, best };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheetSlot, game, prof, rates]);
+    lastSwaps.current = { out, best };
+    return lastSwaps.current;
+  }, [sheetSlot, openSlot, game.inventoryGear, game.protagonistGear, style, zoneNow]);
+  // Wearable first, by what they would do in a fight; pieces you can't wear yet after, strongest for this style first.
+  // A weapon of another style folds away under its own row.
+  const pickerAll = sheetSlot
+    ? game.inventoryGear
+        .filter((g) => g.slot === posSlot(sheetSlot) && g.uid !== sheetWorn?.uid)
+        .sort((a, b) => {
+          const va = swaps.out.get(a.uid)?.value;
+          const vb = swaps.out.get(b.uid)?.value;
+          if ((va == null) !== (vb == null)) return va == null ? 1 : -1;
+          return va != null && vb != null ? vb - va : gearScore(b, style) - gearScore(a, style);
+        })
+    : [];
+  const offStylePiece = (g: (typeof game.inventoryGear)[number]) => g.slot === "weapon" && Boolean(g.style) && g.style !== style;
+  const pickerItems = pickerAll.filter((g) => !offStylePiece(g));
+  const pickerOther = pickerAll.filter(offStylePiece);
   const gearRow = (g: (typeof game.inventoryGear)[number], pos: EquipPos, mine: boolean) => {
     const holder = worn.get(g.uid);
     const sw = mine ? undefined : swaps.out.get(g.uid);
@@ -212,7 +233,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             {g.name}
             {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
           </div>
-          <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
+          <div className="rarity-text truncate text-[11px] font-semibold" data-rarity={rarityKey(g.rarity)}>
             {g.rarity} · Tier {g.tier}
             {g.style ? ` · ${STYLE_NAME[g.style]}` : ""}
             {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
@@ -255,6 +276,16 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       </li>
     );
   };
+  // The picker's rows, drawn again when the pieces, what they would change or who wears what change, not on every
+  // tick (a slot can hold ninety pieces).
+  const rows = useMemo(
+    () => ({
+      main: sheetSlot ? pickerItems.map((g) => gearRow(g, sheetSlot, false)) : [],
+      other: sheetSlot ? pickerOther.map((g) => gearRow(g, sheetSlot, false)) : [],
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [swaps, game.companionGear, sheetSlot]
+  );
   const maxMorality = Math.max(50, game.righteous + game.demon);
 
   return (
@@ -394,7 +425,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         subtitle={`${STYLE_NAME[style]} loadout`}
       >
         {sheetSlot &&
-          (!sheetWorn && pickerItems.length === 0 ? (
+          (!sheetWorn && pickerAll.length === 0 ? (
             <EmptyState
               glyph="鍛"
               title={`No ${posLabel(sheetSlot).toLowerCase()} yet`}
@@ -435,12 +466,31 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               )}
               <div>
                 {sheetWorn && <p className="mb-1 text-[11.5px] font-semibold text-ink-3">Others</p>}
-                {pickerItems.length === 0 ? (
+                {pickerAll.length === 0 ? (
                   <p className="text-[12.5px] text-ink-3">No other piece</p>
                 ) : (
-                  <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-                    {pickerItems.map((g) => gearRow(g, sheetSlot, false))}
-                  </Stagger>
+                  <>
+                    {pickerItems.length > 0 && (
+                      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                        {rows.main.slice(0, 10)}
+                      </Stagger>
+                    )}
+                    {pickerItems.length > 10 && (
+                      <ul className="divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">
+                        {rows.main.slice(10)}
+                      </ul>
+                    )}
+                    {/* Weapons of your other styles: worn only in their own loadout. */}
+                    {pickerOther.length > 0 && (
+                      <details className="group mt-2 border-t border-[color:var(--hairline)]">
+                        <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[12.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+                          <span className="min-w-0 flex-1">Other styles · {pickerOther.length}</span>
+                          <span aria-hidden className="text-[12px] text-ink-3 transition-transform group-open:rotate-180">▾</span>
+                        </summary>
+                        <ul className="divide-y divide-[color:var(--hairline)]">{rows.other}</ul>
+                      </details>
+                    )}
+                  </>
                 )}
               </div>
             </div>

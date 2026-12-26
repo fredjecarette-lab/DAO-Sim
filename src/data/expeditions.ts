@@ -129,7 +129,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
   /* ---------------------------------------------- Realm 3: Qi Condensation III */
   {
     id: "exp_crimson_ferry_ruins",
-    name: "The Sunken Ferryman's Pier",
+    name: "The Sunken Ferryman’s Pier",
     location: "Heart of the Blood-Lotus Marshes",
     minRealm: 3,
     durationMin: 60,

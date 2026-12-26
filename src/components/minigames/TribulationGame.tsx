@@ -248,7 +248,8 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
       </span>
 
       <p className="mg-caption" aria-live="polite">
-        {shieldUp ? "Shield raised!" : low ? "Your Qi runs thin; let it gather." : "Hold anywhere as the ring closes"}
+        {/* The instruction stands once, above the ring; this line only answers what happens. */}
+        {shieldUp ? "Shield raised!" : low ? "Your Qi runs thin; let it gather." : "\u00a0"}
       </p>
     </div>
   );

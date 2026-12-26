@@ -1,6 +1,7 @@
 // A story moment that happens on its own: a region's gathering moment (data/gatheringLore.ts) or a masterwork
 // just forged (data/masterworks.ts). Shown once; closing it pays any reward (game/gatheringLore.ts).
 import { gearArtKey } from "../../game/gearArt";
+import { rarityKey } from "../character/gear";
 import React from "react";
 import { SpoilChips } from "../world/SpoilsCard";
 import type { GameState } from "../../types/game";
@@ -33,7 +34,6 @@ import type { VentureGoodKind } from "../../types/patronage";
 import type { ItemKind } from "../ui/ItemIcon";
 import { ventureFor } from "../../game/patronage";
 import { goodName } from "../../game/ventureReturns";
-import { RARITY_STYLE } from "../../data/craftingData";
 import { ventureArtStyle } from "../companions/VentureScenes";
 import { emitGearCelebration } from "../skills/craftLoot";
 
@@ -76,7 +76,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       <ParchmentDialog
         hero={
           art ? (
-            <div className="relative h-[38dvh] overflow-hidden">
+            <div className="relative h-[52dvh] overflow-hidden">
               <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
@@ -113,7 +113,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
     return (
       <ParchmentDialog
         hero={
-          <div className="relative h-[38dvh] overflow-hidden">
+          <div className="relative h-[52dvh] overflow-hidden">
             <img
               src={st.imageUrl}
               alt=""
@@ -264,7 +264,7 @@ const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void
               <li key={g.uid} className="flex items-center gap-2.5">
                 <ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} size={44} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-semibold" style={{ color: RARITY_STYLE[g.rarity]?.text }}>
+                  <span className="rarity-text block truncate text-[13.5px] font-semibold" data-rarity={rarityKey(g.rarity)}>
                     {g.name}
                   </span>
                   <span className="block text-[11.5px] text-ink-3">

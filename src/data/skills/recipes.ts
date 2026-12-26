@@ -83,7 +83,7 @@ const DISH_LIST: DishDef[] = [
   //     with hunting-ground spoils for the fire. Many feed the hunt (attack, guard, health, spoils).
   { id: "herb_wrapped_game", name: "Spirit-Grass Wrapped Game", glyph: "裹", reqLevel: 3, tier: 0, materials: { game_meat: 1 }, herbs: { grass: 1 }, heal: 0.18, sellPrice: 8,
     effect: { buff: { effects: { huntAttack: 0.05 }, minutes: 20 } }, desc: "Game bound in spirit grass and baked in the coals. A hunter's first meal of the day." },
-  { id: "ginseng_broth", name: "Golden Ginseng Hunter's Broth", glyph: "燉", reqLevel: 9, tier: 1, materials: { game_meat: 1, jade_carp: 1 }, herbs: { ginseng: 1 }, heal: 0.22, sellPrice: 14,
+  { id: "ginseng_broth", name: "Golden Ginseng Hunter’s Broth", glyph: "燉", reqLevel: 9, tier: 1, materials: { game_meat: 1, jade_carp: 1 }, herbs: { ginseng: 1 }, heal: 0.22, sellPrice: 14,
     effect: { buff: { effects: { huntHp: 0.08 }, minutes: 30 } }, desc: "Dragon ginseng simmered with game and carp until the broth turns gold." },
   { id: "dewflower_cakes", name: "Moon-Dewflower Mist Cakes", glyph: "糕", reqLevel: 16, tier: 1, materials: { cloud_mushroom: 1, dew_grass: 2 }, herbs: { dewflower: 1 }, heal: 0.2, sellPrice: 20,
     effect: { buff: { effects: { gatherSpeed: 0.1, doubleDrop: 0.03 }, minutes: 30 } }, desc: "Steamed at night so the dewflowers stay open. Light hands, lucky finds." },
@@ -103,7 +103,7 @@ const DISH_LIST: DishDef[] = [
     effect: { buff: { effects: { huntHp: 0.16, huntDefense: 0.08 }, minutes: 60 } }, desc: "Roasted slowly over a trench wyrm's ember-heart, which never quite stops burning." },
   { id: "lantern_congee", name: "Lanternfish Night Congee", glyph: "糊", reqLevel: 57, tier: 5, materials: { lanternfish: 1, abyss_shrimp: 1, dreamshade: 1 }, herbs: { nightlotus: 1 }, heal: 0.42, sellPrice: 90,
     effect: { buff: { effects: { skillXp: 0.15, meditationXp: 0.15 }, minutes: 45 } }, desc: "Small lights still glow in the bowl. Eat it in the dark and the mind opens." },
-  { id: "abyss_hotpot", name: "Velvet Abyss Hunter's Hotpot", glyph: "鼎", reqLevel: 60, tier: 5, materials: { lanternfish: 1, magma_eel: 1, wyrm_meat: 1 }, herbs: { ashpepper: 1, nightlotus: 1 }, heal: 0.48, sellPrice: 100,
+  { id: "abyss_hotpot", name: "Velvet Abyss Hunter’s Hotpot", glyph: "鼎", reqLevel: 60, tier: 5, materials: { lanternfish: 1, magma_eel: 1, wyrm_meat: 1 }, herbs: { ashpepper: 1, nightlotus: 1 }, heal: 0.48, sellPrice: 100,
     effect: { buff: { effects: { huntSpoils: 0.12, huntAttack: 0.08 }, minutes: 60 } }, desc: "A black broth that bubbles into faces. Whatever you hunt after it, you bring home more of." },
   { id: "thunder_haunch_roast", name: "Thunder-Haunch Bamboo Roast", glyph: "雷", reqLevel: 63, tier: 6, materials: { thunder_haunch: 2, thunder_moss: 1 }, herbs: { thundershoot: 1 }, heal: 0.5, sellPrice: 115,
     effect: { buff: { effects: { huntAttack: 0.18 }, minutes: 60 } }, desc: "Thunder-beast haunch stuffed with storm bamboo and moss. Every bite crackles." },

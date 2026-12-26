@@ -23,6 +23,7 @@ import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
 import { useSleek } from "../../utils/uiStyle";
 import { Tag } from "../world/parts";
 import { AscentPage } from "./AscentPage";
+import { featureOpen } from "../../game/storyUnlocks";
 
 export interface PathViewProps {
   game: GameState;
@@ -30,6 +31,8 @@ export interface PathViewProps {
   onPurifyRoot: (index: number) => void;
   onComprehend: () => void;
   onDualCultivate: (companionId: string) => void;
+  /** Dual cultivation with every one who is ready at once. */
+  onDualCultivateAll?: (companionIds: string[]) => void;
   onOpenSpots: () => void;
   onOpenSeclusion: () => void;
   onOpenMeridians: () => void;
@@ -43,6 +46,7 @@ export const PathView: React.FC<PathViewProps> = ({
   onPurifyRoot,
   onComprehend,
   onDualCultivate,
+  onDualCultivateAll,
   onOpenSpots,
   onOpenSeclusion,
   onOpenMeridians,
@@ -80,6 +84,13 @@ export const PathView: React.FC<PathViewProps> = ({
   const tox = c.toxicity;
   const toxHours = tox > 0 ? tox / (T.toxicityDecayPerHour * cb.toxicityDecayMult * (1 + rates.lifeBonuses.detox)) : 0;
 
+  // A story-led game shows only the rows of what the tale has opened (audit, Dec 2026: acupoints, toxicity, seclusion
+  // and purifying on the Path at minute 3), as the tabs do.
+  const meridiansOpen = featureOpen(game, "meridians");
+  const pillsOpen = featureOpen(game, "alchemy") || tox > 0;
+  const purifyOpen = featureOpen(game, "gather");
+  const coreShown = c.coreGrade > 0 || game.realmIndex >= 4;
+  const seclusionShown = secluded || game.realmIndex >= T.seclusionMinRealm;
   const milestones: { glyph: string; title: string; sub: string }[] = [];
   if (!lp.peakFull)
     milestones.push({ glyph: "層", title: `Layer ${lp.layer + (lp.layer < 9 ? 1 : 0)}${lp.layer < 9 ? "" : " (peak full)"}`, sub: `in about ${formatDuration(toNextLayer)}` });
@@ -95,12 +106,12 @@ export const PathView: React.FC<PathViewProps> = ({
   if (nextHeart && nextHeart !== target) milestones.push({ glyph: "魔", title: `Heart Demon trial`, sub: `on the way to ${REALMS[nextHeart].name}` });
   if (c.coreGrade === 0 && game.realmIndex < 5)
     milestones.push({ glyph: "丹", title: "Condense a Golden Core", sub: `Foundation ${Math.round(cb.foundation)} → about Grade ${Math.max(1, Math.min(9, Math.round(cb.foundation / T.coreGradeDiv)))}/9` });
-  if (nextChannel) milestones.push({ glyph: "脈", title: `Open the ${nextChannel.name}`, sub: nextChannel.bonusText });
+  if (nextChannel && meridiansOpen) milestones.push({ glyph: "脈", title: `Open the ${nextChannel.name}`, sub: nextChannel.bonusText });
   if (nextSpot) {
     const lock = spotLock(game, nextSpot);
     milestones.push({ glyph: nextSpot.glyph, title: nextSpot.name, sub: lock.ok ? "" : lock.needsAttune ? "Needs an offering" : `Needs ${lock.reason}` });
   }
-  if (nextTech) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
+  if (nextTech && featureOpen(game, "sect")) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 
   const sleek = useSleek();
   const [ascent, setAscent] = useState(false);
@@ -128,22 +139,20 @@ export const PathView: React.FC<PathViewProps> = ({
             }
             tone="gold"
           />
-          <StatTile className="!px-1" label="Golden Core" value={c.coreGrade > 0 ? `${c.coreGrade}/9` : "—"} tone="gold" />
-          <StatTile className="!px-1" label="Acupoints" value={`${c.acupoints.length}/${ACUPOINT_COUNT}`} tone="jade" />
+          {coreShown && <StatTile className="!px-1" label="Golden Core" value={c.coreGrade > 0 ? `${c.coreGrade}/9` : "—"} tone="gold" />}
+          {meridiansOpen && <StatTile className="!px-1" label="Acupoints" value={`${c.acupoints.length}/${ACUPOINT_COUNT}`} tone="jade" />}
           <StatTile className="!px-1" label="Dao Heart" value={Math.round(cb.daoHeart)} />
           <StatTile className="!px-1" label="Comprehension" value={Math.round(cb.comprehension)} />
-          <StatTile className="!px-1" label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />
+          {pillsOpen && <StatTile className="!px-1" label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />}
         </div>
         <div className="mt-2.5 divide-y divide-[color:var(--hairline)] text-[13px]">
           <Row label="Idle Qi" value={`+${formatRate(rates.qiPerSec)}/s`} tone="text-jade" />
           <Row label="Method" value={`${tech.name} · ${tier.name}`} onClick={onOpenArts} />
           <Row label="Spot" value={`${spot.name} · ×${density.total.toFixed(2)}`} onClick={onOpenSpots} />
-          <Row
-            label="Seclusion"
-            value={secluded && c.seclusion ? `${formatDuration(c.seclusion.endsAt - now)} left` : game.realmIndex < T.seclusionMinRealm ? "From Qi Condensation" : "Ready"}
-            onClick={onOpenSeclusion}
-          />
-          {(() => {
+          {seclusionShown && (
+            <Row label="Seclusion" value={secluded && c.seclusion ? `${formatDuration(c.seclusion.endsAt - now)} left` : "Ready"} onClick={onOpenSeclusion} />
+          )}
+          {meridiansOpen && (() => {
             const full = CHANNELS.filter((ch) => [0, 1, 2].every((i) => c.acupoints.includes(acupointId(ch.id, i)))).length;
             return <Row label="Meridians" value={`${c.acupoints.length} acupoints · ${full} ${full === 1 ? "channel" : "channels"}`} onClick={onOpenMeridians} />;
           })()}
@@ -200,7 +209,7 @@ export const PathView: React.FC<PathViewProps> = ({
                         {el.signature} · {el.skills.map((s) => SKILL_DEFS[s].name).join(", ")}
                       </p>
                     )}
-                    {cost && (
+                    {cost && purifyOpen && (
                       // The purifying cost as icon + amount chips: a tap opens the item and where to find it.
                       <span className={cx("flex flex-wrap items-center gap-1.5", sleek ? "mt-1.5" : "mt-1")}>
                         {Object.entries(cost.items).map(([k, q]) => (
@@ -217,7 +226,7 @@ export const PathView: React.FC<PathViewProps> = ({
                       </span>
                     )}
                   </div>
-                  {cost && (
+                  {cost && purifyOpen && (
                     <Button
                       variant={sleek ? "ghost" : "gold"}
                       size="sm"
@@ -239,6 +248,7 @@ export const PathView: React.FC<PathViewProps> = ({
       <Panel animate>
         <ScrollHeader title="Heart & Mind" />
         <div className="space-y-2.5">
+          {pillsOpen && (
           <div>
             <div className="mb-1 flex items-baseline justify-between gap-2 text-[12px]">
               <span className="font-semibold text-ink-2">Pill toxicity</span>
@@ -247,16 +257,11 @@ export const PathView: React.FC<PathViewProps> = ({
               </span>
             </div>
             <ProgressBar value={tox / 100} tone={tox >= 40 ? "vermilion" : "gold"} size="sm" label="Pill toxicity" />
-            {sleek ? (
-              tox > 0 && <p className="mt-1 text-[11.5px] text-ink-3">Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}%</p>
-            ) : (
-              <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-                Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}% · cleared by time, Purification
-                Pill, Cleansing Lotus Broth, Purifying Rite
-              </p>
-            )}
+            {/* What clears it is in the guide; here only what it costs you now. */}
+            {tox > 0 && <p className="mt-1 text-[11.5px] text-ink-3">Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}%</p>}
           </div>
-          <div className="flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5">
+          )}
+          <div className={cx("flex items-center gap-2.5", pillsOpen && "border-t border-[color:var(--hairline)] pt-2.5")}>
             <Seal glyph="悟" tone="jade" size={30} />
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-ink">Ponder the Dao</p>
@@ -302,6 +307,14 @@ export const PathView: React.FC<PathViewProps> = ({
               );
             })}
           </ul>
+          {(() => {
+            const ready = duals.filter((comp) => (c.dualCooldowns[comp.id] ?? 0) <= now).map((comp) => comp.id);
+            return onDualCultivateAll && ready.length > 1 ? (
+              <Button variant="jade" size="sm" className="mt-3 w-full" disabled={secluded} onClick={() => onDualCultivateAll(ready)}>
+                Cultivate with all {ready.length}
+              </Button>
+            ) : null;
+          })()}
         </Panel>
       )}
 

@@ -3,6 +3,7 @@
 // grows the page under it. Grove and guardian duels, campaign patrols and verdicts, defeats and expedition reports use
 // it. It stays until you close it; closing takes what it offers (or, for a choice, leaves it for later).
 import React from "react";
+import { rarityKey } from "../character/gear";
 import type { GearRarity, ResourceKey } from "../../types/game";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 import { formatNum } from "../../utils/formatNum";
@@ -62,8 +63,8 @@ export const SpoilChips: React.FC<{
     ))}
     {gear && (
       <li
-        className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
-        style={{ borderColor: RARITY_STYLE[gear.rarity].border, color: RARITY_STYLE[gear.rarity].text }}
+        className="rarity-text flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold" data-rarity={rarityKey(gear.rarity)}
+        style={{ borderColor: RARITY_STYLE[gear.rarity].border }}
       >
         <ItemIcon kind="gear" itemKey={gear.slot} artKey={gear.artKey} size={22} rarity={gear.rarity} />
         {gear.rarity} {gear.name}

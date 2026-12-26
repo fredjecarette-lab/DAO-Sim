@@ -28,12 +28,51 @@ export function windowOpen(): boolean {
 let openLayers = 0;
 let lastClosedAt = -Infinity;
 
-/** For a window layer: count it as open while mounted (its exit included). Returns the cleanup. */
-export function registerWindowLayer(): () => void {
+/** For a window layer: count it as open while mounted (its exit included). Returns the cleanup. A scene passes
+ *  `scene` to hold the scene cover as well (for the whole time it is mounted; a scene with an exit that should show
+ *  the page releases it as the exit starts: holdSceneCover / useSceneLayer). */
+export function registerWindowLayer(scene?: "cover" | "still"): () => void {
   openLayers++;
+  const release = scene ? holdSceneCover(scene) : undefined;
   return () => {
     openLayers--;
     lastClosedAt = performance.now();
+    release?.();
+  };
+}
+
+// Scenes (anything at z 55 and above that fills the phone: a talk, Free talk, the story scroll, a realm's hall, a
+// campaign, the lightbox) cover the page: while one is open, the page beneath stops drawing and its loops pause
+// (html[data-scene-cover], index.css; playtest: 50 loops ran under the Chronicle scroll). A beat after the scene
+// opens, so it covers the page first; at once when the last one starts to leave, so its exit shows the page.
+// A card at z above 50 that leaves the page in view behind its veil only pauses the loops (data-scene-still).
+let coverScenes = 0;
+let stillScenes = 0;
+let coverTimer: ReturnType<typeof setTimeout> | undefined;
+const COVER_DELAY_MS = 450;
+function syncSceneCover(): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  if (coverTimer !== undefined) {
+    clearTimeout(coverTimer);
+    coverTimer = undefined;
+  }
+  const want = coverScenes > 0 ? "data-scene-cover" : stillScenes > 0 ? "data-scene-still" : null;
+  for (const a of ["data-scene-cover", "data-scene-still"]) if (a !== want) root.removeAttribute(a);
+  if (want && !root.hasAttribute(want)) coverTimer = setTimeout(() => root.setAttribute(want, ""), COVER_DELAY_MS);
+}
+/** Hold the scene cover while a scene is open (`still`: pause the page's loops but keep it drawn). Returns the release. */
+export function holdSceneCover(kind: "cover" | "still" = "cover"): () => void {
+  if (kind === "cover") coverScenes++;
+  else stillScenes++;
+  syncSceneCover();
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (kind === "cover") coverScenes--;
+    else stillScenes--;
+    syncSceneCover();
   };
 }
 

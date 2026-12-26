@@ -34,7 +34,9 @@ export const PatronagePanel: React.FC<{
   c: Companion;
   game: GameState;
   onFund: (id: string, answer?: TroubleChoice) => void;
-}> = ({ c, game, onFund }) => {
+  /** The Ventures ledger, which collects what waits (its Deliveries). */
+  onOpenVentures?: () => void;
+}> = ({ c, game, onFund, onOpenVentures }) => {
   const [scene, setScene] = useState<number | null>(null);
   const [troubleOpenView, setTroubleOpenView] = useState(false);
   const sleek = useSleek();
@@ -132,13 +134,22 @@ export const PatronagePanel: React.FC<{
 
       {/* What it sends back. */}
       {tier > 0 && (
-        <p className="mt-3 text-[11.5px] leading-snug text-ink-3">
-          <span className="font-semibold text-ink-2">Sends</span> {deliveryLine(v, tier, answer?.kind === "pay")}
-          {" · "}
-          {waiting >= PATRONAGE_RULES.maxWaiting
-            ? "storeroom full · collect in Messages"
-            : `every ${PATRONAGE_RULES.returnEveryHours}h${next ? ` · next ${inHours(next)}` : ""}${waiting ? ` · ${waiting} waiting` : ""}`}
-        </p>
+        <div className="mt-3 flex items-center gap-2">
+          <p className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-3">
+            <span className="font-semibold text-ink-2">Sends</span> {deliveryLine(v, tier, answer?.kind === "pay")}
+            {" · "}
+            {waiting >= PATRONAGE_RULES.maxWaiting ? (
+              <span className="font-semibold text-vermilion">storeroom full</span>
+            ) : (
+              `every ${PATRONAGE_RULES.returnEveryHours}h${next ? ` · next ${inHours(next)}` : ""}${waiting ? ` · ${waiting} waiting` : ""}`
+            )}
+          </p>
+          {waiting > 0 && onOpenVentures && (
+            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onOpenVentures}>
+              Collect ›
+            </Button>
+          )}
+        </div>
       )}
       {tier === 0 && <p className="mt-3 text-[11.5px] text-ink-3">Once funded: {deliveryLine(v, 1)} every {PATRONAGE_RULES.returnEveryHours}h</p>}
 

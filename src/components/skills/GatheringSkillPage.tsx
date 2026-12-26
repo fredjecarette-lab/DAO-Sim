@@ -1,6 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
-import { workmate } from "../../game/workTogether";
+import { mateCraft, workmate } from "../../game/workTogether";
 import { mateWorkPoses } from "../../data/workPoses";
 import { rosterPortrait } from "../../data/companionIllustrations";
 import { smallArt } from "../../utils/smallArt";
@@ -13,6 +13,7 @@ import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, IdleSkillId, ResourceKey } from "../../types/game";
 import { BUILDINGS, REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
+import { BUILDING_SHORT_NAME } from "../../data/sectBuildings";
 import { CROPS } from "../../data/gameData";
 import { nodesForSkill, RARE_FIND } from "../../data/skills/nodes";
 import { collectLifeBonuses, gatherSpeedBreakdown, skillOwnSpeedParts } from "../../data/skills/bonuses";
@@ -38,7 +39,7 @@ import { regionIndexOf } from "../../data/regions";
 import { REGION_GATHERING } from "../../data/skills/secondSpots";
 import { regionMastery, regionNotes } from "../../game/gatheringLore";
 import { personalize } from "../../game/playerName";
-import { AmountPicker, Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { AmountPicker, Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Sheet, Stagger, cx } from "../ui";
 import { itemRarity } from "../../data/itemRarity";
 import { MetaLine, fmtSec } from "./skillUi";
 import { ChevronDown, ChevronUp, Lock, X } from "lucide-react";
@@ -752,16 +753,16 @@ const OverseerQueueList: React.FC<{ game: GameState; skill: GatheringSkillId; no
                 {e.cap == null ? "∞" : formatNum(e.cap)}
               </Button>
               <div className="flex shrink-0">
-                <Button variant="quiet" size="sm" className="!w-8 !px-0 !text-ink-3" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
+                <Button variant="quiet" size="sm" className="!w-10 !px-0 !text-ink-3" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
                   <ChevronUp className="h-4 w-4" aria-hidden="true" />
                 </Button>
-                <Button variant="quiet" size="sm" className="!w-8 !px-0 !text-ink-3" aria-label="Move down" disabled={i === queue.length - 1} onClick={() => move(i, 1)}>
+                <Button variant="quiet" size="sm" className="!w-10 !px-0 !text-ink-3" aria-label="Move down" disabled={i === queue.length - 1} onClick={() => move(i, 1)}>
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button
                   variant="quiet"
                   size="sm"
-                  className="!w-8 !px-0 !text-ink-3"
+                  className="!w-10 !px-0 !text-ink-3"
                   aria-label={`Remove ${nodeItemName(node)}`}
                   disabled={queue.length <= 1}
                   onClick={() => set(queue.filter((_, j) => j !== i))}
@@ -809,11 +810,22 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
   const slot = game.lifeSkills.overseers[skill];
   const comp = slot ? game.companions.find((c) => c.id === slot.companionId) : null;
   const nodes = nodesForSkill(skill).filter((n) => canUseNode(game, n));
-  const busyIds = new Set<string>([
-    ...Object.values(game.lifeSkills.overseers).map((s) => s?.companionId ?? ""),
-    ...Object.values(game.stewards).filter(Boolean) as string[],
-  ]);
-  const roster = game.companions.filter((c) => c.recruited && !c.staysInDomain);
+  // Each in one place at a time: what else someone holds (another overseer post, a steward's, a hall, beside you).
+  const postOf = (id: string): string | null => {
+    const o = (Object.keys(game.lifeSkills.overseers) as GatheringSkillId[]).find((k) => k !== skill && game.lifeSkills.overseers[k]?.companionId === id);
+    if (o) return `Overseer · ${SKILL_DEFS[o].name}`;
+    const m = mateCraft(game, id);
+    if (m) return `Beside you · ${SKILL_DEFS[m].name}`;
+    if (Object.values(game.stewards).some((x) => x === id)) return "Steward";
+    const hall = Object.entries(game.buildingMasters ?? {}).find(([, a]) => a?.companionId === id)?.[0];
+    if (hall) return `Master · ${BUILDING_SHORT_NAME[hall] ?? BUILDINGS.find((b) => b.id === hall)?.name ?? hall}`;
+    return null;
+  };
+  // Free first, then the fastest.
+  const roster = game.companions
+    .filter((c) => c.recruited && !c.staysInDomain && c.id !== comp?.id)
+    .map((c) => ({ c, post: postOf(c.id), beside: !!mateCraft(game, c.id) }))
+    .sort((a, b) => Number(!!a.post) - Number(!!b.post) || b.c.level - a.c.level);
   const [picking, setPicking] = useState(false);
   return (
     <div className="space-y-4">
@@ -825,12 +837,12 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
         {comp && slot ? (
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <DaoImg src={comp.portraitUrl} alt="" className="h-11 w-11 shrink-0 rounded-full border border-gold object-cover object-top" />
+              <DaoImg src={smallArt(comp.portraitUrl) ?? comp.portraitUrl} alt="" className="h-11 w-11 shrink-0 rounded-full border border-gold object-cover object-top" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13.5px] font-bold text-ink">{comp.name}</div>
                 <div className="text-[11.5px] text-ink-3">Lv.{comp.level}</div>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setPicking((p) => !p)}>
+              <Button variant="ghost" size="sm" onClick={() => setPicking(true)}>
                 Change
               </Button>
               <Button variant="quiet" size="sm" onClick={() => actions.assignOverseer(skill, null)}>
@@ -842,42 +854,39 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
         ) : roster.length === 0 ? (
           <EmptyState glyph="監" title="No companions yet" body="Recruit at the Mountain Gate" />
         ) : (
-          <Button variant={picking ? "ghost" : "primary"} block onClick={() => setPicking((p) => !p)}>
-            {picking ? "Close" : "Appoint an overseer"}
+          <Button variant="primary" block onClick={() => setPicking(true)}>
+            Appoint an overseer
           </Button>
         )}
       </Panel>
-      {picking && roster.length > 0 && (
-        <Panel>
-          <ScrollHeader title="Choose a companion" />
-          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {roster.map((c) => {
-              const elsewhere = busyIds.has(c.id) && c.id !== comp?.id;
-              return (
-                <li key={c.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
-                  <DaoImg src={c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-ink-2/30 object-cover object-top" />
-                  <div className="min-w-0 flex-1">
-                    <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{c.name}</div>
-                    <div className="text-[11.5px] text-ink-3">
-                      Lv.{c.level} · {Math.round(overseerSpeed(c.level) * 100)}% speed{elsewhere ? " · has another post" : ""}
-                    </div>
-                  </div>
-                  <Button
-                    variant="jade"
-                    size="sm"
-                    onClick={() => {
-                      actions.assignOverseer(skill, c.id);
-                      setPicking(false);
-                    }}
-                  >
-                    Appoint
-                  </Button>
-                </li>
-              );
-            })}
-          </Stagger>
-        </Panel>
-      )}
+      <Sheet open={picking && roster.length > 0} onClose={() => setPicking(false)} title="Overseer" subtitle={SKILL_DEFS[skill].name} leading={<Seal glyph="監" tone="gold" size={34} />}>
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {roster.map(({ c, post, beside }) => (
+            <li key={c.id} className={cx("flex items-center gap-3 py-2 first:pt-0 last:pb-0", beside && "opacity-55")}>
+              <DaoImg src={smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-ink-2/30 object-cover object-top" />
+              <div className="min-w-0 flex-1">
+                <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{c.name}</div>
+                <div className="truncate text-[11.5px] text-ink-3">
+                  Lv.{c.level} · {Math.round(overseerSpeed(c.level) * 100)}% speed
+                  {post ? <span className="text-vermilion"> · {post}</span> : null}
+                </div>
+              </div>
+              {/* Beside you at a craft: they stay there until you work alone (each in one place at a time). */}
+              <Button
+                variant="jade"
+                size="sm"
+                disabled={beside}
+                onClick={() => {
+                  actions.assignOverseer(skill, c.id);
+                  setPicking(false);
+                }}
+              >
+                Appoint
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
     </div>
   );
 };

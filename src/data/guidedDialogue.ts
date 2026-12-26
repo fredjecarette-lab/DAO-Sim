@@ -487,7 +487,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "One flick of your sleeve shattered his ceremonial halberd. Every woman on the mountain cheered.",
       },
       {
-        tag: "[Fated Villain] Keep the dowry as 'compensation for the insult' and send him home on foot",
+        tag: "[Fated Villain] Keep the dowry as ‘compensation for the insult’ and send him home on foot",
         type: "demon",
         r: 2,
         d: 15,
@@ -498,7 +498,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "The silks went to the outer disciples' winter robes. Young Master Gongsun walked the whole way down.",
       },
       {
-        tag: "[Neutral] Charge him a 'gate inspection fee' until he gives up",
+        tag: "[Neutral] Charge him a ‘gate inspection fee’ until he gives up",
         type: "neutral",
         r: 4,
         d: 4,
@@ -740,7 +740,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "Your lantern rose highest of all, watched by many fond eyes.",
       },
       {
-        tag: "[Fated Villain] Write 'Heaven will read what I write' in bold vermilion",
+        tag: "[Fated Villain] Write ‘Heaven will read what I write’ in bold vermilion",
         type: "demon",
         r: 3,
         d: 14,

@@ -2452,7 +2452,7 @@ export const COURT_SCENES: CourtScene[] = [
         targetTrust: 2,
       },
       {
-        label: "Ask Xing Lan who 'he' is.",
+        label: "Ask Xing Lan who ‘he’ is.",
         outcomeText:
           "‘The Scribe,’ she says. ‘Of Ten Thousand Fates.’ She says it as one names a jailer. Qing Mo's brush slips and leaves a black streak across the page.",
         actorAwe: 3,

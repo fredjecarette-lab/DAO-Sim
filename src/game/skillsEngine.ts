@@ -61,7 +61,7 @@ import {
 } from "../data/skills/bonuses";
 import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
-import { stepWorkTogether } from "./workTogether";
+import { mateCraft, stepWorkTogether } from "./workTogether";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
@@ -682,6 +682,8 @@ export function assignOverseer(
   if (!companionId) {
     delete overseers[skill];
   } else {
+    // Each in one place at a time: someone working beside you stays there (ask them to step away first).
+    if (mateCraft(state, companionId)) return state;
     // One job per companion: remove them from other overseer posts and the old stewards.
     (Object.keys(overseers) as GatheringSkillId[]).forEach((k) => {
       if (overseers[k]?.companionId === companionId) delete overseers[k];

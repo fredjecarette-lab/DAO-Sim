@@ -89,6 +89,8 @@ export const DreamPanel: React.FC<{
 
   if (!p.told) {
     const lock = dreamLockHint(game, c);
+    // Nothing to show until her tale is told: the dream is near only then (audit: a whole panel saying “later”).
+    if (!game.storyFlags.includes(`bond_${c.id}_complete`)) return null;
     if (lock || !dreamReady(game, c)) {
       return (
         <Panel className={className}>

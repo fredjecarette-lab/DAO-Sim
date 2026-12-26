@@ -1,5 +1,5 @@
 import { promptPreview } from "../utils/promptPreview";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { pavilionGatheringSeats, pavilionGatheringWarmth } from "../data/gameData";
 import { sceneText } from "./ui/SceneText";
 import { Check, Eye, EyeOff, Heart, Lock, Moon, Sparkles, Swords, Waves, Wine } from "lucide-react";
@@ -13,7 +13,7 @@ import {
   GatheringSession,
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
-import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
+import { Button, FoldToggle, Panel, ScrollHeader, SmoothCollapse, Stagger, cx } from "./ui";
 import { BondIcon, InkChoice, Portrait } from "./companions/shared";
 import { aiReady } from "../ai/transport";
 import { useSleek } from "../utils/uiStyle";
@@ -63,6 +63,9 @@ const OCCASIONS: {
   },
 ];
 
+/** Guests shown before the fold (the closest bonds). */
+const GUESTS_SHOWN = 6;
+
 const TONE_BADGE: Record<DialogueTone, { label: string; style: string }> = {
   noble: { label: "Noble", style: "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]" },
   charm: { label: "Charm", style: "border-[#d9b97e] bg-[#f6f3ec] text-[#7c4d08]" },
@@ -84,7 +87,12 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
 }) => {
   const seats = pavilionGatheringSeats(gameState);
   const warmth = Math.round((pavilionGatheringWarmth(gameState) - 1) * 100);
-  const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, pavilionGatheringSeats(gameState)).map((c) => c.id));
+  // Closest first (Affection / Brotherhood); the first few stand out, the rest wait in a fold.
+  const byBond = useMemo(() => [...availableCompanions].sort((a, b) => b.affection - a.affection), [availableCompanions]);
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => byBond.slice(0, seats).map((c) => c.id));
+  const [allGuests, setAllGuests] = useState(() => byBond.slice(GUESTS_SHOWN).some((c) => selectedIds.includes(c.id)));
+  // Both seats taken: a third tap seats the new guest in place of the first one picked, and says so.
+  const [swapNote, setSwapNote] = useState<string | null>(null);
   const [occasion, setOccasion] = useState<GatheringOccasion>("banquet");
   const [showThoughts, setShowThoughts] = useState(true);
   const sleek = useSleek();
@@ -99,11 +107,17 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   }, [gathering?.turns.length, isHosting]);
 
   const toggleGuest = (id: string) => {
-    setSelectedIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= seats) return prev;
-      return [...prev, id];
-    });
+    if (selectedIds.includes(id)) {
+      setSelectedIds(selectedIds.filter((x) => x !== id));
+      setSwapNote(null);
+    } else if (selectedIds.length >= seats) {
+      const out = availableCompanions.find((c) => c.id === selectedIds[0]);
+      setSelectedIds([...selectedIds.slice(1), id]);
+      setSwapNote(out ? `Seats full · ${out.name} steps aside` : null);
+    } else {
+      setSelectedIds([...selectedIds, id]);
+      setSwapNote(null);
+    }
   };
 
   const selectedGuests = availableCompanions.filter((c) => selectedIds.includes(c.id));
@@ -171,6 +185,37 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   })();
   const leadGuest = invitedInSession[0] ?? availableCompanions[0];
 
+  const guestTile = (c: Companion) => {
+    const chosen = selectedIds.includes(c.id);
+    return (
+      <button
+        key={c.id}
+        type="button"
+        aria-pressed={chosen}
+        onClick={() => toggleGuest(c.id)}
+        className={cx(
+          "pressable relative flex min-h-[52px] min-w-0 items-center gap-2 rounded-lg border p-1.5 text-left transition-colors",
+          chosen ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+        )}
+      >
+        <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">{c.name}</span>
+          <span className="flex min-w-0 items-center gap-1 truncate text-[11px] tabular-nums text-ink-3">
+            {!sleek && <span>{c.gender === "male" ? "Brother" : "Lady"} ·</span>}
+            <BondIcon c={c} className={cx("h-3 w-3", c.gender === "male" ? "text-jade" : "text-vermilion")} />
+            <span aria-label={c.gender === "male" ? "Brotherhood" : "Affection"}>{c.affection}</span>
+          </span>
+        </span>
+        {chosen && (
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-vermilion text-white">
+            <Check className="h-3 w-3" aria-hidden="true" />
+          </span>
+        )}
+      </button>
+    );
+  };
+
   /* ------------------------------------------------------------ setup */
   if (!gathering) {
     return (
@@ -201,38 +246,30 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             {availableCompanions.length === 0 ? (
               <p className="text-[12.5px] text-ink-3">No companions yet</p>
             ) : (
-              <Stagger className="grid grid-cols-2 gap-2">
-                {availableCompanions.map((c) => {
-                  const chosen = selectedIds.includes(c.id);
-                  return (
+              <>
+                <Stagger className="grid grid-cols-2 gap-2">{byBond.slice(0, GUESTS_SHOWN).map(guestTile)}</Stagger>
+                {byBond.length > GUESTS_SHOWN && (
+                  <>
                     <button
-                      key={c.id}
                       type="button"
-                      aria-pressed={chosen}
-                      onClick={() => toggleGuest(c.id)}
-                      className={cx(
-                        "pressable relative flex min-h-[52px] min-w-0 items-center gap-2 rounded-lg border p-1.5 text-left transition-colors",
-                        chosen ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
-                      )}
+                      aria-expanded={allGuests}
+                      onClick={() => setAllGuests((o) => !o)}
+                      className="pressable mt-2 flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg px-1 text-[12.5px] font-semibold text-ink-2"
                     >
-                      <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">{c.name}</span>
-                        <span className="flex min-w-0 items-center gap-1 truncate text-[11px] tabular-nums text-ink-3">
-                          {!sleek && <span>{c.gender === "male" ? "Brother" : "Lady"} ·</span>}
-                          <BondIcon c={c} className={cx("h-3 w-3", c.gender === "male" ? "text-jade" : "text-vermilion")} />
-                          <span aria-label={c.gender === "male" ? "Brotherhood" : "Affection"}>{c.affection}</span>
-                        </span>
-                      </span>
-                      {chosen && (
-                        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-vermilion text-white">
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                        </span>
-                      )}
+                      <span>All guests · {byBond.length}</span>
+                      <FoldToggle open={allGuests} size="sm" />
                     </button>
-                  );
-                })}
-              </Stagger>
+                    <SmoothCollapse open={allGuests}>
+                      <div className="grid grid-cols-2 gap-2 pt-1">{byBond.slice(GUESTS_SHOWN).map(guestTile)}</div>
+                    </SmoothCollapse>
+                  </>
+                )}
+                {swapNote && (
+                  <p role="status" className="mt-2 text-[11.5px] font-semibold text-vermilion">
+                    {swapNote}
+                  </p>
+                )}
+              </>
             )}
 
             {chemistryNotes.length > 0 && sleek && (

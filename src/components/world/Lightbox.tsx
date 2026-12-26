@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { DaoImg } from "../DaoImg";
 import { ZoomPane } from "../ZoomPane";
 import { AnimatePresence, EASE_INK, InkIcon, motion } from "../ui";
+import { holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
 
 export interface LightboxPlate {
   title: string;
@@ -38,6 +39,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
     onIndex((index + step + count) % count);
   };
 
+  // A scene: it counts as a layer and the page beneath rests while it is open (utils/windowNav.ts).
+  useLayoutEffect(() => (open ? registerWindowLayer() : undefined), [open]);
+  useLayoutEffect(() => (open ? holdSceneCover() : undefined), [open]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -61,10 +65,11 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
           aria-modal="true"
           aria-label={plate.title}
           className="fixed inset-0 z-[80] flex flex-col bg-[#120e0b]/[0.97]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, pointerEvents: "none" }}
-          transition={{ duration: 0.2 }}
+          // The one scene entrance and exit (ui/useSceneLayer): rises 26 px into place, leaves with a fade and drop.
+          initial={{ transform: "translateY(26px)" }}
+          animate={{ transform: "translateY(0px)" }}
+          exit={{ opacity: 0, transform: "translateY(12px)", pointerEvents: "none", transition: { duration: 0.2, ease: EASE_INK } }}
+          transition={{ duration: 0.26, ease: EASE_INK }}
           onClick={onClose}
         >
           <div

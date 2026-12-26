@@ -173,14 +173,14 @@ import {
   troubleOpen,
   troubleToAnnounce,
 } from "../src/game/patronage";
-import { collectParcel, deliveryPreview, goodExists, stepVentures } from "../src/game/ventureReturns";
+import { collectAllParcels, collectParcel, deliveryPreview, goodExists, stepVentures, waitingParcels } from "../src/game/ventureReturns";
 import { canDuelTrouble, ventureDuelCombat, ventureDuelSpoils, winVentureDuel } from "../src/game/ventureDuel";
 import { grantKeepsake, grantMissedKeepsakes, keepsakeLevel, keepsakeObject, keepsakeRecipe, makeKeepsake } from "../src/game/taleKeepsake";
 import { COMPANION_SLOTS } from "../src/data/martial/slots";
 import { MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
 import { tierForLevel } from "../src/game/combatMath";
 import { VENTURE_STORIES } from "../src/data/patronage/ventureTroubles";
-import { clearReadInbox, markInboxRead } from "../src/game/inbox";
+import { clearReadInbox, markInboxRead, unreadMessages } from "../src/game/inbox";
 import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
@@ -1952,6 +1952,16 @@ test("ventures send goods back over time, offline too, and stay well below their
   }
   assert.equal(collectParcel(got, p.id), got, "collected once");
   assert.ok(!parcel(got));
+  // Collect all: every waiting parcel at once, the totals summed beforehand; all of them count once on the badge.
+  const second = { ...p, id: "parcel_2", companionId: "other", goods: [{ kind: "stones" as const, n: 500 }] };
+  const two = { ...s, inbox: [second, ...(s.inbox ?? [])] };
+  const sum = waitingParcels(two);
+  assert.equal(sum.parcels.length, 2);
+  assert.equal(sum.deliveries, (p.count ?? 1) * 2);
+  assert.equal(unreadMessages({ companionWord: null, inbox: (two.inbox ?? []).map((m) => ({ ...m, read: true })) }), 1, "parcels count once");
+  const all = collectAllParcels(two);
+  assert.equal(waitingParcels(all).parcels.length, 0, "all collected");
+  assert.ok(all.stones >= s.stones + 500);
   // Uncollected parcels survive pruning and clearing.
   assert.ok(parcel(clearReadInbox(markInboxRead(s))));
   // Every venture's returns at full funding, a month of daily collecting, stay far below what it cost.

@@ -63,7 +63,8 @@ import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "./game/patronage";
-import { collectParcel, stepVentures } from "./game/ventureReturns";
+import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureReturns";
+import { DeliveriesCard } from "./components/companions/Deliveries";
 import { ventureDuelCompanion } from "./game/ventureDuel";
 import type { TroubleChoice } from "./types/patronage";
 import { KEEPSAKE_CHAPTER, grantKeepsake, grantMissedKeepsakes, hasKeepsake, makeKeepsake } from "./game/taleKeepsake";
@@ -4221,6 +4222,9 @@ export default function App() {
     waitingItems.push({ kind: "season", c: seasonGreeter(game), label: sn.charAt(0).toUpperCase() + sn.slice(1) });
   }
   if (outfitFind) waitingItems.push({ kind: "outfit", glyph: "衣", label: "Outfit piece" });
+  // Venture parcels: one chip for all of them, collected in one tap (owner, Dec 2026: the list had grown huge).
+  const parcelsWaiting = (game.inbox ?? []).filter((m) => m.kind === "parcel" && !m.claimed).length;
+  if (parcelsWaiting) waitingItems.push({ kind: "parcels", glyph: "貨", label: `Deliveries · ${parcelsWaiting}` });
   const waitingKinds = waitingItems.map((w) => w.kind).join(",");
   useEffect(() => {
     // The card the player opened has been answered (or gone): nothing is open any more.
@@ -5054,6 +5058,7 @@ export default function App() {
         onMarkMessagesRead={() => setGame((prev) => markInboxRead(pruneInbox(prev)))}
         onClearReadMessages={() => setGame((prev) => clearInboxHints(prev))}
         onCollectParcel={(id) => setGame((prev) => collectParcel(prev, id))}
+        onCollectAllParcels={() => setGame((prev) => collectAllParcels(prev))}
       />
 
       <MenuSheet
@@ -5097,7 +5102,7 @@ export default function App() {
           setVenturesOpen(true);
         }}
       />
-      <VenturesLedger open={venturesOpen} game={game} onClose={() => setVenturesOpen(false)} onGo={goToVenture} />
+      <VenturesLedger open={venturesOpen} game={game} onClose={() => setVenturesOpen(false)} onGo={goToVenture} onCollectAll={() => setGame((prev) => collectAllParcels(prev))} />
       <StonesSheet
         open={stonesOpen}
         game={game}
@@ -5509,6 +5514,7 @@ export default function App() {
         }}
       />
       <OutfitFindCard game={game} find={quietOpen === "outfit" ? outfitFind : null} onClose={closeOutfitFind} />
+      <DeliveriesCard game={game} open={quietOpen === "parcels"} onClose={() => setQuietOpen(null)} onCollectAll={() => setGame((prev) => collectAllParcels(prev))} />
       <GroveRunCard run={groveRunDone} onClose={() => setGroveRunDone(null)} />
       <TotalLevelCard game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />

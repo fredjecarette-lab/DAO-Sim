@@ -17,14 +17,16 @@ export interface NightWords {
   close: string;
 }
 
-export const NIGHT_NUM = ["壹", "貳", "參", "肆"];
+export const NIGHT_NUM = ["壹", "貳", "參", "肆", "伍"];
 
 /** A night with her, read a page at a time over her paintings: four pages, her question, your answer, the dawn. */
 export const NightScene: React.FC<{
   night: NightWords;
-  /** Her two paintings: the front one under pages I–II, her question and the dawn; the back one under III–IV. */
+  /** Her two paintings: the front one under pages I–II and her question; the back one under III–IV and the dawn. */
   front?: string;
   back?: string;
+  /** The dawn, if it has its own painting (an earlier painting of the same night, kept); else the back one. */
+  dawn?: string;
   look: MaidenLook;
   portrait?: string;
   herName: string;
@@ -33,13 +35,13 @@ export const NightScene: React.FC<{
   reward?: string;
   onDone: (answer: number) => void;
   onClose: () => void;
-}> = ({ night: n, front: f, back: b, look, portrait, herName, eyebrow, reward, onDone, onClose }) => {
+}> = ({ night: n, front: f, back: b, dawn, look, portrait, herName, eyebrow, reward, onDone, onClose }) => {
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [rewarded] = useState(reward);
   const front = f ?? b;
   const back = b ?? f;
-  const art = step < 2 || step === n.pages.length ? front : back;
+  const art = step > n.pages.length && dawn ? dawn : step < 2 || step === n.pages.length ? front : back;
   useEffect(() => {
     if (art) markArtSeen(art);
   }, [art]);

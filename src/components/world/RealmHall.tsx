@@ -36,6 +36,7 @@ import {
   shownTopics,
   unheardTopics,
   unreadNotes,
+  faceOf,
   nightBlock,
   nightSeen,
   playKeys,
@@ -334,7 +335,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           </section>
         )}
         {room === "chambers" && realmNights(realmId).length > 0 && (
-          <Nights game={game} realmId={realmId} companionId={her.id} look={look} card={card} onOpen={(id) => setMoment({ kind: "night", id })} />
+          <Nights game={game} realmId={realmId} companionId={her.id} look={look} card={card} onOpen={(id) => setMoment({ kind: "night", id })} onFace={(f) => actions.handleSetFace(realmId, f)} />
         )}
         {room === "chambers" && <Portraits game={game} realmId={realmId} companionId={her.id} look={look} card={card} herPortrait={her.portraitUrl} />}
 
@@ -468,6 +469,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               night={n}
               front={artFor("realmnights", `${her.id}_${n.set}_front`)}
               back={artFor("realmnights", `${her.id}_${n.set}_back`)}
+              dawn={artFor("realmnights", `${n.id}_dawn`)}
               look={look}
               portrait={her.portraitUrl}
               herName={her.name}
@@ -737,19 +739,20 @@ const HallRoom: React.FC<{
   );
 };
 
-const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage" | "unwritten") =>
-  block === "first" ? "After your first night" : block === "unwritten" ? "Wed · Unwritten" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`;
+const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage" | "unwritten" | "robe") =>
+  block === "first" ? "After your first night" : block === "unwritten" ? "Wed · Unwritten" : block === "robe" ? "After night 壹" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`;
 
 /** Her nights in her chambers: three, deeper each time, each over two paintings of her (data/realmNights); a fourth
  * before her mirror once she is wed and Unwritten (four stand two by two). */
-const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; onOpen: (id: string) => void }> = ({
-  game,
-  realmId,
-  companionId,
-  look,
-  card,
-  onOpen,
-}) => (
+const Nights: React.FC<{
+  game: GameState;
+  realmId: string;
+  companionId: string;
+  look: MaidenLook;
+  card: string;
+  onOpen: (id: string) => void;
+  onFace: (face: "now" | "then") => void;
+}> = ({ game, realmId, companionId, look, card, onOpen, onFace }) => (
   <section className={cx(card, "mx-3 mt-4 px-4 pb-4 pt-5")}>
     <ThemeFrame theme={look.theme} />
     <div className="relative">
@@ -786,9 +789,40 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
           );
         })}
       </div>
+      <FaceChoice face={faceOf(game, realmId)} onFace={onFace} />
     </div>
   </section>
 );
+
+/** Chi Yue after her ledge night: the face she wears in her paintings, as she is or as she was before the grey. */
+const FaceChoice: React.FC<{ face: "now" | "then" | null; onFace: (face: "now" | "then") => void }> = ({ face, onFace }) =>
+  face ? (
+    <div className="mt-3 flex items-center justify-between gap-3">
+      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-3">Her face</span>
+      <div role="radiogroup" className="grid grid-cols-2 gap-1.5">
+        {(
+          [
+            ["now", "As she is"],
+            ["then", "As she was"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="radio"
+            aria-checked={face === k}
+            onClick={() => face !== k && onFace(k)}
+            className={cx(
+              "pressable min-h-[36px] rounded-full border px-3 text-[12px] font-semibold",
+              face === k ? "border-[color:var(--book-ink)] bg-[color:var(--book-ink)]/10 text-[color:var(--book-ink)]" : "border-ink-3/30 text-ink-2"
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : null;
 
 /** Her portraits of her realm: Easter eggs found by walking it with her, wearing her regalia, learning all of it. */
 const Portraits: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; herPortrait?: string }> = ({

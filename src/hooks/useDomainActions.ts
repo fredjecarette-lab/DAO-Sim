@@ -20,7 +20,7 @@ import {
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
 import { withCourtOrder } from "../game/realmCourts";
-import { askTopic, claimCourt, claimRegalia, HALL_TUNING, holdCourt, readPlaceNote, spendNight, takeStroll } from "../game/realmHall";
+import { askTopic, claimCourt, claimRegalia, HALL_TUNING, holdCourt, readPlaceNote, setFace, spendNight, takeStroll } from "../game/realmHall";
 import type { RegaliaSlot } from "../data/realmHalls/types";
 import { holdSummit } from "../game/concord";
 
@@ -273,6 +273,10 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
   const handleSpendNight = (realmId: string, nightId: string, answer?: number) => {
     setGame((prev) => spendNight(prev, realmId, nightId, answer) ?? prev);
   };
+  /** Chi Yue's face, after her ledge night: as she is, or as she was before the grey. */
+  const handleSetFace = (realmId: string, face: "now" | "then") => {
+    setGame((prev) => setFace(prev, realmId, face) ?? prev);
+  };
   /** A summit of the Concord (game/concord.ts): held at the answer the first time; read again, nothing changes. */
   const handleHoldSummit = (sceneId: string, answer?: number) => {
     setGame((prev) => holdSummit(prev, sceneId, answer, Date.now()) ?? prev);
@@ -292,6 +296,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     handleTakeStroll,
     handleClaimRegalia,
     handleSpendNight,
+    handleSetFace,
     handleHoldSummit,
     handleTellDream,
     handleAdvanceDream,

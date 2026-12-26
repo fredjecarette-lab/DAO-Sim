@@ -1,7 +1,7 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { gearArtKey } from "../game/gearArt";
 import { artFor } from "./artRegistry";
-import { BOUDOIR_THEMES, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
+import { BOUDOIR_THEMES, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_DAWN, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
 import { seasonNow } from "../game/seasons";
 import { levelForTier } from "../game/combatMath";
 
@@ -822,7 +822,7 @@ export function lingeriePortraits(c: Pick<Companion, "id" | "gender">): string[]
   const base = ladder.length > LINGERIE_POSE_INDEX ? [ladder[LINGERIE_POSE_INDEX]] : [];
   // Her seasons' sets join the rotation in their own season (the Gallery keeps them all).
   const season = seasonNow().season;
-  const boudoir = boudoirPortraits(c).filter((p) => !p.slot || !SEASON_BOUDOIR.some((b) => b.id === p.slot && b.season !== season));
+  const boudoir = boudoirPortraits(c).filter((p) => !p.slot || ![...SEASON_BOUDOIR, ...SEASON_DAWN].some((b) => b.id === p.slot && b.season !== season));
   return [...base, ...(COMPANION_LINGERIE[c.id] ?? []), ...boudoir.map((p) => p.url)];
 }
 
@@ -897,10 +897,12 @@ export const looksNow = (c: Parameters<typeof openLooks>[0], size?: "mid", now =
   openLooks(c, size).filter((p) => lookWornNow(p.slot, now));
 /** Her boudoir portraits (boudoir/<id>_<theme>, then her seasons' sets), women; shown with her lingerie after her first night. */
 export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =>
-  c.gender === "female" ? painted("boudoir", c.id, [...BOUDOIR_THEMES, ...SEASON_BOUDOIR]) : [];
+  c.gender === "female" ? painted("boudoir", c.id, [...BOUDOIR_THEMES, ...SEASON_BOUDOIR, ...SEASON_DAWN]) : [];
 /** Her two boudoir paintings of a season (front, back), as painted. */
 export const seasonBoudoir = (c: Pick<Companion, "id">, season: string): (string | undefined)[] =>
   [1, 2].map((n) => artFor("boudoir", `${c.id}_${season}_${n}`));
+/** Her season's dawn painting, where an earlier one was kept (SEASON_DAWN): the dawn of her Season's Eve. */
+export const seasonDawn = (c: Pick<Companion, "id">, season: string): string | undefined => artFor("boudoir", `${c.id}_${season}_dawn`);
 /** Her night paintings with the Sovereign (nights/<id>_<theme>, 4:5), women, after her first night. */
 export const nightPaintings = (c: Pick<Companion, "id" | "gender">): Plate[] =>
   c.gender === "female" ? painted("nights", c.id, NIGHT_THEMES) : [];

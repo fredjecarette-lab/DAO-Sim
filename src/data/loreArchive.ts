@@ -1,7 +1,7 @@
 import { hasMetCompanion as metById } from "./companions/costars";
-import { playKeys } from "../game/realmHall";
+import { playKeys, THEN_FACE } from "../game/realmHall";
 import { CONCORD_SCENES } from "./concord";
-import { artFor, artUrls } from "./artRegistry";
+import { artFor, artUrls, rawArt } from "./artRegistry";
 import { realmHallOf } from "./realmHalls";
 import { realmNightsOf } from "./realmNights";
 import { unwrittenNightOf } from "./unwrittenNights";
@@ -425,9 +425,17 @@ export function realmPortraitPlates(comp: GameState["companions"][number]): Stor
 
 /** Her nights in her realm (realm maidens): two paintings a night, kept once seen in her chambers. */
 export function realmNightPlates(comp: GameState["companions"][number]): StoryPlate[] {
-  return realmNightsOf(comp.id)
-    .flatMap((n) => (["front", "back"] as const).map((side) => ({ url: artFor("realmnights", `${comp.id}_${n.set}_${side}`) ?? "", label: n.title })))
-    .filter((p) => p.url);
+  return [
+    ...realmNightsOf(comp.id).flatMap((n) => [
+      ...(["front", "back"] as const).map((side) => ({ url: artFor("realmnights", `${comp.id}_${n.set}_${side}`) ?? "", label: n.title })),
+      // An earlier painting of the same night, kept for its dawn.
+      { url: artFor("realmnights", `${n.id}_dawn`) ?? "", label: `${n.title} · Dawn` },
+    ]),
+    // Her face from before the grey, in the slots she wears it in (game/realmHall.ts THEN_FACE).
+    ...Object.values(THEN_FACE[comp.id] ?? {})
+      .filter((to) => !to.startsWith("realmnights/"))
+      .map((to) => ({ url: artFor(to.split("/")[0], to.split("/")[1]) ?? "", label: "As she was" })),
+  ].filter((p) => p.url);
 }
 
 /** A road's paintings: its two waypoints and its steles. */
@@ -492,6 +500,11 @@ export function hasMetCompanion(state: GameState, comp: Companion): boolean {
 }
 
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
+  // Each painting under its own name, whichever face Chi Yue wears now (artRegistry rawArt).
+  return rawArt(() => buildEntries(state));
+}
+
+function buildEntries(state: GameState): LoreArchiveEntry[] {
   // The gallery fills up (Session 7): a plate shows once its picture has been shown in the game.
   const seenArt = new Set((state.seenArt ?? []).map(artKey));
   const seenPlate = (url: string | undefined) => Boolean(url && seenArt.has(artKey(url)));
@@ -1422,7 +1435,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         key: "unwrittennight",
         sub: "The Unwritten",
         title: `${comp.name}: ${unwrittenNightOf(comp.id)?.title ?? "her night"}`,
-        plates: (["front", "back"] as const)
+        plates: (["front", "back", "dawn"] as const)
           .map((side) => ({ url: artFor("unwrittennights", `${comp.id}_${side}`) ?? "", label: unwrittenNightOf(comp.id)?.title ?? "Unwritten night", done: (state.unwrittenNights ?? []).includes(comp.id) }))
           .filter((p) => p.url),
         hint: "Unwritten · after your first night",

@@ -105,8 +105,27 @@ for (const [path, url] of Object.entries(FILES)) {
 /** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. With `true`, its
  *  192 px icon copy where one exists (for pictures drawn at 64 px or less); with "mid", its 1080 px copy (a region
  *  painting, figure, prop, city or domain drawn inside a page); else the original. */
+/** Slots shown in another painting for now (game/realmHall.ts faceSwaps: Chi Yue wearing her face from before the
+ *  grey), set from the app's state; the Gallery reads past them (rawArt). */
+let SWAPS: ReadonlyMap<string, string> = new Map();
+let swapsOn = true;
+export function setArtSwaps(pairs: Record<string, string>): void {
+  SWAPS = new Map(Object.entries(pairs).filter(([, to]) => BY_KEY.has(to)));
+}
+/** Run `fn` with every slot in its own painting (the Gallery lists each picture once, under its own name). */
+export function rawArt<T>(fn: () => T): T {
+  const was = swapsOn;
+  swapsOn = false;
+  try {
+    return fn();
+  } finally {
+    swapsOn = was;
+  }
+}
+
 export function artFor(category: string, id: string, size: boolean | "mid" = false): string | undefined {
-  const key = `${category}/${id}`;
+  const own = `${category}/${id}`;
+  const key = (swapsOn && SWAPS.size && SWAPS.get(own)) || own;
   const url = BY_KEY.get(key);
   if (!size || !url || url.endsWith(".svg")) return url;
   if (size === "mid") return MID_BY_KEY.get(key) ?? url;

@@ -1,6 +1,7 @@
 // Matriarch Chi Yue's nights in her chamber behind the Hall Above Nothing (Crimson Eclipse Abyss).
 // Canon: docs/STORY_BIBLE.md, realmHalls/crimson_eclipse_abyss.ts, domains/oath/oath5.ts, companions/packC.ts.
-// The robe night has only its back painting, so all four pages sit over it.
+// The robe night has only its back painting, so all four pages sit over it. The ledge night (after it) wears her
+// earlier paintings, from before the grey.
 
 import type { RealmNightDef } from "./types";
 
@@ -112,5 +113,34 @@ export const REALM_NIGHTS_CHIYUE: RealmNightDef[] = [
       },
     ],
     close: `*She does not put the mirror away. When the candles have burned low she pulls you down onto the crimson cushions beside the dragon’s chair; the silver crescent goes on its arm for safekeeping, and the lace goes nowhere in particular.* *The blood-red moon crosses the window and sets behind the rubble.* *At dawn you wake to find her already awake, propped on one elbow, looking past you into the glass and then back at you, smiling, as if checking that both are still there.*`,
+  },
+  {
+    // Kept from an earlier brush (owner, Dec 2026): two paintings of her younger, before the grey, and the night that
+    // explains them. Opens after her robe night; her answer chooses the face she wears (game/realmHall.ts faceOf).
+    id: "chiyue_ledge",
+    set: "ledge",
+    title: "The Girl on the Ledge",
+    pages: [
+      `*The door to her chamber stands open, which it never does, and the woman at the cut window has her back to you.* *Crimson lace holds her in, red cord crossing up her spine, a sheer red shawl fallen to her elbows; the eclipse burns in the arch beyond her like a coal in a ring.* *But the hair down her back is black, all of it black, save one pale streak at the temple she has left as deliberately as a signature.* *Her shoulders are a girl’s shoulders.* “Don’t say anything yet, boy,” *she says, in her own voice, thirty thousand years old.* “You promised me a name out of Heaven’s pages, and Heaven is slow. So I went looking myself. I didn’t find the name.” *A pause.* “I found the face.”`,
+      `*She does not turn. She lets you come and stand beside her, and looks down through the thinnest place in the wound at the pine crags in their mist, very far below.* “Flesh remembers what the mind mislays. Every cultivator keeps her first skin under all the others, like the first page under a scraped manuscript; most never think to peel back that far.” *Her crimson nail taps the glass: the third ledge from the left.* “This is the face that sat up there with a stolen book. The face that started climbing.” *Her mouth curves, and it is the old curve on a younger mouth.* “The grey streak I kept. I won’t lie outright, not even to a mirror.” *She glances at you sidelong, and for once the Matriarch of the Eclipse looks unsure of her welcome.* “Nobody living has seen this face. The three Monarchs who did are dead. Well?”`,
+      `*Later she unlaces the crimson herself, crossing by crossing, and leaves it over the chair like a costume after a play.* *From a cedar chest she takes two plain robes of undyed cream, the colour of goat’s milk, with nothing on them at all, and puts one on you with her own hands, tying it badly.* “The village wove these. Mine wore out twenty-nine thousand years ago; I had the weavers of the Abyss copy it from memory, and they got the sleeves wrong.” *She lies down among the cushions and pulls you with her, and her black hair spills across you both like ink across a page.* “The girl slept, you know,” *she murmurs against your chest.* “Every night, straight through, like a stone. The Matriarch hasn’t slept properly in nine thousand years.”`,
+      `*Her eyes are closed. Her voice has gone soft at the edges, slurring a little, in a way you have never heard from her.* “She counted goats to get there. Not sheep: goats. General last, always, because he wouldn’t jump the fence.” *A breath of a laugh.* “She was afraid of the dark between the stars. I know, because I went and became it, to stop being afraid.” *Her fingers find yours and lace through them; on this younger hand the faint green stain of a copper ring is back on her smallest finger.* *Outside, the eclipse hangs in the arch and does not hurry.* “I can keep this face, boy,” *she says, almost asleep,* “or put it back in the drawer. I find I don’t mind which. I find I want you to choose.”`,
+    ],
+    ask: `“So. When I wake, which of us do you want looking back at you: the woman who earned the grey, or the girl who hadn’t yet?”`,
+    answers: [
+      {
+        label: "“The one who earned it. Keep the grey.”",
+        reply: `*One crimson eye opens.* “Good,” *she says.* “Any other answer and I’d have been insulted, and then I’d have had to sulk, and I’m far too comfortable.” *The eye closes again.* “She isn’t gone, mind. I know where I keep her now. Some nights I’ll take her out of the drawer and wear her, because I can, and you’ll have to guess which of us is kissing you.” *Her hand tightens in yours.* “You chose the one who climbed. The girl would have liked that. She was always rather hoping someone would.”`,
+      },
+      {
+        label: "“Whichever of you wakes. I want both.”",
+        reply: `“Greedy.” *She says it with deep approval, eyes still closed.* “Thirty thousand years, and nobody ever asked for both. They wanted the Matriarch, to fear, or the girl, to pity. Usually from a safe distance.” *She burrows closer, black hair everywhere.* “Very well. I’ll wake as whichever of us is in the better temper, change at noon if I feel like it, and you’ll take whoever comes to the table.” *A long, contented breath.* “So this is what it is to be wanted whole, boy. Both ends of me at once.”`,
+      },
+      {
+        label: "“Give the girl the mornings, for a while.”",
+        reply: `*She is quiet so long you think she has fallen asleep.* “She never had any mornings,” *she says at last.* “Mornings were for goats. Then for climbing. Then for wars.” *Her thumb moves once over your knuckles.* “All right. For a while, she can have them. You’ll find her in my paintings, boy: the girl’s face in the Matriarch’s lace. If my exiles notice, I’ll tell them it’s a new cosmetic and eat the first one who laughs.” *A sleepy, crooked smile.* “And when you miss the grey, say so. I’ll put it back. I always know where to look.”`,
+      },
+    ],
+    close: `*Dawn never comes to the Abyss; it comes up from below instead, pale gold through the lattice, from a world with no idea it is being watched.* *She sleeps straight through it like a stone, for the first time in nine thousand years, her cheek on your chest and her black hair over you both, one grey streak among it.* *Far below, on a cliff above a drowned village, something bleats.* *She frowns in her sleep and says, quite clearly,* “General, no.”`,
   },
 ];

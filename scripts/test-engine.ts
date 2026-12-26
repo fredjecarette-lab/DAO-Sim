@@ -5351,15 +5351,6 @@ test("realm halls: every realm maiden has a hall with five places, eight topics,
  * Remove each line as its redraw is placed.
  */
 const AWAITING_REDRAW = new Set<string>([
-  "src/art/gemini/realmportraits/lengshuang_play.webp",
-  "src/art/gemini/unwrittennights/xiuyin_front.webp",
-  "src/art/gemini/realmnights/huaqing_mirror_front.webp",
-  "src/art/gemini/realmnights/fengling_mirror_back.webp",
-  "src/art/gemini/realmportraits/fengling_play.webp",
-  "src/art/gemini/realmnights/fengzhi_mirror_front.webp",
-  "src/art/gemini/realmnights/fengzhi_mirror_back.webp",
-  "src/art/gemini/unwrittennights/qingmo_back.webp",
-  "src/art/gemini/realmnights/chiyue_robe_back.webp",
 ]);
 const painted = (path: string) => existsSync(path) || AWAITING_REDRAW.has(path);
 

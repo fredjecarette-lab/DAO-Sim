@@ -486,8 +486,8 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
   shenlian: [
     "/src/assets/images/char_shenlian_mature_1795075696432.webp",
     "/src/assets/images/char_shenlian_alt1_1794906628206.webp",
-    "/src/assets/images/shenlian_autumn_pose.webp",
-    "/src/assets/images/shenlian_spring_pose.webp",
+    "/src/assets/images/shenlian_alchemy.webp",
+    "/src/assets/images/shenlian_evening.webp",
     "/src/assets/images/shenlian_lingerie_alt4.webp",
   ],
   ruoxi: [
@@ -591,7 +591,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_yaoling_herbfairy_1794843152426.webp",
     "/src/assets/images/char_yaoling_alt1_1794906882943.webp",
     "/src/assets/images/yaoling_flirty_alt2.webp",
-    "/src/assets/images/yaoling_autumn_pose.webp",
+    "/src/assets/images/yaoling_bashful.webp",
     "/src/assets/images/yaoling_lingerie_3.webp",
   ],
   xuanji: [
@@ -657,7 +657,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_yemo_mature_1795076764051.webp",
     "/src/assets/images/yemo_fancy_alt1.webp",
     "/src/assets/images/yemo_flirty_alt2.webp",
-    "/src/assets/images/yemo_autumn_pose.webp",
+    "/src/assets/images/yemo_bashful.webp",
     "/src/assets/images/yemo_lingerie_2.webp",
     "/src/assets/images/yemo_sovereign_alt5.webp",
   ],
@@ -789,7 +789,7 @@ export const COMPANION_LINGERIE: Partial<Record<string, string[]>> = {
   qingmo: ["/src/assets/images/qingmo_lingerie_2.webp", "/src/assets/images/qingmo_lingerie_v2.webp", "/src/assets/images/qingmo_lingerie_3.webp"],
   qingxue: ["/src/assets/images/qingxue_lingerie_2.webp", "/src/assets/images/qingxue_lingerie_v2.webp", "/src/assets/images/qingxue_lingerie_3.webp"],
   qinshuang: ["/src/assets/images/qinshuang_lingerie_2.webp", "/src/assets/images/qinshuang_lingerie_v2.webp", "/src/assets/images/qinshuang_lingerie_3.webp"],
-  ruoxi: ["/src/assets/images/ruoxi_lingerie_3.webp"],
+  ruoxi: ["/src/assets/images/ruoxi_lingerie_v2.webp", "/src/assets/images/ruoxi_lingerie_3.webp"],
   shenlian: ["/src/assets/images/shenlian_lingerie_2.webp", "/src/assets/images/shenlian_lingerie_v2.webp", "/src/assets/images/shenlian_lingerie_3.webp"],
   shenyi: ["/src/assets/images/shenyi_lingerie_2.webp", "/src/assets/images/shenyi_lingerie_v2.webp", "/src/assets/images/shenyi_lingerie_3.webp"],
   shuyao: ["/src/assets/images/shuyao_lingerie_2.webp", "/src/assets/images/shuyao_lingerie_v2.webp", "/src/assets/images/shuyao_lingerie_3.webp"],

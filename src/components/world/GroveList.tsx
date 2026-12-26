@@ -11,8 +11,9 @@ import type { MartialActions } from "../../hooks/useMartialActions";
 import { formatNum } from "../../utils/formatNum";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Sheet, StatTile, cx } from "../ui";
-import { ArtThumb, LockedList, Tag } from "./parts";
+import { LockedList, Tag } from "./parts";
 import { groveArt } from "./art";
+import { groveCreatureArt } from "../../data/groveCreatures";
 import { IdleBadge, RISK, RISK_TONE } from "./HuntingGrounds";
 
 const n = (v: number) => formatNum(Math.round(v));
@@ -44,12 +45,17 @@ export const GroveList: React.FC<{ game: GameState; actions: MartialActions; gat
               return (
                 <li key={g.id}>
                   <button type="button" onClick={() => setOpenId(g.id)} className="pressable flex w-full items-center gap-3 py-2.5 text-left">
-                    <ArtThumb
-                      src={groveArt(g.id)}
-                      alt={g.enemyName}
-                      className={cx("h-11 w-11", isHunting ? "border-vermilion/60" : "border-0")}
-                      imgClassName="object-contain"
-                    />
+                    {/* The grove's beast cut out, standing in its lair's violet glow (owner, Dec 2026: “why are groves
+                        not cut out”); a vermilion ring while you hunt it. */}
+                    <span className={cx("grove-lair relative grid h-14 w-14 shrink-0 place-items-center rounded-full", isHunting && "grove-lair-on")}>
+                      <img
+                        src={groveCreatureArt(g.id, true) ?? groveArt(g.id)}
+                        alt={g.enemyName}
+                        decoding="async"
+                        loading="lazy"
+                        className="relative h-[118%] w-[118%] max-w-none object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
+                      />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13.5px] font-bold text-ink">{g.name}</span>
                       <span className="mt-1 flex flex-wrap items-center gap-1">

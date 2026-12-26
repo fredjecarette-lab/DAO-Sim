@@ -23,6 +23,7 @@ import {
   Sheet,
   Stagger,
   cx,
+  FoldToggle,
 } from "./ui";
 import { ArtThumb } from "./world/parts";
 import { Segmented } from "./ui/Segmented";
@@ -139,11 +140,13 @@ const PlateTile: React.FC<{
     type="button"
     onClick={onOpen}
     className={cx(
-      "pressable group block overflow-hidden rounded-lg border border-ink-2/20 bg-paper-4 text-left hover:border-gold",
+      // A column from the top: a button centres what it holds, so a tile stretched to its row's height had an empty band
+      // above the painting (owner, Dec 2026).
+      "pressable group flex flex-col justify-start overflow-hidden rounded-lg border border-ink-2/20 bg-paper-4 text-left hover:border-gold",
       className
     )}
   >
-    <span className={cx("relative block w-full overflow-hidden bg-[#18191e]", aspect)}>
+    <span className={cx("relative block w-full shrink-0 overflow-hidden bg-[#18191e]", aspect)}>
       <DaoImg
         noFade
         src={tileArt(src)}
@@ -260,7 +263,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
       for (const p of plates) {
         out.push({
           title:
-            entry.subCategory === "Companion Portraits & Attire"
+            entry.subCategory === "Companion Portraits & Attire" || entry.subCategory === "Boudoir"
               ? `${entry.title} · ${p.label}`
               : p.label || entry.title,
           subtitle: p.caption ?? entry.subtitle,
@@ -322,7 +325,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
 
   const gallerySection = (sub: string, entries: LoreArchiveEntry[]) => {
     if (entries.length === 0) return null;
-    if (sub === "Companion Portraits & Attire") return portraitFolios(entries);
+    if (sub === "Companion Portraits & Attire" || sub === "Boudoir") return portraitFolios(entries, sub);
     const look = GALLERY_LOOK[sub] ?? DEFAULT_LOOK;
     const unlocked = entries.filter((e) => e.unlocked);
     const { seen, total } = collectionCounts(entries); // paintings, as the hub counts them
@@ -355,12 +358,12 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     );
   };
 
-  const portraitFolios = (entries: LoreArchiveEntry[]) => {
+  const portraitFolios = (entries: LoreArchiveEntry[], sub: string) => {
     const shown = entries.filter((e) => e.unlocked);
     if (shown.length === 0) return null;
     return (
-      <Panel key="folios">
-        <ScrollHeader title="Portraits" meta={`${shown.length} characters`} />
+      <Panel key={`folios_${sub}`}>
+        <ScrollHeader title={subLabel(sub)} meta={`${shown.length} ${shown.length === 1 ? "character" : "characters"}`} />
         <ul className="divide-y divide-[color:var(--hairline)]">
           {shown.map((entry) => {
             const plates = entry.galleryImages ?? [];
@@ -439,13 +442,24 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         onClick={() => setSelectedEntryId(entry.id)}
         className={cx("pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left", !entry.unlocked && "opacity-70")}
       >
-        {entry.imageUrl ? (
+        {entry.imageUrl && entry.cutout ? (
+          // A cut-out stands free on the page, no frame behind it (owner, Dec 2026: grove beasts looked uncut in their box).
+          <span className={cx("relative grid h-12 w-12 shrink-0 place-items-center", !entry.unlocked && "grayscale")}>
+            <DaoImg
+              src={tileArt(entry.imageUrl)}
+              alt=""
+              style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
+              className="h-[112%] w-[112%] max-w-none object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+              fallback={<Seal glyph="錄" tone="muted" size={40} />}
+            />
+          </span>
+        ) : entry.imageUrl ? (
           <ArtThumb
             src={tileArt(entry.imageUrl)}
             alt=""
             style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
             className={cx("h-12 w-12 shrink-0", !entry.unlocked && "grayscale")}
-            imgClassName={entry.cutout ? "object-contain p-0.5" : "object-top"}
+            imgClassName="object-top"
           />
         ) : (
           <Seal glyph="錄" tone="muted" size={48} />
@@ -553,17 +567,22 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               <EmptyState glyph="錄" title="No records found" />
             ) : subFilter === "ALL" && !searching && recordGroups.length > 1 ? (
               <div className="space-y-4">
-                {recordGroups.map((g) => (
-                  <section key={g.sub}>
-                    <div className="flex items-baseline gap-2 border-b border-[color:var(--hairline)] pb-1.5 pt-1">
-                      <h4 className="min-w-0 flex-1 truncate text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a6418]">{subLabel(g.sub)}</h4>
-                      <span className="shrink-0 text-[11px] tabular-nums text-ink-3">
-                        {g.entries.filter((e) => e.unlocked).length}/{g.entries.length}
-                      </span>
-                    </div>
-                    <ul className="divide-y divide-[color:var(--hairline)]">{g.entries.map(recordRow)}</ul>
-                  </section>
-                ))}
+                {recordGroups.map((g) => {
+                  const got = g.entries.filter((e) => e.unlocked).length;
+                  // Every group folds; a finished one starts folded (owner, Dec 2026), so what is left to find leads.
+                  return (
+                    <details key={`${activeCategory}_${g.sub}`} className="group" open={got < g.entries.length}>
+                      <summary className="pressable flex min-h-[36px] cursor-pointer list-none items-center gap-2 border-b border-[color:var(--hairline)] pb-1.5 pt-1 [&::-webkit-details-marker]:hidden">
+                        <h4 className="min-w-0 flex-1 truncate text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a6418]">{subLabel(g.sub)}</h4>
+                        <span className={cx("shrink-0 text-[11px] tabular-nums", got === g.entries.length ? "font-semibold text-jade" : "text-ink-3")}>
+                          {got}/{g.entries.length}
+                        </span>
+                        <FoldToggle open={false} className="h-6 w-6 group-open:rotate-180" />
+                      </summary>
+                      <ul className="divide-y divide-[color:var(--hairline)]">{g.entries.map(recordRow)}</ul>
+                    </details>
+                  );
+                })}
               </div>
             ) : (
               <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
@@ -620,7 +639,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 aria-label={`Enlarge artwork: ${sheetEntry.title}`}
                 className={cx(
                   "pressable relative block w-full overflow-hidden rounded-lg border border-ink-2/20",
-                  sheetEntry.cutout ? "h-60 bg-paper-3" : "h-52 bg-[#18191e]"
+                  sheetEntry.cutout ? "h-60 bg-paper-3" : "h-56 bg-[#18191e]"
                 )}
               >
                 {sheetEntry.cutout && (
@@ -631,15 +650,16 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                     style={{ background: "radial-gradient(ellipse at 50% 60%, rgba(185,140,60,0.22), transparent 70%)" }}
                   />
                 )}
-                <DaoImg
-                  src={sheetEntry.imageUrl}
-                  alt={sheetEntry.title}
-                  style={sheetEntry.imageFilter ? { filter: sheetEntry.imageFilter } : undefined}
-                  className={cx(
-                    "relative h-full w-full",
-                    sheetEntry.cutout ? "object-contain p-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]" : "object-cover object-top"
-                  )}
-                />
+                {sheetEntry.cutout ? (
+                  <DaoImg
+                    src={sheetEntry.imageUrl}
+                    alt={sheetEntry.title}
+                    style={sheetEntry.imageFilter ? { filter: sheetEntry.imageFilter } : undefined}
+                    className="relative h-full w-full object-contain p-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]"
+                  />
+                ) : (
+                  <BannerArt key={sheetEntry.imageUrl} src={sheetEntry.imageUrl} alt={sheetEntry.title} filter={sheetEntry.imageFilter} />
+                )}
                 <span className="absolute bottom-2 right-2 rounded-full bg-[#16171c]/70 px-2.5 py-1 text-[11px] font-semibold text-[#fbfaf6]">
                   Tap to enlarge
                 </span>
@@ -714,5 +734,43 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         onClose={() => setLightbox(null)}
       />
     </div>
+  );
+};
+
+/**
+ * The record's banner. A wide painting fills it; a tall one (a portrait) would lose her face to the crop (owner, Dec
+ * 2026: “the image does not make sense”), so it stands whole in a frame, over a soft wash of its own colours.
+ */
+const BannerArt: React.FC<{ src: string; alt: string; filter?: string }> = ({ src, alt, filter }) => {
+  const [tall, setTall] = useState<boolean | null>(null);
+  const style = filter ? { filter } : undefined;
+  return (
+    <>
+      {tall && (
+        <img
+          aria-hidden="true"
+          src={smallArt(src) ?? src}
+          alt=""
+          decoding="async"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-[14px]"
+          style={style}
+        />
+      )}
+      {tall && <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_40%,rgba(0,0,0,0.45))]" />}
+      <img
+        src={src}
+        alt={alt}
+        decoding="async"
+        onLoad={(e) => setTall(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.05)}
+        style={style}
+        className={cx(
+          "relative",
+          tall
+            ? "mx-auto h-[calc(100%-16px)] w-auto translate-y-2 rounded-[6px] object-contain shadow-[0_6px_18px_rgba(0,0,0,0.5)] ring-1 ring-[#d9b46a]/60"
+            : "h-full w-full object-cover object-center",
+          tall === null && "opacity-0"
+        )}
+      />
+    </>
   );
 };

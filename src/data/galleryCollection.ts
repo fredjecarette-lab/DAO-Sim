@@ -9,6 +9,7 @@ const realmOf = (id: string) => realmHallOf(id)?.realmId;
 /** The kinds of card, in the order the Collection lists them: the Gallery's sections, by their entries' subCategory. */
 export const CARD_KINDS: { sub: string; label: string; glyph: string }[] = [
   { sub: "Companion Portraits & Attire", label: "Portraits", glyph: "像" },
+  { sub: "Boudoir", label: "Boudoir", glyph: "閨" },
   { sub: "Milestone Event Scenes", label: "Bond scenes", glyph: "緣" },
   { sub: "Tales", label: "Talks & tales", glyph: "話" },
   { sub: "Book Illustrations", label: "Books", glyph: "書" },
@@ -84,6 +85,7 @@ export interface Album {
 
 const SET_LABEL: Record<string, string> = {
   "Companion Portraits & Attire": "Portraits",
+  Boudoir: "Boudoir",
   "Milestone Event Scenes": "Bond scenes",
   Weddings: "Wedding",
   "Dreams Come True": "Dream",
@@ -104,6 +106,8 @@ function findOf(key: string, c: { id: string; gender?: string; staysInDomain?: b
   switch (key) {
     case "comp":
       return { find: `${bond}, Trust, the seasons, ${her} wardrobe`, go: page };
+    case "boudoir":
+      return { find: "Your nights together, the seasons", go: page };
     case "bond":
       return { find: `As Trust and ${bond} rise`, go: page };
     case "talk":

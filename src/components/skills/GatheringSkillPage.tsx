@@ -39,6 +39,7 @@ import { REGION_GATHERING } from "../../data/skills/secondSpots";
 import { regionMastery, regionNotes } from "../../game/gatheringLore";
 import { personalize } from "../../game/playerName";
 import { AmountPicker, Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { itemRarity } from "../../data/itemRarity";
 import { MetaLine, fmtSec } from "./skillUi";
 import { ChevronDown, ChevronUp, Lock, X } from "lucide-react";
 import { openItemInfo } from "../../utils/itemInfo";
@@ -733,8 +734,11 @@ const OverseerQueueList: React.FC<{ game: GameState; skill: GatheringSkillId; no
           const unreached = openEnd >= 0 && i > openEnd;
           return (
             <li key={e.nodeId} className={cx("flex items-center gap-2 py-1.5 first:pt-0 last:pb-0", unreached && "opacity-55")}>
-              <span className={cx("shrink-0 rounded-full p-0.5", now ? "ring-2 ring-gold" : "ring-1 ring-ink-2/20")}>
-                <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={32} />
+              <span
+                className={cx("rarity-disc grid h-10 w-10 shrink-0 place-items-center overflow-hidden", now && "rarity-disc-now")}
+                data-rarity={(itemRarity("resource", node.primaryDrop.key) ?? "common").toLowerCase()}
+              >
+                <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={28} bare />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] font-semibold leading-tight text-ink">{nodeItemName(node)}</div>

@@ -41,7 +41,7 @@ import {
   CropKey,
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
+import { Button, FadeSwitch, FoldToggle, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { ArtThumb, LockedList, SupplyChips, Tag } from "./world/parts";
@@ -321,6 +321,24 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   // Every realm you have won stays on the Realms tab, open or not; the rest wait sealed.
   const realmWon = (t: RealmTarget) => conqueredRealms.includes(t.id) || Boolean(realmStatus[t.id]);
   const shownRealms = REALM_TARGETS.filter((t) => realmOpen(t) || realmWon(t));
+  // The thrones folded to slim banners (kept on this device); unset, they fold once more than three are open.
+  const [foldPref, setFoldPref] = useState<boolean | null>(() => {
+    try {
+      const v = localStorage.getItem("dao.thronesFolded");
+      return v === "1" ? true : v === "0" ? false : null;
+    } catch {
+      return null;
+    }
+  });
+  const thronesFolded = foldPref ?? shownRealms.length > 3;
+  const foldThrones = (v: boolean) => {
+    setFoldPref(v);
+    try {
+      localStorage.setItem("dao.thronesFolded", v ? "1" : "0");
+    } catch {
+      // private window: kept until the app closes
+    }
+  };
   const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t) && !realmWon(t));
   const wonRealms = REALM_TARGETS.filter(realmWon).length;
   const prepTarget: RealmTarget | null = prepTargetId
@@ -499,7 +517,24 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             {subView === "raids" && !showCombat && (
               <>
                 {section === "realms" && concordOpen(gameState) && <ConcordCard game={gameState} now={now} onOpen={() => setConcordHall(true)} />}
-                <ScrollHeader title="Sovereigns" meta={`${wonRealms}/${REALM_TARGETS.length}`} className="mb-0" />
+                <ScrollHeader
+                  title="Sovereigns"
+                  meta={`${wonRealms}/${REALM_TARGETS.length}`}
+                  className="mb-0"
+                  right={
+                    shownRealms.length > 1 ? (
+                      <button
+                        type="button"
+                        aria-label={thronesFolded ? "Show the thrones in full" : "Fold the thrones"}
+                        aria-expanded={!thronesFolded}
+                        onClick={() => foldThrones(!thronesFolded)}
+                        className="pressable -my-1 grid min-h-[36px] min-w-[36px] place-items-center"
+                      >
+                        <FoldToggle open={!thronesFolded} />
+                      </button>
+                    ) : undefined
+                  }
+                />
                 {shownRealms.length === 0 && lockedRealms[0] && (
                   // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
                   <p className="-mt-2 px-0.5 text-[12.5px] leading-snug text-ink-3">
@@ -516,6 +551,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   onRuins={(id) => onRealmRuins?.(id)}
                   onReap={onReapDomainBenefit}
                   onReturnToCampaign={() => setSteppedOut(null)}
+                  compact={thronesFolded}
                 />
                 {domainBonuses && domainBonuses.activeCount > 0 && (
                   <Panel padding="sm">

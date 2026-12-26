@@ -111,7 +111,6 @@ Face, hair and colours: `char_yunxi_base_1794906499492.webp`.
 Face, hair and colours: `char_mingyue_pipa_1794843147043.webp`.
 - `talks/mingyue_t01.webp` · **Sour Notes in the Hall Below** (her first real talk)
   - **The scene:** The rooftop pavilion at dusk. Ming Yue sits on the rail, pipa across her knees, plucking idle chords while the outer court argues below. “Darling. Come and listen.” She plays one note, and someone in the hall below finishes a sentence. “Hear that? Flat. Your quartermaster just told the steward the rice stores are full.” She smiles lazily. “They aren't.”
-- `talks/mingyue_t05.webp` · **The Envoy Was Practically a Dirge** (the middle of her story)
   - **The scene:** After the Azure Peak envoy leaves, Ming Yue slides down from the rooftop rail and drapes herself over the arm of your chair. “Darling. Every word. Every single word that man said was flat. He was practically a dirge.” She plucks a mournful chord. “He said the Alliance 'holds Cloudpeak in the highest regard'. He said Lin Feng 'bears no ill will'.
 - `talks/mingyue_t10.webp` · **Your Note, With a Melody** (the last talk of her story)
   - **The scene:** The rooftop where she first played for you. She sits on the rail with the mended pipa, the full moon behind her. “Nearly, darling. I've nearly found a tune that fits on top of you.” She plays it: your single deep note, and over it a melody that holds, and holds, and then stops one bar short of an ending. She frowns at the strings. “Well?

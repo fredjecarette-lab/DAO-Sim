@@ -1,7 +1,7 @@
 import { RARITY_STYLE, getEffectiveGearStats } from "../../data/craftingData";
 import { SLOT_NAMES } from "../../data/martial/slots";
 import { gearFightStats } from "../../game/martialEngine";
-import type { EquipSlot, GameState, GearInstance } from "../../types/game";
+import type { EquipSlot, GameState, GearAffixStat, GearInstance, GearRarity } from "../../types/game";
 
 /** Slots shown on the hero (see data/martial/slots.ts for the full paper doll). */
 export const EQUIP_SLOTS: EquipSlot[] = ["weapon", "armor", "treasure"];
@@ -9,6 +9,34 @@ export const SLOT_LABEL: Record<EquipSlot, string> = SLOT_NAMES;
 
 /** Rarity edge colour for gear tiles. */
 export const rarityColor = (g: GearInstance) => (RARITY_STYLE[g.rarity] ?? RARITY_STYLE.Common).border;
+
+/** A rarity named in words takes `className="rarity-text" data-rarity={rarityKey(r)}` (index.css): its own colour on
+ *  paper and a lighter one in the dark theme (an inline colour can't follow the theme). */
+export const rarityKey = (r: GearRarity) => r.toLowerCase();
+
+const AFFIX_NAME: Record<GearAffixStat, string> = {
+  attack: "Atk",
+  defense: "Def",
+  hp: "HP",
+  critChanceBonus: "Crit",
+  lifestealPct: "Lifesteal",
+  spoilsPct: "Spoils",
+  qiPerSecBonus: "Qi/s",
+  breakBonus: "Break",
+  power: "Power",
+};
+/** A piece's rolled bonus stats, short ("+3 Def · +2% Crit"); empty when it has none. */
+export function affixLine(g: GearInstance): string {
+  return (g.affixes ?? [])
+    .map((a) =>
+      a.stat === "critChanceBonus"
+        ? `+${Math.round(a.value * 1000) / 10}% Crit`
+        : a.stat === "lifestealPct" || a.stat === "spoilsPct" || a.stat === "breakBonus"
+        ? `+${a.value}% ${AFFIX_NAME[a.stat]}`
+        : `+${a.value} ${AFFIX_NAME[a.stat]}`
+    )
+    .join(" · ");
+}
 
 /** uid → name of whoever wears it ("You" for the hero). */
 export function wornByMap(game: GameState): Map<string, { holder: string; companionId?: string }> {

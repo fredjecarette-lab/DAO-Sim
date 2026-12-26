@@ -8,6 +8,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { audiencesWaiting, hallRestored } from "../game/throne";
 import { sectWalkers } from "../game/sectWalkers";
 import { SmoothCollapse } from "./ui/SmoothCollapse";
+import { smallArt } from "../utils/smallArt";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
 import { xpRate } from "../game/xpTracker";
@@ -21,11 +22,13 @@ import type { IdleSkillId } from "../types/game";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { RitesPage } from "./skills/InnerArtsPages";
 import { SpiritPetFigure } from "./skills/SpiritPetFigure";
-import { GardenMandatePanel } from "./sect/GardenMandatePanel";
+import { GardenMandateSection } from "./sect/GardenMandatePanel";
 import { levelForXp } from "../data/skills/xp";
 import {
+  BUILDING_MAP_NAME,
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
+  REFINE_LINE,
   canPay,
   computeAllHallMasterBonuses,
   getBuildingUpgradeCost,
@@ -88,7 +91,7 @@ import {
 import { Portrait } from "./companions/shared";
 import type { SealTone } from "./ui";
 import { AlchemyPanel } from "./sect/AlchemyPanel";
-import { BuildFirstNotice } from "./sect/SectParts";
+import { BuildFirstNotice, HallTile, HallTiles } from "./sect/SectParts";
 
 /** Sect screens: "city" is the map; every other value is a building's own screen. */
 export type SectSubView =
@@ -176,12 +179,16 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   spirit_kitchen: [{ id: "cook", label: "Cook" }],
 };
 
-/** The Archive Pavilion's Codex: one tab, four kinds of record (old tab ids still open the right one). */
-type CodexSub = "codex" | "bestiary" | "collection" | "gallery";
+/** The Archive Pavilion's Codex: one tab, one row of records (old tab ids still open the right one; "codex" is the
+ *  Archive's first kind). The Archive's own kinds sit in this row too, so the page has one row of chips, not two. */
+type CodexSub = "codex" | "world" | "alchemy_relics" | "chronicles" | "bestiary" | "collection" | "gallery";
 const CODEX_SUBS: { id: CodexSub; label: string }[] = [
-  { id: "codex", label: "Archive" },
+  { id: "codex", label: "Companions" },
+  { id: "world", label: "World" },
+  { id: "alchemy_relics", label: "Relics" },
+  { id: "chronicles", label: "Chronicles" },
   { id: "bestiary", label: "Bestiary" },
-  { id: "collection", label: "Collection" },
+  { id: "collection", label: "Finds" },
   { id: "gallery", label: "Gallery" },
 ];
 const isCodexSub = (id: string | null | undefined): id is CodexSub => CODEX_SUBS.some((c) => c.id === id);
@@ -376,9 +383,12 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [companions, game.stewards, game.lifeSkills?.overseers, game.lifeSkills?.work]
   );
-  const restoredCount = BUILDINGS.filter((b) => (buildings[b.id] ?? 0) > 0).length;
-  const totalLevels = BUILDINGS.reduce((sum, b) => sum + Math.min(b.maxLevel, buildings[b.id] ?? 0), 0);
-  const maxTotalLevels = BUILDINGS.reduce((sum, b) => sum + b.maxLevel, 0);
+  // Counted over the halls the map and the list show (a story-led game hides those the tale hasn't opened: the header
+  // read “2/11 halls” over a map of one; audit, Dec 2026).
+  const shownHalls = BUILDINGS.filter((b) => !hiddenHalls.has(b.id));
+  const restoredCount = shownHalls.filter((b) => (buildings[b.id] ?? 0) > 0).length;
+  const totalLevels = shownHalls.reduce((sum, b) => sum + Math.min(b.maxLevel, buildings[b.id] ?? 0), 0);
+  const maxTotalLevels = shownHalls.reduce((sum, b) => sum + b.maxLevel, 0);
   const hallBonuses = computeAllHallMasterBonuses(game);
   const recruitedCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
   const petition = game.activeHallPetition ?? null;
@@ -427,7 +437,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         <Panel animate>
           <div className="flex items-start gap-3">
             <DaoImg
-              src={petitionCompanion.portraitUrl}
+              src={smallArt(petitionCompanion.portraitUrl) ?? petitionCompanion.portraitUrl}
               alt={petitionCompanion.name}
               className="h-14 w-14 shrink-0 rounded-lg border-2 border-gold object-cover object-top"
             />
@@ -472,7 +482,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         <div className="px-3.5 pt-3">
           <ScrollHeader
             title="Cloudpeak Sect"
-            meta={`${restoredCount}/${BUILDINGS.length} halls · Lv.${totalLevels}/${maxTotalLevels}`}
+            meta={`${restoredCount}/${shownHalls.length} halls · Lv.${totalLevels}/${maxTotalLevels}`}
           />
         </div>
         <div className="sect-map-frame border-t border-[color:var(--hairline)]">
@@ -574,7 +584,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                       </span>
                       {masterComp && (
                         <DaoImg
-                          src={masterComp.portraitUrl}
+                          src={smallArt(masterComp.portraitUrl) ?? masterComp.portraitUrl}
                           alt={`Hall Master ${masterComp.name}`}
                           className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-paper-2 object-cover object-top"
                         />
@@ -582,7 +592,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 font-heading text-[14.5px] font-bold leading-snug text-ink">
-                        {BUILDING_SHORT_NAME[b.id] ?? b.name}
+                        {BUILDING_MAP_NAME[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name}
                       </span>
                       <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
                         <span className={cx("font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>Lv.{lvl}</span>
@@ -786,6 +796,7 @@ const BuildingScreen: React.FC<
       onConsumePill={onConsumePill}
       onUseUtilityScroll={onUseUtilityScroll}
       onDeliverCommission={onAdvanceCompanionBondQuest}
+      onDeliverAllCommissions={lifeView?.onDeliverAllCommissions}
       onManageGear={onManageGear}
       onEquipGear={onEquipGear}
       onOpenUpgrades={openUpgrades}
@@ -833,8 +844,7 @@ const BuildingScreen: React.FC<
             tenderFigure={artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
             mateFigure={gardenMate ? mateWorkPoses(gardenMate.id, "farming")?.[0] ?? artFor("figures/companions", gardenMate.id, "mid") : undefined}
           />
-            {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
-            {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} />}
+            {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} onSetMandate={onSetGardenMandate} />}
           </div>
         );
       case "alchemy_hall":
@@ -865,22 +875,11 @@ const BuildingScreen: React.FC<
       case "spirit_kitchen":
         return (
           <div className="space-y-4">
+            {/* Spirit Fishing is worked by the kitchen's pond: a tile at the top (it sat under ~40 dishes). */}
+            <HallTiles>
+              <HallTile glyph="漁" title="Spirit Fishing" sub={`Lv.${levelForXp(game.skillXp.fishing ?? 0)}`} onClick={() => openHallSkill("fishing")} />
+            </HallTiles>
             {productionStation("cooking")}
-            {/* Spirit Fishing is worked by the kitchen's pond: one slim row to its page. */}
-            <button
-              type="button"
-              onClick={() => openHallSkill("fishing")}
-              className="ui-panel pressable flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left"
-            >
-              <Seal glyph="漁" tone="ink" size={28} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-bold text-ink">
-                  Spirit Fishing <span className="tabular-nums text-gold">Lv.{levelForXp(game.skillXp.fishing ?? 0)}</span>
-                </span>
-                <span className="block truncate text-[11.5px] text-ink-3">Kitchen pond · faster per Kitchen Lv.</span>
-              </span>
-              <span className="shrink-0 text-[13px] font-semibold cta-link text-vermilion">Fish ›</span>
-            </button>
           </div>
         );
       case "scripture_tower":
@@ -909,14 +908,9 @@ const BuildingScreen: React.FC<
               <CompendiumAndSamsaraPanel
                 key={codexSub}
                 game={game}
-                initialCategory={codexSub === "gallery" ? "art_gallery" : codexSub === "bestiary" ? "bestiary" : undefined}
-                categories={
-                  codexSub === "gallery"
-                    ? ["art_gallery"]
-                    : codexSub === "bestiary"
-                    ? ["bestiary"]
-                    : ["companions", "world", "alchemy_relics", "chronicles"]
-                }
+                categories={[
+                  codexSub === "gallery" ? "art_gallery" : codexSub === "codex" ? "companions" : codexSub,
+                ]}
                 onOpenCompanionChat={onOpenCompanionChat}
               />
             )}
@@ -936,7 +930,17 @@ const BuildingScreen: React.FC<
         );
       case "grand_gate": {
         // The Ancestral Shrine by the gate: Dao Rites (offerings for Devotion, the Blessings it keeps burning).
-        if (tab === "offer" || tab === "blessings") return <RitesPage game={game} tab={tab} actions={lifeActions} />;
+        if (tab === "offer" || tab === "blessings") return (
+            <RitesPage
+              game={game}
+              tab={tab}
+              actions={lifeActions}
+              onOpenShrine={() => {
+                focusRibbon();
+                setTab("offer");
+              }}
+            />
+          );
         // Gate visitors are welcomed here, at the gate itself (their recruit story opens on their page).
         const visitors = companions.filter(
           (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived
@@ -1014,6 +1018,7 @@ const BuildingScreen: React.FC<
         imagePos={stageArt.objectPosition}
         imageFilter={stageArt.imageFilter}
         stageLabel={stageArt.stageLabel}
+        forLine={buildingId === "artifact_forge" && featureOpen(game, "refine") ? REFINE_LINE : undefined}
         onBack={onBack}
         // Halls with a station keep the slim header whether or not work runs (it used to shrink and grow with the
         // job card at the same moment: two jumps at once, playtest).
@@ -1035,7 +1040,7 @@ const BuildingScreen: React.FC<
             {masterComp && masterFit ? (
               <>
                 <DaoImg
-                  src={masterComp.portraitUrl}
+                  src={smallArt(masterComp.portraitUrl) ?? masterComp.portraitUrl}
                   alt=""
                   className="h-8 w-8 shrink-0 rounded-full border border-gold object-cover object-top"
                 />
@@ -1104,13 +1109,15 @@ const BuildingScreen: React.FC<
 };
 
 /**
- * Herb Terrace › the Garden Keeper: a companion who harvests ripe plots, replants your chosen seed and tends
- * the beds every cycle (it was a steward post on the Spirit Vein page, far from the garden).
+ * Garden › Keeper: the Garden Keeper, a companion who harvests ripe plots, replants your chosen seed and tends the
+ * beds every cycle (it was a steward post on the Spirit Vein page, far from the garden), and under it the Hall
+ * Master's mandate, which does the same from a list of seeds, offline too: one block for the one idea (audit).
  */
 const GardenKeeperPanel: React.FC<{
   game: GameState;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
-}> = ({ game, onAssignSteward }) => {
+  onSetMandate?: (seeds: CropKey[]) => void;
+}> = ({ game, onAssignSteward, onSetMandate }) => {
   const keeperId = game.stewards.garden ?? "";
   const onMission = new Set(game.activeMissions.flatMap((m) => m.companionIds));
   const choices = game.companions.filter(
@@ -1123,35 +1130,48 @@ const GardenKeeperPanel: React.FC<{
         !Object.entries(game.stewards).some(([k, v]) => k !== "garden" && v === c.id))
   );
   const keeper = game.companions.find((c) => c.id === keeperId) ?? null;
-  if (!keeper && choices.length === 0) return null;
+  const canKeep = Boolean(keeper || choices.length > 0);
+  if (!canKeep && !onSetMandate) return null;
   return (
-    <Panel padding="sm">
-      <div className="flex items-center gap-3">
-        {keeper ? (
-          <DaoImg src={keeper.portraitUrl} alt="" className="h-9 w-9 shrink-0 rounded-full border border-gold object-cover object-top" />
-        ) : (
-          <Seal glyph="園" tone="muted" size={30} />
-        )}
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
-          <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
-        </span>
-      </div>
-      <ChoicePicker
-        className="mt-2"
-        label="Garden Keeper"
-        value={keeperId}
-        onChange={(id) => onAssignSteward("garden", id || null)}
-        options={[
-          { value: "", label: "No keeper", icon: <Seal glyph="無" tone="muted" size={32} /> },
-          ...(keeper && !choices.some((c) => c.id === keeper.id) ? [keeper] : []).concat(choices).map((c) => ({
-            value: c.id,
-            label: c.name,
-            sub: `Lv.${c.level}`,
-            icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
-          })),
-        ]}
-      />
+    <Panel>
+      <ScrollHeader title="Keeper" />
+      {canKeep && (
+        <>
+          <div className="flex items-center gap-3">
+            {keeper ? (
+              <DaoImg src={smallArt(keeper.portraitUrl) ?? keeper.portraitUrl} alt="" className="h-9 w-9 shrink-0 rounded-full border border-gold object-cover object-top" />
+            ) : (
+              <Seal glyph="園" tone="muted" size={30} />
+            )}
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
+              <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
+            </span>
+          </div>
+          <ChoicePicker
+            className="mt-2"
+            label="Garden Keeper"
+            value={keeperId}
+            onChange={(id) => onAssignSteward("garden", id || null)}
+            options={[
+              { value: "", label: "No keeper", icon: <Seal glyph="無" tone="muted" size={32} /> },
+              ...(keeper && !choices.some((c) => c.id === keeper.id) ? [keeper] : []).concat(choices).map((c) => ({
+                value: c.id,
+                label: c.name,
+                sub: `Lv.${c.level}`,
+                icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+              })),
+            ]}
+          />
+        </>
+      )}
+      {onSetMandate && (
+        <GardenMandateSection
+          game={game}
+          onSetMandate={onSetMandate}
+          className={canKeep ? "mt-3 border-t border-[color:var(--hairline)] pt-3" : undefined}
+        />
+      )}
     </Panel>
   );
 };

@@ -1,3 +1,4 @@
+import { FoldToggle } from "../ui/FoldToggle";
 import React from "react";
 import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
@@ -14,6 +15,7 @@ import type {
 } from "../../types/game";
 import { roman } from "../story/storyShared";
 import { DaoImg } from "../DaoImg";
+import { Portrait } from "../companions/shared";
 import { CourtReactions, EpiloguePanel, FateLedgerPanel, PastLivesPanel } from "./FateLedger";
 import { StoryTile } from "../story/StoryTile";
 import { Button, Panel, ScrollHeader, Seal } from "../ui";
@@ -176,7 +178,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                     aria-label={`Open ${comp.name}'s page`}
                     className="pressable shrink-0"
                   >
-                    <DaoImg src={comp.portraitUrl} alt="" className="h-10 w-10 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]" />
+                    <Portrait c={comp} src={comp.portraitUrl} alt="" className="h-10 w-10 rounded-md shadow-[0_0_0_1px_var(--thread)]" />
                   </button>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-semibold leading-snug text-ink">
@@ -193,17 +195,32 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                 </div>
               </li>
             );
+            // A late game has a tale ready for many companions at once (audit: 21 rows of Complete): the first few
+            // show, the rest fold, and the tales still waiting on something fold under their own line.
+            const ready = open.filter((b) => b.canComplete);
+            const waiting = open.filter((b) => !b.canComplete);
+            const SHOWN = 4;
+            const fold = (label: string, n: number, body: React.ReactNode) => (
+              <details className="group mt-1 border-t border-[color:var(--hairline)]">
+                <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center gap-2 text-[12.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0 flex-1">
+                    {label} <span className="tabular-nums text-ink-3">({n})</span>
+                  </span>
+                  <FoldToggle size="sm" />
+                </summary>
+                {body}
+              </details>
+            );
+            const shown = ready.length ? ready.slice(0, SHOWN) : waiting.slice(0, SHOWN);
+            const moreReady = ready.length ? ready.slice(SHOWN) : [];
+            const rest = ready.length ? waiting : waiting.slice(SHOWN);
             return (
               <>
-                <ul className="divide-y divide-[color:var(--hairline)]">{open.map(row)}</ul>
-                {done.length > 0 && (
-                  <details className="group mt-2 border-t border-[color:var(--hairline)] pt-2">
-                    <summary className="pressable cursor-pointer list-none text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
-                      Told in full ({done.length}) <span className="inline-block transition-transform group-open:rotate-90">›</span>
-                    </summary>
-                    <p className="mt-1 text-[12px] leading-relaxed text-ink-2">{done.map((b) => `${b.comp.name}: ${b.quest.title}`).join(" · ")}</p>
-                  </details>
-                )}
+                <ul className="divide-y divide-[color:var(--hairline)]">{shown.map(row)}</ul>
+                {moreReady.length > 0 && fold("More ready", moreReady.length, <ul className="divide-y divide-[color:var(--hairline)]">{moreReady.map(row)}</ul>)}
+                {rest.length > 0 && fold(ready.length ? "Still to come" : "More tales", rest.length, <ul className="divide-y divide-[color:var(--hairline)]">{rest.map(row)}</ul>)}
+                {done.length > 0 &&
+                  fold("Told in full", done.length, <p className="pb-1 text-[12px] leading-relaxed text-ink-2">{done.map((b) => `${b.comp.name}: ${b.quest.title}`).join(" · ")}</p>)}
               </>
             );
           })()

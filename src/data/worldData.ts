@@ -1040,6 +1040,28 @@ export function campaignFinale(realmId: string): CampaignFinale {
   return CAMPAIGN_FINALE[realmId] ?? { place: "The Last Stand", them: "him" };
 }
 
+/** A patrol's last fight: the realm is hers already, so no last stand and no verdict, only the last holdouts (the
+ *  conquest's lines were replayed on every patrol, Dec 2026). */
+export function patrolFinale(target: RealmTarget): CampaignFinale {
+  const foe = target.enemyName.replace(/^The /, "the ");
+  return {
+    place: "The Last Holdouts",
+    them: "them",
+    stand: `The last of ${foe}’s following make a stand on the road while ${target.rulerName} watches. Break them, and her roads are quiet again.`,
+  };
+}
+
+/** A patrol's two stages: her roads, then the holdouts near her seat. */
+const PATROL_FLAVOR = (t: RealmTarget): { s1Sub: string; s1: string; s2Sub: string; s2: string } => {
+  const foe = t.enemyName.replace(/^The /, "the ");
+  return {
+    s1Sub: "The Roads",
+    s1: `Your banner rides the roads of ${t.name} under ${t.rulerName}’s colours. ${foe.charAt(0).toUpperCase() + foe.slice(1)}’s cause is broken, but not every follower went home: a few still lurk where the roads run thin.`,
+    s2Sub: `${t.rulerName}’s Seat`,
+    s2: `Nearer ${t.rulerName}’s seat the holdouts have gathered for one last show, still calling ${foe} the hero of a story that has already ended. One move decides how cleanly the roads are cleared.`,
+  };
+};
+
 const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: string; s2: string }> = {
   azure_mist_valley: {
     s1Sub: "The Sealed Lotus Springs",
@@ -1202,15 +1224,17 @@ export function campaignInfluenceCost(target: RealmTarget): number {
   return 10 + (target.minChapter ?? 2) * 8;
 }
 
-export function getCampaignStages(target: RealmTarget): [CampaignStageDef, CampaignStageDef] {
-  const flavor = CAMPAIGN_STAGE_FLAVOR[target.id];
+/** A campaign's two stages; `patrol` (her realm is yours already) rides her roads instead of replaying the conquest:
+ *  its own words and no realm-only choice. Pass the same `patrol` wherever a choice is read by its index. */
+export function getCampaignStages(target: RealmTarget, patrol = false): [CampaignStageDef, CampaignStageDef] {
+  const flavor = patrol ? PATROL_FLAVOR(target) : CAMPAIGN_STAGE_FLAVOR[target.id];
   // The shared choices read in all ten realms: “the Echo Legion” mid-sentence, and its pronoun.
   const foe = target.enemyName.replace(/^The /, "the ");
   const them = campaignFinale(target.id).them;
   const They = them === "them" ? "They" : them === "her" ? "She" : "He";
   const stage1: CampaignStageDef = {
     stageNum: 1,
-    title: `Stage 1 · ${target.name} Perimeter`,
+    title: patrol ? "Stage 1 · The Roads" : `Stage 1 · ${target.name} Perimeter`,
     subtitle: flavor?.s1Sub ?? "Vanguard Checkpoint & Reconnaissance",
     narrative:
       flavor?.s1 ??
@@ -1259,13 +1283,13 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
 
   const stage2: CampaignStageDef = {
     stageNum: 2,
-    title: `Stage 2 · Approaching ${target.rulerName}'s Citadel`,
+    title: patrol ? `Stage 2 · ${target.rulerName}'s Seat` : `Stage 2 · Approaching ${target.rulerName}'s Citadel`,
     subtitle: flavor?.s2Sub ?? "Inner Crisis & Tactical Edge",
     narrative:
       flavor?.s2 ??
       `Deeper inside ${target.name}, ${target.enemyName} (${target.enemyTitle}) is draining spirit arrays to corner ${target.rulerName}. One decisive move before the final hall shapes the duel ahead.`,
     choices: [
-      ...(CAMPAIGN_BESPOKE[target.id] ? [CAMPAIGN_BESPOKE[target.id](target)] : []),
+      ...(!patrol && CAMPAIGN_BESPOKE[target.id] ? [CAMPAIGN_BESPOKE[target.id](target)] : []),
       {
         label: "Loose a Nine-Lightning Scroll on the array core",
         hint: "Uses 1 Nine-Lightning Scroll · foe −18% HP, −12% ATK",

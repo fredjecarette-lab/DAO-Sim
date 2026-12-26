@@ -19,8 +19,10 @@ export const FoodSheet: React.FC<{
 }> = ({ game, open, onClose, onPick, onOpenCooking, overScene }) => {
   const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
   const current = game.lifeSkills?.provisionDishId;
+  // No dish chosen (or the chosen one eaten up): the best you have goes first.
+  const bestFirst = !current || !owned.some((d) => d.id === current);
   return (
-    <Sheet open={open} onClose={onClose} overScene={overScene} title="Food" subtitle="Eaten first · then other dishes, best first">
+    <Sheet open={open} onClose={onClose} overScene={overScene} title="Food">
       {owned.length === 0 ? (
         <div className="space-y-2">
           <p className="text-[12.5px] text-ink-2">No cooked dishes{featureOpen(game, "kitchen") ? " · Spirit Kitchen" : ""}</p>
@@ -32,6 +34,16 @@ export const FoodSheet: React.FC<{
         </div>
       ) : (
         <ul className="divide-y divide-[color:var(--hairline)]">
+          {/* Clears the choice (it could only be changed, never undone). */}
+          <li>
+            <button type="button" className="pressable flex w-full items-center gap-2.5 py-2 text-left" onClick={() => { onPick(null); onClose(); }}>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper-3 font-seal text-[18px] leading-none text-ink-3" aria-hidden="true">
+                食
+              </span>
+              <span className="min-w-0 flex-1 text-[13px] font-bold text-ink">Best first</span>
+              {bestFirst && <Seal glyph="選" tone="jade" size={24} />}
+            </button>
+          </li>
           {owned.map((d) => (
             <li key={d.id}>
               <button type="button" className="pressable flex w-full items-center gap-2.5 py-2 text-left" onClick={() => { onPick(d.id); onClose(); }}>
@@ -64,7 +76,7 @@ export const FoodButton: React.FC<{ dish?: ReturnType<typeof getDish>; count: nu
     {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={30} bare /> : <span className={cx("font-seal text-[18px] leading-none", empty ? "text-vermilion" : "text-ink-3")}>食</span>}
     {dish && (
       <span className="absolute -bottom-1 -right-1 min-w-[18px] rounded-full bg-ink px-1 text-center text-[9.5px] font-bold leading-[15px] tabular-nums text-paper-2">
-        {count > 999 ? "999+" : count}
+        {formatNum(count)}
       </span>
     )}
   </button>

@@ -626,11 +626,11 @@ export const BUILDINGS: BuildingDef[] = [
   },
   {
     id: "herb_terrace",
-    name: "Mystic Herb Terrace",
+    name: "Herb Terrace",
     category: "Resource",
     desc: "Overgrown ancestral terraces watered by mountain mist. Restoring them speeds growth and raises the odds of a double harvest.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "In Ruins" : `-${Math.min(55, lvl * 6)}% Grow Time · +${lvl * 12}% Double Yield`,
+      lvl === 0 ? "In Ruins" : `−${Math.min(55, lvl * 6)}% Grow Time · +${lvl * 12}% Double Yield`,
     baseCostStones: 30,
     costMult: 1.65,
     maxLevel: 12,
@@ -663,7 +663,7 @@ export const BUILDINGS: BuildingDef[] = [
     category: "Martial",
     desc: "Sword-scarred flagstones of the old sect's drill court. Restoring it strengthens your party, shortens expeditions and hosts Body Tempering.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "In Ruins" : `+${lvl * 45} Party Power · -${Math.min(50, lvl * 5)}% Mission Time`,
+      lvl === 0 ? "In Ruins" : `+${lvl * 45} Party Power · −${Math.min(50, lvl * 5)}% Mission Time`,
     baseCostStones: 45,
     costMult: 1.7,
     maxLevel: 15,
@@ -696,7 +696,7 @@ export const BUILDINGS: BuildingDef[] = [
     category: "Martial",
     desc: "A vine-draped stone arch bearing Cloudpeak Sect's broken plaque. Raising it anew carries your name across the Nine Provinces and opens stronger hunts.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Weathered Arch (Lv.0)" : `Restored Gate Lv.${lvl} · +${lvl * 15}% Fame & Dread`,
+      lvl === 0 ? "Weathered Arch (Lv.0)" : `Restored · +${lvl * 15}% Fame & Dread`,
     baseCostStones: 70,
     costMult: 1.85,
     maxLevel: 10,
@@ -1684,7 +1684,7 @@ export const DIALOGUE_TOPICS: Record<
         },
         {
           tone: "villain",
-          label: "Outline how you'll dismantle the 'Chosen'",
+          label: "Outline how you'll dismantle the ‘Chosen’",
           prompt: "Heroes like Lin Feng always rely on luck and loud speeches. Give me three weeks, and the elders will beg us to take everything he owns.",
           localReply: "Cold, calculated, and smiling while you sharpen the knife... Careful. Speak like that again and I might never leave your side.",
           localThought: "He sees the chessboard ten moves ahead of everyone else.",
@@ -2551,7 +2551,13 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
           // Rarity is case-sensitive everywhere ("Common", "Spirit"…); repair odd casing.
           const r = String(g.rarity ?? "Common");
           const fixed = (["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"] as const).find((x) => x.toLowerCase() === r.toLowerCase());
-          return fixed && fixed !== g.rarity ? { ...g, rarity: fixed } : g;
+          // Names took curly apostrophes (Dec 2026: “Ink-Thief's Fang” beside “Hua Qian’s Blade”); older pieces follow.
+          const curl = <T,>(n: T): T =>
+            typeof n === "string" && n.includes("'") ? n.replace(/Wan'er/g, "\u0000").replace(/(?<=[A-Za-z])'(?=[A-Za-z])/g, "’").replace(/\u0000/g, "Wan'er") as T : n;
+          const name = curl(g.name);
+          const baseName = curl(g.baseName);
+          const out = fixed && fixed !== g.rarity ? { ...g, rarity: fixed } : g;
+          return name !== g.name || baseName !== g.baseName ? { ...out, name, ...(g.baseName !== undefined ? { baseName } : {}) } : out;
         })
       : [],
     protagonistGear: { ...(parsed.protagonistGear ?? {}) },

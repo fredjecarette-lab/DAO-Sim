@@ -2,7 +2,6 @@
 // next tier would. A full page (a big record you browse), opened from the Companions roster, the menu and the
 // Spirit Stones sheet; each row goes to her venture on her page.
 import React, { useMemo } from "react";
-import { ChevronDown } from "lucide-react";
 import type { GameState } from "../../types/game";
 import type { BuffEffects } from "../../types/skills";
 import { VENTURES } from "../../data/patronage/ventures";
@@ -18,7 +17,7 @@ import {
   ventureStory,
 } from "../../game/patronage";
 import { deliveryPreview } from "../../game/ventureReturns";
-import { FullScreenPage, Panel, ScrollHeader, cx } from "../ui";
+import { FoldToggle, FullScreenPage, Panel, ScrollHeader, cx } from "../ui";
 import { Portrait } from "./shared";
 import { ventureArt, ventureArtStyle } from "./VentureScenes";
 import { fmtStones } from "./PatronagePanel";
@@ -166,7 +165,9 @@ const VenturesLedgerView: React.FC<{
       </li>
     );
   };
-  const live = rows.filter((r) => r.rank !== 4 && r.rank !== 6);
+  const live = rows.filter((r) => r.rank !== 4 && r.rank !== 5 && r.rank !== 6);
+  // Funded in full: nothing left to do there, so they fold too (audit: 41 finished rows on a late save).
+  const full = rows.filter((r) => r.rank === 5);
   const locked = rows.filter((r) => r.rank === 4);
   const unmet = rows.filter((r) => r.rank === 6);
   return (
@@ -193,14 +194,15 @@ const VenturesLedgerView: React.FC<{
         </Panel>
         {open && onCollectAll && <DeliveriesBlock game={game} onCollectAll={onCollectAll} />}
         <Panel>
-          <ScrollHeader title="Every venture" meta={`${PATRONAGE_RULES.costs.map(fmtStones).join(" · ")}◆`} />
+          <ScrollHeader title="Every venture" meta={full.length === VENTURES.length ? undefined : `${PATRONAGE_RULES.costs.map(fmtStones).join(" · ")}◆`} />
           {live.length ? (
             <ul className="divide-y divide-[color:var(--hairline)]">{live.map(renderRow)}</ul>
-          ) : (
+          ) : full.length ? null : (
             <p className="text-[12px] text-ink-3">None open yet</p>
           )}
           {/* Ventures that wait on a bond or a meeting fold away under one line each (audit: 34 of 41 rows). */}
           {[
+            { label: "Funded in full", list: full },
             { label: "Locked", list: locked },
             { label: "Not yet met", list: unmet },
           ].map(
@@ -211,7 +213,7 @@ const VenturesLedgerView: React.FC<{
                     <span className="min-w-0 flex-1">
                       {g.label} <span className="tabular-nums text-ink-3">({g.list.length})</span>
                     </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                    <FoldToggle size="sm" />
                   </summary>
                   <ul className="divide-y divide-[color:var(--hairline)]">{g.list.map(renderRow)}</ul>
                 </details>

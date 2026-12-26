@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
+import { rarityKey } from "./character/gear";
 import { gearArtKey } from "../game/gearArt";
 import { SLOT_NAMES } from "../data/martial/slots";
 import { Check, CheckCircle2, Lock, RefreshCw, RotateCcw, X } from "lucide-react";
-import { Button, InkIcon, ItemIcon, ScrollHeader, Seal, cx } from "./ui";
+import { Button, InkIcon, ItemIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { REALMS } from "../data/gameData";
 import {
-  RARITY_STYLE,
   TOTAL_COMPENDIUM_TARGETS,
   compendiumCount,
   getEffectiveGearStats,
@@ -17,6 +17,8 @@ import { MARKS_TUNING, computeMarks, marksBonuses } from "../game/daoMarks";
 import { endingFlag } from "../game/consequences";
 
 interface SamsaraModalProps {
+  /** Shut, it plays its exit (App keeps it mounted a moment with useLinger). */
+  open?: boolean;
   game: GameState;
   onConfirmRebirth: (heirloomUid?: string) => void;
   onClose: () => void;
@@ -32,6 +34,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
   game,
   onConfirmRebirth,
   onClose,
+  open = true,
 }) => {
   const canSamsara = game.realmIndex >= MARKS_TUNING.minRealm; // Soul Transformation or higher
   const currentCycle = (game.samsaraCount ?? 0) + 1;
@@ -64,6 +67,15 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
     () => sortedGear[0]?.uid ?? ""
   );
   const [confirming, setConfirming] = useState(false);
+  // A late bag holds hundreds of pieces (audit: 308 rows): the worn ones and the strongest show, the rest on a tap.
+  const [allGear, setAllGear] = useState(false);
+  const HEIR_SHOWN = 12;
+  const heirList = useMemo(() => {
+    if (allGear || sortedGear.length <= HEIR_SHOWN + 2) return sortedGear;
+    const top = sortedGear.slice(0, HEIR_SHOWN);
+    const picked = sortedGear.find((g) => g.uid === selectedHeirloomUid);
+    return picked && !top.includes(picked) ? [...top, picked] : top;
+  }, [allGear, sortedGear, selectedHeirloomUid]);
 
   const selectedHeirloom =
     sortedGear.find((g) => g.uid === selectedHeirloomUid) ?? null;
@@ -95,7 +107,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
 
   return (
     <ParchmentDialog
-      open
+      open={open}
       onClose={onClose}
       width="lg"
       // A system window (CLAUDE.md, windows vs scenes): under the top bar like Settings and the Guide, not a scene.
@@ -108,12 +120,16 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
           <Button variant="ghost" size="md" block disabled icon={<Lock className="h-4 w-4" />}>
             Unlocks at {unlockRealm?.name ?? "Soul Transformation"}
           </Button>
-        ) : !confirming ? (
+        ) : (
+          // The confirmation folds open in place of the button, and shut again on Cancel (SmoothCollapse).
+          <>
+          <SmoothCollapse open={!confirming}>
           <Button variant="gold" size="lg" block fx="shimmer" onClick={() => setConfirming(true)} icon={<InkIcon name="wheel" size={20} />}>
             Prepare Rebirth · +{marksEarned} Mark{marksEarned > 1 ? "s" : ""}
           </Button>
-        ) : (
-          <div className="anim-unroll">
+          </SmoothCollapse>
+          <SmoothCollapse open={confirming}>
+          <div>
             <p className="mb-2 text-[12.5px] leading-snug text-ink-2">
               {!ended && (
                 <span className="mb-1.5 block rounded-md bg-vermilion/10 px-2 py-1.5 text-[12px] text-vermilion">
@@ -144,6 +160,8 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
               </Button>
             </div>
           </div>
+          </SmoothCollapse>
+          </>
         )
       }
     >
@@ -209,7 +227,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
           </p>
         ) : (
           <ul role="radiogroup" aria-label="Heirloom" className="divide-y divide-[color:var(--hairline)]">
-            {[...sortedGear, null].map((item) => {
+            {[...heirList, null].map((item) => {
               const uid = item?.uid ?? "";
               const selected = selectedHeirloomUid === uid;
               const stats = item ? getEffectiveGearStats(item) : null;
@@ -249,7 +267,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
                             )}
                           </span>
                           <span className="block truncate text-[11.5px] tabular-nums text-ink-3">
-                            <span style={{ color: RARITY_STYLE[item.rarity]?.text }}>{item.rarity}</span> · T{item.tier}{" "}
+                            <span className="rarity-text" data-rarity={rarityKey(item.rarity)}>{item.rarity}</span> · T{item.tier}{" "}
                             {GEAR_SLOT_LABEL[item.slot]} · +{stats.power} Pwr · +{stats.qiPerSecBonus} Qi/s
                           </span>
                         </>
@@ -271,6 +289,11 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
               );
             })}
           </ul>
+        )}
+        {!allGear && heirList.length < sortedGear.length && (
+          <Button variant="quiet" size="sm" className="mt-1" onClick={() => setAllGear(true)}>
+            Show all ({sortedGear.length})
+          </Button>
         )}
       </section>
 

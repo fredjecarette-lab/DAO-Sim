@@ -2,7 +2,7 @@ import React, { memo, useEffect, useId, useRef } from "react";
 import { tapThen } from "../ui/tapThen";
 import { BUILDINGS } from "../../data/gameData";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
-import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../../data/sectBuildings";
+import { BUILDING_MAP_NAME, BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../../data/sectBuildings";
 import { Companion, SectStyleId } from "../../types/game";
 import { DaoImg } from "../DaoImg";
 import { smallArt } from "../../utils/smallArt";
@@ -57,19 +57,6 @@ export const THRONE_SPOT = { x: 500, y: 1000 };
 /** Its painting on the medallion until throne/hall is painted. */
 export const THRONE_FALLBACK_ART = "/src/assets/images/bldg_pavilion_grand_1794998418477.webp";
 
-const SHORT_LABEL: Record<string, string> = {
-  grand_gate: "Gate",
-  martial_arena: "Training",
-  spirit_kitchen: "Kitchen",
-  herb_terrace: "Garden",
-  alchemy_hall: "Alchemy",
-  artifact_forge: "Forge",
-  talisman_pavilion: "Talismans",
-  spirit_vein: "Spirit Vein",
-  shadow_hall: "Shadow Hall",
-  jade_pavilion: "Pavilion",
-  scripture_tower: "Archive",
-};
 
 /**
  * Where recruited companions stroll (decorative): routes traced along the painted stairs and bridges (painting
@@ -401,7 +388,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
           const maxed = lvl >= b.maxLevel;
           const stardust = lvl >= 8;
           const visitors = b.id === "grand_gate" ? arrivedVisitorsCount : 0;
-          const name = SHORT_LABEL[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name;
+          const name = BUILDING_MAP_NAME[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name;
           const art = getBuildingStageArt(b.id, lvl);
           const scale = tier === "ruins" ? 0.86 : tier === "dormant" ? 0.92 : tier === "sovereign" ? 1.16 : tier === "exalted" ? 1.13 : tier === "grand" ? 1.1 : 1;
           const medal = `calc(${MEDAL_BASE} * ${scale})`;

@@ -124,7 +124,7 @@ export function describeCost(cost: ItemCost): string {
 // ---------------------------------------------------------------------------
 
 export const BUILDING_SHORT_NAME: Record<string, string> = {
-  herb_terrace: "Garden",
+  herb_terrace: "Herb Terrace",
   alchemy_hall: "Alchemy Hall",
   artifact_forge: "Forge",
   scripture_tower: "Archive Pavilion",
@@ -135,6 +135,22 @@ export const BUILDING_SHORT_NAME: Record<string, string> = {
   jade_pavilion: "Inner Pavilion",
   shadow_hall: "Shadow Hall",
   spirit_kitchen: "Spirit Kitchen",
+};
+
+/** The halls' names on the Sect map's medallions, and in the All halls list on the same page (one name per hall
+ *  there: the list said "Inner Pavilion" under a map that says "Pavilion"). */
+export const BUILDING_MAP_NAME: Record<string, string> = {
+  grand_gate: "Gate",
+  martial_arena: "Training",
+  spirit_kitchen: "Kitchen",
+  herb_terrace: "Herb Terrace",
+  alchemy_hall: "Alchemy",
+  artifact_forge: "Forge",
+  talisman_pavilion: "Talismans",
+  spirit_vein: "Spirit Vein",
+  shadow_hall: "Shadow Hall",
+  jade_pavilion: "Pavilion",
+  scripture_tower: "Archive",
 };
 
 /** Buildings whose activity already works at Lv.0 (shown as "Lv.0", not locked). */
@@ -154,16 +170,20 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
 export const BUILDING_FOR: Record<string, string> = {
   herb_terrace: "Plant · tend · harvest herbs",
   alchemy_hall: "Brew pills · Qi, breakthroughs, battle",
-  artifact_forge: "Forge gear · refine it: temper, fuse, smelt",
+  // "· refine it" is added once the Refinery opens (SectAndAlchemyView: REFINE_LINE).
+  artifact_forge: "Forge gear",
   scripture_tower: "Study manuals · Grand Archive",
   martial_arena: "Level up companions · Body Tempering",
   talisman_pavilion: "Scribe talismans",
   spirit_vein: "Stones and Qi · ore, timber, beasts",
-  grand_gate: "Visitors · Dao Rites · domains and groves",
+  grand_gate: "Visitors · offerings · blessings",
   jade_pavilion: "Gatherings and incense with companions",
   shadow_hall: "Raid spoils · Influence",
   spirit_kitchen: "Cook dishes · Spirit Fishing",
 };
+
+/** The Forge's line once the Refinery is open (story-gated: featureOpen(state, "refine")). */
+export const REFINE_LINE = "Forge gear · refine it: temper, fuse, smelt";
 
 export const BUILDING_ACTIVITY: Record<string, string> = {
   herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",

@@ -7,6 +7,7 @@ import { ChoiceList } from "./cultivate/ChoiceList";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { laterText } from "../data/storyQuests";
 import { choiceWords } from "./story/storyShared";
+import { smallArt } from "../utils/smallArt";
 
 /** *Actions* in italics (house style). */
 const Actions: React.FC<{ text: string }> = ({ text }) => (
@@ -61,7 +62,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
       leading={
         speaker ? (
           <DaoImg
-            src={speaker.portraitUrl}
+            src={smallArt(speaker.portraitUrl) ?? speaker.portraitUrl}
             alt={speaker.name}
             className="h-11 w-11 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
           />
@@ -69,17 +70,17 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
           <Seal glyph={d ? CATEGORY_GLYPH[d.category] ?? "訊" : "訊"} tone="vermilion" size={34} stamp="moment" />
         )
       }
+      // The ✕ keeps it for later; once decreed, Close ends it.
       footer={
         picked && picked.id === d?.id ? (
           <Button variant="primary" size="sm" block onClick={onDefer}>
             Close
           </Button>
-        ) : (
-          <Button variant="quiet" size="sm" block onClick={onDefer}>
-            Later
-          </Button>
-        )
+        ) : undefined
       }
+      // The text up top, the decree at the foot of the page (no painting here: a short scene left most of the
+      // screen as blank paper under its choices).
+      bodyClassName="flex min-h-full flex-col"
     >
       {d && (
         <>
@@ -93,7 +94,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
             </div>
           ) : (
             <ChoiceList
-              className="mt-3"
+              className="mt-auto pt-3"
               prompt="Your decree"
               choices={d.choices.map((c) => ({ label: c.tag, tone: c.type }))}
               onChoose={(idx) => {

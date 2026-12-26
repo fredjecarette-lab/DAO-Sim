@@ -335,7 +335,18 @@ const SOIL_BG = [
   "linear-gradient(180deg,#52634c,#3c4a39)",
 ];
 
-const shortCropName = (key: CropKey) => CROPS[key].name.split(" ").pop() ?? CROPS[key].name;
+/** A crop's name on a small tile: its last word, or its last two where the last is shared ("Jade Lotus", "Night
+ *  Lotus", "Green Lotus" all read "Lotus" before). */
+const SHORT_CROP: Partial<Record<CropKey, string>> = { pantao: "Peach" };
+const lastWords = (name: string, n: number) => name.split(" ").slice(-n).join(" ");
+const shortCropName = (key: CropKey) => {
+  const own = SHORT_CROP[key];
+  if (own) return own;
+  const name = CROPS[key].name;
+  const last = lastWords(name, 1);
+  const shared = (Object.keys(CROPS) as CropKey[]).some((k) => k !== key && lastWords(CROPS[k].name, 1) === last);
+  return shared ? lastWords(name, 2) : last;
+};
 
 /** The count on a garden action, on the label's line ("Harvest 9"). */
 const ActionCount: React.FC<{ n: number }> = ({ n }) => <span className="tabular-nums opacity-85">{n}</span>;
@@ -439,7 +450,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
 
   return (
     <Panel animate>
-      <ScrollHeader title="Herb terraces" meta={`${SEASON_INFO[currentSeason()].name} · Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
+      <ScrollHeader title="Plots" meta={`${SEASON_INFO[currentSeason()].name} · Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
       <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} mateFigure={mateFigure} game={game} />
 
       {/* Main actions: tend, harvest and plant the empty plots; three equal buttons, each label on one line */}
@@ -599,16 +610,15 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         })}
       </Stagger>
 
-      <div className="mt-2.5 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Herb store</span>
-        <span className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
-          {CROP_KEYS.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
-            <span key={k} title={CROPS[k].name} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink">
-              <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
-              {herbs[k] ?? 0}
-            </span>
-          ))}
-        </span>
+      <div className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Herb store</div>
+      {/* A fixed grid, so a long store ends in even columns (a wrapped right-aligned row ended ragged). */}
+      <div className="mt-1.5 grid grid-cols-5 gap-x-2 gap-y-1.5">
+        {CROP_KEYS.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
+          <span key={k} title={CROPS[k].name} className="flex min-w-0 items-center gap-1 text-[12px] font-bold tabular-nums text-ink">
+            <ItemIcon kind="crop" itemKey={k} size={22} className="shrink-0 rounded-full" />
+            <span className="truncate">{formatNum(herbs[k] ?? 0)}</span>
+          </span>
+        ))}
       </div>
 
       <AboutNote className="mt-1" label="Plot details">

@@ -73,6 +73,12 @@ export function mateCraft(state: GameState, companionId: string): IdleSkillId | 
   return (Object.keys(map) as IdleSkillId[]).find((k) => map[k] === companionId);
 }
 
+/** The gathering craft a companion oversees, if any (one place at a time: an overseer is not also beside you). */
+export function overseerCraft(state: GameState, companionId: string): IdleSkillId | undefined {
+  const o = state.lifeSkills?.overseers ?? {};
+  return (Object.keys(o) as (keyof typeof o)[]).find((k) => o[k]?.companionId === companionId);
+}
+
 /** Companions whose favoured craft this is, by craft. */
 const BY_CRAFT = new Map<IdleSkillId, string[]>();
 for (const [id, d] of Object.entries(WORK_TOGETHER)) BY_CRAFT.set(d.craft, [...(BY_CRAFT.get(d.craft) ?? []), id]);
@@ -170,6 +176,8 @@ export function setWorkmate(state: GameState, skill: IdleSkillId, companionId: s
   const map = mateMap(w);
   if ((map[skill] ?? null) === companionId) return state;
   if (companionId && !state.companions.some((c) => c.id === companionId && c.recruited)) return state;
+  // Each in one place at a time: an overseer stays at their post (dismiss them there first).
+  if (companionId && overseerCraft(state, companionId)) return state;
   const mates: Partial<Record<IdleSkillId, string>> = {};
   for (const k of Object.keys(map) as IdleSkillId[]) if (map[k] && map[k] !== companionId && k !== skill) mates[k] = map[k];
   if (companionId) mates[skill] = companionId;

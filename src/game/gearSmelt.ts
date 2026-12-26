@@ -111,6 +111,29 @@ export function spareGear(state: GameState, maxRarity: GearRarity): GearInstance
     .sort((a, b) => -better(a, b));
 }
 
+/** What "Smelt duplicates" (Character › Bag) would melt: of each blueprint, every copy no better than the one that
+ *  stays (the strongest of the blueprint, worn, kept or not), never a worn, kept, saved-loadout, legendary, masterwork
+ *  or regalia piece, never one of a higher grade than the one that stays, rarity up to `maxRarity`. Plainest first. */
+export function duplicateGear(state: GameState, maxRarity: GearRarity): GearInstance[] {
+  const held = heldUids(state);
+  const top = RARITY_STEPS.indexOf(maxRarity);
+  const byRecipe = new Map<string, GearInstance[]>();
+  for (const g of state.inventoryGear) byRecipe.set(g.recipeId, [...(byRecipe.get(g.recipeId) ?? []), g]);
+  const out: GearInstance[] = [];
+  byRecipe.forEach((list) => {
+    if (list.length < 2) return;
+    const stays = [...list].sort(better)[0];
+    const staysRank = stays.rarity === "Legendary" ? RARITY_STEPS.length : RARITY_STEPS.indexOf(stays.rarity);
+    for (const g of list) {
+      if (g === stays || held.has(g.uid) || g.locked || isSpecial(g) || g.recipeId.startsWith("regalia_")) continue;
+      const i = RARITY_STEPS.indexOf(g.rarity);
+      if (i < 0 || i > top || i > staysRank || power(g) > power(stays)) continue;
+      out.push(g);
+    }
+  });
+  return out.sort((a, b) => -better(a, b));
+}
+
 const logLine = (state: GameState, text: string) => [`Day ${state.day}: ${text}`, ...state.log].slice(0, 30);
 
 /** Melt these pieces (worn and locked ones are skipped). One log line. */

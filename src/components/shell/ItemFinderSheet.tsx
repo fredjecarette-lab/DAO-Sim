@@ -7,6 +7,7 @@ import { CROPS, PILLS } from "../../data/gameData";
 import { FORGE_RECIPES, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { DISHES } from "../../data/skills/recipes";
 import { TOOLS } from "../../data/skills/tools";
+import { SLOT_NAMES } from "../../data/martial/slots";
 import { openItemInfo } from "../../utils/itemInfo";
 import { formatNum } from "../../utils/formatNum";
 import { FilterChips, InkIcon, ItemIcon, Sheet, type ItemKind } from "../ui";
@@ -46,7 +47,7 @@ function allItems(): Row[] {
   if (index) return index;
   const rows: Row[] = [];
   const add = (r: Omit<Row, "q">) => rows.push({ ...r, q: r.name.toLowerCase() });
-  for (const r of Object.values(RESOURCES)) add({ kind: "resource", key: r.key, name: r.name, line: `${r.category} · T${r.tier}`, group: "materials" });
+  for (const r of Object.values(RESOURCES)) add({ kind: "resource", key: r.key, name: r.name, line: `${r.category} · Tier ${r.tier}`, group: "materials" });
   for (const [k, c] of Object.entries(CROPS)) {
     add({ kind: "crop", key: k, name: c.name, line: "Spirit herb", group: "herbs" });
     add({ kind: "seed", key: k, name: `${c.name} Seeds`, line: "Seed", group: "herbs" });
@@ -55,7 +56,7 @@ function allItems(): Row[] {
   for (const d of DISHES) add({ kind: "dish", key: d.id, name: d.name, line: "Spirit dish", group: "dishes" });
   for (const s of SCROLL_RECIPES) add({ kind: "scroll", key: s.key, name: s.name, line: s.kind === "companion" ? "Manual" : "Talisman", group: "talismans" });
   for (const t of TOOLS) add({ kind: "tool", key: t.id, name: t.name, line: "Tool", group: "tools" });
-  for (const g of FORGE_RECIPES) add({ kind: "gear", key: g.slot, artKey: g.id, name: g.name, line: `T${g.tier} gear`, group: "gear" });
+  for (const g of FORGE_RECIPES) add({ kind: "gear", key: g.slot, artKey: g.id, name: g.name, line: `${SLOT_NAMES[g.slot]} · Tier ${g.tier}`, group: "gear" });
   rows.sort((a, b) => a.name.localeCompare(b.name));
   index = rows;
   return rows;

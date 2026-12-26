@@ -125,13 +125,16 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   const [buildLine, setBuildLine] = useState(0);
   const [outcome, setOutcome] = useState<BreakthroughOutcome | null>(null);
   const [perf, setPerf] = useState<BreakthroughPerformance | null>(null);
+  const [before, setBefore] = useState<{ qiPerSec: number; tapQi: number; power: number } | null>(null);
 
   const [frozen, setFrozen] = useState<BreakthroughCheck | null>(null);
   const check = frozen ?? checkBreakthrough(game);
   const fromRealm = REALMS[check.targetRealmIndex - 1] ?? REALMS[0];
+  // Unlocks named only once the tale has opened them (a story-led game).
   const gains = useMemo(
-    () => describeRealmGains(check.targetRealmIndex - 1, check.targetRealmIndex),
-    [check.targetRealmIndex]
+    () => describeRealmGains(check.targetRealmIndex - 1, check.targetRealmIndex, game),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [check.targetRealmIndex, game.storyLed, game.storyChapterIndex, game.storyBeatIndex, game.storyKept]
   );
   const bolts = getBoltCount(check.targetRealmIndex);
   // Phase 8: tribulation type, heart demon, cultivation modifiers.
@@ -209,6 +212,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   const resolve = (p0: BreakthroughPerformance) => {
     const p = { ...p0, heart: p0.heart !== undefined ? p0.heart : heart?.outcome ?? null };
     setPerf(p);
+    // Your own rates before the attempt, so the result shows what changed for you (as the Abode shows them), not
+    // the realm's base numbers.
+    setBefore({ qiPerSec: rates.qiPerSec, tapQi: rates.tapQi, power: rates.playerPower });
     const res = onAttempt(p);
     if (!res) {
       onClose();
@@ -286,7 +292,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
 
       <div className="anim-after-backdrop smooth-scroll relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
         {stage === "requirements" && (
-          <div className="anim-unroll flex flex-1 flex-col gap-3">
+          // Opens with the screen: the screen's own entrance is the motion (an unroll inside it played unseen).
+          <div className="flex flex-1 flex-col gap-3 [&_.anim-unroll]:[animation:none]">
             <div className="py-2 text-center">
               <p className="text-[12px] font-medium text-[#b6b3aa]">{fromRealm.name}</p>
               <svg viewBox="0 0 24 24" aria-hidden="true" className="mx-auto my-1 h-5 w-5 text-gold-2">
@@ -362,12 +369,14 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               <DarkHeader title={trib.name} meta={`${bolts} strikes`} />
               <div className="flex items-start gap-2.5">
                 <ArtSeal category="tribulations" id={trib.type} glyph={trib.glyph} tone="vermilion" size={30} />
-                <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-[#b6b3aa]">
-                  {trib.howTo} Withstood <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b> · missed{" "}
-                  <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b> · failure: −
-                  {Math.round(BREAKTHROUGH_TUNING.failLossPct * 100)}% realm Qi (never below {layerLabel(CULTIVATION_TUNING.failLayer)}), an
-                  injury, a steadier next try
-                </p>
+                {/* What to do, then the stakes as one compact line (the guide holds the rest: the floor, the steadier next try). */}
+                <div className="min-w-0 flex-1 text-[12px] leading-relaxed text-[#b6b3aa]">
+                  <p>{trib.howTo}</p>
+                  <p className="mt-0.5 tabular-nums">
+                    <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b> a strike · <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b> a miss ·
+                    failing: −{Math.round(BREAKTHROUGH_TUNING.failLossPct * 100)}% Qi, injured
+                  </p>
+                </div>
               </div>
               {needsHeart && (
                 <p className="mt-2 flex items-start gap-2 border-t border-white/10 pt-2 text-[12px] leading-relaxed text-[#e3dfd4]">
@@ -563,7 +572,15 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 <DarkPanel>
                   <DarkHeader title="Meridians widened" />
                   <Stagger as="ul" className="divide-y divide-white/10">
-                    {gains.stats.map((st) => (
+                    {(before
+                      ? [
+                          gains.stats[0],
+                          { label: "Qi per meditation", from: before.tapQi, to: rates.tapQi },
+                          { label: "Passive Qi/s", from: before.qiPerSec, to: rates.qiPerSec },
+                          { label: "Power", from: before.power, to: rates.playerPower },
+                        ]
+                      : gains.stats
+                    ).map((st) => (
                       <li key={st.label} className="flex min-h-[36px] items-center justify-between gap-2 py-1 text-[13px]">
                         <span className="text-[#e3dfd4]">{st.label}</span>
                         <span className="tabular-nums">
@@ -583,6 +600,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     </p>
                   </DarkPanel>
                 )}
+                {gains.unlocks.length > 0 && (
                 <DarkPanel>
                   <DarkHeader title="Newly unlocked" />
                   <Stagger as="ul" className="space-y-1.5 text-[13px] text-[#f1eee6]">
@@ -594,6 +612,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     ))}
                   </Stagger>
                 </DarkPanel>
+                )}
               </>
             ) : (
               <>
@@ -660,7 +679,7 @@ const STAGE_SUB: Record<Stage, string> = {
 
 const WHERE: Record<BreakthroughSource, string> = {
   alchemy: "Brew · Alchemy Hall",
-  farm: "Grow · Garden",
+  farm: "Grow · Herb Terrace",
   scrolls: "Scribe · Talisman Workshop",
   forge: "Forge · Artifact Forge",
 };

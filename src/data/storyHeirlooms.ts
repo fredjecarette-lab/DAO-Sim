@@ -16,7 +16,7 @@ export const STORY_HEIRLOOMS: Record<string, StoryHeirloom> = {
     lore: "Dug from the ashes of the hall you founded ten thousand years ago; the blade remembered your hand before you did.",
   },
   ch2_exiled_genius: {
-    name: "Tournament-Breaker's Bracers",
+    name: "Tournament-Breaker’s Bracers",
     slot: "hands",
     lore: "Worn the day Azure Mist watched the Script's humiliation fail to happen.",
   },
@@ -41,7 +41,7 @@ export const STORY_HEIRLOOMS: Record<string, StoryHeirloom> = {
     lore: "A shard of Frostveil's crown, cold enough to keep a clear head through any “destined” duel.",
   },
   ch7_ash_and_iron: {
-    name: "War-God's Ash Greaves",
+    name: "War-God’s Ash Greaves",
     slot: "legs",
     lore: "From the Ashen Wastes, where legions learned whose march to follow.",
   },
@@ -51,12 +51,12 @@ export const STORY_HEIRLOOMS: Record<string, StoryHeirloom> = {
     lore: "Taken from the throne room the night Cardinal Yin's coup came to nothing.",
   },
   ch9_upper_tribunal: {
-    name: "Tribunal-Breaker's Sash",
+    name: "Tribunal-Breaker’s Sash",
     slot: "belt",
     lore: "Woven from the banners of the Upper Tribunal that once read out your sentence.",
   },
   ch10_starfall_oracle: {
-    name: "Starfall Oracle's Eye",
+    name: "Starfall Oracle’s Eye",
     slot: "treasure",
     lore: "A star the Oracle let fall into your palm, showing the life the Scribe erased.",
   },

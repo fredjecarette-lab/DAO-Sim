@@ -57,5 +57,8 @@ export function revealOpened(head: HTMLElement, body: HTMLElement, open: () => v
   const own = getComputedStyle(body).overflowY;
   const bottom = r.top + (own === "auto" || own === "scroll" ? body.offsetHeight : body.scrollHeight);
   open();
-  revealSpan(head, top, bottom, margin);
+  // A sheet that grows with its content moves up as it opens, the control with it: measured before, the control's
+  // place was stale, and the scroll ran past it to the foot of the opened part (a slip's 41 faces, Dec 2026).
+  const moved = head.getBoundingClientRect().top - top;
+  revealSpan(head, top + moved, bottom + moved, margin);
 }

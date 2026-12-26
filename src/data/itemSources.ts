@@ -15,6 +15,7 @@ import { CITIES, REALM_OUTPOSTS } from "./worldData";
 import { SECONDARY } from "./martial/gearLines";
 import { RELIC_BY_REALM } from "./martial/campaignRelics";
 import { EXPEDITIONS } from "./expeditions";
+import { STORY_HEIRLOOMS } from "./storyHeirlooms";
 import { SKILL_PLACE } from "../components/skills/skillPlaces";
 import { openItemInfo } from "../utils/itemInfo";
 
@@ -198,6 +199,17 @@ export function whereToFind(kind: SourceKind, key: string): ItemSource[] {
   }
   return out.slice(0, MAX_SOURCES);
 }
+
+/** Where a piece you hold came from (the Bag's sheet): a keepsake or a chapter's heirloom names its story; every other
+ *  piece (a masterwork too: an Immortal from the forge, a drop or a fuse) its blueprint's sources. */
+export function pieceSources(g: { uid: string; recipeId: string; name: string; masterLore?: string }): ItemSource[] {
+  const keepsake = /^keepsake_(tale|court)_/.exec(g.uid);
+  if (keepsake)
+    return [{ text: keepsake[1] === "court" ? "A keepsake, sworn at her court" : "A keepsake from a companion’s tale", tab: "companions", sub: "active", cta: "To the court" }];
+  if (STORY_HEIRLOOM_NAMES.has(g.name)) return [{ text: "An heirloom left by a chapter of the story" }];
+  return whereToFind("gear", g.recipeId);
+}
+const STORY_HEIRLOOM_NAMES = new Set(Object.values(STORY_HEIRLOOMS).map((h) => h.name));
 
 /** Show where an ingredient comes from: its item sheet, opened with where to get it first (ItemInfoSheet). */
 export function showWhereToFind(kind: SourceKind, key: string, _name?: string): void {

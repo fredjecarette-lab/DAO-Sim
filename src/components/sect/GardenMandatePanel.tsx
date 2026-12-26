@@ -1,5 +1,6 @@
-// Herb Terrace › the garden mandate (game/gardenMandate.ts): what it needs, and once it is open, the seeds
-// you hand your Hall Master. She harvests and replants from them, also while you are away.
+// Garden › Keeper › the mandate (game/gardenMandate.ts): what it needs, and once it is open, the seeds you hand
+// your Hall Master. She harvests and replants from them, also while you are away. Drawn inside the Keeper block
+// (SectAndAlchemyView's GardenKeeperPanel): one block for the one idea (audit, Dec 2026).
 import React from "react";
 import { Check, Lock } from "lucide-react";
 import type { CropKey, GameState } from "../../types/game";
@@ -8,9 +9,14 @@ import { CROP_ORDER } from "../../data/skills/farming";
 import { GARDEN_MANDATE, mandateStatus } from "../../game/gardenMandate";
 import { levelForXp } from "../../data/skills/xp";
 import { formatNum } from "../../utils/formatNum";
-import { ItemIcon, Panel, ScrollHeader, cx } from "../ui";
+import { ItemIcon, cx } from "../ui";
+import { SubHeading } from "./SectParts";
 
-export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seeds: CropKey[]) => void }> = ({ game, onSetMandate }) => {
+export const GardenMandateSection: React.FC<{ game: GameState; onSetMandate: (seeds: CropKey[]) => void; className?: string }> = ({
+  game,
+  onSetMandate,
+  className,
+}) => {
   const st = mandateStatus(game);
   const chosen = game.gardenMandate?.seeds ?? [];
   const farming = levelForXp(game.skillXp.farming ?? 0);
@@ -20,14 +26,13 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
     onSetMandate(next);
   };
   return (
-    <Panel>
-      <ScrollHeader title="Garden mandate" meta={st.ok ? (chosen.length ? `${chosen.length} seed${chosen.length > 1 ? "s" : ""}` : "Open") : undefined} />
+    <div className={className}>
+      <SubHeading right={st.ok ? <span className="text-[11px] font-semibold tabular-nums text-ink-3">{chosen.length ? `${chosen.length} seed${chosen.length > 1 ? "s" : ""}` : "Open"}</span> : undefined}>
+        Mandate · offline too
+      </SubHeading>
       {!st.ok ? (
         <>
-          <p className="sleek-hide -mt-1 text-[12px] leading-snug text-ink-2">
-            Your Hall Master harvests and replants the terraces, offline too
-          </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {st.needs.map((n) => (
               <span
                 key={n.label}
@@ -44,9 +49,8 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
         </>
       ) : (
         <>
-          <p className="-mt-1 text-[12px] leading-snug text-ink-2">
-            {st.master?.name} harvests and replants from these seeds, offline too · up to {GARDEN_MANDATE.maxSeeds} · buys more with your stones
-            when one runs out
+          <p className="text-[12px] leading-snug text-ink-2">
+            {st.master?.name} replants these · up to {GARDEN_MANDATE.maxSeeds} · buys seeds with your stones
           </p>
           <ul className="mt-2 grid grid-cols-4 gap-1.5">
             {CROP_ORDER.filter((k) => CROPS[k].reqLevel <= farming).map((k) => {
@@ -74,6 +78,6 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
           {chosen.length === 0 && <p className="mt-2 text-[11.5px] text-ink-3">No seeds chosen · the mandate rests</p>}
         </>
       )}
-    </Panel>
+    </div>
   );
 };

@@ -6,6 +6,7 @@ import { REALM_MAIDENS } from "../../data/throne/offices";
 import { DaoImg } from "../DaoImg";
 import { Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
 import { smallArt } from "../../utils/smallArt";
+import { thumbFor } from "../../data/artRegistry";
 import type { LightboxPlate } from "../world/Lightbox";
 import { requestJump } from "../../utils/windowNav";
 import type { AlbumSet } from "../../data/galleryCollection";
@@ -23,7 +24,7 @@ export const CollectionPanel: React.FC<{ entries: LoreArchiveEntry[]; onPickKind
   const { rank, next } = collectorRank(seen / total);
   return (
     <Panel>
-      <ScrollHeader title="Collection" meta={`${seen}/${total}`} />
+      <ScrollHeader title="Paintings" meta={`${seen}/${total}`} />
       <div className="flex items-center gap-3">
         <Seal glyph={rank.glyph} tone="gold" size={40} />
         <div className="min-w-0 flex-1">
@@ -90,17 +91,34 @@ const AlbumCard: React.FC<{ c: Companion; album: Album; onOpen: () => void }> = 
   );
 };
 
-/** A card still to find: its back. */
-const CardBack: React.FC<{ onTap?: () => void; label?: string }> = ({ onTap, label }) =>
-  onTap ? (
-    <button type="button" onClick={onTap} aria-label={label} className="album-back pressable grid aspect-[3/4] place-items-center rounded-[5px]">
-      <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
-    </button>
-  ) : (
-    <span className="album-back grid aspect-[3/4] place-items-center rounded-[5px]">
-      <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
+/** The cards still to find in a set: one back with how many (a binder of 80 alike backs said nothing more). */
+const CardBack: React.FC<{ onTap?: () => void; label?: string; count: number; aspect: string }> = ({ onTap, label, count, aspect }) => {
+  const face = (
+    <span className="text-center">
+      <span aria-hidden className="block font-heading text-[18px] opacity-70">畫</span>
+      <span className="block text-[10.5px] font-bold tabular-nums opacity-80">+{count}</span>
     </span>
   );
+  return onTap ? (
+    <button type="button" onClick={onTap} aria-label={`${count} to find: ${label ?? ""}`} className={cx("album-back pressable grid place-items-center rounded-[5px]", aspect)}>
+      {face}
+    </button>
+  ) : (
+    <span aria-label={`${count} to find`} className={cx("album-back grid place-items-center rounded-[5px]", aspect)}>
+      {face}
+    </span>
+  );
+};
+
+/** A set's cards in their own shape: scenes wide (the couple uncropped), book plates tall, portraits 3:4. */
+const SET_SHAPE: Record<string, { grid: string; aspect: string }> = {
+  bond: { grid: "grid-cols-2", aspect: "aspect-video" },
+  tale: { grid: "grid-cols-2", aspect: "aspect-video" },
+  talk: { grid: "grid-cols-2", aspect: "aspect-video" },
+  walk: { grid: "grid-cols-2", aspect: "aspect-video" },
+  book: { grid: "grid-cols-4", aspect: "aspect-[9/16]" },
+};
+const shapeOf = (set: AlbumSet) => SET_SHAPE[set.key.replace(/^art_/, "").split("_")[0]] ?? { grid: "grid-cols-4", aspect: "aspect-[3/4]" };
 
 /** Where more of a set is found: its line, and a way there. */
 const FindLine: React.FC<{ set: AlbumSet; onGo: () => void; next?: boolean }> = ({ set, onGo, next }) => (
@@ -171,6 +189,8 @@ export const AlbumShelf: React.FC<{
             })()}
             {sheet.album!.sets.map((set) => {
               const plates: LightboxPlate[] = set.cards.map((card) => ({ title: `${sheet.c.name} · ${card.label}`, subtitle: set.label, imageUrl: card.url }));
+              const shape = shapeOf(set);
+              const missing = Math.max(0, set.total - set.cards.length);
               return (
                 <section key={set.key}>
                   <div className="mb-2 flex items-baseline justify-between">
@@ -178,17 +198,16 @@ export const AlbumShelf: React.FC<{
                     <span className="text-[11.5px] tabular-nums text-ink-3">{set.cards.length}/{set.total}{set.cards.length >= set.total ? " · 全" : ""}</span>
                   </div>
                   {set.cards.length < set.total && <div className="-mt-1 mb-2"><FindLine set={set} onGo={() => go(set)} /></div>}
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className={cx("grid gap-2", shape.grid)}>
                     {set.cards.map((card, i) => (
                       <button key={card.url + i} type="button" onClick={() => onOpenPlates(plates, i)} className="album-card pressable block" aria-label={card.label}>
-                        <span className="relative block aspect-[3/4] overflow-hidden rounded-[5px]">
-                          <DaoImg src={card.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                        <span className={cx("relative block overflow-hidden rounded-[5px]", shape.aspect)}>
+                          {/* The tile copy (thumbFor); the lightbox opens the original. */}
+                          <DaoImg src={smallArt(thumbFor(card.url)) ?? card.url} alt="" loading="lazy" className={cx("h-full w-full object-cover", shape.aspect === "aspect-video" ? "object-center" : "object-top")} />
                         </span>
                       </button>
                     ))}
-                    {Array.from({ length: Math.max(0, set.total - set.cards.length) }, (_, i) => (
-                      <CardBack key={`b${i}`} label={set.find} onTap={set.go ? () => go(set) : undefined} />
-                    ))}
+                    {missing > 0 && <CardBack count={missing} aspect={shape.aspect} label={set.find} onTap={set.go ? () => go(set) : undefined} />}
                   </div>
                 </section>
               );

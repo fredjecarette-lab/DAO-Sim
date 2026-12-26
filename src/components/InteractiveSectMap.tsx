@@ -139,7 +139,7 @@ const BUILDING_COORDS: Record<string, { xPct: number; yPct: number }> = {
 };
 
 const MOBILE_SHORT_LABEL: Record<string, string> = {
-  herb_terrace: "Garden",
+  herb_terrace: "Herb Terrace",
   spirit_vein: "Spirit Vein",
   artifact_forge: "Forge",
   shadow_hall: "Shadow Hall",

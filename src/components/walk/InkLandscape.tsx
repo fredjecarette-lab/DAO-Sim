@@ -1011,14 +1011,29 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
             <stop offset="0.75" stopColor={C.paper} />
             <stop offset="1" stopColor="#e9e7e0" />
           </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#${gid}sky)`} />
+      </svg>
+      {/* The painted sky on a still layer of its own: the twinkling glints and dust are drawn in the SVG over it, so
+          the painting is not redrawn with every frame of their animation (CLAUDE.md, "Motion"). */}
+      {art.sky && (
+        <img
+          src={art.sky}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full max-w-none object-cover"
+          style={{ willChange: "transform" }}
+        />
+      )}
+      <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-0 h-full w-full">
+        <defs>
           <radialGradient id={`${gid}moon`}>
             <stop offset="0" stopColor={C.gold} stopOpacity={0.28} />
             <stop offset="0.45" stopColor={C.gold} stopOpacity={0.1} />
             <stop offset="1" stopColor={C.gold} stopOpacity={0} />
           </radialGradient>
         </defs>
-        <rect width="100%" height="100%" fill={`url(#${gid}sky)`} />
-        {art.sky && <image href={art.sky} width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />}
         <circle cx="62%" cy="62" r="46" fill={`url(#${gid}moon)`} />
         <circle cx="62%" cy="62" r="17" fill={C.paper2} stroke={C.gold} strokeOpacity={0.55} strokeWidth={0.8} />
         <g fill={C.gold} opacity={0.8}>

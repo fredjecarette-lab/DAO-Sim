@@ -24,7 +24,7 @@ export const STANCE_ARTS: StanceArt[] = [
   { skill: "might", level: 46, name: "Falling-Boulder Strike", text: "critical blows 10% harder", critDamage: 0.1 },
   { skill: "might", level: 58, name: "Iron-Tide Fist", text: "+1% critical blows", critChance: 0.01 },
   { skill: "might", level: 70, name: "Peak-Cleaving Blow", text: "critical blows 10% harder", critDamage: 0.1 },
-  { skill: "might", level: 82, name: "Titan's Shoulder", text: "+1% critical blows", critChance: 0.01 },
+  { skill: "might", level: 82, name: "Titan’s Shoulder", text: "+1% critical blows", critChance: 0.01 },
   { skill: "might", level: 94, name: "Heaven-Toppling Force", text: "critical blows 10% harder", critDamage: 0.1 },
   { skill: "vitality", level: 12, name: "Warm Blood", text: "+0.5% health back after each kill", regen: 0.005 },
   { skill: "vitality", level: 24, name: "Strong Stomach", text: "dishes heal 5% more", foodHeal: 0.05 },

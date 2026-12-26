@@ -9,6 +9,7 @@ import { journalOf } from "../../game/bookJournal";
 import { personalize } from "../../game/playerName";
 import { smallArt } from "../../utils/smallArt";
 import { DaoImg } from "../DaoImg";
+import { cx } from "../ui";
 import { CompanionBookPage } from "./CompanionBook";
 import { BookMotif } from "./BookMotif";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
@@ -21,6 +22,15 @@ import { chapterArt } from "../story/storyShared";
 export const BookLibrary: React.FC<{ game: GameState; onOpenChronicle?: () => void }> = ({ game, onOpenChronicle }) => {
   const [ready, setReady] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
+  // A cover tapped before the talks have loaded opens as soon as they have (it was a dead tap on a slow first open).
+  const [waiting, setWaiting] = useState<string | null>(null);
+  useEffect(() => {
+    if (ready && waiting) {
+      setOpenId(waiting);
+      setWaiting(null);
+    }
+  }, [ready, waiting]);
+  const openBook = (id: string) => (ready ? setOpenId(id) : setWaiting(id));
   useEffect(() => {
     let live = true;
     void loadCompanionTalks().then(() => live && setReady(true));
@@ -51,14 +61,14 @@ export const BookLibrary: React.FC<{ game: GameState; onOpenChronicle?: () => vo
       {maidens.length > 0 && (
         <Shelf title="Realm maidens">
           {maidens.map((c) => (
-            <CompanionCover key={c.id} c={c} maiden design={COMPANION_BOOK_EXTRAS[c.id]?.design} onOpen={() => ready && setOpenId(c.id)} />
+            <CompanionCover key={c.id} c={c} maiden design={COMPANION_BOOK_EXTRAS[c.id]?.design} waiting={waiting === c.id} onOpen={() => openBook(c.id)} />
           ))}
         </Shelf>
       )}
       {court.length > 0 && (
         <Shelf title="The court">
           {court.map((c) => (
-            <CompanionCover key={c.id} c={c} design={COMPANION_BOOK_EXTRAS[c.id]?.design} onOpen={() => ready && setOpenId(c.id)} />
+            <CompanionCover key={c.id} c={c} design={COMPANION_BOOK_EXTRAS[c.id]?.design} waiting={waiting === c.id} onOpen={() => openBook(c.id)} />
           ))}
         </Shelf>
       )}
@@ -81,7 +91,7 @@ const bookTitle = (c: Companion) => personalize(COMPANION_BOOKS[c.id]?.title ?? 
 
 /** A companion's book, bound in her own ink with her ornament and seal: a realm maiden's over a painting of her realm,
  *  the rest in cloth of that ink with a gilt frame. */
-const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boolean; onOpen: () => void }> = ({ c, design, maiden, onOpen }) => {
+const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boolean; waiting?: boolean; onOpen: () => void }> = ({ c, design, maiden, waiting, onOpen }) => {
   const realm = maiden ? artFor("domains", c.homeRealmId, "mid") : undefined;
   const portrait = smallArt(c.portraitUrl) ?? c.portraitUrl ?? "";
   const ink = design?.accent ?? "#7a2318";
@@ -95,7 +105,13 @@ const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boo
     </span>
   );
   return (
-    <button type="button" onClick={onOpen} className="pressable block w-full text-left" aria-label={`${bookTitle(c)}, ${c.name}`}>
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-busy={waiting || undefined}
+      className={cx("pressable block w-full text-left transition-opacity", waiting && "animate-pulse opacity-70")}
+      aria-label={`${bookTitle(c)}, ${c.name}`}
+    >
       <div
         className="book-cover-tile"
         style={{

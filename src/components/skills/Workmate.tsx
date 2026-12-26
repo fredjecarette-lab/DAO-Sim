@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import type { Companion, GameState, IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
-import { WORK_CRAFTS, WORK_TUNING, keepsakeSlotId, mateCraft, workDef, workProgress, workmate } from "../../game/workTogether";
+import { WORK_CRAFTS, WORK_TUNING, keepsakeSlotId, mateCraft, overseerCraft, workDef, workProgress, workmate } from "../../game/workTogether";
 import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { Seal, Sheet, cx } from "../ui";
@@ -25,13 +25,18 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
   const loves = def?.craft === skill;
   // Beside you at another craft: choosing them here brings them over.
   const elsewhere = active ? undefined : mateCraft(game, c.id);
+  // Overseeing a craft: one place at a time, so they can't also work beside you (dismiss them there first).
+  const oversees = overseerCraft(game, c.id);
+  const blocked = !!oversees && !active;
   return (
     <button
       type="button"
       onClick={onPick}
+      disabled={blocked}
       className={cx(
         "pressable flex w-full items-center gap-2.5 rounded-lg border px-2 py-1.5 text-left",
-        active ? "border-gold/70 bg-gold/10" : "border-[color:var(--hairline)]"
+        active ? "border-gold/70 bg-gold/10" : "border-[color:var(--hairline)]",
+        blocked && "opacity-55"
       )}
       aria-pressed={active}
     >
@@ -39,6 +44,7 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-bold text-ink">{c.name}</span>
         <span className="block truncate text-[11px] text-ink-3">
+          {oversees ? <span className="text-vermilion">Overseer · {SKILL_DEFS[oversees].name} · </span> : null}
           {elsewhere ? <span className="text-vermilion">At {SKILL_DEFS[elsewhere].name} · </span> : null}
           {def ? SKILL_DEFS[def.craft].name : ""}
           {def ? ` · ${bondNote(game, c)}` : ""}
@@ -63,7 +69,10 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
   const sorted = [...recruited].sort((a, b) => {
     const la = workDef(a.id)?.craft === skill ? 1 : 0;
     const lb = workDef(b.id)?.craft === skill ? 1 : 0;
-    return lb - la || b.affection - a.affection;
+    // Overseers (who can't come) last.
+    const oa = overseerCraft(game, a.id) ? 1 : 0;
+    const ob = overseerCraft(game, b.id) ? 1 : 0;
+    return lb - la || oa - ob || b.affection - a.affection;
   });
   const lovers = sorted.filter((c) => workDef(c.id)?.craft === skill);
   const others = sorted.filter((c) => workDef(c.id)?.craft !== skill);

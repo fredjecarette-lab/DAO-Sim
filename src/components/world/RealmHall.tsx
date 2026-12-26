@@ -50,7 +50,7 @@ import { formatDuration } from "../../data/timedActions";
 import { formatNum } from "../../utils/formatNum";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
-import { Button, InkIcon, ItemIcon, Seal, Stagger, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Seal, SmoothCollapse, Stagger, cx, useSceneLayer } from "../ui";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
@@ -150,8 +150,10 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
     return () => window.clearTimeout(t);
   }, [phase]);
 
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // The one scene entrance and exit; the page beneath rests while the hall covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
+  const closeRef = useRef(closeScene);
+  closeRef.current = closeScene;
   const roomRef = useRef(room);
   roomRef.current = room;
   const momentRef = useRef(moment);
@@ -226,7 +228,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const realmName = REALM_TARGETS.find((r) => r.id === realmId)?.name ?? court.courtName;
 
   return createPortal(
-    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={hall.hallName} className="campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]" style={look.style}>
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={hall.hallName} className={cx("campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]", sceneClass)} style={look.style}>
       {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover object-top" />}
       <div aria-hidden className="cs-shade rh-shade absolute inset-0" />
 
@@ -245,7 +247,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             {roomTitle[room]}
           </h1>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+        <button type="button" onClick={closeScene} aria-label="Close" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
           <InkIcon name="close" size={18} />
         </button>
       </header>
@@ -833,7 +835,11 @@ const Portraits: React.FC<{ game: GameState; realmId: string; companionId: strin
   card,
   herPortrait,
 }) => {
-  const list = hallPortraits(game, realmId);
+  // The wide ones (her portraits at play, the Concord) first: after the others they left a hole where a short row met
+  // a full-width tile.
+  const wideKeys = playKeys(companionId);
+  const all = hallPortraits(game, realmId);
+  const list = [...all.filter((x) => wideKeys.includes(x.key)), ...all.filter((x) => !wideKeys.includes(x.key))];
   const found = list.filter((x) => x.open).length;
   return (
     <section className={cx(card, "mx-3 mt-4 px-4 pb-4 pt-5")}>
@@ -846,7 +852,7 @@ const Portraits: React.FC<{ game: GameState; realmId: string; companionId: strin
             const full = portraitArt(companionId, x.key);
             const tile = portraitArt(companionId, x.key, true) ?? full;
             // Her portraits at play (the Concord) are painted wide (4:3): the whole width, nothing cropped.
-            const wide = playKeys(companionId).includes(x.key);
+            const wide = wideKeys.includes(x.key);
             if (x.open && full) {
               return (
                 <ArtReveal key={x.key} full={full} label={x.title} className={cx("rh-portrait rounded-md", wide ? "col-span-3 aspect-[4/3]" : "aspect-[4/5]")}>
@@ -977,6 +983,22 @@ const PlaceNotes: React.FC<{ game: GameState; realmId: string; placeId: string; 
   );
 };
 
+/** A regalia piece's story, folded under its name (five of them open made the room about 2,000 px of prose). */
+const PieceLore: React.FC<{ text: string }> = ({ text }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="pressable mt-0.5 flex min-h-[28px] items-center gap-0.5 text-[12px] font-semibold text-[color:var(--book-ink)]">
+        Its story
+        <InkIcon name="chevronRight" size={13} className={cx("transition-transform duration-200", open && "rotate-90")} />
+      </button>
+      <SmoothCollapse open={open}>
+        <p className="pb-0.5 text-[12px] leading-snug text-ink-2">{text}</p>
+      </SmoothCollapse>
+    </>
+  );
+};
+
 /** Her treasury: the realm's regalia, each piece granted for her favour and ascended twice as the bond deepens. */
 const Treasury: React.FC<{
   game: GameState;
@@ -1030,7 +1052,7 @@ const Treasury: React.FC<{
                       {rank ? ` · ${RANK_WORD[rank]}` : ""}
                     </p>
                     <p className="font-heading text-[15px] leading-snug text-ink">{g?.name ?? piece.name}</p>
-                    <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{personalize(piece.desc)}</p>
+                    <PieceLore text={personalize(piece.desc)} />
                   </div>
                 </div>
                 {next <= 3 && cost && need ? (

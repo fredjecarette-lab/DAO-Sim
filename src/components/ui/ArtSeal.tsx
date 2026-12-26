@@ -25,7 +25,8 @@ export const ArtSeal: React.FC<SealProps & { category: string; id: string }> = (
       className={cx(
         "shrink-0",
         FRAMED.has(category) ? "rounded-md object-cover shadow-[0_0_0_1px_var(--thread)]" : "object-contain",
-        seal.tone === "muted" && "opacity-55 grayscale",
+        // Locked: greyed out; in dark a lighter grey with a faint rim, so it doesn't vanish on the dark page (index.css).
+        seal.tone === "muted" && "art-muted",
         // A painted icon pops in without the seal's tilt (it is a picture, not an ink stamp).
         seal.stamp === "moment" && "anim-art-pop",
         seal.className

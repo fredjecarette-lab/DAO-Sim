@@ -1,10 +1,10 @@
 // Martial Path actions: hunting in the activity slot, fighting style (with its own gear
-// loadout), food settings and guardian duels.
+// loadout) and food settings. Guardians and groves are hunted like any creature (the duels that once took them on are gone).
 
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle, CombatStance } from "../types/martial";
-import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setMoveOnMastered, setHuntCompanion, startGroveHunt, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import { buyGroundWrit, getMartial, setCombatStance, setCombatStyle, setEatAt, setMoveOnMastered, setHuntCompanion, startGroveHunt, startHunt, stopHunt } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { claimGazetteer } from "../game/gazetteers";
 import { sound } from "../utils/sound";
@@ -22,7 +22,6 @@ export interface MartialActions {
   /** Move on when mastered (martialEngine.climbAfterMastery). */
   toggleMoveOnMastered: () => void;
   setProvision: (dishId: string | null) => void;
-  challengeGuardian: (zoneId: string) => void;
   /** The one companion hunting beside you (null: hunt alone). */
   setCompanion: (companionId: string | null) => void;
   /** Open a hunting ground before your realm reaches it, for stones. */
@@ -39,8 +38,7 @@ function companionWorn(state: GameState): Set<string> {
 }
 
 export function useMartialActions(
-  setGame: Dispatch<SetStateAction<GameState>>,
-  startDuel: (duelId: string) => void
+  setGame: Dispatch<SetStateAction<GameState>>
 ): MartialActions {
   return {
     claimGazetteer: (zi) =>
@@ -90,15 +88,5 @@ export function useMartialActions(
     toggleMoveOnMastered: () => setGame((prev) => setMoveOnMastered(prev, getMartial(prev).moveOnMastered !== true)),
     setProvision: (dishId) => setGame((prev) => setProvisionDish(prev, dishId)),
     setCompanion: (companionId) => setGame((prev) => setHuntCompanion(prev, companionId)),
-    challengeGuardian: (zoneId) => {
-      let ok = false;
-      setGame((prev) => {
-        ok = isGuardianUnlocked(prev, zoneIndexOf(zoneId));
-        // A duel takes you out of the hunt.
-        return ok ? stopHunt(prev) : prev;
-      });
-      // startDuel validates again (seclusion, another battle running).
-      window.setTimeout(() => ok && startDuel(`zoneboss_${zoneId}`), 0);
-    },
   };
 }

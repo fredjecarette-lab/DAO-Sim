@@ -6,12 +6,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { CropKey, GameState, PillKey, ResourceKey } from "../../types/game";
 import { CROPS, PILLS } from "../../data/gameData";
-import { FORGE_RECIPES, RARITY_STYLE, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
+import { FORGE_RECIPES, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
 import { getDish } from "../../data/skills/recipes";
 import { getTool, toolSpeedOf } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
-import { itemRarity, tierRarity } from "../../data/itemRarity";
+import { itemRarity } from "../../data/itemRarity";
 import { gearLore } from "../../data/martial/gearLore";
 import { dishHeal } from "../../game/combatMath";
 import { itemSellPrice } from "../../game/skillsEngine";
@@ -19,7 +19,7 @@ import { hasNewLore, type LoreKind } from "../../game/itemTally";
 import { listenItemInfo, type ItemInfoRequest } from "../../utils/itemInfo";
 import { formatNum } from "../../utils/formatNum";
 import { ItemHero, Sheet } from "../ui";
-import { SLOT_LABEL } from "./gear";
+import { SLOT_LABEL, rarityKey } from "./gear";
 import { ItemLoreNotes } from "./ItemLoreNotes";
 import { SourceList, ITEM_GO_EVENT } from "../shell/SourceList";
 import { whereToFind, type SourceKind } from "../../data/itemSources";
@@ -47,8 +47,9 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
       if (!r) return null;
       return {
         name: r.name,
-        kindLabel: `T${r.tier} ${SLOT_LABEL[r.slot]}`,
-        rarity: tierRarity(r.tier),
+        // A blueprint has no grade: each piece rolls its own (the Bag names a piece's).
+        kindLabel: `${SLOT_LABEL[r.slot]} · Tier ${r.tier}`,
+        rarity: null,
         desc: gearLore(r.id) ?? r.desc,
         italic: Boolean(gearLore(r.id)),
         effect: `+${formatNum(r.baseStats.power)} Power`,
@@ -208,7 +209,7 @@ export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: Lore
         v ? (
           <>
             {v.rarity && (
-              <span className="font-semibold" style={{ color: RARITY_STYLE[v.rarity].text }}>
+              <span className="rarity-text font-semibold" data-rarity={rarityKey(v.rarity)}>
                 {v.rarity} ·{" "}
               </span>
             )}
@@ -226,7 +227,7 @@ export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: Lore
             kind={req.kind}
             itemKey={req.key}
             artKey={req.artKey}
-            rarity={req.kind === "gear" ? v.rarity : undefined}
+            rarity={req.kind === "gear" ? null : undefined}
             alt={v.name}
           />
           {req.find && <SourceList sources={sources} onGo={() => setOpen(false)} />}

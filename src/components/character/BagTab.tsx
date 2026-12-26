@@ -7,7 +7,7 @@ import { dishHeal } from "../../game/combatMath";
 import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
 import { LanternPanel } from "../skills/Lanterns";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES } from "../../data/craftingData";
 import type {
@@ -20,16 +20,17 @@ import type {
   JumpTarget,
   PillKey,
   ResourceDef,
+  ResourceKey,
   ScrollDef,
   ScrollKey,
 } from "../../types/game";
-import { Button, ChoicePicker, EmptyState, FilterChips, ItemHero, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
+import { Button, ChoicePicker, EmptyState, FilterChips, ItemHero, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, cx } from "../ui";
 import { Portrait } from "../companions/shared";
-import { SLOT_LABEL, gearStatLine, wornByMap } from "./gear";
+import { SLOT_LABEL, affixLine, gearStatLine, rarityKey, wornByMap } from "./gear";
 import { itemRarity } from "../../data/itemRarity";
-import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
-import { GATHERING_NODES } from "../../data/craftingData";
-import { RARE_FIND } from "../../data/skills/nodes";
+import { RESOURCES, getEffectiveGearStats } from "../../data/craftingData";
+import { SourceList } from "../shell/SourceList";
+import { pieceSources, whereToFind, type ItemSource, type SourceKind } from "../../data/itemSources";
 import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
 import { DISHES, DishDef } from "../../data/skills/recipes";
 import { TOOLS, ToolDef, isOwnMake, toolSpeedOf } from "../../data/skills/tools";
@@ -37,15 +38,15 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { itemSellPrice } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import type { GearCareActions } from "../../hooks/useSectActions";
-import { canSmelt, fuseGroups, fuseMatches, spareGear } from "../../game/gearSmelt";
+import { canSmelt, duplicateGear, forgeLevelOf, fuseGroups, fuseMatches, spareGear, totalYield } from "../../game/gearSmelt";
 import { focusRefine } from "../forge/refineFocus";
 
-type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
+type BagFilter = "all" | "gear" | "tools" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
 
-// The satchel opens on one kind, the one you looked at last (owner, Dec 2026: “All”, 200-odd kinds, was a long
+// The bag opens on one kind, the one you looked at last (owner, Dec 2026: “All”, 200-odd kinds, was a long
 // scroll). Kept on this device only.
 const BAG_FILTER_KEY = "fated-dao:bag-filter";
-const BAG_FILTERS: BagFilter[] = ["gear", "pills", "herbs", "materials", "scrolls", "dishes", "all"];
+const BAG_FILTERS: BagFilter[] = ["gear", "tools", "pills", "herbs", "materials", "scrolls", "dishes", "all"];
 const readBagFilter = (): BagFilter => {
   try {
     const v = localStorage.getItem(BAG_FILTER_KEY) as BagFilter | null;
@@ -56,7 +57,8 @@ const readBagFilter = (): BagFilter => {
 };
 
 type BagItem =
-  | { kind: "gear"; key: string; name: string; count: 1; gear: GearInstance }
+  /** Gear: one tile per piece, or per stack of alike free pieces (same blueprint, grade and temper; `uids` best first). */
+  | { kind: "gear"; key: string; name: string; count: number; gear: GearInstance; uids: string[] }
   | { kind: "pill"; key: PillKey; name: string; count: number; desc: string }
   | { kind: "herb"; key: CropKey; name: string; count: number; desc: string }
   | { kind: "seed"; key: CropKey; name: string; count: number; desc: string }
@@ -73,7 +75,7 @@ const FILTER_OF: Record<BagItem["kind"], Exclude<BagFilter, "all">> = {
   material: "materials",
   scroll: "scrolls",
   dish: "dishes",
-  tool: "gear",
+  tool: "tools",
 };
 
 /** Pills the hero can swallow directly from the bag. */
@@ -86,16 +88,16 @@ const SELF_USE_PILLS: PillKey[] = [
   ...PILLS.filter((p) => p.effect).map((p) => p.key),
 ];
 
-/** Where a material can be gathered (gathering locations that drop it). */
-export function gatherSourcesOf(key: string) {
-  return GATHERING_NODES.filter(
-    (n) =>
-      n.primaryDrop.key === key ||
-      n.bonusDrop?.key === key ||
-      n.extraDrops?.some((d) => d.key === key) ||
-      RARE_FIND[n.skill].key === key
-  );
-}
+const RANK: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"];
+const SLOT_ORDER: EquipSlot[] = ["weapon", "offhand", "head", "treasure", "armor", "cape", "hands", "belt", "legs", "feet", "ring"];
+type GearSort = "best" | "new" | "grade" | "slot";
+const SORT_LABEL: Record<GearSort, string> = { best: "Strongest", new: "Newest", grade: "Grade", slot: "Slot" };
+/** Grades "Smelt duplicates" can reach (finer pieces are worth a look first). */
+const SMELT_CAPS: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven"];
+/** Tiles drawn at first; more as you scroll (a full bag is hundreds). */
+const CHUNK = 60;
+/** Only the first rows fade in; a long grid appears at once. */
+const STAGGERED = 10;
 
 interface BagTabProps {
   game: GameState;
@@ -112,18 +114,52 @@ interface BagTabProps {
   onLoreSeen?: (kind: LoreKind, id: string) => void;
 }
 
-function buildItems(game: GameState): BagItem[] {
-  const worn = wornByMap(game);
-  const gear = [...game.inventoryGear].sort(
-    (a, b) => Number(worn.has(b.uid)) - Number(worn.has(a.uid)) || b.tier - a.tier
-  );
-  const items: BagItem[] = gear.map((g) => ({
-    kind: "gear",
-    key: g.uid,
-    name: g.temperLevel > 0 ? `${g.name} +${g.temperLevel}` : g.name,
-    count: 1,
-    gear: g,
-  }));
+const powerOf = (g: GearInstance) => getEffectiveGearStats(g).power;
+const isSpecialPiece = (g: GearInstance) => Boolean(g.legendary || g.masterLore || g.rarity === "Legendary");
+
+/** Alike free pieces share a tile: same blueprint, grade and temper, none worn, kept or one of a kind. */
+function stackGear(gear: GearInstance[], worn: Map<string, unknown>): BagItem[] {
+  const stacks = new Map<string, GearInstance[]>();
+  const out: (BagItem & { kind: "gear" })[] = [];
+  for (const g of gear) {
+    if (worn.has(g.uid) || g.locked || isSpecialPiece(g)) {
+      out.push({ kind: "gear", key: g.uid, name: g.temperLevel > 0 ? `${g.name} +${g.temperLevel}` : g.name, count: 1, gear: g, uids: [g.uid] });
+      continue;
+    }
+    const k = `${g.recipeId}|${g.rarity}|${g.temperLevel}`;
+    const list = stacks.get(k);
+    if (list) list.push(g);
+    else stacks.set(k, [g]);
+  }
+  stacks.forEach((list, k) => {
+    const sorted = list.length > 1 ? [...list].sort((a, b) => powerOf(b) - powerOf(a)) : list;
+    const g = sorted[0];
+    out.push({
+      kind: "gear",
+      key: list.length > 1 ? `stack:${k}` : g.uid,
+      name: g.temperLevel > 0 ? `${g.name} +${g.temperLevel}` : g.name,
+      count: list.length,
+      gear: g,
+      uids: sorted.map((x) => x.uid),
+    });
+  });
+  return out;
+}
+
+function sortGear(items: (BagItem & { kind: "gear" })[], worn: Map<string, unknown>, by: GearSort) {
+  const rank = (g: GearInstance) => RANK.indexOf(g.rarity);
+  return [...items].sort((a, b) => {
+    const wa = Number(worn.has(a.gear.uid));
+    const wb = Number(worn.has(b.gear.uid));
+    if (by === "best") return wb - wa || powerOf(b.gear) - powerOf(a.gear);
+    if (by === "new") return b.gear.createdAt - a.gear.createdAt;
+    if (by === "grade") return rank(b.gear) - rank(a.gear) || powerOf(b.gear) - powerOf(a.gear);
+    return SLOT_ORDER.indexOf(a.gear.slot) - SLOT_ORDER.indexOf(b.gear.slot) || powerOf(b.gear) - powerOf(a.gear);
+  });
+}
+
+function buildItems(game: GameState, worn: Map<string, unknown>): BagItem[] {
+  const items: BagItem[] = stackGear(game.inventoryGear, worn);
   PILLS.forEach((p) => {
     const n = game.pills[p.key] ?? 0;
     if (n > 0)
@@ -187,17 +223,78 @@ const loreOf = (it: BagItem): { kind: LoreKind; id: string } | null =>
     : it.kind === "pill" || it.kind === "scroll" || it.kind === "dish"
     ? { kind: it.kind, id: it.key }
     : null;
+/** Where it comes from (data/itemSources.ts), the same rows as the item sheet. */
+const sourcesOf = (it: BagItem): ItemSource[] =>
+  it.kind === "gear" ? pieceSources(it.gear) : whereToFind((it.kind === "herb" ? "crop" : it.kind === "material" ? "resource" : it.kind) as SourceKind, it.key);
+const selKeyOf = (it: BagItem) => (it.kind === "gear" ? `gear:${it.uids[0]}` : `${it.kind}:${it.key}`);
 
-const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: JumpTarget; sub: string; cta: string }> = {
-  Ore: { text: "the Spirit Vein mines", tab: "sect", sub: "gather", cta: "Go to the mines" },
-  Timber: { text: "logging at the Spirit Vein", tab: "sect", sub: "gather", cta: "Go gathering" },
-  Monster: { text: "beasts in the Secret Groves", tab: "expeditions", sub: "groves", cta: "Hunt in the Groves" },
-  Arcane: { text: "gathering · groves · campaigns", tab: "sect", sub: "gather", cta: "Go gathering" },
-  Herb: { text: "Herb Foraging", tab: SKILL_PLACE.foraging.tab, sub: SKILL_PLACE.foraging.sub, cta: "Go foraging" },
-  Fish: { text: "Spirit Fishing", tab: SKILL_PLACE.fishing.tab, sub: SKILL_PLACE.fishing.sub, cta: "Go fishing" },
-  Meat: { text: "Beast Trapping", tab: SKILL_PLACE.hunting.tab, sub: SKILL_PLACE.hunting.sub, cta: "Go trapping" },
-  Treasure: { text: "gathering, rarely", tab: "character", sub: "life", cta: "Open Life Skills" },
-};
+/** One tile of the grid, as drawn (plain values, so the grid redraws only when one of them changes). */
+interface Tile {
+  id: string;
+  it: BagItem;
+  worn: boolean;
+  kept: boolean;
+  newLore: boolean;
+}
+
+/** The grid: drawn in chunks as you scroll, its first rows fading in. Memoised on what it shows (`sig`), so the
+ *  game's tick doesn't redraw hundreds of tiles. */
+const BagGrid = React.memo(
+  function BagGrid({ tiles, onOpen }: { tiles: Tile[]; sig: string; onOpen: (it: BagItem) => void }) {
+    const [limit, setLimit] = useState(CHUNK);
+    const more = useRef<HTMLDivElement>(null);
+    const hasMore = tiles.length > limit;
+    useEffect(() => {
+      const el = more.current;
+      if (!el || !hasMore || typeof IntersectionObserver === "undefined") return;
+      const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setLimit((n) => n + CHUNK), { rootMargin: "600px 0px" });
+      io.observe(el);
+      return () => io.disconnect();
+    }, [hasMore, limit]);
+    return (
+      <>
+        <ul className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
+          {tiles.slice(0, limit).map(({ id, it, worn, kept, newLore }, i) => (
+            <li key={id} className={cx("min-w-0", i < STAGGERED && "anim-stagger")} style={i < STAGGERED ? ({ "--i": i } as React.CSSProperties) : undefined}>
+              <button
+                type="button"
+                onClick={() => onOpen(it)}
+                data-bag-item={it.kind}
+                aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${worn ? ", equipped" : ""}${kept ? ", kept" : ""}${newLore ? ", new lore" : ""}`}
+                className="pressable relative block w-full text-center"
+              >
+                {newLore && <span aria-hidden="true" className="lore-new-dot absolute -right-0.5 -top-0.5 z-[1] h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper" />}
+                <ItemIcon
+                  kind={iconKind(it)}
+                  itemKey={iconKey(it)}
+                  artKey={it.kind === "gear" ? gearArtKey(it.gear) : undefined}
+                  rarity={it.kind === "gear" ? it.gear.rarity : undefined}
+                  count={it.count}
+                  marker={
+                    worn || kept ? (
+                      <span className="flex flex-col gap-0.5">
+                        {worn && <Seal glyph="裝" size={16} />}
+                        {kept && <Seal glyph="鎖" tone="ink" size={16} />}
+                      </span>
+                    ) : undefined
+                  }
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {hasMore && (
+          <div ref={more} className="mt-3">
+            <Button variant="quiet" size="sm" block onClick={() => setLimit((n) => n + CHUNK)}>
+              Show more · {formatNum(tiles.length - limit)}
+            </Button>
+          </div>
+        )}
+      </>
+    );
+  },
+  (a, b) => a.sig === b.sig
+);
 
 /** Character › Bag: one grid of everything owned, with a detail sheet per item. */
 export const BagTab: React.FC<BagTabProps> = ({
@@ -220,19 +317,77 @@ export const BagTab: React.FC<BagTabProps> = ({
       /* private window: just not remembered */
     }
   };
+  const [slotPick, setSlotPick] = useState<EquipSlot | "all">("all");
+  const [gradePick, setGradePick] = useState<GearRarity | "all">("all");
+  const [sortBy, setSortBy] = useState<GearSort>("best");
   const [selKey, setSelKey] = useState<string | null>(null);
   const [companionPick, setCompanionPick] = useState("");
+  const [smeltOpen, setSmeltOpen] = useState(false);
+  const [smeltCap, setSmeltCap] = useState<GearRarity>("Common");
 
-  const items = useMemo(() => buildItems(game), [game]);
-  const worn = useMemo(() => wornByMap(game), [game]);
-  const count = (f: Exclude<BagFilter, "all">) => items.filter((i) => FILTER_OF[i.kind] === f).length;
+  // Built from the parts of the state the bag shows, not on every tick.
+  const worn = useMemo(() => wornByMap(game), [game.protagonistGear, game.companionGear, game.companions]); // eslint-disable-line react-hooks/exhaustive-deps
+  const items = useMemo(
+    () => buildItems(game, worn),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [worn, game.inventoryGear, game.pills, game.herbs, game.seeds, game.resources, game.lifeSkills?.dishes, game.lifeSkills?.toolsOwned, game.scrolls]
+  );
+  const countOf = useMemo(() => {
+    const n: Partial<Record<BagFilter, number>> = { all: items.length };
+    for (const i of items) n[FILTER_OF[i.kind]] = (n[FILTER_OF[i.kind]] ?? 0) + 1;
+    return n;
+  }, [items]);
+  const count = (f: BagFilter) => countOf[f] ?? 0;
   // A kind you hold none of (yet) opens on the first one you do.
   const filter: BagFilter =
     pickedFilter === "all" || count(pickedFilter) > 0
       ? pickedFilter
       : BAG_FILTERS.find((f) => f !== "all" && count(f) > 0) ?? "all";
-  const shown = filter === "all" ? items : items.filter((i) => FILTER_OF[i.kind] === filter);
-  const selected = items.find((i) => `${i.kind}:${i.key}` === selKey) ?? null;
+
+  const shown = useMemo(() => {
+    if (filter !== "gear") return filter === "all" ? items : items.filter((i) => FILTER_OF[i.kind] === filter);
+    const gear = items.filter(
+      (i): i is BagItem & { kind: "gear" } =>
+        i.kind === "gear" && (slotPick === "all" || i.gear.slot === slotPick) && (gradePick === "all" || i.gear.rarity === gradePick)
+    );
+    return sortGear(gear, worn, sortBy);
+  }, [items, filter, slotPick, gradePick, sortBy, worn]);
+
+  // The tiles as drawn: one "new lore" dot per blueprint or item (its first tile), not on every copy.
+  const tiles = useMemo<Tile[]>(() => {
+    const dotted = new Set<string>();
+    return shown.map((it) => {
+      const lore = loreOf(it);
+      const lk = lore ? `${lore.kind}:${lore.id}` : "";
+      const newLore = Boolean(lore && !dotted.has(lk) && hasNewLore(game, lore.kind, lore.id));
+      if (newLore) dotted.add(lk);
+      return {
+        id: `${it.kind}:${it.key}`,
+        it,
+        worn: it.kind === "gear" && worn.has(it.gear.uid),
+        kept: it.kind === "gear" && Boolean(it.gear.locked),
+        newLore,
+      };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, worn, game.itemLoreSeen, game.itemTally]);
+  const sig = useMemo(
+    () =>
+      `${filter}|${tiles
+        .map((t) => `${t.id}:${t.it.count}:${+t.worn}${+t.kept}${+t.newLore}${t.it.kind === "gear" ? `:${t.it.gear.rarity}:${t.it.gear.temperLevel}:${gearArtKey(t.it.gear)}` : ""}`)
+        .join(",")}`,
+    [filter, tiles]
+  );
+
+  // The open item: gear by the piece (so a copy picked from a stack, or one just put on, stays open), the rest by key.
+  const selUid = selKey?.startsWith("gear:") ? selKey.slice(5) : null;
+  const selected = selUid
+    ? (() => {
+        const stack = items.find((i) => i.kind === "gear" && i.uids.includes(selUid)) as (BagItem & { kind: "gear" }) | undefined;
+        const piece = game.inventoryGear.find((g) => g.uid === selUid);
+        return stack && piece ? { ...stack, gear: piece } : null;
+      })()
+    : items.find((i) => `${i.kind}:${i.key}` === selKey) ?? null;
   // Keep showing the last item while the sheet animates closed.
   const lastSelected = useRef<BagItem | null>(null);
   if (selected) lastSelected.current = selected;
@@ -241,17 +396,31 @@ export const BagTab: React.FC<BagTabProps> = ({
 
   // The notes read before this opening, so the ones just opened can be marked as new in the sheet.
   const [loreReadAt, setLoreReadAt] = useState(0);
+  const live = useRef({ game, onLoreSeen, companions });
+  live.current = { game, onLoreSeen, companions };
   const open = (i: BagItem) => {
-    setSelKey(`${i.kind}:${i.key}`);
+    const { game: g, onLoreSeen: seen, companions: cs } = live.current;
+    setSelKey(selKeyOf(i));
     const lore = loreOf(i);
-    setLoreReadAt(lore ? game.itemLoreSeen?.[`${lore.kind}:${lore.id}`] ?? 0 : 0);
-    if (lore && hasNewLore(game, lore.kind, lore.id)) onLoreSeen?.(lore.kind, lore.id);
-    setCompanionPick(companions[0]?.id ?? "");
+    setLoreReadAt(lore ? g.itemLoreSeen?.[`${lore.kind}:${lore.id}`] ?? 0 : 0);
+    if (lore && hasNewLore(g, lore.kind, lore.id)) seen?.(lore.kind, lore.id);
+    setCompanionPick(cs[0]?.id ?? "");
   };
+  // One function for the life of the tab, so the memoised grid never redraws for it.
+  const openRef = useRef(open);
+  openRef.current = open;
+  const onOpenTile = useRef((i: BagItem) => openRef.current(i)).current;
   const close = () => setSelKey(null);
-  const groups = useMemo(() => fuseGroups(game), [game]);
+  const groups = useMemo(() => fuseGroups(game), [game.inventoryGear, worn]); // eslint-disable-line react-hooks/exhaustive-deps
   const fuseMakes = groups.reduce((n, g) => n + Math.floor(g.count / 3), 0);
-  const anySpare = useMemo(() => spareGear(game, "Earth").length > 0, [game]);
+  const anySpare = useMemo(() => spareGear(game, "Earth").length > 0, [game.inventoryGear, worn]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Copies no better than one that stays, by the grade they may reach (game/gearSmelt.ts duplicateGear).
+  const dupes = useMemo(
+    () => Object.fromEntries(SMELT_CAPS.map((r) => [r, duplicateGear(game, r)])) as Record<GearRarity, GearInstance[]>,
+    [game.inventoryGear, worn] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const smeltList = dupes[smeltCap] ?? [];
+  const anyDupes = SMELT_CAPS.some((r) => dupes[r].length > 0);
   // Everything done to a piece after it is made happens at the Forge's Refinery.
   const toRefinery = (uid?: string) => {
     if (uid) focusRefine(uid);
@@ -261,6 +430,12 @@ export const BagTab: React.FC<BagTabProps> = ({
     close();
     onJump(tab, sub);
   };
+
+  const sources = (it: BagItem) => (
+    <div className="mt-4">
+      <SourceList sources={sourcesOf(it)} onGo={close} />
+    </div>
+  );
 
   const renderDetail = (it: BagItem) => {
     switch (it.kind) {
@@ -277,7 +452,9 @@ export const BagTab: React.FC<BagTabProps> = ({
           g.temperLevel < 10 ? `Temper +${g.temperLevel}/10` : "Tempered +10",
           canSmelt(game, g) ? "Smelt" : "",
         ].filter(Boolean).join(" · ");
-        const lore = gearLore(g.recipeId);
+        // A masterwork tells its own story in place of its blueprint's.
+        const lore = g.masterLore ? null : gearLore(g.recipeId);
+        const copies = it.uids.length > 1 ? it.uids.map((u) => game.inventoryGear.find((x) => x.uid === u)).filter(Boolean) as GearInstance[] : [];
         return (
           <>
             {lore && <p className="mb-2 text-[13px] italic leading-relaxed text-ink-2">{lore}</p>}
@@ -292,6 +469,32 @@ export const BagTab: React.FC<BagTabProps> = ({
               {holder ? `Worn by ${holder.holder}` : "Not worn"}
               {g.locked ? " · Kept" : ""} · Tempered +{g.temperLevel}/10
             </p>
+            {/* A stack: each copy by its rolled bonus, strongest first; the one picked is the one acted on. */}
+            {copies.length > 1 && (
+              <div className="mt-3">
+                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Copies · {copies.length}</p>
+                <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Copy">
+                  {copies.map((c) => {
+                    const on = c.uid === g.uid;
+                    return (
+                      <button
+                        key={c.uid}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => setSelKey(`gear:${c.uid}`)}
+                        className={cx(
+                          "pressable min-h-[32px] rounded-full border px-2.5 text-[11.5px] font-semibold tabular-nums",
+                          on ? "border-gold/70 bg-gold/15 text-ink" : "border-ink-2/20 bg-paper-4 text-ink-2"
+                        )}
+                      >
+                        {affixLine(c) || `${formatNum(powerOf(c))} Power`}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <div className="mt-3 grid grid-cols-2 gap-2">
               {mine ? (
                 <Button variant="ghost" size="sm" onClick={() => onEquip(wornAt ?? g.slot, null)}>
@@ -344,7 +547,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 </Button>
               </div>
             )}
-            <p className="mt-2 text-[11.5px] text-ink-3">From the Artifact Forge · Secret Grove spoils</p>
+            {sources(it)}
           </>
         );
       }
@@ -366,7 +569,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 Brew more ›
               </Button>
             </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">From the Alchemy Hall · quests · campaigns</p>
+            {sources(it)}
           </>
         );
       case "herb":
@@ -376,7 +579,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "alchemy")}>
               Brew ›
             </Button>
-            <p className="mt-2 text-[11.5px] text-ink-3">From the Spirit Garden</p>
+            {sources(it)}
           </>
         );
       case "seed":
@@ -386,17 +589,11 @@ export const BagTab: React.FC<BagTabProps> = ({
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "farm")}>
               Plant ›
             </Button>
-            <p className="mt-2 text-[11.5px] text-ink-3">From the seed shop · story rewards</p>
+            {sources(it)}
           </>
         );
       case "material": {
-        const src =
-          it.res.key === "refining_essence"
-            ? { text: "smelted gear", tab: "character" as JumpTarget, sub: "bag", cta: "" }
-            : MATERIAL_SOURCE[it.res.category];
-        const nodes = gatherSourcesOf(it.key);
         const uses = NEW_RESOURCE_DEFS[it.key as keyof typeof NEW_RESOURCE_DEFS]?.uses ?? "Forging, scribing and Sect upgrades";
-        const skill = nodes[0]?.skill;
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.res.desc}</p>
@@ -406,25 +603,10 @@ export const BagTab: React.FC<BagTabProps> = ({
             <p className="mt-1 text-[12px] text-ink-3">
               Shrine offering · sells for {itemSellPrice("resource", it.key)} stones each in cities
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
-                Offer it ›
-              </Button>
-              {skill ? (
-                <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub)}>
-                  Gather more ›
-                </Button>
-              ) : src.cta ? (
-                <Button variant="quiet" size="sm" onClick={() => go(src.tab, src.sub)}>
-                  {src.cta} ›
-                </Button>
-              ) : (
-                <span />
-              )}
-            </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">
-              From {nodes.length ? nodes.map((n) => `${n.name} (${SKILL_DEFS[n.skill].name})`).join(", ") : src.text}
-            </p>
+            <Button variant="quiet" size="sm" block className="mt-3" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
+              Offer it ›
+            </Button>
+            {sources(it)}
           </>
         );
       }
@@ -439,21 +621,20 @@ export const BagTab: React.FC<BagTabProps> = ({
               {d.effect?.buff ? ` · ${d.effect.buff.minutes}-min buff` : ""}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              {d.effect ? (
+              {d.effect && (
                 <Button variant="jade" size="sm" onClick={() => lifeActions?.eatDish(d.id)}>
                   Eat · {formatNum(it.count)} left
                 </Button>
-              ) : (
-                <span />
               )}
               <Toggle
                 on={isProvision}
                 onChange={(on) => lifeActions?.setProvision(on ? d.id : null)}
                 label="Hunting food"
-                className="rounded-md border border-ink/12 px-3"
+                className={cx("rounded-md border border-ink/12 px-3", !d.effect && "col-span-2")}
               />
             </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">From the Spirit Kitchen · sells for {d.sellPrice} stones</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">Sells for {d.sellPrice} stones</p>
+            {sources(it)}
           </>
         );
       }
@@ -476,6 +657,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 {SKILL_DEFS[t.skill].name} ›
               </Button>
             </div>
+            {sources(it)}
           </>
         );
       }
@@ -508,7 +690,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 Use · {formatNum(it.count)} left
               </Button>
             )}
-            <p className="mt-2 text-[11.5px] text-ink-3">From the Talisman Pavilion · story rewards</p>
+            {sources(it)}
           </>
         );
       }
@@ -517,7 +699,7 @@ export const BagTab: React.FC<BagTabProps> = ({
 
   const kindLabel = (it: BagItem) =>
     it.kind === "gear"
-      ? `${it.gear.rarity} ${SLOT_LABEL[it.gear.slot]} · Tier ${it.gear.tier}`
+      ? `${SLOT_LABEL[it.gear.slot]} · Tier ${it.gear.tier}`
       : it.kind === "pill"
       ? "Pill"
       : it.kind === "herb"
@@ -530,75 +712,80 @@ export const BagTab: React.FC<BagTabProps> = ({
       ? "Spirit dish"
       : it.kind === "tool"
       ? "Gathering tool"
-      : "Scroll";
+      : it.def.kind === "combat"
+      ? "Combat talisman"
+      : "Talisman";
+  /** The grade named in its own colour: gear its rolled grade, the rest their kind's. */
+  const sheetRarity = (it: BagItem): GearRarity | null => (it.kind === "gear" ? it.gear.rarity : itemRarity(iconKind(it), iconKey(it)));
+
+  const smeltYield = useMemo(() => totalYield(smeltList, forgeLevelOf(game)), [smeltList, game.buildings]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="space-y-4">
     {lifeActions && <LanternPanel game={game} onLight={lifeActions.lightLantern} />}
     <Panel animate>
-      <ScrollHeader title="Satchel" meta={`${items.length} kinds`} />
+      <ScrollHeader title="Bag" />
       <FilterChips<BagFilter>
-        label="Filter the satchel"
+        label="Filter the bag"
         value={filter}
         onChange={setFilter}
         options={[
-          { id: "all", label: "All", count: items.length },
+          { id: "all", label: "All", count: count("all") },
           { id: "gear", label: "Gear", count: count("gear") },
+          { id: "tools", label: "Tools", count: count("tools") },
           { id: "pills", label: "Pills", count: count("pills") },
           { id: "herbs", label: "Herbs", count: count("herbs") },
           { id: "materials", label: "Materials", count: count("materials") },
-          { id: "scrolls", label: "Scrolls", count: count("scrolls") },
+          { id: "scrolls", label: "Talismans", count: count("scrolls") },
           { id: "dishes", label: "Dishes", count: count("dishes") },
         ]}
       />
-      {filter === "gear" && (fuseMakes > 0 || anySpare) && (
-        <Button variant={fuseMakes > 0 ? "gold" : "ghost"} size="sm" block fx={fuseMakes > 0 ? "shimmer" : undefined} className="mb-3" onClick={() => toRefinery()}>
-          {fuseMakes > 0 ? `Refinery · ${fuseMakes} to fuse ›` : "Refinery · smelt spares ›"}
-        </Button>
+      {filter === "gear" && (
+        <>
+          <div className="mb-3 grid grid-cols-3 gap-2">
+            <ChoicePicker
+              label="Slot"
+              value={slotPick}
+              onChange={(v) => setSlotPick(v as EquipSlot | "all")}
+              options={[{ value: "all", label: "All slots" }, ...SLOT_ORDER.map((s) => ({ value: s, label: SLOT_LABEL[s] }))]}
+            />
+            <ChoicePicker
+              label="Grade"
+              value={gradePick}
+              onChange={(v) => setGradePick(v as GearRarity | "all")}
+              options={[{ value: "all", label: "All grades" }, ...RANK.map((r) => ({ value: r, label: r }))]}
+            />
+            <ChoicePicker
+              label="Sort"
+              value={sortBy}
+              onChange={(v) => setSortBy(v as GearSort)}
+              options={(Object.keys(SORT_LABEL) as GearSort[]).map((k) => ({ value: k, label: SORT_LABEL[k] }))}
+            />
+          </div>
+          {(fuseMakes > 0 || anySpare || anyDupes) && (
+            <div className={cx("mb-3 grid gap-2", (fuseMakes > 0 || anySpare) && anyDupes && "grid-cols-2")}>
+              {anyDupes && (
+                <Button variant="ghost" size="sm" onClick={() => setSmeltOpen(true)}>
+                  Smelt duplicates
+                </Button>
+              )}
+              {(fuseMakes > 0 || anySpare) && (
+                <Button variant={fuseMakes > 0 ? "gold" : "ghost"} size="sm" fx={fuseMakes > 0 ? "shimmer" : undefined} onClick={() => toRefinery()}>
+                  {fuseMakes > 0 ? `Refinery · ${fuseMakes} to fuse ›` : "Refinery ›"}
+                </Button>
+              )}
+            </div>
+          )}
+        </>
       )}
-      {shown.length === 0 ? (
+      {tiles.length === 0 ? (
         <EmptyState
           glyph="囊"
-          title="Nothing here yet"
-          body="Gather, brew and forge in your Sect"
+          title={filter === "gear" && (slotPick !== "all" || gradePick !== "all") ? "No piece like that" : "Nothing here yet"}
+          body={filter === "gear" && (slotPick !== "all" || gradePick !== "all") ? undefined : "Gather, brew and forge in your Sect"}
         />
       ) : (
-        <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
-          {shown.map((it) => {
-            const isWorn = it.kind === "gear" && worn.has(it.gear.uid);
-            const isKept = it.kind === "gear" && Boolean(it.gear.locked);
-            const lore = loreOf(it);
-            const newLore = Boolean(lore && hasNewLore(game, lore.kind, lore.id));
-            return (
-              <li key={`${it.kind}:${it.key}`} className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => open(it)}
-                  data-bag-item={it.kind}
-                  aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${isWorn ? ", equipped" : ""}${isKept ? ", kept" : ""}${newLore ? ", new lore" : ""}`}
-                  className="pressable relative block w-full text-center"
-                >
-                  {newLore && <span aria-hidden="true" className="lore-new-dot absolute -right-0.5 -top-0.5 z-[1] h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper" />}
-                  <ItemIcon
-                    kind={iconKind(it)}
-                    itemKey={iconKey(it)}
-                    artKey={it.kind === "gear" ? gearArtKey(it.gear) : undefined}
-                    rarity={it.kind === "gear" ? it.gear.rarity : undefined}
-                    count={it.count}
-                    marker={
-                      isWorn || isKept ? (
-                        <span className="flex flex-col gap-0.5">
-                          {isWorn && <Seal glyph="裝" size={16} />}
-                          {isKept && <Seal glyph="鎖" tone="ink" size={16} />}
-                        </span>
-                      ) : undefined
-                    }
-                  />
-                </button>
-              </li>
-            );
-          })}
-        </Stagger>
+        <BagGrid key={`${filter}|${slotPick}|${gradePick}|${sortBy}`} tiles={tiles} sig={sig} onOpen={onOpenTile} />
       )}
     </Panel>
 
@@ -609,13 +796,13 @@ export const BagTab: React.FC<BagTabProps> = ({
         subtitle={
           sheetItem ? (
             <>
-              {/* The rarity named in its own colour, for everything but gear (gear says it in its label). */}
-              {sheetItem.kind !== "gear" && itemRarity(iconKind(sheetItem), iconKey(sheetItem)) && (
-                <span className="font-semibold" style={{ color: RARITY_STYLE[itemRarity(iconKind(sheetItem), iconKey(sheetItem))!].text }}>
-                  {itemRarity(iconKind(sheetItem), iconKey(sheetItem))} ·{" "}
+              {sheetRarity(sheetItem) && (
+                <span className="rarity-text font-semibold" data-rarity={rarityKey(sheetRarity(sheetItem)!)}>
+                  {sheetRarity(sheetItem)} ·{" "}
                 </span>
               )}
               {kindLabel(sheetItem)}
+              {sheetItem.kind === "gear" && sheetItem.uids.length > 1 && <span className="tabular-nums"> · ×{sheetItem.uids.length}</span>}
             </>
           ) : undefined
         }
@@ -633,8 +820,56 @@ export const BagTab: React.FC<BagTabProps> = ({
         {sheetItem && renderDetail(sheetItem)}
         {sheetItem && loreOf(sheetItem) && <ItemLoreNotes game={game} lore={loreOf(sheetItem)!} readAt={loreReadAt} />}
       </Sheet>
+
+      {/* Smelt duplicates: a confirmation, the grades it may reach, and what it gives back. */}
+      <Sheet open={smeltOpen} onClose={() => setSmeltOpen(false)} title="Smelt duplicates" subtitle="Worn, kept and the best of each piece stay">
+        <FilterChips<GearRarity>
+          label="Up to grade"
+          value={smeltCap}
+          onChange={setSmeltCap}
+          options={SMELT_CAPS.map((r) => ({ id: r, label: `≤ ${r}`, count: dupes[r].length }))}
+        />
+        {smeltList.length === 0 ? (
+          <p className="py-2 text-[12.5px] text-ink-3">No duplicates up to {smeltCap}</p>
+        ) : (
+          <>
+            <ul className="mt-1 grid grid-cols-6 gap-1.5" aria-label="To smelt">
+              {smeltList.slice(0, 18).map((g) => (
+                <li key={g.uid}>
+                  <ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} />
+                </li>
+              ))}
+            </ul>
+            {smeltList.length > 18 && <p className="mt-1 text-[11.5px] tabular-nums text-ink-3">and {smeltList.length - 18} more</p>}
+            <p className="mt-3 text-[12.5px] font-semibold tabular-nums text-jade">
+              {[
+                `+${formatNum(smeltYield.essence)} Refining Essence`,
+                ...(Object.entries(smeltYield.materials) as [ResourceKey, number][]).map(([k, n]) => `+${formatNum(n)} ${RESOURCES[k]?.name ?? k}`),
+                smeltYield.stones ? `+${formatNum(smeltYield.stones)} Spirit Stones` : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {fuseMakes > 0 && <p className="mt-1 text-[12px] text-ink-3">{fuseMakes} fuse{fuseMakes === 1 ? "" : "s"} ready at the Refinery: fuse first to keep their grade</p>}
+          </>
+        )}
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Button variant="ghost" size="sm" onClick={() => setSmeltOpen(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            disabled={smeltList.length === 0}
+            onClick={() => {
+              gearCare.smelt(smeltList.map((g) => g.uid));
+              setSmeltOpen(false);
+            }}
+          >
+            Smelt {formatNum(smeltList.length)}
+          </Button>
+        </div>
+      </Sheet>
     </div>
   );
 };
-
-const fmtStones = (v: number) => formatNum(v);

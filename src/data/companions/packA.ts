@@ -50,11 +50,11 @@ const LINYUE: CompanionStoryPack = {
   voice:
     "Soft, polite, a little breathless; trails off with '...' and apologises too often. Uses healer's metaphors (pulse, fever, binding). Calls the player 'Senior Brother' early, '{name}' only when she is very brave. As the arc goes on her sentences get shorter and firmer.",
   arrivalScene:
-    "Dusk, and rain hissing on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's apron climbs the last of the broken steps with a medicine basket hugged to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. She asks for water, not shelter. Through your Fate Sight her thread is red, bound to a gold one far away, and a hand's breadth from her wrist it is tied in a black knot, pulled very tight.",
+    "Rain hisses on the broken roof tiles of the gate. Below the stair the torches have stopped, three of them, and someone down there is laughing. Lin Yue stands in the arch with her basket and the cup you gave her, mud to the knees, and does not look back at them. She looks at you.",
   recruitSteps: [
     {
       title: "1. A Black Thread at the Gate",
-      desc: "Lin Yue shelters beneath your ruined gate, fleeing her brother's rivals. Her thread is red, pulled into a hard black knot: the Script has marked her to die tonight.",
+      desc: "Lin Yue shelters beneath your ruined gate, the Lin clan's torches on the stair below.",
       dialogueLine:
         "Stepping between her and the torches, calm as still water: “This mountain is mine. Whoever chases a healer up it will find nothing at the top but me.”",
       replyLine:
@@ -698,7 +698,7 @@ const QINGXUE: CompanionStoryPack = {
     },
     {
       title: "2. A Seat Beside the Sword Pavilion",
-      desc: "Offer her lodging and a gift for Azure Peak so she may continue her 'inspection' from inside the sect.",
+      desc: "Offer her lodging and a gift for Azure Peak so she may continue her ‘inspection’ from inside the sect.",
       reqStones: 35,
       dialogueLine:
         "Offering a jade waist-tally: “Stay as long as your inspection needs. Watch me every day, if you like. I'd rather be watched by an honest sword than whispered about by dishonest elders.”",
@@ -1962,7 +1962,7 @@ const MINGYUE: CompanionStoryPack = {
   recruitSteps: [
     {
       title: "1. Tuning by a Bell",
-      desc: "Ming Yue asks you to speak a few words so she can 'hear what you are'.",
+      desc: "Ming Yue asks you to speak a few words so she can ‘hear what you are’.",
       dialogueLine:
         "Meeting her eyes calmly: “I'm the man the whole valley calls gentle. Tell me what you hear.”",
       replyLine:

@@ -39,9 +39,14 @@ export const BondLadderPanel: React.FC<{
             <li key={m.id} className="flex items-start gap-2.5">
               <Seal glyph={reached ? "緣" : String(i + 1)} tone={reached ? "vermilion" : isNext ? "gold" : "muted"} size={26} stamp={reached} />
               <div className="min-w-0 flex-1">
+                {/* A later rung is only its teaser beside its numeral seal (it read “Rung 2 / Rung 3 …”). */}
+                {!reached && !isNext ? (
+                  <p className="pt-1 text-[12px] italic leading-snug text-ink-3">{entry.rungTeasers[i]}</p>
+                ) : (
+                <>
                 <div className="flex items-start gap-2">
-                  <div className={cx("min-w-0 flex-1 text-[13px] font-bold leading-snug", reached ? "text-ink" : isNext ? "text-ink-2" : "text-ink-3")}>
-                    {reached || (isNext && next?.met) ? m.title : isNext ? "Next" : `Rung ${i + 1}`}
+                  <div className={cx("min-w-0 flex-1 text-[13px] font-bold leading-snug", reached ? "text-ink" : "text-ink-2")}>
+                    {reached || next?.met ? m.title : "Next"}
                   </div>
                   {reached && onReplay && scene && (
                     <Button variant="quiet" size="sm" className="-my-1 shrink-0" onClick={() => onReplay(scene)}>
@@ -52,6 +57,8 @@ export const BondLadderPanel: React.FC<{
                 <p className={cx("text-[12px] leading-snug", reached ? "text-ink-3" : "italic text-ink-3")}>
                   {reached ? m.subtitle : entry.rungTeasers[i]}
                 </p>
+                </>
+                )}
                 {i === 1 && <p className="mt-0.5 text-[11px] font-semibold text-jade">Signature gift begins here</p>}
                 {i === 4 && (
                   <p className={cx("mt-0.5 text-[11px] font-semibold", reached ? "text-[#8a6418]" : "text-ink-3")}>

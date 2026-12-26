@@ -569,7 +569,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Peach Blossoms in the Ranks",
-        desc: "The peach-blossom luck Chu Tianming carried into the Gorge still hangs in the steam, whatever has become of the man, and it has turned half her guards into lovesick mutineers who want the 'fated hero' on her lotus-stone throne. Show overwhelming power and break the mutiny before she has to boil anyone. What becomes of the mutineers is for her court to judge.",
+        desc: "The peach-blossom luck Chu Tianming carried into the Gorge still hangs in the steam, whatever has become of the man, and it has turned half her guards into lovesick mutineers who want the ‘fated hero’ on her lotus-stone throne. Show overwhelming power and break the mutiny before she has to boil anyone. What becomes of the mutineers is for her court to judge.",
         reqAffection: 48,
         reqPower: 340,
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -606,7 +606,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Lantern Festival, Rewritten",
-        desc: "Every Lantern Festival the Script tries to stage the same scene: Fang Yi 'rescuing' her from assassins she hired herself, on whatever luck he has left or whatever luck it must lend him. This year, prove your strength (600+ Power) so the knives meet you first, and let the hero arrive to find the princess already pouring you tea.",
+        desc: "Every Lantern Festival the Script tries to stage the same scene: Fang Yi ‘rescuing’ her from assassins she hired herself, on whatever luck he has left or whatever luck it must lend him. This year, prove your strength (600+ Power) so the knives meet you first, and let the hero arrive to find the princess already pouring you tea.",
         reqAffection: 48,
         reqPower: 600,
         rewardText: "+10 Affection · +10 Trust · +1 Dao Insight",
@@ -830,7 +830,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Glass Room",
-        desc: "For five hundred years the Saintess slept in a glass room the Grand Astrologer built 'for her protection', warded so that Heaven could read her dreams. Heng's star-guards still keep its wards lit. Bring Jade Lotuses to quench them and hold the corridor against the guards (3,000+ Power) while she breaks the glass herself, pane by pane, and sleeps one night where nothing reads her.",
+        desc: "For five hundred years the Saintess slept in a glass room the Grand Astrologer built ‘for her protection’, warded so that Heaven could read her dreams. Heng's star-guards still keep its wards lit. Bring Jade Lotuses to quench them and hold the corridor against the guards (3,000+ Power) while she breaks the glass herself, pane by pane, and sleeps one night where nothing reads her.",
         reqAffection: 54,
         reqHerbs: { lotus: 3 },
         reqPower: 3000,

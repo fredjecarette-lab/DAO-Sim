@@ -3,6 +3,8 @@ import { bakeSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
 
 const PAINTED_BODY = artFor("cultivation", "meridian_body");
+/** Feathers the figure's paper into the panel on all four sides. */
+const BODY_MASK = "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)";
 import { cx } from "../ui/cx";
 
 /**
@@ -368,7 +370,21 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
 
   return (
     <div className={cx("w-full", className)}>
-      <svg ref={svgRef} viewBox="0 0 240 420" className="mx-auto block h-auto max-h-[420px] w-full select-none" role="group" aria-label="Meridian chart">
+      {/* The figure's box (240:420, at most 240 × 420 px, as the SVG's own box drew it): the painting on a still
+          layer underneath, the SVG with the live channels and acupoints over it, so the pulses and the flowing Qi
+          never redraw the painting (CLAUDE.md, "Motion"). Its paper fades out at the edges (it read as a hard
+          cream rectangle on the dark panel). */}
+      <div className="relative mx-auto aspect-[240/420] w-full max-w-[240px]">
+      <img
+        src={PAINTED_BODY ?? silhouetteUrl()}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none absolute inset-0 h-full w-full select-none rounded-xl object-cover"
+        style={{ willChange: "transform", WebkitMaskImage: BODY_MASK, maskImage: BODY_MASK, WebkitMaskComposite: "source-in", maskComposite: "intersect" }}
+      />
+      <svg ref={svgRef} viewBox="0 0 240 420" className="absolute inset-0 block h-full w-full select-none" role="group" aria-label="Meridian chart">
         <style>{STYLES}</style>
         <defs>
           <radialGradient id={`${uid}-wash`} cx="50%" cy="40%" r="60%">
@@ -392,10 +408,8 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
           ))}
         </defs>
 
-        {/* Silhouette: mist, ink wash and a wavering brush outline (baked once, no live filter) */}
-        {/* A painted figure (Gemini, src/art/gemini/cultivation/meridian_body.webp, painted on
-            docs/art-guides/meridian_body_guide.png so the channels line up) replaces the drawn one. */}
-        <image href={PAINTED_BODY ?? silhouetteUrl()} x={0} y={0} width={240} height={420} preserveAspectRatio="xMidYMid slice" aria-hidden="true" pointerEvents="none" />
+        {/* The silhouette (baked once) or the painted figure (Gemini, src/art/gemini/cultivation/meridian_body.webp,
+            painted on docs/art-guides/meridian_body_guide.png so the channels line up) is the <img> under this SVG. */}
 
         {/* Channels (visual only) */}
         <g aria-hidden="true" pointerEvents="none" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -470,6 +484,7 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
           )}
         </g>
       </svg>
+      </div>
 
       <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-[12px] leading-4 text-ink-2" aria-label="Acupoint legend">
         {LEGEND.map(({ state, label }) => (

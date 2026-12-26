@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import type { GameState, ResourceKey } from "../../types/game";
 import { MEDITATION_SPOTS } from "../../data/skills/inner";
 import { spotDensity, spotElementLabel, spotLock } from "../../data/cultivation/spots";
 import { RESOURCES } from "../../data/craftingData";
 import { Lock } from "lucide-react";
 import { Button, ArtSeal, Seal, Sheet, cx } from "../ui";
+import { bringToTop, scrollParent, settle } from "../../utils/pageScroll";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 interface SpotSheetProps {
   open: boolean;
@@ -15,14 +17,22 @@ interface SpotSheetProps {
 }
 
 /** The one meditation-spot list (Phase 7 spots + Phase 8 density, element, Sect vein, outposts). */
-export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onChoose, onAttune }) => {
+const SpotSheetView: React.FC<SpotSheetProps> = ({ open, onClose, game, onChoose, onAttune }) => {
   const current = game.lifeSkills.meditationSpot;
+  const curSpot = MEDITATION_SPOTS.find((x) => x.id === current);
+  // Opens at the spot you sit at (it can be near the bottom of a long list), one row above it still in view.
+  const hereRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    // Only the sheet's own list moves (never the page under it).
+    return settle(() => void (scrollParent(hereRef.current) && bringToTop(hereRef.current, 72)));
+  }, [open]);
   return (
     <Sheet
       open={open}
       onClose={onClose}
       title="Meditation spots"
-      subtitle="Denser Qi, faster cultivation · your root’s element denser still"
+      subtitle={curSpot ? `×${spotDensity(game, curSpot).total.toFixed(2)} Qi here` : undefined}
       leading={<Seal glyph="靜" tone="jade" size={30} />}
     >
       <ul className="divide-y divide-[color:var(--hairline)]">
@@ -33,7 +43,7 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
           const canAttune =
             !lock.ok && lock.needsAttune && spot.attune?.every((a) => (game.resources[a.key as ResourceKey] ?? 0) >= a.qty);
           return (
-            <li key={spot.id} className="flex items-start gap-2.5 py-2.5">
+            <li key={spot.id} ref={isCur ? hereRef : undefined} className="flex items-start gap-2.5 py-2.5">
               <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone={isCur ? "vermilion" : lock.ok ? "jade" : "muted"} size={32} />
               <div className="min-w-0 flex-1">
                 <span className={cx("block truncate text-[13.5px] font-bold leading-snug", lock.ok ? "text-ink" : "text-ink-3")}>{spot.name}</span>
@@ -77,3 +87,6 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const SpotSheet = React.memo(SpotSheetView, skipWhileClosed);

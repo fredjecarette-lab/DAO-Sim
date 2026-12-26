@@ -25,6 +25,7 @@ import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { BackLink, Button, FadeSwitch, focusRibbon, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { requestJump } from "../../utils/windowNav";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
 import { formatDuration } from "../../data/timedActions";
@@ -46,6 +47,8 @@ export interface LifeSkillsViewProps {
   onConsumePill: (key: PillKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onDeliverCommission: (companionId: string) => void;
+  /** Deliver every ready commission in a hall at once (game/commissions.ts). */
+  onDeliverAllCommissions?: (companionIds: string[]) => void;
   onManageGear: () => void;
   /** Combat skills: open World › Hunt. */
   onGoHunt?: () => void;
@@ -56,6 +59,8 @@ export interface LifeSkillsViewProps {
   record?: boolean;
   /** Go to a skill's place (the jump routes). */
   onJump?: (tab: JumpTarget, sub?: string) => void;
+  /** Where the player stands now (tab and sub page): a skill sheet opened at its own place shows no "To …" button. */
+  here?: { tab: string; sub?: string };
   /** Your portrait (the gathering scene). */
   heroPortrait?: string;
   /** Opened inside its hall (Spirit Vein › Mining): a slim header, so the work is on the first screen. */
@@ -149,23 +154,18 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
               <b className="tabular-nums text-ink">{seals}</b>
               <span className="text-ink-3">/{SKILL_ORDER.length} Seals</span>
             </div>
-            <div className="mt-1 flex items-center justify-end gap-1.5">
+            {/* The pets themselves live in Character › Pets (they were also listed here as chips). */}
+            <button
+              type="button"
+              onClick={() => requestJump("character", "pets")}
+              className="pressable mt-1 flex min-h-[32px] w-full items-center justify-end gap-1.5"
+            >
               <Seal glyph="灵" tone={pets.length > 0 ? "gold" : "muted"} size={18} />
               <b className="tabular-nums text-ink">{pets.length}</b>
-              <span className="text-ink-3">/{SPIRIT_PETS.length} Pets</span>
-            </div>
+              <span className="text-ink-3">/{SPIRIT_PETS.length} Pets ›</span>
+            </button>
           </div>
         </div>
-        {pets.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {pets.map((p) => (
-              <span key={p.id} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-0.5 pl-0.5 pr-2 text-[11.5px] font-semibold text-ink-2">
-                <ItemIcon kind="pet" itemKey={p.id} size={24} className="rounded-full" />
-                {p.name}
-              </span>
-            ))}
-          </div>
-        )}
         {activeNode && <button
           type="button"
           onClick={() => onOpenSkill(activeNode.skill)}
@@ -310,7 +310,17 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         <FarmingPage game={game} />
       );
   else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
-  else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
+  else if (skill === "rites") content = (
+      <RitesPage
+        game={game}
+        tab={current === "blessings" ? "blessings" : "offer"}
+        actions={props.actions}
+        onOpenShrine={() => {
+          focusRibbon();
+          setTab(tabsFor("rites")[0].id);
+        }}
+      />
+    );
   else if (station)
     content = (
       <ProductionStation
@@ -323,6 +333,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         onConsumePill={props.onConsumePill}
         onUseUtilityScroll={props.onUseUtilityScroll}
         onDeliverCommission={props.onDeliverCommission}
+        onDeliverAllCommissions={props.onDeliverAllCommissions}
         onManageGear={props.onManageGear}
         onEquipGear={props.onEquipGear}
         heroPortrait={props.heroPortrait}
@@ -391,6 +402,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
           onConsumePill={props.onConsumePill}
           onUseUtilityScroll={props.onUseUtilityScroll}
           onDeliverCommission={props.onDeliverCommission}
+          onDeliverAllCommissions={props.onDeliverAllCommissions}
           onManageGear={props.onManageGear}
           heroPortrait={props.heroPortrait}
         />
@@ -422,6 +434,8 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
     if (combat && props.onGoHunt) props.onGoHunt();
     else props.onJump?.(place.tab, place.sub);
   };
+  // Opened at the very place it is worked (the Abode's Meditation row): a "To your Abode" button would only close the sheet.
+  const atPlace = !combat && props.here?.tab === place.tab && (place.sub == null || props.here?.sub === place.sub);
   return (
     <div className="space-y-4">
       {!inSheet && <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} />}
@@ -429,7 +443,8 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
         <div className="flex items-start gap-3">
           <SkillSeal skill={skill} size={48} />
           <div className="min-w-0 flex-1">
-            <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
+            {/* In a sheet its title already names the skill. */}
+            {!inSheet && <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>}
             <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
           </div>
         </div>
@@ -439,7 +454,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
             {def.verb}: {activity}
           </p>
         )}
-        {(props.onJump || (combat && props.onGoHunt)) && (
+        {(props.onJump || (combat && props.onGoHunt)) && !atPlace && (
           <div className="mt-3 flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5">
             <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
               Worked at <span className="font-semibold text-ink">{place.place}</span>

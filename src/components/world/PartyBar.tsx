@@ -87,11 +87,8 @@ export const PartyBar: React.FC<PartyBarProps> = ({
           ring={selected ? "border-gold" : "border-ink-2/20"}
           dim={busy || (!selected && !locked && inParty >= maxPartySize)}
         />
-        {selected && (
-          <span className="absolute left-1/2 top-0 ml-3">
-            <Seal glyph="從" tone="gold" size={18} stamp />
-          </span>
-        )}
+        {/* In the party: a small round mark on the round portrait (a square stamp sat over it). */}
+        {selected && <span aria-hidden="true" className="absolute left-1/2 top-0.5 ml-[13px] h-3.5 w-3.5 rounded-full bg-gold shadow-[0_0_0_2px_var(--paper-2)]" />}
         <span className={cx("w-full truncate text-center text-[11px]", selected ? "font-bold text-ink" : "font-medium text-ink-3")}>
           {busy ? "Training" : shortName(c.name)}
         </span>
@@ -110,7 +107,8 @@ export const PartyBar: React.FC<PartyBarProps> = ({
         }
         className="mb-2"
       />
-      <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+      {/* You and up to four allies on one row (the fourth wrapped alone onto a second). */}
+      <div className="grid grid-cols-5 gap-x-2 gap-y-3">
         <div className="flex min-w-0 flex-col items-center gap-1">
           <Avatar src={heroPortrait} filter={heroFilter} alt={heroName} ring="border-vermilion" />
           <span className="w-full truncate text-center text-[11px] font-semibold text-ink">{heroName}</span>
@@ -131,7 +129,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
             <InkIcon name="chevronRight" size={14} className={cx("text-ink-3 transition-transform", benchOpen && "rotate-90")} />
           </button>
           <SmoothCollapse open={benchOpen}>
-            <div className="grid grid-cols-4 gap-x-2 gap-y-3 pt-3">{bench.map(ally)}</div>
+            <div className="grid grid-cols-5 gap-x-2 gap-y-3 pt-3">{bench.map(ally)}</div>
           </SmoothCollapse>
         </>
       )}

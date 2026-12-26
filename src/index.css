@@ -429,6 +429,21 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     transform: none;
   }
 }
+/* A scene leaving (ui/useSceneLayer): a short fade and drop, the page showing again beneath. */
+.anim-scene-out {
+  animation: uiSceneOut 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: none;
+}
+@keyframes uiSceneOut {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
 /* Content that follows a full-screen backdrop in (Breakthrough): it waits until the backdrop has
    covered the page, so the two never show through each other. */
 .anim-after-backdrop {
@@ -450,6 +465,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   .anim-art-pop,
   .anim-sheet-up,
   .anim-window-rise,
+  .anim-scene-out,
   .anim-after-backdrop,
   .anim-fade {
     animation: none !important;
@@ -1802,6 +1818,17 @@ img[data-dao-img="in"] {
   top: -3px;
 }
 
+/* A locked painted icon (ui/ArtSeal, tone "muted"): greyed out. In dark, the grey ink of a cut-out vanished into the
+   page (the Dao Tree's locked keystones): lifted and given a faint rim instead. */
+.art-muted {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+:root[data-theme="dark"] .art-muted {
+  opacity: 0.72;
+  filter: grayscale(1) brightness(1.7) drop-shadow(0 0 1px rgba(236, 217, 164, 0.45));
+}
+
 /* Fold toggle (ui/FoldToggle): a parchment knob with a gold rim, like the buttons' fittings. */
 .fold-toggle {
   border: 1px solid rgba(168, 133, 58, 0.55);
@@ -2370,6 +2397,20 @@ html[data-idle] .level-badge-next::after { animation-play-state: paused; }
 :root[data-theme="dark"] .item-rarity[data-rarity="heaven"] { --r: #a07ae6; }
 :root[data-theme="dark"] .item-rarity[data-rarity="immortal"] { --r: #e2566a; }
 :root[data-theme="dark"] .item-rarity[data-rarity="legendary"] { --r: #ffb43c; }
+/* A rarity named in words (character/gear.ts › rarityKey): the grade's ink on paper, a lighter one in the dark. */
+.rarity-text { color: var(--rt, var(--ink-2)); }
+.rarity-text[data-rarity="common"] { --rt: #5c5243; }
+.rarity-text[data-rarity="spirit"] { --rt: #1b7a58; }
+.rarity-text[data-rarity="earth"] { --rt: #2a5fa0; }
+.rarity-text[data-rarity="heaven"] { --rt: #593b8b; }
+.rarity-text[data-rarity="immortal"] { --rt: #9e2433; }
+.rarity-text[data-rarity="legendary"] { --rt: #b8620c; }
+:root[data-theme="dark"] .rarity-text[data-rarity="common"] { --rt: #b8ae9a; }
+:root[data-theme="dark"] .rarity-text[data-rarity="spirit"] { --rt: #4fc999; }
+:root[data-theme="dark"] .rarity-text[data-rarity="earth"] { --rt: #7cb2f2; }
+:root[data-theme="dark"] .rarity-text[data-rarity="heaven"] { --rt: #b596f0; }
+:root[data-theme="dark"] .rarity-text[data-rarity="immortal"] { --rt: #f07a8b; }
+:root[data-theme="dark"] .rarity-text[data-rarity="legendary"] { --rt: #ffbb4f; }
 /* A grove's beast in its lair (World › Hunt › Groves): a violet glow under the cut-out, edged like a seal. */
 .grove-lair {
   background: radial-gradient(circle at 50% 60%, rgba(124, 92, 196, 0.34), rgba(124, 92, 196, 0.08) 62%, transparent 72%);
@@ -2518,16 +2559,24 @@ html[data-idle] :is(.qibar-flow, .qibar-wave, .qibar-breathe, .qibar-crest, .qib
   .mapamb-cloud, .mapamb-dust, .mapamb-glint, .mapamb-mote, .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b),
 html[data-idle] .fx-ascend::before,
 html[data-idle] :is(.xp-pace-dot, .gz-pip-ready, .gz-ready-dot, .lantern-lit .lantern-halo),
+/* Badges, the season's weather, the story glow, pets, the walk and the waiting cards' motes rest too: in quiet mode the
+   Abode still restyled 38 times a second (perf audit, Dec 2026). */
+html[data-idle] :is(.nav-badge, .gather-chip-ring, .sw-col, .sw-flake, .sw-sunray, .sw-glint, .sw-layer i, .sp-pet-live, .sw-twinkle,
+  .sw-drift, .sw-scarf, .msm-step),
+html[data-idle] :is(.story-tile-ready, .mh-glow, .mh-rays, .mh-mote)::after,
+html[data-idle] :is(.mh-glow, .mh-rays, .mh-mote),
 html[data-idle] :is(.gz-strip-ready, .petition-ready)::after {
   animation-play-state: paused;
 }
 /* The sand settles out of sight while it rests, and drifts back in on waking (its fade is in TopBar's inline transition). */
 html[data-idle] .qibar-dust { opacity: 0; }
 
-/* A breakthrough or a minigame covers the screen (App › sceneCover): the page beneath stops drawing and its loops
+/* A scene covers the screen (utils/windowNav.ts › holdSceneCover): the page beneath stops drawing and its loops
    rest until it closes. Layout stays, so the page comes back where it was. */
 html[data-scene-cover] [data-under-scene] { visibility: hidden; }
 html[data-scene-cover] [data-under-scene] * { animation-play-state: paused !important; }
+/* A card above the scenes' line that leaves the page in view behind its veil: the page stays, its loops rest. */
+html[data-scene-still] [data-under-scene] * { animation-play-state: paused !important; }
 
 /* The Ladder of Arms (forge/ArmsLadder.tsx): tier badges on a rail, your rung lit gold with a soft
    breathing glow (opacity only), the tiers behind you greyed, the ones ahead plain. */
@@ -2855,6 +2904,8 @@ em .scene-narr, em .scene-speech { color: inherit; }
   top: 0;
   left: 0;
   display: block;
+  /* The size stays out of the keyframes (scale(var()) in a keyframe made the page restyle every frame; perf audit). */
+  scale: var(--sw-s, 1);
   will-change: transform;
   animation: sw-sway ease-in-out infinite alternate;
 }
@@ -2888,6 +2939,7 @@ em .scene-narr, em .scene-speech { color: inherit; }
   display: block;
   width: 3px; height: 3px; border-radius: 999px;
   background: #fff3c4; box-shadow: 0 0 5px 1px rgba(255, 226, 140, 0.8);
+  scale: var(--sw-s, 1);
   will-change: transform, opacity;
   animation: sw-glow ease-in-out infinite;
 }
@@ -2898,28 +2950,28 @@ em .scene-narr, em .scene-speech { color: inherit; }
   100% { transform: translate3d(0, 108%, 0); opacity: 0; }
 }
 @keyframes sw-sway {
-  0% { transform: translate3d(-14px, 0, 0) rotate(-35deg) scale(var(--sw-s, 1)); }
-  100% { transform: translate3d(14px, 0, 0) rotate(35deg) scale(var(--sw-s, 1)); }
+  0% { transform: translate3d(-14px, 0, 0) rotate(-35deg); }
+  100% { transform: translate3d(14px, 0, 0) rotate(35deg); }
 }
 @keyframes sw-sway-soft {
-  0% { transform: translate3d(-6px, 0, 0) scale(var(--sw-s, 1)); }
-  100% { transform: translate3d(6px, 0, 0) scale(var(--sw-s, 1)); }
+  0% { transform: translate3d(-6px, 0, 0); }
+  100% { transform: translate3d(6px, 0, 0); }
 }
 @keyframes sw-tumble {
-  0% { transform: translate3d(-16px, 0, 0) rotate(-50deg) rotateY(0deg) scale(var(--sw-s, 1)); }
-  50% { transform: translate3d(0, 4px, 0) rotate(10deg) rotateY(160deg) scale(var(--sw-s, 1)); }
-  100% { transform: translate3d(16px, 0, 0) rotate(60deg) rotateY(320deg) scale(var(--sw-s, 1)); }
+  0% { transform: translate3d(-16px, 0, 0) rotate(-50deg) rotateY(0deg); }
+  50% { transform: translate3d(0, 4px, 0) rotate(10deg) rotateY(160deg); }
+  100% { transform: translate3d(16px, 0, 0) rotate(60deg) rotateY(320deg); }
 }
 @keyframes sw-ray {
   0%, 100% { transform: rotate(24deg) translate3d(0, 0, 0); opacity: 0.5; }
   50% { transform: rotate(26deg) translate3d(8px, 0, 0); opacity: 1; }
 }
 @keyframes sw-glow {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(var(--sw-s, 1)); opacity: 0; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
   30% { opacity: 0.9; }
-  60% { transform: translate3d(12px, -16px, 0) scale(var(--sw-s, 1)); opacity: 0.5; }
+  60% { transform: translate3d(12px, -16px, 0); opacity: 0.5; }
   80% { opacity: 0.9; }
-  90% { transform: translate3d(4px, -26px, 0) scale(var(--sw-s, 1)); }
+  90% { transform: translate3d(4px, -26px, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sw-col, .sw-flake, .sw-sunray, .sw-glint { animation: none; opacity: 0.6; }
@@ -2963,3 +3015,10 @@ em .scene-narr, em .scene-speech { color: inherit; }
 /* …except the bars that keep real time (a craft's progress, a gathering action's cycle): paused, they fell behind the
    work and stayed behind once back in view. */
 .anim-off .timed-fill, .anim-off .cycle-fill { animation-play-state: running !important; }
+
+/* The talk's Answer bar: a dark lacquer bar in both themes (bg-ink turned it pale cream in dark mode). */
+:root[data-theme="dark"] .talk-answer {
+  background-color: #3a3122;
+  color: #f1eee6;
+  box-shadow: inset 0 0 0 1px rgba(208, 171, 92, 0.45);
+}

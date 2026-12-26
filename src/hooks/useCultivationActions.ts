@@ -502,7 +502,9 @@ export function useCultivationActions(
       if (!camp || camp.stageIndex >= 2) return prev;
       const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
       if (!target) return prev;
-      const stages = getCampaignStages(target);
+      // A patrol (her realm is yours already) has its own stages: the same as the scene shows.
+      const patrol = prev.conqueredRealms.includes(target.id);
+      const stages = getCampaignStages(target, patrol);
       const stage = stages[camp.stageIndex];
       const ch = stage?.choices[choiceIndex];
       if (!ch) return prev;
@@ -522,7 +524,7 @@ export function useCultivationActions(
 
       sound.harvest();
       // The stage is fought out: it costs the squad by how outmatched you are (game/campaignSkirmish.ts).
-      const skirmish = fightCampaignStage(prev, target, camp.stageIndex, ch, combatLevel(prev));
+      const skirmish = fightCampaignStage(prev, target, camp.stageIndex, ch, combatLevel(prev), Date.now(), patrol);
       const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct - skirmish.loss + (ch.hpDeltaPct ?? 0)));
       const nextAtkBuff = Math.min(35, camp.heroAtkBuffPct + (ch.heroAtkBuffPct ?? 0));
       const bossMod = (ch.bossAtkWeakenPct ?? 0) + Math.round((ch.bossHpDamagePct ?? 0) * 0.5);

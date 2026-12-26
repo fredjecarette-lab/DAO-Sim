@@ -15,7 +15,7 @@ import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
 import { useGameNav } from "./shell/navContext";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -38,6 +38,7 @@ import type { DeepCultivationActions } from "../hooks/useDeepCultivationActions"
 import { aiReady } from "../ai/transport";
 import { sceneText } from "./ui/SceneText";
 import { personalize } from "../game/playerName";
+import { smallArt } from "../utils/smallArt";
 
 export const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
@@ -114,8 +115,8 @@ interface CultivateViewProps {
   onOpenMandates?: () => void;
   /** The season sheet (the season's seal on the Abode's painting). */
   onOpenSeason?: () => void;
-  /** The week's feasts, when one waits (components/seasons/SeasonScenes.tsx SeasonSlips). */
-  seasonSlips?: React.ReactNode;
+  /** The first breakthrough waits for its scene in a story-led game: that scene's title (game/breakthroughHold.ts). */
+  breakHeld?: string | null;
 }
 
 /** One status line inside the Abode panel (injury, favourite, domain). */
@@ -199,7 +200,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onOpenStory,
   onOpenMandates,
   onOpenSeason,
-  seasonSlips,
+  breakHeld,
 }) => {
   const [internalSubView, setInternalSubView] = useState<CultivateSubView>("abode");
   const subView = controlledSubView ?? internalSubView;
@@ -218,7 +219,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
   const activeTech = TECHNIQUES.find((t) => t.id === activeTechniqueId) ?? TECHNIQUES[0];
   const isMaxRealm = realmIndex >= totalRealms - 1;
-  const canBreak = qi >= realm.maxQi && !isMaxRealm;
+  const canBreak = qi >= realm.maxQi && !isMaxRealm && !breakHeld;
   // Phase 8: layers, spot density, seclusion, stones.
   const lp = layerProgress(realmIndex, qi);
   const c = gameState.cultivation;
@@ -379,7 +380,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
               >
                 <DaoImg
-                  src={unreadComp.portraitUrl}
+                  src={smallArt(unreadComp.portraitUrl) ?? unreadComp.portraitUrl}
                   alt=""
                   className="h-9 w-9 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
                 />
@@ -412,23 +413,28 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </div>
             )}
 
-            {seasonSlips}
 
             {onOpenStory && <StoryTile game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
-            {/* Sleek: the Journal's count in the top bar already says it (one notice, not two). */}
-            {onOpenMandates && fulfilledMandates > 0 && !sleek && (
-              <button
-                type="button"
-                onClick={onOpenMandates}
-                className="pressable anim-unroll -mt-2 flex min-h-[48px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
-              >
-                <Seal glyph="令" tone="jade" size={26} stamp />
-                <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">
-                  {fulfilledMandates > 1 ? `${fulfilledMandates} mandates fulfilled` : "Mandate fulfilled"}
-                </span>
-                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Claim ›</span>
-              </button>
+            {/* Sleek: the Journal's count in the top bar already says it (one notice, not two). It folds open and,
+                once claimed, shut (SmoothCollapse; it vanished and the Abode jumped up under the thumb). The gap below
+                it folds with it: the box takes no margin of its own (space-y gives each block a bottom margin). */}
+            {onOpenMandates && !sleek && (
+              <SmoothCollapse open={fulfilledMandates > 0} className="!mb-0">
+                <div className="pb-4">
+                  <button
+                    type="button"
+                    onClick={onOpenMandates}
+                    className="pressable flex min-h-[48px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
+                  >
+                    <Seal glyph="令" tone="jade" size={26} stamp />
+                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">
+                      {fulfilledMandates > 1 ? `${fulfilledMandates} mandates fulfilled` : "Mandate fulfilled"}
+                    </span>
+                    <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Claim ›</span>
+                  </button>
+                </div>
+              </SmoothCollapse>
             )}
 
             {/* Abode: illustration, idle Qi, one main action, two quiet ones */}
@@ -471,7 +477,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink-3">
-                      {lp.peakFull ? (isMaxRealm ? "The peak of the path" : allReady ? "Ready to ascend" : "Peak full") : layerLabel(lp.layer)}
+                      {lp.peakFull ? (isMaxRealm ? "The peak of the path" : breakHeld ? "Waits for the tale" : allReady ? "Ready to ascend" : "Peak full") : layerLabel(lp.layer)}
                     </p>
                     <p className="truncate text-[17px] font-bold leading-tight text-jade tabular-nums">
                       +{formatRate(qiPerSec)} Qi/s
@@ -738,7 +744,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     onGear={nav ? () => nav.jump("sect", BREAKTHROUGH_PLACE.forge.sub) : undefined}
                   />
                   <p className={cx("mt-2.5 text-[12px] text-ink-3", sleek && "hidden")}>
-                    {canBreak
+                    {breakHeld && qi >= realm.maxQi
+                      ? `Opens with ‘${breakHeld}’`
+                      : canBreak
                       ? `Qi full · still needed: ${missingNames.join(", ")}`
                       : firstPlace
                         ? `Fill the peak (Layer 9) to attempt · ${missingNames[0]} at ${firstPlace.place}`
@@ -758,6 +766,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             onPurifyRoot={cult.actions.purifyRoot}
             onComprehend={cult.onComprehend}
             onDualCultivate={cult.actions.dualCultivate}
+            onDualCultivateAll={cult.actions.dualCultivateAll}
             onOpenSpots={() => setSpotsOpen(true)}
             onOpenSeclusion={() => (secluded ? setSubView("abode") : setSeclusionOpen(true))}
             onOpenMeridians={() => setSubView("meridians")}
@@ -765,7 +774,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           />
         )}
 
-        {subView === "meridians" && <MeridiansView game={gameState} onOpenAcupoint={cult.actions.openAcupoint} />}
+        {subView === "meridians" && <MeridiansView game={gameState} onOpenAcupoint={cult.actions.openAcupoint} onSetOpenInTurn={cult.actions.setOpenInTurn} />}
 
         {subView === "walk" && (
           <SpiritWalkPanel

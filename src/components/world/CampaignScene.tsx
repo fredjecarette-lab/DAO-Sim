@@ -7,11 +7,11 @@ import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { PILLS } from "../../data/gameData";
 import { SCROLL_RECIPES } from "../../data/craftingData";
-import { campaignFinale, getCampaignStages } from "../../data/worldData";
+import { campaignFinale, getCampaignStages, patrolFinale } from "../../data/worldData";
 import { throneCampaignBonus } from "../../game/throneBonus";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion } from "../companions/maidenLook";
-import { Button, InkIcon, Seal, Stagger, cx } from "../ui";
+import { Button, InkIcon, Seal, Stagger, cx, useSceneLayer } from "../ui";
 
 /**
  * A campaign once you embark: a scene of its own over the whole screen (it covers the top bar, like every story scene),
@@ -51,8 +51,10 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   const look = maidenLook(target.linkedCompanionId);
   const theme = look?.theme;
   const foe = artFor("invaders", target.id, "mid");
-  const [stage1, stage2] = getCampaignStages(target);
-  const finale = campaignFinale(target.id);
+  // Riding back to a realm that is yours: a patrol, with its own words (it replayed the conquest, Dec 2026).
+  const patrol = game.conqueredRealms.includes(target.id);
+  const [stage1, stage2] = getCampaignStages(target, patrol);
+  const finale = patrol ? patrolFinale(target) : campaignFinale(target.id);
 
   // Where the march stands: a fresh campaign opens on the banner; the last stage fought plays back once; each stage
   // opens on its title card.
@@ -66,8 +68,10 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   const paint =
     view === "opening" ? artFor("domains", target.id) : stageArt(target.id, view === "battle" && playing ? playing.stageIndex + 1 : Math.min(3, stage + 1));
 
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // The one scene entrance and exit; the page beneath rests while the campaign covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
+  const closeRef = useRef(closeScene);
+  closeRef.current = closeScene;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
@@ -98,12 +102,12 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   const seals = <StageSeals shown={playing ? playing.stageIndex : stage} playing={Boolean(playing)} campaign={campaign} game={game} />;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={target.name} className="campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]" style={style}>
+    <div role="dialog" aria-modal="true" aria-label={target.name} className={cx("campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]", sceneClass)} style={style}>
       {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover" />}
       <div aria-hidden className={cx("cs-shade absolute inset-0", view === "title" && "cs-shade-deep")} />
       <button
         type="button"
-        onClick={onClose}
+        onClick={closeScene}
         aria-label="Close"
         className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
       >
@@ -135,7 +139,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   {target.name}
                 </h1>
                 <p className="cq-rise mt-1 text-[12.5px] italic text-ink-3" style={{ animationDelay: "0.55s" }}>
-                  {target.rulerName} · against {target.enemyName}
+                  {patrol ? `${target.rulerName} · Patrol` : `${target.rulerName} · against ${target.enemyName}`}
                 </p>
                 {theme && <ThemeDivider theme={theme} small className="cq-rise mt-2" />}
                 <p className="cq-rise mt-3 text-left text-[14px] italic leading-[1.7] text-ink-2" style={{ animationDelay: "0.8s" }}>
@@ -244,7 +248,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
             <section className={cx(card, "relative mx-3 mb-3 px-5 pb-3 pt-6", capClass(theme))}>
               {theme && <ThemeFrame theme={theme} />}
               <div className="relative">
-                <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">Throne Duel</p>
+                <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{patrol ? "Last Fight" : "Throne Duel"}</p>
                 <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{finale.place}</h2>
                 {theme && <ThemeDivider theme={theme} small className="mt-2" />}
                 {finale.line && <p className="story-prose mt-3 text-[14.5px] italic leading-[1.7] text-ink">{finale.line}</p>}
@@ -257,7 +261,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   )}
                 </p>
                 <Button variant="primary" block className="btn-martial-surge mx-auto mt-4 w-[calc(100%-48px)]" onClick={onLaunchBossDuel}>
-                  Confront {target.enemyName}
+                  {patrol ? "Break them" : `Confront ${target.enemyName}`}
                 </Button>
                 <Withdraw onAbandon={onAbandonCampaign} />
               </div>

@@ -222,7 +222,7 @@ export const VENTURES: PatronageVenture[] = [
       ],
     },
     special: {
-      name: "Ling Su's Annotated Notes",
+      name: "Ling Su’s Annotated Notes",
       text: "Her master's notes rewritten from memory, with your margins left blank on purpose.",
       effects: { skillXp: 0.05 },
       effectText: "+5% skill XP",
@@ -592,7 +592,7 @@ export const VENTURES: PatronageVenture[] = [
   // ---------------------------------------------------------------- Lu Chen
   {
     companionId: "luchen",
-    name: "The Wandering Master's Hall",
+    name: "The Wandering Master’s Hall",
     pitch:
       "“Big Brother {surname}! Master always said a sword-errant needs three things: a road, a bowl, and somewhere to sleep that doesn't ask questions! I want to build that place, for everyone like him!” *He bows so low his topknot nearly hits the table.* “Please!”",
     tiers: [
@@ -762,7 +762,7 @@ export const VENTURES: PatronageVenture[] = [
       ],
     },
     special: {
-      name: "The Spearhead's Last Nick",
+      name: "The Spearhead’s Last Nick",
       text: "A shard filed from the gilded spear: the one nick he got guarding your caravan.",
       effects: { huntDefense: 0.05 },
       effectText: "+5% hunting defence",
@@ -772,7 +772,7 @@ export const VENTURES: PatronageVenture[] = [
   // ---------------------------------------------------------------- Feng Zhi
   {
     companionId: "fengzhi",
-    name: "The Third Daughter's Harbour",
+    name: "The Third Daughter’s Harbour",
     pitch:
       "“It is decreed…” *she taps her jade seal against her lips* “…that the Metropolis shall have a harbour deep enough to embarrass both our brothers. We would accept your stones as a gift between courts. I would accept them as a move on the board.”",
     tiers: [
@@ -1212,7 +1212,7 @@ export const VENTURES: PatronageVenture[] = [
       ],
     },
     special: {
-      name: "Her Brother's Blade, Mended",
+      name: "Her Brother’s Blade, Mended",
       text: "Her brother's broken sword, mended at last by Yan Ming's furnace and lent to you.",
       effects: { huntAttack: 0.05 },
       effectText: "+5% hunting attack",
@@ -1572,7 +1572,7 @@ export const VENTURES: PatronageVenture[] = [
       ],
     },
     special: {
-      name: "A Crane's Feather",
+      name: "A Crane’s Feather",
       text: "A feather left on the pavilion step by the cranes that would not leave its roof.",
       effects: { heartWard: 0.08 },
       effectText: "+8% Heart Demon ward",
@@ -1662,7 +1662,7 @@ export const VENTURES: PatronageVenture[] = [
       ],
     },
     special: {
-      name: "The Child's Go Stone",
+      name: "The Child’s Go Stone",
       text: "The stone the seven-year-old beat him with, sent to you on her orders.",
       effects: { powerMult: 0.04 },
       effectText: "+4% combat power",

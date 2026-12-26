@@ -15,6 +15,7 @@ import { roman } from "../story/storyShared";
 import { ArtSeal, Button, ProgressBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { Portrait } from "../companions/shared";
+import { LaterFold } from "./SectParts";
 import { THRONE_FALLBACK_ART } from "./MountainSectMap";
 import { skipWhileClosed } from "../../utils/closedSheet";
 
@@ -98,7 +99,7 @@ const ThroneHallSheetView: React.FC<{
                         ) : (
                           <span className="block text-[11.5px] font-bold text-vermilion">Appoint ›</span>
                         )}
-                        <span className="block truncate text-[11px] text-ink-3">
+                        <span className="line-clamp-2 block text-[11px] leading-snug text-ink-3">
                           {o.perk}
                           {c && !fit ? ` · ${Math.round(THRONE_RULES.otherFit * 100)}%` : ""}
                         </span>
@@ -171,6 +172,36 @@ const AppointSheet: React.FC<{
   const def = office ? officeDef(office) : null;
   const holder = office ? holderOf(game, office) : undefined;
   const list = office ? candidates(game, office).filter((x) => x.c.id !== holder?.id) : [];
+  const able = list.filter((x) => !x.block && !x.holds);
+  const notYet = list.filter((x) => x.block || x.holds);
+  const row = ({ c, fit, block, holds }: (typeof list)[number]) => {
+    const can = !block && !holds;
+    const bond = c.gender === "male" ? "Brotherhood" : "Affection";
+    return (
+      <li key={c.id}>
+        <button
+          type="button"
+          disabled={!can}
+          onClick={() => office && onAppoint(office, c.id)}
+          aria-label={`Appoint ${personal(c.name)}${fit ? ", best fit" : ""}`}
+          className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", !can && "opacity-55")}
+        >
+          <Portrait c={c} round className={cx("h-10 w-10", fit ? "ring-2 ring-gold" : "")} />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-1.5">
+              <span className="truncate text-[13.5px] font-semibold text-ink">{c.name}</span>
+              {fit && <Seal glyph="宜" tone="gold" size={18} label="Best fit" />}
+            </span>
+            <span className="block truncate text-[11.5px] text-ink-3">
+              {holds ? officeDef(holds).name : block ?? `Trust ${c.trust} · ${bond} ${c.affection}`}
+              {!fit && can ? ` · ${Math.round(THRONE_RULES.otherFit * 100)}%` : ""}
+            </span>
+          </span>
+          {can && <span className="shrink-0 text-[13px] font-bold text-vermilion">{holder ? "Replace ›" : "Appoint ›"}</span>}
+        </button>
+      </li>
+    );
+  };
   return (
     <Sheet
       open={Boolean(office)}
@@ -189,43 +220,19 @@ const AppointSheet: React.FC<{
                 <span className="block text-[11.5px] text-ink-3">Holds the seal · Trust {holder.trust}</span>
               </span>
               <Button variant="quiet" size="sm" onClick={() => onDismiss(office)}>
-                Dismiss · Trust {THRONE_RULES.dismissTrust}
+                Dismiss · Trust {THRONE_RULES.dismissTrust < 0 ? "−" : "+"}
+                {Math.abs(THRONE_RULES.dismissTrust)}
               </Button>
             </div>
           )}
           {list.length === 0 ? (
             <p className="text-[12.5px] text-ink-3">Nobody at court yet</p>
           ) : (
-            <ul className="divide-y divide-[color:var(--hairline)]">
-              {list.map(({ c, fit, block, holds }) => {
-                const can = !block && !holds;
-                const bond = c.gender === "male" ? "Brotherhood" : "Affection";
-                return (
-                  <li key={c.id}>
-                    <button
-                      type="button"
-                      disabled={!can}
-                      onClick={() => onAppoint(office, c.id)}
-                      aria-label={`Appoint ${personal(c.name)}${fit ? ", best fit" : ""}`}
-                      className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", !can && "opacity-55")}
-                    >
-                      <Portrait c={c} round className={cx("h-10 w-10", fit ? "ring-2 ring-gold" : "")} />
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5">
-                          <span className="truncate text-[13.5px] font-semibold text-ink">{c.name}</span>
-                          {fit && <Seal glyph="宜" tone="gold" size={18} label="Best fit" />}
-                        </span>
-                        <span className="block truncate text-[11.5px] text-ink-3">
-                          {holds ? officeDef(holds).name : block ?? `Trust ${c.trust} · ${bond} ${c.affection}`}
-                          {!fit && can ? ` · ${Math.round(THRONE_RULES.otherFit * 100)}%` : ""}
-                        </span>
-                      </span>
-                      {can && <span className="shrink-0 text-[13px] font-bold text-vermilion">{holder ? "Replace ›" : "Appoint ›"}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              <ul className="divide-y divide-[color:var(--hairline)]">{able.map(row)}</ul>
+              {/* Those who can't take the seal yet, folded (most of the court before their bond scenes). */}
+              <LaterFold items={notYet} render={row} label="Not yet" />
+            </>
           )}
         </div>
       )}

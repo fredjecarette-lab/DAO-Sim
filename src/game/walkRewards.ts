@@ -4,6 +4,7 @@
 import type { CropKey, GameState, IdleSkillId, ResourceKey, SpiritWalkChoice } from "../types/game";
 import { calculateEconomyRates } from "../data/gameData";
 import { levelForXp, xpForLevel } from "../data/skills/xp";
+import { formatNum } from "../utils/formatNum";
 
 export const WALK_REWARD_TUNING = {
   /** A choice's written Qi of 25 is worth this many seconds of your passive Qi. */
@@ -55,9 +56,9 @@ export function walkMessage(msg: string): string {
   return /[.!?”’]$/.test(s) ? s : `${s}.`;
 }
 
-/** “+1,770 Qi · +108 Stones · +137 Might XP”, for the log line. */
+/** “+1.77K Qi · +108 Stones · +137 Might XP”, for the log line (compact, as the header’s “+151M Qi”). */
 export function walkRewardLine(ch: SpiritWalkChoice, names: { skill?: (id: IdleSkillId) => string; item?: (key: string) => string; bond?: string } = {}): string {
-  const fmt = (n: number) => Math.round(n).toLocaleString("en-GB");
+  const fmt = (n: number) => formatNum(Math.round(n));
   const parts: string[] = [];
   if (ch.qi) parts.push(`+${fmt(ch.qi)} Qi`);
   if (ch.stones) parts.push(`+${fmt(ch.stones)} Stones`);

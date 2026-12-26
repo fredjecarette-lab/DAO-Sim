@@ -4,6 +4,7 @@ import { CropKey, PillKey, GameState, ScrollKey } from "../types/game";
 import { CROPS, PILLS, REALMS, TECHNIQUES } from "./gameData";
 import { SCROLL_RECIPES } from "./craftingData";
 import { REALM_UNLOCK_ROADMAP } from "./storyQuests";
+import { featureOpen, type StoryFeature } from "../game/storyUnlocks";
 
 export const BREAKTHROUGH_TUNING = {
   /** Base success chance before bonuses (matches the original game). */
@@ -304,8 +305,25 @@ export function finalBreakthroughChance(
   );
 }
 
-/** What changes when reaching targetRealmIndex: stat increases and newly unlocked features. */
-export function describeRealmGains(fromIndex: number, targetRealmIndex: number) {
+/** Which part of the game a roadmap line belongs to (a story-led game names only what the tale has opened). */
+const UNLOCK_FEATURE: [RegExp, StoryFeature][] = [
+  [/Meridian|Vessel/, "meridians"],
+  [/Seclusion/, "path"],
+  [/Wardrobe|Mask|Dao Insight/, "dao"],
+  [/Companion|Dual-Harmony/, "companions"],
+  [/Campaign|Domain/, "campaigns"],
+  [/Gathering|Essence/, "gather"],
+  [/Forge|Scrolls/, "forge"],
+  [/Technique/, "sect"],
+  [/Samsara/, "samsara"],
+];
+
+/**
+ * What changes when reaching targetRealmIndex: stat increases and newly unlocked features. With the game, only what
+ * the tale has opened is named (audit, Dec 2026: Meridians, a wardrobe and “Chapter II unlocked” while the tale was
+ * still in Chapter I). Chapters are never named here: the Chronicle opens them, not the realm.
+ */
+export function describeRealmGains(fromIndex: number, targetRealmIndex: number, state?: Parameters<typeof featureOpen>[0]) {
   const from = REALMS[fromIndex] ?? REALMS[0];
   const to = REALMS[targetRealmIndex] ?? from;
   const stats = [
@@ -314,19 +332,36 @@ export function describeRealmGains(fromIndex: number, targetRealmIndex: number) 
     { label: "Passive Qi/s", from: from.passiveQi, to: to.passiveQi },
     { label: "Base Power", from: from.basePower, to: to.basePower },
   ];
+  const open = (line: string) => {
+    if (!state) return true;
+    const f = UNLOCK_FEATURE.find(([re]) => re.test(line))?.[1];
+    return !f || featureOpen(state, f);
+  };
   const unlocks: string[] = [];
   const roadmap = REALM_UNLOCK_ROADMAP.find((e) => e.realmIndex === targetRealmIndex);
-  if (roadmap) unlocks.push(roadmap.unlocks);
+  if (roadmap) {
+    // “Chapter II · The Exiled Genius · …”: a chapter and its title go together.
+    const parts = roadmap.unlocks.split(" · ");
+    const kept: string[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      if (/^Chapters? [IVXL]/.test(parts[i])) {
+        i++;
+        continue;
+      }
+      if (open(parts[i])) kept.push(parts[i]);
+    }
+    if (kept.length) unlocks.push(kept.join(" · "));
+  }
   TECHNIQUES.filter(
     (t) => t.unlockRealm === targetRealmIndex && !(roadmap?.unlocks ?? "").includes(t.name)
-  ).forEach((t) =>
-    unlocks.push(
+  ).forEach((t) => {
+    const line =
       t.unlockTowerLevel > 0
         ? `New technique: ${t.name} (needs Scripture Tower Lv.${t.unlockTowerLevel})`
-        : `New technique: ${t.name}`
-    )
-  );
-  unlocks.push("+2 Dao Insight for your Skill Tree");
+        : `New technique: ${t.name}`;
+    if (open(line)) unlocks.push(line);
+  });
+  if (open("Dao Insight")) unlocks.push("+2 Dao Insight for your Skill Tree");
   return { realm: to, stats, unlocks };
 }
 

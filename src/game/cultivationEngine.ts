@@ -114,9 +114,21 @@ function stepChunk(prev: GameState, from: number, to: number): GameState {
     state = withCult(state, { toxicity: Math.max(0, c.toxicity - decay) });
   }
 
-  // Acupoint finished opening.
-  const op = state.cultivation.opening;
-  if (op && op.endsAt <= to) state = finishAcupoint(state, op.id);
+  // Acupoint finished opening; with "Open in turn" on, the next ready one starts where it ended.
+  for (let guard = 0; guard < ACUPOINT_COUNT; guard++) {
+    const op = state.cultivation.opening;
+    if (op && op.endsAt <= to) {
+      state = finishAcupoint(state, op.id);
+      if (!state.cultivation.openInTurn) break;
+      const queued = startNextQueuedAcupoint(state, op.endsAt);
+      if (!queued) break;
+      state = queued;
+      continue;
+    }
+    // Nothing opening (the Qi or stones ran short earlier): the queue picks up again once they're there.
+    if (!op && state.cultivation.openInTurn) state = startNextQueuedAcupoint(state, to) ?? state;
+    break;
+  }
 
   // Seclusion over.
   const s = state.cultivation.seclusion;
@@ -452,6 +464,31 @@ export function startOpenAcupoint(state: GameState, id: string, now = Date.now()
   const p = parseAcupoint(id)!;
   next = withCult(next, { opening: { id, startedAt: now, endsAt: now + cost.seconds * 1000 } });
   return { ...next, log: log(next.log, next.day, `Began opening the ${p.channel.acupoints[p.index]} acupoint (${p.channel.name}).`) };
+}
+
+/** The first acupoint that can be opened now, in chart order (a channel through before the next, for its bonus). */
+export function nextQueuedAcupoint(state: GameState): string | null {
+  // At a full peak the queue pays from the dantian reserve only, so a breakthrough that is ready stays ready.
+  const peak = layerProgress(state.realmIndex, state.qi).peakFull;
+  for (const ch of CHANNELS) {
+    for (let i = 0; i < 3; i++) {
+      const id = acupointId(ch.id, i);
+      if (canOpenAcupoint(state, id).ok && (!peak || state.cultivation.reserve >= acupointCostFor(state, id).qi)) return id;
+    }
+  }
+  return null;
+}
+
+/** "Open in turn": starts the next ready acupoint, paying for it as a tap on Open does (null if none can open). */
+export function startNextQueuedAcupoint(state: GameState, now = Date.now()): GameState | null {
+  const id = nextQueuedAcupoint(state);
+  return id ? startOpenAcupoint(state, id, now) : null;
+}
+
+/** Turns "Open in turn" on or off; turning it on starts the next ready acupoint at once if none is opening. */
+export function setOpenInTurn(state: GameState, on: boolean, now = Date.now()): GameState {
+  const next = withCult(state, { openInTurn: on || undefined });
+  return on && !next.cultivation.opening ? startNextQueuedAcupoint(next, now) ?? next : next;
 }
 
 function finishAcupoint(state: GameState, id: string): GameState {

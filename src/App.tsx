@@ -9,19 +9,16 @@ import { GlossarySheet } from "./components/shell/GlossarySheet";
 import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, isVentureDuel, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, isVentureDuel, getMartial, grantCampaignWrit, huntProfile } from "./game/martialEngine";
 import { heavensFavour, invaderFall } from "./game/invaderVoice";
 import { applyWarSpoils, rollWarSpoils, type WarSpoils } from "./game/campaignSpoils";
-import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
 import { WarSpoilsCard } from "./components/world/WarSpoilsCard";
 import { TributeCard } from "./components/world/TributeCard";
-import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
-import { groveRepeatPref } from "./utils/duelPrefs";
 import { acquisitionsBetween } from "./game/acquisitions";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
@@ -45,6 +42,10 @@ import { GATHERING_NODES, RESOURCES, SCROLL_RECIPES, SECRET_GROVES } from "./dat
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, GearInstance, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
+import { useLinger } from "./utils/useLinger";
+import { breakthroughHeld } from "./game/breakthroughHold";
+import { canonNameTaken } from "./game/canonNames";
+import { deliverAllCommissions } from "./game/commissions";
 import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { StartupScreen } from "./components/StartupScreen";
 import { ZONES } from "./data/martial/zones";
@@ -107,13 +108,13 @@ import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
 import { storyWaiting } from "./components/companions/storyWaiting";
 import { CallingCard } from "./components/companions/CallingCard";
-import { ShadowCard, ShadowSlip } from "./components/shadow/ShadowCard";
-import { WordOfYouSheet, WordOfYouSlip } from "./components/rumours/WordOfYou";
+import { ShadowCard } from "./components/shadow/ShadowCard";
+import { WordOfYouSheet, wordDeck } from "./components/rumours/WordOfYou";
 import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
-import { EveScene, FestivalScene, SeasonCard, SeasonSheet, SeasonSlips } from "./components/seasons/SeasonScenes";
-import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
-import { lanternHost, shareEve, takeFestival } from "./game/seasonFeasts";
+import { EveScene, FestivalScene, SeasonCard, SeasonSheet } from "./components/seasons/SeasonScenes";
+import { eveTaken, festivalTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
+import { eveCompanions, lanternHost, shareEve, takeFestival } from "./game/seasonFeasts";
 import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
 import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
 import { GateMeetingModal } from "./components/companions/GateMeetingModal";
@@ -163,7 +164,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
 import { useCardTurn } from "./hooks/useCardTurn";
 import { getPref, setPref } from "./game/prefs";
-import { holdCards, onJumpRequest } from "./utils/windowNav";
+import { holdCards, holdSceneCover, onJumpRequest } from "./utils/windowNav";
 import { bondScenePace } from "./game/bondPacing";
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
@@ -582,18 +583,18 @@ export default function App() {
     handleStartCampaign,
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
-    handleStartGroveCombat,
     handleStartVentureDuel,
     handleResolveGroveVictory,
     handleToggleCombatSpeed,
     handleStartMission,
     handleClaimMission,
     handleReapDomainBenefit,
+    handleReapAllDomainBenefits,
     tribute,
     closeTribute,
   } = useWorldActions(game, setGame);
   const domainActions = useDomainActions(game, setGame);
-  const martialActions = useMartialActions(setGame, (id) => handleStartGroveCombat(id));
+  const martialActions = useMartialActions(setGame);
   const {
     handleUseIncense,
     handleMentorCompanion,
@@ -719,6 +720,9 @@ export default function App() {
   const [creatorOpen, setCreatorOpen] = useState<boolean>(
     () => !game.protagonist.customized
   );
+  // Kept mounted a moment after shutting so they slide away like every other window.
+  const creatorMounted = useLinger(creatorOpen);
+  const samsaraMounted = useLinger(samsaraOpen);
   const [guideOpen, setGuideOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const closeFinder = useCallback(() => setFinderOpen(false), []);
@@ -976,10 +980,13 @@ export default function App() {
     };
   }, []);
   const lastSaveAtRef = useRef(0);
+  const SAVE_EVERY_MS = 15_000;
   useEffect(() => {
     const now = Date.now();
     const elapsed = now - lastSaveAtRef.current;
-    if (elapsed >= 5000) {
+    // Every 15 s (the save is about 900 KB of text: every 5 s cost the phone a 45 ms hitch each time; perf audit,
+    // Dec 2026), and always when the app goes to the background (below).
+    if (elapsed >= SAVE_EVERY_MS) {
       lastSaveAtRef.current = now;
       saveState(game);
       return;
@@ -987,7 +994,7 @@ export default function App() {
     const timer = window.setTimeout(() => {
       lastSaveAtRef.current = Date.now();
       saveState(latestGameRef.current);
-    }, Math.max(900, 5000 - elapsed));
+    }, Math.max(900, SAVE_EVERY_MS - elapsed));
     return () => window.clearTimeout(timer);
   }, [game]);
 
@@ -1275,7 +1282,9 @@ export default function App() {
     // (owner, Dec 2026: a tap that did nothing read as broken).
     if (game.storyLed && !placeOpen(game, tab, sub)) {
       const when = placeOpensWith(game, tab, sub);
-      showShutNote(when ? `${when.label} · opens in Chapter ${roman(when.chapter)}` : "Opens later in the tale");
+      // Within the chapter you are in, name the scene that opens it (“opens in Chapter I” read wrong in Chapter I).
+      const here = when && when.chapter === game.storyChapterIndex + 1;
+      showShutNote(when ? (here ? `${when.label} · opens with ‘${when.title}’` : `${when.label} · opens in Chapter ${roman(when.chapter)}`) : "Opens later in the tale");
       return;
     }
     if (openRoot) setRootOpen(true);
@@ -1550,6 +1559,11 @@ export default function App() {
   /** Opens the full-screen breakthrough event (requirements → challenge → result). */
   const handleBreakthrough = () => {
     if (game.realmIndex >= REALMS.length - 1) return;
+    const held = breakthroughHeld(game);
+    if (held) {
+      showShutNote(`Breakthrough · opens with ‘${held}’`);
+      return;
+    }
     setBreakthroughOpen(true);
   };
 
@@ -1852,7 +1866,7 @@ export default function App() {
     setMinigame({
       id: "garden",
       title: "Tend the Herb Terraces",
-      bonusLabel: `Better care = higher crop quality. Success also gives +${Math.round((ACTION_TUNING.gardenTendSpeed - 1) * 100)}% growth speed`,
+      bonusLabel: `+${Math.round((ACTION_TUNING.gardenTendSpeed - 1) * 100)}% growth · better crops`,
       onDone: (result) => handleTendGarden(result),
     });
   };
@@ -2341,65 +2355,6 @@ export default function App() {
     };
   }, [game.activeCombat?.outcome, game.activeCombat?.speed]);
 
-  const relaunchAt = useRef(0);
-  const handleHuntGroveAgain = (groveId: string) => {
-    relaunchAt.current = Date.now();
-    // Claim and start the next duel in one step (both batch into one render), so the battle panel stays put and
-    // nothing pops out and back in between duels.
-    handleResolveGroveVictory();
-    handleStartGroveCombat(groveId);
-  };
-  // Keep hunting (utils/duelPrefs.ts), groves and guardians alike: a win is claimed and the next duel starts by
-  // itself, with no card in between (owner, Dec 2026: the claim card broke the run), until you press Stop, lose or
-  // withdraw. Each win goes on the run's tally; when it ends, one card shows the lot (GroveRunCard).
-  const [groveRun, setGroveRun] = useState<GroveRun | null>(null);
-  const [groveRunDone, setGroveRunDone] = useState<GroveRun | null>(null);
-  const groveRunRef = useRef<GroveRun | null>(null);
-  groveRunRef.current = groveRun;
-  const talliedCombat = useRef<unknown>(null);
-  const endGroveRun = (end: NonNullable<GroveRun["end"]>) => {
-    const run = groveRunRef.current;
-    groveRunRef.current = null;
-    setGroveRun(null);
-    if (run && run.wins > 0) setGroveRunDone({ ...run, end });
-  };
-  const repeatGroveRef = useRef(handleHuntGroveAgain);
-  repeatGroveRef.current = handleHuntGroveAgain;
-  useEffect(() => {
-    const c = game.activeCombat;
-    // A venture's trouble is fought once, never farmed (game/ventureDuel.ts).
-    if (!c || c.mode !== "grove" || isVentureDuel(c.targetId) || !groveRepeatPref()) return;
-    // A defeat ends the run once its card is closed (below), so the two cards never stack.
-    if (c.outcome === "defeat") {
-      runEndKind.current = "defeat";
-      return;
-    }
-    if (c.outcome !== "victory") return;
-    const id = c.targetId;
-    if (talliedCombat.current !== c) {
-      talliedCombat.current = c;
-      const grove = findDuelTarget(id);
-      const mark = id.startsWith("zoneboss_") ? guardianMarkOnWin(game, id.slice("zoneboss_".length)) : null;
-      setGroveRun((r) => addToRun(r, grove?.name ?? "", rollGroveSpoils(game, c), mark ? [`Guardian’s Mark ${mark.mark.roman}`] : []));
-    }
-    // A breath to see the blow land, then the next duel.
-    const t = window.setTimeout(() => {
-      if (groveRepeatPref()) repeatGroveRef.current(id);
-    }, 1100);
-    return () => window.clearTimeout(t);
-  }, [game.activeCombat?.outcome, game.activeCombat?.targetId, game.activeCombat?.mode]);
-  // The duel gone (a defeat closed, or you withdrew) while a run was on, and not just between two duels: it ends.
-  const runEndKind = useRef<NonNullable<GroveRun["end"]>>("withdrew");
-  useEffect(() => {
-    if (game.activeCombat || !groveRunRef.current) return;
-    if (Date.now() - relaunchAt.current < 800) return;
-    endGroveRun(runEndKind.current);
-    runEndKind.current = "withdrew";
-  }, [game.activeCombat]);
-  const handleGroveRepeatChange = (on: boolean) => {
-    if (!on) endGroveRun("stopped");
-  };
-
   const handleCombatAction = (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => {
@@ -2781,7 +2736,8 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
-        narrative: step.replyLine,
+        // Her last gate line is not repeated here (audit: the oath read it back word for word).
+        narrative: "",
         innerThought: step.innerThought,
         statLine: `Sworn to Cloudpeak · ${comp.combatRole} · ${comp.signatureSkill}`,
         sealText: "Sect Oath",
@@ -3455,7 +3411,9 @@ export default function App() {
 
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
-    const cleanName = name.trim().slice(0, 28) || "Mo Xuanye";
+    const typed = name.trim().slice(0, 28);
+    // A name the Script already holds (Lin Feng, a companion) would make the tale call you someone else.
+    const cleanName = typed && !canonNameTaken(typed) ? typed : "Mo Xuanye";
     const origin = ORIGINS.find((o) => o.id === originId) ?? ORIGINS[0];
     const trait = TRAITS.find((t) => t.id === traitId) ?? TRAITS[0];
     const isOpeningCreation = !game.protagonist.customized;
@@ -3662,8 +3620,9 @@ export default function App() {
       setPivotalScene({
         id: `story_${beat.id}_${Date.now()}`,
         kind: "breakthrough",
-        title: isEnding ? "Your ending" : shortTitle,
-        subtitle: beat.title,
+        // The moment is the title, the eyebrow where it belongs (as the prologue reads).
+        title: isEnding ? "Your ending" : beat.title,
+        subtitle: `Chapter ${roman(chapter.chapterNum)} · ${shortTitle}`,
         // The moment's own CG (or the chapter's painting), shown whole when it is painted.
         backdropUrl: storyArt(chapter.id, beat.id),
         isFullEventCg: hasStoryArt(beat.id),
@@ -3791,6 +3750,21 @@ export default function App() {
     };
   });
 
+  // Every ready commission at once (game/commissions.ts): each pays from what the ones before it left.
+  const handleDeliverAllCommissions = (ids: string[]) => {
+    const ctx = { playerPower: economy.playerPower, stoneMult: economy.skillBonuses.bondQuestStoneMult };
+    const at = Date.now();
+    const preview = deliverAllCommissions(game, ids, ctx, at);
+    if (!preview.delivered.length) return;
+    sound.breakthrough();
+    queueRewardBurst("stones", preview.delivered.reduce((n, d) => n + d.stones, 0), 0);
+    queueRewardBurst("insight", preview.delivered.reduce((n, d) => n + d.insight, 0), 110);
+    setGame((prev) => deliverAllCommissions(prev, ids, ctx, at).state);
+    // Each chapter replays from her page; play the one that left a keepsake (or the only one).
+    const shown = preview.delivered.find((d) => d.keepsake) ?? (preview.delivered.length === 1 ? preview.delivered[0] : undefined);
+    const comp = shown && game.companions.find((c) => c.id === shown.companionId);
+    if (shown && comp) showTaleScene(comp, shown.stepIndex, false, shown.stones, shown.keepsake);
+  };
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || !comp.recruited) return;
@@ -4006,10 +3980,21 @@ export default function App() {
   const unreadIdsNow = game.unreadCompanionIds ?? [];
   const sovereignIds = new Set(REALM_TARGETS.map((t) => t.linkedCompanionId));
   const unreadCompCount = unreadIdsNow.filter((id) => !sovereignIds.has(id)).length;
-  const realmsBadge =
-    REALM_TARGETS.filter((t) => unreadIdsNow.includes(t.linkedCompanionId ?? "") || hallHasNews(hallWaiting(game, t.id, Date.now()))).length +
-    // A summit of the Concord ready to hold.
-    (concordOpen(game) && concordReady(game).length > 0 ? 1 : 0);
+  // Each realm's hall news scans the whole gear bag once per regalia slot: worked out at most every 10 s, or when the
+  // unread list or the realm halls change, not on every tick (perf audit, Dec 2026).
+  const realmsBadgeRef = useRef<{ at: number; deps: unknown[]; n: number }>({ at: 0, deps: [], n: 0 });
+  const realmsBadgeDeps = [unreadIdsNow.join(","), game.domainCourts, game.inventoryGear, game.concord, game.currentLocationId];
+  if (Date.now() - realmsBadgeRef.current.at > 10_000 || realmsBadgeDeps.some((d, i) => d !== realmsBadgeRef.current.deps[i])) {
+    realmsBadgeRef.current = {
+      at: Date.now(),
+      deps: realmsBadgeDeps,
+      n:
+        REALM_TARGETS.filter((t) => unreadIdsNow.includes(t.linkedCompanionId ?? "") || hallHasNews(hallWaiting(game, t.id, Date.now()))).length +
+        // A summit of the Concord ready to hold.
+        (concordOpen(game) && concordReady(game).length > 0 ? 1 : 0),
+    };
+  }
+  const realmsBadge = realmsBadgeRef.current.n;
   const journalCounts = getJournalCounts(game);
 
 
@@ -4059,18 +4044,8 @@ export default function App() {
   // (owner, Dec 2026: the breakthrough stuttered; the hidden page cost about a third of each frame). A beat after it
   // opens, so it covers the page first; at once when it closes.
   const sceneCover = breakthroughOpen || Boolean(minigame);
-  useEffect(() => {
-    const root = document.documentElement;
-    if (!sceneCover) {
-      root.removeAttribute("data-scene-cover");
-      return;
-    }
-    const t = window.setTimeout(() => root.setAttribute("data-scene-cover", ""), 450);
-    return () => {
-      window.clearTimeout(t);
-      root.removeAttribute("data-scene-cover");
-    };
-  }, [sceneCover]);
+  // Counted with every other open scene (utils/windowNav.ts), so closing one never lifts another's cover.
+  useEffect(() => (sceneCover ? holdSceneCover() : undefined), [sceneCover]);
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
@@ -4208,6 +4183,7 @@ export default function App() {
   const seasonKey = seasonDue && quietOpen === "season" ? `season-${seasonNow().week}` : null;
   const callKey = game.pendingCalling && quietOpen === "call" ? `call-${game.pendingCalling.at}` : null;
   const [outfitFind, closeOutfitFind] = useOutfitFind(game);
+  const wordFresh = useMemo(() => wordDeck(game, 20).filter((c) => c.fresh).length, [game.reign?.events, game.rumoursSeen]); // eslint-disable-line react-hooks/exhaustive-deps
   // What waits on the Abode (WaitingRow), in the order it is shown.
   const CALL_LABEL: Record<string, string> = { walk: "A walk", work: "Work", notes: "Notes", notice: "Noticed" };
   const waitingItems: WaitingItem[] = [];
@@ -4222,9 +4198,18 @@ export default function App() {
     waitingItems.push({ kind: "season", c: seasonGreeter(game), label: sn.charAt(0).toUpperCase() + sn.slice(1) });
   }
   if (outfitFind) waitingItems.push({ kind: "outfit", glyph: "衣", label: "Outfit piece" });
+  // What used to stand as full-width slips above the Abode (a threat, the Lantern Festival, the season's Eve, the
+  // Word of you) waits here as chips too (audit, Dec 2026: the first screen was all notices, the cave below the fold).
+  const threat = game.shadow?.threat;
+  if (threat) waitingItems.push({ kind: "threat", glyph: "護", urgent: true, label: `Threat · ${Math.max(0, Math.ceil((threat.until - Date.now()) / 3_600_000))}h`, onTap: () => { setShadowDeferred(threat.at); setShadowReopen(true); } });
+  const sNow = seasonNow();
+  const festivalHost = sNow.festival && !festivalTaken(game) ? lanternHost(game) : null;
+  if (festivalHost) waitingItems.push({ kind: "festival", c: festivalHost, label: "Lanterns", onTap: () => setFestivalWith({ id: festivalHost.id, replay: false }) });
+  if (sNow.eve && !eveTaken(game) && eveCompanions(game).length) waitingItems.push({ kind: "eve", glyph: "夜", label: "The Eve", onTap: () => setSeasonOpen(true) });
+  if (wordFresh) waitingItems.push({ kind: "word", glyph: "聞", label: `Word · ${wordFresh >= 20 ? "20+" : wordFresh}`, onTap: () => setWordSheetOpen(true) });
   // Venture parcels: one chip for all of them, collected in one tap (owner, Dec 2026: the list had grown huge).
-  const parcelsWaiting = (game.inbox ?? []).filter((m) => m.kind === "parcel" && !m.claimed).length;
-  if (parcelsWaiting) waitingItems.push({ kind: "parcels", glyph: "貨", label: `Deliveries · ${parcelsWaiting}` });
+  const parcelsWaiting = (game.inbox ?? []).some((m) => m.kind === "parcel" && !m.claimed);
+  if (parcelsWaiting) waitingItems.push({ kind: "parcels", glyph: "貨", label: "Deliveries" });
   const waitingKinds = waitingItems.map((w) => w.kind).join(",");
   useEffect(() => {
     // The card the player opened has been answered (or gone): nothing is open any more.
@@ -4453,7 +4438,8 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenEpilogue={openEpilogue}
         onOpenStory={() => setStoryOpen(true)}
-        onOpenVentures={() => setVenturesOpen(true)}
+        // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
+        onOpenVentures={featureOpen(game, "companions") ? () => setVenturesOpen(true) : undefined}
       />
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
@@ -4478,6 +4464,7 @@ export default function App() {
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
     game,
+    onDeliverAllCommissions: handleDeliverAllCommissions,
     playerPower: economy.playerPower,
     actions: lifeActions,
     onPlayLive: openLiveGather,
@@ -4610,26 +4597,7 @@ export default function App() {
             onOpenStory={() => setStoryOpen(true)}
             onOpenMandates={() => handleActionJump("journal", "mandates")}
             onOpenSeason={() => setSeasonOpen(true)}
-            seasonSlips={
-              <>
-                <ShadowSlip
-                  game={game}
-                  onOpen={() => {
-                    setShadowDeferred(threatAt);
-                    setShadowReopen(true);
-                  }}
-                />
-                <SeasonSlips
-                  game={game}
-                  onSeason={() => setSeasonOpen(true)}
-                  onFestival={() => {
-                    const host = lanternHost(game);
-                    if (host) setFestivalWith({ id: host.id, replay: false });
-                  }}
-                />
-                <WordOfYouSlip game={game} onOpen={() => setWordSheetOpen(true)} />
-              </>
-            }
+            breakHeld={breakthroughHeld(game)}
             totalRealms={REALMS.length}
             qi={game.qi}
             tapQi={economy.tapQi}
@@ -4878,9 +4846,6 @@ export default function App() {
               handleResolveGroveVictory();
               if (c?.outcome === "victory" && isVentureDuel(c.targetId)) setTroubleSceneId(ventureDuelCompanion(c.targetId));
             }}
-            onHuntGroveAgain={handleHuntGroveAgain}
-            onGroveRepeatChange={handleGroveRepeatChange}
-            groveRunWins={groveRun?.wins ?? 0}
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
@@ -4892,6 +4857,7 @@ export default function App() {
             openCourt={courtReq}
             onCourtOpened={() => setCourtReq(null)}
             onReapDomainBenefit={handleReapDomainBenefit}
+            onReapAllDomainBenefits={handleReapAllDomainBenefits}
             gameState={game}
             onStartTravel={handleStartTravel}
             onBuyMerchantItem={handleBuyMerchantItem}
@@ -5369,12 +5335,17 @@ export default function App() {
         onToggleSound={toggleSound}
       />
 
-      {creatorOpen && (
+      {creatorMounted && (
         <CharacterCreatorModal
           isOpen={creatorOpen}
           game={game}
           initialTab={creatorTab}
           onClose={() => {
+            // On a new game the ✕ still begins the tale (it skipped the prologue and opened every tab at once).
+            if (!game.protagonist.customized) {
+              handleSaveProfile(game.protagonist.name || "Mo Xuanye", game.protagonist.originId ?? ORIGINS[0].id, game.protagonist.traitId ?? TRAITS[0].id);
+              return;
+            }
             setCreatorOpen(false);
             setCreatorTab("identity");
           }}
@@ -5384,8 +5355,9 @@ export default function App() {
         />
       )}
 
-      {samsaraOpen && (
+      {samsaraMounted && (
         <SamsaraModal
+          open={samsaraOpen}
           game={game}
           onConfirmRebirth={(heirloomUid) => {
             // The Wheel turns back: the opening scene again, told as the last life ended (data/story/prologue.ts).
@@ -5428,10 +5400,10 @@ export default function App() {
         open={Boolean(skillSheet)}
         onClose={() => setSkillSheet(null)}
         title={skillSheet ? SKILL_DEFS[skillSheet].name : ""}
-        subtitle="Life skill"
       >
         {skillSheet && (
-          <SkillScreen {...lifeViewProps} openSkill={skillSheet} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet record onJump={handleActionJump} />
+          <SkillScreen {...lifeViewProps} openSkill={skillSheet} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet record onJump={handleActionJump}
+            here={{ tab: currentTab, sub: currentTab === "cultivate" ? cultivateSubView : undefined }} />
         )}
       </Sheet>
       <GateMeetingModal
@@ -5515,7 +5487,6 @@ export default function App() {
       />
       <OutfitFindCard game={game} find={quietOpen === "outfit" ? outfitFind : null} onClose={closeOutfitFind} />
       <DeliveriesCard game={game} open={quietOpen === "parcels"} onClose={() => setQuietOpen(null)} onCollectAll={() => setGame((prev) => collectAllParcels(prev))} />
-      <GroveRunCard run={groveRunDone} onClose={() => setGroveRunDone(null)} />
       <TotalLevelCard game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />
       <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={Boolean(masteryNews) || quietOpen === "outfit" || Boolean(game.activeCombat)} />

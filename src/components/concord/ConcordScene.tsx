@@ -10,7 +10,7 @@ import { markArtSeen } from "../../game/artSeen";
 import { usePref } from "../../game/prefs";
 import { haptic } from "../../utils/haptics";
 import { LoreScope } from "../ui/LoreText";
-import { Button, InkIcon, cx } from "../ui";
+import { Button, InkIcon, cx, useSceneLayer } from "../ui";
 import { ArtView } from "../ArtView";
 import { BOOK_THEMES, blendThemes, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "../companions/bookThemes";
 import { MaidenProse } from "../companions/MaidenScene";
@@ -95,8 +95,10 @@ export const ConcordScene: React.FC<{
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
   }, [step]);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // The one scene entrance and exit; the page beneath rests while the scene covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
+  const closeRef = useRef(closeScene);
+  closeRef.current = closeScene;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && !viewing && closeRef.current();
     window.addEventListener("keydown", onKey);
@@ -129,7 +131,7 @@ export const ConcordScene: React.FC<{
 
   return createPortal(
     <LoreScope>
-      <div role="dialog" aria-modal="true" aria-label={s.title} className={cx("concord campaign-scene book-ink fixed inset-0 z-[60] overflow-clip", page.blended && "cc-blend")} style={page.style}>
+      <div role="dialog" aria-modal="true" aria-label={s.title} className={cx("concord campaign-scene book-ink fixed inset-0 z-[60] overflow-clip", page.blended && "cc-blend", sceneClass)} style={page.style}>
         {/* The painting behind it all: a tall one as it is, a wide one darkened under its own whole copy. */}
         {full ? (
           <img
@@ -148,7 +150,7 @@ export const ConcordScene: React.FC<{
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={closeScene}
           aria-label="Close"
           data-haptic="none"
           className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
@@ -240,7 +242,7 @@ export const ConcordScene: React.FC<{
                             +{CONCORD_TUNING.affection} Affection · +{CONCORD_TUNING.trust} Trust each{warmed ? ` · ${warmed} +${CONCORD_TUNING.warmed}` : ""} · Concord +{weightOf(s)}
                           </p>
                         )}
-                        <Button variant="primary" block onClick={onClose}>
+                        <Button variant="primary" block onClick={closeScene}>
                           {s.kind === "court" ? "Rise" : "Leave them be"}
                         </Button>
                       </>

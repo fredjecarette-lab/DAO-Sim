@@ -39,6 +39,7 @@ export interface ProductionStationProps {
   onConsumePill: (key: PillKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onDeliverCommission: (companionId: string) => void;
+  onDeliverAllCommissions?: (companionIds: string[]) => void;
   onManageGear: () => void;
   /** Opens the building's Upgrades tab (Sect screens only). */
   onOpenUpgrades?: () => void;
@@ -150,6 +151,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           onBrewPill={(k) => craft(k)}
           onConsumePill={props.onConsumePill}
           onDeliver={props.onDeliverCommission}
+          onDeliverAll={props.onDeliverAllCommissions}
         />
       )}
       {station === "forge" && (
@@ -165,6 +167,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           unlockedRecipes={game.unlockedRecipes}
           commissions={commissionsFor("forge")}
           onFulfillCommission={props.onDeliverCommission}
+          onDeliverAll={props.onDeliverAllCommissions}
           onForgeItem={(id) => craft(id)}
           status={status}
           toolbar={toolbar}
@@ -189,6 +192,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           companions={game.companions}
           commissions={commissionsFor("scrolls")}
           onFulfillCommission={props.onDeliverCommission}
+          onDeliverAll={props.onDeliverAllCommissions}
           onScribeScroll={(k) => craft(k)}
           status={status}
           toolbar={toolbar}

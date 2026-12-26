@@ -6,8 +6,14 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
  * of its own keeps it. Read once when the picture arrives, never per frame.
  */
 function keepHeads(el: HTMLImageElement): void {
-  const { naturalWidth: w, naturalHeight: h, clientWidth: bw, clientHeight: bh } = el;
-  if (!w || !bw || !bh || h < w * 1.1) return;
+  // Cheap checks first, so most pictures never force a layout read (one per picture cost a first companion page
+  // 133 ms; perf audit, Dec 2026): not upright, or not a centred cover crop by its classes.
+  const { naturalWidth: w, naturalHeight: h } = el;
+  if (!w || h < w * 1.1) return;
+  const cls = el.className;
+  if (typeof cls === "string" && (!cls.includes("object-cover") || /object-\[|object-(top|bottom|left|right)/.test(cls))) return;
+  const { clientWidth: bw, clientHeight: bh } = el;
+  if (!bw || !bh) return;
   if (bh / bw > (h / w) * 0.85) return; // the frame is about as upright as the picture: little is cut
   const cs = getComputedStyle(el);
   if (cs.objectFit !== "cover" || cs.objectPosition !== "50% 50%") return;

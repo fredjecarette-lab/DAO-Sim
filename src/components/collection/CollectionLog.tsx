@@ -102,7 +102,7 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
     const own = artFor("keepsakes", slot.ref, small);
     const src = own ?? artFor("figures/companions", slot.ref, small);
     return (
-      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-full", found ? "log-found" : "log-empty")} style={{ width: size, height: size }}>
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found" : "log-empty")} style={{ width: size, height: size }}>
         {src ? (
           <img src={src} alt="" draggable={false} className={cx("h-full w-full", own ? "object-contain p-1" : "object-cover object-top scale-[1.6] origin-top", !found && "opacity-25 grayscale")} />
         ) : (
@@ -115,7 +115,7 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
     // A guardian's cub: its painting (cubs/<zoneId>) once Gemini paints it, else its seal.
     const art = artFor("cubs", slot.ref, small);
     return (
-      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-full", found ? "log-found log-grand" : "log-empty")} style={{ width: size, height: size }}>
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found log-grand" : "log-empty")} style={{ width: size, height: size }}>
         {art ? (
           <img src={art} alt="" draggable={false} className={cx("h-full w-full object-contain p-1", !found && "opacity-25 grayscale")} />
         ) : (
@@ -124,13 +124,23 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
       </span>
     );
   }
+  // Gear and pets in the same tile as every other slot (empty: one dashed frame for every kind; found: gold-edged),
+  // the picture bare inside it (a tile of their own made the shelf a mix of three frames).
+  const inner = Math.round(size * 0.82);
   const icon =
     slot.kind === "pet" ? (
-      <ItemIcon kind="pet" itemKey={slot.ref} size={size} rarity={null} />
+      <ItemIcon kind="pet" itemKey={slot.ref} size={inner} rarity={null} bare />
     ) : (
-      <ItemIcon kind="gear" itemKey={RECIPES.get(slot.ref)?.slot ?? "weapon"} artKey={slot.ref} size={size} rarity={found && slot.grand ? "Legendary" : null} />
+      <ItemIcon kind="gear" itemKey={RECIPES.get(slot.ref)?.slot ?? "weapon"} artKey={slot.ref} size={inner} rarity={null} bare />
     );
-  return <span className={cx("relative inline-grid", !found && "opacity-30 grayscale")}>{icon}</span>;
+  return (
+    <span
+      className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found" : "log-empty", found && slot.grand && "log-grand")}
+      style={{ width: size, height: size }}
+    >
+      <span className={cx("grid place-items-center", !found && "opacity-30 grayscale")}>{icon}</span>
+    </span>
+  );
 };
 
 /** One shelf's slots, four to a row. */

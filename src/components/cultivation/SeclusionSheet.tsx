@@ -4,8 +4,9 @@ import { CULTIVATION_TUNING as T } from "../../data/cultivation/tuning";
 import { SCROLL_RECIPES } from "../../data/craftingData";
 import { calculateEconomyRates } from "../../data/gameData";
 import { guardCandidates, seclusionBlock, seclusionMult, recentSeclusionHours, seclusionRisk } from "../../game/cultivationEngine";
-import { Button, Chip, Seal, Sheet, cx } from "../ui";
+import { Button, Chip, Seal, Sheet, SmoothCollapse, cx } from "../ui";
 import { formatQi } from "./format";
+import { skipWhileClosed } from "../../utils/closedSheet";
 
 interface SeclusionSheetProps {
   open: boolean;
@@ -15,13 +16,27 @@ interface SeclusionSheetProps {
 }
 
 const HOURS = [1, 2, 3, 4, 5, 6, 7, 8];
+/** Guards shown before "More". */
+const GUARDS_SHOWN = 5;
 
 /** Closed-door Seclusion: pick 1–8 hours, wards and a guard; see the multiplier and the risk. */
-export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, game, onStart }) => {
+const SeclusionSheetView: React.FC<SeclusionSheetProps> = ({ open, onClose, game, onStart }) => {
   const [hours, setHours] = useState(8);
   const [guardId, setGuardId] = useState<string | undefined>(undefined);
   const [wards, setWards] = useState<string[]>([]);
-  const guards = guardCandidates(game);
+  const [showAllGuards, setShowAllGuards] = useState(false);
+  // The guard's risk cut grows with affection: the closest first, each with what she takes off.
+  const guards = [...guardCandidates(game)].sort((a, b) => b.affection - a.affection);
+  const topGuards = guards.slice(0, GUARDS_SHOWN);
+  const moreGuards = guards.slice(GUARDS_SHOWN);
+  const guardChip = (c: (typeof guards)[number]) => (
+    <Chip key={c.id} selected={guardId === c.id} onClick={() => setGuardId(c.id)}>
+      {c.name}
+      <span className={cx("tabular-nums", guardId === c.id ? "opacity-80" : "text-jade")}>
+        −{((T.guardRisk + c.affection * T.guardRiskPerAffection) * 100).toFixed(1)}%
+      </span>
+    </Chip>
+  );
   const ownedWards = T.wardItems.filter((w) => (game.scrolls[w.key as ScrollKey] ?? 0) > 0);
   const risk = useMemo(() => seclusionRisk(game, hours, guardId, wards), [game, hours, guardId, wards]);
   const rates = calculateEconomyRates(game);
@@ -131,12 +146,18 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
               <Chip selected={!guardId} onClick={() => setGuardId(undefined)}>
                 Nobody
               </Chip>
-              {guards.slice(0, 8).map((c) => (
-                <Chip key={c.id} selected={guardId === c.id} onClick={() => setGuardId(c.id)}>
-                  {c.name}
+              {topGuards.map(guardChip)}
+              {moreGuards.length > 0 && (
+                <Chip selected={!showAllGuards && moreGuards.some((c) => c.id === guardId)} onClick={() => setShowAllGuards((v) => !v)} aria-expanded={showAllGuards}>
+                  {showAllGuards ? "Fewer" : `More (${moreGuards.length})`}
                 </Chip>
-              ))}
+              )}
             </div>
+          )}
+          {moreGuards.length > 0 && (
+            <SmoothCollapse open={showAllGuards}>
+              <div className="flex flex-wrap gap-x-1">{moreGuards.map(guardChip)}</div>
+            </SmoothCollapse>
           )}
         </section>
 
@@ -160,3 +181,6 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
     </Sheet>
   );
 };
+
+/** Closed, it skips the game's ticks (skipWhileClosed). */
+export const SeclusionSheet = React.memo(SeclusionSheetView, skipWhileClosed);

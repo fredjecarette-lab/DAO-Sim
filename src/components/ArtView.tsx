@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Minimize2 } from "lucide-react";
 import { DaoImg } from "./DaoImg";
 import { ZoomPane } from "./ZoomPane";
+import { useSceneLayer } from "./ui/useSceneLayer";
 
 export interface ArtViewImage {
   src: string;
@@ -14,7 +15,9 @@ export interface ArtViewImage {
  * chat's header, a picture icon). Several images (group talk) stand side by side. Pinch to look closer (ZoomPane); tap anywhere
  * while zoomed out, the eye, or the phone's back button to return to the conversation.
  */
-export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> = ({ images, onClose }) => {
+export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> = ({ images, onClose: close }) => {
+  // The one scene entrance and exit; the page beneath rests while it is open (ui/useSceneLayer).
+  const { sceneClass, leave: onClose } = useSceneLayer(close);
   // Back / Escape closes only this view, not the conversation underneath.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -28,7 +31,7 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
   }, [onClose]);
   return (
     <div
-      className="anim-fade fixed inset-0 z-[80] bg-[#0e0f13]"
+      className={`${sceneClass} fixed inset-0 z-[80] bg-[#0e0f13]`}
       role="dialog"
       aria-modal="true"
       aria-label="Illustration"

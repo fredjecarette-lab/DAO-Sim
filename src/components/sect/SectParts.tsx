@@ -14,6 +14,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelForXp } from "../../data/skills/xp";
 import { DaoImg } from "../DaoImg";
+import { smallArt } from "../../utils/smallArt";
 import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Sheet, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
@@ -166,6 +167,8 @@ export const CommissionsPanel: React.FC<{
   commissions: ActiveBondCommission[];
   deliverLabel: string;
   onDeliver?: (companionId: string) => void;
+  /** Deliver every ready one at once (game/commissions.ts). */
+  onDeliverAll?: (companionIds: string[]) => void;
 }> = (props) =>
   props.commissions.length ? (
     <HallTiles>
@@ -177,7 +180,8 @@ export const CommissionsTile: React.FC<{
   commissions: ActiveBondCommission[];
   deliverLabel: string;
   onDeliver?: (companionId: string) => void;
-}> = ({ commissions, deliverLabel, onDeliver }) => {
+  onDeliverAll?: (companionIds: string[]) => void;
+}> = ({ commissions, deliverLabel, onDeliver, onDeliverAll }) => {
   const nav = useGameNav();
   const sleek = useSleek();
   const [open, setOpen] = useState(false);
@@ -197,6 +201,20 @@ export const CommissionsTile: React.FC<{
         onClick={() => setOpen(true)}
       />
       <Sheet open={open} onClose={() => setOpen(false)} title="Commissions" subtitle={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`}>
+      {/* Many ready at once (17 of 19 in a long game): one tap for all, the same delivery as each row's. */}
+      {onDeliverAll && ready > 1 && (
+        <Button
+          variant="jade"
+          block
+          className="mb-3"
+          onClick={() => {
+            onDeliverAll(commissions.filter((c) => c.canComplete).map((c) => c.companionId));
+            setOpen(false);
+          }}
+        >
+          {deliverLabel} all ({ready})
+        </Button>
+      )}
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="py-2.5 first:pt-0 last:pb-0">
@@ -212,7 +230,7 @@ export const CommissionsTile: React.FC<{
                 aria-label={`${cm.companionName}'s request: ${cm.stepTitle}`}
               >
                 <DaoImg
-                  src={cm.portraitUrl}
+                  src={smallArt(cm.portraitUrl) ?? cm.portraitUrl}
                   alt={cm.companionName}
                   className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
                 />
@@ -220,7 +238,7 @@ export const CommissionsTile: React.FC<{
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                     {cm.companionName} · {cm.stepTitle}
                   </div>
-                  <span className="text-[11px] font-semibold text-gold">Profile ›</span>
+                  <span className="text-[11px] font-semibold text-gold">{cm.gender === "male" ? "His" : "Her"} tale ›</span>
                 </div>
               </button>
               {onDeliver &&

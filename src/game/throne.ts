@@ -451,9 +451,9 @@ export function throneFacts(state: GameState, pool: AudiencePetition[] = PETITIO
   const low = order.filter((n) => n <= THRONE_RULES.orderLow).length;
   return [
     waiting > 0 ? `${waiting} waiting` : getThrone(state).heard.length ? `${getThrone(state).heard.length} heard` : "",
-    pressureShown(state) > 0 ? `Alliance ${pressureShown(state)}` : "",
-    high > 0 ? `Order ▲ ${high} ${high === 1 ? "region" : "regions"}` : "",
-    low > 0 ? `Unrest ${low}` : "",
+    // The Alliance has its own bar in the sheet; Order and unrest in words, not signs.
+    high > 0 ? `${high} ${high === 1 ? "region" : "regions"} rising` : "",
+    low > 0 ? `${low} in unrest` : "",
   ]
     .filter(Boolean)
     .join(" · ");

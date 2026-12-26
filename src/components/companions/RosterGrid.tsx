@@ -10,6 +10,7 @@ import { DaoImg } from "../DaoImg";
 import { rosterPortrait } from "../../data/companionIllustrations";
 import { smallArt } from "../../utils/smallArt";
 import { Seal, cx } from "../ui";
+import { shortStatus } from "./CompanionCard";
 
 /** The seal's character for what is waiting (CompanionCard.companionStatus). */
 function statusGlyph(status: string): string {
@@ -83,7 +84,7 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
           </span>
           {cols === 2 && (
             <span className={cx("block w-full truncate text-[11.5px] leading-snug", status ? "font-semibold text-jade" : "text-ink-3")}>
-              {status ?? c.title}
+              {status ? shortStatus(status) : c.title}
             </span>
           )}
         </button>

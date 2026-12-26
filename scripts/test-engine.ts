@@ -18,7 +18,7 @@ import { spawnSync } from "node:child_process";
 
 import { TRAIL_LINES, TRAIL_RIDDLES, TRAIL_TREASURES } from "../src/data/trails";
 import { TRAIL_SKILL_GAIN, TRAIL_TIER, TRAIL_TUNING, abandonTrail, handOver, knowsCraft, makeSteps, openSlip, rollSlipForGathering, rollSlipForKills, searchNeeded, stepRiddle, stepTrail } from "../src/game/trails";
-import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../src/game/domainTribute";
+import { DOMAIN_TRIBUTE_QI_PCT, applyTribute, domainTributeCooldownMs, readyTributes, reapAllTributes, tributeFor } from "../src/game/domainTribute";
 import { mandateStones } from "../src/game/mandateReward";
 import { offerSurplus, surplusOf } from "../src/game/surplus";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
@@ -111,7 +111,7 @@ import {
   mendReady,
 } from "../src/game/consequences";
 import { ZONES } from "../src/data/martial/zones";
-import { MASTERY_KILLS, masteryXpBonus, setMoveOnMastered, startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
+import { MASTERY_KILLS, groundMastered, masteryXpBonus, setMoveOnMastered, startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { hurryBuildCost } from "../src/data/timedActions";
 import { groveHunt, groveRespawnMs, groveStats, groveGroundIndex, huntFoeStats, rollGroveKill, startGroveHunt } from "../src/game/martialEngine";
 import { rollGroveSpoils } from "../src/game/groveSpoils";
@@ -153,6 +153,7 @@ import { GATHERING_REPLIES } from "../src/data/companions/gatheringLines";
 import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
 import { rebirthState } from "../src/hooks/useCultivationActions";
 import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writeInscription } from "../src/game/cultivationEngine";
+import { nextQueuedAcupoint, setOpenInTurn, startOpenAcupoint, stepCultivation } from "../src/game/cultivationEngine";
 import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
@@ -160,7 +161,7 @@ import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompani
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -815,6 +816,35 @@ test("mastery: a lasting XP bonus, and (when chosen) an idle hunt moves on once 
   assert.equal(masteryXpBonus(many), 0.5);
 });
 
+test("move on when mastered goes on to the guardian, and past it to the next ground", () => {
+  // Every creature of the first ground mastered but its guardian, never fought: the hunt sat on the elite for good and
+  // the next ground never opened (Dec 2026).
+  const z0 = ZONES[0];
+  const g = hunter(3) as GameState;
+  const all = Object.fromEntries([...z0.monsters, z0.elite].map((mon) => [mon.id, MASTERY_KILLS]));
+  g.martial = { ...g.martial!, bossesDefeated: [], kills: all };
+  assert.ok(!zoneUnlocked(g, 1), "the test expects the next ground shut");
+  const onElite = startHunt(setMoveOnMastered(g, true), z0.id, z0.elite.id)!;
+  const real = Math.random;
+  let seed = 11;
+  Math.random = () => 0.3 + 0.7 * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let after: GameState, done: GameState;
+  try {
+    after = stepLifeSkills(onElite, 60 * 60_000);
+    const nearly = { ...after, martial: { ...after.martial!, kills: { ...after.martial!.kills, [z0.boss.id]: MASTERY_KILLS - 1 } } } as GameState;
+    done = stepLifeSkills(nearly, 60 * 60_000);
+  } finally {
+    Math.random = real;
+  }
+  assert.equal(after.activeTask?.kind === "hunt" && after.activeTask.monsterId, z0.boss.id, "the hunt did not go on to the guardian");
+  assert.ok((after.martial!.kills[z0.boss.id] ?? 0) > 0, "the guardian was not hunted");
+  assert.ok(zoneUnlocked(after, 1), "the guardian's fall did not open the next ground");
+  // The guardian one kill from mastered: the ground is done and the hunt goes on to the next one.
+  assert.ok(groundMastered(done, 0), "the ground was not mastered");
+  const task = done.activeTask?.kind === "hunt" ? done.activeTask : null;
+  assert.equal(task?.zoneId, ZONES[1].id, "the hunt did not move on to the next ground");
+});
+
 test("the breakthrough slip says when Qi goes to waste and what to do about a missing herb", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const now = 2_000_000_000_000;
@@ -1006,6 +1036,75 @@ test("working side by side: XP, hours, bond, scenes and the keepsake", () => {
   assert.equal(loaded.lifeSkills.totalMilestone, 400, "the announced total level was lost on load (its card would show again)");
 });
 
+test("one place at a time: an overseer can't also work beside you, nor someone beside you oversee", async () => {
+  const { assignOverseer } = await import("../src/game/skillsEngine");
+  const { mateCraft, overseerCraft } = await import("../src/game/workTogether");
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const id = "linyue";
+  const s0 = { ...base, companions: base.companions.map((c) => (c.id === id ? { ...c, recruited: true } : c)) } as typeof base;
+  const over = assignOverseer(s0, "mining", id);
+  assert.equal(overseerCraft(over, id), "mining");
+  assert.equal(setWorkmate(over, "mining", id), over, "an overseer was set beside you too");
+  assert.equal(setWorkmate(over, "alchemy", id), over, "an overseer was set beside you at another craft");
+  const beside = setWorkmate(s0, "mining", id);
+  assert.equal(mateCraft(beside, id), "mining");
+  assert.equal(assignOverseer(beside, "logging", id), beside, "someone beside you was made an overseer too");
+  // Dismissed from the post, they can come.
+  const freed = assignOverseer(over, "mining", null);
+  assert.equal(mateCraft(setWorkmate(freed, "mining", id), id), "mining");
+  // An older save with both: on load the overseer stays at the post and leaves your side.
+  const both = { ...over, lifeSkills: { ...over.lifeSkills, work: { mates: { mining: id } } } } as typeof base;
+  const loaded = normalizeState(JSON.parse(JSON.stringify(both)));
+  assert.equal(overseerCraft(loaded, id), "mining");
+  assert.equal(mateCraft(loaded, id), undefined, "still beside you after load");
+});
+
+test("deliver all: every ready commission, each paid from what the ones before left", async () => {
+  const { deliverAllCommissions, deliverCommission } = await import("../src/game/commissions");
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const ids = base.companions.filter((c) => !c.staysInDomain).slice(0, 3).map((c) => c.id);
+  const ctx = { playerPower: 1e9, stoneMult: 1 };
+  const recruited = { ...base, companions: base.companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection: 100, trust: 100 } : c)) } as typeof base;
+  // Exactly the goods all three first chapters ask for (each companion's differs).
+  const supply = (drop?: string) => {
+    const s = JSON.parse(JSON.stringify(recruited)) as typeof base;
+    s.stones = 0;
+    for (const id of ids) {
+      const st = getCompanionBondQuest(s.companions.find((c) => c.id === id)!, s).steps[0];
+      const add = (bag: Record<string, number>, req?: Partial<Record<string, number>>) =>
+        Object.entries(req ?? {}).forEach(([k, n]) => (bag[k] = (bag[k] ?? 0) + (n ?? 0)));
+      add(s.resources as Record<string, number>, st.reqResources);
+      add(s.herbs as Record<string, number>, st.reqHerbs);
+      add(s.scrolls as Record<string, number>, st.reqScrolls);
+      add(s.pills as Record<string, number>, { qiPill: st.reqPills ?? 0, lotusIncense: st.reqIncense ?? 0 });
+      s.stones += st.reqStones ?? 0;
+      const first = Object.keys(st.reqResources ?? {})[0];
+      if (id === drop && first) (s.resources as Record<string, number>)[first] -= 1;
+    }
+    return s;
+  };
+  const s0 = supply();
+  // One at a time and all at once end the same.
+  let one = s0;
+  for (const id of ids) one = deliverCommission(one, id, ctx, 1000)?.state ?? assert.fail(`${id}: could not deliver`);
+  const all = deliverAllCommissions(s0, ids, ctx, 1000);
+  assert.equal(all.delivered.length, ids.length, "all three should be delivered");
+  for (const id of ids) assert.equal(all.state.companionQuests?.[id], 1, `${id}: tale not advanced`);
+  assert.equal(all.state.stones, one.stones);
+  assert.equal(all.state.insightPoints, one.insightPoints);
+  assert.deepEqual(all.state.resources, one.resources);
+  for (const [k, n] of Object.entries(all.state.resources)) assert.ok((n ?? 0) >= 0, `${k} below 0`);
+  // Already delivered: a second "Deliver all" does nothing until the rest has passed.
+  assert.equal(deliverAllCommissions(all.state, ids, ctx, 2000).delivered.length, 0, "delivered twice");
+  // One piece short: the others go, one waits, nothing goes below 0.
+  const needy = ids.find((id) => Object.keys(getCompanionBondQuest(s0.companions.find((c) => c.id === id)!, s0).steps[0].reqResources ?? {}).length);
+  if (needy) {
+    const r = deliverAllCommissions(supply(needy), ids, ctx, 1000);
+    assert.equal(r.delivered.length, ids.length - 1, "one short of goods should wait");
+    for (const [k, n] of Object.entries(r.state.resources)) assert.ok((n ?? 0) >= 0, `${k} below 0`);
+  }
+});
+
 test("treasure trails: slips drop, riddles lead on, the casket pays and fills the log", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   for (const z of ZONES) assert.ok(TRAIL_RIDDLES.hunt[z.id] && TRAIL_RIDDLES.gather[z.id], `no riddle for ${z.id}`);
@@ -1095,6 +1194,26 @@ test("domain tribute: hours apart and a small share of Qi (no longer every 90 se
   assert.ok(domainTributeCooldownMs(5 * 15 * 60) >= 2.5 * 3_600_000, "the Dao Tree shortens it, within bounds");
   assert.ok(domainTributeCooldownMs(1e9) >= 2.5 * 3_600_000, "never down to minutes");
   assert.ok(DOMAIN_TRIBUTE_QI_PCT <= 0.05, "the Qi share stays small");
+});
+
+test("Reap all: every ready sovereign's gift at once, on one card, and none twice", () => {
+  const base = fresh();
+  const now = 2_000_000_000_000;
+  const [a, b, c] = REALM_TARGETS;
+  const s = {
+    ...base,
+    realmStatus: { ...base.realmStatus, [a.id]: "allied", [b.id]: "dominated", [c.id]: "allied" },
+    domainBenefitCooldowns: { [c.id]: now + 60_000 },
+  } as GameState;
+  assert.deepEqual(readyTributes(s, now), [a.id, b.id], "the waiting realm counted as ready");
+  const { state: after, spoils } = reapAllTributes(s, now);
+  assert.equal(spoils?.shares?.length, 2, "one card should hold both shares");
+  assert.equal(after.stones - s.stones, spoils!.stones, "the card's stones and the purse disagree");
+  assert.equal(spoils!.stones, spoils!.shares!.reduce((n, t) => n + t.stones, 0));
+  assert.equal(readyTributes(after, now).length, 0, "a reaped gift was still ready");
+  assert.equal(reapAllTributes(after, now).spoils, null, "a second Reap all took something");
+  const one = tributeFor(s, a.id, now)!;
+  assert.equal(applyTribute(applyTribute(s, one, now), one, now).stones, s.stones + one.stones, "one gift was taken twice");
 });
 
 test("sect bounties: only reachable jobs are offered, stale ones rotate, and the pay keeps up with income", () => {
@@ -1750,6 +1869,28 @@ test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after 
     assert.deepEqual(spareGear(s, "Common").map((g) => g.uid), []);
   });
 
+  test("smelt duplicates melts copies no better than the one that stays, never worn, kept or finer ones", () => {
+    const best = piece("weapon", "Spirit", 100);
+    const copy = piece("weapon", "Common", 50);
+    const copy2 = piece("weapon", "Common", 40);
+    const kept = { ...piece("weapon", "Common", 30), locked: true };
+    const lone = piece("armor", "Common", 40);
+    let s = bag([best, copy, copy2, kept, lone]);
+    assert.deepEqual(duplicateGear(s, "Earth").map((g) => g.uid), [copy2.uid, copy.uid], "plainest first; the best, the kept and a lone piece stay");
+    assert.deepEqual(duplicateGear(s, "Common").length, 2);
+    // The worn piece is the one that stays when it is the strongest; a worn copy is never melted.
+    s = { ...bag([best, copy, copy2]), protagonistGear: { weapon: copy.uid } };
+    assert.deepEqual(duplicateGear(s, "Earth").map((g) => g.uid), [copy2.uid]);
+    // A copy of a higher grade than the strongest stays (a tempered Common can outweigh a raw Spirit).
+    const strongCommon = piece("weapon", "Common", 200);
+    s = bag([strongCommon, best]);
+    assert.deepEqual(duplicateGear(s, "Earth").map((g) => g.uid), [], "the finer grade stays");
+    // Smelting them through the engine leaves the one that stays.
+    s = bag([best, copy, copy2, lone]);
+    const after = smeltGear(s, duplicateGear(s, "Earth").map((g) => g.uid));
+    assert.deepEqual(after.inventoryGear.map((g) => g.uid).sort(), [best.uid, lone.uid].sort());
+  });
+
   test("fusing three alike makes the next rarity on the best base with the highest temper", () => {
     const a = piece("weapon", "Common", 100, 0);
     const b = piece("weapon", "Common", 80, 5);
@@ -1952,13 +2093,13 @@ test("ventures send goods back over time, offline too, and stay well below their
   }
   assert.equal(collectParcel(got, p.id), got, "collected once");
   assert.ok(!parcel(got));
-  // Collect all: every waiting parcel at once, the totals summed beforehand; all of them count once on the badge.
+  // Collect all: every waiting parcel at once, the totals summed beforehand.
   const second = { ...p, id: "parcel_2", companionId: "other", goods: [{ kind: "stones" as const, n: 500 }] };
   const two = { ...s, inbox: [second, ...(s.inbox ?? [])] };
   const sum = waitingParcels(two);
   assert.equal(sum.parcels.length, 2);
   assert.equal(sum.deliveries, (p.count ?? 1) * 2);
-  assert.equal(unreadMessages({ companionWord: null, inbox: (two.inbox ?? []).map((m) => ({ ...m, read: true })) }), 1, "parcels count once");
+  assert.equal(unreadMessages({ companionWord: null, inbox: two.inbox ?? [] }), 0, "parcels have their own chip, not the Messages badge");
   const all = collectAllParcels(two);
   assert.equal(waitingParcels(all).parcels.length, 0, "all collected");
   assert.ok(all.stones >= s.stones + 500);
@@ -3112,6 +3253,32 @@ test("at the top of the path, Qi writes pages of the Unwritten", () => {
   assert.equal(n.cultivation.reserve, 0, "the reserve pays first");
   assert.ok(inscriptionCost(n)! > cost, "each page costs a little more");
   assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
+});
+
+test("Open in turn: when an acupoint finishes, the next ready one starts and is paid for", () => {
+  const now = 1_800_000_000_000;
+  const s = fresh();
+  s.qi = realmQiTotal(0);
+  s.stones = 1e12;
+  s.cultivation = { ...s.cultivation, reserve: 1e12 };
+  const one = startOpenAcupoint(s, nextQueuedAcupoint(s)!, now)!;
+  const plain = stepCultivation(one, 6 * 3600_000, now + 6 * 3600_000);
+  assert.equal(plain.cultivation.acupoints.length, 1, "without the queue, one at a time");
+  assert.equal(plain.cultivation.opening, null);
+  const on = setOpenInTurn(s, true, now);
+  assert.ok(on.cultivation.opening, "turning it on starts the next ready acupoint");
+  assert.ok(on.stones < s.stones, "and pays for it");
+  const after = stepCultivation(on, 6 * 3600_000, now + 6 * 3600_000);
+  assert.ok(after.cultivation.acupoints.length >= 3, `the queue keeps opening (${after.cultivation.acupoints.length})`);
+  assert.ok(after.stones < on.stones, "each one paid as a tap on Open would");
+  const r = normalizeState(JSON.parse(JSON.stringify(after)));
+  assert.equal(r.cultivation.openInTurn, true, "the choice survives a reload");
+  const off = setOpenInTurn(after, false, now);
+  assert.equal(off.cultivation.openInTurn, undefined);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(s))).cultivation.openInTurn, undefined, "old saves load without it");
+  const bare = { ...s, cultivation: { ...s.cultivation, reserve: 0 } };
+  assert.ok(startOpenAcupoint(bare, "lung:0", now), "by hand it can be paid from the peak's Qi");
+  assert.equal(nextQueuedAcupoint(bare), null, "the queue never takes a ready breakthrough's Qi");
 });
 
 test("the new save fields survive a reload", () => {
@@ -5979,4 +6146,16 @@ test("each woman's Unwritten night is written, painted, and waits for her thread
   assert.ok(s.bookJournal?.[id]?.some((e) => e.k === "unwrittenNight"), "kept in her book");
   const again = spendUnwrittenNight(s, id, 0, 2000);
   assert.equal(again.companions.find((c) => c.id === id)!.affection, her().affection, "only once");
+});
+
+test("the first breakthrough waits for its scene in a story-led game, and only the first", async () => {
+  const { breakthroughHeld } = await import("../src/game/breakthroughHold");
+  const at = (ch: number, b: number, realm = 0, storyLed = true) =>
+    breakthroughHeld({ storyLed, realmIndex: realm, storyChapterIndex: ch, storyBeatIndex: b });
+  assert.equal(at(0, 0), "First Breath of Qi");
+  assert.equal(at(0, 7), null, "on its own scene");
+  assert.equal(at(0, 6), "First Breath of Qi", "the scene before it");
+  assert.equal(at(1, 0), null, "past it");
+  assert.equal(at(0, 0, 0, false), null, "an old save is never held");
+  assert.equal(at(0, 0, 1), null, "only the first realm");
 });

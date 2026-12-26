@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Flame, Castle, Users, Hammer, Swords, ChevronDown } from "lucide-react";
-import { RibbonTabs, Seal, SmoothCollapse, Stagger, cx } from "./ui";
+import { FadeSwitch, RibbonTabs, Seal, SmoothCollapse, Stagger, cx } from "./ui";
 import { HANDBOOK, type HandbookChapter } from "../data/handbook";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { DaoImg } from "./DaoImg";
@@ -26,7 +26,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll II",
     title: "Restore Your Sect & Craft Workshops",
-    desc: "Raise buildings across Cloudpeak Valley (each build takes real time, from minutes to a night or two), tend the Spirit Garden, brew elixirs in the Alchemy Hall, forge blades at the Artifact Forge, and scribe battle talismans. Below the Sect map, three Sect Bounties give every check-in a small goal.",
+    desc: "Raise buildings across Cloudpeak Valley (each build takes real time, from minutes to a night or two), tend the Herb Terrace, brew elixirs in the Alchemy Hall, forge blades at the Artifact Forge, and scribe battle talismans. Below the Sect map, three Sect Bounties give every check-in a small goal.",
     sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     icon: Hammer,
     tone: "text-gold",
@@ -57,8 +57,8 @@ const FLOW_STEPS = [
   },
   {
     step: "Scroll VI",
-    title: "Master the Hundred Life Skills",
-    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or trapping; one to three spots per craft in each of the 14 regions, by what its land holds, and a few hidden ones) even while away, work it by hand (a short minigame) for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery, every skill opens four Mastery perks (Lv 15/35/60/90), and Lv.99 earns a Dao Seal.",
+    title: "Master the Life Skills",
+    desc: "Character › Life holds 19 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or trapping; one to three spots per craft in each of the 14 regions, by what its land holds, and a few hidden ones) even while away, work it by hand (a short minigame) for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery, every skill opens four Mastery perks (Lv 15/35/60/90), and Lv.99 earns a Dao Seal.",
     sceneUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
     icon: Hammer,
     tone: "text-gold",
@@ -82,7 +82,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll IX",
     title: "Patronage & Re-forging",
-    desc: "Once a companion trusts you (40 Affection or Brotherhood), they share a venture they dream of. Fund it in three rounds on their page or from the Ventures ledger (the gold button on the roster): each plays a scene and adds a bonus for this life, and the third is a grand opening with a keepsake. Trouble comes after the first round; how you answer it is remembered. Funded ventures send goods to Messages every 8 hours. In the Bag, re-forge gear for new bonus stats or raise its rarity up to Immortal. Tap the Spirit Stone counter to see every place your stones can go. From Chapter III, the Throne on the Sect map: give companions the eight offices (the realm maidens can hold one once her realm is won), hold the daily audience, mind the Righteous Alliance's pressure, and let the Empress decide or stay a grave case. Grave cases send a letter; a region in unrest sends its own case.",
+    desc: "Once a companion trusts you (40 Affection or Brotherhood), they share a venture they dream of. Fund it in three rounds on their page or from the Ventures ledger (the gold button on the roster): each plays a scene and adds a bonus for this life, and the third is a grand opening with a keepsake. Trouble comes after the first round; how you answer it is remembered. Funded ventures send goods every 8 hours: tap Deliveries on the Abode to collect them all. In the Bag, re-forge gear for new bonus stats or raise its rarity up to Immortal. Tap the Spirit Stone counter to see every place your stones can go. From Chapter III, the Throne on the Sect map: give companions the eight offices (the realm maidens can hold one once her realm is won), hold the daily audience, mind the Righteous Alliance's pressure, and let the Empress decide or stay a grave case. Grave cases send a letter; a region in unrest sends its own case.",
     sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     icon: Hammer,
     tone: "text-gold",
@@ -160,7 +160,7 @@ const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; on
   </li>
 );
 
-export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose, chapter, z }) => {
+const GameplayGuideModalView: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose, chapter, z }) => {
   const [tab, setTab] = useState<GuideTab>("overview");
   const [openChapter, setOpenChapter] = useState<string | null>("start");
   useEffect(() => {
@@ -197,6 +197,7 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
       onChange={setTab}
       label="Guide sections"
     />
+    <FadeSwitch switchKey={tab} index={tab === "overview" ? 0 : 1}>
     {tab === "overview" ? (
     <Stagger as="ol" className="divide-y divide-[color:var(--hairline)]">
       {FLOW_STEPS.map((item) => {
@@ -235,6 +236,10 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
         ))}
       </ol>
     )}
+    </FadeSwitch>
   </ParchmentDialog>
   );
 };
+
+/** Closed, it skips the game's ticks (App re-renders every tick; like utils/closedSheet.ts › skipWhileClosed). */
+export const GameplayGuideModal = React.memo(GameplayGuideModalView, (prev, next) => !prev.isOpen && !next.isOpen);

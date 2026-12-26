@@ -270,9 +270,11 @@ const PivotalSceneBody: React.FC<{
       <h2 id="pivotal-scene-title" className="mt-0.5 font-heading text-[19px] font-bold leading-snug text-ink">
         {scene.title}
       </h2>
-      <p className="mt-2 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-2">
-        {sceneText(scene.narrative, "text-ink-3")}
-      </p>
+      {scene.narrative && (
+        <p className="mt-2 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-2">
+          {sceneText(scene.narrative, "text-ink-3")}
+        </p>
+      )}
       {scene.innerThought && (
         <blockquote className="mt-3 border-l-[3px] border-gold pl-3 font-heading text-[13px] italic leading-relaxed text-[#593b8b]">
           &ldquo;{scene.innerThought}&rdquo;

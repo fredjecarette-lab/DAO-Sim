@@ -37,7 +37,7 @@ try {
 // Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
 let SMALL_FILES: Record<string, string> = {};
 try {
-  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals,cubs,dao,pastimes,tribulations,trails,encounters,roadgifts,ascent}/**/*.{webp,png,jpg}", {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals,cubs,dao,pastimes,tribulations,trails,encounters,roadgifts,ascent,zones}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?small",
     import: "default",
@@ -73,7 +73,7 @@ for (const [path, url] of Object.entries(MID_FILES)) {
 // tiles and other small previews of them: `thumbFor(url)`. The lightbox and the books keep the originals.
 let THUMB_FILES: Record<string, string> = {};
 try {
-  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten}/**/*.{webp,png,jpg}", {
+  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten,hero}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?thumb",
     import: "default",
@@ -141,6 +141,18 @@ export function thumbFor(url: string): string {
   const key = KEY_OF_URL.get(url);
   if (!key) return url;
   return THUMB_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
+}
+
+// Any copy's URL (original, mid or tile) back to its key, for faceFor.
+const KEY_OF_ANY_URL = new Map<string, string>(KEY_OF_URL);
+for (const m of [MID_BY_KEY, THUMB_BY_KEY]) for (const [key, url] of m) KEY_OF_ANY_URL.set(url, key);
+
+/** The smallest copy of a drop-in painting for a face drawn at 128 px or less (a roster portrait, a chat avatar),
+ *  given any of its URLs: the icon copy, else the tile copy, else the URL itself. */
+export function faceFor(url: string): string {
+  const key = KEY_OF_ANY_URL.get(url);
+  if (!key || url.endsWith(".svg")) return url;
+  return SMALL_BY_KEY.get(key) ?? THUMB_BY_KEY.get(key) ?? url;
 }
 
 /** How many drop-in images exist (for the art guide / debugging). */

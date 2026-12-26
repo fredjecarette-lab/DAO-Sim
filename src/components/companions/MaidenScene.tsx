@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import "../world/campaign.css";
 import type { PivotalSceneData } from "../../data/companionIllustrations";
 import { sceneText } from "../ui/SceneText";
-import { Button, InkIcon, ItemIcon, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, cx, useSceneLayer } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { Lightbox } from "../world/Lightbox";
 import { emitGearCelebration } from "../skills/craftLoot";
@@ -53,8 +53,10 @@ export const MaidenWindow: React.FC<{
     const t = window.setTimeout(() => setTitled(momentKey), TITLE_MS);
     return () => window.clearTimeout(t);
   }, [showTitle, momentKey]);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // The one scene entrance and exit; the page beneath rests while the scene covers it (ui/useSceneLayer).
+  const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
+  const closeRef = useRef(closeScene);
+  closeRef.current = closeScene;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && !enlarged && closeRef.current();
     window.addEventListener("keydown", onKey);
@@ -63,7 +65,7 @@ export const MaidenWindow: React.FC<{
 
   return createPortal(
     <LoreScope>
-    <div role="dialog" aria-modal="true" aria-label={title} className="campaign-scene book-ink fixed inset-0 z-[60] overflow-clip bg-[#0d0b09]" style={look.style}>
+    <div role="dialog" aria-modal="true" aria-label={title} className={cx("campaign-scene book-ink fixed inset-0 z-[60] overflow-clip bg-[#0d0b09]", sceneClass)} style={look.style}>
       {art && wideArt === art && (
         // A landscape painting behind a tall moment (a few of the nights are painted 4:3): shown whole at the top, over
         // a soft, still copy of itself that fills the rest of the screen.
@@ -90,7 +92,7 @@ export const MaidenWindow: React.FC<{
       <div aria-hidden className={cx("cs-shade absolute inset-0", showTitle && "cs-shade-deep")} />
       <button
         type="button"
-        onClick={onClose}
+        onClick={closeScene}
         aria-label="Close"
         className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
       >

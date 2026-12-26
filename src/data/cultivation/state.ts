@@ -64,6 +64,7 @@ export function normalizeCultivation(raw: Partial<CultivationState> | undefined)
     rootChoicePending: roots.length === 0 ? true : Boolean(raw.rootChoicePending && roots.length === 0),
     acupoints,
     opening,
+    ...(raw.openInTurn === true ? { openInTurn: true } : {}),
     foundationEvents: Math.max(-30, Math.min(30, num(raw.foundationEvents, 0))),
     coreGrade: Math.max(0, Math.min(9, Math.round(num(raw.coreGrade, 0)))),
     daoHeart: Math.max(0, Math.min(100, num(raw.daoHeart, base.daoHeart))),

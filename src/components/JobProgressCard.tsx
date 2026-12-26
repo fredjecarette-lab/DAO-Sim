@@ -93,9 +93,6 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   statusShown,
   hurry,
 }) => {
-  const now = useNow();
-  const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
-
   if (!job && keepWhenIdle && scene && statusShown) {
     // The scene in the same wrapper, first in the card, as while a job runs: else React builds a new scene each time
     // an order starts or ends (its stances blank while their pictures decode, the last piece never shown).
@@ -144,11 +141,34 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
     );
   }
 
-  const remaining = job.endsAt - now;
-
+  // The clock lives in the running job's body only, so an idle station (its scene alone) never re-renders twice a
+  // second. The scene keeps its place as the Panel's first child either way (no remount when an order starts).
   return (
     <Panel padding="sm">
       {scene && <div className="mb-2.5">{scene}</div>}
+      <RunningJobBody
+        station={station}
+        job={job}
+        onFocus={onFocus}
+        queued={queued}
+        capacity={capacity}
+        onCancel={onCancel}
+        statusShown={statusShown}
+        hurry={hurry}
+      />
+    </Panel>
+  );
+};
+
+/** A running job's line, bar, buttons and queue: ticks with its own clock. */
+const RunningJobBody: React.FC<
+  Pick<JobProgressCardProps, "station" | "onFocus" | "onCancel" | "statusShown" | "hurry"> & { job: TimedJob; queued: TimedJob[]; capacity: number }
+> = ({ station, job, onFocus, queued, capacity, onCancel, statusShown, hurry }) => {
+  const now = useNow();
+  const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
+  const remaining = job.endsAt - now;
+  return (
+    <>
       <div className="flex items-center gap-3">
         <JobPicture job={job} size={36} tone="gold" />
         <div className="min-w-0 flex-1">
@@ -240,7 +260,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           )}
         </div>
       )}
-    </Panel>
+    </>
   );
 };
 

@@ -1,3 +1,4 @@
+import { thumbFor } from "../../data/artRegistry";
 import { smallArt } from "../../utils/smallArt";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
@@ -59,7 +60,7 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
         <span
           key={pop.id}
           aria-live="polite"
-          className="gather-chip-pop pointer-events-none absolute -bottom-3 left-1/2 rounded-full bg-jade px-1.5 text-[10.5px] font-bold leading-[16px] text-white shadow"
+          className="gather-chip-pop pointer-events-none absolute -bottom-1 left-1/2 rounded-full bg-jade px-1.5 text-[10.5px] font-bold leading-[16px] text-white shadow"
         >
           +{pop.n}
         </span>
@@ -323,7 +324,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
             <DaoImg
-              src={smallArt(portraitUrl) ?? portraitUrl}
+              // The hero's 1200 px portrait drawn at 36 px: its tile copy (perf audit, Dec 2026).
+              src={portraitUrl ? thumbFor(smallArt(portraitUrl) ?? portraitUrl) : portraitUrl}
               alt=""
               style={{ filter: portraitFilter }}
               className="h-full w-full scale-[1.35] object-cover object-[center_14%]"
@@ -354,10 +356,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           data-reward-target="stones"
           title="Spirit Stones"
           onClick={onOpenStones ? go(onOpenStones) : undefined}
-          className="pressable flex h-8 shrink-0 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]"
+          className="pressable flex h-11 shrink-0 items-center"
         >
-          <InkIcon name="stones" size={14} />
-          <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(shownStones)}</span>
+          {/* A 32 px pill in a 44 px tap. */}
+          <span className="flex h-8 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]">
+            <InkIcon name="stones" size={14} />
+            <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(shownStones)}</span>
+          </span>
         </button>
 
         <button

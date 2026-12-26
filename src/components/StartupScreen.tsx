@@ -29,15 +29,18 @@ export const StartupScreen: React.FC<{ done: number; total: number; leaving: boo
       <div className="absolute inset-x-0 flex flex-col items-center px-6 text-center" style={{ top: "calc(50% + 52px)" }}>
         <h1 className="startup-rise font-heading text-[26px] leading-tight text-[#e9d7a6]">Sovereign of the Fated Dao</h1>
         <div className="startup-rise relative mt-6 h-[3px] w-[220px] max-w-[70vw] rounded-full bg-[#e9d7a6]/15" style={{ animationDelay: "120ms" }}>
+          {/* The fill grows and the spark moves by transform alone (width and left re-laid the screen every frame). */}
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#8a6418,#e2c27a)] transition-[width] duration-500 ease-out"
-            style={{ width: `${Math.max(3, pct * 100)}%` }}
+            className="absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#8a6418,#e2c27a)] transition-transform duration-500 ease-out"
+            style={{ transform: `scaleX(${Math.max(0.03, pct)})` }}
           />
           <span
             aria-hidden="true"
-            className="absolute top-1/2 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#f3dc9c] shadow-[0_0_8px_rgba(243,220,156,0.8)] transition-[left] duration-500 ease-out"
-            style={{ left: `${Math.max(3, pct * 100)}%` }}
-          />
+            className="absolute inset-0 transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(${Math.max(3, pct * 100)}%)` }}
+          >
+            <span className="absolute left-0 top-1/2 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#f3dc9c] shadow-[0_0_8px_rgba(243,220,156,0.8)]" />
+          </span>
         </div>
         <p className="startup-rise mt-3 text-[13px] italic tracking-[0.02em] text-[#cdbf9f]/85" style={{ animationDelay: "200ms" }}>
           {line}

@@ -87,11 +87,8 @@ export const PetsTab: React.FC<{ game: GameState; onJump: (tab: JumpTarget, sub?
   const petCount = SPIRIT_PETS.filter((p) => pets.includes(p.id)).length;
   const cubCount = GUARDIAN_CUBS.filter(hasCub).length;
 
-  // What they give together, in one compact line.
-  const gifts = [
-    ...SPIRIT_PETS.filter((p) => pets.includes(p.id)).map((p) => p.effectText),
-    ...(cubCount ? [`+${Math.round(cubCount * CUB_HUNT_ATTACK * 100)}% hunting attack`] : []),
-  ];
+  // Each pet's gift is in its sheet; the cubs' one shared gift adds up, so their header carries the total.
+  const cubGift = cubCount ? ` · +${Math.round(cubCount * CUB_HUNT_ATTACK * 100)}% Atk` : "";
 
   const go = (tab: JumpTarget, sub?: string) => {
     setPick(null);
@@ -104,7 +101,6 @@ export const PetsTab: React.FC<{ game: GameState; onJump: (tab: JumpTarget, sub?
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Spirit pets" meta={`${petCount}/${SPIRIT_PETS.length}`} />
-        {gifts.length > 0 && <p className="mb-3 text-[12px] font-semibold leading-snug text-jade">{gifts.join(" · ")}</p>}
         <Stagger as="ul" className="grid grid-cols-4 gap-x-2 gap-y-3 min-[400px]:grid-cols-5">
           {SPIRIT_PETS.map((p) => {
             const has = pets.includes(p.id);
@@ -118,7 +114,7 @@ export const PetsTab: React.FC<{ game: GameState; onJump: (tab: JumpTarget, sub?
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Guardian cubs" meta={`${cubCount}/${GUARDIAN_CUBS.length}`} />
+        <ScrollHeader title="Guardian cubs" meta={`${cubCount}/${GUARDIAN_CUBS.length}${cubGift}`} />
         <ul className="grid grid-cols-4 gap-x-2 gap-y-3 min-[400px]:grid-cols-5">
           {GUARDIAN_CUBS.map((c) => {
             const has = hasCub(c);

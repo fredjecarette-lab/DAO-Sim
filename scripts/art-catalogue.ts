@@ -16,7 +16,7 @@ import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits"
 import { TROPHIES } from "../src/data/collection";
 import { GUARDIAN_CUBS } from "../src/data/martial/guardianMarks";
 import { DAO_KEYSTONES, DAO_SKILLS, MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
-import { companionArtIds } from "../src/data/companionWardrobe";
+import { KEPT_ART, companionArtIds } from "../src/data/companionWardrobe";
 import { HERO_SCENE_SKILLS, heroRestId, heroYieldId } from "../src/data/workPoses";
 import { BRANCHES } from "../src/data/daoBranches";
 import { HANGOUTS } from "../src/game/livingTogether";
@@ -101,6 +101,13 @@ const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 export const WALK_LAYERS = ["sky", "far", "mid", "near", "fore"];
 
 export function buildCatalogue(): Record<string, string[]> {
+  const cat = catalogueSlots();
+  // Earlier paintings kept beside their redraws, each with a place of its own (companionWardrobe.ts KEPT_ART).
+  for (const [c, ids] of Object.entries(KEPT_ART)) cat[c] = [...(cat[c] ?? []), ...ids];
+  return cat;
+}
+
+function catalogueSlots(): Record<string, string[]> {
   const roster = createFullCompanionRoster();
   return {
     // The Spirit Walk's ink strip, and each region's own (seen on the road there): docs/gemini-content/WALK_BRIEF.md.

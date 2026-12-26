@@ -3,13 +3,14 @@
 // two paintings of her (realmnights/<companion id>_<set>_<front|back>, 3:4). Played in Her Chambers
 // (components/world/RealmHall.tsx); rules in game/realmHall.ts (realmNights, spendNight).
 
-export type RealmNightSet = "robe" | "silk" | "couture" | "mirror";
+export type RealmNightSet = "robe" | "silk" | "couture" | "mirror" | "ledge";
 
 export interface RealmNightDef {
   /** `<companion id>_<set>`. */
   id: string;
   /** robe: after she is sworn to you; silk: after the pact; couture: after the wedding (and after your first night);
-   *  mirror: wed and Unwritten (her four steps away from the Script done), painted in oils before her mirror. */
+   *  mirror: wed and Unwritten (her four steps away from the Script done), painted in oils before her mirror;
+   *  ledge: Chi Yue alone, after her robe night: the face she wore before the grey (her earlier paintings, kept). */
   set: RealmNightSet;
   /** 2–5 words, her night's name: “What the Crown Weighs”. */
   title: string;

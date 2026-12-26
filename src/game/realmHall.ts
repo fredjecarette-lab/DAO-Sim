@@ -20,7 +20,7 @@ import {
   stageAtLeast,
 } from "../data/domains";
 import { installDreams } from "../data/dreams";
-import { realmHall } from "../data/realmHalls";
+import { REALM_HALLS, realmHall } from "../data/realmHalls";
 import type { RealmPlaceDef, RealmStrollDef, RealmTopicDef, RegaliaSlot } from "../data/realmHalls/types";
 import { REALM_OUTPOSTS } from "../data/worldData";
 import { REGALIA_RARITY, REGALIA_SLOTS, regaliaId, regaliaLine, regaliaRecipe } from "../data/martial/regalia";
@@ -439,15 +439,16 @@ export function hallPortraits(state: GameState, realmId: string): HallPortrait[]
     ...playKeys(hall.companionId).map((key) => ({
       key,
       title: PLAY_TITLES[`${hall.companionId}_${key}`] ?? "At Play",
-      hint: key === "play" ? "Her first summit of the Concord" : "Her couple sealed in the Concord",
-      open: key === "play" ? concordMet(state, hall.companionId) : !!partnerOf(state, hall.companionId),
+      hint: key === "play" ? "Her first summit of the Concord" : key === "play2" ? "Her couple sealed in the Concord" : "Her mirror night",
+      // The third (Leng Shuang): an earlier painting of her at play, kept (owner, Dec 2026), for her night at the mirror.
+      open: key === "play" ? concordMet(state, hall.companionId) : key === "play2" ? !!partnerOf(state, hall.companionId) : nightSeen(state, realmId, `${hall.companionId}_mirror`),
     })),
   ];
 }
 
-/** Her playful portraits (oils, 4:3), opened by the Concord of Thrones (game/concord.ts): one for each maiden, and a
- *  second for Leng Shuang once her couple is sealed. */
-export const playKeys = (companionId: string): string[] => (companionId === "lengshuang" ? ["play", "play2"] : ["play"]);
+/** Her playful portraits (oils, 4:3), opened by the Concord of Thrones (game/concord.ts): one for each maiden, a
+ *  second for Leng Shuang once her couple is sealed, and a third (kept from an earlier brush) after her mirror night. */
+export const playKeys = (companionId: string): string[] => (companionId === "lengshuang" ? ["play", "play2", "play3"] : ["play"]);
 const PLAY_TITLES: Record<string, string> = {
   yunxi_play: "On the Mist Swing",
   chilian_play: "Bored of Being Feared",
@@ -455,6 +456,7 @@ const PLAY_TITLES: Record<string, string> = {
   xuanji_play: "The Matron Unbuttoned",
   lengshuang_play: "Under the Aurora",
   lengshuang_play2: "The Blue Bed",
+  lengshuang_play3: "Waiting Up",
   fengling_play: "Off Duty",
   yemo_play: "Velvet Mischief",
   huaqing_play: "An Empress Lounging",
@@ -467,7 +469,7 @@ export const portraitArtId = (companionId: string, key: string) => `${companionI
 // ---------- Her nights in her chambers (data/realmNights) ----------
 
 /** The bond each night waits for; every night also waits for your first night together (her lingerie portraits). */
-export const NIGHT_STAGE: Record<RealmNightSet, DomainStage> = { robe: "sworn", silk: "pact", couture: "wed", mirror: "wed" };
+export const NIGHT_STAGE: Record<RealmNightSet, DomainStage> = { robe: "sworn", silk: "pact", couture: "wed", mirror: "wed", ledge: "sworn" };
 
 export function realmNights(realmId: string): RealmNightDef[] {
   const hall = realmHall(realmId);
@@ -475,12 +477,13 @@ export function realmNights(realmId: string): RealmNightDef[] {
 }
 
 /** Why a night is not open yet: "first" (no night together yet), "stage" (her bond), "unwritten" (the mirror night
- *  waits for her to be off the Script for good), or null. */
-export function nightBlock(state: GameState, realmId: string, n: RealmNightDef): "first" | "stage" | "unwritten" | null {
+ *  waits for her to be off the Script for good), "robe" (Chi Yue's ledge night follows her robe night), or null. */
+export function nightBlock(state: GameState, realmId: string, n: RealmNightDef): "first" | "stage" | "unwritten" | "robe" | null {
   const hall = realmHall(realmId);
   const her = hall && state.companions.find((c) => c.id === hall.companionId);
   if (!her || !lingerieUnlocked(her)) return "first";
   if (!stageAtLeast(domainStage(state, realmId), NIGHT_STAGE[n.set])) return "stage";
+  if (n.set === "ledge" && !nightSeen(state, realmId, `${hall.companionId}_robe`)) return "robe";
   return n.set === "mirror" && unwrittenProgress(state, hall.companionId).step < 4 ? "unwritten" : null;
 }
 export const nightSeen = (state: GameState, realmId: string, id: string) => (courtProgress(state, realmId).nightsSeen ?? []).includes(id);
@@ -505,8 +508,46 @@ export function spendNight(state: GameState, realmId: string, nightId: string, a
       next.romanceStage = computeRomanceStage(next);
       return next;
     }),
-    domainCourts: { ...courts, [realmId]: { ...after, nightsSeen: [...(after.nightsSeen ?? []), nightId] } },
+    domainCourts: {
+      ...courts,
+      // The ledge night: her answer to which face she wakes in (the third keeps the girl's).
+      [realmId]: { ...after, nightsSeen: [...(after.nightsSeen ?? []), nightId], ...(n.set === "ledge" && answer === 2 ? { face: "then" as const } : {}) },
+    },
   }, hall.companionId, { k: "realm", kind: "night", realmId, id: nightId, answer, at: now });
+}
+
+// ---------- Her face (Chi Yue, after the ledge night) ----------
+
+/** Chi Yue's paintings from before the grey, kept (owner, Dec 2026): after her ledge night she may wear that face, and
+ *  these slots then show it (artRegistry setArtSwaps). */
+export const THEN_FACE: Record<string, Record<string, string>> = {
+  chiyue: {
+    "boudoir/chiyue_spring_1": "boudoir/chiyue_spring_1_then",
+    "boudoir/chiyue_summer_2": "boudoir/chiyue_summer_2_then",
+    "walkintimate/chiyue_storm": "walkintimate/chiyue_storm_then",
+    "nights/chiyue_dawn": "realmnights/chiyue_ledge_back",
+    "realmnights/chiyue_robe_back": "realmnights/chiyue_ledge_front",
+  },
+};
+
+/** Whether she may choose her face (her ledge night spent), and which she wears. */
+export function faceOf(state: GameState, realmId: string): "now" | "then" | null {
+  const hall = realmHall(realmId);
+  if (!hall || !THEN_FACE[hall.companionId] || !nightSeen(state, realmId, `${hall.companionId}_ledge`)) return null;
+  return courtProgress(state, realmId).face === "then" ? "then" : "now";
+}
+
+export function setFace(state: GameState, realmId: string, face: "now" | "then"): GameState | null {
+  if (!faceOf(state, realmId)) return null;
+  const p = courtProgress(state, realmId);
+  return { ...state, domainCourts: { ...state.domainCourts, [realmId]: { ...p, face: face === "then" ? "then" : undefined } } };
+}
+
+/** The slots to show in their earlier paintings, for every maiden wearing her face from before. */
+export function faceSwaps(state: GameState): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const h of REALM_HALLS) if (THEN_FACE[h.companionId] && faceOf(state, h.realmId) === "then") Object.assign(out, THEN_FACE[h.companionId]);
+  return out;
 }
 
 // ---------- What waits in her hall (the Realms tab, its badge and the hall's doors) ----------

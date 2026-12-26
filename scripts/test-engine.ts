@@ -57,7 +57,8 @@ import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePo
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { VENTURE_ART_FOCUS } from "../src/data/patronage/ventureArtFocus";
 import { artKey, hasSeenArt, isNewArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
-import { artFor } from "../src/data/artRegistry";
+import { artFor, rawArt, setArtSwaps } from "../src/data/artRegistry";
+import { KEPT_ART } from "../src/data/companionWardrobe";
 import { buildLoreArchiveEntries, galleryUniverse } from "../src/data/loreArchive";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
@@ -137,7 +138,7 @@ import { BOOK_BRIDGES } from "../src/data/companionBooks/bridges";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
-import { askTopic, claimCourt, claimRegalia, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
+import { askTopic, claimCourt, claimRegalia, faceOf, faceSwaps, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, setFace, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions, getCompanionBondQuest } from "../src/data/storyQuests";
@@ -5357,7 +5358,8 @@ const painted = (path: string) => existsSync(path) || AWAITING_REDRAW.has(path);
 test("realm nights: three per realm maiden, each painted, opening with the bond after the first night", () => {
   for (const h of REALM_HALLS) {
     const nights = realmNights(h.realmId);
-    assert.deepEqual(nights.map((n) => n.set), ["robe", "silk", "couture", "mirror"], h.companionId);
+    // Chi Yue keeps a fifth, after her first: the face from before the grey (her earlier paintings, kept).
+    assert.deepEqual(nights.map((n) => n.set), ["robe", "silk", "couture", "mirror", ...(h.companionId === "chiyue" ? ["ledge"] : [])], h.companionId);
     for (const n of nights) {
       assert.equal(n.id, `${h.companionId}_${n.set}`);
       assert.equal(n.pages.length, 4, n.id);
@@ -5436,6 +5438,46 @@ test("holding court lays the tribute before the throne; claiming it pays out onc
   // A tribute left unclaimed is taken at the next court.
   const later = holdCourt(s, realmId, 10_000_000 + 13 * 3_600_000)!;
   assert.ok(later.stones >= stones0 + t.stones, "the old tribute was lost");
+});
+
+test("kept paintings: each earlier painting has its place (dawns, Leng Shuang's third portrait, Chi Yue's face)", () => {
+  for (const [cat, ids] of Object.entries(KEPT_ART)) for (const id of ids) assert.ok(existsSync(`src/art/gemini/${cat}/${id}.webp`), `${cat}/${id}`);
+  assert.ok(existsSync("src/art/gemini/realmportraits/lengshuang_play3.webp"));
+  const h = REALM_HALLS.find((x) => x.companionId === "chiyue")!;
+  const realmId = h.realmId;
+  const base = fresh();
+  let s: GameState = {
+    ...base,
+    realmStatus: { ...base.realmStatus, [realmId]: "allied" },
+    domainCourts: { [realmId]: { visits: 0, lastVisitAt: 0, pact: false, wed: false, newsRead: [], resolvedPetitions: [] } },
+    maidenQuests: { ...(base.maidenQuests ?? {}), chiyue: 99 },
+  };
+  s = { ...s, companions: s.companions.map((c) => (c.id === "chiyue" ? { ...c, completedMilestones: ["a", "b", "c", "d"] } : c)) };
+  const ledge = realmNights(realmId).find((n) => n.set === "ledge")!;
+  assert.equal(nightBlock(s, realmId, ledge), "robe", "the ledge night follows her first");
+  assert.equal(faceOf(s, realmId), null, "no choice of face before it");
+  s = spendNight(s, realmId, "chiyue_robe")!;
+  assert.equal(nightBlock(s, realmId, ledge), null);
+  const kept = spendNight(s, realmId, ledge.id, 0)!;
+  assert.equal(faceOf(kept, realmId), "now", "keep the grey");
+  assert.deepEqual(faceSwaps(kept), {});
+  const girl = spendNight(s, realmId, ledge.id, 2)!;
+  assert.equal(faceOf(girl, realmId), "then", "the girl has the mornings");
+  assert.equal(faceOf(setFace(girl, realmId, "now")!, realmId), "now");
+  // Her paintings follow the face she wears; the Gallery lists each under its own name.
+  const own = artFor("boudoir", "chiyue_spring_1");
+  try {
+    setArtSwaps(faceSwaps(girl));
+    assert.equal(artFor("boudoir", "chiyue_spring_1"), artFor("boudoir", "chiyue_spring_1_then"));
+    assert.equal(artFor("nights", "chiyue_dawn"), artFor("realmnights", "chiyue_ledge_back"));
+    assert.equal(rawArt(() => artFor("boudoir", "chiyue_spring_1")), own);
+  } finally {
+    setArtSwaps({});
+  }
+  assert.equal(artFor("boudoir", "chiyue_spring_1"), own);
+  // Leng Shuang's third portrait waits for her mirror night.
+  const ls = REALM_HALLS.find((x) => x.companionId === "lengshuang")!;
+  assert.equal(hallPortraits(fresh(), ls.realmId).find((p) => p.key === "play3")?.open, false);
 });
 
 test("realm halls: favour from notes, topics and strolls; regalia bought, ascended in place and worn as a set", () => {

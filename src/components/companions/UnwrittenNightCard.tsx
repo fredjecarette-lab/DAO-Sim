@@ -11,7 +11,7 @@ import { nightLook } from "./maidenLook";
 import { NightScene } from "./NightScene";
 
 /** Her two oil paintings (unwrittennights/<id>_front|back): the original full screen, a smaller copy on her page. */
-export const unwrittenNightArt = (id: string, side: "front" | "back", tile = false) => artFor("unwrittennights", `${id}_${side}`, tile ? "mid" : false);
+export const unwrittenNightArt = (id: string, side: "front" | "back" | "dawn", tile = false) => artFor("unwrittennights", `${id}_${side}`, tile ? "mid" : false);
 
 /**
  * Her Unwritten night on her page (game/unwrittenNights.ts): what it waits for, then her painting as its door; spent,
@@ -67,6 +67,7 @@ export const UnwrittenNightCard: React.FC<{ c: Companion; game: GameState; onSpe
           night={{ id: `${c.id}_unwritten`, ...night }}
           front={unwrittenNightArt(c.id, "front")}
           back={unwrittenNightArt(c.id, "back")}
+          dawn={unwrittenNightArt(c.id, "dawn")}
           look={nightLook(c.id)}
           portrait={c.portraitUrl}
           herName={c.name}

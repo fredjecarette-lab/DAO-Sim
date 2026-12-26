@@ -6,7 +6,7 @@ import { artFor } from "../../data/artRegistry";
 import { CROPS } from "../../data/gameData";
 import { seasonWriting } from "../../data/seasons";
 import type { FestivalDef, Season, SeasonNightDef } from "../../data/seasons/types";
-import { lingeriePortrait, openLooks, seasonBoudoir, seasonLooks } from "../../data/companionIllustrations";
+import { lingeriePortrait, openLooks, seasonBoudoir, seasonDawn, seasonLooks } from "../../data/companionIllustrations";
 import { isNewArt, markArtSeen } from "../../game/artSeen";
 import { personalize } from "../../game/playerName";
 import { SEASON_INFO, SEASON_TUNING, cropsOfSeason, eveShared, eveTaken, festivalTaken, keptLanterns, seasonGreeter, seasonNow } from "../../game/seasons";
@@ -230,6 +230,7 @@ export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean
   const [front, back] = seasonBoudoir(her, season);
   const a = front ?? lingeriePortrait(her, 0);
   const b = back ?? front ?? lingeriePortrait(her, 1);
+  const dawn = seasonDawn(her, season);
   return (
     <SeasonStory
       look={seasonLook(her.id, season)}
@@ -240,8 +241,8 @@ export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean
       ask={n.ask}
       choices={n.answers.map((x) => ({ ...x, note: undefined }))}
       close={n.close}
-      // Pages I-II and her question over the first set; III-IV and the dawn over the second.
-      art={(step) => (step < 2 || step === n.pages.length ? a : b)}
+      // Pages I-II and her question over the first set; III-IV and the dawn over the second (or her dawn painting).
+      art={(step) => (step > n.pages.length && dawn ? dawn : step < 2 || step === n.pages.length ? a : b)}
       plate="tall"
       portrait={her.portraitUrl}
       name={her.name}

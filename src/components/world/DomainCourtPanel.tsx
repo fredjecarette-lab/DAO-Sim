@@ -46,6 +46,8 @@ export interface DomainActions {
   handleAskTopic: (realmId: string, topicId: string) => void;
   handleTakeStroll: (realmId: string) => void;
   handleSpendNight: (realmId: string, nightId: string, answer?: number) => void;
+  /** Chi Yue's face after her ledge night (game/realmHall.ts faceOf). */
+  handleSetFace: (realmId: string, face: "now" | "then") => void;
   /** The Concord of Thrones: hold a summit (its answer, the first time) or read it again. */
   handleHoldSummit: (sceneId: string, answer?: number) => void;
   handleClaimRegalia: (realmId: string, slot: import("../../data/realmHalls/types").RegaliaSlot) => void;

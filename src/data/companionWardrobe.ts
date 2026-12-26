@@ -166,6 +166,24 @@ export const SEASON_BOUDOIR: { id: string; name: string; season: "winter" | "spr
   [1, 2].map((n) => ({ id: `${season}_${n}`, name: `${season[0].toUpperCase()}${season.slice(1)} ${n === 1 ? "I" : "II"}`, season }))
 );
 
+/** A season's dawn (boudoir/<id>_<season>_dawn): an earlier painting of her season kept (owner, Dec 2026: “keep the
+ *  old ones… they look good”), shown at the dawn of her Season's Eve. Painted only where one was kept; never briefed. */
+export const SEASON_DAWN: { id: string; name: string; season: "winter" | "spring" | "summer" | "autumn" }[] = (["winter", "spring", "summer", "autumn"] as const).map((season) => ({
+  id: `${season}_dawn`,
+  name: `${season[0].toUpperCase()}${season.slice(1)} Dawn`,
+  season,
+}));
+
+/** Earlier paintings kept beside their redraws (owner, Dec 2026), each with a place of its own: the dawn of the night it
+ *  was painted for (`<night>_dawn`), or Chi Yue's face from before the grey (`_then`, game/realmHall.ts THEN_FACE; her
+ *  ledge night takes two more). Known ids for the catalogue; not asked of Gemini. */
+export const KEPT_ART: Record<string, string[]> = {
+  boudoir: ["shenyi_spring_dawn", "shenyi_summer_dawn", "shenyi_autumn_dawn", "chiyue_spring_1_then", "chiyue_summer_2_then"],
+  walkintimate: ["chiyue_storm_then"],
+  unwrittennights: ["xiuyin_dawn", "qingmo_dawn"],
+  realmnights: ["huaqing_silk_dawn", "huaqing_mirror_dawn", "chiyue_ledge_front", "chiyue_ledge_back"],
+};
+
 /** The catalogue ids (art-intake, art-coverage): <companion id>_<slot>. */
 export function companionArtIds(roster: { id: string; gender?: string }[]) {
   const women = roster.filter((c) => c.gender === "female");

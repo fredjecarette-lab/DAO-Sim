@@ -1749,6 +1749,8 @@ export interface DomainCourtProgress {
   strollsTaken?: string[];
   /** Her nights in her chambers spent with you (data/realmNights ids). */
   nightsSeen?: string[];
+  /** Chi Yue after her ledge night: "then" when she wears the face from before the grey (game/realmHall.ts faceOf). */
+  face?: "then";
 }
 
 export interface HallMasterAssignment {

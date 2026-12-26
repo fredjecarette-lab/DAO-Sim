@@ -195,7 +195,7 @@ import inkMistUrl from "./art/ink-mist.webp";
 import inkMountainsUrl from "./art/ink-mountains.webp";
 const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, inkMistUrl, inkMountainsUrl];
 import { walkSceneArt } from "./components/walk/InkLandscape";
-import { artFor, artUrls } from "./data/artRegistry";
+import { artFor, artUrls, setArtSwaps } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
@@ -207,7 +207,7 @@ import { JOINT_SCENES, getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
 import { maidenOath } from "./data/domains/oath";
 import { domainStage, getDomainCourtByCompanion } from "./data/domains";
-import { hallHasNews, hallWaiting, journeyToRealm } from "./game/realmHall";
+import { faceSwaps, hallHasNews, hallWaiting, journeyToRealm } from "./game/realmHall";
 import { concordOpen, concordReady } from "./game/concord";
 import { journeyLine } from "./data/realmJourneys";
 import { OathScene, type OathSceneData } from "./components/companions/OathScene";
@@ -293,6 +293,9 @@ const MAIN_TABS: TabId[] = ["cultivate", "sect", "expeditions", "sovereigns", "c
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
+  // Chi Yue's face from before the grey, if she wears it (game/realmHall.ts): set before anything below draws a painting.
+  const faceKey = JSON.stringify(faceSwaps(game));
+  useMemo(() => setArtSwaps(JSON.parse(faceKey)), [faceKey]);
   // Authored conversations load in the background; re-render once they're in.
   const [, setTalksReady] = useState(false);
   // Away two real days or more: the closest companions say welcome back (once content has loaded).

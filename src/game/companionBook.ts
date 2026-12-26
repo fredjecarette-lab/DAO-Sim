@@ -552,6 +552,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
             ], front, false, "season"),
           },
           ...(back ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: back, caption: label, source: "season" as const } }] : []),
+          ...dawnPlate(key, artFor("boudoir", `${id}_${rec.season}_dawn`), label, "season"),
         ],
       });
     }
@@ -1034,6 +1035,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         push(rkey, e.at, chapter, () => [
           { type: "chapter", chapter: chapter() },
           ...(front && back ? [{ type: "plate" as const, plate: { key: `${rkey}_plate`, url: back, caption: n.title, source: "night" as const } }] : []),
+          ...dawnPlate(rkey, artFor("realmnights", `${n.id}_dawn`), n.title, "night"),
         ]);
       }
     } else if (e.k === "concord") {
@@ -1074,6 +1076,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
       push(ukey, e.at, chapter, () => [
         { type: "chapter", chapter: chapter() },
         ...(front && back ? [{ type: "plate" as const, plate: { key: `${ukey}_plate`, url: back, caption: n.title, source: "night" as const } }] : []),
+        ...dawnPlate(ukey, artFor("unwrittennights", `${id}_dawn`), n.title, "night"),
       ]);
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
@@ -1191,4 +1194,9 @@ export function bookEventsBetween(prev: GameState, next: GameState, now = Date.n
     }
   }
   return bookLog === next.bookLog && bookNotes === next.bookNotes ? null : { bookLog, bookNotes };
+}
+
+/** A night's dawn painting (an earlier painting of the same night, kept), as a plate after its second one. */
+function dawnPlate(key: string, url: string | undefined, title: string, source: "night" | "season") {
+  return url ? [{ type: "plate" as const, plate: { key: `${key}_dawn`, url, caption: `${title} · Dawn`, source } }] : [];
 }

@@ -39,8 +39,11 @@ export const SovereignCards: React.FC<{
   onReap: (realmId: string) => void;
   /** Back into the campaign under way. */
   onReturnToCampaign: () => void;
-}> = ({ game, now, realms, combatLevel, onPlan, onEnter, onRuins, onReap, onReturnToCampaign }) => (
-  <Stagger className="space-y-4">
+  /** Folded: each throne as a slim banner (owner, Dec 2026: “collapsible so when we have a lot they don't take up as
+   *  much space”); what waits shows as a count. */
+  compact?: boolean;
+}> = ({ game, now, realms, combatLevel, onPlan, onEnter, onRuins, onReap, onReturnToCampaign, compact }) => (
+  <Stagger className={compact ? "space-y-2" : "space-y-4"}>
     {realms.map((t) => {
       const her = game.companions.find((c) => c.id === t.linkedCompanionId);
       const look = maidenLook(her?.id);
@@ -85,19 +88,22 @@ export const SovereignCards: React.FC<{
             type="button"
             onClick={tap}
             aria-label={`${her?.name ?? t.rulerName}, ${t.name}`}
-            className="pressable relative block aspect-[16/9] w-full overflow-hidden text-left"
+            className={cx("pressable relative block w-full overflow-hidden text-left", compact ? "h-[84px]" : "aspect-[16/9]")}
           >
             <img src={domainArt(t.id, "mid") ?? FRONTIER_ART} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", ruins && "grayscale-[0.7]")} />
             <span aria-hidden className="sv-shade absolute inset-0" />
-            {look && <ThemeCorner theme={look.theme} className="absolute left-1 top-1 h-10 w-10 text-white/85" />}
+            {compact && <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />}
+            {look && !compact && <ThemeCorner theme={look.theme} className="absolute left-1 top-1 h-10 w-10 text-white/85" />}
             {/* What waits in her hall, top right; a mark of her ink when something is new. */}
             <span className="absolute right-2 top-2 flex max-w-[70%] flex-wrap justify-end gap-1">
-              {marks.slice(0, 3).map((m) => (
+              {marks.slice(0, compact ? 1 : 3).map((m) => (
                 <span key={m} className="sv-mark rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">
                   {m}
                 </span>
               ))}
-              {marks.length > 3 && <span className="sv-mark rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">+{marks.length - 3}</span>}
+              {marks.length > (compact ? 1 : 3) && (
+                <span className="sv-mark rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">+{marks.length - (compact ? 1 : 3)}</span>
+              )}
               {!conquered && !camp && (
                 <span className="rounded-full bg-black/60 px-2 py-0.5 text-[10.5px] font-bold tabular-nums leading-tight" style={{ color: readyColour(combatLevel, t.recommendedPower) }}>
                   Lv {t.recommendedPower}
@@ -105,8 +111,8 @@ export const SovereignCards: React.FC<{
               )}
             </span>
             {news && <span aria-hidden className="rh-dot absolute left-3 top-3 h-2.5 w-2.5 rounded-full bg-vermilion" />}
-            <span className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-3">
-              <span className="sv-portrait relative h-16 w-16 shrink-0 overflow-hidden rounded-full">
+            <span className={cx("absolute inset-x-0 bottom-0 flex items-end gap-3", compact ? "p-2.5" : "p-3")}>
+              <span className={cx("sv-portrait relative shrink-0 overflow-hidden rounded-full", compact ? "h-12 w-12" : "h-16 w-16")}>
                 {her?.portraitUrl ? (
                   <img src={smallArt(her.portraitUrl)} alt="" decoding="async" loading="lazy" className={cx("h-full w-full object-cover object-top", !conquered && !camp && "brightness-[0.85]")} />
                 ) : (
@@ -117,10 +123,10 @@ export const SovereignCards: React.FC<{
                 <span className="block truncate text-[10.5px] font-bold uppercase tracking-[0.22em] text-[color:var(--book-ink-dark,#f2c152)]">
                   {REALM_SHORT[t.id] ?? t.name}
                 </span>
-                <span className="block truncate font-heading text-[19px] leading-tight text-white">{her?.name ?? t.rulerName}</span>
-                <span className="mt-0.5 block truncate text-[11.5px] font-semibold text-white/75">{line}</span>
+                <span className={cx("block truncate font-heading leading-tight text-white", compact ? "text-[16px]" : "text-[19px]")}>{her?.name ?? t.rulerName}</span>
+                {!compact && <span className="mt-0.5 block truncate text-[11.5px] font-semibold text-white/75">{line}</span>}
               </span>
-              <span className="book-seal grid h-9 w-9 shrink-0 place-items-center rounded-[5px] font-heading text-[18px]">{glyph}</span>
+              <span className={cx("book-seal grid shrink-0 place-items-center rounded-[5px] font-heading", compact ? "h-8 w-8 text-[16px]" : "h-9 w-9 text-[18px]")}>{glyph}</span>
             </span>
           </button>
           {/* A realm that is yours: her gift and a patrol, under her painting. */}
@@ -130,7 +136,7 @@ export const SovereignCards: React.FC<{
                 type="button"
                 disabled={ruins || cooldown > 0}
                 onClick={() => onReap(t.id)}
-                className="pressable flex min-h-[44px] items-center justify-center gap-1.5 px-2 text-[12.5px] font-semibold tabular-nums text-white disabled:text-white/45"
+                className={cx("pressable flex items-center justify-center gap-1.5 px-2 text-[12.5px] font-semibold tabular-nums text-white disabled:text-white/45", compact ? "min-h-[36px]" : "min-h-[44px]")}
               >
                 {ruins ? "No gift" : cooldown > 0 ? `Gift in ${formatDuration(cooldown * 1000)}` : "Reap her gift"}
               </button>
@@ -138,13 +144,13 @@ export const SovereignCards: React.FC<{
                 type="button"
                 disabled={patrolled}
                 onClick={() => onPlan(t.id)}
-                className="pressable flex min-h-[44px] items-center justify-center gap-1.5 px-2 text-[12.5px] font-semibold text-white disabled:text-white/45"
+                className={cx("pressable flex items-center justify-center gap-1.5 px-2 text-[12.5px] font-semibold text-white disabled:text-white/45", compact ? "min-h-[36px]" : "min-h-[44px]")}
               >
                 {patrolled ? "Patrolled today" : "Patrol"}
               </button>
             </div>
           )}
-          {!conquered && !camp && opens && game.realmIndex < opens.realmIndex && (
+          {!compact && !conquered && !camp && opens && game.realmIndex < opens.realmIndex && (
             <div className="sv-foot flex min-h-[36px] items-center justify-center gap-1.5 px-3 text-[11.5px] font-semibold text-white/80">
               <InkIcon name="world" size={13} />
               Opens {opens.name}

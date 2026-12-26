@@ -311,12 +311,15 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
     .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
     .map(({ url, label }) => ({ url, label }));
   const looks = openLooks(comp);
-  if (!lingerieUnlocked(comp)) return [...everyday, ...looks];
+  return [...everyday, ...looks, ...intimatePoses(comp)];
+}
+
+/** Her lingerie, boudoir portraits and night paintings (after her first night); the Gallery keeps them as their own kind. */
+function intimatePoses(comp: GameState["companions"][number]): { url: string; label: string }[] {
+  if (!lingerieUnlocked(comp)) return [];
   const boudoir = boudoirPortraits(comp);
   const silk = lingeriePortraits(comp).filter((url) => !boudoir.some((b) => b.url === url));
   return [
-    ...everyday,
-    ...looks,
     ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" })),
     ...boudoir,
     ...nightPaintings(comp),
@@ -1360,44 +1363,49 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
   // =========================================================================
   for (const comp of state.companions) {
     const met = hasMetCompanion(state, comp);
-    const artSet = galleryPoses(comp);
+    // Her portraits and looks; her lingerie, boudoir and nights are their own kind, Boudoir (owner, Dec 2026).
+    const intimate = intimatePoses(comp);
+    const artSet = galleryPoses(comp).filter((p) => !intimate.some((q) => q.url === p.url));
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
-    // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).
-    const total =
-      (COMPANION_ART_SETS[comp.id]?.length ?? 1) -
-      (hasLingeriePose(comp) && !lingerieUnlocked(comp) ? 1 : 0) +
-      outfitLooks(comp).length +
-      (lingerieUnlocked(comp) ? (COMPANION_LINGERIE[comp.id]?.length ?? 0) + boudoirPortraits(comp).length + nightPaintings(comp).length : 0);
-    const poses = all.filter((p) => seenPlate(p.url));
-    const galleryImages: LoreGalleryPlate[] = poses.map((p) => ({
-      label: p.label,
-      imageUrl: p.url,
-      caption: `${comp.name} · ${comp.title} (${p.label})`,
-    }));
-
-    entries.push({
-      id: `art_comp_${comp.id}`,
-      category: "art_gallery",
-      subCategory: "Companion Portraits & Attire",
-      title: comp.name,
-      subtitle: `${comp.title} · ${poses.length}/${total} seen`,
-      regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
-      threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
-      // Counted toward what the gallery can hold, but shown only once you've met them.
-      unlocked: met && poses.length > 0,
-      unlockHint: "Her portraits appear here once you have met her and seen them",
-      galleryTotal: total,
-      summary: comp.bio,
-      loreText: comp.backstory ?? comp.bio,
-      traitsOrSpecs: poses.map(
-        (p, idx) => `Plate ${idx + 1}: ${p.label}`
-      ),
-      spoilsOrEffects: `${poses.length} curated character plate${poses.length > 1 ? "s" : ""}`,
-      imageUrl: poses[0]?.url,
-      galleryImages,
-      accentColor: comp.gender === "female" ? "amethyst" : "jade",
-      companionRef: comp,
-    });
+    // Her lingerie pose stays out of the count until her first night (it is not spoiled as a total).
+    const total = (COMPANION_ART_SETS[comp.id]?.length ?? 1) - (hasLingeriePose(comp) ? 1 : 0) + outfitLooks(comp).length;
+    const intimateTotal = lingerieUnlocked(comp)
+      ? (COMPANION_LINGERIE[comp.id]?.length ?? 0) + (hasLingeriePose(comp) ? 1 : 0) + boudoirPortraits(comp).length + nightPaintings(comp).length
+      : 0;
+    const sets = [
+      { key: "comp", sub: "Companion Portraits & Attire", list: all, total, hint: "Her portraits appear here once you have met her and seen them" },
+      { key: "boudoir", sub: "Boudoir", list: intimate, total: intimateTotal, hint: "After your first night together" },
+    ];
+    for (const set of sets) {
+      if (!set.total) continue;
+      const poses = set.list.filter((p) => seenPlate(p.url));
+      const galleryImages: LoreGalleryPlate[] = poses.map((p) => ({
+        label: p.label,
+        imageUrl: p.url,
+        caption: `${comp.name} · ${comp.title} (${p.label})`,
+      }));
+      entries.push({
+        id: `art_${set.key}_${comp.id}`,
+        category: "art_gallery",
+        subCategory: set.sub,
+        title: comp.name,
+        subtitle: `${comp.title} · ${poses.length}/${set.total} seen`,
+        regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
+        threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
+        // Counted toward what the gallery can hold, but shown only once you've met them.
+        unlocked: met && poses.length > 0,
+        unlockHint: set.hint,
+        galleryTotal: set.total,
+        summary: comp.bio,
+        loreText: comp.backstory ?? comp.bio,
+        traitsOrSpecs: poses.map((p, idx) => `Plate ${idx + 1}: ${p.label}`),
+        spoilsOrEffects: `${poses.length} curated character plate${poses.length > 1 ? "s" : ""}`,
+        imageUrl: poses[0]?.url,
+        galleryImages,
+        accentColor: comp.gender === "female" ? "amethyst" : "jade",
+        companionRef: comp,
+      });
+    }
   }
 
   // Her wedding and her dream: one plate set each, filling in as the scenes are seen.

@@ -2,7 +2,8 @@ import React, { memo, useId, useMemo } from "react";
 import { DaoImg } from "../DaoImg";
 import { tapThen } from "../ui/tapThen";
 import { BakedSvg } from "../ui/bakedSvg";
-import { artFor } from "../../data/artRegistry";
+import { artFor, thumbFor } from "../../data/artRegistry";
+import { smallArt } from "../../utils/smallArt";
 import { MapAmbience } from "../ui/MapAmbience";
 
 const PAINTED_WORLD = artFor("maps", "world");
@@ -1125,7 +1126,8 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
           style={{ left: `${(heroPt[0] / MAP_W) * 100}%`, top: `${(heroPt[1] / MAP_H) * 100}%` }}
         >
           <span className={cx("iwm-hero-medal", journey && "iwm-bob-html")}>
-            <img decoding="async" src={travellerPortrait} alt="" draggable={false} />
+            {/* A 44 px medal: the portrait's tile copy, not the 1200 px painting. */}
+            <img decoding="async" src={thumbFor(smallArt(travellerPortrait) ?? travellerPortrait)} alt="" draggable={false} />
           </span>
         </span>
       )}

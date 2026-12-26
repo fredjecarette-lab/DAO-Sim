@@ -243,7 +243,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
       </button>
 
       <p className="mg-caption h-5" data-tone={inSync ? "sync" : undefined}>
-        {!cur ? "Hold the circle or Space / Enter" : inSync ? "In rhythm" : want ? "Hold now" : "Let go"}
+        {!cur ? (window.matchMedia?.("(pointer: coarse)").matches ? "Hold the circle" : "Hold the circle or Space / Enter") : inSync ? "In rhythm" : want ? "Hold now" : "Let go"}
       </p>
     </div>
   );

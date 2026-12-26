@@ -22,6 +22,8 @@ function canonNames(): Map<string, string> {
     add(t.enemyName);
     add(t.rulerName);
   }
+  // Named figures of the Script who stand in neither list (a realm whose foe is named by title, a patriarch).
+  for (const n of ["Jiang Wuya", "Patriarch Cang"]) add(n);
   canon.delete("");
   return canon;
 }

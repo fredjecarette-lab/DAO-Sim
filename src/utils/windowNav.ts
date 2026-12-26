@@ -76,6 +76,37 @@ export function holdSceneCover(kind: "cover" | "still" = "cover"): () => void {
   };
 }
 
+// One Escape (Android's back button sends it: nativeApp.ts) closes one thing: the sheet or dialog on top. Each used
+// to listen for itself, so a lore sheet opened inside the prologue closed the sheet and the prologue under it.
+// Sheets and dialogs claim the key here by their layer; this one listener runs before the scenes' own and stops
+// there. A window under an open scene (z below 55, a scene that is not itself a claimant) stands aside and the scene
+// answers. `covers`: the claimant is itself a covering scene (a full-screen dialog).
+const escapeClaims: { z: number; fn: () => void; covers: boolean }[] = [];
+let escapeBound = false;
+export function claimEscape(z: number, fn: () => void, covers = false): () => void {
+  const claim = { z, fn, covers };
+  escapeClaims.push(claim);
+  if (!escapeBound && typeof window !== "undefined") {
+    escapeBound = true;
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "Escape" || !escapeClaims.length) return;
+        const top = escapeClaims.reduce((a, b) => (b.z >= a.z ? b : a));
+        const otherScenes = coverScenes - escapeClaims.filter((c) => c.covers).length;
+        if (otherScenes > 0 && top.z < 55) return;
+        e.stopImmediatePropagation();
+        top.fn();
+      },
+      true
+    );
+  }
+  return () => {
+    const i = escapeClaims.indexOf(claim);
+    if (i >= 0) escapeClaims.splice(i, 1);
+  };
+}
+
 /** True when a window is open or has just closed: a new backdrop should start dimmed. */
 export function backdropCarriesOver(): boolean {
   return openLayers > 0 || performance.now() - lastClosedAt < 250;

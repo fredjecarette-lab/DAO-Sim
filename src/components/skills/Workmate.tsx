@@ -46,8 +46,9 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
         <span className="block truncate text-[11px] text-ink-3">
           {oversees ? <span className="text-vermilion">Overseer · {SKILL_DEFS[oversees].name} · </span> : null}
           {elsewhere ? <span className="text-vermilion">At {SKILL_DEFS[elsewhere].name} · </span> : null}
-          {def ? SKILL_DEFS[def.craft].name : ""}
-          {def ? ` · ${bondNote(game, c)}` : ""}
+          {/* Their own craft, unless the post just named says it already (“Overseer · Mining · Mining”). */}
+          {def && def.craft !== oversees && def.craft !== elsewhere ? `${SKILL_DEFS[def.craft].name} · ` : ""}
+          {def ? bondNote(game, c) : ""}
         </span>
       </span>
       <span className={cx("shrink-0 text-[12px] font-bold tabular-nums", loves ? "text-gold" : "text-ink-3")}>

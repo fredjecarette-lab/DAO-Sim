@@ -970,7 +970,7 @@ const BuildingScreen: React.FC<
                 </Stagger>
               </>
             ) : (
-              <EmptyState glyph="門" title="No visitors yet" />
+              <EmptyState glyph="門" title={companions.some((c) => c.recruited) ? "No one at the gate" : "No visitors yet"} />
             )}
           </Panel>
         );

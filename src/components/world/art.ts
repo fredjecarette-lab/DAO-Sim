@@ -23,9 +23,10 @@ export function worldScreenArt(): string[] {
   return [SECT_ART, FRONTIER_ART, ...CITIES.map((c) => cityArt(c.id))];
 }
 
-export function cityArt(cityId: string): string {
-  // A city's own painting (src/art/gemini/cities/<id>.webp) wins over the shared backdrops.
-  const own = artFor("cities", cityId, "mid");
+export function cityArt(cityId: string, small = false): string {
+  // A city's own painting (src/art/gemini/cities/<id>.webp) wins over the shared backdrops. `small`: its 192 px copy,
+  // for a list's thumbnail (the 1080 px copy was decoded for a 40 px tile on every row of the World list).
+  const own = artFor("cities", cityId, small ? true : "mid");
   if (own) return own;
   const idx = Math.max(0, CITIES.findIndex((c) => c.id === cityId));
   return CITY_BACKDROPS[idx % CITY_BACKDROPS.length];

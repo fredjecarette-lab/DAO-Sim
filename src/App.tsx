@@ -22,7 +22,7 @@ import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
 import { acquisitionsBetween } from "./game/acquisitions";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
-import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, clearSavedGame, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, clearSavedGame, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, newGameState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
@@ -932,6 +932,9 @@ export default function App() {
       const runSteward = secCount % 10 === 0;
       const tickNow = Date.now();
       setGame((prev) => {
+        // Before the tale begins (the creator still open on a new game) nothing runs: the realm stood at its peak and
+        // Meditation at Lv.3 before the first task. The clock still moves, so that time is not paid on "Begin Story".
+        if (!prev.protagonist.customized) return { ...prev, lastTickAt: tickNow };
         // A long gap (timers paused in the background): catch up the real time away instead.
         if (tickNow - prev.lastTickAt >= 20_000) {
           const { next, summary } = catchUpTimeAway(prev, tickNow, runCombatRound);
@@ -1176,6 +1179,12 @@ export default function App() {
   // The main story waits for the player to read on (the story tile glows); when a scene becomes
   // ready, a slip says so once, on whichever screen the player is on, and opens the story scroll.
   const storyReadyNotified = useRef<string | null>(getPref("storyFlashFor") || null);
+  // While a scene waits to be read on, the Cultivate tab says so (the slip lapses after 6.5 s; away from the Abode
+  // nothing else pointed back to the tale).
+  const storyWaits = useMemo(() => {
+    const bt = MAIN_STORY_CHAPTERS[game.storyChapterIndex]?.beats[game.storyBeatIndex];
+    return Boolean(bt && game.protagonist.customized && evaluateStoryObjective(bt, game, economy.playerPower).met);
+  }, [game, economy.playerPower]);
   useEffect(() => {
     const ch = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
     const bt = ch?.beats[game.storyBeatIndex];
@@ -1289,6 +1298,8 @@ export default function App() {
     }
     if (openRoot) setRootOpen(true);
     setMenuOpen(false);
+    // The Chronicle is a full page: left open, it covered the place a “Go there ›” sent you to.
+    setChronicleOpen(false);
     if (tab === "journal") {
       setJournalTab(JOURNAL_TABS.includes(sub as JournalTab) ? (sub as JournalTab) : "path");
       setJournalOpen(true);
@@ -2657,7 +2668,7 @@ export default function App() {
       timestamp: Date.now() + 1,
       statSummary: isFinalStep
         ? `Inducted into Cloudpeak Sect`
-        : `Gate Quest Step ${stepIdx + 1}/${steps.length} Complete`,
+        : `At the gate · ${stepIdx + 1}/${steps.length}`,
     };
 
     setGame((prev) => {
@@ -3054,7 +3065,7 @@ export default function App() {
     if (deltas.awe) statParts.push(`${deltas.awe > 0 ? "+" : ""}${deltas.awe} Awe`);
     if (deltas.jealousy) statParts.push(`${deltas.jealousy > 0 ? "+" : ""}${deltas.jealousy} Jealousy`);
     if (deltas.corruption) statParts.push(`${deltas.corruption > 0 ? "+" : ""}${deltas.corruption} Corruption`);
-    if (option.setFlag) statParts.push(`Remembered: ${getFlagDisplayName(option.setFlag)}`);
+    if (option.setFlag) statParts.push(`Remembered · ${getFlagDisplayName(option.setFlag)}`);
 
     const userMsg: ChatMessage = {
       id: `u_${Date.now()}`,
@@ -3473,7 +3484,7 @@ export default function App() {
 
   const handleResetSave = () => {
     clearSavedGame();
-    const fresh = defaultState();
+    const fresh = newGameState();
     setActiveChatId(null);
     setChatError(null);
     setFateError(null);
@@ -3632,7 +3643,7 @@ export default function App() {
         narrative: `${beatNarration(beat, game.storyFlags, game)}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
-        }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
+        }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered · ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
           ? `${getFlagDisplayName(chosen.setFlag!).replace(/^Ending: /, "")}, written`
           : isChapterEnd
@@ -3764,6 +3775,11 @@ export default function App() {
     const shown = preview.delivered.find((d) => d.keepsake) ?? (preview.delivered.length === 1 ? preview.delivered[0] : undefined);
     const comp = shown && game.companions.find((c) => c.id === shown.companionId);
     if (shown && comp) showTaleScene(comp, shown.stepIndex, false, shown.stones, shown.keepsake);
+    // Several at once with no scene to play: one line says what went out (the sheet used to just close).
+    else {
+      const stones = preview.delivered.reduce((n, d) => n + d.stones, 0);
+      showShutNote(`${preview.delivered.length} tales delivered${stones > 0 ? ` · +${formatQi(stones)} Spirit Stones` : ""}`);
+    }
   };
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
@@ -3966,7 +3982,8 @@ export default function App() {
       return;
     }
     const ev = pickEligibleDispatch(game);
-    if (!ev) return;
+    // No rumour fits yet (a new game): say so, the button answered with nothing.
+    if (!ev) return showShutNote("No rumours on the mountain yet");
     sound.message();
     setGame((prev) => ({
       ...prev,
@@ -4143,8 +4160,9 @@ export default function App() {
     // A sovereign is talked with in her hall.
     if (game.companions.find((c) => c.id === cid)?.staysInDomain) return handleVisitDomain(cid);
     setChatError(null);
+    // The talk is a scene over the page: closing it returns you where you opened it (the Abode's “Answer ›” used to
+    // land on the roster).
     setActiveChatId(cid);
-    setCurrentTab("companions");
   };
 
   /** Answer a "seeks you out" card: file the visit into her history, then (optionally) go to her. */
@@ -4179,7 +4197,7 @@ export default function App() {
   const [quietOpen, setQuietOpen] = useState<QuietKind | null>(null);
   const troubleKey = troubleAnnounce && quietOpen === "trouble" && !troubleSceneId && !venturesOpen ? troubleAnnounce : null;
   const troubleCardComp = troubleKey ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
-  const seasonDue = boot.phase === "done" && seasonGreetDue(game);
+  const seasonDue = boot.phase === "done" && featureOpen(game, "gatherings") && seasonGreetDue(game);
   const seasonKey = seasonDue && quietOpen === "season" ? `season-${seasonNow().week}` : null;
   const callKey = game.pendingCalling && quietOpen === "call" ? `call-${game.pendingCalling.at}` : null;
   const [outfitFind, closeOutfitFind] = useOutfitFind(game);
@@ -4271,7 +4289,7 @@ export default function App() {
         <Seal glyph="章" tone="gold" size={28} stamp />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">
-            The story continues · {storyFlash.chapterTitle.replace(/^Chapter [IVXLC]+ · /, "")}
+            The story continues
           </span>
           <span className="block truncate text-[13px] font-bold leading-snug text-ink">{storyFlash.title}</span>
         </span>
@@ -4989,7 +5007,7 @@ export default function App() {
       <BottomNav
         current={currentTab}
         onSelect={handleSelectTab}
-        badges={{ companions: unreadCompCount, sovereigns: realmsBadge, cultivate: waitingItems.length }}
+        badges={{ companions: unreadCompCount, sovereigns: realmsBadge, cultivate: waitingItems.length + (storyWaits ? 1 : 0) }}
         open={navOpen}
         fresh={navFresh}
       />
@@ -5063,10 +5081,15 @@ export default function App() {
           setMenuOpen(false);
           setNamesOpen(true);
         }}
-        onOpenVentures={() => {
-          setMenuOpen(false);
-          setVenturesOpen(true);
-        }}
+        // Shut until someone is met, as on the next-step slip (the ledger read “0/41 funded · Locked (10)” at minute 3).
+        onOpenVentures={
+          featureOpen(game, "companions")
+            ? () => {
+                setMenuOpen(false);
+                setVenturesOpen(true);
+              }
+            : undefined
+        }
       />
       <VenturesLedger open={venturesOpen} game={game} onClose={() => setVenturesOpen(false)} onGo={goToVenture} onCollectAll={() => setGame((prev) => collectAllParcels(prev))} />
       <StonesSheet
@@ -5403,7 +5426,7 @@ export default function App() {
       >
         {skillSheet && (
           <SkillScreen {...lifeViewProps} openSkill={skillSheet} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet record onJump={handleActionJump}
-            here={{ tab: currentTab, sub: currentTab === "cultivate" ? cultivateSubView : undefined }} />
+            here={{ tab: currentTab, sub: currentTab === "cultivate" ? cultivateSubView : currentTab === "sect" ? sectSubView : undefined }} />
         )}
       </Sheet>
       <GateMeetingModal

@@ -45,7 +45,8 @@ export const StoryScroll: React.FC<{
   // Where the scene's open task is done: the footer's button (the scene's own "Go ›" sat below the fold).
   const progress = story?.progress;
   const route =
-    progress && !progress.met && progress.restLeft === 0 && !progress.focus.met
+    // (Not held back by the scene's rest: that counts from the scene's start and only matters once every part is met.)
+    progress && !progress.met && !progress.focus.met
       ? storyRoute(progress.focus.objectiveType, progress.focus.targetId)
       : null;
   const go = route?.kind === "jump" && nav ? route : null;

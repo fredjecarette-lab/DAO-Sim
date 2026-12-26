@@ -1885,6 +1885,20 @@ test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after 
     const strongCommon = piece("weapon", "Common", 200);
     s = bag([strongCommon, best]);
     assert.deepEqual(duplicateGear(s, "Earth").map((g) => g.uid), [], "the finer grade stays");
+    // A copy with a bonus stat the staying one lacks fights better than its Power says: it stays, whatever the bag's
+    // order. One the staying copy matches in every stat goes.
+    const plain = { ...piece("weapon", "Earth", 100), affixes: [] };
+    const keen = { ...piece("weapon", "Earth", 100), affixes: [{ stat: "attack" as const, value: 14 }] };
+    const dull = { ...piece("weapon", "Common", 60), affixes: [{ stat: "attack" as const, value: 2 }] };
+    for (const order of [[plain, keen, dull], [keen, dull, plain], [dull, plain, keen]]) {
+      const gone = duplicateGear(bag(order), "Earth").map((g) => g.uid);
+      assert.ok(!gone.includes(keen.uid), "the copy with the Attack bonus stays");
+      assert.deepEqual([...gone].sort(), [plain.uid, dull.uid].sort(), "the copies the keen one matches in every stat go");
+    }
+    // Equal copies weighed in any order leave one: nothing that stays is matched in every stat by another that stays.
+    const twins = [100, 100, 120, 120, 100].map((p) => ({ ...piece("weapon", "Earth", p), affixes: [] }));
+    const melted = new Set(duplicateGear(bag(twins), "Earth").map((g) => g.uid));
+    assert.equal(twins.filter((g) => !melted.has(g.uid)).length, 1, "one copy stays");
     // Smelting them through the engine leaves the one that stays.
     s = bag([best, copy, copy2, lone]);
     const after = smeltGear(s, duplicateGear(s, "Earth").map((g) => g.uid));
@@ -6158,4 +6172,54 @@ test("the first breakthrough waits for its scene in a story-led game, and only t
   assert.equal(at(1, 0), null, "past it");
   assert.equal(at(0, 0, 0, false), null, "an old save is never held");
   assert.equal(at(0, 0, 1), null, "only the first realm");
+});
+
+test("second quality check: Absorb at full Qi, layer counts, early content, the new game", async () => {
+  const { absorbInfo, absorbStones } = await import("../src/game/cultivationEngine");
+  const { shownCount, conditionWords } = await import("../src/components/story/storyShared");
+  const { lanternHost } = await import("../src/game/seasonFeasts");
+  const { encounterFits, ENCOUNTER_DECK } = await import("../src/data/guidedDialogue");
+  const { newGameState } = await import("../src/data/gameData");
+  // Absorb buys nothing when neither the realm nor the reserve can hold more.
+  const base = fresh();
+  const cap = calculateEconomyRates(base).cultivation.reserveCap;
+  const full = { ...base, stones: 1e9, qi: REALMS[base.realmIndex].maxQi, cultivation: { ...base.cultivation, reserve: cap } };
+  assert.equal(absorbInfo(full).kept, 0);
+  assert.equal(absorbStones(full), null, "no stones spent for nothing");
+  const room = { ...full, qi: 0 };
+  assert.ok(absorbInfo(room).kept > 0);
+  assert.ok(absorbStones(room)!.stones < room.stones);
+  // A layer goal is kept as realm × 9 + layer; it is shown as layers of the realm it names.
+  assert.deepEqual(shownCount({ objectiveType: "layer", current: 10, target: 14 }), { current: 1, target: 5 });
+  assert.deepEqual(shownCount({ objectiveType: "layer", current: 3, target: 14 }), { current: 0, target: 5 });
+  assert.deepEqual(shownCount({ objectiveType: "layer", current: 20, target: 14 }), { current: 5, target: 5 });
+  assert.deepEqual(shownCount({ objectiveType: "forged", current: 7, target: 5 }), { current: 5, target: 5 });
+  // A deed's words carry no number.
+  const deed = conditionWords({ objectiveType: "did", targetId: "equip", current: 0, target: 1, met: false } as never, base);
+  assert.ok(!/\d/.test(deed), deed);
+  // A new game is story-led from its first second, with its mandates.
+  const fresh0 = newGameState();
+  assert.equal(fresh0.storyLed, true);
+  assert.ok(fresh0.dailyQuests.length > 0);
+  // The festival and the dinner wager wait for what they speak of.
+  const one = { ...fresh0, companions: fresh0.companions.map((c, i) => ({ ...c, recruited: i === 0 })) };
+  assert.equal(lanternHost(one, new Date(2026, 11, 19, 12).getTime()), null, "no festival before the tale opens gatherings");
+  const wager = ENCOUNTER_DECK.find((e) => e.title === "A Wager over Dinner")!;
+  assert.equal(encounterFits(wager, one), false);
+  const three = { ...one, buildings: { ...one.buildings, spirit_kitchen: 1 }, companions: one.companions.map((c, i) => ({ ...c, recruited: i < 3 })) };
+  assert.equal(encounterFits(wager, three), true);
+});
+
+test("a patrol's stages are worded as a patrol", async () => {
+  const { getCampaignStages } = await import("../src/data/worldData");
+  const { REALM_TARGETS } = await import("../src/data/gameData");
+  for (const t of REALM_TARGETS) {
+    const [a, b] = getCampaignStages(t, true);
+    for (const c of [...a.choices, ...b.choices]) {
+      assert.ok(!/front gate|array core|war chest|sentr/i.test(`${c.label} ${c.resultText}`), `${t.id}: ${c.label}`);
+      assert.ok(!c.label.includes(t.enemyName), `${t.id}: a patrol does not name the Son of Destiny in its moves`);
+    }
+    // The conquest keeps its own words.
+    assert.ok(getCampaignStages(t, false)[0].choices.some((c) => c.label === "Take the front gate head-on"));
+  }
 });

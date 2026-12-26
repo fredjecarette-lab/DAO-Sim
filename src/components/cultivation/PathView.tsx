@@ -109,7 +109,7 @@ export const PathView: React.FC<PathViewProps> = ({
   if (nextChannel && meridiansOpen) milestones.push({ glyph: "脈", title: `Open the ${nextChannel.name}`, sub: nextChannel.bonusText });
   if (nextSpot) {
     const lock = spotLock(game, nextSpot);
-    milestones.push({ glyph: nextSpot.glyph, title: nextSpot.name, sub: lock.ok ? "" : lock.needsAttune ? "Needs an offering" : `Needs ${lock.reason}` });
+    milestones.push({ glyph: nextSpot.glyph, title: nextSpot.name, sub: lock.ok ? "" : lock.needsAttune ? "Needs an offering" : /^[A-Z][a-z]+ /.test(lock.reason ?? "") && /^(Claim|Reach|Conquer|Win|Open|Raise|Build|Take) /.test(lock.reason ?? "") ? (lock.reason ?? "") : `Needs ${lock.reason}` });
   }
   if (nextTech && featureOpen(game, "sect")) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 

@@ -246,6 +246,9 @@ export function encounterFits(e: Encounter, g: GameState): boolean {
   if (e.title === "The Genius at the Gate")
     return g.storyChapterIndex <= 1 && !g.storyFlags.some((f) => f.startsWith("lin_feng_"));
   if (e.title === "The Exiled Apothecary") return !g.companions.find((c) => c.id === "shenlian")?.recruited;
+  // “Three of your companions have cooked… in the Spirit Kitchen”: needs the three, and the kitchen.
+  if (e.title === "A Wager over Dinner")
+    return g.companions.filter((c) => c.recruited && !c.staysInDomain).length >= 3 && (g.buildings.spirit_kitchen ?? 0) >= 1;
   return true;
 }
 

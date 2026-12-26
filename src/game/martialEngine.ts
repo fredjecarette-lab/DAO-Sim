@@ -825,7 +825,7 @@ const CLIMB_BELOW_XP = 0.5;
 export const groveOpen = (state: GameState, grove: SecretGroveDef) => (state.buildings?.grand_gate ?? 0) >= grove.minGateLevel;
 
 /** Hunt a Secret Grove's beast in the activity slot, like a ground's creature: it runs offline, each kill yields the
- *  grove's spoils (rollGroveKill). The hands-on duel stays for those who want to fight it themselves. */
+ *  grove's spoils (rollGroveKill). The idle hunt is the only way a grove is fought (the hands-on duel is gone). */
 export function startGroveHunt(state: GameState, groveId: string, now = Date.now()): GameState | null {
   const found = groveHunt(groveId);
   if (!found?.grove || !groveOpen(state, found.grove)) return null;

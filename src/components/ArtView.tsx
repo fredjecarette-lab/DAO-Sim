@@ -1,3 +1,4 @@
+import { claimEscape } from "../utils/windowNav";
 import React, { useEffect } from "react";
 import { Minimize2 } from "lucide-react";
 import { DaoImg } from "./DaoImg";
@@ -19,16 +20,7 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
   // The one scene entrance and exit; the page beneath rests while it is open (ui/useSceneLayer).
   const { sceneClass, leave: onClose } = useSceneLayer(close);
   // Back / Escape closes only this view, not the conversation underneath.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      onClose();
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose]);
+  useEffect(() => claimEscape(90, onClose, true), [onClose]);
   return (
     <div
       className={`${sceneClass} fixed inset-0 z-[80] bg-[#0e0f13]`}

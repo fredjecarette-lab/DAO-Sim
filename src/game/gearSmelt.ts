@@ -111,9 +111,21 @@ export function spareGear(state: GameState, maxRarity: GearRarity): GearInstance
     .sort((a, b) => -better(a, b));
 }
 
-/** What "Smelt duplicates" (Character › Bag) would melt: of each blueprint, every copy no better than the one that
- *  stays (the strongest of the blueprint, worn, kept or not), never a worn, kept, saved-loadout, legendary, masterwork
- *  or regalia piece, never one of a higher grade than the one that stays, rarity up to `maxRarity`. Plainest first. */
+/** Is `k` at least as good as `g` in every stat a piece carries (tempered, bonus stats counted) and of no lower grade?
+ *  Then nothing is lost by melting `g`. Power alone is not enough: a copy with an Attack or Crit bonus fights better
+ *  than a plain copy of the same Power (second quality check, Dec 2026). */
+function covers(k: GearInstance, g: GearInstance): boolean {
+  if (rarityRank(k) < rarityRank(g)) return false;
+  const a = getEffectiveGearStats(k) as unknown as Record<string, number | undefined>;
+  const b = getEffectiveGearStats(g) as unknown as Record<string, number | undefined>;
+  return Object.keys(b).every((stat) => (a[stat] ?? 0) >= (b[stat] ?? 0));
+}
+const rarityRank = (g: GearInstance) => (g.rarity === "Legendary" ? RARITY_STEPS.length : RARITY_STEPS.indexOf(g.rarity));
+
+/** What "Smelt duplicates" (Character › Bag) would melt: of each blueprint, every copy that another copy which stays
+ *  matches or beats in every stat (the copy that stays may be worn or kept), never a worn, kept, saved-loadout,
+ *  legendary, masterwork or regalia piece, never one of a higher grade than the one that covers it, rarity up to
+ *  `maxRarity`. A copy better in any one stat stays. Plainest first. */
 export function duplicateGear(state: GameState, maxRarity: GearRarity): GearInstance[] {
   const held = heldUids(state);
   const top = RARITY_STEPS.indexOf(maxRarity);
@@ -122,14 +134,23 @@ export function duplicateGear(state: GameState, maxRarity: GearRarity): GearInst
   const out: GearInstance[] = [];
   byRecipe.forEach((list) => {
     if (list.length < 2) return;
-    const stays = [...list].sort(better)[0];
-    const staysRank = stays.rarity === "Legendary" ? RARITY_STEPS.length : RARITY_STEPS.indexOf(stays.rarity);
-    for (const g of list) {
-      if (g === stays || held.has(g.uid) || g.locked || isSpecial(g) || g.recipeId.startsWith("regalia_")) continue;
+    // Finest first, so a copy is only ever weighed against ones already staying.
+    const order = [...list].sort((a, b) => rarityRank(b) - rarityRank(a) || better(a, b) || (b.affixes?.length ?? 0) - (a.affixes?.length ?? 0));
+    const isSafe = (g: GearInstance) => {
       const i = RARITY_STEPS.indexOf(g.rarity);
-      if (i < 0 || i > top || i > staysRank || power(g) > power(stays)) continue;
-      out.push(g);
+      return held.has(g.uid) || g.locked || isSpecial(g) || g.recipeId.startsWith("regalia_") || i < 0 || i > top;
+    };
+    const stays: GearInstance[] = [];
+    for (const g of order) {
+      if (!isSafe(g) && stays.some((k) => covers(k, g))) out.push(g);
+      else stays.push(g);
     }
+    // A copy that stayed can still be covered by one weighed after it (equal rarity, the order is only a guess at
+    // "better"): of two that cover each other the earlier stays.
+    stays.forEach((g, gi) => {
+      if (isSafe(g)) return;
+      if (stays.some((k, ki) => ki !== gi && covers(k, g) && !(covers(g, k) && ki > gi))) out.push(g);
+    });
   });
   return out.sort((a, b) => -better(a, b));
 }

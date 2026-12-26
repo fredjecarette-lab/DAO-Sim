@@ -1,4 +1,5 @@
 // The seasons' feasts (game/seasons.ts): what the Lantern Festival's wish and Season's Eve give, and their records.
+import { featureOpen } from "./storyUnlocks";
 import type { Companion, GameState } from "../types/game";
 import { calculateEconomyRates } from "../data/gameData";
 import { appendLog } from "./engine";
@@ -24,7 +25,10 @@ export function wishRewards(state: GameState): [WishReward, WishReward, WishRewa
 export const hasSeasonWriting = (id: string) => Boolean(seasonWriting(id));
 
 /** This week's host, among companions with festival writing. */
-export const lanternHost = (state: GameState, now = Date.now()): Companion | null => festivalHost(state, now, hasSeasonWriting);
+// In a story-led game the festival waits until the tale has opened gatherings: a refugee who joined a minute ago
+// hung forty-three lanterns with you, and one wish paid three times the purse (second quality check, Dec 2026).
+export const lanternHost = (state: GameState, now = Date.now()): Companion | null =>
+  featureOpen(state, "gatherings") ? festivalHost(state, now, hasSeasonWriting) : null;
 
 /** Go to the festival with `hostId` and make wish `wish`: its reward, the lantern kept, a little warmth either way. */
 export function takeFestival(state: GameState, hostId: string, wish: FestivalWishKind, now = Date.now()): GameState {

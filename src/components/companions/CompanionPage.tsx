@@ -61,7 +61,7 @@ import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
 import { showWhereToFind } from "../../data/itemSources";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
-import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit } from "../../data/sectBuildings";
+import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit, BUILDING_SHORT_NAME } from "../../data/sectBuildings";
 import { BUILDINGS } from "../../data/gameData";
 import { dreamNeed, dreamProgress, dreamReady, getDream } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
@@ -343,19 +343,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     if (!c.recruited || c.staysInDomain) return null;
     const fits = BUILDINGS.map((b) => ({ b, tier: getCompanionHallFit(c, b.id).tier }));
     const top = fits.find((x) => x.tier === "S") ?? fits.find((x) => x.tier === "A");
-    const SHORT: Record<string, string> = {
-      spirit_vein: "Spirit Vein",
-      herb_terrace: "Herb Terrace",
-      alchemy_hall: "Alchemy Hall",
-      scripture_tower: "Scripture Tower",
-      martial_arena: "Martial Arena",
-      jade_pavilion: "Inner Pavilion",
-      shadow_hall: "Shadow Hall",
-      grand_gate: "Mountain Gate",
-      artifact_forge: "Forge",
-      talisman_pavilion: "Talisman Workshop",
-      spirit_kitchen: "Spirit Kitchen",
-    };
+    // The halls as the Sect map names them (this list said “Scripture Tower” and “Martial Arena”).
+    const SHORT = BUILDING_SHORT_NAME;
     return top ? `${SHORT[top.b.id] ?? top.b.name} ${top.tier}` : null;
   })();
   const pinned = (gameState.innerCircle ?? []).includes(c.id);

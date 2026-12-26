@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, objectiveText, recruitHint, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, objectiveText, recruitHint, sceneCompanions, shownCount } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 import { useGameNav } from "../shell/navContext";
 import { storyRoute } from "../shell/nextStep";
@@ -28,12 +28,12 @@ export const StoryTile: React.FC<{
   const partsLabel = parts.map((x, i) => (
     <React.Fragment key={i}>
       {i > 0 && " · "}
-      {x.met ? <span className="font-bold text-jade">✓</span> : `${Math.min(x.current, x.target)}/${x.target}`}
+      {x.met ? <span className="font-bold text-jade">✓</span> : `${shownCount(x).current}/${shownCount(x).target}`}
     </React.Fragment>
   ));
   // The bar follows the first condition still open (the one the slip names and sends you to).
   const focus = story?.progress.focus;
-  const partsFrac = focus ? Math.min(1, focus.current / Math.max(1, focus.target)) : 0;
+  const partsFrac = focus ? Math.min(1, shownCount(focus).current / Math.max(1, shownCount(focus).target)) : 0;
   // Where the open goal is worked on: one tap there (the one clear next step).
   const route = story && !ready && !unread && !wait && focus && !focus.met ? storyRoute(focus.objectiveType, focus.targetId) : null;
   const go = route?.kind === "jump" && nav ? route : null;

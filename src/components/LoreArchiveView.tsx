@@ -30,7 +30,7 @@ import { Segmented } from "./ui/Segmented";
 import { bringToTop } from "../utils/pageScroll";
 import { Lightbox, LightboxPlate } from "./world/Lightbox";
 import { pauseArtSeen } from "../game/artSeen";
-import { thumbFor } from "../data/artRegistry";
+import { faceFor, thumbFor } from "../data/artRegistry";
 import { smallArt } from "../utils/smallArt";
 import { ItemLink } from "./shell/ItemLink";
 
@@ -100,6 +100,8 @@ const GALLERY_LOOK: Record<string, { grid: string; aspect: string; top?: boolean
 
 /** A tile shows the painting's tile copy (432 px short side) or the portrait's small copy; the lightbox opens the original. */
 const tileArt = (url: string) => smallArt(thumbFor(url)) ?? url;
+/** A 48 px row medal: the icon copy where the picture has one (a region's painting came in its 1080 px copy). */
+const rowArt = (url: string) => { const face = faceFor(url); return face !== url ? face : tileArt(url); };
 
 interface LoreArchiveViewProps {
   game: GameState;
@@ -457,7 +459,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           // A cut-out stands free on the page, no frame behind it (owner, Dec 2026: grove beasts looked uncut in their box).
           <span className={cx("relative grid h-12 w-12 shrink-0 place-items-center", !entry.unlocked && "grayscale")}>
             <DaoImg
-              src={tileArt(entry.imageUrl)}
+              src={rowArt(entry.imageUrl)}
               alt=""
               style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
               className="h-[112%] w-[112%] max-w-none object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
@@ -466,7 +468,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           </span>
         ) : entry.imageUrl ? (
           <ArtThumb
-            src={tileArt(entry.imageUrl)}
+            src={rowArt(entry.imageUrl)}
             alt=""
             style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
             className={cx("h-12 w-12 shrink-0", !entry.unlocked && "grayscale")}

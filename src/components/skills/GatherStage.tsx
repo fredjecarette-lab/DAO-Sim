@@ -269,8 +269,10 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       raf = 0;
     };
     const io = typeof IntersectionObserver === "function"
-      ? new IntersectionObserver(([e]) => {
-          onScreen = e.isIntersecting;
+      ? new IntersectionObserver((es) => {
+          // The newest entry: a batch can hold two (off, then on, as the scene swaps in after Start), and reading
+          // the first stopped the line for good.
+          onScreen = es[es.length - 1].isIntersecting;
           if (onScreen) start();
           else stop();
         })

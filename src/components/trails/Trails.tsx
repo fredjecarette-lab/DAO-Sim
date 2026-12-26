@@ -229,7 +229,7 @@ const SlipPicker: React.FC<{ game: GameState; tier: TrailTier; onOpen: (companio
       </div>
       {rest.length > 0 && (
         <>
-          <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="pressable flex min-h-[32px] items-center gap-1 text-[12px] font-semibold text-gold">
+          <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="pressable tap-40 flex min-h-[32px] items-center gap-1 text-[12px] font-semibold text-gold">
             {more ? "Fewer" : `More · ${rest.length}`} <FoldToggle open={more} />
           </button>
           <SmoothCollapse open={more}>

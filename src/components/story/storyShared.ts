@@ -1,4 +1,5 @@
 // Shared helpers for the main story's screens (Cultivate tile, story scroll, Chronicle, Journal).
+import { BUILDING_SHORT_NAME } from "../../data/sectBuildings";
 import { BUILDINGS, REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import {
@@ -52,7 +53,9 @@ const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {
 /** A condition's short name ("Acupoints", "Grand Mountain Gate", "Lin Yue affection"). */
 export function conditionName(c: Pick<StoryConditionStatus, "objectiveType" | "targetId">, game: GameState): string {
   const who = () => game.companions.find((x) => x.id === c.targetId);
-  if (c.objectiveType === "building") return BUILDINGS.find((b) => b.id === c.targetId)?.name ?? OBJECTIVE_NAMES.building;
+  // The hall as the Sect map and its own page name it (“Training Grounds”, not the deed's “Celestial Martial Arena”).
+  if (c.objectiveType === "building")
+    return BUILDING_SHORT_NAME[c.targetId ?? ""] ?? BUILDINGS.find((b) => b.id === c.targetId)?.name ?? OBJECTIVE_NAMES.building;
   if (c.objectiveType === "bond") {
     const x = who();
     return `${x?.name ?? ""} ${x?.gender === "male" ? "brotherhood" : "affection"}`.trim();
@@ -69,8 +72,18 @@ const layerWords = (n: number) => {
   return `${REALMS[realm]?.name ?? "the next realm"}${layer >= 9 ? " Peak (Layer 9)" : `, Layer ${layer}`}`;
 };
 
+/**
+ * A condition's count as shown. A layer goal is kept as realm × 9 + layer, so “Reach Qi Condensation I, Layer 5”
+ * printed “10/14” with its bar at 70% on the first second: show the layers of the realm it names instead (“1/5”).
+ */
+export function shownCount(c: Pick<StoryConditionStatus, "objectiveType" | "current" | "target">): { current: number; target: number } {
+  if (c.objectiveType !== "layer") return { current: Math.min(c.current, c.target), target: c.target };
+  const floor = Math.max(0, Math.floor((c.target - 1) / 9)) * 9;
+  return { current: Math.max(0, Math.min(c.current, c.target) - floor), target: c.target - floor };
+}
+
 /** A condition in words, from its numbers (used when `more` raised it past the authored words). */
-function conditionWords(c: StoryConditionStatus, game: GameState): string {
+export function conditionWords(c: StoryConditionStatus, game: GameState): string {
   const t = c.target.toLocaleString();
   switch (c.objectiveType) {
     case "realm":
@@ -90,7 +103,7 @@ function conditionWords(c: StoryConditionStatus, game: GameState): string {
     case "chats":
       return `Hold ${t} conversations in total`;
     case "groves":
-      return `Win ${t} grove duels in total`;
+      return `Fell ${t} grove beasts in total`;
     case "brewed":
       return `Brew ${t} pills in total`;
     case "forged":
@@ -105,12 +118,15 @@ function conditionWords(c: StoryConditionStatus, game: GameState): string {
       const x = game.companions.find((y) => y.id === c.targetId);
       return `Reach ${t} ${x?.gender === "male" ? "brotherhood" : "affection"} with ${x?.name ?? "her"}`;
     }
+    case "did":
+      // A deed is done or not: its words carry no number (“… and Wear a piece of forged gear 1”).
+      return conditionName(c, game);
     default:
       return `${conditionName(c, game)} ${t}`;
   }
 }
 
-const VERB = /^(Break|Reach|Open|Raise|Share|Hold|Win|Brew|Forge|Harvest|Meditate|Recruit) /;
+const VERB = /^(Break|Reach|Open|Raise|Share|Hold|Win|Fell|Brew|Forge|Harvest|Meditate|Recruit|Wear|Grow|Host|Refine|Finish|Learn|Train|Walk|Take|Choose|Plant|Tend|Greet|Talk|Spend|Read|Send|Fund|Give|Set|Start|Visit|Offer|Temper|Gather|Cook|Scribe|Hunt|Answer|Seek) /;
 
 /**
  * What the scene asks, in words: the authored line, or (when a goal asks for fresh progress past its authored

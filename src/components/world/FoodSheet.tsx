@@ -17,7 +17,7 @@ export const FoodSheet: React.FC<{
   /** Opened from inside a full-screen scene (a campaign's duel). */
   overScene?: boolean;
 }> = ({ game, open, onClose, onPick, onOpenCooking, overScene }) => {
-  const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
+  const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => dishHeal(b) - dishHeal(a));
   const current = game.lifeSkills?.provisionDishId;
   // No dish chosen (or the chosen one eaten up): the best you have goes first.
   const bestFirst = !current || !owned.some((d) => d.id === current);

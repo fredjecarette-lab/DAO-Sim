@@ -330,7 +330,7 @@ export const HuntingGrounds: React.FC<{
               {sleek ? (
                 // Sleek: the ground's painting as its badge, the facts as pills (IdleMMO-style rows).
                 <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-paper-3">
-                  {artFor("zones", zone.id, "mid") && <img src={artFor("zones", zone.id, "mid")} alt="" loading="lazy" decoding="async" className={cx("h-full w-full object-cover", !open && "opacity-40 grayscale")} />}
+                  {artFor("zones", zone.id, true) && <img src={artFor("zones", zone.id, true)} alt="" loading="lazy" decoding="async" className={cx("h-full w-full object-cover", !open && "opacity-40 grayscale")} />}
                   {!open && (
                     <span className="absolute inset-0 grid place-items-center text-ink" aria-hidden="true">
                       <Lock className="h-[18px] w-[18px]" />
@@ -468,7 +468,8 @@ export const HuntingGrounds: React.FC<{
               <span className="min-w-0 truncate text-[11.5px] tabular-nums text-ink-3" title="Combat level">Lv {combatLevel(game)}</span>
             </span>
             <span className="block truncate text-[12px] font-semibold leading-snug text-ink-2">
-              {STYLE_SHORT[m.style]} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span> · {companionLabel}
+              {/* The dish comes last: its tile sits beside this line, so it is the part that may be cut. */}
+              {STYLE_SHORT[m.style]} · {companionLabel} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span>
             </span>
           </span>
         </button>

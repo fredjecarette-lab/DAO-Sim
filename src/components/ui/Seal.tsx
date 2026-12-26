@@ -27,8 +27,9 @@ const TONE: Record<SealTone, { ink: string; text: string }> = {
   vermilion: { ink: "var(--seal-cinnabar, var(--color-vermilion))", text: "text-[#fbe9d6]" },
   jade: { ink: "var(--color-jade)", text: "text-[#eafaf2]" },
   gold: { ink: "var(--color-gold)", text: "text-[#fff6e0]" },
-  ink: { ink: "var(--color-ink)", text: "text-paper-2" },
-  muted: { ink: "var(--color-ink-3)", text: "text-paper-2" },
+  // On the dark page the ink is cream: an ink seal stood out as a bright square (index.css gives these a dim stone).
+  ink: { ink: "var(--seal-ink, var(--color-ink))", text: "seal-ink-glyph" },
+  muted: { ink: "var(--seal-ink-muted, var(--color-ink-3))", text: "seal-ink-glyph" },
 };
 
 /** A cinnabar seal's impression with a single glyph (worn edges, carved frame, one shared tilt: index.css .ui-seal). */

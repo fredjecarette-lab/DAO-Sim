@@ -229,6 +229,13 @@ const AppointSheet: React.FC<{
             <p className="text-[12.5px] text-ink-3">Nobody at court yet</p>
           ) : (
             <>
+              {/* Taking the seal from its holder costs them the same as a dismissal: said here too. */}
+              {holder && able.length > 0 && THRONE_RULES.dismissTrust !== 0 && (
+                <p className="text-[11.5px] font-semibold text-ink-3">
+                  Replacing · {holder.name} Trust {THRONE_RULES.dismissTrust < 0 ? "−" : "+"}
+                  {Math.abs(THRONE_RULES.dismissTrust)}
+                </p>
+              )}
               <ul className="divide-y divide-[color:var(--hairline)]">{able.map(row)}</ul>
               {/* Those who can't take the seal yet, folded (most of the court before their bond scenes). */}
               <LaterFold items={notYet} render={row} label="Not yet" />

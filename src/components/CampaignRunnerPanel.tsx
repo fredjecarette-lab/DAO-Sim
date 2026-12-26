@@ -62,7 +62,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
     },
     {
       label: `Gear · T${report.gearTier}+`,
-      value: `${report.gearPieces}/${report.needPieces} pieces`,
+      value: `${Math.min(report.gearPieces, report.needPieces)}/${report.needPieces} pieces`,
       ok: report.gearOk,
       tip: `${report.needPieces} pieces of tier ${report.gearTier}+ you can wear · missing: −10% HP, foe +10%`,
       fix: [

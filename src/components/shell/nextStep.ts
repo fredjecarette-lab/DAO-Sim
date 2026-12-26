@@ -31,7 +31,7 @@ import { evaluateCampaignPrep } from "../../data/worldData";
 import { tierForLevel } from "../../game/combatMath";
 import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks, ventureFor } from "../../game/patronage";
 import { eligibleBrides, getHousehold } from "../../game/household";
-import { conditionName, objectiveText } from "../story/storyShared";
+import { conditionName, objectiveText, shownCount } from "../story/storyShared";
 import { audiencesWaiting, emptySeal, nextPetition } from "../../game/throne";
 
 export type NextStepAction =
@@ -328,7 +328,8 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       title: "Awaken your Spirit Root",
       sub: "Choose or roll fate",
       cta: "Path",
-      action: { kind: "jump", tab: "cultivate", sub: "path" },
+      // "root": the Path with the root's choice open (App's jump); plain "path" did nothing when already there.
+      action: { kind: "jump", tab: "cultivate", sub: "root" },
     });
   }
   // (An empty activity slot used to suggest “Your hands are idle”: removed, playtest Dec 2026: “I know when I am
@@ -543,7 +544,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "道",
       tone: "ink",
       title: objectiveText(beat, status, game),
-      sub: `${beat.title} · ${status.conditions.length > 1 ? `${conditionName(f, game)} ` : ""}${f.current.toLocaleString()}/${f.target.toLocaleString()}`,
+      sub: `${beat.title} · ${status.conditions.length > 1 ? `${conditionName(f, game)} ` : ""}${shownCount(f).current.toLocaleString()}/${shownCount(f).target.toLocaleString()}`,
       cta: "Go",
       action: storyRoute(f.objectiveType, f.targetId),
     });

@@ -119,7 +119,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 }) => {
   const ongoing = combat.outcome === "ongoing";
   const enemyAtk = target?.enemyAtk ?? grove?.enemyAtk ?? 12;
-  const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
+  // A patrol fights the last of his following, not the Son of Destiny again (he already lost this realm).
+  const enemyName = target ? (patrol ? "The last holdouts" : target.enemyName) : grove?.enemyName ?? "";
   // A venture's trouble-maker (game/ventureDuel.ts): fought once, at her venture, never farmed.
   const venture = Boolean(grove?.id.startsWith("venture_"));
   const enemyArt = (() => {
@@ -135,7 +136,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       return src ? { src } : undefined;
     }
     if (target) {
-      const own = artFor("invaders", target.id, "mid") ?? (INVADER_ECHO[target.id] ? artFor("creatures", INVADER_ECHO[target.id], "mid") : undefined);
+      const own = patrol ? undefined : artFor("invaders", target.id, "mid") ?? (INVADER_ECHO[target.id] ? artFor("creatures", INVADER_ECHO[target.id], "mid") : undefined);
       if (own) return { src: own };
       const pool = INVADER_STAND_IN.map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
       return pool.length ? { src: pool[hashId(target.id) % pool.length], silhouette: true } : undefined;
@@ -157,7 +158,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const conquest = combat.outcome === "victory" && Boolean(target) && !patrol;
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
   // The Son of Destiny's words over the stage (game/invaderVoice.ts); an old line is not replayed on coming back.
-  const sp = target && combat.speech && Date.now() - combat.speech.stamp < 6000 ? combat.speech : null;
+  const sp = target && !patrol && combat.speech && Date.now() - combat.speech.stamp < 6000 ? combat.speech : null;
   const speechText = sp && target ? invaderLine(target.id, sp.kind) : null;
   const speech =
     sp && target && speechText
@@ -182,11 +183,11 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <Seal glyph={target ? "征" : venture ? "禍" : "獵"} size={30} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
-            {target ? "Realm invasion" : venture ? "Trouble" : "Grove hunt"} · Round {combat.turn}
+            {target ? (patrol ? "Patrol" : "Realm invasion") : venture ? "Trouble" : "Grove hunt"} · Round {combat.turn}
             {weaken > 0 ? ` · Foe −${weaken}% ATK` : ""}
           </div>
           <h3 className="line-clamp-2 font-heading text-[16px] font-extrabold leading-snug text-ink">{placeName}</h3>
-          <p className="truncate text-[12px] text-ink-3">vs. {target ? `${target.enemyName}, ${target.enemyTitle}` : enemyName}</p>
+          <p className="truncate text-[12px] text-ink-3">vs. {target ? (patrol ? `the last of ${target.enemyName.replace(/^The /, "the ")}’s following` : `${target.enemyName}, ${target.enemyTitle}`) : enemyName}</p>
         </div>
       </div>
 

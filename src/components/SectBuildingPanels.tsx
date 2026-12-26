@@ -37,7 +37,6 @@ import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
 import { BackLink, Button, ChoicePicker, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
-import { smallArt } from "../utils/smallArt";
 import { Portrait } from "./companions/shared";
 import { Lock } from "lucide-react";
 import { skipWhileClosed } from "../utils/closedSheet";

@@ -3,6 +3,8 @@ import { formatNum } from "../../utils/formatNum";
 import { shortName } from "../../data/domains";
 import type { Companion } from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { thumbFor } from "../../data/artRegistry";
+import { smallArt } from "../../utils/smallArt";
 import { InkIcon, Panel, ScrollHeader, Seal, SmoothCollapse, cx } from "../ui";
 
 interface PartyBarProps {
@@ -37,7 +39,8 @@ const Avatar: React.FC<{ src?: string; filter?: string; alt: string; ring: strin
   >
     {src && (
       <DaoImg
-        src={src}
+        // A 48 px medal: the portrait's tile copy, not the 1200 px painting (as the top bar does).
+        src={thumbFor(smallArt(src) ?? src)}
         alt={alt}
         style={filter ? { filter } : undefined}
         className="h-full w-full object-cover object-top"

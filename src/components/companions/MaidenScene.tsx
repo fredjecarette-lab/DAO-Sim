@@ -34,7 +34,9 @@ export const MaidenWindow: React.FC<{
   portrait?: string;
   portraitAlt: string;
   onClose: () => void;
-  footer: React.ReactNode;
+  /** The buttons under the words. Given as a function, it receives the scene's own exit (the fade ✕ and Escape
+   * use), so a “Continue” leaves the same way instead of popping out. */
+  footer: React.ReactNode | ((leave: () => void) => React.ReactNode);
   children: React.ReactNode;
   /** A moment read in pages: each new page opens its words at the top. */
   pageKey?: string;
@@ -145,7 +147,7 @@ export const MaidenWindow: React.FC<{
                   <div className="mt-3">{children}</div>
                 </div>
                 {/* Inside her corners, never over them. */}
-                <div className="cs-foot relative">{footer}</div>
+                <div className="cs-foot relative">{typeof footer === "function" ? footer(closeScene) : footer}</div>
               </section>
             </div>
           </div>
@@ -193,12 +195,12 @@ export const MaidenScene: React.FC<{ scene: PivotalSceneData; look: MaidenLook; 
       portrait={scene.companionPortrait}
       portraitAlt={scene.companionName ?? ""}
       onClose={onClose}
-      footer={
+      footer={(leave) => (
         <>
           {statLine && <p className="mb-2 text-center text-[12px] font-semibold tabular-nums text-jade">{statLine}</p>}
           {scene.action ? (
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="ghost" onClick={onClose}>
+              <Button variant="ghost" onClick={leave}>
                 Continue
               </Button>
               <Button
@@ -213,12 +215,12 @@ export const MaidenScene: React.FC<{ scene: PivotalSceneData; look: MaidenLook; 
               </Button>
             </div>
           ) : (
-            <Button variant="primary" block onClick={onClose}>
+            <Button variant="primary" block onClick={leave}>
               Continue
             </Button>
           )}
         </>
-      }
+      )}
     >
       <MaidenProse text={scene.narrative} />
       {scene.innerThought && (

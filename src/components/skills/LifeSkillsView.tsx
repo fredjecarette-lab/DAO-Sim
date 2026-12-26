@@ -158,7 +158,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
             <button
               type="button"
               onClick={() => requestJump("character", "pets")}
-              className="pressable mt-1 flex min-h-[32px] w-full items-center justify-end gap-1.5"
+              className="pressable tap-40 mt-1 flex min-h-[32px] w-full items-center justify-end gap-1.5"
             >
               <Seal glyph="灵" tone={pets.length > 0 ? "gold" : "muted"} size={18} />
               <b className="tabular-nums text-ink">{pets.length}</b>
@@ -434,8 +434,9 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
     if (combat && props.onGoHunt) props.onGoHunt();
     else props.onJump?.(place.tab, place.sub);
   };
-  // Opened at the very place it is worked (the Abode's Meditation row): a "To your Abode" button would only close the sheet.
-  const atPlace = !combat && props.here?.tab === place.tab && (place.sub == null || props.here?.sub === place.sub);
+  // Opened at the very place it is worked (the Abode's Meditation row, a hall's own skill strip): a "To the hall"
+  // button would only close the sheet. A place's sub may name a tab inside the hall ("gather:mining"): the hall counts.
+  const atPlace = !combat && props.here?.tab === place.tab && props.here?.sub === place.sub.split(":")[0];
   return (
     <div className="space-y-4">
       {!inSheet && <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} />}

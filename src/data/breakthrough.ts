@@ -357,11 +357,11 @@ export function describeRealmGains(fromIndex: number, targetRealmIndex: number, 
   ).forEach((t) => {
     const line =
       t.unlockTowerLevel > 0
-        ? `New technique: ${t.name} (needs Scripture Tower Lv.${t.unlockTowerLevel})`
+        ? `New technique: ${t.name} (needs Archive Pavilion Lv.${t.unlockTowerLevel})`
         : `New technique: ${t.name}`;
     if (open(line)) unlocks.push(line);
   });
-  if (open("Dao Insight")) unlocks.push("+2 Dao Insight for your Skill Tree");
+  if (open("Dao Insight")) unlocks.push("+2 Dao Insight · Dao Tree");
   return { realm: to, stats, unlocks };
 }
 

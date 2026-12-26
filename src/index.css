@@ -322,6 +322,14 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   pointer-events: none;
 }
 .ui-seal > .ui-seal-glyph { position: relative; transform: translateY(-2%); }
+/* The ink-toned seal: dark ink on paper by day; by night a dim stone with a pale glyph (cream ink made it the
+   brightest thing on the page). */
+.seal-ink-glyph { color: var(--color-paper-2); }
+:root[data-theme="dark"] {
+  --seal-ink: color-mix(in srgb, var(--color-ink) 24%, var(--color-paper-2));
+  --seal-ink-muted: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper-2));
+}
+:root[data-theme="dark"] .seal-ink-glyph { color: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper-2)); }
 
 /* Motion: scroll unroll entrance + seal stamp. */
 @keyframes uiUnroll {
@@ -731,6 +739,11 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .anim-chat-settle {
   animation: daoChatSettle 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* A small control (a chip, a text link, a "+3") keeps its look and still takes a 40 px touch: the invisible pad
+   belongs to the button, so a near miss above or below it lands (second quality check, Dec 2026). */
+.tap-40 { position: relative; }
+.tap-40::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); }
 
 .anim-tap-ripple {
   animation: daoTapRipple 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1991,7 +2004,11 @@ img[data-dao-img="in"] {
   background: color-mix(in srgb, var(--book-ink) 7%, transparent);
   border-left: 3px solid color-mix(in srgb, var(--book-ink) 55%, transparent);
 }
-/* A drop cap opens each scene, like a printed tale. */
+/* A drop cap opens each scene, like a printed tale. The paragraph keeps its spaces: beside the floated capital the
+   space after a one-letter word opened the line and was dropped (“Ared parasol”, “Avein does not feed”). */
+.story-prose {
+  white-space: pre-wrap;
+}
 .story-prose::first-letter {
   float: left;
   margin: 0.08em 0.05em 0 -0.02em;

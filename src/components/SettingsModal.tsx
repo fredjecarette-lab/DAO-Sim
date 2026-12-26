@@ -3,7 +3,7 @@ import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import React, { useRef, useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
-import { Button, FoldToggle, InkIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
+import { Button, FoldToggle, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
 import { Toggle } from "./ui/Toggle";
 import { haptic } from "../utils/haptics";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";

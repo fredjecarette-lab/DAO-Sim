@@ -428,7 +428,7 @@ const SeasonSheetView: React.FC<{
             {cropsOfSeason(s.season).map((k) => (
               <span key={k} className="flex flex-col items-center gap-1">
                 <ItemIcon kind="crop" itemKey={k} size={40} info />
-                <span className="w-full truncate text-center text-[10.5px] text-ink-3">{CROPS[k].name}</span>
+                <span className="line-clamp-2 w-full text-balance text-center text-[10.5px] leading-[1.2] text-ink-3">{CROPS[k].name}</span>
               </span>
             ))}
           </div>

@@ -3640,7 +3640,8 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
-        narrative: `${beatNarration(beat, game.storyFlags, game)}\n\n${chosen.outcomeText}`,
+        // What came of the choice only: the moment itself was just read in the scroll, above the choices.
+        narrative: chosen.outcomeText || beatNarration(beat, game.storyFlags, game),
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
         }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered · ${getFlagDisplayName(chosen.setFlag)}` : ""}`,

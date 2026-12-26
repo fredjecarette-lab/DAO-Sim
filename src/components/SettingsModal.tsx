@@ -194,7 +194,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
                   saveTheme(t.id);
                 }}
                 className={cx(
-                  "pressable rounded-md border px-1 py-2 text-[13px] font-semibold",
+                  "pressable min-h-[40px] rounded-md border px-1 py-2 text-[13px] font-semibold",
                   on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
                 )}
               >
@@ -218,7 +218,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
                   saveUiStyle(t.id);
                 }}
                 className={cx(
-                  "pressable rounded-md border px-1 py-2 text-[13px] font-semibold",
+                  "pressable min-h-[40px] rounded-md border px-1 py-2 text-[13px] font-semibold",
                   on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
                 )}
               >
@@ -242,7 +242,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
                   saveTextScale(t.id);
                 }}
                 className={cx(
-                  "pressable rounded-md border px-1 py-2 font-semibold",
+                  "pressable min-h-[40px] rounded-md border px-1 py-2 font-semibold",
                   on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
                 )}
                 style={{ fontSize: `${13 * t.scale}px` }}

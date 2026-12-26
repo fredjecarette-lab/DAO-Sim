@@ -1082,10 +1082,22 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
     }
     if (here) {
       const [x, y] = PLACE_POS[here.id];
-      return [x + (here.id === "sect" ? 112 : 78), y - 6];
+      const dx = here.id === "sect" ? 112 : 78;
+      // Beside the place, on the side that is clear of the neighbours' plaques (at the Crimson Lotus the medal sat
+      // on the Inkstone Academy's name). In map units: a plaque hangs under its place, up to 290 wide and 100 tall;
+      // the medal is about 100 across.
+      const spots: Pt[] = [[x + dx, y - 6], [x - dx, y - 6], [x + dx, y - 64], [x - dx, y - 64]];
+      const clear = ([mx, my]: Pt) =>
+        known.every((o) => {
+          if (o.id === here.id) return true;
+          const [ox, oy] = PLACE_POS[o.id];
+          return mx + 50 < ox - 145 || mx - 50 > ox + 145 || my + 50 < oy + 48 || my - 50 > oy + 150;
+        });
+      return spots.find(clear) ?? spots[0];
     }
     return null;
-  }, [journey?.fromId, journey?.toId, journey?.progress, here?.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [journey?.fromId, journey?.toId, journey?.progress, here?.id, known.length]);
 
   return (
     <div className={cx("iwm-root relative w-full select-none overflow-hidden", className)} role="group" aria-label="Map of the Nine Provinces">

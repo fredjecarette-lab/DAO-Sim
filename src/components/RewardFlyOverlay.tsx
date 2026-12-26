@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { formatNum } from "../utils/formatNum";
+import { onWindowOpened } from "../utils/windowNav";
 import { Flame, Gem, Heart, Leaf, Shield, Sparkles } from "lucide-react";
 
 export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs" | "item" | "affection" | "trust" | "awe";
@@ -437,6 +438,17 @@ const RewardFlyOverlayInner: React.FC = () => {
   const timersRef = useRef<number[]>([]);
 
   // Rows slip away once their time is up (one timer for the soonest).
+  // A sheet or card opening where the rows sit: they leave within a moment instead of lying over it for their
+  // four seconds (they covered a line of the Spirit Root sheet after “Go there”).
+  useEffect(
+    () =>
+      onWindowOpened(() => {
+        const soon = Date.now() + 900;
+        setFeed((prev) => (prev.some((r) => !r.leaving && r.until > soon) ? prev.map((r) => (r.leaving || r.until <= soon ? r : { ...r, until: soon })) : prev));
+      }),
+    []
+  );
+
   useEffect(() => {
     const live = feed.filter((r) => !r.leaving && !r.arriving);
     const gone = feed.filter((r) => r.leaving);

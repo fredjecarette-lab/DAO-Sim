@@ -154,7 +154,7 @@ export const ReqChip: React.FC<{
   const find = onFind ?? (item ? () => showWhereToFind(item.kind, item.key) : undefined);
   // An ingredient can be tapped for its sheet: where it is made or found.
   return find ? (
-    <button type="button" className={cx(cls, "pressable underline decoration-dotted underline-offset-2")} onClick={find} aria-label={`${label}: where to find it`}>
+    <button type="button" className={cx(cls, "pressable tap-40 underline decoration-dotted underline-offset-2")} onClick={find} aria-label={`${label}: where to find it`}>
       {inner}
     </button>
   ) : (

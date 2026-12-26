@@ -90,7 +90,7 @@ export const StoryTile: React.FC<{
                 e.stopPropagation();
                 nav.jump("sect", "gate");
               }}
-              className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
+              className="pressable tap-40 mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
             >
               A guest waits · Greet at the Gate ›
             </button>
@@ -104,7 +104,7 @@ export const StoryTile: React.FC<{
               e.stopPropagation();
               nav!.jump(go.tab, go.sub);
             }}
-            className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
+            className="pressable tap-40 mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
           >
             Go there ›
           </button>

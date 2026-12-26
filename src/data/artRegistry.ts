@@ -73,7 +73,7 @@ for (const [path, url] of Object.entries(MID_FILES)) {
 // tiles and other small previews of them: `thumbFor(url)`. The lightbox and the books keep the originals.
 let THUMB_FILES: Record<string, string> = {};
 try {
-  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten,hero}/**/*.{webp,png,jpg}", {
+  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten,hero,figures}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?thumb",
     import: "default",
@@ -104,7 +104,8 @@ for (const [path, url] of Object.entries(FILES)) {
 
 /** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. With `true`, its
  *  192 px icon copy where one exists (for pictures drawn at 64 px or less); with "mid", its 1080 px copy (a region
- *  painting, figure, prop, city or domain drawn inside a page); else the original. */
+ *  painting, figure, prop, city or domain drawn inside a page); with "tile", its 432 px copy (a figure in the hunt or
+ *  a work scene, drawn about 130 px tall: five 1000 px figures were held in memory for it); else the original. */
 /** Slots shown in another painting for now (game/realmHall.ts faceSwaps: Chi Yue wearing her face from before the
  *  grey), set from the app's state; the Gallery reads past them (rawArt). */
 let SWAPS: ReadonlyMap<string, string> = new Map();
@@ -123,12 +124,13 @@ export function rawArt<T>(fn: () => T): T {
   }
 }
 
-export function artFor(category: string, id: string, size: boolean | "mid" = false): string | undefined {
+export function artFor(category: string, id: string, size: boolean | "mid" | "tile" = false): string | undefined {
   const own = `${category}/${id}`;
   const key = (swapsOn && SWAPS.size && SWAPS.get(own)) || own;
   const url = BY_KEY.get(key);
   if (!size || !url || url.endsWith(".svg")) return url;
   if (size === "mid") return MID_BY_KEY.get(key) ?? url;
+  if (size === "tile") return THUMB_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
   return SMALL_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
 }
 

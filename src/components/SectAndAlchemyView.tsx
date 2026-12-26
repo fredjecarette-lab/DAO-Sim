@@ -841,8 +841,8 @@ const BuildingScreen: React.FC<
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
             // Only you and the companion working beside you walk the beds (the Hall Master and the steward show in their panels).
-            tenderFigure={artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
-            mateFigure={gardenMate ? mateWorkPoses(gardenMate.id, "farming")?.[0] ?? artFor("figures/companions", gardenMate.id, "mid") : undefined}
+            tenderFigure={artFor("figures/gather", "farming_tend", "tile") || artFor("figures/hero", "walk", "tile")}
+            mateFigure={gardenMate ? mateWorkPoses(gardenMate.id, "farming", "tile")?.[0] ?? artFor("figures/companions", gardenMate.id, "tile") : undefined}
           />
             {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} onSetMandate={onSetGardenMandate} />}
           </div>

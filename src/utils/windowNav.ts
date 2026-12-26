@@ -28,11 +28,19 @@ export function windowOpen(): boolean {
 let openLayers = 0;
 let lastClosedAt = -Infinity;
 
+const OPENED = "dao:window-opened";
+/** Told whenever a window or scene opens (the reward rows clear out of its way). Returns the unsubscribe function. */
+export function onWindowOpened(fn: () => void): () => void {
+  window.addEventListener(OPENED, fn);
+  return () => window.removeEventListener(OPENED, fn);
+}
+
 /** For a window layer: count it as open while mounted (its exit included). Returns the cleanup. A scene passes
  *  `scene` to hold the scene cover as well (for the whole time it is mounted; a scene with an exit that should show
  *  the page releases it as the exit starts: holdSceneCover / useSceneLayer). */
 export function registerWindowLayer(scene?: "cover" | "still"): () => void {
   openLayers++;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(OPENED));
   const release = scene ? holdSceneCover(scene) : undefined;
   return () => {
     openLayers--;

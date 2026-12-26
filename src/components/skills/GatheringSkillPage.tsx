@@ -414,7 +414,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
 
   // The companion working beside you (game/workTogether.ts) stands a step behind you in the scene.
   const mate = workmate(game, skill);
-  const mateFigure = mate ? artFor("figures/companions", mate.id, "mid") : undefined;
+  const mateFigure = mate ? artFor("figures/companions", mate.id, "tile") : undefined;
 
   // The top block: the tool in your hand, then the scene at work (or the overseer working, or a hint).
   const top = (
@@ -431,7 +431,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
-            worker={mate && mateFigure ? { figure: mateFigure, name: mate.name, poses: mateWorkPoses(mate.id, skill) } : undefined}
+            worker={mate && mateFigure ? { figure: mateFigure, name: mate.name, poses: mateWorkPoses(mate.id, skill, "tile") } : undefined}
           />
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}

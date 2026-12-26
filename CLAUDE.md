@@ -66,7 +66,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   original (a 1920 px painting in a 64 px banner was re-decoded on every scroll back). `Portrait` uses `smallArt`.
   The story paintings (books, tales, talks, bond scenes, dreams, nights, weddings, chapters, looks…) also get a tile copy
   (432 px short side): `thumbFor(originalUrl)` (artRegistry.ts) wherever one is drawn as a small tile (the Gallery);
-  the lightbox and the books keep the originals.
+  the lightbox and the books keep the originals. Figures get the same tile copy: `artFor("figures/…", id, "tile")` where one
+  stands about 130 px tall (the hunting scene, the work scenes); cards that show a pose large keep "mid".
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the
@@ -153,7 +154,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `companions/NightScene.tsx`, shared with the realm maidens' nights): two oil paintings `unwrittennights/<id>_front|back`
   (Gemini's "companions-boudoir-oil-v3" series, the realm maidens' oil style; mostly 3:4, a 4:3 one is shown whole).
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
-  `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`. **Everything still missing in one zip**
+  `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`.
+  Pictures saved smaller than the phone shows them (boudoir portraits in `src/assets/images` under 700 px, bond and shared
+  scenes at 900 × 502, creatures under 512 px): `SHARPER_BRIEF.md`, from `npx tsx scripts/sharper-brief.ts --zip <out>` (a
+  repaint of the same picture at full size; a returned `lingerie/<file>` replaces the same name in `src/assets/images`).
+  **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 
 ## Writing (text-lint enforces most of it)

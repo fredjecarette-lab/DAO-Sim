@@ -272,7 +272,13 @@ export const FOUNDING_ART: Record<string, string[]> = {
   hero: ["jade", "marshal", "snow", "obsidian", "monarch"].flatMap((o) => ["sovereign", "blade", "ascend"].map((s) => `hero_${o}_${s}`)),
 };
 
-/** Ids that already have a picture, per category. */
+/** Paintings thrown out for good, not to be asked for again: their place shows nothing, as a talk without a CG does
+ *  (owner, Dec 2026: “just throw it out, no point in replacing”). Counted as done by every brief. */
+export const RETIRED_ART = new Set<string>([
+  "talks/mingyue_t05", // three hands on the pipa
+]);
+
+/** Ids that already have a picture (or are retired), per category. */
 export function existingArt(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   const walk = (dir: string) => {
@@ -292,6 +298,12 @@ export function existingArt(): Map<string, Set<string>> {
     }
   };
   walk(ART_DIR);
+  for (const key of RETIRED_ART) {
+    const cut = key.lastIndexOf("/");
+    const cat = key.slice(0, cut);
+    if (!out.has(cat)) out.set(cat, new Set());
+    out.get(cat)!.add(key.slice(cut + 1));
+  }
   return out;
 }
 

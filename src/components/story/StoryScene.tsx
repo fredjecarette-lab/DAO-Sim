@@ -8,7 +8,7 @@ import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, ProgressBar, Seal } from "../ui";
-import { beatNarration, choiceWords, objectiveText, recruitHint, rewardLine, roman, sceneCompanions, sceneConditions, type CurrentStory } from "./storyShared";
+import { beatNarration, choiceWords, objectiveText, recruitHint, rewardLine, roman, sceneCompanions, sceneConditions, shownCount, type CurrentStory } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -122,11 +122,11 @@ export const StoryScene: React.FC<{
           {/* With several conditions each line below has its own count; one count here tracked only one of them. */}
           {extras.length === 0 && (
             <span className="shrink-0 tabular-nums">
-              {Math.min(progress.current, progress.target)}/{progress.target}
+              {shownCount(progress.focus).current}/{shownCount(progress.focus).target}
             </span>
           )}
         </div>
-        <ProgressBar tone="gold" value={progress.current / Math.max(1, progress.target)} label="Story objective" />
+        <ProgressBar tone="gold" value={shownCount(progress.focus).current / Math.max(1, shownCount(progress.focus).target)} label="Story objective" />
         {extras.length > 0 && (
           <ul className="mt-1.5 space-y-0.5 text-[11.5px] text-ink-2">
             {extras.map((x, i) => (
@@ -136,7 +136,7 @@ export const StoryScene: React.FC<{
                   {x.name}
                 </span>
                 <span className="shrink-0 tabular-nums">
-                  {x.current}/{x.target}
+                  {shownCount(x).current}/{shownCount(x).target}
                 </span>
               </li>
             ))}

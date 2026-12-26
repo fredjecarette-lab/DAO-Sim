@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { bringToTop, settle } from "../../utils/pageScroll";
 import { ItemLink } from "../shell/ItemLink";
 import { useSleek } from "../../utils/uiStyle";
 import { Tag } from "../world/parts";
@@ -63,7 +64,10 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
     const i = readyChannels.findIndex((x) => x.id === selected);
     const next = readyChannels[(i + 1) % readyChannels.length];
     if (next) setSelected(next.id);
+    // Its points and the one “Open” button sit under twenty meridian tiles: bring them up.
+    settle(() => bringToTop(pointsRef.current, 12));
   };
+  const pointsRef = useRef<HTMLDivElement>(null);
   const shortName = (name: string) => name.replace(/ (Meridian|Vessel)$/, "");
   const sleek = useSleek();
 
@@ -172,6 +176,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
         )}
       </Panel>
 
+      <div ref={pointsRef}>
       <Panel animate>
         <ScrollHeader
           title={ch.name}
@@ -251,6 +256,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           Tempering milestones
         </p>
       </Panel>
+      </div>
     </div>
   );
 };

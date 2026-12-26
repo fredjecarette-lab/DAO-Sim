@@ -14,7 +14,6 @@ import type {
   StoryDispatchEvent,
 } from "../../types/game";
 import { roman } from "../story/storyShared";
-import { DaoImg } from "../DaoImg";
 import { Portrait } from "../companions/shared";
 import { CourtReactions, EpiloguePanel, FateLedgerPanel, PastLivesPanel } from "./FateLedger";
 import { StoryTile } from "../story/StoryTile";

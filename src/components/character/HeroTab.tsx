@@ -18,7 +18,7 @@ import { Tag } from "../world/parts";
 import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
 import { ArmsLadderRow } from "../forge/ArmsLadder";
-import { Button, EmptyState, InkIcon, ItemHero, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
+import { Button, EmptyState, FoldToggle, InkIcon, ItemHero, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, rarityKey, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
 
@@ -485,7 +485,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                       <details className="group mt-2 border-t border-[color:var(--hairline)]">
                         <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[12.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
                           <span className="min-w-0 flex-1">Other styles · {pickerOther.length}</span>
-                          <span aria-hidden className="text-[12px] text-ink-3 transition-transform group-open:rotate-180">▾</span>
+                          <FoldToggle size="sm" />
                         </summary>
                         <ul className="divide-y divide-[color:var(--hairline)]">{rows.other}</ul>
                       </details>

@@ -50,7 +50,7 @@ import { formatDuration } from "../../data/timedActions";
 import { formatNum } from "../../utils/formatNum";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
-import { Button, InkIcon, ItemIcon, Seal, SmoothCollapse, Stagger, cx, useSceneLayer } from "../ui";
+import { Button, FoldToggle, InkIcon, ItemIcon, Seal, SmoothCollapse, Stagger, cx, useSceneLayer } from "../ui";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
@@ -419,11 +419,11 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               portraitAlt={her.name}
               seal="none"
               onClose={() => setMoment(null)}
-              footer={
-                <Button variant="primary" block onClick={() => setMoment(null)}>
+              footer={(leave) => (
+                <Button variant="primary" block onClick={leave}>
                   Continue
                 </Button>
-              }
+              )}
             >
               <MaidenProse text={personalize(t.text)} />
             </MaidenWindow>
@@ -446,16 +446,16 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               portraitAlt={her.name}
               seal="none"
               onClose={() => setMoment(null)}
-              footer={
+              footer={(leave) => (
                 <>
                   <p className="mb-2 text-center text-[12px] font-semibold tabular-nums text-jade">
                     +{HALL_TUNING.stroll} favour · +2 Affection{moment.find ? ` · +${moment.find.qty} ${RESOURCES[moment.find.key]?.name ?? moment.find.key}` : ""}
                   </p>
-                  <Button variant="primary" block onClick={() => setMoment(null)}>
+                  <Button variant="primary" block onClick={leave}>
                     Walk back
                   </Button>
                 </>
-              }
+              )}
             >
               <MaidenProse text={personalize(s.text)} />
             </MaidenWindow>
@@ -514,11 +514,11 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               portraitAlt={her.name}
               seal="still"
               onClose={() => setMoment(null)}
-              footer={
-                <Button variant="primary" block onClick={() => setMoment(null)}>
+              footer={(leave) => (
+                <Button variant="primary" block onClick={leave}>
                   Wear it well
                 </Button>
-              }
+              )}
             >
               <div className="flex flex-col items-center">
                 <span className="cq-seal">
@@ -988,9 +988,9 @@ const PieceLore: React.FC<{ text: string }> = ({ text }) => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="pressable mt-0.5 flex min-h-[28px] items-center gap-0.5 text-[12px] font-semibold text-[color:var(--book-ink)]">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="pressable tap-40 mt-0.5 flex min-h-[28px] items-center gap-0.5 text-[12px] font-semibold text-[color:var(--book-ink)]">
         Its story
-        <InkIcon name="chevronRight" size={13} className={cx("transition-transform duration-200", open && "rotate-90")} />
+        <FoldToggle open={open} size="sm" className="!text-[color:var(--book-ink)]" />
       </button>
       <SmoothCollapse open={open}>
         <p className="pb-0.5 text-[12px] leading-snug text-ink-2">{text}</p>

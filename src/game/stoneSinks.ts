@@ -18,7 +18,7 @@ import { VENTURES } from "../data/patronage/ventures";
 import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks } from "./patronage";
 import type { CropKey } from "../types/game";
 import { levelForXp } from "../data/skills/xp";
-import { hallOpen } from "./storyUnlocks";
+import { featureOpen, hallOpen, placeOpen } from "./storyUnlocks";
 
 export interface StoneSink {
   id: string;
@@ -176,11 +176,14 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
     id: "expeditions",
     glyph: "征",
     title: "Expeditions & writs",
-    line: `${exps.length} realms${writs.length ? ` · ${writs.length} writ${writs.length === 1 ? "" : "s"}` : ""}${exps.length || writs.length ? ` · from ${k(min([...exps, ...writs])!)}◆` : ""}`,
+    line: `${exps.length} realm${exps.length === 1 ? "" : "s"}${writs.length ? ` · ${writs.length} writ${writs.length === 1 ? "" : "s"}` : ""}${exps.length || writs.length ? ` · from ${k(min([...exps, ...writs])!)}◆` : ""}`,
     ready: [...exps, ...writs].filter((c) => c <= s).length,
     cheapest: min([...exps, ...writs]),
     go: { tab: "expeditions", sub: "world" },
   });
 
-  return rows;
+  // A story-led game lists only what the tale has opened: a row whose “Go” answered “opens in Chapter II” was noise
+  // on a new game (Ventures 0/123 tiers, tools, expeditions; second quality check, Dec 2026).
+  if (!state.storyLed) return rows;
+  return rows.filter((r) => (r.go === "ventures" ? featureOpen(state, "companions") : placeOpen(state, r.go.tab, r.go.sub)));
 }

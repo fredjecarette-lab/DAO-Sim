@@ -984,7 +984,7 @@ export function evaluateCampaignPrep(
     ? "Critical gaps in gear, power, or supplies! Marching now risks an opening Ambush (-25% starting HP & +15% Enemy Boss Power)."
     : score < 4
     ? "Gaps remain: each one costs you on the march (see each line)."
-    : "Your squad is battle-ready: the foe's scouts report it, and he wavers.";
+    : "Your squad is battle-ready, and word of it rides ahead of you.";
 
   return {
     spec,
@@ -1322,6 +1322,29 @@ export function getCampaignStages(target: RealmTarget, patrol = false): [Campaig
     ],
   };
 
+  // A patrol rides a realm that is already yours: the same moves, worded for holdouts on her roads (they read as
+  // the siege again: “Take the front gate head-on”, “the array core”, “the war chest before the last doors open”).
+  if (patrol) {
+    const words: [string, string][][] = [
+      [
+        ["Buy off the holdouts’ backers with court favours", "A few quiet letters, a few old debts called in, and the last purses that fed the holdouts close for good."],
+        ["Raise a Jade Bell ward over the road", "Your Jade Bell ward swallows the ambush’s first volley whole. Your riders walk through it and take back what the holdouts had stolen."],
+        ["Come at their camp by the goat track", "You come by the track nobody thought worth watching and have their lookouts before a horn can sound."],
+        ["Ride straight down the road", "You ride down the middle of the road with your banner out, and every holdout who sees it has to decide, at once, what a lost cause is worth."],
+      ],
+      [
+        ["Loose a Nine-Lightning Scroll on their barricade", "Nine bolts walk the barricade plank by plank and leave it smoking. The holdouts will meet you with nothing standing between you."],
+        ["Share a Spirit Qi Pill with the wounded road wardens", `${target.rulerName}’s road wardens are on their feet by dusk, and they lead you to the holdouts’ camp by a way nobody guards.`],
+        ["Burn their stores and take back the tolls", "You burn the stores behind the holdouts’ camp and carry back the tolls they took on her roads."],
+      ],
+    ];
+    [stage1, stage2].forEach((st, si) =>
+      st.choices.forEach((c, ci) => {
+        const w = words[si][ci];
+        if (w) [c.label, c.resultText] = w;
+      })
+    );
+  }
   return [stage1, stage2];
 }
 

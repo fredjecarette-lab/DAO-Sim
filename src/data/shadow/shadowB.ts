@@ -76,7 +76,7 @@ export const SHADOW_B: ShadowKind[] = [
     setup:
       "A ferry town in {region} has gone quiet. Its boats are burned to the waterline, its headman hangs by his wrists from the toll chain, and the jetty belongs to {foe}. Every family is locked in the salt warehouse. The ransom is the town itself, in silver, by the third bell.",
     won: [
-      "You do not come by the road. You come up the river, walking on it, and the water lies flat and still under every step. The pirates of {foe} empty their crossbows at you. The bolts stop a hand’s breadth from your coat and drop. Then the toll chain is in your hand, and it weighs far more for them than for you.",
+      "You do not come by the road. You come up the river, walking on it, and the water lies flat and still under every step. From the jetty, {foe} empty their crossbows at you. The bolts stop a hand’s breadth from your coat and drop. Then the toll chain is in your hand, and it weighs far more for them than for you.",
       "The salt warehouse door comes off its hinges and lands in the river. Behind it, the townsfolk see one figure in black against the morning glare. Of {foe}, nothing is left on the jetty but hats floating downstream. You cut the headman down yourself. “Cloudpeak will pay for new boats,” you say. “Do not thank me. Row.”",
     ],
     fled: "Fishermen downriver see sails come about in a hurry, a whole fleet scrambling for open water. Someone on the jetty had shouted a name. By the time you reach {region}, all that remains of {foe} is a smudge on the horizon.",

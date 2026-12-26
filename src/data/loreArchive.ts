@@ -1455,7 +1455,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       { key: "realmnight", sub: "Her Realm", title: `${comp.name}: her nights`, plates: realmNightPlates(comp), hint: "Spent in her chambers" },
       {
         key: "unwrittennight",
-        sub: "The Unwritten",
+        sub: "Unwritten night",
         title: `${comp.name}: ${unwrittenNightOf(comp.id)?.title ?? "her night"}`,
         plates: (["front", "back", "dawn"] as const)
           .map((side) => ({ url: artFor("unwrittennights", `${comp.id}_${side}`) ?? "", label: unwrittenNightOf(comp.id)?.title ?? "Unwritten night", done: (state.unwrittenNights ?? []).includes(comp.id) }))

@@ -107,6 +107,10 @@ const TONE_STYLE: Record<DialogueTone, { label: string; cls: string }> = {
   sultry: { label: "Sultry", cls: "border-[#d48b9c] bg-[#faeaee] text-[#7f1833]" },
 };
 
+/** Lines kept in older saves' talk histories, in today's words (“Gate Quest Step 1/2 Complete”). */
+const oldWording = (s: string | undefined) =>
+  s?.replace(/Gate Quest Step (\d+)\/(\d+) Complete/, "At the gate · $1/$2").replace(/Remembered: /g, "Remembered · ");
+
 /**
  * Full-screen companion conversation:
  * - Prominent fade-in character illustration at top of the viewport
@@ -967,7 +971,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           tone={msg.isFadeToBlack ? "fade" : msg.role === "user" ? "user" : "companion"}
                           text={msg.text}
                           thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
-                          stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
+                          stats={oldWording(showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary))}
                           isProactive={msg.isProactive}
                           origin={chatOrigin(companion.id, msg)}
                           theme={look?.theme}
@@ -987,7 +991,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       tone={msg.isFadeToBlack ? "fade" : msg.role === "user" ? "user" : "companion"}
                       text={msg.text}
                       thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
-                      stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
+                      stats={oldWording(showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary))}
                       isProactive={msg.isProactive}
                       origin={chatOrigin(companion.id, msg)}
                       theme={look?.theme}

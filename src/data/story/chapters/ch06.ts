@@ -72,7 +72,7 @@ export const CH06: MainStoryChapterDef = {
             "Ying Xue, a tundra ranger sworn to the Queen, leads you to a tomb beneath the glacier where, the Script says, Qin Haoran will find the Frost Emperor's sword, and with it the strength to win a bride who has said no three times. The cold finds the Correction's scar in your core and makes it ache. In the last chamber the Emperor himself rises from the ice, a shade ten thousand years old, sword in hand. He looks at you, at the way you stand in front of your people. Then he kneels, slowly, as a boy kneels in a courtyard. “Sect Master. You still stand in front. I swept your snow. I told them you would come back.” Ying Xue's hand stops on her bow. Bai Ruoxi stops breathing. The sword hums between you, waiting for a destiny that is not yours.",
         },
       ],
-      objectiveLabel: "Win 8 grove duels in total (World › Hunt)",
+      objectiveLabel: "Fell 8 grove beasts in total (World › Hunt › Groves)",
       objectiveType: "groves",
       target: 8,
       more: 2,

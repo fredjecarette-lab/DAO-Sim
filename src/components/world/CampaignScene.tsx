@@ -26,6 +26,12 @@ const STAGES = [
   { glyph: "亂", label: "Inner Crisis" },
   { glyph: "座", label: "Throne Duel" },
 ];
+/** A patrol of a realm that is yours: its roads, the holdouts' camp, the last of them. */
+const PATROL_STAGES = [
+  { glyph: "路", label: "The Roads" },
+  { glyph: "寨", label: "The Holdouts" },
+  { glyph: "清", label: "Last Fight" },
+];
 const ROMAN = ["I", "II", "III"];
 const LINE_GAP = 0.55;
 const TITLE_MS = 2600;
@@ -55,6 +61,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   const patrol = game.conqueredRealms.includes(target.id);
   const [stage1, stage2] = getCampaignStages(target, patrol);
   const finale = patrol ? patrolFinale(target) : campaignFinale(target.id);
+  const stages = patrol ? PATROL_STAGES : STAGES;
 
   // Where the march stands: a fresh campaign opens on the banner; the last stage fought plays back once; each stage
   // opens on its title card.
@@ -99,7 +106,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
     return { ok: true };
   };
 
-  const seals = <StageSeals shown={playing ? playing.stageIndex : stage} playing={Boolean(playing)} campaign={campaign} game={game} />;
+  const seals = <StageSeals stages={stages} shown={playing ? playing.stageIndex : stage} playing={Boolean(playing)} campaign={campaign} game={game} />;
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={target.name} className={cx("campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]", sceneClass)} style={style}>
@@ -160,11 +167,11 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
             <span className="relative grid place-items-center">
               <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
               <span className="cq-seal relative">
-                <Seal glyph={STAGES[Math.min(2, stage)].glyph} tone="vermilion" size={96} stamp />
+                <Seal glyph={stages[Math.min(2, stage)].glyph} tone="vermilion" size={96} stamp />
               </span>
             </span>
             <p className="cq-rise mt-7 text-[12px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.8s" }}>
-              {ROMAN[Math.min(2, stage)]} · {STAGES[Math.min(2, stage)].label}
+              {ROMAN[Math.min(2, stage)]} · {stages[Math.min(2, stage)].label}
             </p>
             <h2 className="cq-rise mt-2 font-heading text-[30px] leading-tight text-white" style={{ animationDelay: "1s" }}>
               {stage === 0 ? stage1.subtitle : stage === 1 ? stage2.subtitle : finale.place}
@@ -190,7 +197,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   const s = stage === 0 ? stage1 : stage2;
                   return (
                     <>
-                      <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[stage].label}</p>
+                      <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{stages[stage].label}</p>
                       <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{s.subtitle || s.title}</h2>
                       {theme && <ThemeDivider theme={theme} small className="mt-2" />}
                       <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">{sceneText(personalize(s.narrative))}</p>
@@ -236,7 +243,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
           <>
             {seals}
             <div className="flex-1" />
-            <Battle target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
+            <Battle stages={stages} patrol={patrol} target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
           </>
         )}
 
@@ -272,7 +279,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
         {view === "duel" && (
           <>
             <header className="cs-dark px-16 pt-4 text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">III · Throne Duel</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">III · {stages[2].label}</p>
               <h1 className="mt-0.5 font-heading text-[20px] leading-tight text-white">{finale.place}</h1>
               {theme && <ThemeDivider theme={theme} small className="mt-1.5" />}
             </header>
@@ -295,7 +302,7 @@ const Withdraw: React.FC<{ onAbandon: () => void }> = ({ onAbandon }) => (
 );
 
 /** The march so far, over the painting: three seals on a line in her ink, and what the squad carries. */
-const StageSeals: React.FC<{ shown: number; playing: boolean; campaign: CampaignState; game: GameState }> = ({ shown, playing, campaign, game }) => {
+const StageSeals: React.FC<{ shown: number; playing: boolean; campaign: CampaignState; game: GameState; stages?: typeof STAGES }> = ({ shown, playing, campaign, game, stages = STAGES }) => {
   const marshal = throneCampaignBonus(game);
   const chips = [
     `Squad ${campaign.heroHpPct}%`,
@@ -307,7 +314,7 @@ const StageSeals: React.FC<{ shown: number; playing: boolean; campaign: Campaign
   return (
     <div className="cs-dark relative pl-4 pr-16 pt-3">
       <ol className="flex items-start" aria-label="Campaign stages">
-        {STAGES.map((st, idx) => {
+        {stages.map((st, idx) => {
           const done = shown > idx || (playing && shown === idx);
           const active = shown === idx && !done;
           return (
@@ -344,7 +351,7 @@ const StageSeals: React.FC<{ shown: number; playing: boolean; campaign: Campaign
 };
 
 /** A stage as it was fought, over its painting: the lines clash, the bars drain, the tale comes in line by line, the seal falls. */
-const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct: number; onMarchOn: () => void }> = ({ target, skirmish, hpPct, onMarchOn }) => {
+const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct: number; onMarchOn: () => void; stages?: typeof STAGES; patrol?: boolean }> = ({ target, skirmish, hpPct, onMarchOn, stages = STAGES, patrol }) => {
   const [before, after] = skirmish.squad ?? [Math.min(120, hpPct + skirmish.loss), hpPct];
   const doneAt = 0.6 + skirmish.lines.length * LINE_GAP;
   const [ready, setReady] = useState(false);
@@ -360,7 +367,7 @@ const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct:
       <span className="cs-stamp absolute -top-7 right-4" style={{ animationDelay: `${doneAt - 0.3}s` }}>
         <Seal glyph={skirmish.rout ? "潰" : "破"} tone="vermilion" size={58} stamp />
       </span>
-      <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[skirmish.stageIndex]?.label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{stages[skirmish.stageIndex]?.label}</p>
       <h2 className="mt-0.5 pr-16 font-heading text-[19px] leading-tight text-white">{skirmish.title}</h2>
       <div className="cs-clash mt-3 space-y-1.5">
         <div>
@@ -396,7 +403,7 @@ const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct:
       </ul>
       <div className="cs-after mt-4" style={{ animationDelay: `${doneAt}s` }}>
         <Button variant="primary" block disabled={!ready} onClick={onMarchOn}>
-          {skirmish.stageIndex >= 1 ? "On to the duel" : "March on"}
+          {skirmish.stageIndex >= 1 ? (patrol ? "On to the last of them" : "On to the duel") : patrol ? "Ride on" : "March on"}
         </Button>
       </div>
     </section>

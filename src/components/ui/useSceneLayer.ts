@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
 
 /** How long a scene takes to leave (`.anim-scene-out`, index.css). */
-export const SCENE_OUT_MS = 200;
+const SCENE_OUT_MS = 200;
 
 /**
  * One entrance and one exit for every full-screen scene (a talk, Free talk, a realm's hall, a campaign, the Concord,
@@ -42,6 +42,8 @@ export function useSceneLayer(
     timer.current = setTimeout(() => {
       timer.current = undefined;
       closeRef.current();
+      // A scene that stays mounted after its close (the next moment takes its place) must not stay faded out.
+      setLeaving(false);
     }, SCENE_OUT_MS);
   }, []);
   return { sceneClass: leaving ? "anim-scene-out" : "anim-window-rise", leaving, leave };

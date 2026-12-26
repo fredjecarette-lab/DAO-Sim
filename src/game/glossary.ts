@@ -4,6 +4,7 @@
 // Only what the player has met or heard of is linked: companions met, story terms from the chapter they appear in,
 // factions once recorded in the Archive; realms, their Sons of Destiny, cities, regions and items are known by name.
 
+import { featureOpen } from "./storyUnlocks";
 import type { GameState } from "../types/game";
 import type { ItemKind } from "../components/ui/ItemIcon";
 import { CITIES } from "../data/worldData";
@@ -129,9 +130,13 @@ export function buildGlossary(state: GameState): Glossary {
     );
   }
 
-  // Realms and their Sons of Destiny.
-  for (const r of REALM_TARGETS) {
-    add({ id: `r:${r.id}`, name: r.name, kind: "realm", title: r.realmTier, text: r.desc, art: artFor("domains", r.id, "mid") }, REALM_SHORT[r.id] ?? []);
+  // Realms and their Sons of Destiny. A story-led game lists a realm from the chapter its campaign is called in
+  // (Names & lore held every Son of Destiny and his card at minute 20); Lin Feng, the Script's hero, from the start.
+  const led = Boolean(state.storyLed);
+  for (const [ri, r] of REALM_TARGETS.entries()) {
+    const reached = !led || chapter >= (r.minChapter ?? 1);
+    if (!reached && ri > 0) continue;
+    if (reached) add({ id: `r:${r.id}`, name: r.name, kind: "realm", title: r.realmTier, text: r.desc, art: artFor("domains", r.id, "mid") }, REALM_SHORT[r.id] ?? []);
     add({ id: `f:${r.id}`, name: r.enemyName, kind: "foe", title: r.enemyTitle, text: r.miniStory, art: artFor("invaders", r.id, "mid"), tall: true });
   }
   // The Archive's factions and histories, once recorded (Cloudpeak, the Righteous Alliance, the Upper Tribunal…).
@@ -141,10 +146,11 @@ export function buildGlossary(state: GameState): Glossary {
     const short = a.id === "world_cloudpeak_sect" ? ["Cloudpeak"] : [];
     add({ id: `a:${a.id}`, name: a.title, kind: a.id.startsWith("world_fall") ? "lore" : "faction", title: a.subtitle, text: a.loreText, art: a.imageUrl }, [...noThe(a.title), ...short]);
   }
-  for (const city of CITIES) {
+  // Cities once you can travel, regions once you hunt.
+  for (const city of led && !featureOpen(state, "travel") ? [] : CITIES) {
     add({ id: `t:${city.id}`, name: city.name, kind: "city", title: city.subtitle, text: city.desc, art: artFor("cities", city.id, "mid") });
   }
-  ZONES.forEach((z, zi) => {
+  (led && !featureOpen(state, "hunt") ? [] : ZONES).forEach((z, zi) => {
     const lore = REGION_GATHERING[zi]?.lore;
     add({ id: `z:${z.id}`, name: z.name, kind: "region", title: z.subtitle, text: lore ? `${z.desc}\n\n${lore}` : z.desc, art: artFor("zones", z.id, "mid") }, noThe(z.name));
   });

@@ -227,6 +227,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const seclusion = c.seclusion;
   const spot = getMeditationSpot(gameState.lifeSkills.meditationSpot);
   const density = spotDensity(gameState, spot);
+  // A fate encounter just answered: its outcome stays on the page until closed (or the next one is drawn).
+  const [fateDone, setFateDone] = useState<{ title: string; text: string; stones: number; qi: number } | null>(null);
   const absorb = absorbInfo(gameState);
   const [spotsOpen, setSpotsOpen] = useState(false);
   const [seclusionOpen, setSeclusionOpen] = useState(false);
@@ -407,10 +409,30 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   className="mt-3"
                   rowAttr="data-fate-choice"
                   choices={activeEvent.choices.map((c) => ({ label: c.tag, tone: c.type }))}
-                  onChoose={onResolveChoice}
+                  onChoose={(i) => {
+                    const ch = activeEvent.choices[i];
+                    if (ch) setFateDone({ title: activeEvent.title, text: ch.msg, stones: ch.stones, qi: ch.qi });
+                    onResolveChoice(i);
+                  }}
                 />
               </Panel>
               </div>
+            )}
+            {/* What came of it: the card used to vanish on the tap and the outcome went unread into the log. */}
+            {!activeEvent && fateDone && (
+              <Panel animate aria-label="Fate encounter, its outcome">
+                <ScrollHeader title="Fate Encounter" meta="What came of it" />
+                <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{fateDone.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(fateDone.text))}</p>
+                {(fateDone.stones > 0 || fateDone.qi > 0) && (
+                  <p className="mt-2 text-[12px] font-semibold tabular-nums text-jade">
+                    {[fateDone.qi > 0 ? `+${formatQi(fateDone.qi)} Qi` : "", fateDone.stones > 0 ? `+${formatQi(fateDone.stones)} Spirit Stones` : ""].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                <Button variant="ghost" block className="mt-3" onClick={() => setFateDone(null)}>
+                  Close
+                </Button>
+              </Panel>
             )}
 
 
@@ -602,14 +624,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <SmallAction label="Breathe" sub="Bonus Qi" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
                     <SmallAction
                       label="Absorb"
-                      sub={`${formatQi(absorb.cost)} stones`}
-                      disabled={secluded || gameState.stones < absorb.cost}
+                      sub={absorb.kept <= 0 ? "Qi full" : `${formatQi(absorb.cost)} stones`}
+                      disabled={secluded || gameState.stones < absorb.cost || absorb.kept <= 0}
                       onClick={cult.actions.absorb}
-                      title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.qi)} Qi`}
+                      title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.kept)} Qi`}
                     />
                     <SmallAction
                       label="Seclusion"
-                      sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? `Needs ${REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "a higher realm"}` : "1–8 hours"}
+                      sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? (REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "A higher realm") : "1–8 hours"}
                       locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
                       disabled={secluded || realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
                       onClick={() => setSeclusionOpen(true)}
@@ -735,6 +757,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         {readyCount}/{reqs.length} ready
                       </dd>
                     </div>
+                    {/* Held for the tale (a story-led game's first realm): name the scene that opens it. The line below
+                        says so in Classic; Sleek hides that line, and “1/1 ready” with no button read as broken. */}
+                    {sleek && breakHeld && qi >= realm.maxQi && (
+                      <div className="flex items-center justify-between gap-3 py-1.5">
+                        <dt className="shrink-0 text-ink-3">Opens with</dt>
+                        <dd className="min-w-0 truncate font-bold text-gold">‘{breakHeld}’</dd>
+                      </div>
+                    )}
                   </dl>
                   {/* Each offering as its icon and have/need: a tap opens its sheet, where to find it first when missing. */}
                   <BreakthroughNeedChips

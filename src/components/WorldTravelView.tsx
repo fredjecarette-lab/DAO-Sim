@@ -702,7 +702,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   focusId === city.id && "shadow-[inset_0_0_0_2px_var(--gold)]"
                 )}
               >
-                <ArtThumb src={cityArt(city.id)} alt="" className="h-10 w-10" />
+                <ArtThumb src={cityArt(city.id, true)} alt="" className="h-10 w-10" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="min-w-0 truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{city.name}</span>

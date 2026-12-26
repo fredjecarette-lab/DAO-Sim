@@ -9,7 +9,7 @@ const LEVEL = /^(Day \d+: )?(.+?) reached Lv\.(\d+)!?/;
 
 /** A run of level-ups reads as one line per skill, its newest level (audit, Dec 2026: a late log was 30 lines of
  *  "reached Lv.12!"); the exclamation marks and "(Focused)" go. */
-export function tidyLog(logs: string[]): string[] {
+function tidyLog(logs: string[]): string[] {
   const out: string[] = [];
   let runSkills: Set<string> | null = null;
   for (const raw of logs) {

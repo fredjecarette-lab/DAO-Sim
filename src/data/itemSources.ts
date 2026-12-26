@@ -126,7 +126,7 @@ function resourceSources(key: string): ItemSource[] {
   const trophyOf = ZONES.find((z) => z.material === key);
   if (trophyOf && !grounds.some((g) => g.zone === trophyOf))
     out.push({ text: `Smelting gear from ${mid(trophyOf.name)}`, tab: "character", sub: "bag", cta: "To the Bag" });
-  // Grove duels.
+  // The Secret Groves' beasts.
   const groves = SECRET_GROVES.filter((g) => g.drops.some((d) => d.key === key));
   if (groves.length) out.push({ text: `Won from the ${groves.map((g) => g.enemyName).slice(0, 2).join(", ")} (${groves.map((g) => g.name).slice(0, 2).join(", ")})`, ...GROVES });
   out.push(...realms(key), ...shops("resource", key), ...outposts("resource", key), ...chestsAndRoads(key));

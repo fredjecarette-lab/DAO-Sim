@@ -55,7 +55,7 @@ export function useDeepCultivationActions(setGame: Dispatch<SetStateAction<GameS
         (g) => absorbStones(g),
         (g) => {
           sound.meditate();
-          queueRewardBurst("qi", absorbInfo(g).qi, 0);
+          queueRewardBurst("qi", absorbInfo(g).kept, 0);
         }
       ),
     startSeclusion: (hours, guardId, wards) => run((g) => startSeclusion(g, hours, guardId, wards), () => sound.breakthrough()),

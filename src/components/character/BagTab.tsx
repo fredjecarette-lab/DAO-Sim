@@ -473,8 +473,9 @@ export const BagTab: React.FC<BagTabProps> = ({
             {copies.length > 1 && (
               <div className="mt-3">
                 <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Copies · {copies.length}</p>
+                {/* Copies all alike need no picking (fourteen chips reading “36 Power”): the count says it. */}
                 <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Copy">
-                  {copies.map((c) => {
+                  {(new Set(copies.map((c) => affixLine(c) || `${formatNum(powerOf(c))} Power`)).size > 1 ? copies : []).map((c) => {
                     const on = c.uid === g.uid;
                     return (
                       <button
@@ -484,7 +485,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                         aria-checked={on}
                         onClick={() => setSelKey(`gear:${c.uid}`)}
                         className={cx(
-                          "pressable min-h-[32px] rounded-full border px-2.5 text-[11.5px] font-semibold tabular-nums",
+                          "pressable tap-40 min-h-[32px] rounded-full border px-2.5 text-[11.5px] font-semibold tabular-nums",
                           on ? "border-gold/70 bg-gold/15 text-ink" : "border-ink-2/20 bg-paper-4 text-ink-2"
                         )}
                       >
@@ -822,7 +823,7 @@ export const BagTab: React.FC<BagTabProps> = ({
       </Sheet>
 
       {/* Smelt duplicates: a confirmation, the grades it may reach, and what it gives back. */}
-      <Sheet open={smeltOpen} onClose={() => setSmeltOpen(false)} title="Smelt duplicates" subtitle="Worn, kept and the best of each piece stay">
+      <Sheet open={smeltOpen} onClose={() => setSmeltOpen(false)} title="Smelt duplicates" subtitle="Worn, kept and any copy better in a stat stay">
         <FilterChips<GearRarity>
           label="Up to grade"
           value={smeltCap}

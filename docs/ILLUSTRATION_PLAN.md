@@ -56,11 +56,11 @@
 - **`[1]` Off-Duty (`Pavilion`):** Tavern/courtyard wine, Go board, tactical fan, herbal folio, quiet brotherhood.
 - **`[2]` Martial (`Martial Poise`):** Drawn sword/spear/halberd/shield/star-array in battle stance.
 
-### Style, Proportions & Visual Reference Sheet (`/public/assets/aistudio/`)
+### Style, Proportions & Visual Reference Sheet (`docs/reference/aistudio/`)
 **Rendering Style Lock (Keep Existing Drawn Art Style):** Keep the **exact hand-drawn / painted *xianxia guofeng* ink-and-mineral illustration style** of our existing companion portraits (refined semi-realistic ink linework, painterly silk shading, atmospheric brush lighting — **NEVER** switch to glossy 3D CGI!).  
 **What to Integrate from the 9 Samples:** Borrow **ONLY** their **confident hourglass proportions** (tapered waist, full bust, bare midriff/collarbone, shapely hips & legs), **alluring poses**, **sultry/teasing sexiness**, and **fitted/revealing silk & gold-filigree outfit or lingerie cuts**, rendered seamlessly in our painted *guofeng* draw style:
 
-| Reference File (`public/assets/aistudio/...`) | Role in Prompting | Poses, Proportions & Clothing Cuts to Borrow (Render in our Drawn *Guofeng* Style; DO NOT copy 3D CG shading, face, or elf ears) |
+| Reference File (`docs/reference/aistudio/...`) | Role in Prompting | Poses, Proportions & Clothing Cuts to Borrow (Render in our Drawn *Guofeng* Style; DO NOT copy 3D CG shading, face, or elf ears) |
 |---|---|---|
 | `IMG_5bacdf33-6351-4dae-83e2-025c3fc73611_173756c5.jpg` | **`[0]` Normal / `[1]` Fancy** *(Bold / Demoness / Crimson)* | Fitted crimson-and-gold filigree bodice, plunging neckline, dramatic hip-high side slit revealing bare upper thigh, flowing waist ribbons & confident curvy stance. |
 | `images__3__f76412f5.jpeg` | **`[0]` Normal / `[1]` Fancy** *(Righteous / Ice / Mist)* | Ethereal pale-blue sheer-sleeve dress with plunging lace bodice, translucent waist drape, dual hip-high leg slits showing shapely legs & strapped sandals. |

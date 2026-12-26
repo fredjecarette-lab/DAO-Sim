@@ -69,4 +69,4 @@ export { cx } from "./cx";
  *  App root is wrapped in <MotionConfig reducedMotion="user">.
  */
 export { FadeSwitch, Reveal, Stagger, TickNumber, EASE_INK, AnimatePresence, motion } from "./Motion";
-export { useSceneLayer, SCENE_OUT_MS } from "./useSceneLayer";
+export { useSceneLayer } from "./useSceneLayer";

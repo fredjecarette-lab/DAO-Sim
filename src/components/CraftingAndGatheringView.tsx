@@ -1,5 +1,7 @@
 import { tierRarity } from "../data/itemRarity";
 import { gearArtKey } from "../game/gearArt";
+import { canWear, getMartial } from "../game/martialEngine";
+import { gearRequirement } from "../game/combatMath";
 import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
@@ -274,6 +276,7 @@ interface ForgePanelProps {
 /** Pieces forged before this were dismissed with the row's ×: kept for the session, so leaving the Forge and coming
  *  back (or the next piece of a ×125 order) doesn't bring the row back one piece at a time. */
 let freshDismissedAt = 0;
+const FRESH_STYLE_NAME: Record<string, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
 
 /**
  * The best piece forged in the last minutes that beats what you wear (or fills an empty slot): one slim row to put
@@ -284,7 +287,8 @@ const FreshGearRow: React.FC<{
   worn: Partial<Record<EquipPos, string>>;
   onEquip?: (slot: EquipPos, uid: string) => void;
   onManageGear: () => void;
-}> = ({ gear, worn, onEquip, onManageGear }) => {
+  game?: GameState;
+}> = ({ gear, worn, onEquip, onManageGear, game }) => {
   const [dismissedAt, setDismissedAt] = useState(freshDismissedAt);
   const wornUids = new Set(Object.values(worn).filter(Boolean) as string[]);
   const forgeable = new Set(FORGE_RECIPES.filter((r) => !r.dropOnly).map((r) => r.id));
@@ -300,6 +304,13 @@ const FreshGearRow: React.FC<{
     .sort((a, b) => b.diff - a.diff)[0];
   if (!best) return null;
   const { g: fresh, slot, current, diff } = best;
+  // A piece above your level waits: say which level (Equip used to answer with nothing).
+  const need = (() => {
+    if (!game || canWear(game, fresh)) return null;
+    const req = gearRequirement(fresh.slot, fresh.tier ?? 1);
+    const style = fresh.style ?? getMartial(game).style;
+    return req.skill === "style" ? `Needs ${FRESH_STYLE_NAME[style]} Lv.${req.level}` : `Needs Iron Body Lv.${req.level}`;
+  })();
   const dismiss = () => {
     freshDismissedAt = Date.now();
     setDismissedAt(freshDismissedAt);
@@ -314,7 +325,9 @@ const FreshGearRow: React.FC<{
           {current ? `+${formatNum(diff)} Power vs ${current.name}` : `+${formatNum(fresh.stats.power)} Power · ${SLOT_LABEL[fresh.slot]} slot empty`}
         </div>
       </div>
-      {onEquip ? (
+      {need ? (
+        <span className="max-w-[6.5rem] shrink-0 text-right text-[11.5px] font-semibold leading-tight text-vermilion">{need}</span>
+      ) : onEquip ? (
         <Button variant="jade" size="sm" onClick={() => onEquip(slot, fresh.uid)}>
           Equip
         </Button>
@@ -594,7 +607,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
 
   return (
     <div className="space-y-4">
-      <FreshGearRow gear={gear} worn={wornGear} onEquip={onEquipGear} onManageGear={onManageGear} />
+      <FreshGearRow gear={gear} worn={wornGear} onEquip={onEquipGear} onManageGear={onManageGear} game={game} />
 
       {/* Side matters as two tiles (their lists open in sheets): the page opens on its blueprints. */}
       <HallTiles>

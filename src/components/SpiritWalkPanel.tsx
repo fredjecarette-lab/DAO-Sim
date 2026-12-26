@@ -23,7 +23,11 @@ import { artFor } from "../data/artRegistry";
 import { personalize } from "../game/playerName";
 import { sceneText } from "./ui/SceneText";
 import { smallArt } from "../utils/smallArt";
+import { thumbFor } from "../data/artRegistry";
 import { GLIDE_MS, InkLandscape, SCENE_H, pathY } from "./walk/InkLandscape";
+
+/** A 52 px medal: the portrait's tile copy, not the 1200 px painting. */
+const heroMedal = (url: string) => thumbFor(smallArt(url) ?? url);
 
 const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
   companion: "友",
@@ -229,7 +233,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                           <path d="M40,6 C28,3 20,10 9,7" fill="none" stroke="#15151a" strokeWidth="0.6" opacity="0.5" />
                         </svg>
                         <DaoImg
-                          src={getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId)}
+                          src={heroMedal(getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId))}
                           alt={protagonistName}
                           className="relative h-[52px] w-[52px] rounded-full object-cover object-top shadow-[0_0_0_1px_#d6bc7c,0_0_0_3px_#f8f7f3,0_0_0_4.5px_#15151a,0_4px_10px_rgba(21,21,26,0.45)]"
                         />

@@ -94,7 +94,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
                 key={p.index}
                 type="button"
                 onClick={() => jump(p.index)}
-                className="pressable shrink-0 rounded-full border border-[color:var(--book-ink)]/40 bg-paper-4 px-3 py-1 font-heading text-[13px] text-[color:var(--book-ink)]"
+                className="pressable tap-40 shrink-0 rounded-full border border-[color:var(--book-ink)]/40 bg-paper-4 px-3 py-1 font-heading text-[13px] text-[color:var(--book-ink)]"
               >
                 {ROMAN[p.index]}
               </button>

@@ -184,7 +184,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
             <div className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[color:var(--hairline)] bg-paper-4/50 px-3 py-2 text-[12.5px]">
               <span className="font-semibold text-ink-3">No Devotion</span>
               {onOpenShrine && (
-                <button type="button" onClick={onOpenShrine} className="pressable min-h-[36px] font-semibold text-gold">
+                <button type="button" onClick={onOpenShrine} className="pressable tap-40 min-h-[36px] font-semibold text-gold">
                   Shrine ›
                 </button>
               )}

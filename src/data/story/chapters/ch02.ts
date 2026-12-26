@@ -27,7 +27,7 @@ export const CH02: MainStoryChapterDef = {
       id: "ch2_b1",
       title: "The Ring and the Old Man Inside",
       narrator:
-        "Su Tang brings the gossip with your morning tea: an exiled genius named Lin Feng has camped below Azure Mist, cutting down bandits by day and talking to his ring by night. You do not need Fate Sight to recognise the story (the cast-out prodigy, the cruel clan, the ancient master asleep in a ring), but you look anyway. His thread is gold enough to hurt. Coiled inside the ring sits a second soul, old and patient, and it has already told the boy that Cloudpeak's new master is a demon who stole his sister.",
+        "The gossip comes up the stair with your morning tea: an exiled genius named Lin Feng has camped below Azure Mist, cutting down bandits by day and talking to his ring by night. You do not need Fate Sight to recognise the story (the cast-out prodigy, the cruel clan, the ancient master asleep in a ring), but you look anyway. His thread is gold enough to hurt. Coiled inside the ring sits a second soul, old and patient, and it has already told the boy that Cloudpeak's new master is a demon who stole his sister.",
       objectiveLabel: "Reach Qi Condensation I, Layer 5",
       objectiveType: "layer",
       target: 14,
@@ -155,7 +155,7 @@ export const CH02: MainStoryChapterDef = {
       title: "The Rescue That Came Too Late",
       narrator:
         "The Script says Su Qingxue, Saintess of Azure Peak, will be wounded by a spirit beast in the western groves tonight, and that Lin Feng will save her and win her heart. So you go hunting first. When Lin Feng bursts through the bamboo with his sword blazing, he finds the beast already dead, the Saintess unharmed, and the two of you sharing tea on its back. She looks at him, then at you, and asks him very politely whether he is lost.",
-      objectiveLabel: "Win 2 grove duels (World › Hunt, below the hunting grounds)",
+      objectiveLabel: "Fell 2 grove beasts (World › Hunt › Groves)",
       objectiveType: "groves",
       target: 2,
       more: 2,

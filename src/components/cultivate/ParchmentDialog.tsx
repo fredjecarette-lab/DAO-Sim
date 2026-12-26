@@ -5,7 +5,7 @@ import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
 import { useDragToClose } from "../ui/Sheet";
 import { useIsPresent } from "motion/react";
-import { backdropCarriesOver, holdSceneCover, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
+import { backdropCarriesOver, claimEscape, holdSceneCover, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 export interface ParchmentDialogProps {
   open: boolean;
@@ -51,12 +51,8 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = (props) => {
   closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    return claimEscape(props.z ?? 50, () => closeRef.current(), Boolean(props.fullscreen));
+  }, [open, props.z, props.fullscreen]);
   const titleId = useRef(`pd-${Math.random().toString(36).slice(2, 8)}`).current;
 
   return createPortal(
@@ -156,7 +152,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         className={cx(
           "relative flex w-full flex-col overflow-hidden shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
           sheet ? "ui-sheet" : "bg-paper-2",
-          fullscreen ? "h-full" : center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
+          fullscreen ? "h-full" : center ? "max-h-[92dvh] rounded-2xl" : "rounded-t-2xl sm:rounded-2xl",
           fullscreen ? "" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
           className
         )}

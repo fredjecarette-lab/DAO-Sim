@@ -522,16 +522,21 @@ export function absorbInfo(state: GameState, now = Date.now()) {
   const cost = Math.round(T.absorbBaseCost * Math.pow(T.absorbRealmGrowth, state.realmIndex) * Math.pow(T.absorbDailyGrowth, count));
   const rates = calculateEconomyRates(state);
   const idle = rates.qiPerSec / Math.max(1, rates.cultivation.seclusionMult);
-  return { cost, qi: Math.ceil(idle * T.absorbMinutes * 60), count };
+  const qi = Math.ceil(idle * T.absorbMinutes * 60);
+  // What can still be held: the realm's room, then the dantian reserve's. At the peak with a full reserve the
+  // stones bought nothing while the log still read "+4,733 Qi" (second quality check, Dec 2026).
+  const realm = REALMS[state.realmIndex] ?? REALMS[0];
+  const room = Math.max(0, realm.maxQi - state.qi) + Math.max(0, rates.cultivation.reserveCap - c.reserve);
+  return { cost, qi, kept: Math.min(qi, Math.floor(room)), count };
 }
 
 export function absorbStones(state: GameState, now = Date.now()): GameState | null {
   const info = absorbInfo(state, now);
-  if (state.stones < info.cost || inSeclusion(state, now)) return null;
+  if (state.stones < info.cost || info.kept <= 0 || inSeclusion(state, now)) return null;
   let next: GameState = { ...state, stones: state.stones - info.cost };
   next = gainQi(next, info.qi);
   next = withCult(next, { absorbDay: dayKey(now), absorbCount: info.count + 1 });
-  return settleLayers({ ...next, log: log(next.log, next.day, `Absorbed ${info.cost} Spirit Stones (+${info.qi.toLocaleString()} Qi).`) }, now);
+  return settleLayers({ ...next, log: log(next.log, next.day, `Absorbed ${info.cost} Spirit Stones (+${info.kept.toLocaleString()} Qi).`) }, now);
 }
 
 /** Toxicity a pill adds (after mastery perks). */

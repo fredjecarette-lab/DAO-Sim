@@ -1884,7 +1884,7 @@ export function createDailyQuests(day = 1, place?: Parameters<typeof featureOpen
     {
       id: "q_expedition",
       title: "Sect Vanguard Authority",
-      desc: "Finish a quick patrol, a Secret Grove duel or a campaign battle.",
+      desc: "Fell a beast on the hunt, finish a quick patrol or win a campaign battle.",
       action: "combat",
       target: 1,
       progress: 0,
@@ -2400,6 +2400,20 @@ export function normalizeState(input: Partial<GameState>): GameState {
     },
     selectedSeed: isCropKey(next.selectedSeed) ? next.selectedSeed : "grass",
   };
+  // An older save's overseer who also worked beside you keeps the post and leaves your side (skills/state.ts). Say so
+  // once: the craft's bonus dropped with no word (second quality check, Dec 2026).
+  const sidesBefore = parsed.lifeSkills?.work;
+  const sidesNow = next.lifeSkills.work;
+  const kept = new Set([sidesNow?.mate, ...Object.values(sidesNow?.mates ?? {})]);
+  const leftSide = [...new Set([sidesBefore?.mate, ...Object.values(sidesBefore?.mates ?? {})])]
+    .filter((id): id is string => typeof id === "string" && !kept.has(id))
+    .map((id) => next.companions.find((c) => c.id === id)?.name)
+    .filter((n): n is string => Boolean(n));
+  if (leftSide.length) {
+    const who = leftSide.length > 1 ? `${leftSide.slice(0, -1).join(", ")} and ${leftSide[leftSide.length - 1]}` : leftSide[0];
+    const line = `Day ${next.day}: ${who} ${leftSide.length > 1 ? "keep their overseer posts and no longer work" : "keeps the overseer post and no longer works"} beside you. Choose another for those crafts.`;
+    next = { ...next, log: [line, ...next.log].slice(0, 30) };
+  }
   // The item lore's tally (game/itemTally.ts): an older save starts from what it holds.
   return seedItemTally(next);
 }
@@ -2779,7 +2793,16 @@ export function loadState(): GameState {
       // try the next copy
     }
   }
-  return defaultState();
+  return newGameState();
+}
+
+/** A brand-new game (no save, or the save reset): story-led from its first second, so the creator stands over the
+ *  opening shell (not all six tabs, which vanished on “Begin Story”) and the first mandates are ones the tale has
+ *  opened (a new game dealt “Converse with your companions” with nobody met; second quality check, Dec 2026).
+ *  A rebirth starts from `defaultState()` and is never story-led. */
+export function newGameState(): GameState {
+  const fresh: GameState = { ...defaultState(), storyLed: true };
+  return { ...fresh, dailyQuests: createDailyQuests(fresh.day, fresh) };
 }
 
 export function saveState(state: GameState): void {

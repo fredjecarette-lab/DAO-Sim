@@ -6,19 +6,15 @@ import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
 import { EASE_INK } from "./Motion";
 import { useWindowReady } from "./useWindowReady";
-import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
+import { backdropCarriesOver, claimEscape, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
-function useEscape(open: boolean, onClose: () => void) {
+function useEscape(open: boolean, onClose: () => void, z = 50) {
   const ref = useRef(onClose);
   ref.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") ref.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    return claimEscape(z, () => ref.current());
+  }, [open, z]);
 }
 
 export interface SheetProps {
@@ -53,7 +49,7 @@ export const Sheet: React.FC<SheetProps> = ({
   className,
   overScene,
 }) => {
-  useEscape(open, onClose);
+  useEscape(open, onClose, overScene ? 80 : 50);
   useOpenFeel(open);
   const titleId = useRef(`sheet-${Math.random().toString(36).slice(2, 8)}`).current;
   // Portalled to <body> so it always sits above the shell (main is its own stacking context).

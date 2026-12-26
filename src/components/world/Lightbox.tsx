@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { DaoImg } from "../DaoImg";
 import { ZoomPane } from "../ZoomPane";
 import { AnimatePresence, EASE_INK, InkIcon, motion } from "../ui";
-import { holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
+import { claimEscape, holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
 
 export interface LightboxPlate {
   title: string;
@@ -45,16 +45,16 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        // Close only the viewer, not a sheet underneath.
-        e.stopPropagation();
-        onClose();
-      } else if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowLeft") go(-1);
       else if (e.key === "ArrowRight") go(1);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   });
+  // Escape and the back button close only the viewer, not the sheet or scene underneath (utils/windowNav.ts).
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => (open ? claimEscape(90, () => closeRef.current(), true) : undefined), [open]);
 
   return createPortal(
     <AnimatePresence>

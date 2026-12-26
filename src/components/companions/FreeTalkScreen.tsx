@@ -1,5 +1,6 @@
 // Free talk: its own screen per companion, apart from the story chat (src/ai/freeTalk.ts).
 
+import { claimEscape } from "../../utils/windowNav";
 import React from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, Image as ImageIcon, KeyRound, Send, UserPlus, X } from "lucide-react";
@@ -66,14 +67,13 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   // (the whole-picture view handles its own), then the screen (the stability pass found it ignored back).
   React.useEffect(() => {
     if (!companion) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || artOnly) return;
+    // Claimed by its layer, so the conversation beneath does not close with it (the back button closed both).
+    return claimEscape(58, () => {
+      if (artOnly) return;
       if (picking) setPicking(false);
       else if (confirmAfresh) setConfirmAfresh(false);
       else closeScene();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    }, true);
   }, [companion, artOnly, picking, confirmAfresh, closeScene]);
   const c = companion;
   const members = c

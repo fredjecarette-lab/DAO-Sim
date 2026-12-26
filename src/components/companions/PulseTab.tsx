@@ -128,7 +128,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
           <EmptyState
             glyph="靜"
             title="The courtyard is quiet"
-            body="Recruit companions, then Observe."
+            body={gameState.companions.filter((c) => c.recruited && !c.staysInDomain).length < 2 ? "Needs two companions." : "Observe to see who crosses paths."}
           />
         ) : (
           <>

@@ -76,7 +76,7 @@ export const DeliveryChips: React.FC<{ totals: Totals; max?: number }> = ({ tota
             type="button"
             onClick={() => setAll(true)}
             aria-label={`Show ${chips.length - shown.length} more`}
-            className="pressable flex min-h-[30px] items-center rounded-full bg-paper-4 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2"
+            className="pressable tap-40 flex min-h-[30px] items-center rounded-full bg-paper-4 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2"
           >
             +{chips.length - shown.length}
           </button>

@@ -891,7 +891,8 @@ ${
     category: "companion",
     speakerId: "linyue",
     repeatable: true,
-    condition: (s) => hasRecruited(s, "linyue"),
+    // Set in the Alchemy Hall: not before it stands (it played two minutes after she joined, with no hall open).
+    condition: (s) => hasRecruited(s, "linyue") && (s.buildings.alchemy_hall ?? 0) >= 1,
     text: (s) =>
       `A paper-crane talisman taps at your window: “The healing pill is condensing and I can't hold the fire alone. Please hurry!”
 

@@ -248,15 +248,8 @@
 @keyframes wordOutNewer { to { transform: translateY(10px) scale(0.95); opacity: 0; } }
 @keyframes wordInOlder { from { transform: translateY(8px) scale(0.955); opacity: 0.4; } }
 @keyframes wordInNewer { from { transform: translateX(-70%) rotate(-5deg); opacity: 0; } }
-/* The Abode slip's seal: word spreading, a ring that goes out three times and rests. */
-.word-whisper::after {
-  content: ""; position: absolute; inset: -2px; border-radius: 30%; border: 1.5px solid var(--color-gold, #b8892c);
-  opacity: 0; animation: wordWhisper 2.4s 0.6s ease-out 3;
-}
-@keyframes wordWhisper { 0% { transform: scale(0.85); opacity: 0.55; } 100% { transform: scale(1.5); opacity: 0; } }
-
 @media (prefers-reduced-motion: reduce) {
   .mh-strike, .mh-flash, .odds-fill { animation: none !important; }
   .tell-inner { transition: none; }
-  .word-out-older, .word-out-newer, .word-in-older, .word-in-newer, .word-whisper::after { animation: none !important; }
+  .word-out-older, .word-out-newer, .word-in-older, .word-in-newer { animation: none !important; }
 }

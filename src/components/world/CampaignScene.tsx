@@ -197,7 +197,10 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   const s = stage === 0 ? stage1 : stage2;
                   return (
                     <>
-                      <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{stages[stage].label}</p>
+                      {/* A patrol's first stage is named as its seal is ("The Roads"): said once. */}
+                      {stages[stage].label !== (s.subtitle || s.title) && (
+                        <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{stages[stage].label}</p>
+                      )}
                       <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{s.subtitle || s.title}</h2>
                       {theme && <ThemeDivider theme={theme} small className="mt-2" />}
                       <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">{sceneText(personalize(s.narrative))}</p>

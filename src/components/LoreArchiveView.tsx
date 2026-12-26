@@ -734,26 +734,34 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               </div>
             )}
 
-            <p className="rounded-md bg-jade/10 px-3 py-2 text-[12.5px] leading-snug text-jade">
-              <b>Spoils &amp; effects:</b>{" "}
-              {sheetEntry.spoilsItems?.length ? (
-                // Each item named is tappable: its sheet says where else to find it.
-                <span className="tabular-nums">
-                  {sheetEntry.spoilsLead && <>{sheetEntry.spoilsLead} · </>}
-                  {sheetEntry.spoilsItems.map((it, i) => (
-                    <React.Fragment key={it.key}>
-                      {i > 0 && " · "}
-                      <ItemLink kind={it.kind} itemKey={it.key}>
-                        {it.name}
-                      </ItemLink>
+            {sheetEntry.spoilsItems?.length ? (
+              // Each spoil is a chip you can hit with a thumb (they were 15 px text links on 17 px lines); its sheet
+              // says where else to find it.
+              <div className="rounded-md bg-jade/10 px-3 py-2.5 text-[12.5px] leading-snug text-jade">
+                <p>
+                  <b>Spoils &amp; effects</b>
+                  {sheetEntry.spoilsLead && <span className="tabular-nums"> · {sheetEntry.spoilsLead}</span>}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-1.5 gap-y-2">
+                  {sheetEntry.spoilsItems.map((it) => (
+                    <ItemLink
+                      key={it.key}
+                      kind={it.kind}
+                      itemKey={it.key}
+                      chip
+                      className="pressable tap-40 inline-flex min-h-[30px] items-center rounded-full border border-jade/35 bg-paper-4/60 px-2.5 text-[12px] font-semibold tabular-nums"
+                    >
+                      {it.name}
                       {it.note ? ` ${it.note}` : ""}
-                    </React.Fragment>
+                    </ItemLink>
                   ))}
-                </span>
-              ) : (
-                <span className="tabular-nums">{sheetEntry.spoilsOrEffects}</span>
-              )}
-            </p>
+                </div>
+              </div>
+            ) : (
+              <p className="rounded-md bg-jade/10 px-3 py-2 text-[12.5px] leading-snug text-jade">
+                <b>Spoils &amp; effects:</b> <span className="tabular-nums">{sheetEntry.spoilsOrEffects}</span>
+              </p>
+            )}
           </div>
         )}
       </Sheet>

@@ -16,6 +16,7 @@ import type { CostumeDef } from "../types/game";
 import { GameState, ProtagonistPoseId } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { smallArt } from "../utils/smallArt";
+import { thumbFor } from "../data/artRegistry";
 import { canonNameTaken } from "../game/canonNames";
 
 interface CharacterCreatorModalProps {
@@ -201,7 +202,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               )}
             >
               <DaoImg
-                src={smallArt(getProtagonistPortraitUrl(equippedCostume.id, pose.id)) ?? ""}
+                src={thumbFor(smallArt(getProtagonistPortraitUrl(equippedCostume.id, pose.id)) ?? "")}
                 alt=""
                 className="h-12 w-9 rounded-sm object-cover object-top"
               />
@@ -288,7 +289,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                     return (
                       <li key={costume.id} className="flex gap-3 py-2.5">
                         <DaoImg
-                          src={smallArt(getProtagonistPortraitUrl(costume.id, activePose)) ?? ""}
+                          src={thumbFor(smallArt(getProtagonistPortraitUrl(costume.id, activePose)) ?? "")}
                           alt={costume.name}
                           className={cx(
                             "h-[80px] w-[60px] shrink-0 rounded-md object-cover object-top",

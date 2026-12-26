@@ -744,6 +744,9 @@ h1, h2, h3, h4, .font-heading, .font-seal {
    belongs to the button, so a near miss above or below it lands (second quality check, Dec 2026). */
 .tap-40 { position: relative; }
 .tap-40::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); }
+/* The same for a small square button (a 32 px icon): at least 40 px each way around its centre. */
+.tap-sq { position: relative; }
+.tap-sq::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 40px); height: max(100%, 40px); transform: translate(-50%, -50%); }
 
 .anim-tap-ripple {
   animation: daoTapRipple 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;

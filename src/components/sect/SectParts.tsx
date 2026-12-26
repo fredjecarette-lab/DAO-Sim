@@ -86,7 +86,7 @@ export const NeedChip: React.FC<{
       className={cx(
         "need-chip inline-flex h-7 max-w-full items-center gap-1 rounded-full border pl-[3px] pr-2 text-[11.5px] font-semibold tabular-nums",
         ok ? "border-ink-2/20 bg-paper-4 text-ink" : "border-vermilion/35 bg-[#f8e6dd] text-vermilion",
-        tappable && "pressable cursor-pointer"
+        tappable && "pressable tap-40 cursor-pointer"
       )}
     >
       {stones || !kind || !itemKey ? (

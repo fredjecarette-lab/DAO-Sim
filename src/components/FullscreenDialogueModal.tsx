@@ -1203,7 +1203,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         className="pressable inline-flex min-h-[36px] items-center"
                       >
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                          className={`tap-40 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                             gameState.aiFreshProse
                               ? "border-[#593b8b] bg-[#593b8b] text-white"
                               : "border-ink/20 text-ink-3"

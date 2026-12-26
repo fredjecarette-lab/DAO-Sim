@@ -8,7 +8,7 @@ export const AboutScriptLink: React.FC<{ className?: string; label?: string }> =
   <button
     type="button"
     onClick={() => openGuide("script")}
-    className={cx("pressable inline-flex min-h-[32px] items-center text-[11.5px] font-semibold cta-link text-vermilion", className)}
+    className={cx("pressable tap-40 inline-flex min-h-[32px] items-center text-[11.5px] font-semibold cta-link text-vermilion", className)}
   >
     {label} ›
   </button>

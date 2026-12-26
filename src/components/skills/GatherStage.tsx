@@ -198,8 +198,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   // A painted prop for what you work on, when Gemini has painted it (props/gather/<item id>, the snare as "snare");
   // until then the drawn one (gatherArt.tsx).
   const propArt = artFor("props/gather", skill === "hunting" ? "snare" : key, "mid");
-  const poseA = artFor("figures/gather", poseIdA, "mid");
-  const poseB = artFor("figures/gather", poseIdB, "mid");
+  const poseA = artFor("figures/gather", poseIdA, "tile");
+  const poseB = artFor("figures/gather", poseIdB, "tile");
   // Your breather and your look at the yield, now and then.
   const extra = heroExtraPoses(skill);
   const holdUntil = useRef(0);

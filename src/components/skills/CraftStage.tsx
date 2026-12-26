@@ -775,8 +775,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   }, [station]);
 
   const poseIds = CRAFT_POSES[station];
-  const poseA = poseIds ? artFor("figures/gather", poseIds[0], "mid") : undefined;
-  const poseB = poseIds ? artFor("figures/gather", poseIds[1], "mid") : undefined;
+  const poseA = poseIds ? artFor("figures/gather", poseIds[0], "tile") : undefined;
+  const poseB = poseIds ? artFor("figures/gather", poseIds[1], "tile") : undefined;
   // The painted poses hold their own hammer and brush.
   const handTool = poseA ? null : station === "forge" ? HAMMER : station === "scribe" ? BRUSH : null;
   const SPOT: Record<string, React.CSSProperties> = {
@@ -788,9 +788,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   };
   const mateSkill = MATE_CRAFT[station];
   const mate = mateSkill ? workmate(game, mateSkill) : undefined;
-  const mateFigure = mate ? artFor("figures/companions", mate.id, "mid") : undefined;
+  const mateFigure = mate ? artFor("figures/companions", mate.id, "tile") : undefined;
   // At their own craft, once painted, they work in their own two poses.
-  const matePoses = mate ? mateWorkPoses(mate.id, mateSkill) : undefined;
+  const matePoses = mate ? mateWorkPoses(mate.id, mateSkill, "tile") : undefined;
   // Your breather while the station is idle, and the finished piece held up now and then.
   const extra = heroExtraPoses(STATION_SKILL[station]);
   const resting = !job && !!extra.rest;

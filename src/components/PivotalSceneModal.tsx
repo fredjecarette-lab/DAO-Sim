@@ -250,7 +250,7 @@ const PivotalSceneBody: React.FC<{
             onClick={() => setEnlarged(true)}
             aria-label="Enlarge the illustration"
             title="Enlarge"
-            className="pressable grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
+            className="pressable tap-sq grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
@@ -260,7 +260,7 @@ const PivotalSceneBody: React.FC<{
               onClick={() => setShowPortraits((v) => !v)}
               aria-label={showPortraits ? "View pure event CG" : "Show character portraits"}
               title={showPortraits ? "Hide portraits" : "Show portraits"}
-              className="pressable grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
+              className="pressable tap-sq grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
             >
               {showPortraits ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>

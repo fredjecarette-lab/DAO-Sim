@@ -71,7 +71,7 @@ export const heroPoseStyle = (poseId: string): { transform: string; transformOri
   return { transform: `scale(${s})`, transformOrigin: "50% 100%" };
 };
 
-/** The Sovereign's extra stances at a craft, where painted ("mid" copies, drawn in a scene), with their scale. */
+/** The Sovereign's extra stances at a craft, where painted (tile copies, drawn in a scene), with their scale. */
 export function heroExtraPoses(skill: string): {
   rest?: string;
   yield?: string;
@@ -79,18 +79,23 @@ export function heroExtraPoses(skill: string): {
   yieldStyle?: ReturnType<typeof heroPoseStyle>;
 } {
   return {
-    rest: artFor("figures/gather", heroRestId(skill), "mid"),
-    yield: HERO_POSE_CROPPED.has(heroYieldId(skill)) ? undefined : artFor("figures/gather", heroYieldId(skill), "mid"),
+    rest: artFor("figures/gather", heroRestId(skill), "tile"),
+    yield: HERO_POSE_CROPPED.has(heroYieldId(skill)) ? undefined : artFor("figures/gather", heroYieldId(skill), "tile"),
     restStyle: heroPoseStyle(heroRestId(skill)),
     yieldStyle: heroPoseStyle(heroYieldId(skill)),
   };
 }
 
 /** A companion's two work poses at this craft: only at their own craft, and only once both are painted. */
-export function mateWorkPoses(companionId: string | undefined, skill: IdleSkillId | string | undefined): [string, string] | undefined {
+export function mateWorkPoses(
+  companionId: string | undefined,
+  skill: IdleSkillId | string | undefined,
+  /** "tile" in a work scene (drawn about 100 px tall); the cards that show the pose large keep "mid". */
+  size: "mid" | "tile" = "mid"
+): [string, string] | undefined {
   if (!companionId || !skill || WORK_TOGETHER[companionId]?.craft !== skill) return undefined;
-  const a = artFor("figures/work", `${companionId}_1`, "mid");
-  const b = artFor("figures/work", `${companionId}_2`, "mid");
+  const a = artFor("figures/work", `${companionId}_1`, size);
+  const b = artFor("figures/work", `${companionId}_2`, size);
   return a && b ? [a, b] : undefined;
 }
 

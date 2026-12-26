@@ -5,12 +5,14 @@ import React from "react";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import { cx } from "../ui";
 
-export const ItemLink: React.FC<{ kind: SourceKind | string; itemKey: string; children: React.ReactNode; className?: string }> = ({
-  kind,
-  itemKey,
-  children,
-  className,
-}) => {
+export const ItemLink: React.FC<{
+  kind: SourceKind | string;
+  itemKey: string;
+  children: React.ReactNode;
+  className?: string;
+  /** Drawn as a chip by the caller: no dotted underline. */
+  chip?: boolean;
+}> = ({ kind, itemKey, children, className, chip }) => {
   const open = (e: React.SyntheticEvent) => {
     e.stopPropagation();
     e.preventDefault();
@@ -22,7 +24,7 @@ export const ItemLink: React.FC<{ kind: SourceKind | string; itemKey: string; ch
       tabIndex={0}
       onClick={open}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && open(e)}
-      className={cx("cursor-pointer underline decoration-dotted underline-offset-2", className)}
+      className={cx("cursor-pointer", !chip && "underline decoration-dotted underline-offset-2", className)}
     >
       {children}
     </span>

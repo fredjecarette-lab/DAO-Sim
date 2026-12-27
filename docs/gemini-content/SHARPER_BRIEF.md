@@ -1,4 +1,4 @@
-# Gemini brief: sharper redraws (8 pictures saved too small)
+# Gemini brief: sharper redraws (5 pictures saved too small)
 
 Hello Gemini! A quality check of the game measured every picture against the phone it is played on (a Pixel 10 Pro XL,
 about 1,340 pixels across). These pictures are lovely, but they were saved **small**, so the phone stretches them to two
@@ -19,7 +19,7 @@ or three times their size and they read soft beside their neighbours. Nothing is
 - **Boudoir pictures stay as revealing as the reference**: the same lace lingerie and skin, not covered up; not explicit.
 - **No text, frame, seal or signature.** File names exactly as listed.
 
-## Second try (8)
+## Second try (5)
 Thank you for the first batch: the others are in the game and read sharp. These came back as a different picture or
 a changed woman, so the game still shows the small one. Same ask as above, with one thing to mind each:
 
@@ -27,30 +27,26 @@ a changed woman, so the game still shows the small one. Same ask as above, with 
 |---|---|
 | `lingerie/qingxue_lingerie_alt4.webp` | Her hair came back black. It is silver-white, as in the reference and her main portrait. |
 | `lingerie/qingxue_lingerie_v2.webp` | Her hair came back black. It is silver-white, as in the reference and her main portrait. |
-| `lingerie/yanming_lingerie_alt4.webp` | She came back about twenty years older: forehead lines, crow’s feet, deep folds beside the mouth. She is a strong woman in her thirties: smooth forehead and eyes, as her main portrait. |
-| `lingerie/yanming_lingerie_v2.webp` | Forehead lines and crow’s feet were added. Her face as in her main portrait: smooth, in her thirties. |
 | `milestones/shenlian_m4.webp` | She came back fully robed, with a headdress. As the reference: her robe slipped from her shoulders, her hair as there. |
-| `milestones/xuanji_m4.webp` | She came back with her hair pinned up, fully robed and older. The scene is the warm spring at night, as the reference: her hair loose, bare shoulders above the water, her face as her main portrait. |
-| `joint/sparks_off_the_anvil.webp` | Yan Ming’s face came back heavily lined. Her face as in her main portrait: smooth, in her thirties. |
-| `joint/tribute_on_the_tiger_pelt.webp` | A different picture came back (a new composition) with Yan Ming as an old woman. Please repaint the reference itself: the same composition, both women with the faces of their main portraits. |
+| `milestones/xuanji_m4.webp` | She came back with her hair pinned up and fully robed. The scene is the warm spring at night, as the reference: her hair loose, bare shoulders above the water. |
+| `joint/tribute_on_the_tiger_pelt.webp` | A different picture came back (a new composition), with Yan Ming far too old. Please repaint the reference itself: the same composition. Yan Ming may read mature, as in her main portrait, but not elderly. |
 
 | Part | Pictures | Canvas | Now |
 |---|---|---|---|
-| 1. Boudoir portraits | 4 | **1200 × 1600** (3:4) | 560 × 750 or 600 × 800 |
-| 2. Bond scenes and shared scenes | 4 | **1920 × 1080** (16:9) | 900 × 502 |
+| 1. Boudoir portraits | 2 | **1200 × 1600** (3:4) | 560 × 750 or 600 × 800 |
+| 2. Bond scenes and shared scenes | 3 | **1920 × 1080** (16:9) | 900 × 502 |
 
 If the batch is too large for one go, please do them in this order: part 1 first (these fill the whole screen), then
 part 2, then part 3.
 
-## Part 1: boudoir portraits (4)
+## Part 1: boudoir portraits (2)
 Each is shown across the full width of the phone on her page and in the Gallery. Reference: `references/lingerie/<file>`.
 
 | Woman | Files (`lingerie/…`) |
 |---|---|
 | **Su Qingxue** (`qingxue`) | `qingxue_lingerie_alt4.webp`, `qingxue_lingerie_v2.webp` |
-| **Yan Ming** (`yanming`) | `yanming_lingerie_alt4.webp`, `yanming_lingerie_v2.webp` |
 
-## Part 2: bond scenes and shared scenes (4)
+## Part 2: bond scenes and shared scenes (3)
 Her five bond scenes (`milestones/<id>_m1` to `_m5`) and the scenes two women share (`joint/<scene id>`). Each is the
 painting of a story moment: shown full width, and again full screen when tapped. Their siblings are 1920 × 1080; these
 came at 900 × 502. Reference: `references/milestones/<file>` or `references/joint/<file>`.
@@ -59,7 +55,6 @@ came at 900 × 502. Reference: `references/milestones/<file>` or `references/joi
 |---|---|---|
 | `milestones/shenlian_m4.webp` | Shen Lian | Bond scene 4: “Twin Cauldron, After Midnight” |
 | `milestones/xuanji_m4.webp` | Matron Xuan Ji | Bond scene 4: “Warm Spring, Late Hour” |
-| `joint/sparks_off_the_anvil.webp` | Yan Ming and Dugu Xue | Shared scene: “Sparks off the Anvil” |
 | `joint/tribute_on_the_tiger_pelt.webp` | War-Queen Feng Ling and Yan Ming | Shared scene: “Tribute on the Tiger Pelt” |
 
 ## What to deliver

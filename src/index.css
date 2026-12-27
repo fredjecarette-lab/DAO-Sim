@@ -2860,16 +2860,16 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   70%, 100% { transform: translateX(60%); }
 }
 @media (prefers-reduced-motion: reduce) { .album-card-foil::after { animation: none; opacity: 0.4; transform: none; } }
-/* The oil paintings' tiles in the Archive (ui HoloFoil, artRegistry isOilArt): a holo card's foil. Rainbow bands drift
-   across the picture and a glint passes now and then; both are transforms on their own layers over a still picture,
-   and only while the tile is on screen. */
+/* The oil paintings' tiles in the Archive (ui HoloFoil, artRegistry isOilArt): a holo card's foil, kept faint so the
+   painting stays the painting. A thin sheen of colour drifts across it and a soft glint passes now and then; both are
+   transforms on their own layers over a still picture, and only while the tile is on screen. */
 .holo-foil {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgb(255 244 214 / 0.42);
+  box-shadow: inset 0 0 0 1px rgb(255 244 214 / 0.22);
 }
 .holo-foil::before,
 .holo-foil::after {
@@ -2877,35 +2877,36 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   position: absolute;
   inset: -50% -150%;
   animation-delay: var(--holo-d, 0s);
+  will-change: transform;
 }
 .holo-foil::before {
-  /* Iridescent streaks with clear picture between them, so it reads as foil catching light and not as a tint. */
+  /* Wide, soft bands with clear picture between them: a tint you notice only as it moves. */
   background: repeating-linear-gradient(
     118deg,
     transparent 0%,
-    rgb(255 96 168 / 0.36) 3%,
-    rgb(255 214 96 / 0.36) 6%,
-    rgb(110 255 184 / 0.33) 9%,
-    rgb(96 184 255 / 0.36) 12%,
-    rgb(190 128 255 / 0.33) 15%,
-    transparent 18%,
-    transparent 27%
+    rgb(255 120 180 / 0.13) 5%,
+    rgb(255 220 120 / 0.13) 9%,
+    rgb(120 255 196 / 0.12) 13%,
+    rgb(120 190 255 / 0.13) 17%,
+    rgb(196 140 255 / 0.12) 21%,
+    transparent 26%,
+    transparent 40%
   );
-  mix-blend-mode: overlay;
-  animation: holo-drift 9s ease-in-out infinite alternate;
+  mix-blend-mode: soft-light;
+  animation: holo-drift 12s ease-in-out infinite alternate;
 }
 .holo-foil::after {
-  background: linear-gradient(118deg, transparent 46%, rgb(255 255 255 / 0.08) 48%, rgb(255 250 232 / 0.62) 50%, rgb(255 255 255 / 0.08) 52%, transparent 54%);
+  background: linear-gradient(118deg, transparent 45%, rgb(255 252 240 / 0.2) 50%, transparent 55%);
   transform: translateX(-34%);
-  animation: holo-glint 6s ease-in-out infinite;
+  animation: holo-glint 9s ease-in-out infinite;
 }
 @keyframes holo-drift {
   from { transform: translateX(-12%); }
   to { transform: translateX(12%); }
 }
 @keyframes holo-glint {
-  0%, 55% { transform: translateX(-34%); }
-  85%, 100% { transform: translateX(34%); }
+  0%, 68% { transform: translateX(-34%); }
+  92%, 100% { transform: translateX(34%); }
 }
 /* Off screen, the foil rests (HoloFoil sets data-on while its tile is in view). */
 .holo-foil:not([data-on])::before,

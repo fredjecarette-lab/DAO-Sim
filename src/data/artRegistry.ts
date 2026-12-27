@@ -149,8 +149,9 @@ export function thumbFor(url: string): string {
 const KEY_OF_ANY_URL = new Map<string, string>(KEY_OF_URL);
 for (const m of [MID_BY_KEY, THUMB_BY_KEY]) for (const [key, url] of m) KEY_OF_ANY_URL.set(url, key);
 
-// The oil paintings: the rare, glossy ones (her realm nights, the Unwritten nights, the Concord, the seasons' boudoir sets).
-const OIL_ART = /^(realmnights|unwrittennights|concord)\/|^boudoir\/.+_(winter|spring|summer|autumn)_[12](_then)?$/;
+// The oil paintings: the rare, more lifelike ones (her realm nights, the Unwritten nights, the Concord). The seasons'
+// boudoir sets are close but drawn with ink outlines, and there are 250 of them: they are not counted.
+const OIL_ART = /^(realmnights|unwrittennights|concord)\//;
 /** Whether a painting (any of its URLs) is one of the oil paintings: the Archive foils their tiles (`HoloFoil`). */
 export function isOilArt(url: string): boolean {
   const key = KEY_OF_ANY_URL.get(url);

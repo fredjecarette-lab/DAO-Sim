@@ -60,48 +60,8 @@ interface Retry {
   /** More references: name in `references/extra/` → [file in the repo, why it is there]. */
   extra?: Record<string, [string, string]>;
 }
-const QINGXUE_HAIR: Retry["extra"] = {
-  qingxue_hair: ["src/assets/images/qingxue_lingerie_2.webp", "her hair colour, and the sharpness to reach, in a full-size picture of the same set"],
-};
+// A redraw that came back changed gets a line here until its next try lands.
 const RETRY: Record<string, Retry> = {
-  "lingerie/qingxue_lingerie_alt4.webp": {
-    picture:
-      "Su Qingxue kneels on a white bed, seen from behind, and looks back at us over her right shoulder. Her hair is **silver-white**, long and straight, loose down her back, with her jade-green crane hairpin at the side. A pale ice-blue lace bodysuit, open at the back and laced across it with white ribbon; white ribbons wound round her wrist and ankles. Sheer white curtains at left, two paper lamps, dark lattice doors open to a balcony at night on the right.",
-    last: "Her hair came back **black**. Everything else was close.",
-    check: ["Hair silver-white from root to tip (no black, no grey-brown), grey-blue eyes.", "Seen from behind, kneeling, looking over her shoulder: the same pose and camera.", "The same laced-back lace bodysuit, no robe added."],
-    extra: QINGXUE_HAIR,
-  },
-  "lingerie/qingxue_lingerie_v2.webp": {
-    picture:
-      "Su Qingxue sits on the edge of the same white bed, facing us, her left hand tucking her hair behind her ear, her right hand resting on the bed. Her hair is **silver-white**, long and straight, loose. A pale ice-blue lace bralette and briefs, a fine chain at her waist, white lace-topped stockings. The same room: sheer white curtains, a paper lamp at left, lattice doors and balcony at right.",
-    last: "Her hair came back **black**. Everything else was close.",
-    check: ["Hair silver-white from root to tip, grey-blue eyes.", "Sitting, facing us, one hand at her ear: the same pose.", "The same bralette, briefs, waist chain and stockings, no robe added."],
-    extra: QINGXUE_HAIR,
-  },
-  "milestones/xuanji_m4.webp": {
-    picture:
-      "“Warm Spring, Late Hour”: a hot spring ringed with bamboo at night, paper lanterns glowing, the moon over misty peaks, steam curling, lotus and petals on jade-green water. Xuan Ji stands in the water to her hips at the centre, in profile, smiling up at him. Her black hair is **loose**, all of it down, falling to the water (the story says: loose for the first time anyone has seen). Her **shoulders and back are bare**; a sheer green robe has slipped to her elbows. One hand rests on his chest. Mo Xuanye stands at the right, also in the water, in his green and white robes, hair in a topknot with a jade pin, looking down at her as he unties his sash.",
-    last: "She came back with her hair pinned up in a bun and fully robed to the neck. It was a different moment.",
-    check: ["Her hair loose, none of it pinned up, no hair ornament.", "Bare shoulders and upper back; the sheer robe off her shoulders, at her elbows.", "Both standing in the water, she in profile looking up at him.", "Her face may be the mature face of her portrait."],
-  },
-  "milestones/shenlian_m4.webp": {
-    picture:
-      "“Twin Cauldron, After Midnight”: an alchemy chamber in warm red light, a great bronze cauldron with flames behind them at the right, candles, an incense burner at left. The two sit close together on a patterned rug. Mo Xuanye at left in green and white robes, looking at her. Shen Lian at right leans into him with one hand on his chest, smiling. Her dark hair is in a **loose low bun with strands free, no headdress**. Her green robe has **slipped off both shoulders** to her upper arms: bare shoulders, collarbones and neckline. A dark red skirt, bare feet. Ribbons of gold-green qi curl around them both.",
-    last: "She came back fully robed to the neck, with a jewelled headdress.",
-    check: ["Robe off both shoulders, as low as in the reference.", "No headdress, crown or large hair ornament: the loose low bun.", "Seated close, her hand on his chest, the cauldron behind."],
-  },
-  "joint/tribute_on_the_tiger_pelt.webp": {
-    picture:
-      "A war tent at night: canvas walls, two braziers, banners and stars through the opening at left, tiger pelts on the floor, wine jars and a crown lying at lower right, a live tiger resting at the right edge. Mo Xuanye lies across the middle of the picture on the pelts, in white and green robes, eyes closed, smiling, his head against Feng Ling. **Feng Ling** kneels behind him at the right: long dark red hair worn loose, red lacquered armour off one shoulder, grinning, a wine cup raised in one hand, the other on his shoulder. **Yan Ming** kneels at the left: copper-red hair in a bun with two pins, a brown work robe with an apron and leather bracers, laughing as she tugs at his sash.",
-    last: "A new composition came back, not this one, and Yan Ming was drawn as an elderly woman.",
-    check: [
-      "The same composition: he lies across the middle, Feng Ling behind him at right, Yan Ming kneeling at left.",
-      "Yan Ming is a **mature woman, not an old one**: copper-red hair with no grey, a firm face. A few lines are fine (see `references/extra/yanming_this_mature.webp`, which is as far as it goes); no sunken cheeks, no white hair, no stoop.",
-      "Feng Ling’s hair loose as in the reference; no horned crown added.",
-      "Three people, two arms each; the tiger at the right edge.",
-    ],
-    extra: { yanming_this_mature: ["src/assets/images/yanming_lingerie_v2.webp", "Yan Ming as mature as she should look, in a redraw that went into the game"] },
-  },
 };
 const CANVAS: Record<string, string> = { lingerie: "1200 × 1600", milestones: "1920 × 1080", joint: "1920 × 1080", creatures: "1024 × 1024, transparent" };
 
@@ -194,6 +154,8 @@ async function build() {
   for (const p of lingerie) byWoman.set(p.ids[0], [...(byWoman.get(p.ids[0]) ?? []), p]);
   const total = lingerie.length + scenes.length + creatures.length;
 
+  if (total === 0)
+    return { md: "# Gemini brief: sharper redraws\n\nNothing to ask for: every picture this check measures is saved at full size.\n", lingerie, scenes, creatures };
   const again = [...lingerie, ...scenes, ...creatures].filter((p) => RETRY[p.out]);
   if (total > 0 && again.length === total) return { md: secondTry(again, name), lingerie, scenes, creatures };
   const L: string[] = [];

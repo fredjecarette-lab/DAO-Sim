@@ -155,8 +155,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `src/data/unwrittenNights/`, rules `game/unwrittenNights.ts`, card on her page's Stats tab, played by
   `companions/NightScene.tsx`, shared with the realm maidens' nights): two oil paintings `unwrittennights/<id>_front|back`
   (Gemini's "companions-boudoir-oil-v3" series, the realm maidens' oil style; mostly 3:4, a 4:3 one is shown whole).
-  The oil paintings are the exclusive ones (`isOilArt` in artRegistry.ts: realmnights, unwrittennights, concord, the seasons'
-  boudoir sets): the Archive foils their tiles like a holo card (`HoloFoil` in ui, `.holo-foil`; it rests off screen).
+  The oil paintings are the exclusive ones (`isOilArt` in artRegistry.ts: realmnights, unwrittennights, concord; the more
+  lifelike series, not the outlined seasons' boudoir sets): the Archive foils their tiles like a holo card (`HoloFoil` in ui,
+  `.holo-foil`; it rests off screen). Keep it faint (owner, Dec 2026: “very subtle”, it must not spoil the painting).
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`.
   Pictures saved smaller than the phone shows them (boudoir portraits in `src/assets/images` under 700 px, bond and shared

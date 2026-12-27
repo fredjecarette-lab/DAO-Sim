@@ -18,7 +18,7 @@ export const SOCIAL_PACING = {
   maxWaitingWhispers: 3,
   /** One story event waiting at a time: the next one only comes after you've resolved it. */
   maxWaitingRumors: 1,
-  /** Story events that arrive on their own each real day (seeking one yourself is always allowed). */
+  /** Story events that arrive on their own each real day (those you seek yourself: shadowNet.soughtPerDay). */
   rumorsPerDay: 1,
 };
 
@@ -34,6 +34,8 @@ export interface SocialDay {
   observed: number;
   messages: number;
   rumors?: number;
+  /** Rumours you sought yourself today (the Shadow Hall sets how many: game/shadowNet.ts). */
+  sought?: number;
   lastMessageAt?: number;
 }
 
@@ -58,7 +60,7 @@ export function canMessage(state: GameState, now = Date.now()) {
   return t.messages < SOCIAL_PACING.messagesPerDay && (!t.lastMessageAt || now - t.lastMessageAt >= SOCIAL_PACING.minMessageGapMs);
 }
 
-export function countSocial(state: GameState, kind: "whisper" | "observed" | "message" | "rumor", now = Date.now()): GameState {
+export function countSocial(state: GameState, kind: "whisper" | "observed" | "message" | "rumor" | "sought", now = Date.now()): GameState {
   const t = socialToday(state, now);
   const next: SocialDay =
     kind === "whisper"
@@ -67,6 +69,8 @@ export function countSocial(state: GameState, kind: "whisper" | "observed" | "me
       ? { ...t, observed: t.observed + 1 }
       : kind === "rumor"
       ? { ...t, rumors: (t.rumors ?? 0) + 1 }
+      : kind === "sought"
+      ? { ...t, sought: (t.sought ?? 0) + 1 }
       : { ...t, messages: t.messages + 1, lastMessageAt: now };
   return { ...state, socialDay: next };
 }

@@ -1,13 +1,19 @@
-// The garden mandate (playtest: "give her a mandate of select seeds and it auto plants and harvests"): once the
-// Herb Terrace has a Hall Master born for it (S fit), close to you (hearts) and the terraces are well grown, you
-// can hand her a list of seeds. She harvests ripe plots and replants them from that list, sharing the plots
-// among the chosen seeds, and keeps doing it while you are away (up to the offline cap). Without the mandate,
-// a Garden Steward still harvests and replants the one seed you have selected, while the app is open.
-// When a chosen seed runs out she buys more with your stones at the shop price.
+// Who keeps the garden, and what they plant. A Garden Keeper (a steward post, chosen under the plots) or the Herb
+// Terrace's Hall Master under her mandate harvests ripe plots and replants them, also while you are away (up to the
+// offline cap). What goes in the ground is the garden's plan (owner's save, Dec 2026: nine plots of one crop, ten of
+// sixteen crops at no stock though recipes use them, and the seed list waited for Terrace Lv.8):
+//   "low"  whatever of your seeds runs lowest in the storeroom, plot by plot (the default: no setup at all);
+//   "list" up to four seeds you name, shared among the plots;
+//   "one"  the one seed selected under Seeds.
+// The mandate itself (playtest: "give her a mandate of select seeds and it auto plants and harvests") is what a Hall
+// Master born for the garden (S fit), close to you (hearts), adds on well-grown terraces: she buys the seeds the plan
+// runs out of with your stones, at the shop price, so the terraces never stand empty.
 import type { Companion, CropKey, GameState, PlotState } from "../types/game";
 import { CROPS, getCompanionCourtingProfile } from "../data/gameData";
 import { getCompanionHallFit } from "../data/sectBuildings";
 import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
+import { CROP_ORDER } from "../data/skills/farming";
+import { levelForXp } from "../data/skills/xp";
 
 export const GARDEN_MANDATE = {
   /** Hearts with her (of 10). */
@@ -34,11 +40,49 @@ export function mandateStatus(state: GameState): { ok: boolean; master: Companio
   const hearts = master ? getCompanionCourtingProfile(master, state).hearts : 0;
   const needs: MandateNeed[] = [
     { label: master ? `${master.name} as Hall Master` : "A Hall Master", met: Boolean(master) },
-    { label: "Born for the garden (S)", met: tier === "S" },
-    { label: `${GARDEN_MANDATE.minHearts}♥ with her`, met: hearts >= GARDEN_MANDATE.minHearts },
-    { label: `Garden Lv.${GARDEN_MANDATE.minTerrace}`, met: terrace >= GARDEN_MANDATE.minTerrace },
+    { label: "S fit for the garden", met: tier === "S" },
+    { label: `${GARDEN_MANDATE.minHearts}♥ with ${master?.gender === "male" ? "him" : "her"}`, met: hearts >= GARDEN_MANDATE.minHearts },
+    { label: `Herb Terrace Lv.${GARDEN_MANDATE.minTerrace}`, met: terrace >= GARDEN_MANDATE.minTerrace },
   ];
   return { ok: needs.every((n) => n.met), master, needs };
+}
+
+export type GardenPlan = "low" | "list" | "one";
+
+/** A plot already growing a crop counts as this much of it in the storeroom, so one pass spreads the plots. */
+const GROWING_WORTH = 5;
+
+/** Who tends the garden and by what plan: the Keeper (a steward post) or the mandated Hall Master. */
+export function gardenPlan(state: GameState): { tends: boolean; plan: GardenPlan; seeds: CropKey[]; buys: boolean; keeper: Companion | null } {
+  const keeperId = state.stewards?.garden ?? null;
+  const keeper = keeperId ? state.companions.find((c) => c.id === keeperId) ?? null : null;
+  const mandate = mandateStatus(state);
+  const seeds = (state.gardenMandate?.seeds ?? []).filter((k) => CROPS[k]);
+  // A save from before the plans: a list already handed over stays a list; otherwise the lowest stock leads.
+  const stored = state.gardenMandate?.plan;
+  const plan: GardenPlan = stored === "list" && seeds.length === 0 ? "low" : stored ?? (seeds.length ? "list" : "low");
+  return { tends: Boolean(keeperId) || mandate.ok, plan, seeds, buys: mandate.ok, keeper: keeper ?? mandate.master };
+}
+
+/** The crops the Farming skill has opened, in their order. */
+export function cropsOpen(state: Pick<GameState, "skillXp">): CropKey[] {
+  const farming = levelForXp(state.skillXp.farming ?? 0);
+  return CROP_ORDER.filter((k) => CROPS[k] && CROPS[k].reqLevel <= farming);
+}
+
+/** The lowest-stock plan's order right now: the crops it would plant next, lowest in the storeroom first. */
+export function plantingOrder(state: GameState): CropKey[] {
+  const { buys } = gardenPlan(state);
+  const terrace = state.buildings.herb_terrace ?? 0;
+  const growing: Partial<Record<CropKey, number>> = {};
+  state.plots.forEach((p, i) => {
+    if (p.crop && plotOpen(i, terrace)) growing[p.crop] = (growing[p.crop] ?? 0) + 1;
+  });
+  const score = (k: CropKey) => (state.herbs[k] ?? 0) + (growing[k] ?? 0) * GROWING_WORTH;
+  const open = cropsOpen(state);
+  return open
+    .filter((k) => (state.seeds[k] ?? 0) > 0 || (buys && state.stones >= CROPS[k].cost))
+    .sort((a, b) => score(a) - score(b) || open.indexOf(b) - open.indexOf(a));
 }
 
 export interface MandateResult {
@@ -54,9 +98,10 @@ export interface MandateResult {
 }
 
 /**
- * Tend every open plot up to `now`: harvest what is ripe and replant it from the mandate (plot i takes seed
- * i mod n, or another mandate seed you still have). Over a long gap a plot can ripen several times; each
- * replanting starts when the last crop ripened, but never before `windowStart` (the offline cap).
+ * Tend every open plot up to `now`: harvest what is ripe and replant it by the garden's plan (lowest stock first; or
+ * plot i takes list seed i mod n, or another list seed you still have; or the selected seed). Over a long gap a plot
+ * can ripen several times; each replanting starts when the last crop ripened, but never before `windowStart` (the
+ * offline cap). Null when nobody keeps the garden.
  */
 export function tendGardenMandate(
   state: GameState,
@@ -65,7 +110,10 @@ export function tendGardenMandate(
   growTimeMult: number,
   doubleChance: number
 ): MandateResult | null {
-  const chosen = (state.gardenMandate?.seeds ?? []).filter((k) => CROPS[k]);
+  const { tends, plan, seeds: listed, buys } = gardenPlan(state);
+  if (!tends) return null;
+  const open = cropsOpen(state);
+  const chosen: CropKey[] = plan === "list" ? listed : plan === "one" ? (CROPS[state.selectedSeed] ? [state.selectedSeed] : []) : open;
   if (chosen.length === 0) return null;
   const terrace = state.buildings.herb_terrace ?? 0;
   const herbs = { ...state.herbs };
@@ -75,13 +123,40 @@ export function tendGardenMandate(
   let plotsHarvested = 0;
   let stones = state.stones;
   let seedsBought = 0;
+  // What grows now, by crop: the lowest-stock plan counts it, so nine plots do not all take the same seed.
+  const growing: Partial<Record<CropKey, number>> = {};
+  state.plots.forEach((p, i) => {
+    if (p.crop && plotOpen(i, terrace)) growing[p.crop] = (growing[p.crop] ?? 0) + 1;
+  });
   const pickSeed = (i: number): CropKey | null => {
+    if (plan === "low") {
+      // The crop the storeroom holds least of, among seeds in hand (the mandate also counts seeds it can buy).
+      // Ties go to the later, rarer crop.
+      let best: CropKey | null = null;
+      let bestScore = Infinity;
+      for (const key of chosen) {
+        const has = (seeds[key] ?? 0) > 0;
+        if (!has && !(buys && stones >= CROPS[key].cost)) continue;
+        const score = (herbs[key] ?? 0) + (growing[key] ?? 0) * GROWING_WORTH;
+        if (score <= bestScore) {
+          best = key;
+          bestScore = score;
+        }
+      }
+      if (best && (seeds[best] ?? 0) <= 0) {
+        stones -= CROPS[best].cost;
+        seeds[best] = (seeds[best] ?? 0) + 1;
+        seedsBought += 1;
+      }
+      return best;
+    }
     for (let k = 0; k < chosen.length; k += 1) {
       const key = chosen[(i + k) % chosen.length];
       if ((seeds[key] ?? 0) > 0) return key;
     }
-    // Out of every chosen seed: she buys this plot's seed with your stones (the shop price), so the
-    // terraces never stand empty (playtest).
+    if (!buys) return null;
+    // Out of every chosen seed: the mandated master buys this plot's seed with your stones (the shop price), so
+    // the terraces never stand empty (playtest).
     for (let k = 0; k < chosen.length; k += 1) {
       const key = chosen[(i + k) % chosen.length];
       const cost = CROPS[key].cost;
@@ -98,6 +173,7 @@ export function tendGardenMandate(
     const key = pickSeed(i);
     if (!key) return emptyPlot(p);
     seeds[key] -= 1;
+    growing[key] = (growing[key] ?? 0) + 1;
     // She waters as she plants (the steward's watering speed-up).
     const grow = Math.round(CROPS[key].time * growTimeMult * 0.7);
     return { crop: key, endTime: at + grow, watered: true, care: GARDEN_TUNING.stewardCare, level: p.level ?? 0 };
@@ -117,6 +193,7 @@ export function tendGardenMandate(
       }
       const res = harvestPlot(p, terrace, doubleChance);
       const ripenedAt = Math.max(windowStart, p.endTime);
+      if (p.crop) growing[p.crop] = Math.max(0, (growing[p.crop] ?? 0) - 1);
       if (res) {
         harvests.push({ crop: res.crop, grade: res.grade });
         herbs[res.crop] = (herbs[res.crop] ?? 0) + res.herbs;

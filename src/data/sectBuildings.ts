@@ -178,11 +178,11 @@ export const BUILDING_FOR: Record<string, string> = {
   spirit_vein: "Stones and Qi · ore, timber, beasts",
   grand_gate: "Visitors · offerings · blessings",
   jade_pavilion: "Gatherings and incense with companions",
-  shadow_hall: "Raid spoils · Influence",
+  shadow_hall: "Informants · warnings · rumours",
   spirit_kitchen: "Cook dishes · Spirit Fishing",
 };
 
-/** The Forge's line once the Refinery is open (story-gated: featureOpen(state, "refine")). */
+/** The Forge's line once the Refinery is open (the tale's scene or Forge Lv.3: featureOpen(state, "refine")). */
 export const REFINE_LINE = "Forge gear · refine it: temper, fuse, smelt";
 
 export const BUILDING_ACTIVITY: Record<string, string> = {
@@ -196,7 +196,7 @@ export const BUILDING_ACTIVITY: Record<string, string> = {
   spirit_vein: "Gather ore, timber and beast materials (also while offline).",
   grand_gate: "Greet visitors at the gate and open the way to stronger domains and hunting groves.",
   jade_pavilion: "Private chambers for Pavilion Gatherings and lotus incense with your companions.",
-  shadow_hall: "An informant network that fattens raid spoils and Influence from takeovers.",
+  shadow_hall: "Informants who settle the regions, warn you of threats and bring rumours; richer campaign spoils.",
   spirit_kitchen: "Cook spirit dishes from fish, meat and wild herbs. Speeds Cooking and Spirit Fishing.",
 };
 
@@ -329,13 +329,14 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   },
 ];
 
-export function describeStudyReward(def: LibraryStudyDef): string {
+/** What a round gives. `skillXp` is the manual's experience at the craft's level (game/study.ts studySkillXp). */
+export function describeStudyReward(def: LibraryStudyDef, skillXp?: number): string {
   const parts: string[] = [];
   if (def.reward.insight) parts.push(`+${def.reward.insight} Dao Insight`);
-  if (def.reward.masterySec) parts.push(`+${Math.round(def.reward.masterySec / 60)} min technique mastery`);
+  if (def.reward.masterySec) parts.push(`+${Math.round(def.reward.masterySec / 60)} min mastery`);
   if (def.reward.skillXp) {
     const label = def.reward.skillXp.skill === "forging" ? "Forging" : def.reward.skillXp.skill === "scribing" ? "Scribing" : def.reward.skillXp.skill;
-    parts.push(`+${def.reward.skillXp.amount} ${label} XP`);
+    parts.push(`+${skillXp ?? def.reward.skillXp.amount} ${label} XP`);
   }
   return parts.join(" · ");
 }
@@ -436,7 +437,11 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       add(5, "Refinery: hold a stat when re-forging");
       const byLevel = new Map<number, string[]>();
       FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
-      byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));
+      // The ladder's arms by their real tier (the list said "Tier level+1", which stopped being true past Lv.4).
+      const ladder = new Map<number, number>();
+      FORGE_RECIPES.filter((r) => r.line !== undefined && !r.dropOnly).forEach((r) => ladder.set(r.minForgeLevel, Math.max(ladder.get(r.minForgeLevel) ?? 0, r.tier)));
+      ladder.forEach((tier, lvl) => add(lvl, `Ladder of Arms: to tier ${tier}`));
+      byLevel.forEach((names, lvl) => add(lvl, `${names.length > 1 ? "Recipes" : "Recipe"}: ${names.join(", ")}`));
       break;
     }
     case "talisman_pavilion":
@@ -481,10 +486,10 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       break;
     }
     case "jade_pavilion":
-      perLevel.push("Each level: +8% passive Qi from the companion aura (the Taiyi Dual-Harmony Method replaces it)");
+      perLevel.push("Each level: +8% passive Qi from the companion aura (it adds to the Taiyi Dual-Harmony Method)");
       break;
     case "shadow_hall":
-      perLevel.push("Each level: +15% raid spoils, +2 Influence per takeover");
+      perLevel.push("Each level: threats wait 2h longer · +15% campaign spoils · +2 Influence per conquest", "Every 2nd level: an informant (Order +4 a day in a region)", "Every 3rd level: a rumour more each day");
       break;
     default:
       break;
@@ -629,7 +634,8 @@ export function getCompanionHallFit(
       stonesPerSecBonus = Number((0.35 * scale * decreeMult).toFixed(2));
       qiBonusPct += Math.round(8 * scale * decreeMult);
       gatherSpeedPct = Math.round(8 * scale * decreeMult);
-      parts.push(`+${stonesPerSecBonus} Stones/s`, `+${qiBonusPct}% Qi`);
+      // The gathering speed was granted but never said (audit, Dec 2026).
+      parts.push(`+${stonesPerSecBonus} Stones/s`, `+${gatherSpeedPct}% Gather Speed`, `+${qiBonusPct}% Qi`);
       break;
     case "spirit_kitchen":
       gatherSpeedPct = Math.round(6 * scale * decreeMult);
@@ -674,7 +680,7 @@ export function getCompanionHallFit(
     case "shadow_hall":
       stonesPerSecBonus = Number((0.4 * scale * decreeMult).toFixed(2));
       powerBonus = Math.round(24 * scale * decreeMult);
-      parts.push(`+${stonesPerSecBonus} Shadow Tribute/s`, `+${powerBonus} Power`);
+      parts.push(`+${stonesPerSecBonus} Stones/s`, `+${powerBonus} Power`);
       break;
     case "grand_gate":
       powerBonus = Math.round(32 * scale * decreeMult);
@@ -738,6 +744,47 @@ export function computeAllHallMasterBonuses(state: GameState): {
     assignedCount,
   };
 }
+
+/**
+ * What a hall's master really adds, as one line. The masters' Qi and stones are summed over every hall and capped
+ * (HALL_MASTER_CAPS), so a master's own figure can promise what changes nothing (halls audit, Dec 2026: eleven
+ * masters summed to +423% Qi under a cap of +150%, and the Archive's row still read “+93% Scripture Qi”). The line
+ * gives the difference this appointment makes beside the other halls' masters, and names the cap where it bites.
+ */
+export function hallMasterRealLine(state: GameState, buildingId: string, companion: Companion, mode: "asked" | "ordered" = "asked"): string {
+  const fit = getCompanionHallFit(companion, buildingId, mode, Math.max(1, state.buildings[buildingId] ?? 0));
+  // The other halls' masters (a companion named here leaves the hall they held).
+  let qi = 0;
+  let stones = 0;
+  for (const [bId, a] of Object.entries(state.buildingMasters ?? {})) {
+    if (bId === buildingId || !a?.companionId || a.companionId === companion.id) continue;
+    const c = state.companions.find((x) => x.id === a.companionId && x.recruited);
+    if (!c) continue;
+    const f = getCompanionHallFit(c, bId, a.mode, Math.max(1, state.buildings[bId] ?? 0));
+    qi += f.qiBonusPct;
+    stones += f.stonesPerSecBonus;
+  }
+  const real = (cap: number, others: number, own: number) => Math.max(0, Math.min(cap, others + own) - Math.min(cap, others));
+  const parts: string[] = [];
+  if (fit.stonesPerSecBonus > 0) {
+    const add = Number(real(HALL_MASTER_CAPS.stonesPerSec, stones, fit.stonesPerSecBonus).toFixed(2));
+    parts.push(add >= fit.stonesPerSecBonus ? `+${add} stones/s` : add > 0 ? `+${add} stones/s (cap ${HALL_MASTER_CAPS.stonesPerSec})` : `Stones at cap (${HALL_MASTER_CAPS.stonesPerSec}/s)`);
+  }
+  if (fit.qiBonusPct > 0) {
+    const add = Math.round(real(HALL_MASTER_CAPS.qiPct, qi, fit.qiBonusPct));
+    parts.push(add >= fit.qiBonusPct ? `+${add}% Qi` : add > 0 ? `+${add}% Qi (cap +${HALL_MASTER_CAPS.qiPct}%)` : `Qi at cap (+${HALL_MASTER_CAPS.qiPct}%)`);
+  }
+  if (fit.powerBonus > 0) parts.push(`+${fit.powerBonus} Power`);
+  if (fit.growSpeedPct > 0) parts.push(`−${fit.growSpeedPct}% grow time`);
+  if (fit.gatherSpeedPct > 0) parts.push(`+${fit.gatherSpeedPct}% gather speed`);
+  return parts.join(" · ");
+}
+
+/** How asking and decreeing differ, for the picker (getCompanionHallFit, overseerBuildFactor, the first appointment's gift). */
+export const HALL_MASTER_MODES: { mode: "asked" | "ordered"; label: string; facts: string }[] = [
+  { mode: "asked", label: "Ask", facts: "bond and trust (once) · +4–6% Qi" },
+  { mode: "ordered", label: "Decree", facts: "awe (once) · +20% output · builds 6% faster" },
+];
 
 /** What a companion says when asking to run a hall (several per hall; rotated so it doesn't repeat). */
 const PETITION_PITCHES: Record<string, string[]> = {

@@ -7,6 +7,9 @@ import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { audiencesWaiting, hallRestored } from "../game/throne";
 import { sectWalkers } from "../game/sectWalkers";
+import { hallDeskStates } from "../game/hallDesks";
+import { buildQueue } from "../game/buildQueue";
+import { BuildQueueLine } from "./sect/BuildQueueLine";
 import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { smallArt } from "../utils/smallArt";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
@@ -21,6 +24,7 @@ import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { RitesPage } from "./skills/InnerArtsPages";
+import { gateNextLine } from "../game/gateNext";
 import { SpiritPetFigure } from "./skills/SpiritPetFigure";
 import { GardenMandateSection } from "./sect/GardenMandatePanel";
 import { mandateStatus } from "../game/gardenMandate";
@@ -30,6 +34,7 @@ import {
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
   REFINE_LINE,
+  hallMasterRealLine,
   canPay,
   computeAllHallMasterBonuses,
   getBuildingUpgradeCost,
@@ -236,7 +241,7 @@ interface SectAndAlchemyViewProps {
   gatherSpeedMult: number;
   subView?: SectSubView;
   /** The Herb Terrace master's seed list (game/gardenMandate.ts). */
-  onSetGardenMandate?: (seeds: CropKey[]) => void;
+  onSetGardenMandate?: (seeds: CropKey[], plan?: "low" | "list" | "one") => void;
   /** Open the hall on this tab or skill once ("temper", "mining"…), from a jump like "training:temper". */
   innerReq?: string | null;
   onInnerReqUsed?: () => void;
@@ -251,13 +256,16 @@ interface SectAndAlchemyViewProps {
   onUpgradeBuilding: (buildingId: string) => void;
   /** Pay stones to finish the running build now. */
   onHurryBuild?: () => void;
+  /** Take a hall off the builders' queue (game/buildQueue.ts). */
+  onUnqueueBuild?: (buildingId: string) => void;
   onSelectSeed: (key: CropKey) => void;
   onTapPlot: (index: number) => void;
   onWaterAll: () => void;
   onHarvestAll: () => void;
   onBuySeed: (key: CropKey) => void;
   onUpgradeSoil: (index: number) => void;
-  onStartStudy: (studyId: string) => void;
+  onStartStudy: (studyId: string, rounds: number) => void;
+  onStopStudy: (jobId: string) => void;
   onStartDrill: (drillId: string, who: string, rounds: number) => void;
   onStopDrill: (jobId: string) => void;
   onBrewPill: (key: PillKey) => void;
@@ -285,8 +293,13 @@ interface SectAndAlchemyViewProps {
   /** The Hall of the Sovereign's sheet (game/throne.ts), shown on the map once Chapter III begins. */
   onOpenThrone?: () => void;
   onOpenPavilion?: () => void;
+  /** The Pavilion Gathering, held in the Inner Pavilion's Sanctuary (the same panel as Companions › Gatherings). */
+  gatheringPanel?: React.ReactNode;
   onOpenExpeditions?: (view: "raids" | "fame") => void;
   onSeekRumor?: () => void;
+  /** The Shadow Hall: hear the threat that waits; open the Word of you. */
+  onOpenThreat?: () => void;
+  onOpenWord?: () => void;
   onOpenCompanionChat?: (companionId: string) => void;
   /** The Chronicle (the main story read back), from the Archive Pavilion's Books. */
   onOpenChronicle?: () => void;
@@ -361,6 +374,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   jobs,
   onFocusJob,
   onHurryBuild,
+  onUnqueueBuild,
   onChangeSectStyle,
   bountyActions,
   onVisitGate,
@@ -375,8 +389,10 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const hiddenHalls = new Set(BUILDINGS.filter((b) => !hallOpen(game, b.id)).map((b) => b.id));
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
   const upgradeReady = upgradeReadyMap(game, buildings, Boolean(buildJob));
-  const busyStations = new Set(jobs.map((j) => j.station));
   const now = Date.now();
+  // Each hall's desks: any at work, any empty that could be (game/hallDesks.ts), and the builders' queue.
+  const desks = hallDeskStates(game);
+  const queued = buildQueue(game);
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
   // The map has room for eight walkers: those holding a post first, then the closest bonds.
@@ -412,21 +428,29 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
     const station = STATION_OF[id];
     if (buildJob?.targetId === id) return { glyph: "工", tone: "gold", label: "Restoring" };
     if (id === "herb_terrace" && readyPlots > 0) return { glyph: "收", tone: "jade", label: `${readyPlots} ready` };
-    if (station && busyStations.has(station)) return { glyph: STATION_GLYPH[station], tone: "gold", label: "Working" };
+    // An empty desk that could be working comes before one at work: it is the one to act on.
+    if (desks[id]?.idle) return { glyph: "閒", tone: "ink", label: "Idle" };
+    if (station && desks[id]?.working) return { glyph: STATION_GLYPH[station], tone: "gold", label: "Working" };
     if (upgradeReady[id]) return lvl === 0 && !usable ? { glyph: "修", tone: "jade", label: "Restore" } : { glyph: "升", tone: "jade", label: "Upgrade" };
+    if (queued.includes(id)) return { glyph: "候", tone: "muted", label: `Queued ${queued.indexOf(id) + 1}` };
     if (!usable) return { glyph: "廢", tone: "muted", label: "Ruins" };
     return null;
   };
 
-  // What the folded hall list would show, in one line ("2 ready · 1 working").
+  // The halls with an idle desk and the queue, as strings: the map redraws only when they change.
+  const idleKey = Object.keys(desks).filter((id) => desks[id].idle && !hiddenHalls.has(id)).join(",");
+
+  // What the folded hall list would show, in one line ("2 ready · 1 working · 1 idle").
   const hallsSummary = (() => {
     // Only the halls the list shows: a hall the tale hasn't opened counted "11 to upgrade" under "All halls (8)".
     const shown = BUILDINGS.filter((b) => !hiddenHalls.has(b.id));
     const states = shown.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
-    const working = states.filter((st) => st.label === "Working" || st.label === "Restoring").length;
+    // A hall is counted once: one with an empty desk that could work is idle, even while its other desk works.
+    const idle = shown.filter((b) => desks[b.id]?.idle).length;
+    const working = shown.filter((b) => !desks[b.id]?.idle && (desks[b.id]?.working || buildJob?.targetId === b.id)).length;
     // Every hall you can pay for, the Herb Terrace included even while its herbs wait (the Stones sheet counts the same).
     const upgrades = shown.filter((b) => upgradeReady[b.id]).length;
-    return [readyPlots > 0 && `${readyPlots} ${readyPlots === 1 ? "herb" : "herbs"} ready`, working > 0 && `${working} working`, upgrades > 0 && `${upgrades} to upgrade`]
+    return [readyPlots > 0 && `${readyPlots} ${readyPlots === 1 ? "herb" : "herbs"} ready`, working > 0 && `${working} working`, idle > 0 && `${idle} idle`, upgrades > 0 && `${upgrades} to upgrade`]
       .filter(Boolean)
       .join(" · ");
   })();
@@ -478,6 +502,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
       )}
 
       {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
+      <BuildQueueLine game={game} onUnqueue={onUnqueueBuild} />
 
       {/* The painted map */}
       <Panel padding="none" animate>
@@ -495,6 +520,8 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             arrivedVisitorsCount={arrivedVisitorsCount}
             upgradeReady={upgradeReady}
             constructingId={buildJob?.targetId ?? null}
+            idle={idleKey}
+            queued={queued.join(",")}
             onOpenBuilding={onOpenBuilding}
             onOpenStyle={() => setStyleOpen(true)}
             hidden={hiddenHalls}
@@ -687,6 +714,7 @@ const BuildingScreen: React.FC<
   onFocusJob,
   onUpgradeBuilding,
   onHurryBuild,
+  onUnqueueBuild,
   onSelectSeed,
   onTapPlot,
   onWaterAll,
@@ -694,6 +722,7 @@ const BuildingScreen: React.FC<
   onBuySeed,
   onUpgradeSoil,
   onStartStudy,
+  onStopStudy,
   onStartDrill,
   onStopDrill,
   onBrewPill,
@@ -711,8 +740,11 @@ const BuildingScreen: React.FC<
   onAdvanceCompanionBondQuest,
   onAssignBuildingMaster,
   onOpenPavilion,
+  gatheringPanel,
   onOpenExpeditions,
   onSeekRumor,
+  onOpenThreat,
+  onOpenWord,
   onOpenCompanionChat,
   onOpenChronicle,
   lifeActions,
@@ -817,6 +849,7 @@ const BuildingScreen: React.FC<
           onUpgrade={onUpgradeBuilding}
           onFocusJob={onFocusJob}
           onHurryBuild={onHurryBuild}
+          onUnqueue={onUnqueueBuild}
         >
           {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>
@@ -893,6 +926,7 @@ const BuildingScreen: React.FC<
               game={game}
               job={jobFor("library")}
               onStartStudy={onStartStudy}
+              onStopStudy={onStopStudy}
               onFocusJob={onFocusJob}
               onOpenUpgrades={openUpgrades}
             />
@@ -974,13 +1008,13 @@ const BuildingScreen: React.FC<
                 </Stagger>
               </>
             ) : (
-              <EmptyState glyph="門" title={companions.some((c) => c.recruited) ? "No one at the gate" : "No visitors yet"} />
+              <EmptyState glyph="門" title={companions.some((c) => c.recruited) ? "No one at the gate" : "No visitors yet"} body={gateNextLine(game) ?? undefined} />
             )}
           </Panel>
         );
       }
       case "jade_pavilion":
-        return <InnerPavilionPanel game={game} onOpenUpgrades={openUpgrades} onOpenPavilion={onOpenPavilion} />;
+        return <InnerPavilionPanel game={game} onOpenUpgrades={openUpgrades} onOpenPavilion={onOpenPavilion} gathering={gatheringPanel} />;
       case "shadow_hall":
         return (
           <ShadowHallPanel
@@ -988,6 +1022,8 @@ const BuildingScreen: React.FC<
             onOpenUpgrades={openUpgrades}
             onOpenExpeditions={onOpenExpeditions}
             onSeekRumor={onSeekRumor}
+            onOpenThreat={onOpenThreat}
+            onOpenWord={onOpenWord}
           />
         );
       default:
@@ -1056,7 +1092,7 @@ const BuildingScreen: React.FC<
                     <TierBadge tier={masterFit.tier} />
                   </span>
                   <span className="block truncate text-[11.5px] text-jade" title={masterLabel}>
-                    {masterFit.effectLabel}
+                    {hallMasterRealLine(game, buildingId, masterComp, game.buildingMasters?.[buildingId]?.mode)}
                   </span>
                 </span>
                 <span className="shrink-0 text-[12.5px] font-semibold cta-link text-vermilion">Change ›</span>
@@ -1120,7 +1156,7 @@ const BuildingScreen: React.FC<
 const GardenKeeperPanel: React.FC<{
   game: GameState;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
-  onSetMandate?: (seeds: CropKey[]) => void;
+  onSetMandate?: (seeds: CropKey[], plan?: "low" | "list" | "one") => void;
 }> = ({ game, onAssignSteward, onSetMandate }) => {
   const keeperId = game.stewards.garden ?? "";
   const onMission = new Set(game.activeMissions.flatMap((m) => m.companionIds));
@@ -1135,9 +1171,10 @@ const GardenKeeperPanel: React.FC<{
   );
   const keeper = game.companions.find((c) => c.id === keeperId) ?? null;
   const canKeep = Boolean(keeper || choices.length > 0);
-  // The mandate is late-game (a Hall Master born for the garden, six hearts, Garden Lv.8): its row of locks waits for
-  // the garden's Hall Master, the first of them (a new player saw four locks before meeting anyone).
-  const showMandate = Boolean(onSetMandate && mandateStatus(game).master);
+  // What is planted shows once someone keeps the garden. The mandate is late-game (a Hall Master born for the garden,
+  // six hearts, Herb Terrace Lv.8): its row of locks waits for the garden's Hall Master, the first of them (a new
+  // player saw four locks before meeting anyone).
+  const showMandate = Boolean(onSetMandate && (keeperId || mandateStatus(game).master));
   if (!canKeep && !showMandate) return null;
   return (
     <Panel>
@@ -1152,7 +1189,7 @@ const GardenKeeperPanel: React.FC<{
             )}
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
-              <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
+              <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends · away too</span>
             </span>
           </div>
           <ChoicePicker

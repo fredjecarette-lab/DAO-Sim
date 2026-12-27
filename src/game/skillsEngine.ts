@@ -27,6 +27,7 @@ import {
   ScrollKey,
 } from "../types/game";
 import type { BuffSource, ConsumableEffect, OverseerQueueEntry, OverseerSlot } from "../types/skills";
+import { renewKeptBuffs } from "./consumables";
 import {
   JobStation,
   JobUnitCost,
@@ -56,6 +57,7 @@ import {
   collectLifeBonuses,
   craftSpeedMult,
   gatherSpeedBreakdown,
+  setLifeClock,
   skillOwnSpeed,
   skillOwnXpBonus,
 } from "../data/skills/bonuses";
@@ -430,12 +432,17 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
     for (let t = now - elapsedMs; t < now; ) {
       const step = Math.min(LIFE_STEP_CHUNK_MS, now - t);
       t += step;
+      // Buffs are read as of this piece (a buff that ran out an hour into the absence gave nothing to any of it,
+      // and one renewed while away would have counted for nothing), and a kept buff is renewed before the piece.
+      setLifeClock(t);
+      if (state.lifeSkills?.keepUp) state = renewKeptBuffs(state, t);
       // Each piece reads the economy once (it changes little in ten minutes; levels show in the next piece).
       heldRates = state.lifeSkills ? { rates: calculateEconomyRates(state), bonuses: collectLifeBonuses(state, t) } : null;
       state = stepLifeSkillsOnce(state, step, t);
     }
   } finally {
     heldRates = outer;
+    setLifeClock(null);
   }
   return state;
 }
@@ -549,25 +556,24 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
   }
   state = rollPet(state, "meditation", secs);
 
-  // 4) Dao Rites blessings use Devotion over time.
-  if (state.lifeSkills.activeBlessings.length > 0) {
-    const perMin = state.lifeSkills.activeBlessings.reduce(
-      (s, id) => s + (BLESSINGS.find((x) => x.id === id)?.costPerMin ?? 0),
-      0
-    );
-    const cost = (perMin * elapsedMs) / 60000;
+  // 4) Dao Rites blessings use Devotion over time. Out of Devotion they go dormant: the chosen ones are kept and
+  //    burn again as soon as an offering brings Devotion back (they used to be removed, to be invoked again one by one).
+  if (state.lifeSkills.activeBlessings.length > 0 && state.lifeSkills.devotion > 0) {
+    const cost = (blessingDrain(state) * elapsedMs) / 60000;
     const devotion = state.lifeSkills.devotion - cost;
     state =
       devotion <= 0
         ? {
             ...state,
-            lifeSkills: { ...state.lifeSkills, devotion: 0, activeBlessings: [] },
-            log: log(state.log, state.day, "Your Devotion ran dry and the shrine's blessings faded."),
+            lifeSkills: { ...state.lifeSkills, devotion: 0 },
+            log: log(state.log, state.day, "Your Devotion ran dry and the shrine’s blessings lie dormant."),
           }
         : { ...state, lifeSkills: { ...state.lifeSkills, devotion } };
   }
 
-  // 5) Expired buffs.
+  // 5) Expired buffs. A kind told to keep its buff up uses the next one first, while the bag holds one
+  //    (game/consumables.ts); what has lapsed for good is dropped.
+  if (state.lifeSkills.keepUp) state = renewKeptBuffs(state, now);
   if (state.lifeSkills.buffs.some((x) => x.endsAt <= now)) {
     state = { ...state, lifeSkills: { ...state.lifeSkills, buffs: state.lifeSkills.buffs.filter((x) => x.endsAt > now) } };
   }
@@ -589,14 +595,56 @@ export function overseerQueue(state: GameState, skill: GatheringSkillId): Overse
   return slot.queue?.length ? slot.queue : [{ nodeId: slot.nodeId }];
 }
 
-/** The spot the overseer works now, or null while they rest (every spot stocked to its cap, or no overseer). */
-export function overseerTarget(state: GameState, skill: GatheringSkillId): GatheringNodeDef | null {
-  for (const e of overseerQueue(state, skill)) {
+/**
+ * What the overseer works now. First the queue: its first spot below its cap. A queue all stocked no longer idles
+ * them (owner's save, Dec 2026: four overseers “at rest”, every queued material over its 5,000): they move on to
+ * whatever of their craft the storeroom holds least of (`spare`), and fill it to the queue's highest cap, so a cap
+ * still ends the hoarding (a queued spot keeps its own), a stretch at a time at each spot. Null while they rest: every spot they can work is at its
+ * mark (or there is no overseer).
+ */
+export function overseerWork(
+  state: GameState,
+  skill: GatheringSkillId,
+  /** The spot worked a moment ago (the slot's, unless a step in progress knows better). */
+  at: string | undefined = state.lifeSkills?.overseers?.[skill]?.nodeId
+): { node: GatheringNodeDef; cap?: number; spare: boolean } | null {
+  const queue = overseerQueue(state, skill);
+  if (queue.length === 0) return null;
+  let mark = 0;
+  const queued = new Set<string>();
+  for (const e of queue) {
     const node = GATHERING_NODES.find((n) => n.id === e.nodeId && n.skill === skill);
     if (!node) continue;
-    if (e.cap == null || overseerStock(state, node) < e.cap) return node;
+    if (e.cap == null || overseerStock(state, node) < e.cap) return { node, cap: e.cap, spare: false };
+    mark = Math.max(mark, e.cap);
+    queued.add(node.id);
   }
-  return null;
+  let best: GatheringNodeDef | null = null;
+  let bestStock = Infinity;
+  for (const node of GATHERING_NODES) {
+    // A queued spot keeps its own cap: it is stocked, so it is left alone.
+    if (node.skill !== skill || queued.has(node.id) || !canUseNode(state, node)) continue;
+    const stock = overseerStock(state, node);
+    // Ties go to the later, rarer spot.
+    if (stock < mark && stock <= bestStock) {
+      best = node;
+      bestStock = stock;
+    }
+  }
+  if (!best) return null;
+  // They stay at a spare spot for a good stretch (a twentieth of the mark) before moving to a lower one: hopping
+  // after every find changed the spot on the page every few seconds.
+  const here = at && at !== best.id ? GATHERING_NODES.find((n) => n.id === at && n.skill === skill && !queued.has(n.id)) : undefined;
+  if (here && canUseNode(state, here)) {
+    const stock = overseerStock(state, here);
+    if (stock < mark && stock < bestStock + Math.max(10, Math.ceil(mark / 20))) return { node: here, cap: mark, spare: true };
+  }
+  return { node: best, cap: mark, spare: true };
+}
+
+/** The spot the overseer works now, or null while they rest (see overseerWork). */
+export function overseerTarget(state: GameState, skill: GatheringSkillId): GatheringNodeDef | null {
+  return overseerWork(state, skill)?.node ?? null;
 }
 
 /** Most passes over a queue in one step: each pass works one stretch at one spot (see stepOverseerQueue). */
@@ -606,7 +654,8 @@ const OVERSEER_QUEUE_PASSES = 96;
  * An overseer with a queue, over `elapsedMs`. Time is worked in stretches: each pass picks the spot again
  * (overseerTarget) and, below a cap, works only about half of what is missing (at the spot's average yield, so even
  * a step where every find doubles lands on the cap), so a long absence closes in on a cap and stops there instead of
- * running far past it. Stocked everywhere: they rest, and the rest of the time is not banked.
+ * running far past it. The queue stocked, they work the lowest stock of their craft the same way (overseerWork).
+ * Stocked everywhere: they rest, and the rest of the time is not banked.
  */
 function stepOverseerQueue(
   state: GameState,
@@ -621,16 +670,16 @@ function stepOverseerQueue(
   let progress = slot.progressMs;
   let left = elapsedMs;
   for (let pass = 0; pass < OVERSEER_QUEUE_PASSES && left > 0; pass += 1) {
-    const node = overseerTarget(state, skill);
-    if (!node) {
+    const work = overseerWork(state, skill, nodeId);
+    if (!work) {
       left = 0;
       break;
     }
+    const { node, cap } = work;
     if (node.id !== nodeId) {
       nodeId = node.id;
       progress = 0;
     }
-    const cap = overseerQueue(state, skill).find((e) => e.nodeId === node.id)?.cap;
     const actionMs = gatherActionMs(state, node, b) / speed;
     const total = progress + left;
     const can = Math.min(GATHER_STEP_CAP, Math.floor(total / actionMs));
@@ -771,6 +820,27 @@ export function blessingSlots(state: GameState): number {
   return 1 + T.blessingSlotLevels.filter((l) => lvl >= l).length;
 }
 
+/** Devotion the shrine holds: more with each Dao Rites level. */
+export function devotionCap(state: GameState): number {
+  return T.devotionCap + T.devotionCapPerLevel * (skillLevel(state, "rites") - 1);
+}
+
+/** Devotion the chosen blessings use each minute while they burn. */
+export function blessingDrain(state: Pick<GameState, "lifeSkills">): number {
+  return state.lifeSkills.activeBlessings.reduce((s, id) => s + (BLESSINGS.find((x) => x.id === id)?.costPerMin ?? 0), 0);
+}
+
+/** The chosen blessings are kept without Devotion, but give nothing until an offering relights them. */
+export function blessingsDormant(state: Pick<GameState, "lifeSkills">): boolean {
+  return state.lifeSkills.activeBlessings.length > 0 && !(state.lifeSkills.devotion > 0);
+}
+
+/** Hours the Devotion on hand lasts at the chosen blessings' burn (null with none chosen). */
+export function devotionLastsHours(state: Pick<GameState, "lifeSkills">): number | null {
+  const drain = blessingDrain(state);
+  return drain > 0 ? Math.max(0, state.lifeSkills.devotion) / drain / 60 : null;
+}
+
 export function toggleBlessing(state: GameState, id: string): GameState | null {
   const def = BLESSINGS.find((x) => x.id === id);
   if (!def) return null;
@@ -779,7 +849,7 @@ export function toggleBlessing(state: GameState, id: string): GameState | null {
     return { ...state, lifeSkills: { ...state.lifeSkills, activeBlessings: active.filter((x) => x !== id) } };
   }
   if (skillLevel(state, "rites") < def.reqLevel || state.realmIndex < def.reqRealm) return null;
-  if (state.lifeSkills.devotion < 1) return null;
+  // Chosen without Devotion too: it waits dormant and lights with the next offering.
   if (active.length >= blessingSlots(state)) return null;
   return {
     ...state,
@@ -843,7 +913,7 @@ export function offerItems(state: GameState, kind: OfferKind, key: string, qty: 
     ...next,
     lifeSkills: {
       ...next.lifeSkills,
-      devotion: Math.min(T.devotionCap, next.lifeSkills.devotion + value),
+      devotion: Math.min(devotionCap(next), next.lifeSkills.devotion + value),
     },
   };
   next = countAction(next, "rites", n);
@@ -1225,7 +1295,7 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
   }
   if (skill === "rites") {
     const n = state.lifeSkills.activeBlessings.length;
-    return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
+    return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} ${blessingsDormant(state) ? "dormant" : "active"}` : null;
   }
   if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === "might" || skill === "vitality" || skill === state.martial?.style)) {
     return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
@@ -1238,9 +1308,9 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
   const job = station ? (state.jobs ?? []).find((j) => j.station === station && j.startedAt <= now) : null;
   if (job) return job.label;
   if (over) {
-    // A queue all stocked: they rest ("Lin Yue at rest" on the Spirit Vein).
+    // Everything they can work is stocked: they rest, and the line says why ("Lin Yue at rest · all stocked").
     const at = overseerTarget(state, skill as GatheringSkillId);
-    return at ? `Overseer at ${at.name}` : "Overseer at rest";
+    return at ? `Overseer at ${at.name}` : "Overseer at rest · all stocked";
   }
   return null;
 }

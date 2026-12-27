@@ -3,6 +3,8 @@
 import type { GameState, GatheringSkillId, IdleSkillId, PillKey } from "../../types/game";
 import type { ActiveBuff, OverseerSlot, SkillsState } from "../../types/skills";
 import { GATHERING_NODES } from "./nodes";
+import { DISHES } from "./recipes";
+import { dishHeal } from "../../game/combatMath";
 import { SKILL_ORDER } from "./skillDefs";
 import { levelForXp, migrateLegacyXp, xpForLevel } from "./xp";
 
@@ -48,6 +50,19 @@ export function bestUnlockedNodeId(skill: GatheringSkillId, level: number, realm
 }
 
 /** Validates the saved skills state (and fills in anything missing). */
+/** The chosen hunting food. Once, for saves from before the picker showed what a dish heals: a choice healing less
+ *  than half of the best dish in the bag goes back to "best first" (Dec 2026: a breakthrough tea healing 3% of
+ *  health was eaten first while a dish healing 13% waited). After that the choice is the player's. */
+function reviewedProvision(r: Record<string, unknown>): string | null {
+  const chosen = typeof r.provisionDishId === "string" ? r.provisionDishId : null;
+  if (!chosen || r.provisionReviewed === true) return chosen;
+  const owned = isObj(r.dishes) ? (r.dishes as Record<string, unknown>) : {};
+  const heals = DISHES.filter((d) => d.heal > 0 && Number(owned[d.id]) > 0).map((d) => ({ id: d.id, heal: dishHeal(d) }));
+  const mine = heals.find((h) => h.id === chosen);
+  const best = Math.max(0, ...heals.map((h) => h.heal));
+  return mine && mine.heal * 2 < best ? null : chosen;
+}
+
 export function normalizeSkillsState(raw: unknown): SkillsState {
   const base = createInitialSkillsState();
   if (!isObj(raw)) return base;
@@ -79,10 +94,14 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
     toolsBought: strArray(r.toolsBought),
     equippedTools: isObj(r.equippedTools) ? (r.equippedTools as SkillsState["equippedTools"]) : {},
     dishes: numRecord(r.dishes),
-    provisionDishId: typeof r.provisionDishId === "string" ? r.provisionDishId : null,
+    provisionDishId: reviewedProvision(r),
+    provisionReviewed: true,
     buffs: Array.isArray(r.buffs)
       ? (r.buffs as ActiveBuff[]).filter((b) => b && typeof b.endsAt === "number" && isObj(b.effects))
       : [],
+    ...(isObj(r.keepUp)
+      ? { keepUp: Object.fromEntries(Object.entries(r.keepUp).filter(([k, v]) => ["dish", "pill", "scroll"].includes(k) && typeof v === "string")) as SkillsState["keepUp"] }
+      : {}),
     pets: strArray(r.pets),
     meditationSpot: typeof r.meditationSpot === "string" ? r.meditationSpot : base.meditationSpot,
     devotion: typeof r.devotion === "number" && Number.isFinite(r.devotion) ? Math.max(0, r.devotion) : 0,

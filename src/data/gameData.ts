@@ -63,6 +63,8 @@ import {
   getCompendiumMilestones,
   compendiumCount,
   getIdleSkillLevel,
+  FORGE_RECIPES,
+  SCROLL_RECIPES,
 } from "./craftingData";
 
 export {
@@ -460,7 +462,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     name: "Taiyi Dual-Harmony Method",
     path: "neutral",
     element: "Wood",
-    desc: "Cultivates through your bonds: each point of total companion Affection adds +0.4% idle Qi (in place of the Inner Pavilion aura).",
+    desc: "Cultivates through your bonds: each point of total companion Affection adds +0.4% idle Qi (on top of the Inner Pavilion aura).",
     unlockRealm: 4,
     unlockTowerLevel: 3,
     qiPerSecMult: 2.0,
@@ -612,6 +614,11 @@ export const TECHNIQUES: TechniqueDef[] = [
   ...PHASE8_TECHNIQUES,
 ];
 
+/** The highest tier of the Ladder of Arms a Forge of this level can make (the Forging skill gates each blueprint too).
+ *  The hall's line said "Tier 5 Recipes" from Lv.4 on, whatever it had opened since. */
+export const forgeTopTier = (forgeLevel: number): number =>
+  FORGE_RECIPES.reduce((top, r) => (r.line !== undefined && !r.dropOnly && r.minForgeLevel <= forgeLevel ? Math.max(top, r.tier) : top), 1);
+
 export const BUILDINGS: BuildingDef[] = [
   {
     id: "spirit_vein",
@@ -683,9 +690,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "shadow_hall",
     name: "Shadow Intelligence Hall",
     category: "Social",
-    desc: "A hidden vault of cipher ledgers and spy owls. Restoring it widens your informant web: richer raid spoils and more Influence from takeovers.",
+    desc: "A hidden vault of cipher ledgers and spy owls. Restoring it widens your informant web: quieter regions, earlier warning, more rumours, richer campaign spoils.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "In Ruins" : `+${lvl * 15}% Raid Spoils · +${lvl * 2} Influence/Takeover`,
+      lvl === 0 ? "In Ruins" : `${1 + Math.floor(lvl / 2)} informants · threats wait +${lvl * 2}h · +${lvl * 15}% campaign spoils`,
     baseCostStones: 65,
     costMult: 1.8,
     maxLevel: 12,
@@ -709,7 +716,7 @@ export const BUILDINGS: BuildingDef[] = [
     effectSummary: (lvl) =>
       lvl === 0
         ? "Dormant Anvil (Tier I)"
-        : `Tier ${Math.min(5, lvl + 1)} Recipes · +${lvl * 4}% Rare Quality`,
+        : `Arms to tier ${forgeTopTier(lvl)} · +${lvl * 4}% rarer gear`,
     baseCostStones: 40,
     costMult: 1.75,
     maxLevel: 10,
@@ -722,7 +729,7 @@ export const BUILDINGS: BuildingDef[] = [
     effectSummary: (lvl) =>
       lvl === 0
         ? "Weathered Desk (Tier I)"
-        : `Tier ${Math.min(5, lvl + 1)} Talismans · ${lvl * 5}% Material Refund`,
+        : `${SCROLL_RECIPES.filter((r) => r.minWorkshopLevel <= lvl).length}/${SCROLL_RECIPES.length} talismans · ${lvl * 5}% chance to keep materials`,
     baseCostStones: 42,
     costMult: 1.75,
     maxLevel: 10,

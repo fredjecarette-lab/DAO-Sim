@@ -286,8 +286,8 @@ export const DISCOVERIES: Discovery[] = [
     tone: "jade",
     title: "A mandate for the garden",
     quote: "“Give me the seeds and leave the terraces to me.”",
-    body: "Your Herb Terrace master can now harvest and replant from seeds you choose, even while you are away.",
-    when: (g) => !(g.gardenMandate?.seeds?.length) && mandateStatus(g).ok,
+    body: "Your Herb Terrace master now keeps the garden and buys the seeds it runs out of, even while you are away.",
+    when: (g) => mandateStatus(g).ok,
     cta: { label: "To the Herb Terrace", tab: "sect", sub: "farm" },
   },
   {

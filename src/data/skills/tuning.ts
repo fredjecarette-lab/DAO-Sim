@@ -96,8 +96,11 @@ export const SKILL_TUNING = {
   petChancePerSecond: 1 / 250000,
 
   // --- Dao Rites ------------------------------------------------------------
-  /** Max devotion points that can be stored. */
+  /** Devotion the shrine holds at Dao Rites Lv.1… */
   devotionCap: 5000,
+  /** …and this much more per Rites level (29,500 at Lv.99: the four dearest blessings burn 750 an hour, so a full
+   *  shrine lasts about 39 h; owner's save, Dec 2026: Rites Lv.99, Devotion 0, nothing lit, a full shrine lasted 6.7 h). */
+  devotionCapPerLevel: 250,
   /** Blessing slots: 1, +1 at each level listed. */
   blessingSlotLevels: [30, 60, 90],
 

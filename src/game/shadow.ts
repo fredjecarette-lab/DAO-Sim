@@ -15,6 +15,7 @@ import { featureOpen } from "./storyUnlocks";
 import { appendLog } from "./engine";
 import { mateMap, getWork } from "./workTogether";
 import { seasonNow } from "./seasons";
+import { hallAnswers, warnHours } from "./shadowNet";
 
 export type ShadowOutcome = "won" | "fled" | "lost" | "left";
 
@@ -134,6 +135,9 @@ function pickWard(state: GameState, kind: ShadowKind, zi: number, roll: number):
   return (ws.find((x) => (r -= x.w) <= 0) ?? ws[ws.length - 1]).id;
 }
 
+/** How long a threat waits for you: ten hours, and the Shadow Hall's warning on top (game/shadowNet.ts). */
+export const threatWaitHours = (state: Pick<GameState, "buildings">): number => SHADOW_TUNING.waitHours + warnHours(state);
+
 /** A new threat, if one comes now. */
 export function nextThreat(state: GameState, now = Date.now()): ShadowThreat | null {
   const sh = getShadow(state);
@@ -158,7 +162,7 @@ export function nextThreat(state: GameState, now = Date.now()): ShadowThreat | n
   if (ward && ward === lastWard) ward = pickWard(state, kind, zi, rand(seed + "w2")) ?? ward;
   const foe = kind.foes[Math.floor(rand(seed + "f") * kind.foes.length)];
   const foeLevel = Math.max(1, Math.min(99, monsterLevel(zi, 9) + Math.floor(rand(seed + "l") * 8) - 3));
-  return { kind: kind.id, zi, ward, foe, foeLevel, at: now, until: now + SHADOW_TUNING.waitHours * 3_600_000 };
+  return { kind: kind.id, zi, ward, foe, foeLevel, at: now, until: now + threatWaitHours(state) * 3_600_000 };
 }
 
 export function arriveThreat(state: GameState, t: ShadowThreat): GameState {
@@ -216,11 +220,12 @@ export function leaveThreat(state: GameState): GameState {
   return bond(next, t.ward, -SHADOW_TUNING.leftBond, 0);
 }
 
-/** Unanswered too long: it happened without you (quietly, no card). */
+/** Unanswered too long: it happened without you (quietly, no card). A foe that would have fled at your name is
+ *  sent off in it by the Shadow Hall's informants (Lv.3), as if you had gone. */
 export function expireThreat(state: GameState, now = Date.now()): GameState {
   const t = getShadow(state).threat;
   if (!t || now < t.until) return state;
-  const next = leaveThreat(state);
+  const next = hallAnswers(state) && shadowOdds(state, t.foeLevel).flees ? answerThreat(state) : leaveThreat(state);
   return { ...next, shadow: { ...next.shadow, showing: undefined } };
 }
 

@@ -905,8 +905,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <li><b className="text-ink">Hunt</b> in your party: XP per kill</li>
         <li><b className="text-ink">Train</b> (Together): 1 level a day{trainedToday ? " · done today" : ""}</li>
         <li><b className="text-ink">Expeditions</b>: 1 level on return</li>
-        <li><b className="text-ink">Martial Arena</b>: 1 to 3 levels for pills and materials</li>
-        <li><b className="text-ink">Companion Manual</b> (Talisman Workshop): 1 level each{manuals ? ` · ${manuals} owned` : ""}</li>
+        <li><b className="text-ink">Training Grounds</b>: battle experience by the round</li>
+        <li><b className="text-ink">Dao-Heart Manual</b> (Talisman Workshop): +8,000 XP each{manuals ? ` · ${manuals} owned` : ""}</li>
       </ul>}
       {sleek ? (
         <div className="mt-2 flex flex-wrap gap-1.5">

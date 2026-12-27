@@ -58,6 +58,10 @@ import { Portrait } from "./companions/shared";
 import { ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon, byLevel } from "./sect/SectParts";
 
 import { Tag } from "./world/parts";
+import { useCraftBatch } from "./skills/craftBatch";
+import { ActiveBuffTag, BuffUi, KeepUpButton, keepUpShown } from "./skills/buffUi";
+import { useLine } from "../data/consumableText";
+import { usedInNumber } from "../game/consumables";
 import { useSleek } from "../utils/uiStyle";
 
 /** The talismans in the order their levels open. */
@@ -914,7 +918,7 @@ interface ScrollsPanelProps {
   onFulfillCommission?: (companionId: string) => void;
   onDeliverAll?: (companionIds: string[]) => void;
   onScribeScroll: (key: ScrollKey) => void;
-  onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
+  onUseUtilityScroll: (key: ScrollKey, companionId?: string, count?: number) => void;
   /** The desk's state ("Desk · idle · 0/3"), in the list's header. */
   status?: React.ReactNode;
   /** The batch picker, under the header. */
@@ -949,6 +953,14 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const scribingProg = getIdleSkillProgress(skillXp.scribing ?? 0);
   const sleek = useSleek();
   const recruited = companions.filter((c) => c.recruited);
+  // Use follows the desk's amount (×1 / ×10 / All), like Scribe; a timed talisman is used one at a time (or kept up).
+  const batch = useCraftBatch();
+  const buffUi = React.useContext(BuffUi);
+  const useCount = (key: ScrollKey, owned: number) => (usedInNumber("scroll", key) ? Math.max(1, Math.min(owned, batch.all ? owned : batch.count)) : 1);
+  const useLabel = (key: ScrollKey, owned: number) => {
+    const n = useCount(key, owned);
+    return n <= 1 ? "Use" : batch.all ? "Use all" : `Use ×${formatNum(n)}`;
+  };
 
   const { now, later } = splitSoon(
     SCROLLS_BY_LEVEL,
@@ -975,15 +987,17 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
           desc={recipe.desc}
           tags={
             <>
-              <Tag tone="violet">{SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}</Tag>
+              <ActiveBuffTag source="scroll" itemId={recipe.key} />
               {count > 0 && <Tag>Owned ×{formatNum(count)}</Tag>}
+              {/* What it does, not its kind (“Utility talisman” said nothing; the effect waited behind a tap). */}
+              <Tag tone="violet">{(recipe.kind === "utility" && useLine(recipe.key, recipe.effect)) || (SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind)}</Tag>
               {failP > 0 && <Tag tone="vermilion">{Math.max(1, Math.round(failP * 100))}% smudge</Tag>}
             </>
           }
           lock={reason ?? undefined}
           needs={recipeNeeds({ stones: recipe.costStones, stonesHave: stones, materials: recipe.materials, resources })}
           below={
-            <>
+            !(recipe.kind === "companion" && recruited.length > 0 && count > 0) && !keepUpShown(buffUi?.game, "scroll", recipe.key) ? undefined : <>
               {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
                 <ChoicePicker
                   className="mt-2"
@@ -998,6 +1012,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   }))}
                 />
               )}
+              <KeepUpButton source="scroll" itemId={recipe.key} />
             </>
           }
           extra={
@@ -1008,9 +1023,9 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   size="sm"
                   className="shrink-0 !text-jade"
                   disabled={recipe.kind === "companion" && recruited.length === 0}
-                  onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined)}
+                  onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined, useCount(recipe.key, count))}
                 >
-                  Use
+                  {useLabel(recipe.key, count)}
                 </Button>
               )}
             </>
@@ -1064,11 +1079,12 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
               variant="jade"
               size="sm"
               disabled={recipe.kind === "companion" && recruited.length === 0}
-              onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined)}
+              onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined, useCount(recipe.key, count))}
             >
-              Use
+              {useLabel(recipe.key, count)}
             </Button>
           )}
+          <KeepUpButton source="scroll" itemId={recipe.key} solid />
           {reason ? (
             <LockNote>{reason}</LockNote>
           ) : (

@@ -94,12 +94,14 @@ export const STATION_LABELS: Record<JobStation, string> = {
   tempering: "Tempering Chamber",
 };
 
-export const STATION_MINIGAME: Record<JobStation, "craft" | "build" | "spar"> = {
+export const STATION_MINIGAME: Record<JobStation, "craft" | "build" | "spar" | "comprehend"> = {
   alchemy: "craft",
   forge: "craft",
   scribe: "craft",
   build: "build",
-  library: "craft",
+  // A study is pondered, not brewed (halls audit, Dec 2026: Focus on a study opened the cauldron with Cracked Bone
+  // and Swamp Mud).
+  library: "comprehend",
   training: "spar",
   cooking: "craft",
   tempering: "spar",
@@ -295,6 +297,15 @@ export function jobUnitsDue(job: TimedJob, now = Date.now()): number {
   const count = job.count ?? 1;
   if (now >= job.endsAt) return count;
   return Math.min(count, Math.floor(count * jobProgress(job, now) + 1e-9));
+}
+
+/** Focus is offered only while it saves real time: under this much left, the minigame costs more than it gives
+ *  (halls audit, Dec 2026: about 34 s saved on a study). */
+export const FOCUS_MIN_LEFT_MS = 5 * 60_000;
+
+/** Is Focus worth offering on this job now? */
+export function focusWorthwhile(job: TimedJob, now = Date.now()): boolean {
+  return !job.focused && job.endsAt - now >= FOCUS_MIN_LEFT_MS;
 }
 
 /** Applies the active-mode speed bonus to the remaining time of a running job. */

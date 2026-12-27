@@ -40,6 +40,10 @@ import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import type { GearCareActions } from "../../hooks/useSectActions";
 import { canSmelt, duplicateGear, forgeLevelOf, fuseGroups, fuseMatches, spareGear, totalYield } from "../../game/gearSmelt";
 import { focusRefine } from "../forge/refineFocus";
+import { usedInNumber } from "../../game/consumables";
+import { buffLine } from "../../data/consumableText";
+import { BuffUi, KeepUpButton, keepUpShown } from "../skills/buffUi";
+import type { BuffSource } from "../../types/skills";
 
 type BagFilter = "all" | "gear" | "tools" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
 
@@ -105,8 +109,8 @@ interface BagTabProps {
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Keep a piece (game/gearSmelt.ts); the rest of a piece's care is at the Forge's Refinery (forge/RefinePanel.tsx). */
   gearCare: GearCareActions;
-  onConsumePill: (key: PillKey) => void;
-  onUseScroll: (key: ScrollKey, companionId?: string) => void;
+  onConsumePill: (key: PillKey, count?: number) => void;
+  onUseScroll: (key: ScrollKey, companionId?: string, count?: number) => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
   /** Phase 7: dishes and tools. */
   lifeActions?: LifeSkillActions;
@@ -437,6 +441,13 @@ export const BagTab: React.FC<BagTabProps> = ({
     </div>
   );
 
+  // The Keep up switch of a timed dish, pill or talisman (skills/buffUi.tsx), across the sheet's two columns.
+  const keepUp = (source: BuffSource, id: string) =>
+    lifeActions && keepUpShown(game, source, id) ? (
+      <BuffUi.Provider value={{ game, setKeepUp: lifeActions.setKeepUp }}>
+        <KeepUpButton source={source} itemId={id} solid className="col-span-2" />
+      </BuffUi.Provider>
+    ) : null;
   const renderDetail = (it: BagItem) => {
     switch (it.kind) {
       case "gear": {
@@ -558,9 +569,18 @@ export const BagTab: React.FC<BagTabProps> = ({
             <p className="text-[13px] leading-relaxed text-ink-2">{it.desc}</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {SELF_USE_PILLS.includes(it.key) ? (
-                <Button variant="jade" size="sm" onClick={() => onConsumePill(it.key)}>
-                  Use · {formatNum(it.count)} left
-                </Button>
+                <>
+                  <Button variant="jade" size="sm" onClick={() => onConsumePill(it.key)}>
+                    Use · {formatNum(it.count)} left
+                  </Button>
+                  {/* Several at once (it stops when nothing more would come of it), or a timed pill kept up. */}
+                  {usedInNumber("pill", it.key) && it.count > 1 && (
+                    <Button variant="quiet" size="sm" onClick={() => onConsumePill(it.key, it.count)}>
+                      Use all
+                    </Button>
+                  )}
+                  {keepUp("pill", it.key)}
+                </>
               ) : (
                 <Button variant="quiet" size="sm" onClick={() => go("companions", "active")}>
                   Gift ›
@@ -619,7 +639,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <p className="text-[13px] leading-relaxed text-ink-2">{d.desc}</p>
             <p className="mt-1 text-[12px] font-semibold text-jade">
               Heals {dishHeal(d)} in battle
-              {d.effect?.buff ? ` · ${d.effect.buff.minutes}-min buff` : ""}
+              {d.effect?.buff ? ` · ${buffLine(d.effect)}` : ""}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {d.effect && (
@@ -627,6 +647,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   Eat · {formatNum(it.count)} left
                 </Button>
               )}
+              {keepUp("dish", d.id)}
               <Toggle
                 on={isProvision}
                 onChange={(on) => lifeActions?.setProvision(on ? d.id : null)}
@@ -687,9 +708,17 @@ export const BagTab: React.FC<BagTabProps> = ({
                 </Button>
               </div>
             ) : (
-              <Button variant="jade" size="sm" block className="mt-3" onClick={() => onUseScroll(k)}>
-                Use · {formatNum(it.count)} left
-              </Button>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Button variant="jade" size="sm" className={cx(!(usedInNumber("scroll", k) && it.count > 1) && !keepUpShown(game, "scroll", k) && "col-span-2")} onClick={() => onUseScroll(k)}>
+                  Use · {formatNum(it.count)} left
+                </Button>
+                {usedInNumber("scroll", k) && it.count > 1 && (
+                  <Button variant="quiet" size="sm" onClick={() => onUseScroll(k, undefined, it.count)}>
+                    Use all
+                  </Button>
+                )}
+                {keepUp("scroll", k)}
+              </div>
             )}
             {sources(it)}
           </>

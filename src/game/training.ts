@@ -18,6 +18,9 @@ export const TRAINING_RULES = {
   maxLevel: 99,
   /** `subjectId` of an order for everyone: each round goes to whoever is lowest. */
   wholeSect: "sect",
+  /** Battle experience a Dao-Heart Cultivation Manual gives its reader (it gave a flat level: free at Lv.5, worth
+   *  170,000 experience at Lv.60). A level or more through Lv.18, most of one at Lv.20, a third at Lv.30. */
+  manualXp: 8000,
 } as const;
 
 export const drillDef = (id: string): TrainingDrillDef | undefined => TRAINING_DRILLS.find((d) => d.id === id);
@@ -41,6 +44,14 @@ export function nextTrainee(state: Pick<GameState, "companions">): Companion | n
 
 /** Their experience, never below what their level stands for (a level once given flat came without any). */
 export const xpOf = (c: Pick<Companion, "level" | "combatXp">): number => Math.max(c.combatXp ?? 0, XP_TABLE[Math.min(TRAINING_RULES.maxLevel, Math.max(1, c.level))] ?? 0);
+
+/** A companion with `gain` more battle experience, and the level it brings them to. */
+export function withBattleXp<C extends Pick<Companion, "level" | "combatXp">>(c: C, gain: number): C {
+  const combatXp = xpOf(c) + Math.max(0, gain);
+  let level = c.level;
+  while (level < TRAINING_RULES.maxLevel && combatXp >= XP_TABLE[level + 1]) level += 1;
+  return { ...c, combatXp, level };
+}
 
 /** Progress through their level, 0…1, and the experience still to go. */
 export function levelProgress(c: Pick<Companion, "level" | "combatXp">): { ratio: number; left: number } {

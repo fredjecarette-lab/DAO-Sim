@@ -17,13 +17,18 @@ import { emitFuseCelebration } from "../components/skills/craftLoot";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
-import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
+import { canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, hurryBuildCost, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, hurryBuildCost, scribeDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { startStudy, stopStudy } from "../game/study";
+import { consumePills, useTalismans } from "../game/consumables";
+import { TRAINING_RULES, withBattleXp } from "../game/training";
+import { formatNum } from "../utils/formatNum";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
 import { tallyGains } from "../game/itemTally";
+import { queueBuild, startBuild, unqueueBuild } from "../game/buildQueue";
 import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
@@ -46,45 +51,20 @@ export function useSectActions(
   setGame: Dispatch<SetStateAction<GameState>>
 ) {
   void game;
+  /** Raise a hall's next level; when the work cannot start at once (builders busy, materials short) the hall joins
+   *  their queue (game/buildQueue.ts). */
   const handleUpgradeBuilding = (buildingId: string) => {
-    const def = BUILDINGS.find((b) => b.id === buildingId);
-    if (!def) return;
     setGame((prev) => {
-      if (getJob(prev, "build")) return prev;
-      const lvl = prev.buildings[buildingId] ?? 0;
-      if (lvl >= def.maxLevel) return prev;
-      const assignedMaster = prev.buildingMasters?.[buildingId];
-      const cost = getBuildingUpgradeCost(buildingId, lvl, prev);
-      if (!canPay(prev, cost)) return prev;
-      sound.meditate();
-      const nextLvl = lvl + 1;
-      const masterComp = assignedMaster?.companionId
-        ? prev.companions.find((c) => c.id === assignedMaster.companionId)
-        : null;
-      const fit = masterComp
-        ? getCompanionHallFit(masterComp, buildingId, assignedMaster?.mode, nextLvl)
-        : null;
-      // A Hall Master speeds the work by their fit; without one (once companions have joined) it is slower.
-      const speedFactor = hallBuildFactor(prev, buildingId, fit?.tier);
-      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl) * speedFactor));
-      const job = createJob(
-        "build",
-        buildingId,
-        `${lvl === 0 ? "Restore" : "Reconstruct"} ${def.name} Lv.${nextLvl}`,
-        durationMs
-      );
-      return {
-        ...payCost(prev, cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `${masterComp ? `${masterComp.name}` : "Workers"} began ${
-            lvl === 0 ? "restoring the ruins of" : "reconstructing"
-          } ${def.name} to Lv.${nextLvl}.`
-        ),
-      };
+      const started = startBuild(prev, buildingId);
+      const next = started !== prev ? started : queueBuild(prev, buildingId);
+      if (next !== prev) sound.meditate();
+      return next;
     });
+  };
+
+  /** Take a hall off the builders' queue. */
+  const handleUnqueueBuild = (buildingId: string) => {
+    setGame((prev) => unqueueBuild(prev, buildingId));
   };
 
   /** Pay the builders to finish the running build now (data/timedActions.ts hurryBuildCost). */
@@ -240,22 +220,15 @@ export function useSectActions(
     });
   };
 
-  const handleStartStudy = (studyId: string) => {
-    const def = LIBRARY_STUDIES.find((d) => d.id === studyId);
-    if (!def) return;
+  // A study is an order of rounds at the Archive's desk (game/study.ts).
+  const handleStartStudy = (studyId: string, rounds = 1) => {
     setGame((prev) => {
-      if (getJob(prev, "library")) return prev;
-      const lvl = prev.buildings.scripture_tower ?? 0;
-      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
-      sound.meditate();
-      const job = createJob("library", def.id, def.name, stationDurationMs(def.durationSec, lvl));
-      return {
-        ...payCost(prev, def.cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `Began studying ${def.name} in the Library.`),
-      };
+      const next = startStudy(prev, studyId, rounds);
+      if (next !== prev) sound.meditate();
+      return next;
     });
   };
+  const handleStopStudy = (jobId: string) => setGame((prev) => stopStudy(prev, jobId));
 
   const handleBrewPill = (type: PillKey, count = 1) => {
     setGame((prev) => {
@@ -266,62 +239,15 @@ export function useSectActions(
     });
   };
 
-  const handleConsumePill = (type: PillKey) => {
+  // One pill, or several at once (game/consumables.ts): what they brought is shown once.
+  const handleConsumePill = (type: PillKey, count = 1) => {
     setGame((prev) => {
-      if ((prev.pills[type] ?? 0) <= 0) return prev;
+      const r = consumePills(prev, type, count);
+      if (!r) return prev;
       sound.meditate();
-      // Phase 8: toxicity weakens pills (a Fire root strengthens them); every pill adds toxicity.
-      const strength = pillStrength(prev);
-      const pct = Math.round(strength * 100);
-      const weak = pct < 98 ? ` (${pct}% potency)` : "";
-      const base: GameState = { ...prev, pills: { ...prev.pills, [type]: prev.pills[type] - 1 } };
-      const done = (s: GameState, msg: string) =>
-        addPillToxicity({ ...s, log: appendLog(s.log, s.day, msg + weak) }, type);
-      const qiPill = (pctOfMax: number) => {
-        const qi = Math.round(qiFromPct(prev, pctOfMax) * strength);
-        queueRewardBurst("qi", qi, 0);
-        return qi;
-      };
-
-      if (type === "qiPill") {
-        const qi = qiPill(0.45);
-        return done({ ...base, ...qiGainFields(base, qi) }, `Consumed a Spirit Qi Pill (+${qi.toLocaleString()} Qi).`);
-      }
-      if (type === "breakPill") {
-        const bonus = Math.round(25 * strength);
-        return done(
-          { ...base, breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + bonus), righteous: prev.righteous + 3 },
-          `Consumed a Jade Breakthrough Elixir (+${bonus}% Breakthrough chance).`
-        );
-      }
-      if (type === "demonPill") {
-        const qi = qiPill(0.85);
-        return done(
-          { ...base, ...qiGainFields(base, qi), demon: prev.demon + 5 },
-          `Consumed a Blood-Marrow Pill. Dark Qi floods your meridians (+${qi.toLocaleString()} Qi).`
-        );
-      }
-      if (type === "meridianPill") {
-        // Phase 8: the Meridian Pill opens your next 3 acupoints (= one old meridian rank).
-        return done(grantFreeAcupoints(base, 3, "Nine-Star Meridian Pill"), "Consumed a Nine-Star Meridian Pill.");
-      }
-      if (type === "tribulationPill") {
-        const qi = qiPill(0.2);
-        const bonus = Math.round(50 * strength);
-        return done(
-          { ...base, ...qiGainFields(base, qi), breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + bonus) },
-          `Consumed a Heaven-Defying Pill (+${bonus}% Breakthrough chance, +${qi.toLocaleString()} Qi).`
-        );
-      }
-      // Phase 7 pills: effect described in data (PILLS[].effect).
-      const def = PILLS.find((p) => p.key === type);
-      if (def?.effect) {
-        if (def.effect.qiPctOfMax) queueRewardBurst("qi", Math.round(qiFromPct(prev, def.effect.qiPctOfMax) * strength), 0);
-        if (def.effect.insight) queueRewardBurst("insight", def.effect.insight, 100);
-        const applied = applyConsumableEffect(base, def.effect, "pill", def.key, def.name);
-        return done(applied, `Consumed ${def.name}.`);
-      }
-      return prev;
+      if (r.qi > 0) queueRewardBurst("qi", r.qi, 0);
+      if (r.insight > 0) queueRewardBurst("insight", r.insight, 100);
+      return r.state;
     });
   };
 
@@ -653,43 +579,11 @@ export function useSectActions(
     });
   };
 
-  const handleUseUtilityScroll = (key: ScrollKey, companionId?: string) => {
+  // A talisman used by hand, one or several at once (game/consumables.ts); the manual is given to a companion.
+  const handleUseUtilityScroll = (key: ScrollKey, companionId?: string, count = 1) => {
     setGame((prev) => {
       if ((prev.scrolls[key] ?? 0) <= 0) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
       sound.breakthrough();
-
-      if (key === "breakTalisman") {
-        return {
-          ...prev,
-          scrolls: { ...prev.scrolls, breakTalisman: prev.scrolls.breakTalisman - 1 },
-          breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + 16),
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Activated Heaven-Stabilizing Ward (+16% Breakthrough Chance)."
-          ),
-        };
-      }
-      if (key === "spiritArrayScroll") {
-        const qiGain = qiFromPct(prev, 0.4);
-        queueRewardBurst("qi", qiGain, 0);
-        queueRewardBurst("insight", 1, 110);
-        return {
-          ...prev,
-          scrolls: {
-            ...prev.scrolls,
-            spiritArrayScroll: prev.scrolls.spiritArrayScroll - 1,
-          },
-          ...qiGainFields(prev, qiGain),
-          insightPoints: prev.insightPoints + 1,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            `Unfurled Spirit-Gathering Array (+${qiGain} Qi, +1 Dao Insight).`
-          ),
-        };
-      }
       if (key === "companionManual" && companionId) {
         const target = prev.companions.find((c) => c.id === companionId);
         if (!target) return prev;
@@ -701,9 +595,9 @@ export function useSectActions(
           },
           companions: prev.companions.map((c) => {
             if (c.id !== companionId) return c;
+            // Battle experience on the hunt's levels, never a flat level (game/training.ts).
             const next = {
-              ...c,
-              level: c.level + 1,
+              ...withBattleXp(c, TRAINING_RULES.manualXp),
               affection: clampStat(c.affection + 6),
               trust: clampStat(c.trust + 5),
             };
@@ -713,24 +607,18 @@ export function useSectActions(
           log: appendLog(
             prev.log,
             prev.day,
-            `Bestowed Dao-Heart Cultivation Manual on ${target.name} (+1 Level, +6 Affection, +5 Trust).`
+            `Bestowed Dao-Heart Cultivation Manual on ${target.name} (+${formatNum(TRAINING_RULES.manualXp)} battle experience${
+              withBattleXp(target, TRAINING_RULES.manualXp).level > target.level ? `, Lv.${withBattleXp(target, TRAINING_RULES.manualXp).level}` : ""
+            }, +6 ${target.gender === "male" ? "Brotherhood" : "Affection"}, +5 Trust).`
           ),
         };
       }
-      // Phase 7 talismans: effect described in data (SCROLL_RECIPES[].effect).
-      const def = SCROLL_RECIPES.find((x) => x.key === key);
-      if (def?.effect) {
-        const applied = applyConsumableEffect(
-          { ...prev, scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) - 1 } },
-          def.effect,
-          "scroll",
-          def.key,
-          def.name
-        );
-        if (def.effect.insight) queueRewardBurst("insight", def.effect.insight, 100);
-        return { ...applied, log: appendLog(applied.log, applied.day, `Used ${def.name}.`) };
-      }
-      return prev;
+      if (key === "companionManual") return prev;
+      const r = useTalismans(prev, key, count);
+      if (!r) return prev;
+      if (r.qi > 0) queueRewardBurst("qi", r.qi, 0);
+      if (r.insight > 0) queueRewardBurst("insight", r.insight, 110);
+      return r.state;
     });
   };
 
@@ -930,6 +818,7 @@ export function useSectActions(
     bountyActions,
     handleUpgradeBuilding,
     handleHurryBuild,
+    handleUnqueueBuild,
     handleAssignBuildingMaster,
     handleRequestHallPetition,
     handleResolveHallPetition,
@@ -940,6 +829,7 @@ export function useSectActions(
     handleHarvestAllPlots,
     handleUpgradeSoil,
     handleStartStudy,
+    handleStopStudy,
     handleBrewPill,
     handleConsumePill,
     handleToggleAutoScrolls,

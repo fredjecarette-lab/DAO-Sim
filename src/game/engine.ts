@@ -7,6 +7,8 @@ import { HALL_MEMORIES } from "../data/hallMemories";
 import { hallStageEntry, hallStageOf, queueHallMoment } from "./hallStages";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { finishDrillRound } from "./training";
+import { startNextQueued } from "./buildQueue";
+import { finishStudyRound } from "./study";
 import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { SPECIALTY_BY_KEY, effectsText } from "../data/regionSpecialties";
@@ -14,8 +16,7 @@ import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, GearRarity, QuestActionType, ResourceKey } from "../types/game";
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
-import { mandateStatus, tendGardenMandate } from "./gardenMandate";
-import { LIBRARY_STUDIES } from "../data/sectBuildings";
+import { gardenPlan, tendGardenMandate } from "./gardenMandate";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { outgrownXpMult, paceXpMult } from "../data/skills/xp";
 import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, holdRates, stepLifeSkills } from "./skillsEngine";
@@ -104,18 +105,16 @@ export function stepGatheringAndStewards(
 
   // Garden Steward harvests train Farming (at the steward's share); applied to the result below.
   const stewardHarvests: { crop: CropKey; grade?: string }[] = [];
-  // The garden mandate (S-rank Herb Terrace master): harvests and replants from her seed list, online on the
-  // pulse and over the time away (elapsedMs is the capped gap then). It replaces the steward's garden round.
-  const mandateOn = Boolean(prev.gardenMandate?.seeds.length) && mandateStatus(prev).ok;
-  // A Garden Steward keeps the terraces over the time away too, the same way with your chosen seed (week review,
-  // Dec 2026: the garden stood still offline, so Farming and the cauldron starved most of the day).
-  const stewardAway = !mandateOn && !runStewardPulse && elapsedMs > 10_000 && Boolean(prev.stewards?.garden) && Boolean(CROPS[prev.selectedSeed]);
-  if ((mandateOn && (runStewardPulse || elapsedMs > 10_000)) || stewardAway) {
+  // The garden's keeper (a Garden Keeper, or the Hall Master under her mandate) harvests and replants by the garden's
+  // plan (game/gardenMandate.ts), online on the pulse and over the time away (elapsedMs is the capped gap then; week
+  // review, Dec 2026: the garden stood still offline, so Farming and the cauldron starved most of the day).
+  const garden = gardenPlan(prev);
+  const gardenTended = garden.tends && (runStewardPulse || elapsedMs > 10_000);
+  if (gardenTended) {
     const now = Date.now();
     const terrace = prev.buildings.herb_terrace ?? 0;
     const doubleChance = Math.min(0.95, 0.25 + terrace * 0.12 + rates.skillBonuses.doubleHarvestBonus);
-    const tended = stewardAway ? { ...prev, gardenMandate: { seeds: [prev.selectedSeed] } } : prev;
-    const r = tendGardenMandate(tended, now, now - elapsedMs, rates.growTimeMult, doubleChance);
+    const r = tendGardenMandate(prev, now, now - elapsedMs, rates.growTimeMult, doubleChance);
     if (r) {
       nextPlots = r.plots;
       nextHerbs = r.herbs;
@@ -125,6 +124,9 @@ export function stepGatheringAndStewards(
       if (r.plotsHarvested > 0) {
         nextCounters = { ...nextCounters, harvested: (nextCounters?.harvested ?? 0) + r.plotsHarvested };
         nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", r.plotsHarvested);
+        if (runStewardPulse && prev.stewards?.garden) {
+          nextLog = appendLog(nextLog, prev.day, `Garden Steward tended terraces and stored +${r.herbsGained} Spirit Herbs.`);
+        }
       }
     }
   }
@@ -132,72 +134,8 @@ export function stepGatheringAndStewards(
     const now = Date.now();
     const stewardBonus = rates.skillBonuses.stewardBonusRank ?? 0;
 
-    // Garden Steward: auto-harvest ripe plots & auto-replant/water
-    if (prev.stewards?.garden && !mandateOn) {
-      let harvestedAny = 0;
-      let harvestedPlots = 0;
-      const updatedHerbs = { ...nextHerbs };
-      const updatedSeeds = { ...nextSeeds };
-      const herbTerraceLvl = prev.buildings.herb_terrace ?? 0;
-      const doubleChance = Math.min(
-        0.95,
-        0.25 + herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
-      );
-
-      nextPlots = prev.plots.map((p, index) => {
-        const soil = p.level ?? 0;
-        const open = plotOpen(index, herbTerraceLvl);
-        if (p.crop && now >= p.endTime) {
-          const res = harvestPlot(p, herbTerraceLvl, doubleChance);
-          if (res) {
-            stewardHarvests.push({ crop: res.crop, grade: res.grade });
-            updatedHerbs[res.crop] = (updatedHerbs[res.crop] ?? 0) + res.herbs;
-            updatedSeeds[res.crop] = (updatedSeeds[res.crop] ?? 0) + res.seedBack;
-            harvestedAny += res.herbs;
-            harvestedPlots += 1;
-          }
-          // Replant selected seed if available
-          const seedKey = prev.selectedSeed;
-          if (open && (updatedSeeds[seedKey] ?? 0) > 0) {
-            updatedSeeds[seedKey] -= 1;
-            const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-            return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
-          }
-          return emptyPlot(p);
-        }
-        if (p.crop && !p.watered) {
-          const remaining = Math.max(1000, p.endTime - now);
-          return { ...p, watered: true, care: GARDEN_TUNING.stewardCare, endTime: now + Math.round(remaining * 0.7) };
-        }
-        if (open && !p.crop && (updatedSeeds[prev.selectedSeed] ?? 0) > 0) {
-          const seedKey = prev.selectedSeed;
-          updatedSeeds[seedKey] -= 1;
-          const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-          return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
-        }
-        return p;
-      });
-      if (harvestedAny > 0) {
-        nextHerbs = updatedHerbs;
-        nextSeeds = updatedSeeds;
-        nextCounters = {
-          ...nextCounters,
-          harvested: (nextCounters?.harvested ?? 0) + harvestedPlots,
-        };
-        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", harvestedPlots);
-        nextLog = appendLog(
-          nextLog,
-          prev.day,
-          `Garden Steward tended terraces and stored +${harvestedAny} Spirit Herbs.`
-        );
-      } else {
-        nextSeeds = updatedSeeds;
-      }
-      if (stewardBonus > 0) {
-        nextStones += stewardBonus * 2;
-      }
-    }
-
+    // The Garden Keeper's small stipend from the Dao Tree (the garden round itself is above).
+    if (prev.stewards?.garden && stewardBonus > 0) nextStones += stewardBonus * 2;
   }
 
   // Phase 6: Completed Realm Outpost Idle Gathering (progresses online & offline)
@@ -309,7 +247,10 @@ export function stepTravel(prev: GameState, now: number): GameState {
  *  big order caught up after time away doesn't stall (a 3,000-pill catch-up took 0.2 s). */
 let batchRates: ReturnType<typeof calculateEconomyRates> | null = null;
 
-export function finishJob(prev: GameState, job: TimedJob): GameState {
+/** `at`: when this unit was finished (an order delivered after time away finishes each unit at its own hour). */
+export function finishJob(prev: GameState, job: TimedJob, at = Date.now()): GameState {
+  // A round of study at the Archive's desk (game/study.ts): it cannot fail, and it is bounded by its own day.
+  if (job.station === "library") return finishStudyRound(prev, job, (batchRates ?? calculateEconomyRates(prev)).skillBonuses.skillXpMult, at);
   // A unit can fail (burnt, spoiled, smudged) while the recipe is new to you: its materials are gone and it teaches
   // nothing (data/skills/failure.ts). Counted, so the station and the loot feed can show it.
   if (Math.random() < craftFailChance(prev, job.station, job.targetId, Boolean(job.focused))) {
@@ -413,30 +354,6 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       ),
     }, "scribing", scribeXp);
   }
-  if (job.station === "library") {
-    const def = LIBRARY_STUDIES.find((d) => d.id === job.targetId);
-    if (!def) return prev;
-    const rates = batchRates ?? calculateEconomyRates(prev);
-    const r = def.reward;
-    const techId = prev.activeTechniqueId;
-    const parts: string[] = [];
-    if (r.insight) parts.push(`+${r.insight} Dao Insight`);
-    if (r.masterySec) parts.push(`+${Math.round(r.masterySec / 60)} min mastery`);
-    if (r.skillXp) parts.push(`+${r.skillXp.amount} ${r.skillXp.skill} XP`);
-    const studied: GameState = {
-      ...prev,
-      insightPoints: prev.insightPoints + (r.insight ?? 0),
-      techniqueMastery: r.masterySec
-        ? {
-            ...prev.techniqueMastery,
-            [techId]: (prev.techniqueMastery?.[techId] ?? 0) + r.masterySec,
-          }
-        : prev.techniqueMastery,
-      log: appendLog(prev.log, prev.day, `Finished studying ${def.name} (${parts.join(", ")})${focusNote}.`),
-    };
-    // Through addSkillXp: added raw, a level it crossed was never announced nor its milestone paid.
-    return r.skillXp ? addSkillXp(studied, r.skillXp.skill, Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult)) : studied;
-  }
   if (job.station === "training") return finishDrillRound(prev, job);
   if (job.station === "build") {
     const def = BUILDINGS.find((b) => b.id === job.targetId);
@@ -471,6 +388,8 @@ const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
 const CRAFT_SKILL: Partial<Record<string, import("../types/game").IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
 
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
+  // The builders are free and a hall waits its turn (its materials were short when the last work ended).
+  if (prev.buildQueue?.length && !(prev.jobs ?? []).some((j) => j.station === "build")) prev = startNextQueued(prev, now);
   const jobs = prev.jobs ?? [];
   // Batch jobs deliver their units one by one; everything else finishes at the end.
   const progressed = jobs.filter(
@@ -492,7 +411,8 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
     holdRates(batchRates ? { rates: batchRates, bonuses: collectLifeBonuses(next, now) } : null);
     try {
-      for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
+      const unitMs = (job.endsAt - job.startedAt) / Math.max(1, job.count ?? 1);
+      for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job, Math.min(now, job.startedAt + (i + 1) * unitMs));
     } finally {
       batchRates = null;
       holdRates(null);
@@ -513,6 +433,13 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
       const fn = craftLootListener;
       window.setTimeout(() => fn(job, fresh - failed, gear, failed), 0);
     }
+  }
+  // A hall is done: the next in the builders' queue starts from the moment it ended (game/buildQueue.ts), and after
+  // a long time away that one may be done too.
+  const built = progressed.find((j) => j.station === "build" && j.endsAt <= now);
+  if (built && next.buildQueue?.length) {
+    const started = startNextQueued(next, Math.min(now, built.endsAt));
+    if (started !== next) return completeFinishedJobs(started, now);
   }
   return next;
 }

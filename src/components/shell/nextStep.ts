@@ -24,6 +24,7 @@ import { ENDING_FLAGS } from "../../game/consequences";
 import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
 import { getJob } from "../../data/timedActions";
 import { plotOpen } from "../../data/garden";
+import { gardenPlan } from "../../game/gardenMandate";
 import { ZONES } from "../../data/martial/zones";
 import { monsterLevel } from "../../data/martial/tuning";
 import { combatLevel, findMonster, getMartial, huntXpFade, isGuardianUnlocked, monsterUnlocked, zoneLockReason, zoneUnlocked } from "../../game/martialEngine";
@@ -439,14 +440,16 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "sect", sub: "farm" },
     });
   }
-  // Open garden plots with nothing growing (and no mandate tending them), as many as the seeds in the bag can fill
+  // Open garden plots with nothing growing (and nobody keeping them), as many as the seeds in the bag can fill
   // (audit, Dec 2026: “4 plots lie fallow” with one seed left).
   const seedsHeld = Object.values(game.seeds ?? {}).reduce((n, v) => n + Math.max(0, v ?? 0), 0);
   const fallow = Math.min(
     seedsHeld,
     game.plots.filter((p, i) => plotOpen(i, game.buildings.herb_terrace ?? 0) && !p.crop).length
   );
-  if (fallow > 0 && !(game.gardenMandate?.seeds?.length ?? 0)) {
+  // A garden that someone keeps on the lowest-stock plan (or a mandate that buys its seeds) fills itself.
+  const kept = gardenPlan(game);
+  if (fallow > 0 && !(kept.tends && (kept.plan === "low" || kept.buys))) {
     out.push({
       id: "fallow",
       glyph: "田",

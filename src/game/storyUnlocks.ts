@@ -77,11 +77,26 @@ export function storyPosition(state: Pick<GameState, "storyChapterIndex" | "stor
   return at < 0 ? ORDER.length : at;
 }
 
-type StoryPlace = Pick<GameState, "storyLed" | "storyChapterIndex" | "storyBeatIndex" | "storyKept">;
+type StoryPlace = Pick<GameState, "storyLed" | "storyChapterIndex" | "storyBeatIndex" | "storyKept"> & { buildings?: GameState["buildings"] };
+
+/**
+ * What a hall's own level opens, wherever the tale stands: a hall that lists a power as earned has it. The Forge at
+ * Lv.3 earns the Refinery's first art (game/refinery.ts REFINE_TUNING.passAt), so the Refine tab is there from then on;
+ * a save of Dec 2026 stood at Forge Lv.6 with "Refinery: pass on temper" earned and no Refine tab, a chapter early.
+ * The tale's scene still comes in its turn (its task is met at once if a piece is already tempered).
+ */
+export const HALL_OPENS: Partial<Record<StoryFeature, { hall: string; level: number }>> = {
+  refine: { hall: "artifact_forge", level: 3 },
+};
+export function hallEarned(state: Pick<StoryPlace, "buildings">, f: StoryFeature): boolean {
+  const by = HALL_OPENS[f];
+  return Boolean(by) && (state.buildings?.[by!.hall] ?? 0) >= by!.level;
+}
 
 /** Is this part of the game open? Always, in a save from before the story-led tale. */
 export function featureOpen(state: StoryPlace, f: StoryFeature): boolean {
   if (!state.storyLed) return true;
+  if (hallEarned(state, f)) return true;
   const at = OPENED_AT.get(f);
   return at === undefined || at <= storyPosition(state) || (state.storyKept?.includes(f) ?? false);
 }
@@ -153,10 +168,11 @@ export function withoutClosedAsks<T extends object>(state: StoryPlace | undefine
   return out as T;
 }
 
-/** The features a scene opens that you didn't have before it (for its "Opened" seals). */
-export function featuresOpenedBy(beat: MainStoryBeatDef): StoryFeature[] {
+/** The features a scene opens that you didn't have before it (for its "Opened" seals). With `state`, without those
+ *  a hall's level had already opened. */
+export function featuresOpenedBy(beat: MainStoryBeatDef, state?: Pick<StoryPlace, "buildings">): StoryFeature[] {
   const i = ORDER.findIndex((o) => o.beat.id === beat.id);
-  return (beat.opens ?? []).filter((f) => OPENED_AT.get(f) === i);
+  return (beat.opens ?? []).filter((f) => OPENED_AT.get(f) === i && !(state && hallEarned(state, f)));
 }
 
 // -----------------------------------------------------------------------------

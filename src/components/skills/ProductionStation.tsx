@@ -29,6 +29,8 @@ import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
 import { BatchPicker, FailLine, MetaLine, NewTag, fmtSec } from "./skillUi";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import { CraftBatch } from "./craftBatch";
+import { ActiveBuffTag, BuffUi, KeepUpButton } from "./buffUi";
+import { buffLine } from "../../data/consumableText";
 
 export interface ProductionStationProps {
   game: GameState;
@@ -36,7 +38,7 @@ export interface ProductionStationProps {
   playerPower: number;
   actions: LifeSkillActions;
   onFocusJob: (station: JobStation) => void;
-  onConsumePill: (key: PillKey) => void;
+  onConsumePill: (key: PillKey, count?: number) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onDeliverCommission: (companionId: string) => void;
   onDeliverAllCommissions?: (companionIds: string[]) => void;
@@ -132,6 +134,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   );
 
   return (
+    <BuffUi.Provider value={{ game, setKeepUp: actions.setKeepUp }}>
     <CraftBatch.Provider value={{ count, all: bulk && count === max }}>
     <div className="space-y-4">
       {props.part !== "body" && jobCard}
@@ -203,6 +206,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       {station === "tempering" && <TemperingList game={game} busy={busy} onStart={craft} status={status} toolbar={toolbar} />}
     </div>
     </CraftBatch.Provider>
+    </BuffUi.Provider>
   );
 };
 
@@ -298,9 +302,11 @@ const CookingList: React.FC<{
           }
           tags={
             <>
+              <ActiveBuffTag source="dish" itemId={d.id} />
               {owned > 0 && <Tag>Owned ×{formatNum(owned)}</Tag>}
               <Tag tone="jade">Heals {dishHeal(d)}</Tag>
-              {d.effect && <Tag tone="violet">Buff</Tag>}
+              {/* What the dish does, not the word “Buff” (the effect waited behind a tap). */}
+              {d.effect && <Tag tone="violet">{buffLine(d.effect) ?? "Buff"}</Tag>}
               <Tag>{fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000)}</Tag>
               <Tag tone={outgrown ? "ink" : "gold"}>+{plan?.xp ?? 0} XP</Tag>
             </>
@@ -308,16 +314,19 @@ const CookingList: React.FC<{
           lock={unlocked ? undefined : `Cooking Lv.${d.reqLevel}`}
           needs={recipeNeeds({ materials: d.materials, resources: game.resources, herbs: d.herbs, herbStore: game.herbs })}
           below={
-            owned > 0 ? (
+            owned > 0 || game.lifeSkills.keepUp?.dish === d.id ? (
               <div className="mt-1.5 flex gap-2">
-                {d.effect && (
+                {d.effect && owned > 0 && (
                   <Button variant="ghost" size="sm" className="!text-jade" onClick={() => actions.eatDish(d.id)}>
                     Eat
                   </Button>
                 )}
-                <Button variant="ghost" size="sm" className={cx(isProvision && "!text-jade")} aria-pressed={isProvision} onClick={() => actions.setProvision(isProvision ? null : d.id)}>
-                  {isProvision ? "Provisions ✓" : "Provisions"}
-                </Button>
+                <KeepUpButton source="dish" itemId={d.id} />
+                {owned > 0 && (
+                  <Button variant="ghost" size="sm" className={cx(isProvision && "!text-jade")} aria-pressed={isProvision} onClick={() => actions.setProvision(isProvision ? null : d.id)}>
+                    {isProvision ? "Provisions ✓" : "Provisions"}
+                  </Button>
+                )}
               </div>
             ) : undefined
           }
@@ -354,6 +363,7 @@ const CookingList: React.FC<{
               Eat
             </Button>
           )}
+          <KeepUpButton source="dish" itemId={d.id} solid />
           {owned > 0 && (
             <Button variant={isProvision ? "jade" : "ghost"} size="sm" onClick={() => actions.setProvision(isProvision ? null : d.id)}>
               {isProvision ? "Provisions ✓" : "Provisions"}

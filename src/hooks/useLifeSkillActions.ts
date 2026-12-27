@@ -27,6 +27,8 @@ import {
   toggleBlessing,
 } from "../game/skillsEngine";
 import { getTool } from "../data/skills/tools";
+import { setKeepUp } from "../game/consumables";
+import type { BuffSource } from "../types/skills";
 import { setWorkmate } from "../game/workTogether";
 import { offerSurplus } from "../game/surplus";
 
@@ -51,6 +53,8 @@ export interface LifeSkillActions {
   setWorkmate: (skill: IdleSkillId, companionId: string | null) => void;
   eatDish: (dishId: string) => void;
   setProvision: (dishId: string | null) => void;
+  /** Keep a kind of buff up with this item, or stop (null) (game/consumables.ts). */
+  setKeepUp: (source: BuffSource, itemId: string | null) => void;
   offer: (kind: OfferKind, key: string, qty: number) => void;
   /** Offer every material above `keep` of it at the Shrine (game/surplus.ts). */
   offerSurplus: (keep: number) => void;
@@ -121,6 +125,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
     setWorkmate: (skill, companionId) => run((g) => setWorkmate(g, skill, companionId), () => sound.harvest()),
     eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
+    setKeepUp: (source, itemId) => run((g) => setKeepUp(g, source, itemId)),
     offer: (kind, key, qty) => run((g) => offerItems(g, kind, key, qty), () => sound.meditate()),
     offerSurplus: (keep) => run((g) => offerSurplus(g, keep), () => sound.meditate()),
     sell: (kind, key, qty) =>

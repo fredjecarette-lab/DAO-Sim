@@ -247,7 +247,9 @@ export const CommissionsTile: React.FC<{
                     {deliverLabel}
                   </Button>
                 ) : (
-                  <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">{cm.restIn ?? "Not ready"}</span>
+                  <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">{/* A tale rests between chapters (game/taleRest.ts): a bare “in 10h” said nothing of what was waited for. */}
+                    {cm.restIn ? `Tale rests · ${cm.restIn.replace(/^in /, "")}` : "Not ready"}
+                  </span>
                 ))}
             </div>
             {/* What it asks for, here in the hall (playtest: you had to check her page or the Dao Path). Items show

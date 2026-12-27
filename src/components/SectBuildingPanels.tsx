@@ -2,7 +2,7 @@
 // the Library, the Training Grounds, the Inner Pavilion, the Shadow Hall and the art header.
 
 import React, { useState } from "react";
-import { BUILDINGS, pavilionGatheringSeats, pavilionGatheringWarmth, pavilionGiftBonus } from "../data/gameData";
+import { BUILDINGS, TECHNIQUES, pavilionGatheringSeats, pavilionGatheringWarmth, pavilionGiftBonus } from "../data/gameData";
 import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade, plotOpen } from "../data/garden";
 import {
   BUILDING_ACTIVITY,
@@ -20,6 +20,8 @@ import {
   getBuildingPerks,
   getBuildingUpgradeCost,
   getCompanionHallFit,
+  hallMasterRealLine,
+  HALL_MASTER_MODES,
 } from "../data/sectBuildings";
 import {
   JobStation,
@@ -34,11 +36,20 @@ import { JobProgressCard, buildHurry } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
-import { BackLink, Button, ChoicePicker, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
+import { BackLink, Button, ChoicePicker, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
+import { openItemInfo } from "../utils/itemInfo";
 import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, trainees } from "../game/training";
+import { STUDY_RULES, insightLeftToday, maxStudyRounds, studyRests, studySkillXp, studyTechnique } from "../game/study";
 import { BatchPicker } from "./skills/skillUi";
+import { NET_RULES, hallAnswers, informants, soughtPerDay, watchedRegions } from "../game/shadowNet";
+import { threatWaitHours } from "../game/shadow";
+import { THRONE_RULES, regionOrder } from "../game/throneBonus";
+import { socialToday } from "../game/socialClock";
+import { ZONES } from "../data/martial/zones";
+import { canQueueBuild, queuePlace } from "../game/buildQueue";
+import { BuildQueueLine } from "./sect/BuildQueueLine";
 import { formatNum } from "../utils/formatNum";
 import { scrollToWork } from "../utils/scrollToWork";
 import { Portrait } from "./companions/shared";
@@ -66,6 +77,9 @@ export const TierBadge: React.FC<{ tier: "S" | "A" | "B"; className?: string }> 
 // Upgrades tab
 // ---------------------------------------------------------------------------
 
+/** 1st, 2nd, 3rd, 4th… (a hall's place in the builders' queue). */
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+
 interface BuildingUpgradesPanelProps {
   buildingId: string;
   game: GameState;
@@ -73,6 +87,8 @@ interface BuildingUpgradesPanelProps {
   onUpgrade: (buildingId: string) => void;
   onFocusJob: (station: JobStation) => void;
   onHurryBuild?: () => void;
+  /** Take this hall off the builders' queue (game/buildQueue.ts). */
+  onUnqueue?: (buildingId: string) => void;
   /** Extra section shown under the upgrade (e.g. garden soil upgrades). The Hall Master is chosen from the hall's
    *  header strip, on every tab (owner, Dec 2026: one Hall Master control, not three). */
   children?: React.ReactNode;
@@ -85,6 +101,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   onUpgrade,
   onFocusJob,
   onHurryBuild,
+  onUnqueue,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -92,11 +109,16 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const name = BUILDING_SHORT_NAME[buildingId] ?? def.name;
   const level = game.buildings[buildingId] ?? 0;
   const isMax = level >= def.maxLevel;
-  const cost = getBuildingUpgradeCost(buildingId, level, game);
-  const lines = costLines(game, cost);
-  const affordable = lines.every((l) => l.ok);
   const busy = Boolean(buildJob);
   const buildingThis = buildJob?.targetId === buildingId;
+  // While this hall's own level is being raised, the order on offer is the level after it (it can wait in the queue).
+  const from = buildingThis ? level + 1 : level;
+  const noMore = from >= def.maxLevel;
+  const cost = getBuildingUpgradeCost(buildingId, from, game);
+  const lines = costLines(game, cost);
+  const affordable = lines.every((l) => l.ok);
+  const place = queuePlace(game, buildingId);
+  const canQueue = canQueueBuild(game, buildingId);
   const perks = getBuildingPerks(buildingId, game.companions);
 
   const assignedMasterSlot = game.buildingMasters?.[buildingId] ?? null;
@@ -109,7 +131,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
       : null;
 
   // No Hall Master (once companions have joined): the work still goes ahead, only slower (hallBuildFactor).
-  const rawDuration = buildDurationMs(level + 1);
+  const rawDuration = buildDurationMs(from + 1);
   const effectiveDuration = Math.max(4_000, Math.round(rawDuration * hallBuildFactor(game, buildingId, assignedFit?.tier)));
 
   const stages = getAllBuildingStages(buildingId);
@@ -131,6 +153,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   return (
     <div className="space-y-4">
       {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
+      <BuildQueueLine game={game} onUnqueue={onUnqueue} />
 
       {/* Main action: restore / upgrade */}
       <Panel animate>
@@ -157,7 +180,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           )}
         </dl>
 
-        {!isMax && (
+        {!noMore && (
           <>
             <SubHeading
               className="mt-3"
@@ -175,34 +198,38 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                 </span>
               }
             >
-              Materials
+              {buildingThis ? `Lv.${from + 1} materials` : "Materials"}
             </SubHeading>
             <CostChipRow lines={lines} />
           </>
         )}
 
-        {isMax ? null : (
+        {noMore ? null : place > 0 ? (
+          <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+            <Button variant="ghost" block disabled>
+              Queued · {ordinal(place)} · Lv.{from + 1}
+            </Button>
+            <Button variant="quiet" onClick={() => onUnqueue?.(buildingId)}>
+              Take off
+            </Button>
+          </div>
+        ) : (
           <Button
-            variant={canUpgrade ? "gold" : "ghost"}
+            variant={canUpgrade ? "gold" : canQueue ? "primary" : "ghost"}
             fx={canUpgrade ? "shimmer" : undefined}
             block
             className="mt-3"
-            disabled={!canUpgrade}
+            disabled={!canUpgrade && !canQueue}
             onClick={() => onUpgrade(buildingId)}
             icon={canUpgrade ? <InkIcon name="sect" size={18} /> : undefined}
           >
-            {buildingThis
-              ? "Restoring…"
-              : busy
-              ? "Another hall restoring"
-              : !affordable
-              ? "Not enough materials"
-              : level === 0
-              ? "Restore to Lv.1"
-              : `Upgrade to Lv.${level + 1}`}
+            {canQueue ? `Queue Lv.${from + 1}` : buildingThis ? "Restoring…" : !affordable ? "Not enough materials" : level === 0 ? "Restore to Lv.1" : `Upgrade to Lv.${level + 1}`}
           </Button>
         )}
-        {!isMax && !affordable && (
+        {!noMore && affordable && (place > 0 || canQueue) && (
+          <p className="mt-2 text-[11.5px] leading-snug text-ink-3">Starts by itself · paid then</p>
+        )}
+        {!noMore && !affordable && (
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
             Ore, timber, beast parts: Spirit Vein · herbs: Garden
           </p>
@@ -324,10 +351,21 @@ const HallMasterPickerView: React.FC<{
       {sorted.length === 0 ? (
         <p className="text-[12.5px] leading-snug text-ink-3">No companions yet · see the Mountain Gate</p>
       ) : (
-        <ul className="divide-y divide-[color:var(--hairline)]">
+        <>
+        <dl className="mb-2 space-y-0.5 text-[11.5px] leading-snug text-ink-3">
+          {HALL_MASTER_MODES.map((m) => (
+            <div key={m.mode} className="flex gap-2">
+              <dt className="w-12 shrink-0 font-bold text-ink-2">{m.label}</dt>
+              <dd className="min-w-0 flex-1">{m.facts}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)] pt-2.5">
           {sorted.map((comp) => {
             const fitAsked = getCompanionHallFit(comp, buildingId, "asked", Math.max(1, level));
-            const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered", Math.max(1, level));
+            // What each way of naming them really adds beside the other halls' masters (caps counted).
+            const realAsked = hallMasterRealLine(game, buildingId, comp, "asked");
+            const realOrdered = hallMasterRealLine(game, buildingId, comp, "ordered");
             const currentMode = slot?.companionId === comp.id ? slot.mode : null;
             const otherHallId = Object.entries(game.buildingMasters ?? {}).find(
               ([bId, m]) => bId !== buildingId && m?.companionId === comp.id
@@ -365,8 +403,9 @@ const HallMasterPickerView: React.FC<{
                     </div>
                     <div className="text-[11.5px] leading-snug text-ink-3">
                       {otherHallName ? `Hall Master of ${otherHallName} · ` : ""}
-                      {fitAsked.effectLabel}
+                      {realAsked}
                     </div>
+                    {realOrdered !== realAsked && <div className="text-[11.5px] leading-snug text-ink-3">Decree: {realOrdered}</div>}
                   </div>
                 </div>
                 {onAssignMaster && (
@@ -374,7 +413,7 @@ const HallMasterPickerView: React.FC<{
                     <Button
                       variant={currentMode === "asked" ? "jade" : "ghost"}
                       size="sm"
-                      title={`Ask kindly (+affection & trust): ${fitAsked.effectLabel}`}
+                      title={`Ask kindly: ${realAsked}`}
                       onClick={() => assign(comp.id, "asked")}
                     >
                       {currentMode === "asked" ? "Asked ✓" : "Ask kindly"}
@@ -382,7 +421,7 @@ const HallMasterPickerView: React.FC<{
                     <Button
                       variant={currentMode === "ordered" ? "jade" : "ghost"}
                       size="sm"
-                      title={`Order by decree (+awe, +20% output): ${fitOrdered.effectLabel}`}
+                      title={`Order by decree: ${realOrdered}`}
                       onClick={() => assign(comp.id, "ordered")}
                     >
                       {currentMode === "ordered" ? "Decreed ✓" : "Decree"}
@@ -393,6 +432,7 @@ const HallMasterPickerView: React.FC<{
             );
           })}
         </ul>
+        </>
       )}
     </Sheet>
   );
@@ -413,6 +453,15 @@ export const SoilUpgradesSection: React.FC<{
   // plots not yet cleared among them; audit, Dec 2026).
   const firstReq = getSoilUpgrade(0)?.reqTerrace ?? 0;
   const shut = terrace < firstReq;
+  // Plots that can only wait (their next soil needs a higher Terrace, or they are at the top) share one line per soil
+  // level: nine rows said “Soil 2/3 · Herb Terrace Lv.6” (owner's save, Dec 2026).
+  const waiting = new Map<number, number>();
+  game.plots.forEach((plot, i) => {
+    if (!plotOpen(i, terrace)) return;
+    const lvl = plot.level ?? 0;
+    const up = getSoilUpgrade(lvl);
+    if (!up || terrace < up.reqTerrace) waiting.set(lvl, (waiting.get(lvl) ?? 0) + 1);
+  });
   return (
     <Panel>
       <ScrollHeader title="Plot soil" meta={`max ${MAX_SOIL_LEVEL}`} />
@@ -426,6 +475,7 @@ export const SoilUpgradesSection: React.FC<{
           const lvl = plot.level ?? 0;
           const up = getSoilUpgrade(lvl);
           const locked = up ? terrace < up.reqTerrace : false;
+          if (!up || locked) return null;
           const cost: ItemCost | null = up ? { stones: up.stones, resources: up.materials } : null;
           const lines = cost ? costLines(game, cost) : [];
           const ok = cost ? canPay(game, cost) : false;
@@ -457,6 +507,22 @@ export const SoilUpgradesSection: React.FC<{
                 )}
               </div>
               {up && !locked && <CostChipRow className="mt-1.5 pl-[42px]" lines={lines} />}
+            </li>
+          );
+        })}
+        {[...waiting.entries()].sort((x, y) => x[0] - y[0]).map(([lvl, count]) => {
+          const up = getSoilUpgrade(lvl);
+          return (
+            <li key={`wait-${lvl}`} className="flex items-center gap-2.5 py-2.5 last:pb-0">
+              <span
+                aria-hidden="true"
+                className="h-8 w-8 shrink-0 rounded-md border border-[#8b7352] shadow-[inset_0_-3px_0_rgba(0,0,0,0.15)]"
+                style={{ background: SOIL_SWATCH[lvl] ?? SOIL_SWATCH[3] }}
+              />
+              <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink">
+                {count} plot{count === 1 ? "" : "s"} · Soil {lvl}/{MAX_SOIL_LEVEL}
+              </span>
+              {up ? <LockNote>Herb Terrace Lv.{up.reqTerrace}</LockNote> : <span className="shrink-0 text-[12px] font-semibold text-jade">Max</span>}
             </li>
           );
         })}
@@ -546,43 +612,76 @@ const HallWorkRow: React.FC<{
 export const LibraryPanel: React.FC<{
   game: GameState;
   job: TimedJob | null;
-  onStartStudy: (id: string) => void;
+  onStartStudy: (id: string, rounds: number) => void;
+  onStopStudy: (jobId: string) => void;
   onFocusJob: (station: JobStation) => void;
   onOpenUpgrades: () => void;
-}> = ({ game, job, onStartStudy, onFocusJob, onOpenUpgrades }) => {
+}> = ({ game, job, onStartStudy, onStopStudy, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.scripture_tower ?? 0;
+  const [rounds, setRounds] = useState(10);
   const studies = splitSoon(LIBRARY_STUDIES, (st) => level >= st.minLevel);
+  const insightCap = Math.max(1, level) * STUDY_RULES.insightPerDayPerLevel;
+  const insightLeft = insightLeftToday(game);
+  const tech = studyTechnique(game);
+  const techName = tech ? TECHNIQUES.find((t) => t.id === tech)?.name : null;
   const studyRow = (s: (typeof LIBRARY_STUDIES)[number]) => {
-            const unlocked = level >= s.minLevel;
-            const lines = costLines(game, s.cost);
-            const ok = lines.every((l) => l.ok);
-            const can = unlocked && ok && !job;
-            return (
-              <HallWorkRow
-                key={s.id}
-                seal={<Seal glyph="書" tone={unlocked ? "ink" : "muted"} size={34} />}
-                name={s.name}
-                desc={s.desc}
-                reward={describeStudyReward(s)}
-                lines={lines}
-                lock={unlocked ? undefined : `Archive Lv.${s.minLevel}`}
-                action={
-                  <Button variant={can ? "primary" : "ghost"} size="sm" className="w-full whitespace-nowrap !px-2" disabled={!can} onClick={() => onStartStudy(s.id)}>
-                    {job ? "Studying…" : `Study · ${formatDuration(stationDurationMs(s.durationSec, level))}`}
-                  </Button>
-                }
-              />
-            );
+    const unlocked = level >= s.minLevel;
+    const rests = unlocked ? studyRests(game, s) : null;
+    const most = unlocked ? maxStudyRounds(game, s) : 0;
+    const n = Math.max(1, Math.min(rounds, most));
+    const can = unlocked && most >= 1 && !job;
+    // What a round gives, with what bounds it: the technique it deepens, today's Insight still to be had.
+    const reward =
+      rests === "mastered"
+        ? "Every technique mastered"
+        : `${describeStudyReward(s, studySkillXp(game, s))}${s.reward.masterySec && techName ? ` · ${techName}` : ""}${s.reward.insight ? ` · ${insightLeft}/${insightCap} today` : ""}`;
+    return (
+      <HallWorkRow
+        key={s.id}
+        seal={<Seal glyph="書" tone={unlocked && !rests ? "ink" : "muted"} size={34} />}
+        name={s.name}
+        desc={s.desc}
+        reward={reward}
+        lines={costLines(game, s.cost)}
+        times={n}
+        lock={unlocked ? undefined : `Archive Lv.${s.minLevel}`}
+        action={
+          <Button
+            variant={can ? "primary" : "ghost"}
+            size="sm"
+            className="w-full whitespace-nowrap !px-2"
+            disabled={!can}
+            onClick={() => {
+              onStartStudy(s.id, n);
+              scrollToWork();
+            }}
+          >
+            {job ? "Studying…" : rests === "mastered" ? "Mastered" : rests === "insight" ? "Tomorrow" : most < 1 ? "Study" : `Study ×${formatNum(n)}`}
+          </Button>
+        }
+      />
+    );
   };
   return (
     <div className="space-y-4">
       {/* The desk's card only while a study runs: idle, it took a whole card to say nothing (owner, Dec 2026). */}
-      {job && <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} />}
+      {job && (
+        <div data-work-top>
+          <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopStudy} />
+        </div>
+      )}
       {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
       <Panel>
         <ScrollHeader
           title="Studies"
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Desk · 1/1" : level > 0 ? "Desk · idle · 0/1" : `${LIBRARY_STUDIES.length}`}</span>}
+        />
+        <BatchPicker
+          value={rounds}
+          max={STUDY_ALL}
+          all
+          onChange={setRounds}
+          info={`Rounds run one after another, while you are away too · supplies paid up front · stopping gives back the rest. Dao Insight: ${insightCap} a day here (${STUDY_RULES.insightPerDayPerLevel} per Archive level). Manuals give more the higher the craft.`}
         />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {studies.now.map(studyRow)}
@@ -596,6 +695,9 @@ export const LibraryPanel: React.FC<{
 // ---------------------------------------------------------------------------
 // Training Grounds
 // ---------------------------------------------------------------------------
+
+/** “All” on the Archive's rounds tray: as many as the supplies, a night away and the study itself allow. */
+const STUDY_ALL = 100_000;
 
 /** “All” on the rounds tray: as many as the supplies and a night away allow (game/training.ts maxRounds). */
 const TRAIN_ALL = 100_000;
@@ -730,7 +832,9 @@ export const InnerPavilionPanel: React.FC<{
   game: GameState;
   onOpenUpgrades: () => void;
   onOpenPavilion?: () => void;
-}> = ({ game, onOpenUpgrades, onOpenPavilion }) => {
+  /** The gathering itself, held here (the hall was five figures and a button that left for Companions; audit, Dec 2026). */
+  gathering?: React.ReactNode;
+}> = ({ game, onOpenUpgrades, onOpenPavilion, gathering }) => {
   const level = game.buildings.jade_pavilion ?? 0;
   const residents = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const incenseCount = game.pills.lotusIncense ?? 0;
@@ -747,9 +851,20 @@ export const InnerPavilionPanel: React.FC<{
           <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="per gift" />
           <StatTile label="Gatherings" value={`+${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} sub="bonds built" />
           <StatTile label="Residents" value={residents.length} />
-          <StatTile label="Lotus incense" value={incenseCount} tone="gold" />
+          {/* The incense is an item: a tap opens its sheet (the Alchemy Hall brews it; gifts and the Household burn it). */}
+          <button
+            type="button"
+            onClick={() => openItemInfo("pill", "lotusIncense", undefined, true)}
+            aria-label={`Lotus incense: ${incenseCount} held`}
+            className="pressable col-span-2 flex min-h-[44px] items-center gap-2.5 rounded-md bg-paper-4 px-2.5 py-1.5 text-left"
+          >
+            <ItemIcon kind="pill" itemKey="lotusIncense" size={32} />
+            <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">Lotus incense</span>
+            <span className={cx("shrink-0 text-[15px] font-bold tabular-nums", incenseCount > 0 ? "text-gold" : "text-ink-3")}>{incenseCount}</span>
+            <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
+          </button>
         </div>
-        {onOpenPavilion && (
+        {!gathering && onOpenPavilion && (
           <Button
             variant="primary"
             block
@@ -762,6 +877,7 @@ export const InnerPavilionPanel: React.FC<{
           </Button>
         )}
       </Panel>
+      {level > 0 && gathering}
     </div>
   );
 };
@@ -771,34 +887,103 @@ export const ShadowHallPanel: React.FC<{
   onOpenUpgrades: () => void;
   onOpenExpeditions?: (view: "raids" | "fame") => void;
   onSeekRumor?: () => void;
-}> = ({ game, onOpenUpgrades, onOpenExpeditions, onSeekRumor }) => {
+  onOpenThreat?: () => void;
+  onOpenWord?: () => void;
+}> = ({ game, onOpenUpgrades, onOpenExpeditions, onSeekRumor, onOpenThreat, onOpenWord }) => {
   const level = game.buildings.shadow_hall ?? 0;
-  const spoilPct = level * 15;
-  const influencePerRaid = level * 2;
-  const activeRealms = Object.values(game.realmStatus ?? {}).filter(
-    (s) => s === "allied" || s === "dominated"
-  ).length;
+  const watched = watchedRegions(game);
+  const posts = informants(level);
+  const threat = game.shadow?.threat ?? null;
+  const records = game.shadow?.records ?? [];
+  const sent = records.filter((r) => r.outcome === "won" || r.outcome === "fled").length;
+  const lost = records.length - sent;
+  const sought = socialToday(game).sought ?? 0;
+  const perDay = soughtPerDay(level);
+  const waiting = game.pendingDispatches.length > 0;
+  const conquests = game.conqueredRealms.length;
 
   return (
     <div className="space-y-4">
       {level === 0 && <BuildFirstNotice name="Shadow Hall" onOpenUpgrades={onOpenUpgrades} />}
+      {/* The informants post themselves where Order is lowest and raise it day by day (game/shadowNet.ts). */}
       <Panel animate>
-        <ScrollHeader title="Informant network" />
-        <div className="grid grid-cols-2 gap-2">
-          <StatTile label="Raid spoils" value={`+${spoilPct}%`} tone="gold" />
-          <StatTile label="Influence / raid" value={`+${influencePerRaid}`} />
-          <StatTile label="Court influence" value={game.fame.influence} />
-          <StatTile label="Aligned realms" value={activeRealms} tone="jade" />
-        </div>
-        {onSeekRumor && (
-          <Button variant="primary" block className="mt-3" disabled={level === 0} onClick={onSeekRumor}>
-            {level === 0 ? "Needs the Shadow Hall" : "Seek a rumour"}
-          </Button>
+        <ScrollHeader title="Informants" meta={level > 0 ? `${Math.min(posts, watched.length)}/${posts} posted` : undefined} />
+        <p className="-mt-1 mb-3 truncate text-[11.5px] text-ink-3">
+          Order +{NET_RULES.orderPerDay} a day · at {THRONE_RULES.orderHigh}: +{Math.round(THRONE_RULES.orderBoost * 100)}% hunt spoils there
+        </p>
+        {level > 0 && watched.length === 0 ? (
+          <p className="text-[12.5px] text-ink-3">Every region settled</p>
+        ) : (
+          <ul className="space-y-3">
+            {watched.map((zi) => {
+              const order = regionOrder(game, zi);
+              const days = Math.max(0, Math.ceil((THRONE_RULES.orderHigh - order) / NET_RULES.orderPerDay));
+              return (
+                <li key={zi}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate text-[13.5px] font-semibold text-ink">{ZONES[zi]?.name}</span>
+                    <span className={cx("shrink-0 text-[11.5px] tabular-nums", order >= THRONE_RULES.orderHigh ? "font-semibold text-jade" : "text-ink-3")}>
+                      Order {order}
+                      {order >= THRONE_RULES.orderHigh ? " · settled" : ` · ${days}d to ${THRONE_RULES.orderHigh}`}
+                    </span>
+                  </div>
+                  <ProgressBar value={order / 100} tone={order >= THRONE_RULES.orderHigh ? "jade" : "gold"} size="sm" className="mt-1.5" label={`Order in ${ZONES[zi]?.name}`} />
+                </li>
+              );
+            })}
+          </ul>
         )}
+      </Panel>
+      <Panel>
+        <ScrollHeader title="Under your shadow" meta={records.length > 0 ? `${sent} sent off${lost > 0 ? ` · ${lost} lost` : ""}` : undefined} />
+        <p className="-mt-1 mb-3 truncate text-[11.5px] text-ink-3">
+          Waits {threatWaitHours(game)}h for you{hallAnswers(game) ? " · those who would flee are sent off for you" : ""}
+        </p>
+        {threat ? (
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="truncate text-[13.5px] font-semibold text-ink">{ZONES[threat.zi]?.name}</div>
+              <div className="truncate text-[11.5px] text-ink-3">
+                Lv.{threat.foeLevel} · {Math.max(0, Math.ceil((threat.until - Date.now()) / 3_600_000))}h left
+              </div>
+            </div>
+            {onOpenThreat && (
+              <Button variant="primary" size="sm" className="shrink-0" onClick={onOpenThreat}>
+                Hear it
+              </Button>
+            )}
+          </div>
+        ) : (
+          <p className="text-[12.5px] text-ink-3">Quiet for now</p>
+        )}
+        {level > 0 && !hallAnswers(game) && <LockNote className="mt-1">Shadow Hall Lv.{NET_RULES.answerLevel} · send off those who would flee</LockNote>}
+      </Panel>
+      <Panel>
+        <ScrollHeader title="Word" meta={level > 0 ? `Rumours ${Math.min(sought, perDay)}/${perDay} today` : undefined} />
+        <div className="grid grid-cols-2 gap-2">
+          {onSeekRumor && (
+            <Button variant="primary" disabled={level === 0 || (!waiting && sought >= perDay)} onClick={onSeekRumor}>
+              {level === 0 ? "Needs the hall" : waiting ? "Hear the rumour" : sought >= perDay ? "Tomorrow" : "Seek a rumour"}
+            </Button>
+          )}
+          {onOpenWord && (
+            <Button variant="ghost" onClick={onOpenWord}>
+              Word of you
+            </Button>
+          )}
+        </div>
+      </Panel>
+      <Panel>
+        <ScrollHeader title="Campaigns" meta={`${conquests} won`} />
+        <div className="grid grid-cols-3 gap-2">
+          <StatTile label="Spoils" value={`+${level * 15}%`} tone="gold" />
+          <StatTile label="Per conquest" value={`+${level * 2}`} sub="Influence" />
+          <StatTile label="Influence" value={formatNum(Math.floor(game.fame.influence))} />
+        </div>
         {onOpenExpeditions && (
           <div className="mt-1 flex items-center justify-center gap-4">
             <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("raids")}>
-              Realm raids ›
+              Campaigns ›
             </Button>
             <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("fame")}>
               Reputation ›

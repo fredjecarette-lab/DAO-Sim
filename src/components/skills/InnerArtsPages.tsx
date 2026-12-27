@@ -9,7 +9,7 @@ import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../../data/skill
 import { spotLock } from "../../data/cultivation/spots";
 import { DISHES } from "../../data/skills/recipes";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
+import { blessingDrain, blessingSlots, blessingsDormant, devotionCap, devotionLastsHours, itemOfferValue, skillLevel } from "../../game/skillsEngine";
 import type { OfferKind } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { AmountPicker, Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, SmoothCollapse, Stagger, StatTile, cx } from "../ui";
@@ -126,6 +126,13 @@ export function offerableRows(game: GameState, filter: OfferFilter): OfferRow[] 
   return rows.sort((a, b) => b.value * b.have - a.value * a.have);
 }
 
+/** How long the Devotion on hand lasts, at a glance: "42m", "31h", "5d". */
+export function lastsText(hours: number): string {
+  if (hours < 1) return `${Math.max(1, Math.round(hours * 60))}m`;
+  if (hours < 72) return `${Math.floor(hours)}h`;
+  return `${Math.floor(hours / 24)}d`;
+}
+
 /** Offering rows shown before "More" (the stack worth most first; Surplus covers bulk). */
 const OFFER_SHOWN = 10;
 /** Offering this many or more at once asks on the amount wheel first (a mis-tap gave up a rare stack). */
@@ -141,7 +148,30 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   const devotion = game.lifeSkills.devotion;
   const slots = blessingSlots(game);
   const active = game.lifeSkills.activeBlessings;
-  const drain = active.reduce((s, id) => s + (BLESSINGS.find((b) => b.id === id)?.costPerMin ?? 0), 0);
+  const drain = blessingDrain(game);
+  const cap = devotionCap(game);
+  const dormant = blessingsDormant(game);
+  // The chosen blessings head the list (the dearest sit at the end of the ladder, below the fold), in the order
+  // found on opening the tab: a row never jumps under the thumb when it is invoked or ended.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const blessingOrder = useMemo(() => [...BLESSINGS.filter((b) => active.includes(b.id)), ...BLESSINGS.filter((b) => !active.includes(b.id))], [tab]);
+  const lasts = devotionLastsHours(game);
+  // The Devotion on hand and how long it feeds the chosen blessings, as one line and a bar. Out of Devotion the
+  // blessings sleep (they are kept): the line says so.
+  const devotionLine = (
+    <>
+      <div className="flex items-baseline justify-between gap-2 text-[12px]">
+        <span className="font-semibold text-ink">
+          Devotion <span className="tabular-nums text-gold">{fmtNum(devotion)}</span>
+          <span className="tabular-nums text-ink-3"> / {fmtNum(cap)}</span>
+        </span>
+        <span className={cx("tabular-nums", dormant ? "font-semibold text-vermilion" : "text-ink-3")}>
+          {dormant ? `${active.length} dormant` : lasts !== null ? `−${drain}/min · lasts ${lastsText(lasts)}` : "none burning"}
+        </span>
+      </div>
+      <ProgressBar className="mt-1" tone="gold" value={devotion / cap} label="Devotion" />
+    </>
+  );
   const [filter, setFilter] = useState<OfferFilter>("materials");
   const rows = useMemo(() => offerableRows(game, filter), [game, filter]);
   const [keep, setKeep] = useState<string>(String(DEFAULT_SURPLUS_KEEP));
@@ -158,16 +188,8 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
 
   const header = (
     <Panel animate>
-      <ScrollHeader title="Ancestral Shrine" meta={`${slots} blessing slot${slots > 1 ? "s" : ""}`} />
-      <div className="flex items-baseline justify-between text-[12px]">
-        <span className="font-semibold text-ink">
-          Devotion <span className="tabular-nums text-gold">{fmtNum(devotion)}</span>
-        </span>
-        <span className="tabular-nums text-ink-3">
-          {drain > 0 ? `−${drain}/min · lasts ${Math.floor(devotion / drain / 60)}h ${Math.floor((devotion / drain) % 60)}m` : `max ${fmtNum(SKILL_TUNING.devotionCap)}`}
-        </span>
-      </div>
-      <ProgressBar className="mt-1" tone="gold" value={devotion / SKILL_TUNING.devotionCap} label="Devotion" />
+      <ScrollHeader title="Ancestral Shrine" meta={`${active.length}/${slots} ${dormant ? "dormant" : "burning"}`} />
+      {devotionLine}
       <p className="sleek-hide mt-2 text-[12px] leading-snug text-ink-3">
         Offerings: Dao Rites XP + Devotion · blessings drain it each minute, offline too
       </p>
@@ -177,30 +199,41 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   if (tab === "blessings") {
     return (
       <div className="space-y-4">
-        {header}
-        <Panel>
-          <ScrollHeader title="Blessings" meta={`${active.length}/${slots} active`} />
-          {devotion < 1 && (
-            <div className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[color:var(--hairline)] bg-paper-4/50 px-3 py-2 text-[12.5px]">
-              <span className="font-semibold text-ink-3">No Devotion</span>
-              {onOpenShrine && (
-                <button type="button" onClick={onOpenShrine} className="pressable tap-40 min-h-[36px] font-semibold text-gold">
-                  Shrine ›
+        {/* The Shrine tab has the shrine's own header; here the Devotion sits once, with the list it feeds. */}
+        <Panel animate>
+          <ScrollHeader
+            title="Blessings"
+            meta={`${active.length}/${slots} ${dormant ? "dormant" : "burning"}`}
+            right={
+              devotion < 1 && onOpenShrine ? (
+                <button type="button" onClick={onOpenShrine} className="pressable tap-40 text-[12.5px] font-semibold text-gold">
+                  Offer ›
                 </button>
-              )}
-            </div>
-          )}
+              ) : undefined
+            }
+          />
+          <div className="mb-3">{devotionLine}</div>
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {BLESSINGS.map((b) => {
+            {blessingOrder.map((b) => {
               const open = lvl >= b.reqLevel && game.realmIndex >= b.reqRealm;
               const on = active.includes(b.id);
+              const lit = on && !dormant;
               const full = !on && active.length >= slots;
               return (
                 <li key={b.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
-                  <ArtSeal category="blessings" id={b.id} glyph={b.glyph} tone={on ? "gold" : open ? "ink" : "muted"} size={36} stamp={on} />
+                  <span className={cx("shrink-0", on && dormant && "opacity-55")}>
+                    <ArtSeal category="blessings" id={b.id} glyph={b.glyph} tone={lit ? "gold" : open ? "ink" : "muted"} size={36} stamp={lit} />
+                  </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-bold leading-tight text-ink">{b.name}</div>
-                    <div className="text-[11.5px] font-semibold text-jade">{b.effectText}</div>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className={cx("truncate text-[14px] font-bold leading-tight", on && dormant ? "text-ink-3" : "text-ink")}>{b.name}</span>
+                      {on && dormant && (
+                        <span className="shrink-0 rounded-full border border-[color:var(--hairline)] px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-ink-3">
+                          Dormant
+                        </span>
+                      )}
+                    </div>
+                    <div className={cx("text-[11.5px] font-semibold", on && dormant ? "text-ink-3" : "text-jade")}>{b.effectText}</div>
                     <div className="text-[11.5px] text-ink-3">{b.costPerMin} Devotion / min</div>
                     {!open && (
                       <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink-3">
@@ -211,9 +244,9 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
                     )}
                   </div>
                   <Button
-                    variant={on ? "gold" : devotion < 1 ? "quiet" : "jade"}
+                    variant={lit ? "gold" : on ? "quiet" : "jade"}
                     size="sm"
-                    disabled={!open || (!on && (full || devotion < 1))}
+                    disabled={!open || (!on && full)}
                     onClick={() => actions.toggleBlessing(b.id)}
                   >
                     {on ? "End" : full ? "Slots full" : "Invoke"}

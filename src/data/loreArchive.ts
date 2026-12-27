@@ -1,6 +1,7 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { playKeys, THEN_FACE } from "../game/realmHall";
 import { CONCORD_SCENES } from "./concord";
+import { coupleEarned, couplePaintings, couples } from "../game/couples";
 import { artFor, artUrls, rawArt } from "./artRegistry";
 import { realmHallOf } from "./realmHalls";
 import { realmNightsOf } from "./realmNights";
@@ -488,6 +489,8 @@ export function galleryUniverse(): string[] {
     ...artUrls(["unwritten", "unwrittennights"]),
     // The Concord of Thrones: the realm maidens' scenes together.
     ...artUrls(["concord"]),
+    // Two companions together: a pair's oil painting (game/couples.ts).
+    ...artUrls(["couples"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1616,6 +1619,34 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     const c = byId(id);
     return Boolean(c && hasMetCompanion(state, c));
   };
+  // Two companions together (game/couples.ts): a pair's oil paintings, kept once their story is woven or their night
+  // has happened. Only pairs you know, and only painted ones.
+  for (const cp of couples()) {
+    const urls = couplePaintings(cp.key);
+    if (!urls.length || !known(cp.a) || !known(cp.b)) continue;
+    const earned = coupleEarned(state, cp);
+    const who = `${nameOf(cp.a)} & ${nameOf(cp.b)}`;
+    const tie = cp.arcs[0]?.title ?? cp.nights[0]?.title ?? "";
+    entries.push({
+      id: `art_couple_${cp.key}`,
+      category: "art_gallery",
+      subCategory: "Entwined Fates",
+      title: who,
+      subtitle: tie,
+      regionOrOrigin: "Inner Pavilion",
+      threatOrTier: "Entwined",
+      unlocked: earned,
+      unlockHint: cp.arcs.length ? "Their fates woven" : "After their shared night",
+      galleryTotal: urls.length,
+      summary: tie,
+      loreText: tie,
+      traitsOrSpecs: [who],
+      spoilsOrEffects: urls.length === 1 ? "1 painting" : `${urls.length} paintings`,
+      imageUrl: earned ? urls[0] : undefined,
+      galleryImages: earned ? urls.map((imageUrl, i) => ({ label: urls.length > 1 ? `${who} ${i + 1}` : who, imageUrl, caption: `${who} · ${tie}` })) : [],
+      accentColor: "amber",
+    });
+  }
   for (const js of JOINT_SCENES) {
     const url = artFor("joint", js.id);
     // Only nights between two women you know (no spoilers for the cast still to come).

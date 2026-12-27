@@ -127,7 +127,8 @@ export const PatronagePanel: React.FC<{
               </Button>
             </div>
           ) : (
-            <span className="text-ink-3">Settling in · {inHours(trouble.dueAt)}</span>
+            // Past its hour but behind another venture's trouble: nothing is asked of you yet, and the next round is open.
+            <span className="text-ink-3">{blocked ? `Settling in · ${inHours(trouble.dueAt)}` : "Quiet for now"}</span>
           )}
         </div>
       )}

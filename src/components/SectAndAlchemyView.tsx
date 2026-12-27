@@ -258,7 +258,8 @@ interface SectAndAlchemyViewProps {
   onBuySeed: (key: CropKey) => void;
   onUpgradeSoil: (index: number) => void;
   onStartStudy: (studyId: string) => void;
-  onStartDrill: (drillId: string, companionId: string) => void;
+  onStartDrill: (drillId: string, who: string, rounds: number) => void;
+  onStopDrill: (jobId: string) => void;
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onVisitGate: () => void;
@@ -694,6 +695,7 @@ const BuildingScreen: React.FC<
   onUpgradeSoil,
   onStartStudy,
   onStartDrill,
+  onStopDrill,
   onBrewPill,
   onConsumePill,
   onOpenCompanionPage,
@@ -925,6 +927,7 @@ const BuildingScreen: React.FC<
             game={game}
             job={jobFor("training")}
             onStartDrill={onStartDrill}
+            onStopDrill={onStopDrill}
             onFocusJob={onFocusJob}
             onOpenUpgrades={openUpgrades}
           />

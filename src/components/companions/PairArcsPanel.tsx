@@ -13,6 +13,9 @@ import { Collapse, PortraitPair, ReqChip, RomanceMark } from "./shared";
 import { arcRomanceShift } from "../../game/interRomance";
 import { Heart } from "lucide-react";
 import { AboutScriptLink } from "../story/AboutScriptLink";
+import { coupleKey, coupleShown } from "../../game/couples";
+import { DaoImg } from "../DaoImg";
+import { Lightbox, type LightboxPlate } from "../world/Lightbox";
 
 const KIND_LABEL: Record<PairArc["kind"], string> = {
   rivals: "Rivals",
@@ -50,6 +53,9 @@ export const PairArcsPanel: React.FC<{
   // One arc open at a time (owner, Dec 2026: every arc's whole scene at once made a very long page). Until you
   // pick one, the first whose scene is ready opens, else the first; the rest show their titles.
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
+  // A woven pair's oil painting (game/couples.ts; the Concord's of the two until they have their own), opened full screen.
+  const [plates, setPlates] = useState<LightboxPlate[] | null>(null);
+  const [plateAt, setPlateAt] = useState(0);
   const readyOf = (arc: PairArc) => {
     const step = arc.steps[arcProgress(gameState, arc.id).step];
     return !!step && arcRestRemaining(gameState, arc, now) === 0 && stepGaps(gameState, arc, step).every((g) => g.met);
@@ -165,16 +171,35 @@ export const PairArcsPanel: React.FC<{
         <div className="mt-3 border-t border-[color:var(--hairline)] pt-2">
           <Collapse title={`Woven · ${done.length}`}>
             <ul className="space-y-2">
-              {done.map(({ arc }) => (
-                <li key={arc.id}>
-                  <div className="text-[12.5px] font-bold text-ink">{arc.title}</div>
-                  <p className="text-[12px] leading-relaxed text-ink-2">{arc.epilogue}</p>
-                </li>
-              ))}
+              {done.map(({ arc }) => {
+                const key = coupleKey(arc.a, arc.b);
+                const art = coupleShown(gameState, key, "mid")[0];
+                const who = `${compMap.get(arc.a)?.name ?? ""} & ${compMap.get(arc.b)?.name ?? ""}`;
+                return (
+                  <li key={arc.id}>
+                    {art && (
+                      <button
+                        type="button"
+                        aria-label={`${who}, their painting`}
+                        onClick={() => {
+                          setPlateAt(0);
+                          setPlates(coupleShown(gameState, key).map((imageUrl) => ({ title: who, subtitle: arc.title, imageUrl })));
+                        }}
+                        className="pressable mb-1.5 block aspect-[4/3] w-full overflow-hidden rounded-lg"
+                      >
+                        <DaoImg src={art} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      </button>
+                    )}
+                    <div className="text-[12.5px] font-bold text-ink">{arc.title}</div>
+                    <p className="text-[12px] leading-relaxed text-ink-2">{arc.epilogue}</p>
+                  </li>
+                );
+              })}
             </ul>
           </Collapse>
         </div>
       )}
+      <Lightbox plates={plates} index={plateAt} onIndex={setPlateAt} onClose={() => setPlates(null)} />
     </Panel>
   );
 };

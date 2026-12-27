@@ -287,7 +287,7 @@ const CookingList: React.FC<{
           name={
             <>
               {d.name}
-              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
             </>
           }
           desc={
@@ -338,7 +338,7 @@ const CookingList: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
-              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </div>
             <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "cooking"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
@@ -408,7 +408,7 @@ const TemperingList: React.FC<{
           name={
             <>
               {d.name}
-              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
             </>
           }
           desc={d.desc}
@@ -438,7 +438,7 @@ const TemperingList: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
-              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
             </div>
             <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "tempering"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
             <ClampText>{d.desc}</ClampText>
@@ -460,6 +460,8 @@ const TemperingList: React.FC<{
   return (
     <Panel>
       <ScrollHeader title="Sessions" meta={status} right={<SkillLink skill="tempering" xp={game.skillXp.tempering ?? 0} />} />
+      {/* What a session is for, in plain sight (owner, Dec 2026: “Body tempering also confusing”). */}
+      <p className="-mt-1 mb-3 truncate text-[11.5px] text-ink-3">Your own body · each level +0.6% power · +1% battle health</p>
       {toolbar}
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
         {now.map(row)}

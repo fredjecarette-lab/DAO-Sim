@@ -6,6 +6,7 @@ import { syncCollection } from "./collectionLog";
 import { HALL_MEMORIES } from "../data/hallMemories";
 import { hallStageEntry, hallStageOf, queueHallMoment } from "./hallStages";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { finishDrillRound } from "./training";
 import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { SPECIALTY_BY_KEY, effectsText } from "../data/regionSpecialties";
@@ -14,7 +15,7 @@ import { CropKey, DailyQuest, GameState, GearRarity, QuestActionType, ResourceKe
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
 import { mandateStatus, tendGardenMandate } from "./gardenMandate";
-import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
+import { LIBRARY_STUDIES } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { outgrownXpMult, paceXpMult } from "../data/skills/xp";
 import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, holdRates, stepLifeSkills } from "./skillsEngine";
@@ -436,30 +437,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     // Through addSkillXp: added raw, a level it crossed was never announced nor its milestone paid.
     return r.skillXp ? addSkillXp(studied, r.skillXp.skill, Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult)) : studied;
   }
-  if (job.station === "training") {
-    const def = TRAINING_DRILLS.find((d) => d.id === job.targetId);
-    const target = prev.companions.find((c) => c.id === job.subjectId);
-    if (!def || !target) return prev;
-    return {
-      ...prev,
-      companions: prev.companions.map((c) => {
-        if (c.id !== target.id) return c;
-        const next = {
-          ...c,
-          level: c.level + def.levels,
-          trust: clampStat(c.trust + (def.trust ?? 0)),
-          awe: clampStat(c.awe + (def.awe ?? 0)),
-        };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      }),
-      log: appendLog(
-        prev.log,
-        prev.day,
-        `${target.name} completed ${def.name} (+${def.levels} Level${def.levels > 1 ? "s" : ""})${focusNote}.`
-      ),
-    };
-  }
+  if (job.station === "training") return finishDrillRound(prev, job);
   if (job.station === "build") {
     const def = BUILDINGS.find((b) => b.id === job.targetId);
     if (!def) return prev;

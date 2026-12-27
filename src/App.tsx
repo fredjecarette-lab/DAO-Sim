@@ -566,6 +566,7 @@ export default function App() {
   const {
     handleFocusJob,
     handleStartDrill,
+    handleStopDrill,
     handleToggleAiFreshProse,
     handleToggleGatheringAiProse,
     handleImportSave,
@@ -4775,6 +4776,7 @@ export default function App() {
             onUpgradeSoil={handleUpgradeSoil}
             onStartStudy={handleStartStudy}
             onStartDrill={handleStartDrill}
+            onStopDrill={handleStopDrill}
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
             onVisitGate={() => handleActionJump("sect", "gate")}

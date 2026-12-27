@@ -178,7 +178,7 @@ const RunningJobBody: React.FC<
           <div className="truncate text-[14px] font-bold leading-tight text-ink">{job.label}</div>
           {(job.count ?? 1) > 1 && (
             <div className="text-[11.5px] font-semibold tabular-nums text-jade">
-              {jobUnitsDue(job, now)}/{job.count} made
+              {jobUnitsDue(job, now)}/{job.count} {station === "training" ? "rounds" : station === "tempering" ? "done" : "made"}
               {(job.failed ?? 0) > 0 && (
                 // The order's tally of failures (data/skills/failure.ts), in ash grey; it pulses as each one lands.
                 <span key={job.failed} className="job-failed ml-1">

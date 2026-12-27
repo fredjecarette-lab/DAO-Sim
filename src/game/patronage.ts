@@ -28,6 +28,9 @@ export const PATRONAGE_RULES = {
   noteEvery: 3,
   /** Trouble comes this many hours after the first tier (from…to, fixed per venture). */
   troubleHours: [3, 8] as const,
+  /** One trouble at a time: the next comes no sooner than this many hours after the last was answered (owner,
+   *  Dec 2026: fifteen ventures funded together brought fifteen setbacks in a row). */
+  troubleGapHours: 6,
   /** Paying the trouble off. */
   troublePay: 40_000,
   /** Leaning on your name needs this much Dread or Renown, and adds this much more. */
@@ -93,10 +96,11 @@ export function nextPatronageCost(state: GameState, id: string): number | null {
   return t >= 3 ? null : PATRONAGE_RULES.costs[t];
 }
 
-/** The trouble has come (or is on its way) and has not been answered: the next tier waits for it. */
-export function troubleBlocks(state: GameState, id: string): boolean {
+/** The next tier waits while the trouble is at the door, or still on its way in its own first hours. A trouble
+ *  that is only waiting its turn behind another venture's holds nothing up. */
+export function troubleBlocks(state: GameState, id: string, now = Date.now()): boolean {
   const t = state.ventures?.[id]?.trouble;
-  return Boolean(t && !t.choice);
+  return Boolean(t && !t.choice && (t.open || now < t.dueAt));
 }
 
 /** The trouble has arrived and waits for your answer. */
@@ -123,7 +127,7 @@ export function fundVenture(state: GameState, id: string, now = Date.now()): Gam
   const v = ventureFor(id);
   const c = state.companions.find((x) => x.id === id);
   const cost = nextPatronageCost(state, id);
-  if (!v || !c || cost === null || !canSponsor(c) || state.stones < cost || troubleBlocks(state, id)) return state;
+  if (!v || !c || cost === null || !canSponsor(c) || state.stones < cost || troubleBlocks(state, id, now)) return state;
   const tier = patronageTier(state, id);
   const prevV = state.ventures?.[id];
   const vs: VentureState = {
@@ -196,20 +200,47 @@ export function troubleToAnnounce(state: GameState): string | null {
   return null;
 }
 
-/** Opens the troubles whose time has come (offline included) and starts the record of ventures funded before
- *  deliveries existed (old saves: deliveries start now, and they never get a trouble). */
+/** A fixed shuffle of the ventures, so which trouble comes first is not always the same companion's. */
+const troubleOrder = (id: string): number => {
+  let h = 2166136261;
+  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return h;
+};
+
+/** Opens a trouble whose time has come (offline included), one at a time: none while another waits for an answer,
+ *  and none within `troubleGapHours` of the last answer. Also starts the record of ventures funded before deliveries
+ *  existed (old saves: deliveries start now, and they never get a trouble). */
 export function stepTroubles(state: GameState, now = Date.now()): GameState {
   let changed = false;
   const ventures = { ...(state.ventures ?? {}) };
   for (const [id, n] of Object.entries(state.patronage ?? {})) {
-    if (!n || !BY_ID.has(id)) continue;
-    const vs = ventures[id];
-    if (!vs) {
-      ventures[id] = { lastReturnAt: now, deliveries: 0 };
+    if (!n || !BY_ID.has(id) || ventures[id]) continue;
+    ventures[id] = { lastReturnAt: now, deliveries: 0 };
+    changed = true;
+  }
+  const waiting = Object.entries(ventures).filter(([, vs]) => vs.trouble?.open && !vs.trouble.choice);
+  // A save from before this rule can hold several open at once: one stays, the rest go back to wait their turn.
+  if (waiting.length > 1) {
+    const keep = (waiting.find(([, vs]) => vs.trouble?.seen) ?? waiting[0])[0];
+    for (const [id, vs] of waiting) {
+      if (id === keep || !vs.trouble) continue;
+      const { open: _open, seen: _seen, ...rest } = vs.trouble;
+      ventures[id] = { ...vs, trouble: rest };
       changed = true;
-    } else if (vs.trouble && !vs.trouble.open && !vs.trouble.choice && now >= vs.trouble.dueAt) {
-      ventures[id] = { ...vs, trouble: { ...vs.trouble, open: true } };
-      changed = true;
+    }
+  }
+  if (waiting.length === 0) {
+    let lastAnswer = 0;
+    for (const vs of Object.values(ventures)) lastAnswer = Math.max(lastAnswer, vs.trouble?.answeredAt ?? 0);
+    if (now - lastAnswer >= PATRONAGE_RULES.troubleGapHours * HOUR) {
+      const due = Object.entries(ventures)
+        .filter(([id, vs]) => state.patronage?.[id] && vs.trouble && !vs.trouble.open && !vs.trouble.choice && now >= vs.trouble.dueAt)
+        .sort((a, b) => troubleOrder(a[0]) - troubleOrder(b[0]));
+      if (due.length > 0) {
+        const [id, vs] = due[0];
+        ventures[id] = { ...vs, trouble: { ...vs.trouble!, open: true } };
+        changed = true;
+      }
     }
   }
   return changed ? { ...state, ventures } : state;

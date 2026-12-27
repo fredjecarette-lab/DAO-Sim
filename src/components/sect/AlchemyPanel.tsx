@@ -95,7 +95,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           name={
             <>
               {pill.name}
-              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag />}
+              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
             </>
           }
           tags={
@@ -142,7 +142,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
-              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag />}
+              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag className="ml-2 inline-block align-[1.5px]" />}
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </span>
             <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>

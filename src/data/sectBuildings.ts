@@ -173,7 +173,7 @@ export const BUILDING_FOR: Record<string, string> = {
   // "· refine it" is added once the Refinery opens (SectAndAlchemyView: REFINE_LINE).
   artifact_forge: "Forge gear",
   scripture_tower: "Study manuals · Grand Archive",
-  martial_arena: "Level up companions · Body Tempering",
+  martial_arena: "Drill companions · temper your body",
   talisman_pavilion: "Scribe talismans",
   spirit_vein: "Stones and Qi · ore, timber, beasts",
   grand_gate: "Visitors · offerings · blessings",
@@ -351,7 +351,8 @@ export interface TrainingDrillDef {
   minLevel: number;
   durationSec: number;
   cost: ItemCost;
-  levels: number;
+  /** Battle experience a round gives at Grounds Lv.1 (game/training.ts drillXp: more with each level of the Grounds). */
+  xp: number;
   trust?: number;
   awe?: number;
 }
@@ -360,38 +361,39 @@ export const TRAINING_DRILLS: TrainingDrillDef[] = [
   {
     id: "sparring",
     name: "Sparring Drill",
-    desc: "Spar with a companion and restore them with a Spirit Qi Pill between rounds.",
+    desc: "Rounds on the sand, a Spirit Qi Pill between them.",
     minLevel: 1,
     durationSec: 60,
     cost: { stones: 15, pills: { qiPill: 1 } },
-    levels: 1,
-    trust: 3,
+    xp: 150,
+    trust: 1,
   },
   {
     id: "blood_marrow",
     name: "Blood-Marrow Tempering",
-    desc: "Temper their muscle and bone with a Blood-Marrow Pill and beast-hide weights.",
+    desc: "Beast-hide weights and a Blood-Marrow Pill for muscle and bone.",
     minLevel: 3,
     durationSec: 150,
     cost: { pills: { demonPill: 1 }, resources: { beast_hide: 2 } },
-    levels: 2,
-    awe: 3,
+    xp: 600,
+    awe: 1,
   },
   {
     id: "meridian_opening",
     name: "Meridian Opening",
-    desc: "Guide a Nine-Star Meridian Pill through their channels, with a beast core as the focus.",
+    desc: "A Nine-Star Meridian Pill guided through the channels, a beast core as the focus.",
     minLevel: 5,
     durationSec: 300,
     cost: { pills: { meridianPill: 1 }, resources: { beast_core: 1 } },
-    levels: 3,
-    trust: 4,
-    awe: 5,
+    xp: 2000,
+    trust: 2,
+    awe: 2,
   },
 ];
 
-export function describeDrillReward(def: TrainingDrillDef): string {
-  const parts = [`+${def.levels} Level${def.levels > 1 ? "s" : ""} (+${def.levels * 28} Power)`];
+export function describeDrillReward(def: TrainingDrillDef, groundsLevel = 1): string {
+  const xp = Math.round(def.xp * (1 + Math.max(0, groundsLevel - 1) * 0.1));
+  const parts = [`+${xp.toLocaleString()} XP`];
   if (def.trust) parts.push(`+${def.trust} Trust`);
   if (def.awe) parts.push(`+${def.awe} Awe`);
   return parts.join(" · ");

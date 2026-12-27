@@ -10,6 +10,7 @@ import { KEEPSAKE_OBJECTS } from "../src/game/taleKeepsake";
 import { STORY_HEIRLOOMS } from "../src/data/storyHeirlooms";
 import { TRAIL_TREASURES } from "../src/data/trails/riddles";
 import { CONCORD_SCENES } from "../src/data/concord";
+import { CONCORD_PAIRS, coupleArtIds, couples } from "../src/game/couples";
 import { playKeys } from "../src/game/realmHall";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
@@ -159,6 +160,9 @@ function catalogueSlots(): Record<string, string[]> {
     realmportraits: REALM_HALLS.flatMap((h) => [...h.places.map((p) => p.id), "regalia", "secret", ...playKeys(h.companionId)].map((k) => `${h.companionId}_${k}`)),
     // The Concord of Thrones (data/concord; game/concord.ts): its painted scenes, 4:3 (the court 16:9 and 3:4).
     concord: CONCORD_SCENES.filter((s) => !s.id.startsWith("couple_")).map((s) => s.id),
+    // Two companions together (game/couples.ts; COUPLES_BRIEF.md): an oil painting per recognised pair, 4:3 like the
+    // Concord's duos; `_2`, `_3` and the pairs the Concord painted are welcome extras (OPTIONAL_ART: never counted).
+    couples: couples().flatMap((c) => coupleArtIds(c.key)),
     refine: ["anvil", "temper", "reforge", "raise", "fuse", "pass", "smelt", "breakdown"],
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
@@ -278,6 +282,10 @@ export const RETIRED_ART = new Set<string>([
   "talks/mingyue_t05", // three hands on the pipa
 ]);
 
+/** Slots that take a picture if one comes but are never asked for as missing: a pair's second and third painting, and
+ *  the pairs the Concord already painted. */
+export const OPTIONAL_ART = (cat: string, id: string): boolean => cat === "couples" && (/_\d$/.test(id) || id in CONCORD_PAIRS);
+
 /** Ids that already have a picture (or are retired), per category. */
 export function existingArt(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
@@ -313,8 +321,9 @@ if (process.argv[1] && /art-catalogue\.ts$/.test(process.argv[1])) {
   const showMissing = process.argv.includes("--missing");
   let total = 0;
   let done = 0;
-  for (const [c, ids] of Object.entries(cat)) {
+  for (const [c, all] of Object.entries(cat)) {
     const painted = (id: string) => have.get(c)?.has(id) || FOUNDING_ART[c]?.includes(id);
+    const ids = all.filter((id) => painted(id) || !OPTIONAL_ART(c, id));
     const got = ids.filter(painted).length;
     total += ids.length;
     done += got;

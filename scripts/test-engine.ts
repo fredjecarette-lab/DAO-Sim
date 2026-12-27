@@ -131,6 +131,7 @@ import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
 import { arcOpen } from "../src/data/pairArcs";
+import { CONCORD_PAIRS, COUPLE_PAINTINGS, coupleArtIds, coupleEarned, coupleKey, coupleOf, couplePaintings, couples } from "../src/game/couples";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
 import { pictureLook, spineOf } from "../src/game/bookSpine";
 import { seasonWeekTime } from "../src/game/seasons";
@@ -182,6 +183,9 @@ import { COMPANION_SLOTS } from "../src/data/martial/slots";
 import { MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
 import { tierForLevel } from "../src/game/combatMath";
 import { VENTURE_STORIES } from "../src/data/patronage/ventureTroubles";
+import { TRAINING_RULES, drillXp, startTraining, stopTraining, xpOf } from "../src/game/training";
+import { TRAINING_DRILLS } from "../src/data/sectBuildings";
+import { stationDurationMs } from "../src/data/timedActions";
 import { clearReadInbox, markInboxRead, unreadMessages } from "../src/game/inbox";
 import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
 import { VENTURES } from "../src/data/patronage/ventures";
@@ -2055,6 +2059,76 @@ test("funding a venture costs stones, needs affection, and adds its bonus and ke
   assert.ok(lines.length >= 3 && lines.length <= 5);
 });
 
+test("venture troubles come one at a time, hours apart", () => {
+  const ids = VENTURES.filter((v) => VENTURE_STORIES[v.companionId]).slice(0, 5).map((v) => v.companionId);
+  assert.ok(ids.length >= 3);
+  const t0 = 1_800_000_000_000;
+  let s: GameState = { ...fresh(), stones: 1e9 };
+  s = { ...s, companions: s.companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection: 50 } : c)) };
+  for (const id of ids) s = fundVenture(s, id, t0);
+  const open = (g: GameState) => ids.filter((id) => troubleOpen(g, id));
+  // A day away: all are due, one has come.
+  s = stepVentures(s, t0 + 24 * HOUR_MS, () => 0.5);
+  assert.equal(open(s).length, 1, "one trouble, not five");
+  const first = open(s)[0];
+  // Those waiting their turn no longer hold their venture's next tier.
+  const other = ids.find((id) => id !== first)!;
+  assert.ok(!troubleBlocks(s, other, t0 + 24 * HOUR_MS));
+  assert.ok(troubleBlocks(s, first, t0 + 24 * HOUR_MS));
+  // Still one for as long as it is unanswered.
+  assert.deepEqual(open(stepVentures(s, t0 + 72 * HOUR_MS, () => 0.5)), [first]);
+  // Answered: quiet for the gap, then the next.
+  const at = t0 + 25 * HOUR_MS;
+  s = answerTrouble(s, first, "trust", 0, at);
+  assert.equal(open(stepVentures(s, at + (PATRONAGE_RULES.troubleGapHours - 1) * HOUR_MS, () => 0.5)).length, 0, "quiet after an answer");
+  s = stepVentures(s, at + PATRONAGE_RULES.troubleGapHours * HOUR_MS, () => 0.5);
+  assert.equal(open(s).length, 1);
+  assert.notEqual(open(s)[0], first);
+  // A save from before the rule, with several open: one stays, the rest go back to waiting.
+  const old: GameState = { ...s, ventures: Object.fromEntries(Object.entries(s.ventures ?? {}).map(([id, vs]) => [id, vs.trouble && !vs.trouble.choice ? { ...vs, trouble: { ...vs.trouble, open: true } } : vs])) };
+  assert.ok(open(old).length >= 2);
+  assert.equal(open(stepVentures(old, at + 7 * HOUR_MS, () => 0.5)).length, 1);
+});
+
+test("a drill is an order of rounds of battle experience, for one or for the whole sect", () => {
+  let s: GameState = { ...fresh(), stones: 1e6 };
+  const three = s.companions.filter((c) => !c.staysInDomain).slice(0, 3).map((c) => c.id);
+  s = {
+    ...s,
+    buildings: { ...s.buildings, martial_arena: 1 },
+    pills: { ...s.pills, qiPill: 50 },
+    companions: s.companions.map((c) => (three.includes(c.id) ? { ...c, recruited: true, level: c.id === three[0] ? 5 : 1, combatXp: 0 } : { ...c, recruited: false })),
+  };
+  const def = TRAINING_DRILLS[0];
+  const t0 = 1_800_000_000_000;
+  const unit = stationDurationMs(def.durationSec, 1);
+  // Ten rounds for one companion: paid up front, delivered round by round.
+  let a = startTraining(s, def.id, three[1], 10, t0);
+  assert.equal(a.pills.qiPill, 40);
+  assert.equal(startTraining(a, def.id, three[2], 1, t0), a, "one order at a time");
+  a = completeFinishedJobs(a, t0 + unit * 4 + 5);
+  const c1 = a.companions.find((c) => c.id === three[1])!;
+  assert.equal(c1.combatXp, drillXp(def, 1) * 4);
+  assert.ok(c1.level > 1, "experience becomes levels");
+  // Stopping gives back the six rounds not run.
+  const job = a.jobs!.find((j) => j.station === "training")!;
+  const stopped = stopTraining(a, job.id, t0 + unit * 4 + 10);
+  assert.equal(stopped.pills.qiPill, 46);
+  assert.ok(!stopped.jobs!.some((j) => j.station === "training"));
+  // The whole sect: every round goes to whoever is lowest, so nobody is left behind.
+  let b = startTraining(s, def.id, TRAINING_RULES.wholeSect, 12, t0);
+  b = completeFinishedJobs(b, t0 + unit * 12 + 5);
+  const lv = (id: string) => b.companions.find((c) => c.id === id)!;
+  assert.equal(lv(three[0]).level, 5, "the strongest waits");
+  assert.ok(lv(three[1]).level > 1 && lv(three[2]).level > 1);
+  assert.ok(Math.abs(lv(three[1]).level - lv(three[2]).level) <= 1);
+  // A level given flat in older saves keeps its worth: experience starts from the level's floor.
+  assert.equal(xpOf({ level: 5, combatXp: 0 }), XP_TABLE[5]);
+  // Nobody trains past the top.
+  const top = { ...s, companions: s.companions.map((c) => (three.includes(c.id) ? { ...c, level: 99 } : c)) };
+  assert.equal(startTraining(top, def.id, TRAINING_RULES.wholeSect, 5, t0), top);
+});
+
 test("venture trouble arrives offline, blocks the next tier, and remembers your answer", () => {
   const { s: s0, id } = patron();
   const t0 = 1_800_000_000_000;
@@ -2904,6 +2978,41 @@ test("Gemini model picker finds a fast, current model from the key's own list", 
   assert.deepEqual(rankModels(listed).slice(0, 3), ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-4-hydrogen"], "fallbacks in order");
   assert.ok(isModelMissing(new Error('{"error":{"code":404,"message":"models/gemini-2.5-flash is not found for API version v1beta"}}')));
   assert.ok(!isModelMissing(new Error("API key not valid")));
+});
+
+test("each pair the game recognises has one painting slot, whichever of the two is named first", () => {
+  const all = couples();
+  const ids = new Set(fresh().companions.map((c) => c.id));
+  assert.ok(all.length >= 39, "the arcs' pairs and the pairs that only share a night");
+  assert.equal(new Set(all.map((c) => c.key)).size, all.length, "each pair once");
+  for (const c of all) {
+    assert.ok(ids.has(c.a) && ids.has(c.b), `${c.key}: both are companions`);
+    assert.ok(c.a < c.b && c.key === `${c.a}_${c.b}`, `${c.key}: alphabetical`);
+    assert.equal(coupleKey(c.b, c.a), c.key);
+    assert.equal(coupleOf(c.b, c.a), c);
+    assert.ok(c.arcs.length + c.nights.length > 0, `${c.key}: a story or a night`);
+    assert.equal(coupleArtIds(c.key).length, COUPLE_PAINTINGS);
+  }
+  // The slot is known to the art checks (art-intake, the orphan test), extras included.
+  const slots = buildCatalogue().couples;
+  assert.ok(slots.includes("qingxue_waner") && slots.includes("qingxue_waner_2") && !slots.includes("waner_qingxue"));
+  // The pairs the Concord painted are real pairs, and their Concord scenes exist.
+  for (const [key, scene] of Object.entries(CONCORD_PAIRS)) {
+    assert.ok(all.some((c) => c.key === key), `${key} is a pair`);
+    assert.ok(concordScene(scene), `${scene} is a Concord scene`);
+  }
+  // Outside the app there is no art: nothing shows.
+  assert.deepEqual(couplePaintings("qingxue_waner"), []);
+  // Kept once their story is woven, or once their night has happened.
+  const base = fresh();
+  const woven = all.find((c) => c.arcs.length && !c.nights.length)!;
+  const arc = woven.arcs[0];
+  assert.equal(coupleEarned(base, woven), false);
+  assert.equal(coupleEarned({ ...base, pairArcs: { [arc.id]: { step: arc.steps.length - 1, lastAt: 0, choices: [] } } }, woven), false, "not before the last step");
+  assert.equal(coupleEarned({ ...base, pairArcs: { [arc.id]: { step: arc.steps.length, lastAt: 0, choices: [] } } }, woven), true);
+  const night = all.find((c) => !c.arcs.length)!;
+  assert.equal(coupleEarned(base, night), false);
+  assert.equal(coupleEarned({ ...base, sceneLog: { [`joint_${night.nights[0].id}`]: { count: 1, last: 0 } } }, night), true);
 });
 
 test("every drop-in picture fills a slot the game looks up", () => {

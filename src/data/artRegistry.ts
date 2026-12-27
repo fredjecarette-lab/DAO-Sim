@@ -19,6 +19,7 @@
 //   throne/hall, throne/hall_empress, throne/conclave, throne/seal_rite, audience/<petitionId>   the Throne Audience (THRONE_BRIEF.md; 16:9)
 //   seals/<officeId>, petitioners/<figure>   office seals (cut-out squares) and petitioners (cut-out full figures)
 //   sworn/<companionId>.webp        a realm sovereign sworn to you (the Sworn ceremony; SWORN_BRIEF.md; 9:16)
+//   couples/<idA>_<idB>.webp        two companions together, ids in alphabetical order (game/couples.ts; COUPLES_BRIEF.md; 4:3 oil)
 //   looks/<companionId>_<outfit>, boudoir/<companionId>_<theme>, nights/<companionId>_<theme>   more of each companion (companionWardrobe.ts)
 import { SOFT_ART } from "./softArt";
 
@@ -55,7 +56,7 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
 // scene, a banner, a tile. Full-screen paintings keep the original.
 let MID_FILES: Record<string, string> = {};
 try {
-  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights,unwrittennights,concord,ascent,seasons,lantern}/**/*.{webp,png,jpg}", {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights,unwrittennights,concord,couples,ascent,seasons,lantern}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?mid",
     import: "default",
@@ -149,9 +150,10 @@ export function thumbFor(url: string): string {
 const KEY_OF_ANY_URL = new Map<string, string>(KEY_OF_URL);
 for (const m of [MID_BY_KEY, THUMB_BY_KEY]) for (const [key, url] of m) KEY_OF_ANY_URL.set(url, key);
 
-// The oil paintings: the rare, more lifelike ones (her realm nights, the Unwritten nights, the Concord). The seasons'
-// boudoir sets are close but drawn with ink outlines, and there are 250 of them: they are not counted.
-const OIL_ART = /^(realmnights|unwrittennights|concord)\//;
+// The oil paintings: the rare, more lifelike ones (her realm nights, the Unwritten nights, the Concord, the pairs'
+// paintings). The seasons' boudoir sets are close but drawn with ink outlines, and there are 250 of them: they are
+// not counted.
+const OIL_ART = /^(realmnights|unwrittennights|concord|couples)\//;
 /** Whether a painting (any of its URLs) is one of the oil paintings: the Archive foils their tiles (`HoloFoil`). */
 export function isOilArt(url: string): boolean {
   const key = KEY_OF_ANY_URL.get(url);

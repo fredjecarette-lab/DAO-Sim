@@ -3,11 +3,10 @@
 import { normalizeState } from "../data/gameData";
 import { ProtagonistPoseId } from "../types/game";
 import { sound } from "../utils/sound";
-import { TRAINING_DRILLS, canPay, payCost } from "../data/sectBuildings";
-import { JobStation, createJob, focusJob, getJob, stationDurationMs, rechainStation } from "../data/timedActions";
+import { JobStation, focusJob, getJob, rechainStation } from "../data/timedActions";
+import { startTraining, stopTraining } from "../game/training";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
-import { appendLog } from "../game/engine";
 
 export function useMiscActions(
   game: GameState,
@@ -30,31 +29,14 @@ export function useMiscActions(
     });
   };
 
-  const handleStartDrill = (drillId: string, companionId: string) => {
-    const def = TRAINING_DRILLS.find((d) => d.id === drillId);
-    if (!def) return;
+  const handleStartDrill = (drillId: string, who: string, rounds = 1) => {
     setGame((prev) => {
-      if (getJob(prev, "training")) return prev;
-      const lvl = prev.buildings.martial_arena ?? 0;
-      const comp = prev.companions.find((c) => c.id === companionId);
-      if (!comp || !comp.recruited || comp.staysInDomain) return prev;
-      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
-      sound.meditate();
-      const job = createJob(
-        "training",
-        def.id,
-        `${def.name}: ${comp.name}`,
-        stationDurationMs(def.durationSec, lvl),
-        Date.now(),
-        comp.id
-      );
-      return {
-        ...payCost(prev, def.cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `${comp.name} began ${def.name} at the Training Grounds.`),
-      };
+      const next = startTraining(prev, drillId, who, rounds);
+      if (next !== prev) sound.meditate();
+      return next;
     });
   };
+  const handleStopDrill = (jobId: string) => setGame((prev) => stopTraining(prev, jobId));
 
   const handleToggleAiFreshProse = () => {
     setGame((prev) => ({ ...prev, aiFreshProse: !prev.aiFreshProse }));
@@ -91,6 +73,7 @@ export function useMiscActions(
   return {
     handleFocusJob,
     handleStartDrill,
+    handleStopDrill,
     handleToggleAiFreshProse,
     handleToggleGatheringAiProse,
     handleImportSave,

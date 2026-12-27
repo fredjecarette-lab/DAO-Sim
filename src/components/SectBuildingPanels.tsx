@@ -37,6 +37,10 @@ import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
 import { BackLink, Button, ChoicePicker, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
+import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, trainees } from "../game/training";
+import { BatchPicker } from "./skills/skillUi";
+import { formatNum } from "../utils/formatNum";
+import { scrollToWork } from "../utils/scrollToWork";
 import { Portrait } from "./companions/shared";
 import { Lock } from "lucide-react";
 import { skipWhileClosed } from "../utils/closedSheet";
@@ -481,7 +485,9 @@ const HallWorkRow: React.FC<{
   /** "Archive Lv.2" while it is closed. */
   lock?: string;
   action: React.ReactNode;
-}> = ({ seal, name, desc, reward, lines, lock, action }) => {
+  /** An order of several rounds: the costs are shown for all of them. */
+  times?: number;
+}> = ({ seal, name, desc, reward, lines, lock, action, times = 1 }) => {
   const sleek = useSleek();
   const [open, setOpen] = useState(false);
   const needs: NeedSpec[] = lines.map((l) => {
@@ -510,7 +516,7 @@ const HallWorkRow: React.FC<{
           {lines.length === 0 ? (
             <span className="text-[11.5px] font-semibold text-jade">Free</span>
           ) : sleek ? (
-            <SleekNeeds needs={needs} times={1} />
+            <SleekNeeds needs={needs} times={times} />
           ) : (
             <CostChipRow lines={lines} />
           )}
@@ -591,71 +597,105 @@ export const LibraryPanel: React.FC<{
 // Training Grounds
 // ---------------------------------------------------------------------------
 
+/** “All” on the rounds tray: as many as the supplies and a night away allow (game/training.ts maxRounds). */
+const TRAIN_ALL = 100_000;
+
 export const TrainingGroundsPanel: React.FC<{
   game: GameState;
   job: TimedJob | null;
-  onStartDrill: (drillId: string, companionId: string) => void;
+  onStartDrill: (drillId: string, who: string, rounds: number) => void;
+  onStopDrill: (jobId: string) => void;
   onFocusJob: (station: JobStation) => void;
   onOpenUpgrades: () => void;
-}> = ({ game, job, onStartDrill, onFocusJob, onOpenUpgrades }) => {
+}> = ({ game, job, onStartDrill, onStopDrill, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.martial_arena ?? 0;
-  const roster: Companion[] = game.companions.filter((c) => c.recruited && !c.staysInDomain);
-  const [pickedId, setPickedId] = useState<string | null>(roster[0]?.id ?? null);
-  const picked = roster.find((c) => c.id === pickedId) ?? roster[0] ?? null;
+  // Lowest first: they are the ones a drill does most for. Those at the top are done.
+  const roster: Companion[] = trainees(game).sort((a, b) => a.level - b.level);
+  const everyone = game.companions.filter((c) => c.recruited && !c.staysInDomain).length;
+  const SECT = TRAINING_RULES.wholeSect;
+  const [who, setWho] = useState<string>(SECT);
+  const [rounds, setRounds] = useState(10);
+  const picked = roster.find((c) => c.id === who) ?? null;
+  const sect = !picked;
+  const next = nextTrainee(game);
   const drills = splitSoon(TRAINING_DRILLS, (d) => level >= d.minLevel);
   const drillRow = (d: (typeof TRAINING_DRILLS)[number]) => {
-            const unlocked = level >= d.minLevel;
-            const lines = costLines(game, d.cost);
-            const ok = lines.every((l) => l.ok);
-            const can = unlocked && ok && !job && Boolean(picked);
-            return (
-              <HallWorkRow
-                key={d.id}
-                seal={<Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />}
-                name={d.name}
-                desc={d.desc}
-                reward={describeDrillReward(d)}
-                lines={lines}
-                lock={unlocked ? undefined : `Grounds Lv.${d.minLevel}`}
-                action={
-                  <Button
-                    variant={can ? "primary" : "ghost"}
-                    size="sm"
-                    className="w-full whitespace-nowrap !px-2"
-                    disabled={!can}
-                    onClick={() => picked && onStartDrill(d.id, picked.id)}
-                  >
-                    {job ? "Training…" : !picked ? "No trainee" : `Train · ${formatDuration(stationDurationMs(d.durationSec, level))}`}
-                  </Button>
-                }
-              />
-            );
+    const unlocked = level >= d.minLevel;
+    const most = maxRounds(game, d);
+    const n = Math.max(1, Math.min(rounds, most));
+    const can = unlocked && most >= 1 && !job && roster.length > 0;
+    const unit = stationDurationMs(d.durationSec, level);
+    return (
+      <HallWorkRow
+        key={d.id}
+        seal={<Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />}
+        name={d.name}
+        desc={d.desc}
+        reward={`${describeDrillReward(d, level)} · ${formatDuration(unit)}`}
+        lines={costLines(game, d.cost)}
+        times={n}
+        lock={unlocked ? undefined : `Grounds Lv.${d.minLevel}`}
+        action={
+          <Button
+            variant={can ? "primary" : "ghost"}
+            size="sm"
+            className="w-full whitespace-nowrap !px-2"
+            disabled={!can}
+            onClick={() => {
+              onStartDrill(d.id, sect ? SECT : picked.id, n);
+              scrollToWork();
+            }}
+          >
+            {job ? "Training…" : roster.length === 0 ? "No trainee" : most < 1 ? "Train" : `Train ×${formatNum(n)}`}
+          </Button>
+        }
+      />
+    );
   };
+  const prog = picked ? levelProgress(picked) : null;
   return (
     <div className="space-y-4">
-      {job && <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} />}
+      {job && (
+        <div data-work-top>
+          <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopDrill} />
+        </div>
+      )}
       {level === 0 && <BuildFirstNotice name="Training Grounds" onOpenUpgrades={onOpenUpgrades} />}
 
       <Panel>
-        <ScrollHeader title="Trainee" meta={roster.length || undefined} />
-        {roster.length === 0 ? (
+        <ScrollHeader title="Trainee" meta={everyone ? `${roster.length}/${everyone}` : undefined} />
+        {everyone === 0 ? (
           <p className="text-[12px] text-ink-3">No companions yet · recruit at the Mountain Gate</p>
+        ) : roster.length === 0 ? (
+          <p className="text-[12px] text-ink-3">Everyone stands at Lv.{TRAINING_RULES.maxLevel}</p>
         ) : (
-          // One chip that unrolls the roster (like the Garden Keeper's), so the Drills sit right below it (a 4-wide
-          // grid of every companion pushed the Train buttons 1,500 px down). Highest level first.
-          <ChoicePicker
-            label="Trainee"
-            value={picked?.id ?? ""}
-            onChange={(id) => setPickedId(id)}
-            options={[...roster]
-              .sort((a, b) => b.level - a.level)
-              .map((c) => ({
-                value: c.id,
-                label: c.name,
-                sub: `Lv.${c.level}`,
-                icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
-              }))}
-          />
+          <>
+            {/* One chip that unrolls the roster (like the Garden Keeper's), so the Drills sit right below it. The first
+                choice trains everyone in turn, so an order needs no picking at all. */}
+            <ChoicePicker
+              label="Trainee"
+              value={sect ? SECT : picked.id}
+              onChange={setWho}
+              options={[
+                { value: SECT, label: "Whole sect", sub: next ? `Lowest first · ${next.name} Lv.${next.level}` : "Lowest first", icon: <Seal glyph="宗" tone="jade" size={32} /> },
+                ...roster.map((c) => ({
+                  value: c.id,
+                  label: c.name,
+                  sub: `Lv.${c.level}`,
+                  icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+                })),
+              ]}
+            />
+            {picked && prog && (
+              <div className="mt-3 flex items-center gap-2 text-[11.5px] tabular-nums text-ink-3">
+                <span className="shrink-0 font-bold text-ink-2">Lv.{picked.level}</span>
+                <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-paper-4">
+                  <span className="block h-full origin-left rounded-full bg-jade" style={{ transform: `scaleX(${prog.ratio})` }} />
+                </span>
+                <span className="shrink-0">{formatNum(prog.left)} XP to Lv.{picked.level + 1}</span>
+              </div>
+            )}
+          </>
         )}
       </Panel>
 
@@ -664,8 +704,15 @@ export const TrainingGroundsPanel: React.FC<{
           title="Drills"
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Grounds · 1/1" : level > 0 ? "Grounds · idle · 0/1" : `${TRAINING_DRILLS.length}`}</span>}
         />
-        {/* What a level is for, in plain sight (owner, Dec 2026: “not sure what to do” at the Training Grounds). */}
-        <p className="-mt-1 truncate text-[11.5px] text-ink-3">Each level · harder hits · faster at work</p>
+        {/* What a round is for, in plain sight (owner, Dec 2026: “not sure what to do” at the Training Grounds). */}
+        <p className="-mt-1 mb-3 truncate text-[11.5px] text-ink-3">Battle experience · the hunt’s levels · runs while away</p>
+        <BatchPicker
+          value={rounds}
+          max={TRAIN_ALL}
+          all
+          onChange={setRounds}
+          info="Rounds run one after another, while you are away too · supplies paid up front · stopping gives back the rest. Each level of the Grounds: +10% experience, shorter rounds."
+        />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {drills.now.map(drillRow)}
         </Stagger>

@@ -17,6 +17,7 @@ export const CARD_KINDS: { sub: string; label: string; glyph: string }[] = [
   { sub: "Weddings", label: "Weddings", glyph: "囍" },
   { sub: "Dreams Come True", label: "Dreams", glyph: "夢" },
   { sub: "The Concord", label: "The Concord", glyph: "合" },
+  { sub: "Entwined Fates", label: "Entwined", glyph: "雙" },
   { sub: "Her Realm", label: "Her realm", glyph: "域" },
   { sub: "The Unwritten", label: "The Unwritten", glyph: "破" },
   { sub: "The Seasons", label: "Seasons", glyph: "季" },

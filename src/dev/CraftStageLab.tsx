@@ -44,7 +44,7 @@ const Lab: React.FC = () => {
   const only = q.get("only");
   // ?temper=1: one tempering trial of each kind.
   if (q.get("temper")) {
-    const ids = ["core_infusion", "cinnabar_baptism", "frost_trial", "void_pressure", "kui_drum_trial", "nether_needles", "iron_sand_bath", "astral_horn_steeping"];
+    const ids = ["hide_scrub", "iron_sand_bath", "core_infusion", "resin_steam", "qilin_marrow", "astral_horn_steeping", "nether_needles", "cinnabar_baptism", "frost_trial", "void_pressure", "kui_drum_trial"];
     return (
       <div style={{ width: 390, padding: 12, background: "var(--paper)", minHeight: "100vh" }}>
         {ids.map((id) => (

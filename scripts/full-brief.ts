@@ -182,6 +182,13 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "19_keepsakes"));
   parts.push({ dir: "19_keepsakes", title: "Keepsakes", brief: "KEEPSAKE_GEAR_BRIEF.md", n: count(log), note: "each companion's tale and court keepsake and each chapter heirloom, its own icon" });
 }
+// 20. The pairs' oil paintings (references: each person's main portrait and three of the oil series).
+{
+  const zip = path.join(stage, "couples.zip");
+  const log = tsx("couples-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "20_couples"));
+  parts.push({ dir: "20_couples", title: "Pairs", brief: "COUPLES_BRIEF.md", n: count(log), note: "an oil painting of each pair of companions whose stories entwine or who share a night" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
@@ -217,6 +224,7 @@ const readme = [
   "books/<id>.webp, bookpages/<id>.webp",
   "sworn/<companion id>.webp",
   "campaign/<realm id>_<1|2|3>.webp",
+  "couples/<idA>_<idB>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

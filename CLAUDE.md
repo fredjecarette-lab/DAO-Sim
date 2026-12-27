@@ -155,9 +155,16 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `src/data/unwrittenNights/`, rules `game/unwrittenNights.ts`, card on her page's Stats tab, played by
   `companions/NightScene.tsx`, shared with the realm maidens' nights): two oil paintings `unwrittennights/<id>_front|back`
   (Gemini's "companions-boudoir-oil-v3" series, the realm maidens' oil style; mostly 3:4, a 4:3 one is shown whole).
-  The oil paintings are the exclusive ones (`isOilArt` in artRegistry.ts: realmnights, unwrittennights, concord; the more
+  The oil paintings are the exclusive ones (`isOilArt` in artRegistry.ts: realmnights, unwrittennights, concord, couples; the more
   lifelike series, not the outlined seasons' boudoir sets): the Archive foils their tiles like a holo card (`HoloFoil` in ui,
   `.holo-foil`; it rests off screen). Keep it faint (owner, Dec 2026: “very subtle”, it must not spoil the painting).
+  The pairs (`game/couples.ts`: two companions with a pair arc or a shared night, 39 of them) take an oil painting of the two,
+  `couples/<idA>_<idB>` (ids in alphabetical order: `coupleKey`; more as `_2`, `_3`; 4:3, 2048 × 1536 like the Concord's duos):
+  it heads their woven story (`companions/PairArcsPanel.tsx`, "mid"; the Concord's painting of the two until then, `CONCORD_PAIRS`)
+  and joins the Gallery's Entwined kind once their arc is woven or their night has happened; unpainted, nothing shows.
+  `COUPLES_BRIEF.md`, from `npx tsx scripts/couples-brief.ts --zip <out>` (how each pair is dressed and what it shows is the
+  script's `SHOW`: lovers, the series' lingerie look, evening silk, family, or dressed for any pair with a man; a new pair
+  needs a line there). About 0.5 MiB a painting plus its "mid" copy: check the APK's 2 GiB limit before a batch of them lands.
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`.
   Pictures saved smaller than the phone shows them (boudoir portraits in `src/assets/images` under 700 px, bond and shared
@@ -190,6 +197,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   combat level (`game/shadow.ts`, `data/shadow/`, `shadow/ShadowCard.tsx`) and the world's two tellings of your deeds, read
   from the Chronicle's annals (`game/rumours.ts`, `data/rumours/`, `rumours/WordOfYou.tsx`); their cards share `MomentHero`
   (painted header with motes, `companions/moments.css`).
+- Training Grounds drills (`game/training.ts`): an order of rounds (amount picker, up to 12 h), for one companion or the
+  whole sect (each round to the lowest), giving battle experience on the hunt's levels (`combatXp`, to Lv.99); it runs
+  while away and a stop gives back the rounds not run. Never a flat level. Venture troubles (`game/patronage.ts`
+  `stepTroubles`) come one at a time, `troubleGapHours` after the last answer (owner, Dec 2026: fifteen in a row);
+  a trouble waiting its turn does not hold its venture's next round.
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to

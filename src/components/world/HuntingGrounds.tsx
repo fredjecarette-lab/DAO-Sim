@@ -7,7 +7,6 @@ import { TROPHIES } from "../../data/collection";
 import { CUB_ODDS, GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
 import { openCollectionLog } from "../collection/CollectionLog";
 import { scrollToWork } from "../../utils/scrollToWork";
-import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { activeHuntView } from "../../game/huntView";
@@ -20,7 +19,6 @@ import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
 import { SET_BONUS } from "../../data/martial/gearLines";
 import { calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
-import { getDish } from "../../data/skills/recipes";
 import {
   bestiaryTier,
   combatLevel,
@@ -63,6 +61,7 @@ import { featureOpen } from "../../game/storyUnlocks";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 import { FoodButton, FoodSheet } from "./FoodSheet";
+import { dishHealFor, firstFood, healShare } from "../../game/provisions";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
@@ -175,7 +174,8 @@ export const HuntingGrounds: React.FC<{
     }
   };
 
-  const dish = getDish(game.lifeSkills?.provisionDishId);
+  // The dish eaten first: your choice, else the best healer you hold (under "best first" the header named no dish).
+  const dish = firstFood(game);
   const dishCount = dish ? game.lifeSkills.dishes[dish.id] ?? 0 : 0;
   const totalFood = Object.values(game.lifeSkills?.dishes ?? {}).reduce((s, v) => s + (v ?? 0), 0);
   const sets = Object.entries(rates.protoGearBonus.sets).filter(([, c]) => c >= 2);
@@ -240,7 +240,7 @@ export const HuntingGrounds: React.FC<{
                   <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
                   <div className="text-[11.5px] text-ink-3">
                     {/* The count sits in the line, not on the picture (it covered the dish). */}
-                    {dish ? `Heals ${formatNum(dishHeal(dish))} · ${formatNum(dishCount)} left` : ""}
+                    {dish ? `Heals ${healShare(game, dish, prof.maxHp)}% · ${formatNum(dishHealFor(game, dish))} · ${formatNum(dishCount)} left` : ""}
                     {!dish || totalFood !== dishCount
                       ? `${dish ? " · " : ""}${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
                       : ""}

@@ -23,6 +23,10 @@ interface MountainSectMapProps {
   upgradeReady: Record<string, boolean>;
   /** Building currently under construction (gold 工 seal on the plaque). */
   constructingId: string | null;
+  /** Halls with an empty desk that could be working (ids joined by commas: a small 閒 seal on the medal). */
+  idle?: string;
+  /** Halls waiting for the builders, in order (ids joined by commas: their place on the medal). */
+  queued?: string;
   /** Tapping a building opens its own screen. */
   onOpenBuilding: (buildingId: string) => void;
   /** Opens the Sect style picker (small button under the map). */
@@ -308,6 +312,7 @@ const StardustHalo: React.FC = () => {
 function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean {
   if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
   if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
+  if (a.idle !== b.idle || a.queued !== b.queued) return false;
   if (Boolean(a.throne) !== Boolean(b.throne) || a.throne?.waiting !== b.throne?.waiting) return false;
   if ([...(a.hidden ?? [])].join() !== [...(b.hidden ?? [])].join()) return false;
   const strollKey = (cs: MountainSectMapProps["companions"]) =>
@@ -327,11 +332,15 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   arrivedVisitorsCount,
   upgradeReady,
   constructingId,
+  idle,
+  queued,
   onOpenBuilding,
   onOpenStyle,
   throne,
   hidden,
 }) => {
+  const idleHalls = idle ? idle.split(",") : [];
+  const queuedHalls = queued ? queued.split(",") : [];
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
   const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -396,7 +405,9 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
             [art.imageFilter, tier === "ruins" ? "grayscale(1) contrast(0.92) brightness(1.06)" : tier === "dormant" ? "grayscale(0.55) contrast(0.95)" : ""]
               .filter(Boolean)
               .join(" ") || undefined;
-          const status = constructing ? ", restoring" : affordable ? ", upgrade available" : "";
+          const place = constructing ? 0 : queuedHalls.indexOf(b.id) + 1;
+          const deskIdle = idleHalls.includes(b.id);
+          const status = `${constructing ? ", restoring" : affordable ? ", upgrade available" : place > 0 ? `, ${place} in the builders' queue` : ""}${deskIdle ? ", a desk stands idle" : ""}`;
           const visitorText = visitors > 0 ? `, ${visitors} visitor${visitors > 1 ? "s" : ""} waiting` : "";
 
           return (
@@ -489,6 +500,21 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                         升
                       </span>
                     )}
+                  </span>
+                )}
+                {!constructing && !affordable && place > 0 && (
+                  <span
+                    aria-hidden="true"
+                    data-badge=""
+                    className="absolute right-[-3px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-[3px] px-[3px] text-[10.5px] font-bold tabular-nums leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.9),0_2px_4px_rgba(10,10,14,0.35)]"
+                    style={{ background: "#5b5a63" }}
+                  >
+                    {place}
+                  </span>
+                )}
+                {deskIdle && visitors === 0 && (
+                  <span aria-hidden="true" data-badge="" className={cx(STATUS_SEAL, "absolute left-[-3px] top-[-1px]")} style={{ background: "#2b2b33" }}>
+                    閒
                   </span>
                 )}
                 {visitors > 0 && (

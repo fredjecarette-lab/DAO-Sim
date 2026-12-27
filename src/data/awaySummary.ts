@@ -219,7 +219,7 @@ export function buildAwaySummary(
     skillLevels,
     skillXp,
     blessingsFaded:
-      (before.lifeSkills?.activeBlessings?.length ?? 0) > 0 && (after.lifeSkills?.activeBlessings?.length ?? 0) === 0,
+      (before.lifeSkills?.activeBlessings?.length ?? 0) > 0 && (before.lifeSkills?.devotion ?? 0) > 0 && !((after.lifeSkills?.devotion ?? 0) > 0),
     readyHerbs: after.plots.filter((p) => p.crop && p.endTime <= now).length,
     readyMissions: (after.activeMissions ?? []).filter((m) => m.endTime <= now).length,
   };

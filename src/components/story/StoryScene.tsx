@@ -58,7 +58,7 @@ export const StoryScene: React.FC<{
       : null;
   const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
   // A story-led game: what this scene opens, and where its task is done.
-  const opened = game.storyLed ? featuresOpenedBy(beat) : [];
+  const opened = game.storyLed ? featuresOpenedBy(beat, game) : [];
   return (
     <LoreScope>
     <div>

@@ -111,7 +111,12 @@ export interface SkillsState {
   dishes: Record<string, number>;
   /** Dish eaten automatically in combat when health is low. */
   provisionDishId: string | null;
+  /** The one-time look at an old save's hunting food has been taken (data/skills/state.ts). Optional. */
+  provisionReviewed?: boolean;
   buffs: ActiveBuff[];
+  /** The item each kind of buff is told to keep up: used again by itself when its buff lapses, while the bag
+   *  holds one (game/consumables.ts). Optional: older saves keep nothing up. */
+  keepUp?: Partial<Record<BuffSource, string>>;
   /** Spirit pet ids found. */
   pets: string[];
   /** Skilling outfit pieces found, per craft (data/skills/outfits.ts). Optional: older saves. */

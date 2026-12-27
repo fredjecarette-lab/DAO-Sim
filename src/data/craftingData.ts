@@ -890,7 +890,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 95,
     materials: { thunder_wood: 2, demon_core: 1, spirit_ink: 3 },
     costStones: 110,
-    desc: "A cultivation manual annotated in your own hand. Give it to a companion: +1 level, +6 Affection and +5 Trust.",
+    desc: "A cultivation manual annotated in your own hand. Give it to a companion: +8,000 battle experience, +6 Affection (Brotherhood for a man) and +5 Trust.",
   },
 ];
 
@@ -1007,13 +1007,13 @@ export const STEWARD_STATIONS: {
     id: "garden",
     name: "Spirit Garden Keeper",
     roleLabel: "Auto-Garden",
-    desc: "A companion who tends the Mystic Herb Terrace: harvests ripe plots, replants your chosen seed and waters every cycle.",
+    desc: "A companion who tends the Mystic Herb Terrace: harvests ripe plots, replants by the garden’s plan and waters every cycle.",
   },
   {
     id: "workshop",
     name: "Forge & Work-Crew Steward",
-    roleLabel: "+20% Gathering · Rarer Gear",
-    desc: "A companion who runs the work crews: +20% gathering speed and better odds of rare forged gear. Each gathering skill also has its own overseer.",
+    roleLabel: "+20% gathering · Forge: rarer gear",
+    desc: "A companion who runs the work crews: +20% gathering speed, and at the Forge better odds of rare gear. Each gathering skill also has its own overseer.",
   },
 ];
 

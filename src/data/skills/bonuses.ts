@@ -74,8 +74,15 @@ export function skillLevelOf(state: Pick<GameState, "skillXp">, skill: IdleSkill
  */
 export type BonusTrace = (source: string, e: BuffEffects | undefined) => void;
 
+/** Time away is replayed in pieces (skillsEngine.stepLifeSkills): inside one, the hour is that piece's, so a buff
+ *  counts for the pieces it ran in and for no other. Null: the real clock. */
+let lifeClock: number | null = null;
+export function setLifeClock(t: number | null): void {
+  lifeClock = t;
+}
+
 /** Every global bonus from life skills, as of `now`. */
-export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: BonusTrace): LifeBonuses {
+export function collectLifeBonuses(state: GameState, now = lifeClock ?? Date.now(), trace?: BonusTrace): LifeBonuses {
   const out: LifeBonuses = { ...ZERO };
   const ls = state.lifeSkills;
   if (!ls) return out;
@@ -96,7 +103,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   bondLadderEffects(state).forEach((e) => put("Companions’ gifts", e));
   // Regional specialties: each one written at least once keeps a small bonus for good.
   specialtyPermanentEffects(state.specialtiesMade).forEach((e) => put("Regional talismans", e));
-  ls.activeBlessings.forEach((id) => put("Blessings", BLESSINGS.find((b) => b.id === id)?.effects));
+  // The chosen blessings burn only while there is Devotion (dormant otherwise: game/skillsEngine.ts).
+  if (ls.devotion > 0) ls.activeBlessings.forEach((id) => put("Blessings", BLESSINGS.find((b) => b.id === id)?.effects));
   const spot = getMeditationSpot(ls.meditationSpot);
   put("Meditation spot", spot.effects);
   if (spot.masteryMult) out.masteryMult = spot.masteryMult;

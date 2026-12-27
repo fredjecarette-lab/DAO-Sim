@@ -5,6 +5,7 @@ import {
   JobStation,
   STATION_LABELS,
   TimedJob,
+  focusWorthwhile,
   formatDuration,
   hurryBuildCost,
   jobUnitsDue,
@@ -178,7 +179,7 @@ const RunningJobBody: React.FC<
           <div className="truncate text-[14px] font-bold leading-tight text-ink">{job.label}</div>
           {(job.count ?? 1) > 1 && (
             <div className="text-[11.5px] font-semibold tabular-nums text-jade">
-              {jobUnitsDue(job, now)}/{job.count} {station === "training" ? "rounds" : station === "tempering" ? "done" : "made"}
+              {jobUnitsDue(job, now)}/{job.count} {station === "training" || station === "library" ? "rounds" : station === "tempering" ? "done" : "made"}
               {(job.failed ?? 0) > 0 && (
                 // The order's tally of failures (data/skills/failure.ts), in ash grey; it pulses as each one lands.
                 <span key={job.failed} className="job-failed ml-1">
@@ -214,13 +215,9 @@ const RunningJobBody: React.FC<
             </Button>
           );
         })()}
-        {!job.focused && (
-          <Button
-            variant="gold"
-            size="sm"
-            disabled={remaining <= 1000}
-            onClick={() => onFocus(station)}
-          >
+        {/* Only while it saves real time (under five minutes left it is not offered). */}
+        {focusWorthwhile(job, now) && (
+          <Button variant="gold" size="sm" onClick={() => onFocus(station)}>
             Focus +{bonusPct}%
           </Button>
         )}

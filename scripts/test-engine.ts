@@ -79,7 +79,8 @@ import { ITEM_LORE } from "../src/data/itemLore";
 import { hasNewLore, itemLoreView, markLoreSeen, tallyGains } from "../src/game/itemTally";
 import { REALM_OUTPOSTS } from "../src/data/worldData";
 import { completeFinishedJobs, setCraftLootListener, stepGatheringAndStewards } from "../src/game/engine";
-import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
+import { GARDEN_MANDATE, gardenPlan, mandateStatus, plantingOrder } from "../src/game/gardenMandate";
+import { getCompanionHallFit } from "../src/data/sectBuildings";
 import { BULK_ORDER, createJob, forgeOrderUnits, stationBatchMax } from "../src/data/timedActions";
 import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
 import { failChance, sureLevel } from "../src/data/skills/failure";
@@ -3678,9 +3679,51 @@ test("garden mandate: an S-rank master close to you harvests and replants, also 
   const broke = stepGatheringAndStewards({ ...s, seeds: { ...s.seeds, grass: 0 }, plots: s.plots.map((p) => ({ ...p, crop: null, endTime: 0 })), stones: 1000 }, 60_000, true);
   assert.ok(broke.stones < 1000, "bought seeds with stones");
   assert.ok(broke.plots.some((p) => p.crop === "grass" && p.endTime > Date.now()), "replanted from bought seeds");
-  // Without the S-rank master nothing is tended.
+  // Without the S-rank master (and no Keeper) nothing is tended.
   const off = { ...s, buildingMasters: {} };
   assert.equal(mandateStatus(off).ok, false);
+  assert.equal(gardenPlan(off).tends, false);
+  const ripe = { ...off, plots: off.plots.map((p) => ({ ...p, crop: "grass" as const, endTime: 1 })) };
+  assert.deepEqual(stepGatheringAndStewards(ripe, 3600_000, false).plots, ripe.plots, "an unkept garden stays as it is");
+});
+
+test("a Garden Keeper plants the lowest stock among the seeds held, with no list and no Terrace level", () => {
+  const s0 = fresh();
+  const keeper = s0.companions[0].id;
+  const open = (extra: Partial<GameState>): GameState => ({
+    ...s0,
+    companions: s0.companions.map((c) => (c.id === keeper ? { ...c, recruited: true } : c)),
+    skillXp: { ...s0.skillXp, farming: XP_TABLE[60] },
+    buildings: { ...s0.buildings, herb_terrace: 5 },
+    stewards: { ...s0.stewards, garden: keeper },
+    plots: s0.plots.map((p) => ({ ...p, crop: "grass" as const, endTime: 1, watered: true })),
+    herbs: { ...s0.herbs, grass: 9000, lotus: 4000, orchid: 0, ginseng: 0, goldmillet: 0 },
+    seeds: { ...s0.seeds, grass: 50, lotus: 50, orchid: 0, ginseng: 40, goldmillet: 40, frostplum: 0 },
+    stones: 5000,
+    ...extra,
+  });
+  const s = open({});
+  assert.equal(gardenPlan(s).plan, "low", "no setup: lowest stock leads");
+  assert.equal(gardenPlan(s).buys, false, "a Keeper spends no stones");
+  assert.deepEqual(plantingOrder(s).slice(0, 2).sort(), ["ginseng", "goldmillet"], "the crops at no stock come first");
+  const after = stepGatheringAndStewards(s, 60_000, true);
+  const planted = after.plots.filter((p, i) => i < 9 && p.crop).map((p) => p.crop);
+  assert.equal(planted.length, 9, "every open plot replanted");
+  assert.ok(planted.includes("ginseng") && planted.includes("goldmillet"), `both empty crops planted (${planted.join(",")})`);
+  assert.ok(!planted.includes("orchid"), "no seed, no stones spent: orchid is not planted");
+  assert.equal(after.stones, s.stones, "the Keeper buys nothing");
+  assert.ok(planted.filter((c) => c === "grass").length <= 1, "the fullest crop is left for last");
+  // A list or the one selected seed, when you want them.
+  const listed = stepGatheringAndStewards(open({ gardenMandate: { seeds: ["lotus", "ginseng"], plan: "list" } }), 60_000, true);
+  assert.deepEqual([...new Set(listed.plots.filter((p) => p.crop).map((p) => p.crop))].sort(), ["ginseng", "lotus"]);
+  const one = stepGatheringAndStewards(open({ gardenMandate: { seeds: [], plan: "one" }, selectedSeed: "lotus" }), 60_000, true);
+  assert.ok(one.plots.filter((p, i) => i < 9).every((p) => p.crop === "lotus"), "one seed: the selected one");
+  // An older save with a list already handed over keeps it; an empty list falls back to the lowest stock.
+  assert.equal(gardenPlan(open({ gardenMandate: { seeds: ["lotus"] } })).plan, "list");
+  assert.equal(gardenPlan(open({ gardenMandate: { seeds: [], plan: "list" } })).plan, "low");
+  // Away for hours, the Keeper keeps the rotation going.
+  const away = stepGatheringAndStewards(s, 6 * 3600_000, false);
+  assert.ok((away.herbs.ginseng ?? 0) > 0 && (away.herbs.goldmillet ?? 0) > 0, "the empty crops came in while away");
 });
 
 test("every Archive collection item has a description", () => {
@@ -5068,10 +5111,14 @@ test("an overseer works the first spot to its cap, then the next", async () => {
 });
 
 test("an overseer rests when every spot is stocked, and goes back when stock is used", async () => {
-  const { overseerTarget } = await import("../src/game/skillsEngine");
+  const { overseerTarget, canUseNode, currentActivity } = await import("../src/game/skillsEngine");
   let s = await overseerSetup([{ nodeId: "mine_copper", cap: 30 }, { nodeId: "mine_iron", cap: 30 }]);
-  s = { ...s, resources: { ...s.resources, copper_ore: 30, cold_iron: 40 } };
+  // Everything they can mine is at the queue's mark (30): only then do they rest.
+  const stocked: Record<string, number> = {};
+  for (const n of GATHERING_NODES) if (n.skill === "mining" && canUseNode(s, n)) stocked[n.primaryDrop.key] = 30;
+  s = { ...s, resources: { ...s.resources, ...stocked, copper_ore: 30, cold_iron: 40 } };
   assert.equal(overseerTarget(s, "mining"), null, "all stocked: resting");
+  assert.equal(currentActivity(s, "mining"), "Overseer at rest · all stocked", "the line says why");
   const rested = stepLifeSkills(s, 30 * 60_000, Date.now());
   assert.equal(rested.resources.copper_ore, 30, "no copper while resting");
   assert.equal(rested.resources.cold_iron, 40, "no iron while resting");
@@ -5083,6 +5130,36 @@ test("an overseer rests when every spot is stocked, and goes back when stock is 
   assert.ok((back.resources.copper_ore ?? 0) <= 34, `stops near the cap (${back.resources.copper_ore})`);
   // The queue survives a save.
   assert.deepEqual(normalizeState(JSON.parse(JSON.stringify(back))).lifeSkills.overseers.mining?.queue, back.lifeSkills.overseers.mining?.queue);
+});
+
+test("an overseer whose queue is stocked moves on to the lowest stock of the craft, up to the queue's highest cap", async () => {
+  const { overseerTarget, overseerWork, canUseNode } = await import("../src/game/skillsEngine");
+  let s = await overseerSetup([{ nodeId: "mine_copper", cap: 20 }, { nodeId: "mine_iron", cap: 40 }]);
+  s = { ...s, realmIndex: 4, skillXp: { ...s.skillXp, mining: XP_TABLE[40] } };
+  const others = GATHERING_NODES.filter((n) => n.skill === "mining" && canUseNode(s, n) && n.id !== "mine_copper" && n.id !== "mine_iron");
+  assert.ok(others.length >= 2, "the setup needs other spots to move on to");
+  const stock: Record<string, number> = {};
+  others.forEach((n, i) => (stock[n.primaryDrop.key] = i === 0 ? 3 : 500));
+  s = { ...s, resources: { ...s.resources, ...stock, copper_ore: 20, cold_iron: 40 } };
+  const work = overseerWork(s, "mining");
+  assert.equal(work?.node.id, others[0].id, "the lowest stock of the craft");
+  assert.equal(work?.spare, true);
+  assert.equal(work?.cap, 40, "filled to the queue's highest cap");
+  const key = others[0].primaryDrop.key;
+  const now = Date.now();
+  for (let i = 0; i < 60 && (s.resources[key] ?? 0) < 40; i += 1) s = stepLifeSkills(s, 60_000, now + i * 60_000);
+  assert.ok((s.resources[key] ?? 0) >= 40, "the spare spot reached the mark");
+  assert.ok((s.resources[key] ?? 0) <= 46, `and stopped near it (${s.resources[key]})`);
+  assert.equal(overseerTarget(s, "mining"), null, "nothing below the mark: resting");
+  // The queue comes first again as soon as one of its spots is below its cap.
+  assert.equal(overseerTarget({ ...s, resources: { ...s.resources, copper_ore: 2, [key]: 0 } }, "mining")?.id, "mine_copper");
+});
+
+test("the Spirit Vein master's line names the gathering speed it grants", () => {
+  const s = fresh();
+  const fit = getCompanionHallFit(s.companions[0], "spirit_vein", "asked", 4);
+  assert.ok(fit.gatherSpeedPct > 0);
+  assert.ok(fit.effectLabel.includes(`+${fit.gatherSpeedPct}% Gather Speed`), fit.effectLabel);
 });
 
 test("an overseer from an older save (no queue) works their one spot as before", async () => {
@@ -5187,12 +5264,224 @@ test("a study's skill XP pays the levels it crosses", async () => {
   assert.ok(after.lifeSkills.levelUps.some((u) => u.skill === "forging" && u.level === lv), "the level was never announced");
 });
 
+test("a study is an order of rounds: paid up front, stopped with a refund, bounded by what it can give", async () => {
+  const { startStudy, stopStudy, maxStudyRounds, insightLeftToday, studyRests, studySkillXp, studyTechnique, masteredSec, STUDY_RULES } = await import("../src/game/study");
+  const { LIBRARY_STUDIES } = await import("../src/data/sectBuildings");
+  const by = (id: string) => LIBRARY_STUDIES.find((d) => d.id === id)!;
+  const t0 = new Date(2027, 0, 5, 9, 0, 0).getTime();
+  const base = fresh();
+  let s: GameState = {
+    ...base,
+    stones: 1e6,
+    buildings: { ...base.buildings, scripture_tower: 4 },
+    herbs: { ...base.herbs, grass: 500, lotus: 500 },
+    resources: { ...base.resources, spirit_ink: 5000, spirit_bamboo: 5000, copper_ore: 500, runic_sand: 500 },
+  };
+  // Insight: a daily measure, three per Archive level; an order holds no more than is left of it.
+  const slips = by("copy_jade_slips");
+  assert.equal(insightLeftToday(s, t0), 4 * STUDY_RULES.insightPerDayPerLevel);
+  assert.equal(maxStudyRounds(s, slips, t0), 12);
+  let a = startStudy(s, slips.id, 1000, t0);
+  const job = a.jobs!.find((j) => j.station === "library")!;
+  assert.equal(job.count, 12);
+  assert.equal(s.resources.spirit_ink! - a.resources.spirit_ink!, 12 * 3, "paid up front");
+  assert.equal(startStudy(a, by("smithing_manuals").id, 1, t0), a, "one desk");
+  const unit = stationDurationMs(slips.durationSec, 4);
+  a = completeFinishedJobs(a, t0 + unit * 5 + 5);
+  assert.equal(a.insightPoints - s.insightPoints, 5);
+  // Stopped: the seven rounds not run come back.
+  const stopped = stopStudy(a, job.id, t0 + unit * 5 + 10);
+  assert.equal(s.resources.spirit_ink! - stopped.resources.spirit_ink!, 5 * 3);
+  assert.ok(!stopped.jobs!.some((j) => j.station === "library"));
+  // The whole order through: today's measure is taken, tomorrow's is fresh.
+  const done = completeFinishedJobs(a, t0 + unit * 12 + 5);
+  assert.equal(done.insightPoints - s.insightPoints, 12);
+  assert.equal(studyRests(done, slips, t0 + unit * 12 + 10), "insight");
+  assert.equal(startStudy(done, slips.id, 1, t0 + unit * 12 + 10), done);
+  assert.equal(insightLeftToday(done, t0 + 24 * 3600_000), 12);
+  // Mastery goes to the technique you cultivate, then to the next you know; with all mastered the study rests
+  // and takes nothing (it used to take the herbs for seconds past the cap).
+  const herbal = by("herbal_contemplation");
+  const known = [s.activeTechniqueId, ...(s.unlockedTechniques ?? [])];
+  assert.equal(studyTechnique(s), s.activeTechniqueId);
+  const allDone = { ...s, techniqueMastery: Object.fromEntries(known.map((id) => [id, masteredSec()])) };
+  assert.equal(studyRests(allDone, herbal, t0), "mastered");
+  assert.equal(startStudy(allDone, herbal.id, 5, t0), allDone);
+  const nearly = { ...s, techniqueMastery: { ...allDone.techniqueMastery, [s.activeTechniqueId]: masteredSec() - 900 } };
+  assert.equal(maxStudyRounds(nearly, herbal, t0), 2, "no more rounds than it takes to master");
+  let m = startStudy(nearly, herbal.id, 50, t0);
+  m = completeFinishedJobs(m, t0 + stationDurationMs(herbal.durationSec, 4) * 2 + 5);
+  assert.equal(m.techniqueMastery[s.activeTechniqueId], masteredSec());
+  // A manual is worth more the higher the craft.
+  const manual = by("smithing_manuals");
+  const low = studySkillXp(s, manual);
+  const high = studySkillXp({ ...s, skillXp: { ...s.skillXp, forging: XP_TABLE[60] } }, manual);
+  assert.equal(low, manual.reward.skillXp!.amount);
+  assert.ok(high > low * 3, `${high} vs ${low}`);
+});
+
+test("the Shadow Hall's informants settle regions, lengthen a threat's wait and send off those who would flee", async () => {
+  const { NET_RULES, informants, soughtPerDay, stepNetwork, watchedRegions } = await import("../src/game/shadowNet");
+  const { expireThreat, threatWaitHours, SHADOW_TUNING } = await import("../src/game/shadow");
+  const { regionOrder, THRONE_RULES } = await import("../src/game/throneBonus");
+  const DAY = 86_400_000;
+  const t0 = 1_800_000_000_000;
+  const base = fresh();
+  assert.deepEqual([0, 1, 2, 4, 6, 10].map(informants), [0, 1, 2, 3, 4, 6]);
+  assert.deepEqual([0, 2, 3, 6, 9].map(soughtPerDay), [1, 1, 2, 3, 4]);
+  // No hall: nothing watched, nothing changed, the wait as it was.
+  assert.equal(stepNetwork(base, t0), base);
+  assert.equal(threatWaitHours(base), SHADOW_TUNING.waitHours);
+  const hall = { ...base, buildings: { ...base.buildings, shadow_hall: 4 } };
+  assert.equal(threatWaitHours(hall), SHADOW_TUNING.waitHours + 4 * NET_RULES.warnHoursPerLevel);
+  // Only the grounds you can reach are watched (a new game: the first).
+  assert.deepEqual(watchedRegions(hall), [0]);
+  // The first step only starts the count; whole days then raise Order, away too, to the cap and no further.
+  const started = stepNetwork(hall, t0);
+  assert.equal(started.shadowNet?.at, t0);
+  assert.equal(stepNetwork(started, t0 + DAY - 1), started);
+  const three = stepNetwork(started, t0 + 3 * DAY + 5);
+  assert.equal(regionOrder(three, 0), THRONE_RULES.orderBase + 3 * NET_RULES.orderPerDay);
+  assert.equal(regionOrder(three, 1), THRONE_RULES.orderBase, "a ground not reached is not watched");
+  assert.equal(three.shadowNet?.at, t0 + 3 * DAY, "the part of a day carries over");
+  const long = stepNetwork(started, t0 + 40 * DAY);
+  assert.equal(regionOrder(long, 0), NET_RULES.orderTo);
+  assert.deepEqual(watchedRegions(long), [], "settled: nothing left to watch");
+  // A threat left waiting: a foe that would flee at your name is sent off in it from Lv.3; below, it passes as before.
+  const threat = { kind: "beast_tide", zi: 0, foe: "a tide of boars", foeLevel: 1, at: t0, until: t0 + 1000 };
+  const strong = (s: GameState): GameState => ({ ...s, skillXp: { ...s.skillXp, blade: XP_TABLE[60], might: XP_TABLE[60], ironbody: XP_TABLE[60], vitality: XP_TABLE[60] }, shadow: { threat } });
+  const sentOff = expireThreat(strong(hall), t0 + 2000);
+  assert.equal(sentOff.shadow?.records?.at(-1)?.outcome, "fled");
+  assert.ok(sentOff.stones > hall.stones, "its spoils came home");
+  assert.equal(sentOff.shadow?.showing, undefined, "quietly: no card");
+  const noHall = expireThreat(strong(base), t0 + 2000);
+  assert.equal(noHall.shadow?.records?.at(-1)?.outcome, "left");
+  const close = expireThreat({ ...strong(hall), shadow: { threat: { ...threat, foeLevel: 99 } } }, t0 + 2000);
+  assert.equal(close.shadow?.records?.at(-1)?.outcome, "left", "a real fight is yours to answer");
+});
+
+test("the Forge's own level opens the Refinery; its lines say what each level really opens", async () => {
+  const { featureOpen, featuresOpenedBy, placeOpen, HALL_OPENS } = await import("../src/game/storyUnlocks");
+  const { REFINE_TUNING } = await import("../src/game/refinery");
+  const { MAIN_STORY_CHAPTERS } = await import("../src/data/mainStory");
+  const { getBuildingPerks } = await import("../src/data/sectBuildings");
+  const { forgeTopTier } = await import("../src/data/gameData");
+  assert.equal(HALL_OPENS.refine!.level, REFINE_TUNING.passAt, "the tab opens with the Refinery's first earned art");
+  // A story-led game before the Refinery's scene: closed at Forge Lv.2, open at Lv.3, whatever the tale says.
+  const early = { ...fresh(), storyLed: true, storyChapterIndex: 0, storyBeatIndex: 0, storyKept: undefined };
+  const at = (lvl: number) => ({ ...early, buildings: { ...early.buildings, artifact_forge: lvl } });
+  assert.equal(featureOpen(at(2), "refine"), false);
+  assert.equal(featureOpen(at(3), "refine"), true);
+  assert.equal(placeOpen(at(2), "sect", "forge:refine"), false);
+  assert.equal(featureOpen(at(9), "throne"), false, "only what the hall itself earns");
+  // The tale's scene still comes, without a second "Opened" seal for what the hall had opened.
+  const beat = MAIN_STORY_CHAPTERS.flatMap((c) => c.beats).find((b) => b.id === "ch4_refine")!;
+  assert.deepEqual(featuresOpenedBy(beat), ["refine"]);
+  assert.deepEqual(featuresOpenedBy(beat, at(3)), []);
+  assert.deepEqual(featuresOpenedBy(beat, at(2)), ["refine"]);
+  // The hall's line follows the blueprints (it stopped at "Tier 5" from Lv.4 on).
+  const forge = BUILDINGS.find((b) => b.id === "artifact_forge")!;
+  assert.equal(forgeTopTier(6), 9);
+  assert.ok(forge.effectSummary(6).includes("tier 9"), forge.effectSummary(6));
+  assert.ok(forgeTopTier(10) > forgeTopTier(6));
+  assert.ok(getBuildingPerks("artifact_forge").milestones.some((m) => m.level === 6 && m.text === "Ladder of Arms: to tier 9"));
+  assert.ok(BUILDINGS.find((b) => b.id === "talisman_pavilion")!.effectSummary(4).includes("20% chance"));
+});
+
+test("a Dao-Heart manual gives battle experience, never a flat level", async () => {
+  const { TRAINING_RULES, withBattleXp, xpOf } = await import("../src/game/training");
+  const low = withBattleXp({ level: 5, combatXp: XP_TABLE[5] }, TRAINING_RULES.manualXp);
+  assert.ok(low.level > 5, "worth levels to a beginner");
+  assert.equal(low.combatXp, XP_TABLE[5] + TRAINING_RULES.manualXp);
+  const high = withBattleXp({ level: 60, combatXp: XP_TABLE[60] }, TRAINING_RULES.manualXp);
+  assert.equal(high.level, 60, "not a level at Lv.60");
+  // A level once given flat came without experience: the gain counts from what the level stands for.
+  const flat = withBattleXp({ level: 20, combatXp: 0 }, TRAINING_RULES.manualXp);
+  assert.equal(flat.combatXp, XP_TABLE[20] + TRAINING_RULES.manualXp);
+  assert.equal(xpOf(flat), flat.combatXp);
+  assert.equal(withBattleXp({ level: 99, combatXp: XP_TABLE[99] }, 1e12).level, 99);
+});
+
 test("selling or offering a non-number amount changes nothing", async () => {
   const { sellItems, offerItems } = await import("../src/game/skillsEngine");
   const s = { ...fresh(), resources: { ...fresh().resources, copper_ore: 10 } };
   assert.equal(sellItems(s, "resource", "copper_ore", NaN), null);
   assert.equal(offerItems(s, "resource", "copper_ore", NaN), null);
   assert.ok(Number.isFinite(sellItems(s, "resource", "copper_ore", 3)!.stones));
+});
+
+test("shrine: out of Devotion the chosen blessings go dormant, and the next offering relights them", async () => {
+  const { stepLifeSkills, offerItems, toggleBlessing, blessingsDormant } = await import("../src/game/skillsEngine");
+  const { collectLifeBonuses } = await import("../src/data/skills/bonuses");
+  const base = fresh();
+  const lit = { ...base, lifeSkills: { ...base.lifeSkills, devotion: 10, activeBlessings: ["ancestor_breath"] } } as typeof base;
+  const qi = (g: typeof base) => collectLifeBonuses(g).qiMult ?? 0;
+  assert.ok(qi(lit) > qi(base), "a burning blessing gives its bonus");
+  // 0.5 Devotion a minute: ten last twenty minutes; an hour away runs the shrine dry.
+  const now = Date.now();
+  const dry = stepLifeSkills(lit, 3_600_000, now);
+  // The same hour with nothing chosen (Meditation levels in that hour add Qi of their own).
+  const plain = stepLifeSkills(base, 3_600_000, now);
+  assert.equal(dry.lifeSkills.devotion, 0);
+  assert.deepEqual(dry.lifeSkills.activeBlessings, ["ancestor_breath"], "the chosen blessing is kept");
+  assert.ok(blessingsDormant(dry));
+  assert.equal(qi(dry), qi(plain), "a dormant blessing gives nothing");
+  // More time away changes nothing (no log line every tick, Devotion never below 0).
+  const later = stepLifeSkills(dry, 3_600_000, Date.now());
+  assert.equal(later.lifeSkills.devotion, 0);
+  const told = (g: typeof base) => JSON.stringify(g.log).split("lie dormant").length - 1;
+  assert.equal(told(dry), 1, "the log says so once");
+  assert.equal(told(later), 1, "and not again while it stays empty");
+  // One offering and it burns again, by itself.
+  const fed = offerItems({ ...dry, resources: { ...dry.resources, copper_ore: 50 } }, "resource", "copper_ore", 50)!;
+  assert.ok(fed.lifeSkills.devotion > 0 && !blessingsDormant(fed));
+  assert.ok(qi(fed) > qi(plain), "relit with the offering");
+  // A blessing can be chosen with an empty shrine: it waits dormant. Ending one still works.
+  const chosen = toggleBlessing(base, "ancestor_breath")!;
+  assert.deepEqual(chosen.lifeSkills.activeBlessings, ["ancestor_breath"]);
+  assert.ok(blessingsDormant(chosen));
+  assert.deepEqual(toggleBlessing(dry, "ancestor_breath")!.lifeSkills.activeBlessings, []);
+});
+
+test("shrine: Devotion's cap grows with Dao Rites, and a surplus offering fills it", async () => {
+  const { devotionCap, devotionLastsHours, blessingDrain } = await import("../src/game/skillsEngine");
+  const base = fresh();
+  assert.equal(devotionCap(base), 5000, "a new shrine holds what it always did");
+  const master = { ...base, realmIndex: 8, skillXp: { ...base.skillXp, rites: XP_TABLE[99] } } as typeof base;
+  assert.equal(devotionCap(master), 29_500);
+  // The four dearest blessings at Lv.99 burn 12.5 a minute: a full shrine lasts between 36 and 48 hours.
+  const four = { ...master, lifeSkills: { ...master.lifeSkills, devotion: devotionCap(master), activeBlessings: ["sovereign_mandate", "hearth_of_ancestors", "thunder_ward", "bountiful_earth"] } } as typeof base;
+  assert.equal(blessingDrain(four), 12.5);
+  const hours = devotionLastsHours(four)!;
+  assert.ok(hours >= 36 && hours <= 48, `a full shrine lasts ${hours} h`);
+  assert.equal(devotionLastsHours(master), null, "nothing chosen, nothing to last");
+  // A big surplus fills the larger cap (it stopped at 5,000), and never goes past it.
+  const rich = { ...master, resources: { ...master.resources, pheasant_plume: 500_000 } } as typeof base;
+  const after = offerSurplus(rich, 1000)!;
+  assert.equal(after.lifeSkills.devotion, devotionCap(after));
+  assert.ok(after.lifeSkills.devotion > 5000);
+  // At Lv.1 the same pile still stops at the old cap (plus what the levels it earned add).
+  const novice = offerSurplus({ ...base, resources: { ...base.resources, pheasant_plume: 2000 } } as typeof base, 1000)!;
+  assert.ok(novice.lifeSkills.devotion <= devotionCap(novice));
+});
+
+test("gate: with nobody waiting, the tab names who comes next and what brings them", async () => {
+  const { gateNextLine } = await import("../src/game/gateNext");
+  const base = fresh();
+  const line = gateNextLine(base);
+  assert.ok(line && line.startsWith("Next · "), String(line));
+  // Everyone recruited: nothing more to say.
+  const all = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: true })) } as typeof base;
+  assert.equal(gateNextLine(all), null);
+  // Only people the story brings in are left: the earliest chapter and how many come with it.
+  const { storyBringsIn, introOf } = await import("../src/data/storyIntro");
+  const story = base.companions.filter((c) => !c.staysInDomain && storyBringsIn(c));
+  assert.ok(story.length > 0);
+  const firstCh = Math.min(...story.map((c) => introOf(c)!.chapterIndex));
+  const count = story.filter((c) => introOf(c)!.chapterIndex === firstCh).length;
+  const onlyStory = { ...base, storyChapterIndex: 0, storyBeatIndex: 0, storyBeatsSeen: [], storyLog: [], companions: base.companions.map((c) => (story.includes(c) ? c : { ...c, recruited: true })) } as typeof base;
+  const { MAIN_STORY_CHAPTERS } = await import("../src/data/mainStory");
+  assert.equal(gateNextLine(onlyStory), `Next · Chapter ${MAIN_STORY_CHAPTERS[firstCh].chapterNum} · ${count} guest${count > 1 ? "s" : ""}`);
 });
 
 test("the 1 s tick covers the real time since the last one", async () => {
@@ -6372,4 +6661,250 @@ test("a patrol's stages are worded as a patrol", async () => {
     // The conquest keeps its own words.
     assert.ok(getCampaignStages(t, false)[0].choices.some((c) => c.label === "Take the front gate head-on"));
   }
+});
+
+test("the builders' queue: the next hall starts when one is done, away too, and a hall short of materials holds the line", async () => {
+  const q = await import("../src/game/buildQueue");
+  const { canPay } = await import("../src/data/sectBuildings");
+  const { focusWorthwhile, FOCUS_MIN_LEFT_MS, STATION_MINIGAME, getJob } = await import("../src/data/timedActions");
+  const { hallMasterRealLine, HALL_MASTER_CAPS, computeAllHallMasterBonuses } = await import("../src/data/sectBuildings");
+  const { hallDeskStates } = await import("../src/game/hallDesks");
+  // Everything a hall's next level asks for, on top of what is held.
+  const grant = (s: GameState, id: string, lvl = s.buildings[id] ?? 0): GameState => {
+    const cost = getBuildingUpgradeCost(id, lvl, s);
+    const add = <K extends string>(have: Record<K, number>, need?: Partial<Record<K, number>>) => {
+      const out = { ...have };
+      for (const [k, n] of Object.entries(need ?? {}) as [K, number][]) out[k] = (out[k] ?? 0) + n;
+      return out;
+    };
+    return { ...s, stones: s.stones + (cost.stones ?? 0), resources: add(s.resources, cost.resources), herbs: add(s.herbs, cost.herbs), pills: add(s.pills, cost.pills), scrolls: add(s.scrolls, cost.scrolls) };
+  };
+  const bare = (s: GameState): GameState => ({ ...s, stones: 0 });
+  const t0 = 1_000_000;
+
+  // An old save has no queue and loads as before.
+  const old = fresh();
+  assert.equal(old.buildQueue, undefined);
+  assert.deepEqual(q.buildQueue(old), []);
+  assert.equal(completeFinishedJobs(old, t0), old, "nothing queued, nothing changes");
+
+  // The builders start on the Vein; the Kitchen and the Forge are named after it and cost nothing yet.
+  let s = q.startBuild(grant(bare(fresh()), "spirit_vein"), "spirit_vein", t0);
+  const first = getJob(s, "build")!;
+  assert.equal(first.targetId, "spirit_vein");
+  assert.equal(q.startBuild(s, "spirit_kitchen", t0), s, "one hall at a time");
+  assert.ok(q.canQueueBuild(s, "spirit_kitchen"));
+  const stonesBefore = s.stones;
+  s = q.queueBuild(q.queueBuild(s, "spirit_kitchen"), "artifact_forge");
+  assert.equal(q.queueBuild(s, "spirit_kitchen"), s, "a hall waits once");
+  assert.deepEqual(q.buildQueue(s), ["spirit_kitchen", "artifact_forge"]);
+  assert.equal(q.queuePlace(s, "artifact_forge"), 2);
+  assert.equal(s.stones, stonesBefore, "queuing is free: a hall is paid for when its work starts");
+  assert.deepEqual(q.buildQueue(q.unqueueBuild(s, "spirit_kitchen")), ["artifact_forge"]);
+  // The hall under way can be queued for the level after it.
+  assert.ok(q.canQueueBuild(s, "spirit_vein"));
+
+  // The Vein is done and the Kitchen can be paid: it starts from the moment the Vein ended, and is paid then.
+  s = grant(s, "spirit_kitchen");
+  const paid = s.stones;
+  let done = completeFinishedJobs(s, first.endsAt + 500);
+  assert.equal(done.buildings.spirit_vein, (s.buildings.spirit_vein ?? 0) + 1);
+  const second = getJob(done, "build")!;
+  assert.equal(second.targetId, "spirit_kitchen");
+  assert.equal(second.startedAt, first.endsAt, "no time lost between two builds");
+  assert.ok(done.stones < paid || (getBuildingUpgradeCost("spirit_kitchen", s.buildings.spirit_kitchen ?? 0, s).stones ?? 0) === 0);
+  assert.deepEqual(q.buildQueue(done), ["artifact_forge"]);
+
+  // The Forge cannot be paid when its turn comes: it keeps the head of the line and the builders wait.
+  done = completeFinishedJobs(done, second.endsAt + 1);
+  assert.equal(done.buildings.spirit_kitchen, (s.buildings.spirit_kitchen ?? 0) + 1);
+  assert.equal(getJob(done, "build"), null);
+  assert.deepEqual(q.buildQueue(done), ["artifact_forge"]);
+  assert.ok(!canPay(done, getBuildingUpgradeCost("artifact_forge", done.buildings.artifact_forge ?? 0, done)));
+  assert.ok(q.queueWaitsForMaterials(done));
+  assert.equal(completeFinishedJobs(done, second.endsAt + 60_000), done, "still waiting");
+  // The materials come in: the next tick sets the builders to it.
+  const later = completeFinishedJobs(grant(done, "artifact_forge"), second.endsAt + 120_000);
+  assert.equal(getJob(later, "build")?.targetId, "artifact_forge");
+  assert.deepEqual(q.buildQueue(later), []);
+  assert.ok(!q.queueWaitsForMaterials(later));
+
+  // A long time away: every queued hall that can be paid is built in turn, back to back.
+  let away = q.startBuild(grant(bare(fresh()), "spirit_vein"), "spirit_vein", t0);
+  away = q.queueBuild(q.queueBuild(away, "spirit_kitchen"), "artifact_forge");
+  away = grant(grant(away, "spirit_kitchen"), "artifact_forge");
+  const back = completeFinishedJobs(away, t0 + 30 * 24 * 3_600_000);
+  assert.equal(back.buildings.spirit_vein, (away.buildings.spirit_vein ?? 0) + 1);
+  assert.equal(back.buildings.spirit_kitchen, (away.buildings.spirit_kitchen ?? 0) + 1);
+  assert.equal(back.buildings.artifact_forge, (away.buildings.artifact_forge ?? 0) + 1);
+  assert.equal(getJob(back, "build"), null);
+  assert.deepEqual(q.buildQueue(back), []);
+
+  // With idle builders, a hall short of materials can be queued; one that can be paid simply starts.
+  const short = bare(fresh());
+  const lacking = BUILDINGS.find((b) => !canPay(short, getBuildingUpgradeCost(b.id, short.buildings[b.id] ?? 0, short)))!;
+  assert.ok(q.canQueueBuild(short, lacking.id));
+  assert.ok(!q.canQueueBuild(grant(short, lacking.id), lacking.id));
+
+  // Focus is offered only while it saves real time, and a study is pondered, not brewed.
+  const job = createJob("library", "x", "Study", FOCUS_MIN_LEFT_MS, t0);
+  assert.ok(focusWorthwhile(job, t0));
+  assert.ok(!focusWorthwhile(job, t0 + 1000));
+  assert.ok(!focusWorthwhile({ ...job, focused: true }, t0));
+  assert.equal(STATION_MINIGAME.library, "comprehend");
+
+  // A Hall Master's line gives what the appointment really adds under the cap shared by all masters.
+  const court = fresh();
+  const people = court.companions.slice(0, 6).map((c) => ({ ...c, recruited: true, level: 60, affection: 100, trust: 100 }));
+  const halls = ["scripture_tower", "alchemy_hall", "jade_pavilion", "talisman_pavilion", "spirit_vein", "herb_terrace"];
+  const full: GameState = {
+    ...court,
+    companions: [...people, ...court.companions.slice(6)],
+    buildings: { ...court.buildings, ...Object.fromEntries(halls.map((h) => [h, 5])) },
+    buildingMasters: Object.fromEntries(halls.map((h, i) => [h, { companionId: people[i].id, mode: "asked" as const, assignedDay: 1 }])),
+  };
+  assert.equal(computeAllHallMasterBonuses(full).qiMult, 1 + HALL_MASTER_CAPS.qiPct / 100, "the six masters are past the cap");
+  const line = hallMasterRealLine(full, "scripture_tower", people[0], "asked");
+  assert.ok(line.includes(`Qi at cap (+${HALL_MASTER_CAPS.qiPct}%)`), line);
+  assert.ok(/\+\d+ Power/.test(line), line);
+  const alone: GameState = { ...full, buildingMasters: { scripture_tower: full.buildingMasters!.scripture_tower } };
+  assert.ok(/^\+\d+% Qi/.test(hallMasterRealLine(alone, "scripture_tower", { ...people[0], level: 1, affection: 0, trust: 0 }, "asked")));
+
+  // The Sect map's idle mark: a restored hall's empty desk that could take an order, and no mark for ruins.
+  const ruins = hallDeskStates({ ...fresh(), buildings: {} });
+  assert.ok(Object.values(ruins).every((d) => !d.idle && !d.working));
+  const drilling = { ...full, buildings: { ...full.buildings, martial_arena: 3 }, jobs: [createJob("tempering", "x", "Bath", 60_000, t0)] };
+  assert.equal(hallDeskStates(drilling).martial_arena.working, true);
+});
+
+test("a buff told to keep up renews itself, online and away, and stops when the bag is empty", async () => {
+  const { setKeepUp, renewKeptBuffs, activeBuff, keptItem } = await import("../src/game/consumables");
+  const { getDish } = await import("../src/data/skills/recipes");
+  const dish = getDish("roast_game")!;
+  const ms = dish.effect!.buff!.minutes * 60_000;
+  const t0 = Date.now();
+  const base = fresh();
+  const stocked = (n: number): GameState => ({ ...base, lifeSkills: { ...base.lifeSkills, dishes: { ...base.lifeSkills.dishes, roast_game: n } } });
+  // Turned on with none running: one is eaten now.
+  let s = setKeepUp(stocked(5), "dish", "roast_game", t0);
+  assert.equal(keptItem(s, "dish"), "roast_game");
+  assert.equal(s.lifeSkills.dishes.roast_game, 4);
+  assert.equal(activeBuff(s, "dish", t0)?.endsAt, t0 + ms);
+  // Turned on again while it runs: nothing more is eaten.
+  assert.equal(setKeepUp(s, "dish", "roast_game", t0 + 1000).lifeSkills.dishes.roast_game, 4);
+  // Online: the tick after it lapses eats the next, from the moment the last ended; the journal stays quiet.
+  const logBefore = s.log;
+  assert.equal(renewKeptBuffs(s, t0 + ms - 1000), s, "still running");
+  const renewed = renewKeptBuffs(s, t0 + ms + 500);
+  assert.equal(renewed.lifeSkills.dishes.roast_game, 3);
+  assert.equal(activeBuff(renewed, "dish", t0 + ms + 500)?.endsAt, t0 + 2 * ms);
+  assert.equal(renewed.log, logBefore);
+  // Away: the idle step over three and a half buffs' time uses three more, and the fourth is running at the return.
+  const away = Math.round(ms * 3.5);
+  const back = stepLifeSkills(s, away, t0 + away);
+  assert.equal(back.lifeSkills.dishes.roast_game, 1, "one eaten at the start, three while away");
+  assert.ok(activeBuff(back, "dish", t0 + away));
+  // The bag runs dry: it stops there, the buff lapses, and the order stands for when the kitchen cooks again.
+  const long = ms * 20;
+  const dry = stepLifeSkills(s, long, t0 + long);
+  assert.equal(dry.lifeSkills.dishes.roast_game, 0);
+  assert.equal(activeBuff(dry, "dish", t0 + long), null);
+  assert.equal(keptItem(dry, "dish"), "roast_game");
+  const cooked = renewKeptBuffs({ ...dry, lifeSkills: { ...dry.lifeSkills, dishes: { ...dry.lifeSkills.dishes, roast_game: 2 } } }, t0 + long + 1000);
+  assert.equal(cooked.lifeSkills.dishes.roast_game, 1);
+  // Turned off: the running buff stays, nothing more is eaten.
+  const off = setKeepUp(s, "dish", null, t0 + 1000);
+  assert.equal(keptItem(off, "dish"), null);
+  assert.equal(stepLifeSkills(off, long, t0 + long).lifeSkills.dishes.roast_game, 4);
+  // A pill kept up pays its toxicity each time, as a tap does; the switch survives a save.
+  const pills = setKeepUp({ ...base, pills: { ...base.pills, furyPill: 3 } }, "pill", "furyPill", t0);
+  assert.equal(pills.pills.furyPill, 2);
+  assert.ok(pills.cultivation.toxicity > base.cultivation.toxicity);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(pills))).lifeSkills.keepUp?.pill, "furyPill");
+  // An item with no timed buff cannot be kept up.
+  assert.equal(setKeepUp(stocked(1), "pill", "qiPill", t0).lifeSkills.keepUp, undefined);
+});
+
+test("a buff counts for the part of the time away it ran in", async () => {
+  const { setLifeClock, collectLifeBonuses } = await import("../src/data/skills/bonuses");
+  const base = fresh();
+  const t0 = Date.now();
+  const s: GameState = { ...base, lifeSkills: { ...base.lifeSkills, buffs: [{ source: "pill", itemId: "furyPill", label: "Fury Pill", effects: { huntAttack: 0.12 }, endsAt: t0 - 60_000 }] } };
+  assert.equal(collectLifeBonuses(s).huntAttack, 0, "lapsed by the real clock");
+  setLifeClock(t0 - 120_000);
+  try {
+    assert.equal(collectLifeBonuses(s).huntAttack, 0.12, "running in that piece of the absence");
+  } finally {
+    setLifeClock(null);
+  }
+});
+
+test("the food eaten first is your choice, else the best healer; an old weak choice is put right once", async () => {
+  const { firstFood, foodIsAuto, healShare, dishHealFor } = await import("../src/game/provisions");
+  const { getDish } = await import("../src/data/skills/recipes");
+  const base = fresh();
+  const bag = { grilled_minnow: 50, still_heart_tea: 5, mist_eel_rice: 10 };
+  const auto: GameState = { ...base, lifeSkills: { ...base.lifeSkills, dishes: bag, provisionDishId: null } };
+  assert.equal(firstFood(auto)?.id, "mist_eel_rice", "best healer first");
+  assert.ok(foodIsAuto(auto));
+  const chosen: GameState = { ...auto, lifeSkills: { ...auto.lifeSkills, provisionDishId: "grilled_minnow" } };
+  assert.equal(firstFood(chosen)?.id, "grilled_minnow");
+  assert.equal(firstFood({ ...chosen, lifeSkills: { ...chosen.lifeSkills, dishes: { ...bag, grilled_minnow: 0 } } })?.id, "mist_eel_rice", "eaten up: the best takes over");
+  const rice = getDish("mist_eel_rice")!;
+  assert.equal(healShare(auto, rice, dishHealFor(auto, rice) * 4), 25);
+  assert.equal(healShare(auto, rice, 1), 100);
+  // A save from before the picker showed shares: a tea healing a fifth of the best dish held goes back to best first...
+  const old = JSON.parse(JSON.stringify({ ...auto, lifeSkills: { ...auto.lifeSkills, provisionDishId: "still_heart_tea", provisionReviewed: undefined } }));
+  const loaded = normalizeState(old);
+  assert.equal(loaded.lifeSkills.provisionDishId, null);
+  // ...once: chosen again, it stays.
+  const again = normalizeState(JSON.parse(JSON.stringify({ ...loaded, lifeSkills: { ...loaded.lifeSkills, provisionDishId: "still_heart_tea" } })));
+  assert.equal(again.lifeSkills.provisionDishId, "still_heart_tea");
+  // A choice near the best was never touched.
+  const near = JSON.parse(JSON.stringify({ ...auto, lifeSkills: { ...auto.lifeSkills, dishes: { still_heart_tea: 5, dew_porridge: 5 }, provisionDishId: "dew_porridge", provisionReviewed: undefined } }));
+  assert.equal(normalizeState(near).lifeSkills.provisionDishId, "dew_porridge");
+});
+
+test("several used at once are the same uses in a row, and stop when nothing more would come of them", async () => {
+  const { consumePill, consumePills, useTalisman, useTalismans, usedInNumber } = await import("../src/game/consumables");
+  const base = fresh();
+  const t0 = Date.now();
+  // Talismans: N at once is N single uses (Qi, Insight, stock), with one line in the journal.
+  const s: GameState = { ...base, qi: 0, scrolls: { ...base.scrolls, spiritArrayScroll: 9 } };
+  let one = s;
+  for (let i = 0; i < 2; i += 1) one = useTalisman(one, "spiritArrayScroll", t0)!;
+  const many = useTalismans(s, "spiritArrayScroll", 2, t0)!;
+  assert.equal(many.used, 2);
+  assert.equal(many.state.scrolls.spiritArrayScroll, 7);
+  assert.equal(many.state.qi, one.qi);
+  assert.equal(many.state.cultivation.reserve, one.cultivation.reserve);
+  assert.equal(many.state.insightPoints, one.insightPoints);
+  assert.equal(many.insight, 2);
+  assert.equal(many.state.log.length, Math.min(30, s.log.length + 1));
+  // Its Insight comes out of the day's measure (three a day per Archive level, shared with the desk), so "all"
+  // is not a tree's worth of Insight in one tap: once the measure is taken and the Qi is full, the rest stay.
+  const all = useTalismans(s, "spiritArrayScroll", 1000, t0)!;
+  assert.equal(all.insight, 3);
+  assert.ok(all.used >= 3 && all.used < 9, `${all.used} used`);
+  assert.equal(all.state.scrolls.spiritArrayScroll, 9 - all.used);
+  // Pills: the same, toxicity and all.
+  const p: GameState = { ...base, qi: 0, pills: { ...base.pills, qiPill: 6 } };
+  let single = p;
+  for (let i = 0; i < 2; i += 1) single = consumePill(single, "qiPill", t0)!;
+  const pair = consumePills(p, "qiPill", 2, t0)!;
+  assert.equal(pair.state.qi, single.qi);
+  assert.equal(pair.state.cultivation.toxicity, single.cultivation.toxicity);
+  assert.equal(pair.state.pills.qiPill, 4);
+  // Qi and the reserve full: the first is a tap as it ever was, the rest stay in the bag.
+  const realm = REALMS[p.realmIndex] ?? REALMS[0];
+  const cap = calculateEconomyRates(p).cultivation.reserveCap;
+  const full: GameState = { ...p, qi: realm.maxQi, cultivation: { ...p.cultivation, reserve: cap } };
+  const wasted = consumePills(full, "qiPill", 6, t0)!;
+  assert.equal(wasted.used, 1);
+  assert.equal(wasted.state.pills.qiPill, 5);
+  // A timed pill is used one at a time (several would only restart its clock), and none held is no use at all.
+  assert.ok(!usedInNumber("pill", "furyPill"));
+  assert.equal(consumePills({ ...base, pills: { ...base.pills, furyPill: 5 } }, "furyPill", 5, t0)!.used, 1);
+  assert.equal(consumePills(base, "furyPill", 1, t0), null);
+  assert.equal(useTalismans(s, "companionManual", 1, t0), null, "the manual is given, not used");
 });

@@ -60,7 +60,7 @@ const AwayBody = React.memo(function AwayBody({
   if (summary.combatSummary) more.push(summary.combatSummary);
   if (summary.arrivedAt) more.push(`Arrived at ${summary.arrivedAt}`);
   if (summary.injuryHealed) more.push("Your breakthrough injury has healed");
-  if (summary.blessingsFaded) more.push("Your shrine blessings faded (out of Devotion)");
+  if (summary.blessingsFaded) more.push("Shrine blessings dormant · out of Devotion");
 
   return (
     <Panel aria-label="While you were away" className="mb-3" padding="sm" animate>

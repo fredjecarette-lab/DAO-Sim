@@ -57,11 +57,12 @@ import { GlossaryContext } from "./components/ui/LoreText";
 import { LoreSheet } from "./components/shell/LoreSheet";
 import { buildGlossary, glossaryKey } from "./game/glossary";
 import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from "./components/CompanionsView";
+import { PavilionGatheringPanel } from "./components/PavilionGatheringPanel";
 import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
-import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce, venturesKnown } from "./game/patronage";
 import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureReturns";
@@ -111,6 +112,7 @@ import { CallingCard } from "./components/companions/CallingCard";
 import { ShadowCard } from "./components/shadow/ShadowCard";
 import { WordOfYouSheet, wordDeck } from "./components/rumours/WordOfYou";
 import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
+import { netLevel, soughtPerDay, stepNetwork } from "./game/shadowNet";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet } from "./components/seasons/SeasonScenes";
 import { eveTaken, festivalTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
@@ -533,6 +535,7 @@ export default function App() {
   const {
     handleUpgradeBuilding,
     handleHurryBuild,
+    handleUnqueueBuild,
     handleChangeSectStyle,
     handleSelectSeed,
     handleBuySeed,
@@ -540,6 +543,7 @@ export default function App() {
     handleHarvestAllPlots,
     handleUpgradeSoil,
     handleStartStudy,
+    handleStopStudy,
     handleBrewPill,
     handleConsumePill,
     handleToggleAutoScrolls,
@@ -1090,7 +1094,8 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         const now = Date.now();
-        const after = expireThreat(prev, now);
+        // The Shadow Hall's informants first: their days of watching, then what became of a threat left waiting.
+        const after = expireThreat(stepNetwork(prev, now), now);
         const t = nextThreat(after, now);
         return t ? arriveThreat(after, t) : after;
       });
@@ -4003,12 +4008,15 @@ export default function App() {
       setActiveDispatch(existing);
       return;
     }
+    // So many sought a day (the Shadow Hall's informants: game/shadowNet.ts); it had no limit, while the rumours
+    // that come by themselves keep to one a day.
+    if ((socialToday(game).sought ?? 0) >= soughtPerDay(netLevel(game))) return showShutNote("No more word today");
     const ev = pickEligibleDispatch(game);
     // No rumour fits yet (a new game): say so, the button answered with nothing.
     if (!ev) return showShutNote("No rumours on the mountain yet");
     sound.message();
     setGame((prev) => ({
-      ...prev,
+      ...countSocial(prev, "sought"),
       pendingDispatches: [ev, ...prev.pendingDispatches].slice(0, 3),
     }));
     setActiveDispatch(ev);
@@ -4760,7 +4768,7 @@ export default function App() {
             subView={sectScreenOpen(game, sectSubView) ? sectSubView : "city"}
             onChangeSubView={setSectSubView}
             innerReq={sectInnerReq}
-            onSetGardenMandate={(seeds) => setGame((prev) => ({ ...prev, gardenMandate: { seeds } }))}
+            onSetGardenMandate={(seeds, plan) => setGame((prev) => ({ ...prev, gardenMandate: { ...prev.gardenMandate, seeds, ...(plan ? { plan } : {}) } }))}
             onInnerReqUsed={() => setSectInnerReq(null)}
             gearCare={gearCare}
             jobs={game.jobs ?? []}
@@ -4768,6 +4776,7 @@ export default function App() {
             onChangeSectStyle={handleChangeSectStyle}
             onUpgradeBuilding={handleUpgradeBuilding}
             onHurryBuild={handleHurryBuild}
+            onUnqueueBuild={handleUnqueueBuild}
             onSelectSeed={handleSelectSeed}
             onTapPlot={handleTapPlot}
             onWaterAll={openGardenTend}
@@ -4775,6 +4784,7 @@ export default function App() {
             onBuySeed={handleBuySeed}
             onUpgradeSoil={handleUpgradeSoil}
             onStartStudy={handleStartStudy}
+            onStopStudy={handleStopStudy}
             onStartDrill={handleStartDrill}
             onStopDrill={handleStopDrill}
             onBrewPill={handleBrewPill}
@@ -4796,8 +4806,28 @@ export default function App() {
             onRequestHallPetition={handleRequestHallPetition}
             onResolveHallPetition={handleResolveHallPetition}
             onOpenPavilion={() => handleActionJump("companions", "pavilion")}
+            gatheringPanel={
+              <PavilionGatheringPanel
+                availableCompanions={game.companions.filter(
+                  (c) => c.recruited || (c.staysInDomain && ["allied", "dominated"].includes(game.realmStatus?.[c.homeRealmId ?? ""] ?? ""))
+                )}
+                gameState={game}
+                gathering={game.gathering}
+                isHosting={isHostingGathering}
+                gatheringError={gatheringError}
+                onStartGathering={handleStartGathering}
+                onAdvanceGathering={handleAdvanceGathering}
+                onEndGathering={handleEndGathering}
+                onToggleAiFreshProse={handleToggleGatheringAiProse}
+              />
+            }
             onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
             onSeekRumor={handleTriggerManualDispatch}
+            onOpenThreat={() => {
+              if (game.shadow?.threat) setShadowDeferred(game.shadow.threat.at);
+              setShadowReopen(true);
+            }}
+            onOpenWord={() => setWordSheetOpen(true)}
             lifeActions={lifeActions}
             lifeView={lifeViewProps}
             onOpenLifeSkill={openSkillInPlace}

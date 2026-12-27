@@ -1398,6 +1398,8 @@ export interface GameState {
   /** Legacy meridian ranks (pre-Phase 8). Converted into opened acupoints on load; always 0 afterwards. */
   meridianLevel: number;
   insightPoints: number;
+  /** Dao Insight the Archive's desk has yielded today (game/study.ts: a daily measure). */
+  studyInsight?: { day: string; n: number };
   boughtInsight: number;
   skills: Record<string, number>;
   maidenQuests: Record<string, number>;
@@ -1438,7 +1440,7 @@ export interface GameState {
   buildings: Record<string, number>;
   selectedSeed: CropKey;
   /** The Herb Terrace master's mandate: seeds she replants, also while you are away (game/gardenMandate.ts). */
-  gardenMandate?: { seeds: CropKey[] };
+  gardenMandate?: { seeds: CropKey[]; /** What the Keeper plants: the lowest stock, the list, or the selected seed. */ plan?: "low" | "list" | "one" };
   seeds: Record<CropKey, number>;
   herbs: Record<CropKey, number>;
   pills: Record<PillKey, number>;
@@ -1467,6 +1469,8 @@ export interface GameState {
   pendingCalling?: import("../game/callings").PendingCalling | null;
   /** Under your shadow (game/shadow.ts): threats to those you protect, settled by your strength. */
   shadow?: import("../game/shadow").ShadowState;
+  /** The Shadow Hall's informants (game/shadowNet.ts): when their days of watching were last counted. */
+  shadowNet?: { at?: number };
   /** The newest word of you already looked at (game/rumours.ts; the Abode's slip shows a dot past it). */
   rumoursSeen?: number;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
@@ -1562,6 +1566,8 @@ export interface GameState {
   walkQueue?: SpiritWalkEncounter[];
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
+  /** Halls waiting for the builders, in order (game/buildQueue.ts); each is paid for when its work starts. */
+  buildQueue?: string[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
   injuryUntil?: number;
   /** Real-world date (YYYY-MM-DD) the daily mandates were last refreshed. */
@@ -1604,7 +1610,7 @@ export interface GameState {
   /** Living Together progress per companion (see src/game/livingTogether.ts). */
   living?: Record<string, import("../game/livingTogether").LivingProgress>;
   /** Real-day counters for court whispers and companion messages (see src/game/socialClock.ts). */
-  socialDay?: { date: string; whispers: number; observed: number; messages: number; rumors?: number; lastMessageAt?: number };
+  socialDay?: { date: string; whispers: number; observed: number; messages: number; rumors?: number; sought?: number; lastMessageAt?: number };
   /** Recently seen random events (Seek Fate, Spirit Walk…), so they don't come back too soon. */
   recentEventIds?: string[];
   /** First-time feature cards already shown, and when the last one was. */

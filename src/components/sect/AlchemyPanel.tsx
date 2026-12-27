@@ -14,6 +14,10 @@ import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, 
 
 import { Tag } from "../world/parts";
 import { useSleek } from "../../utils/uiStyle";
+import { useCraftBatch } from "../skills/craftBatch";
+import { ActiveBuffTag, BuffUi, KeepUpButton, keepUpShown } from "../skills/buffUi";
+import { useLine } from "../../data/consumableText";
+import { usedInNumber } from "../../game/consumables";
 
 /** The pills in the order their levels open. */
 const PILLS_BY_LEVEL = byLevel(PILLS, (p) => p.reqSkillLevel, (p) => p.minAlchemyLevel);
@@ -48,7 +52,7 @@ interface AlchemyPanelProps {
   /** The batch picker, under the header. */
   toolbar?: React.ReactNode;
   onBrewPill: (key: PillKey) => void;
-  onConsumePill: (key: PillKey) => void;
+  onConsumePill: (key: PillKey, count?: number) => void;
   onDeliver: (companionId: string) => void;
   onDeliverAll?: (companionIds: string[]) => void;
 }
@@ -75,6 +79,14 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   const { now, later } = splitSoon(PILLS_BY_LEVEL, (p) => skillLevel >= p.reqSkillLevel);
   const seen = useSeenLevel("alchemy", skillLevel);
   const sleek = useSleek();
+  // Use follows the station's amount (×1 / ×10 / All), like Brew: one tap for many (2,255 Qi pills, one per tap).
+  const batch = useCraftBatch();
+  const buffUi = React.useContext(BuffUi);
+  const useCount = (key: PillKey, owned: number) => (usedInNumber("pill", key) ? Math.max(1, Math.min(owned, batch.all ? owned : batch.count)) : 1);
+  const useLabel = (key: PillKey, owned: number) => {
+    const n = useCount(key, owned);
+    return n <= 1 ? "Use" : batch.all ? "Use all" : `Use ×${formatNum(n)}`;
+  };
 
   const row = (pill: (typeof PILLS)[number]) => {
     const owned = pills[pill.key] ?? 0;
@@ -100,7 +112,10 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           }
           tags={
             <>
+              <ActiveBuffTag source="pill" itemId={pill.key} />
               {owned > 0 && <Tag>Owned ×{formatNum(owned)}</Tag>}
+              {/* What the pill does, on the row (it waited in the pill's sheet). */}
+              {useLine(pill.key, pill.effect) && <Tag tone="violet">{useLine(pill.key, pill.effect)}</Tag>}
               <Tag tone="gold">+{pill.xp} XP</Tag>
               {failP > 0 && <Tag tone="vermilion">{Math.max(1, Math.round(failP * 100))}% spoil</Tag>}
             </>
@@ -109,11 +124,12 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           needs={recipeNeeds({ herbs: pill.recipe, herbStore: herbs, materials: pill.materials, resources })}
           extra={
             pill.key !== "lotusIncense" && owned > 0 ? (
-              <Button variant="ghost" size="sm" className="shrink-0 !text-jade" onClick={() => onConsumePill(pill.key)}>
-                Use
+              <Button variant="ghost" size="sm" className="shrink-0 whitespace-nowrap !text-jade" onClick={() => onConsumePill(pill.key, useCount(pill.key, owned))}>
+                {useLabel(pill.key, owned)}
               </Button>
             ) : undefined
           }
+          below={keepUpShown(buffUi?.game, "pill", pill.key) ? <KeepUpButton source="pill" itemId={pill.key} /> : undefined}
           action={
             unlocked ? (
               <Button
@@ -166,10 +182,11 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
             ))}
           </div>
           {pill.key !== "lotusIncense" && owned > 0 && (
-            <Button variant="ghost" size="sm" onClick={() => onConsumePill(pill.key)}>
-              Use
+            <Button variant="ghost" size="sm" className="whitespace-nowrap" onClick={() => onConsumePill(pill.key, useCount(pill.key, owned))}>
+              {useLabel(pill.key, owned)}
             </Button>
           )}
+          <KeepUpButton source="pill" itemId={pill.key} solid />
           {unlocked ? (
             <Button
               variant={canBrew ? "primary" : "ghost"}
@@ -227,7 +244,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
             <p>{detailPill.desc}</p>
             <div>
               <SubHeading>Used for</SubHeading>
-              <p className="text-[12.5px] text-ink">{PILL_USES[detailPill.key] ?? `${detailPill.desc} Also an offering, or sold.`}</p>
+              <p className="text-[12.5px] text-ink">{PILL_USES[detailPill.key] ?? (detailPill.effect?.buff ? "Taken before a hunt or a duel · Offerings · Sale" : "Offerings · Sale")}</p>
             </div>
             <div>
               <SubHeading>Formula</SubHeading>

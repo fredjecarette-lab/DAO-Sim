@@ -187,7 +187,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
     return { ...it, have, name: name ?? it.key };
   }).filter((it) => it.have > 0);
   const activeWards = [
-    ...game.lifeSkills.activeBlessings
+    ...(game.lifeSkills.devotion > 0 ? game.lifeSkills.activeBlessings : [])
       .map((id) => BLESSINGS.find((b) => b.id === id))
       .filter((b): b is NonNullable<typeof b> => Boolean(b && (b.effects.breakBonus || b.effects.heartWard || b.effects.injuryReduce)))
       .map((b) => b.name),

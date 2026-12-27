@@ -726,6 +726,9 @@ const OverseerQueueList: React.FC<{ game: GameState; skill: GatheringSkillId; no
   return (
     <div className="space-y-3">
       {!target && <div className="text-[12px] font-semibold text-jade">Resting · all stocked</div>}
+      {target && !queue.some((e) => e.nodeId === target.id) && (
+        <div className="text-[12px] font-semibold text-jade">Queue stocked · now {nodeItemName(target)}</div>
+      )}
       <ol className="divide-y divide-[color:var(--hairline)]">
         {queue.map((e, i) => {
           const node = nodes.find((n) => n.id === e.nodeId);

@@ -105,6 +105,47 @@ function smallArtCopies() {
 }
 
 /**
+ * A few folders of paintings arrived saved heavier than the rest of the art (the book plates, the Sovereign's wardrobe
+ * and the Unwritten-night oils at about WebP q95, where everything else sits near q90). The build saves those at q90
+ * too, in the bundle only: the repo keeps the pictures as painted. A picture this shrinks by less than 7% was near
+ * q90 already and is left as it is. It freed 35 MiB when the sharper bond scenes and boudoir portraits came in
+ * (Dec 2026): the APK must stay under GitHub's 2 GiB limit for a release file. A new batch that lands heavy
+ * (`du -sb dist` after a build) adds its folder here.
+ */
+const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights)\/[^?]+\.webp$/;
+function evenArtQuality() {
+  return {
+    name: 'even-art-quality',
+    apply: 'build' as const,
+    async generateBundle(_opts: unknown, bundle: Record<string, {type: string; source?: string | Uint8Array; originalFileNames?: string[]}>) {
+      let sharp: typeof import('sharp');
+      try {
+        sharp = (await import('sharp')).default;
+      } catch {
+        return;
+      }
+      const heavy = Object.values(bundle).filter(
+        (a) => a.type === 'asset' && typeof a.source !== 'string' && a.source && (a.originalFileNames ?? []).some((f) => HEAVY_ART.test('/' + f.split(path.sep).join('/'))),
+      );
+      let next = 0;
+      await Promise.all(
+        Array.from({length: 4}, async () => {
+          while (next < heavy.length) {
+            const a = heavy[next++];
+            try {
+              const out = await sharp(a.source as Uint8Array).webp({quality: 90, alphaQuality: 100}).toBuffer();
+              if (out.length < (a.source as Uint8Array).length * 0.93) a.source = out;
+            } catch {
+              // keep the picture as it is
+            }
+          }
+        }),
+      );
+    },
+  };
+}
+
+/**
  * `virtual:game-glyphs`: every character beyond plain ASCII that the game's source uses (seal glyphs,
  * curly quotes, arrows, ♥…). The start-up screen loads the font pieces that draw them, so no window
  * shows a glyph in a stand-in font first and swaps it a moment later (the brush and heading fonts come
@@ -150,6 +191,7 @@ export default defineConfig(({ command }) => {
       tailwindcss(),
       gameGlyphs(),
       smallArtCopies(),
+      evenArtQuality(),
       // The @fontsource sheets list each font piece as .woff2 and then .woff; the app's WebView always takes the
       // .woff2, so the ~250 .woff files (9 MiB) are dropped from the build to keep the APK under 2 GiB.
       {

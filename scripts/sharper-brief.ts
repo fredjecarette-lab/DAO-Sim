@@ -47,6 +47,19 @@ interface Pic {
   note: string;
 }
 
+// A redraw that came back changed (27 Dec 2026: 110 of 118 went in). While its picture is still small, the brief says
+// what to mind on the second try. Delete a line once its redraw is in the game.
+const RETRY: Record<string, string> = {
+  "lingerie/yanming_lingerie_alt4.webp": "She came back about twenty years older: forehead lines, crow’s feet, deep folds beside the mouth. She is a strong woman in her thirties: smooth forehead and eyes, as her main portrait.",
+  "lingerie/yanming_lingerie_v2.webp": "Forehead lines and crow’s feet were added. Her face as in her main portrait: smooth, in her thirties.",
+  "joint/sparks_off_the_anvil.webp": "Yan Ming’s face came back heavily lined. Her face as in her main portrait: smooth, in her thirties.",
+  "joint/tribute_on_the_tiger_pelt.webp": "A different picture came back (a new composition) with Yan Ming as an old woman. Please repaint the reference itself: the same composition, both women with the faces of their main portraits.",
+  "lingerie/qingxue_lingerie_alt4.webp": "Her hair came back black. It is silver-white, as in the reference and her main portrait.",
+  "lingerie/qingxue_lingerie_v2.webp": "Her hair came back black. It is silver-white, as in the reference and her main portrait.",
+  "milestones/xuanji_m4.webp": "She came back with her hair pinned up, fully robed and older. The scene is the warm spring at night, as the reference: her hair loose, bare shoulders above the water, her face as her main portrait.",
+  "milestones/shenlian_m4.webp": "She came back fully robed, with a headdress. As the reference: her robe slipped from her shoulders, her hair as there.",
+};
+
 async function build() {
   // 1. Boudoir portraits saved small.
   const lingerie: Pic[] = [];
@@ -91,6 +104,7 @@ async function build() {
   for (const p of lingerie) byWoman.set(p.ids[0], [...(byWoman.get(p.ids[0]) ?? []), p]);
   const total = lingerie.length + scenes.length + creatures.length;
 
+  const again = [...lingerie, ...scenes, ...creatures].filter((p) => RETRY[p.out]);
   const L: string[] = [];
   L.push(`# Gemini brief: sharper redraws (${total} pictures saved too small)`, "");
   L.push(
@@ -113,39 +127,63 @@ async function build() {
     "- **Boudoir pictures stay as revealing as the reference**: the same lace lingerie and skin, not covered up; not explicit.",
     "- **No text, frame, seal or signature.** File names exactly as listed.",
     "",
+    ...(again.length
+      ? [
+          `## Second try (${again.length})`,
+          "Thank you for the first batch: the others are in the game and read sharp. These came back as a different picture or",
+          "a changed woman, so the game still shows the small one. Same ask as above, with one thing to mind each:",
+          "",
+          "| File | Last time |",
+          "|---|---|",
+          ...again.map((p) => `| \`${p.out}\` | ${cell(RETRY[p.out])} |`),
+          "",
+        ]
+      : []),
     "| Part | Pictures | Canvas | Now |",
     "|---|---|---|---|",
-    `| 1. Boudoir portraits | ${lingerie.length} | **1200 × 1600** (3:4) | 560 × 750 or 600 × 800 |`,
-    `| 2. Bond scenes and shared scenes | ${scenes.length} | **1920 × 1080** (16:9) | 900 × 502 |`,
-    `| 3. Creatures | ${creatures.length} | **1024 × 1024**, transparent background | 320 × 320 |`,
+    ...(lingerie.length ? [`| 1. Boudoir portraits | ${lingerie.length} | **1200 × 1600** (3:4) | 560 × 750 or 600 × 800 |`] : []),
+    ...(scenes.length ? [`| 2. Bond scenes and shared scenes | ${scenes.length} | **1920 × 1080** (16:9) | 900 × 502 |`] : []),
+    ...(creatures.length ? [`| 3. Creatures | ${creatures.length} | **1024 × 1024**, transparent background | 320 × 320 |`] : []),
     "",
     "If the batch is too large for one go, please do them in this order: part 1 first (these fill the whole screen), then",
     "part 2, then part 3.",
     "",
-    `## Part 1: boudoir portraits (${lingerie.length})`,
-    "Each is shown across the full width of the phone on her page and in the Gallery. Reference: `references/lingerie/<file>`.",
-    "",
-    "| Woman | Files (`lingerie/…`) |",
-    "|---|---|",
-    ...[...byWoman.entries()].map(([id, pics]) => `| **${cell(name(id))}** (\`${id}\`) | ${pics.map((p) => `\`${path.basename(p.out)}\``).join(", ")} |`),
-    "",
-    `## Part 2: bond scenes and shared scenes (${scenes.length})`,
-    "Her five bond scenes (`milestones/<id>_m1` to `_m5`) and the scenes two women share (`joint/<scene id>`). Each is the",
-    "painting of a story moment: shown full width, and again full screen when tapped. Their siblings are 1920 × 1080; these",
-    "came at 900 × 502. Reference: `references/milestones/<file>` or `references/joint/<file>`.",
-    "",
-    "| File | Who | Scene |",
-    "|---|---|---|",
-    ...scenes.map((p) => `| \`${p.out}\` | ${cell(p.ids.map(name).join(" and ") || "?")} | ${cell(p.note)} |`),
-    "",
-    `## Part 3: creatures (${creatures.length})`,
-    "The first hunting ground’s creatures every player meets. As the other creatures: one creature, whole body, **facing",
-    "left**, feet near the lower edge, transparent background. Reference: `references/creatures/<file>`.",
-    "",
-    "| File | Creature |",
-    "|---|---|",
-    ...creatures.map((p) => `| \`${p.out}\` | ${cell(p.note)} |`),
-    "",
+    ...(lingerie.length
+      ? [
+      `## Part 1: boudoir portraits (${lingerie.length})`,
+      "Each is shown across the full width of the phone on her page and in the Gallery. Reference: `references/lingerie/<file>`.",
+      "",
+      "| Woman | Files (`lingerie/…`) |",
+      "|---|---|",
+      ...[...byWoman.entries()].map(([id, pics]) => `| **${cell(name(id))}** (\`${id}\`) | ${pics.map((p) => `\`${path.basename(p.out)}\``).join(", ")} |`),
+      "",
+        ]
+      : []),
+    ...(scenes.length
+      ? [
+      `## Part 2: bond scenes and shared scenes (${scenes.length})`,
+      "Her five bond scenes (`milestones/<id>_m1` to `_m5`) and the scenes two women share (`joint/<scene id>`). Each is the",
+      "painting of a story moment: shown full width, and again full screen when tapped. Their siblings are 1920 × 1080; these",
+      "came at 900 × 502. Reference: `references/milestones/<file>` or `references/joint/<file>`.",
+      "",
+      "| File | Who | Scene |",
+      "|---|---|---|",
+      ...scenes.map((p) => `| \`${p.out}\` | ${cell(p.ids.map(name).join(" and ") || "?")} | ${cell(p.note)} |`),
+      "",
+        ]
+      : []),
+    ...(creatures.length
+      ? [
+      `## Part 3: creatures (${creatures.length})`,
+      "The first hunting ground’s creatures every player meets. As the other creatures: one creature, whole body, **facing",
+      "left**, feet near the lower edge, transparent background. Reference: `references/creatures/<file>`.",
+      "",
+      "| File | Creature |",
+      "|---|---|",
+      ...creatures.map((p) => `| \`${p.out}\` | ${cell(p.note)} |`),
+      "",
+        ]
+      : []),
     "## What to deliver",
     "One zip, or one per part:",
     "```",

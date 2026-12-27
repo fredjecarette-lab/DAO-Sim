@@ -1,4 +1,4 @@
-# Gemini brief: the seasons (2 pictures)
+# Gemini brief: the seasons (1 pictures)
 
 Hello Gemini! A standalone brief. You already hold every companion's reference art: match each one's face, hair,
 build and colours exactly. Send the pictures back as zips with the folder layout below (several zips are fine).
@@ -13,7 +13,7 @@ each woman has **two boudoir sets a season** for her night seeing the season in 
 **Style for everything:** the game's painted xianxia look, the same hand as the companions' existing art. No text,
 no frames, no watermarks.
 
-## 5. Season boudoir sets (2), `boudoir/<id>_<season>_<1|2>.webp`
+## 5. Season boudoir sets (1), `boudoir/<id>_<season>_<1|2>.webp`
 
 **Portrait 3:4, 1200 × 1600 or larger.** Intimate portraits of each woman, two sets a season, shown after her
 first night with the Sovereign and during her night seeing the season in.
@@ -35,7 +35,6 @@ first night with the Sovereign and during her night seeing the season in.
 
 ### Su Tang (`sutang`)
 
-- `boudoir/sutang_winter_1.webp` (Winter I): An apricot lace bralette and high-cut briefs under a quilted jacket lined with rabbit fur, hanging open and shoved to her elbows, kneeling bare-legged by a glowing brazier in a little room hung with ribbons, snow on the sill.
 - `boudoir/sutang_summer_1.webp` (Summer I): A mint-green lace halter dudou tied with ribbons at the neck and loose peach lace drawers rolled high, bare legs on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
 
 ## What to deliver

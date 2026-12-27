@@ -1,4 +1,4 @@
-# Gemini brief: the pairs’ oil paintings (1 pictures)
+# Gemini brief: the pairs’ oil paintings (0 pictures)
 
 Hello Gemini! This is a standalone brief. The game knows certain pairs among the Sovereign’s companions: two whose
 stories entwine, or two women who share a night with him. Each pair gets **one oil painting of the two of them**,
@@ -7,7 +7,7 @@ the player’s reward once their story is finished. Please send your work back a
 
 > Generated from the game data by `scripts/couples-brief.ts`; ids are exact. Pairs already painted are not listed.
 
-**1 pairs:** 1 of two women, 0 of a woman and a man, 0 of two men.
+**0 pairs:** 0 of two women, 0 of a woman and a man, 0 of two men.
 
 ## Format and style
 - **These belong to your oil series, not to the ink-wash style of the rest of the game:** “companions-boudoir-oil-v3”
@@ -44,16 +44,6 @@ Paint each pair as what they are to each other in the story, never more. Every e
 In the quoted story lines, “you” is the Sovereign, who is not in the picture.
 
 ## The pictures
-
-### Two women (1)
-
-#### Xiu Yin & Yao Ling · `couples/xiuyin_yaoling.webp`
-
-- **Who:** Xiu Yin (`xiuyin`, Bamboo Flute Mystic) and Yao Ling (`yaoling`, Spirit-Herb Fairy).
-- **Their tie:** lovers. “The Hundred-and-First Word”: Xiu Yin talks to everyone but Yao Ling. Yao Ling has been counting. Then the lingzhi flowers, and everyone starts telling the truth.
-- **Painted as:** Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.
-- **Show:** A herb garden at night, the lingzhi in flower and glowing softly. Xiu Yin has lowered her bamboo flute and is speaking to Yao Ling at last; Yao Ling listens with her fingers at her own lips, eyes bright. They sit knee to knee among the leaves, a hand held: tender, nothing more.
-- **Mind this time:** Three tries gave Yao Ling a girl’s round face and wide eyes, the last one brown hair too. She is a grown woman with dark green hair: paint her face as in couples/shenlian_yaoling (cheekbones, a calm adult gaze), hair green-black, in robes.
 
 ## Already have theirs
 

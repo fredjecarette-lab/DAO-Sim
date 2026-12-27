@@ -3,10 +3,11 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
-import type { CombatStyle, CombatStance } from "../types/martial";
+import type { CombatStyle, CombatStance, HuntFocus } from "../types/martial";
 import { buyGroundWrit, getMartial, setCombatStance, setCombatStyle, setEatAt, setMoveOnMastered, setHuntCompanion, startGroveHunt, startHunt, stopHunt } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { claimGazetteer } from "../game/gazetteers";
+import { setHuntFocus } from "../game/huntFocus";
 import { sound } from "../utils/sound";
 
 export interface MartialActions {
@@ -17,6 +18,8 @@ export interface MartialActions {
   setStyle: (style: CombatStyle) => void;
   /** Where your fighting XP goes (Balanced, Precise, Fierce, Guarded). */
   setStance: (stance: CombatStance) => void;
+  /** Hunt a ground for something else (game/huntFocus.ts). */
+  setFocus: (zoneId: string, focus: HuntFocus) => void;
   setEatAt: (eatAt: number) => void;
   toggleAutoEat: () => void;
   /** Move on when mastered (martialEngine.climbAfterMastery). */
@@ -83,6 +86,7 @@ export function useMartialActions(
         return { ...next, martial: { ...getMartial(next), loadouts: saved } };
       }),
     setStance: (stance) => setGame((prev) => setCombatStance(prev, stance)),
+    setFocus: (zoneId, focus) => setGame((prev) => setHuntFocus(prev, zoneId, focus)),
     setEatAt: (eatAt) => setGame((prev) => setEatAt(prev, eatAt)),
     toggleAutoEat: () => setGame((prev) => setEatAt(prev, getMartial(prev).eatAt, !getMartial(prev).autoEat)),
     toggleMoveOnMastered: () => setGame((prev) => setMoveOnMastered(prev, getMartial(prev).moveOnMastered !== true)),

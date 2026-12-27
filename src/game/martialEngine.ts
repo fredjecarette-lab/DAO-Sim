@@ -26,6 +26,7 @@ import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
 import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
 import { CUB_ODDS, GUARDIAN_MARKS, marksFor } from "../data/martial/guardianMarks";
+import { HUNT_FOCUS, countWeekly, focusOf, scaledQty } from "./huntFocus";
 import { queueReactions } from "./livingTogether";
 import { ventureFor, ventureStory } from "./patronage";
 import { GUARDIAN_MARK_FALLBACK, GUARDIAN_MARK_LINES } from "../data/companions/guardianMarkLines";
@@ -912,8 +913,10 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
 
   const resources = { ...prev.resources };
   const spoils = 1 + p.spoilsPct / 100 + (p.zoneBonus[zi]?.spoils ?? 0);
-  const stonesPerKill = T.refPower[zi] * (T.stonesPerKill * (1 + monster.rank * 0.1) + (isGuardian ? T.guardianStones : 0)) * spoils;
-  const gearChance = isGuardian ? T.guardianGearChance : monster.rank === 9 ? T.eliteGearChance : T.gearChance;
+  // What this ground is hunted for (game/huntFocus.ts); a grove keeps its own spoils.
+  const focus = HUNT_FOCUS[grove ? "even" : focusOf(prev, zone.id)];
+  const stonesPerKill = T.refPower[zi] * (T.stonesPerKill * (1 + monster.rank * 0.1) + (isGuardian ? T.guardianStones : 0)) * spoils * focus.stones;
+  const gearChance = (isGuardian ? T.guardianGearChance : monster.rank === 9 ? T.eliteGearChance : T.gearChance) * focus.finds;
   // A guardian's first fall always leaves its legendary; after that a share of its gear is the legendary, the rest its
   // line, with a richer roll (the duel's old spoils, game/groveSpoils.ts).
   let firstFall = isGuardian && !m0.bossesDefeated.includes(zone.id);
@@ -921,7 +924,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
   // Grove beasts leave no keepsake (the Collection Log keeps the grounds' creatures).
-  const keepsake = grove ? 0 : trophyChance(monster.rank);
+  const keepsake = grove ? 0 : trophyChance(monster.rank) * focus.finds;
   let trophies = 0;
   // A grove's beast yields a won duel's spoils at each kill (rollGroveKill).
   let groveStones = 0;
@@ -983,7 +986,9 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     // Loot.
     for (const d of monster.drops) {
       if (Math.random() >= d.chance) continue;
-      const qty = d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+      const rolled = d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+      const qty = focus.drops === 1 ? rolled : scaledQty(rolled, focus.drops);
+      if (qty <= 0) continue;
       if (d.key === "stones") report.stones += qty;
       else {
         const k = d.key as ResourceKey;
@@ -993,7 +998,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     }
     // Now and then the creature's keepsake (the Collection Log).
     if (Math.random() < keepsake) trophies += 1;
-    if (isGuardian && Math.random() < 1 / CUB_ODDS) cubs += 1;
+    if (isGuardian && Math.random() < focus.finds / CUB_ODDS) cubs += 1;
     if (newGear.length < 8 && (firstFall || Math.random() < gearChance)) {
       const legendary = isGuardian && (firstFall || Math.random() < T.guardianLegendaryShare);
       firstFall = false;
@@ -1026,7 +1031,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     report.newTrophy = trophyIsNew;
     report.stones += Math.round(stonesPerKill * TROPHY_DUPLICATE_KILLS * (trophies - (trophyIsNew ? 1 : 0)));
   }
-  const killXp = ms.xp * fp.xpPace * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
+  const killXp = ms.xp * fp.xpPace * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0)) * focus.xp;
   report.xp = Math.round(killXp * report.kills);
   // What you see is all of it: the stance spreads a kill's XP over your style, Might, Iron Body and Vitality (×3 in all).
   const shownXp = combatXpSpread(prev);
@@ -1107,6 +1112,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     };
   }
   if (isGuardian && report.kills > 0) state = guardianFalls(state, zi, kills0, report.kills, cubs, p.companionId ?? undefined, now);
+  // The week's hunt on this ground counts the kills made the way it asks, and pays by itself (game/huntFocus.ts).
+  if (!grove && report.kills > 0) state = countWeekly(state, zi, report.kills, rates.protoGearBonus.sets, now);
   // Now and then a sealed slip for a treasure trail (game/trails.ts).
   if (report.kills > 0) state = rollSlipForKills(state, grove ? groveGroundIndex(grove) : zi, report.kills, now);
   if (report.xp > 0) {

@@ -163,7 +163,7 @@ import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompani
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltXp, smeltXpFor, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -234,6 +234,7 @@ import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } 
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
+import { PAVILION_RULES, incensePerDay, stepPavilion, talkEveryLabel, talkEveryMs } from "../src/game/pavilion";
 import { COMPANION_LIVING } from "../src/data/companions";
 import { chatOrigin, closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES, LINE_GROUND_LEVEL } from "../src/data/martial/gearLines";
@@ -1650,6 +1651,26 @@ test("the social clock runs on real time: whispers, messages and conversations a
   s = { ...s, day: s.day + 30, companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, lastCompletedAt: t0, completedEpisodes: [] } } };
   assert.ok(talkedRecently(s, "linyue", t0 + 3600_000));
   assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
+  // The Inner Pavilion from Lv.5: talks come half an hour sooner a level (to six hours), and the burners make incense.
+  {
+    const hall = (lv: number): GameState => ({ ...s, buildings: { ...s.buildings, jade_pavilion: lv } });
+    assert.deepEqual([0, 4, 5, 6, 12, 40].map((lv) => talkEveryMs(hall(lv)) / 3600_000), [10, 10, 9.5, 9, 6, 6]);
+    assert.equal(talkEveryLabel(hall(5)), "9½ h");
+    assert.equal(talkEveryLabel(hall(6)), "9 h");
+    assert.ok(talkedRecently(hall(4), "linyue", t0 + 9.2 * 3600_000));
+    assert.ok(!talkedRecently(hall(6), "linyue", t0 + 9.2 * 3600_000));
+    assert.deepEqual([0, 4, 5, 6, 7, 9, 11, 12].map(incensePerDay), [0, 0, 1, 1, 2, 3, 4, 4]);
+    const low = hall(4);
+    assert.equal(stepPavilion(low, t0), low, "unlit under Lv.5");
+    const lit = stepPavilion(hall(7), t0);
+    assert.equal(lit.pavilion?.at, t0, "the first step only starts the count");
+    assert.equal(stepPavilion(lit, t0 + 86_400_000 - 1), lit);
+    const three = stepPavilion(lit, t0 + 3 * 86_400_000 + 5);
+    assert.equal((three.pills.lotusIncense ?? 0) - (lit.pills.lotusIncense ?? 0), 3 * 2);
+    assert.equal(three.pavilion?.at, t0 + 3 * 86_400_000);
+    const year = stepPavilion(lit, t0 + 365 * 86_400_000);
+    assert.equal((year.pills.lotusIncense ?? 0) - (lit.pills.lotusIncense ?? 0), PAVILION_RULES.maxDays * 2, "a long absence is made up to a month");
+  }
 });
 
 test("one waiting slot per companion: old saves trimmed, busy companions skipped", () => {
@@ -1803,6 +1824,29 @@ test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after 
     assert.equal(after.stones - s.stones, y.stones);
     assert.match(after.log[0], /Smelted/);
     assert.equal(smeltGear(s, [worn.uid, kept.uid]), s, "nothing to smelt: unchanged");
+  });
+
+  test("the anvil's other work teaches Forging: smelting, breaking down and fusing", () => {
+    const common = piece("weapon", "Common", 50);
+    const earth = { ...piece("weapon", "Earth", 50), recipeId: common.recipeId };
+    assert.ok(smeltXp(common) > 0);
+    assert.ok(smeltXp(earth) > smeltXp(common), "a finer piece teaches more");
+    const s = bag([common, earth]);
+    const melted = smeltGear(s, [common.uid, earth.uid]);
+    const gained = (melted.skillXp.forging ?? 0) - (s.skillXp.forging ?? 0);
+    assert.equal(gained, smeltXpFor(s, [common, earth]));
+    assert.ok(gained > 0);
+    assert.match(melted.log[0], /Forging XP/);
+    assert.ok(smeltXp(common) < (FORGE_RECIPES.find((r) => r.id === common.recipeId)?.xp ?? 0), "less than forging it");
+    const apart = breakDownGear(s, [common.uid]);
+    if (apart !== s) assert.equal((apart.skillXp.forging ?? 0) - (s.skillXp.forging ?? 0), smeltXpFor(s, [common]));
+    const three = [piece("weapon", "Common", 50), piece("weapon", "Common", 50), piece("weapon", "Common", 50)].map((g) => ({ ...g, recipeId: common.recipeId }));
+    const fs = bag(three);
+    const fused = fuseGear(fs, three.map((g) => g.uid));
+    assert.equal(fused.inventoryGear.length, 1);
+    assert.ok((fused.skillXp.forging ?? 0) - (fs.skillXp.forging ?? 0) > smeltXpFor(fs, [three[0]]), "a fuse teaches more than a smelt");
+    assert.ok((fuseAll(fs).skillXp.forging ?? 0) > (fs.skillXp.forging ?? 0));
+    assert.equal(smeltXp({ ...common, recipeId: "no_such_blueprint" }), 0);
   });
 
   test("the Refinery: a higher Forge tempers cheaper and smelts more Essence", () => {
@@ -5265,7 +5309,7 @@ test("a study's skill XP pays the levels it crosses", async () => {
 });
 
 test("a study is an order of rounds: paid up front, stopped with a refund, bounded by what it can give", async () => {
-  const { startStudy, stopStudy, maxStudyRounds, insightLeftToday, studyRests, studySkillXp, studyTechnique, masteredSec, STUDY_RULES } = await import("../src/game/study");
+  const { startStudy, stopStudy, maxStudyRounds, insightLeftToday, insightMeasure, studyRests, studySkillXp, studyTechnique, masteredSec, STUDY_RULES } = await import("../src/game/study");
   const { LIBRARY_STUDIES } = await import("../src/data/sectBuildings");
   const by = (id: string) => LIBRARY_STUDIES.find((d) => d.id === id)!;
   const t0 = new Date(2027, 0, 5, 9, 0, 0).getTime();
@@ -5277,28 +5321,30 @@ test("a study is an order of rounds: paid up front, stopped with a refund, bound
     herbs: { ...base.herbs, grass: 500, lotus: 500 },
     resources: { ...base.resources, spirit_ink: 5000, spirit_bamboo: 5000, copper_ore: 500, runic_sand: 500 },
   };
-  // Insight: a daily measure, three per Archive level; an order holds no more than is left of it.
+  // Insight: a daily measure that grows faster than the Archive's level; an order holds no more than is left of it.
   const slips = by("copy_jade_slips");
-  assert.equal(insightLeftToday(s, t0), 4 * STUDY_RULES.insightPerDayPerLevel);
-  assert.equal(maxStudyRounds(s, slips, t0), 12);
+  assert.deepEqual([0, 1, 2, 3, 4, 6, 10].map(insightMeasure), [3, 3, 8, 13, 20, 36, 80]);
+  assert.ok(STUDY_RULES.insightPerDayPerLevel > 0);
+  assert.equal(insightLeftToday(s, t0), 20);
+  assert.equal(maxStudyRounds(s, slips, t0), 20);
   let a = startStudy(s, slips.id, 1000, t0);
   const job = a.jobs!.find((j) => j.station === "library")!;
-  assert.equal(job.count, 12);
-  assert.equal(s.resources.spirit_ink! - a.resources.spirit_ink!, 12 * 3, "paid up front");
+  assert.equal(job.count, 20);
+  assert.equal(s.resources.spirit_ink! - a.resources.spirit_ink!, 20 * 3, "paid up front");
   assert.equal(startStudy(a, by("smithing_manuals").id, 1, t0), a, "one desk");
   const unit = stationDurationMs(slips.durationSec, 4);
   a = completeFinishedJobs(a, t0 + unit * 5 + 5);
   assert.equal(a.insightPoints - s.insightPoints, 5);
-  // Stopped: the seven rounds not run come back.
+  // Stopped: the rounds not run come back.
   const stopped = stopStudy(a, job.id, t0 + unit * 5 + 10);
   assert.equal(s.resources.spirit_ink! - stopped.resources.spirit_ink!, 5 * 3);
   assert.ok(!stopped.jobs!.some((j) => j.station === "library"));
   // The whole order through: today's measure is taken, tomorrow's is fresh.
-  const done = completeFinishedJobs(a, t0 + unit * 12 + 5);
-  assert.equal(done.insightPoints - s.insightPoints, 12);
-  assert.equal(studyRests(done, slips, t0 + unit * 12 + 10), "insight");
-  assert.equal(startStudy(done, slips.id, 1, t0 + unit * 12 + 10), done);
-  assert.equal(insightLeftToday(done, t0 + 24 * 3600_000), 12);
+  const done = completeFinishedJobs(a, t0 + unit * 20 + 5);
+  assert.equal(done.insightPoints - s.insightPoints, 20);
+  assert.equal(studyRests(done, slips, t0 + unit * 20 + 10), "insight");
+  assert.equal(startStudy(done, slips.id, 1, t0 + unit * 20 + 10), done);
+  assert.equal(insightLeftToday(done, t0 + 24 * 3600_000), 20);
   // Mastery goes to the technique you cultivate, then to the next you know; with all mastered the study rests
   // and takes nothing (it used to take the herbs for seconds past the cap).
   const herbal = by("herbal_contemplation");
@@ -5328,7 +5374,7 @@ test("the Shadow Hall's informants settle regions, lengthen a threat's wait and 
   const t0 = 1_800_000_000_000;
   const base = fresh();
   assert.deepEqual([0, 1, 2, 4, 6, 10].map(informants), [0, 1, 2, 3, 4, 6]);
-  assert.deepEqual([0, 2, 3, 6, 9].map(soughtPerDay), [1, 1, 2, 3, 4]);
+  assert.deepEqual([0, 1, 2, 4, 6, 9].map(soughtPerDay), [1, 1, 2, 3, 4, 5]);
   // No hall: nothing watched, nothing changed, the wait as it was.
   assert.equal(stepNetwork(base, t0), base);
   assert.equal(threatWaitHours(base), SHADOW_TUNING.waitHours);

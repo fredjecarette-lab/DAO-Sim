@@ -113,6 +113,7 @@ import { ShadowCard } from "./components/shadow/ShadowCard";
 import { WordOfYouSheet, wordDeck } from "./components/rumours/WordOfYou";
 import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
 import { netLevel, soughtPerDay, stepNetwork } from "./game/shadowNet";
+import { stepPavilion } from "./game/pavilion";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet } from "./components/seasons/SeasonScenes";
 import { eveTaken, festivalTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
@@ -1094,8 +1095,9 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         const now = Date.now();
-        // The Shadow Hall's informants first: their days of watching, then what became of a threat left waiting.
-        const after = expireThreat(stepNetwork(prev, now), now);
+        // The halls' days first (the Inner Pavilion's burners, the Shadow Hall's informants), then what became of a
+        // threat left waiting.
+        const after = expireThreat(stepNetwork(stepPavilion(prev, now), now), now);
         const t = nextThreat(after, now);
         return t ? arriveThreat(after, t) : after;
       });

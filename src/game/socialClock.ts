@@ -2,10 +2,12 @@
 // Fate and breakthroughs can fast-forward). Written scenes then last weeks instead of an evening.
 
 import type { GameState } from "../types/game";
+import { talkEveryMs } from "./pavilion";
 
 export const SOCIAL_PACING = {
   /** A new conversation with each companion at most this often: two check-ins a day even when the times
-   *  drift (a morning and an evening session never miss one). */
+   *  drift (a morning and an evening session never miss one). The Inner Pavilion shortens it from Lv.5
+   *  (game/pavilion.ts talkEveryMs, which the checks below read). */
   conversationEveryMs: 10 * 3600 * 1000,
   /** Court whispers that appear on their own each real day. */
   autoWhispersPerDay: 2,
@@ -78,13 +80,13 @@ export function countSocial(state: GameState, kind: "whisper" | "observed" | "me
 /** Has the player already had this companion's conversation for now? (real time) */
 export function talkedRecently(state: GameState, companionId: string, now = Date.now()): boolean {
   const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt;
-  return Boolean(at && now - at < SOCIAL_PACING.conversationEveryMs);
+  return Boolean(at && now - at < talkEveryMs(state));
 }
 
 /** When their next conversation is ready, in plain words ("in about 5 hours"). */
 export function nextTalkIn(state: GameState, companionId: string, now = Date.now()): string {
   const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt ?? 0;
-  const left = at + SOCIAL_PACING.conversationEveryMs - now;
+  const left = at + talkEveryMs(state) - now;
   if (left <= 0) return "now";
   const h = Math.ceil(left / 3600_000);
   return h <= 1 ? "within the hour" : `in about ${h} hours`;

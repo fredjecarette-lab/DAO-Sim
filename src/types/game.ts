@@ -1471,6 +1471,8 @@ export interface GameState {
   shadow?: import("../game/shadow").ShadowState;
   /** The Shadow Hall's informants (game/shadowNet.ts): when their days of watching were last counted. */
   shadowNet?: { at?: number };
+  /** The Inner Pavilion's burners (game/pavilion.ts): when their days of incense were last counted. */
+  pavilion?: { at?: number };
   /** The newest word of you already looked at (game/rumours.ts; the Abode's slip shows a dot past it). */
   rumoursSeen?: number;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */

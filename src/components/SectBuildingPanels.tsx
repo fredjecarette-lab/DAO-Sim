@@ -41,8 +41,9 @@ import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHead
 import { useSleek } from "../utils/uiStyle";
 import { openItemInfo } from "../utils/itemInfo";
 import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, trainees } from "../game/training";
-import { STUDY_RULES, insightLeftToday, maxStudyRounds, studyRests, studySkillXp, studyTechnique } from "../game/study";
+import { insightLeftToday, insightMeasure, maxStudyRounds, studyRests, studySkillXp, studyTechnique } from "../game/study";
 import { BatchPicker } from "./skills/skillUi";
+import { PAVILION_RULES, incensePerDay, talkEveryLabel } from "../game/pavilion";
 import { NET_RULES, hallAnswers, informants, soughtPerDay, watchedRegions } from "../game/shadowNet";
 import { threatWaitHours } from "../game/shadow";
 import { THRONE_RULES, regionOrder } from "../game/throneBonus";
@@ -620,7 +621,7 @@ export const LibraryPanel: React.FC<{
   const level = game.buildings.scripture_tower ?? 0;
   const [rounds, setRounds] = useState(10);
   const studies = splitSoon(LIBRARY_STUDIES, (st) => level >= st.minLevel);
-  const insightCap = Math.max(1, level) * STUDY_RULES.insightPerDayPerLevel;
+  const insightCap = insightMeasure(level);
   const insightLeft = insightLeftToday(game);
   const tech = studyTechnique(game);
   const techName = tech ? TECHNIQUES.find((t) => t.id === tech)?.name : null;
@@ -681,7 +682,7 @@ export const LibraryPanel: React.FC<{
           max={STUDY_ALL}
           all
           onChange={setRounds}
-          info={`Rounds run one after another, while you are away too · supplies paid up front · stopping gives back the rest. Dao Insight: ${insightCap} a day here (${STUDY_RULES.insightPerDayPerLevel} per Archive level). Manuals give more the higher the craft.`}
+          info={`Rounds run one after another, while you are away too · supplies paid up front · stopping gives back the rest. Dao Insight: ${insightCap} a day here${level < (BUILDINGS.find((b) => b.id === "scripture_tower")?.maxLevel ?? 0) ? `, ${insightMeasure(level + 1)} at Lv.${level + 1}` : ""}. Manuals give more the higher the craft.`}
         />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {studies.now.map(studyRow)}
@@ -840,6 +841,7 @@ export const InnerPavilionPanel: React.FC<{
   const incenseCount = game.pills.lotusIncense ?? 0;
   const romanceBonus = pavilionGiftBonus(game);
   const auraPct = level * 8;
+  const burners = incensePerDay(level);
 
   return (
     <div className="space-y-4">
@@ -851,6 +853,9 @@ export const InnerPavilionPanel: React.FC<{
           <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="per gift" />
           <StatTile label="Gatherings" value={`+${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} sub="bonds built" />
           <StatTile label="Residents" value={residents.length} />
+          {/* The later levels' standing work (game/pavilion.ts): unlit, the tiles say at which level. */}
+          <StatTile label="Burners" value={burners > 0 ? `+${burners} a day` : `Lv.${PAVILION_RULES.fromLevel}`} tone={burners > 0 ? "gold" : undefined} sub="Lotus Incense" />
+          <StatTile label="Talks" value={`every ${talkEveryLabel(game)}`} sub={level < PAVILION_RULES.fromLevel ? `sooner from Lv.${PAVILION_RULES.fromLevel}` : "each companion"} />
           {/* The incense is an item: a tap opens its sheet (the Alchemy Hall brews it; gifts and the Household burn it). */}
           <button
             type="button"

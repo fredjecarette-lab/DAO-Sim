@@ -211,10 +211,13 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   a trouble waiting its turn does not hold its venture's next round.
 - Halls work by standing orders, not taps (owner, Dec 2026: “I can't keep selecting … every couple of minutes”). The
   Archive's studies (`game/study.ts`): an order of rounds at the one desk, stop gives back the rest; Dao Insight has a
-  daily measure (3 per Archive level), mastery goes to the next technique not yet mastered, manuals give more the higher
+  daily measure (`insightMeasure`: 3, 8, 13, 20 … 80 at Lv.10), mastery goes to the next technique not yet mastered, manuals give more the higher
   the craft. The Shadow Hall (`game/shadowNet.ts`): informants post themselves in the reachable regions with the lowest
   Order (+4 a day to 80, away too), a threat waits 2 h longer per level and from Lv.3 a foe that would flee is sent off
-  for you at expiry, sought rumours have a daily count. A new hall feature follows the same rule: set once, runs away.
+  for you at expiry, sought rumours have a daily count. The Inner Pavilion from Lv.5 (`game/pavilion.ts`): its burners make Lotus
+  Incense day by day and a companion's next talk comes sooner (10 h, half an hour less a level, to 6 h); the owner's court
+  was already at 100 Affection and Trust, so a hall perk that only adds bond is worth nothing to them. Smelting, breaking
+  down and fusing give Forging XP (`gearSmelt.ts` `smeltXpFor`, `fuseXp`). A new hall feature follows the same rule: set once, runs away.
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to

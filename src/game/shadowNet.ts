@@ -33,8 +33,9 @@ export const netLevel = (state: Pick<GameState, "buildings">): number => state.b
 /** Informants the hall keeps: one, and one more every second level. */
 export const informants = (level: number): number => (level <= 0 ? 0 : 1 + Math.floor(level / 2));
 
-/** Rumours that can be sought in a day: one, and one more every third level of the hall. */
-export const soughtPerDay = (level: number): number => 1 + Math.floor(Math.max(0, level) / 3);
+/** Rumours that can be sought in a day: one, and one more every second level of the hall (it was every third: a
+ *  Lv.4 hall sought two, and its levels between showed nothing). */
+export const soughtPerDay = (level: number): number => 1 + Math.floor(Math.max(0, level) / 2);
 
 /** Hours a threat waits longer for you. */
 export const warnHours = (state: Pick<GameState, "buildings">): number => netLevel(state) * NET_RULES.warnHoursPerLevel;

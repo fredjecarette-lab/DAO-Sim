@@ -39,7 +39,6 @@ const LOOK_LINE: Record<Look, string> = {
 
 /** What to mind on a second try: what the last painting of this pair got wrong. */
 const RETRY: Record<string, string> = {
-  xiuyin_yaoling: "Three tries gave Yao Ling a girl’s round face and wide eyes, the last one brown hair too. She is a grown woman with dark green hair: paint her face as in couples/shenlian_yaoling (cheekbones, a calm adult gaze), hair green-black, in robes.",
 };
 
 /** What each painting shows (key: the two ids in alphabetical order). Places and props come from their story. */

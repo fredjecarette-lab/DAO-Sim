@@ -1,4 +1,4 @@
-# Gemini brief: the companions, in full (1 pictures)
+# Gemini brief: the companions, in full (2 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
@@ -14,7 +14,7 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 | 3 | Talks | 0 | 4:5, 1080 × 1350 |
 | 4 | Outfits | 0 | 3:4, at least 900 × 1200 |
 | 5 | Boudoir portraits | 0 | 3:4, at least 900 × 1200 |
-| 6 | Nights | 0 | 4:5, 1080 × 1350 |
+| 6 | Nights | 1 | 4:5, 1080 × 1350 |
 | 7 | Relics and repaints | 0 | square 1024 |
 
 All the women and men are adults. The intimate parts (5 and 6) are sensual and romantic, never explicit: bare
@@ -90,7 +90,7 @@ intimate, playful or shy as suits her. File: `boudoir/<id>_<theme>.webp`.
 | Companion | id | | Themes |
 |---|---|---|---|
 
-## 6. Nights (0)
+## 6. Nights (1)
 Women only. A night with Mo Xuanye; it fills the dialogue screen when a talk draws the curtain. Framed like the
 talks (faces upper middle). He is seen from behind or in profile, her face leads. File: `nights/<id>_<theme>.webp`.
 
@@ -102,6 +102,7 @@ talks (faces upper middle). He is seen from behind or in profile, her face leads
 
 | Companion | id | | Themes |
 |---|---|---|---|
+| Yao Ling | `yaoling` | woman | moonbath |
 
 ## 7. Relics and repaints (0)
 Square 1024 × 1024, the single object on a fully transparent background, centred, about 75%; any glow inside the

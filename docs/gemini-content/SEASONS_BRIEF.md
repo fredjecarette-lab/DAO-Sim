@@ -35,7 +35,7 @@ first night with the Sovereign and during her night seeing the season in.
 
 ### Su Tang (`sutang`)
 
-- `boudoir/sutang_winter_1.webp` (Winter I): An apricot lace bralette and high-cut briefs under a quilted jacket lined with rabbit fur, hanging open and shoved to her elbows, kneeling bare-legged by a glowing brazier in a little room hung with ribbons, snow on the sill.
+- `boudoir/sutang_summer_1.webp` (Summer I): A mint-green lace halter dudou tied with ribbons at the neck and loose peach lace drawers rolled high, bare legs on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
 
 ## What to deliver
 ```

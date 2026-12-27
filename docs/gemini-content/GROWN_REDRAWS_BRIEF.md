@@ -1,6 +1,6 @@
-# Redraws, third round: the last two pictures of Yao Ling and Su Tang
+# Yao Ling and Su Tang as grown women: the model sheet (redraws done)
 
-**Third round (27 Dec 2026).** Rounds one and two worked: 45 of the 47 pictures are in the game, and all seven pairs. The two below had her face and age right but arms that do not add up, each for the reason written under it; the rules in section 1 are unchanged. No references are packed: you hold the pictures.
+**Done (27 Dec 2026).** All 47 pictures and all seven pairs are in the game after three rounds. Nothing below is still asked; the page is kept for its model sheet (section 1) and its limb check, which a new intimate prompt for either woman should carry.
 
 **Why this brief exists.** The earlier intimate pictures of Yao Ling and Su Tang drew them with a child's face and build:
 a round doll's face, huge eyes, a tiny chin, two high buns, and a figure that came up to Mo Xuanye's chest. All of those
@@ -42,21 +42,7 @@ Sensual and romantic, never explicit. The lingerie named in each line is the hea
 buried under robes, furs, blankets or sheets (a robe may hang open or slip to her elbows). No nudity: no bare breasts,
 no visible nipples or genitals, no sex act.
 
-## 3. What to work from
-
-- Her face, age and figure: your own first-round pictures listed under **Her face to match** in her section. Do not
-  repeat their poses or garments.
-- Not the two pictures this brief asks again, and not her daytime portrait: its face, proportions and buns are what
-  to avoid here (use it for colours, flowers and ornaments only).
-- Mo Xuanye: as in your hero paintings (long black hair, part tied up; tall; green-and-white or black-and-gold robes).
-
-## 4. Files
-
-Exact file names as written, `.webp` or `.png`, at the size given in each part or larger at the same shape. Send them
-back in one zip, in folders by the first part of the name (`boudoir/`, `nights/`, `walkintimate/`, `books/`,
-`weddings/`, `milestones/`, `couples/`).
-
-## Yao Ling (`yaoling`): 1 picture
+## Yao Ling (`yaoling`)
 
 The Spirit-Herb Fairy: a lingzhi spirit three hundred years old, the sect's finest alchemist. Warm, quick, frank about what she wants; her wonder is a grown woman's delight, never a child's.
 
@@ -64,26 +50,10 @@ The Spirit-Herb Fairy: a lingzhi spirit three hundred years old, the sect's fine
 
 **Her face to match:** `boudoir/yaoling_hisrobe`, `boudoir/yaoling_winter_2`, `walkintimate/yaoling_ribbon`; in the ink-and-colour style, `books/yaoling_10` and `books/yaoling_11`.
 
-### Nights with Mo Xuanye (1)
-
-4:5, 1080 × 1350. The two of them; he is seen from behind or in profile, her face leads. Two adults: see the height rule.
-
-- `nights/yaoling_moonbath.webp` · **Moonlit Spring:** Sharing a moonlit hot spring, her back against his chest, his arms around her waist under the water, steam, bare shoulders, her head resting back on his shoulder, eyes half closed.
-  Last time: her face and age were right, but the arms were a tangle. Three forearms carried her vine markings, and one of them ended in his hand. Keep it simple: his two arms round her waist, mostly under the water; her two hands resting on his forearm, both in view. Vine markings on her two forearms only.
-
-A small fix, if you can: in `nights/yaoling_dawn` the hand that comes out of his black sleeve at her hip carries her vine marking. The picture is in the game; send it again with that hand bare and nothing else changed, or leave it.
-
-## Su Tang (`sutang`): 1 picture
+## Su Tang (`sutang`)
 
 The Peach-Blossom Attendant: a tea maid of twenty who knows every secret in the sect and trades in them. Quick, funny, bold; she teases because she is sure of herself.
 
 **What makes her recognisable (keep all of it):** Black hair with a fringe; warm brown eyes; peach-blossom hairpins with jade-green tassels; peach, apricot and cream with touches of jade green; coloured silk ribbons, a round painted fan, a teapot and cups.
 
 **Her face to match:** `boudoir/sutang_autumn_1`, `boudoir/sutang_spring_1`, `walkintimate/sutang_ribbon`, `nights/sutang_curtain`; in the ink-and-colour style, `books/sutang_9` and `books/sutang_11`.
-
-### Season sets (1)
-
-3:4, 1200 × 1600. She alone. A lace lingerie set, clearly seen, under one seasonal layer worn open. Set I and set II of a season are the same night.
-
-- `boudoir/sutang_summer_1.webp` · **Summer I:** A mint-green lace halter dudou tied with ribbons at the neck and peach lace briefs, bare legs on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
-  Last time: the body did not join up. The arm she leaned on and the hand with the cup grew from one elbow, and her chest sat on the far side of that arm from her hips. Paint a plain pose: lying on her side along the mat, propped on one forearm, the other hand holding the cup at her throat, shoulders, waist and hips in one line. Hair down this time, not in buns.

@@ -782,11 +782,21 @@ test("skilling outfits turn up while you work and add experience", () => {
   };
   // A dish at the cook's level, kept at Lv.40: about seven pieces' worth of chances.
   const fitting = DISHES.filter((d) => d.reqLevel <= 40).at(-1)!;
-  const done = cookFor(at(40), fitting.id, 12);
+  // The finds are rolls: a fixed run of them, so a build never fails on one unlucky week (about 1 run in 300 found
+  // nothing in twelve orders, and a release build did, Dec 2026).
+  const real = Math.random;
+  let seed = 7;
+  Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let done: typeof base;
+  let outgrown = 0;
+  try {
+    done = cookFor(at(40), fitting.id, 12);
+    for (let t = 0; t < 20; t++) outgrown += outfitOwned(cookFor(at(60), DISHES[0].id, 1), "cooking").length;
+  } finally {
+    Math.random = real;
+  }
   assert.ok(outfitOwned(done, "cooking").length >= 1, "six days of fitting cooking found nothing");
   assert.ok(outfitXpBonus(done, "cooking") >= 0.01, "a piece gave no experience");
-  let outgrown = 0;
-  for (let t = 0; t < 20; t++) outgrown += outfitOwned(cookFor(at(60), DISHES[0].id, 1), "cooking").length;
   assert.ok(outgrown <= 16, `twenty nights of outgrown minnows found ${outgrown} pieces (about 6 expected)`);
   const full = { ...base, lifeSkills: { ...base.lifeSkills, outfits: { cooking: ["head", "body", "sash", "feet"] } } } as typeof base;
   assert.ok(Math.abs(outfitXpBonus(full, "cooking") - 0.06) < 1e-9, "the whole garb should give 6%");

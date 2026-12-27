@@ -27,13 +27,25 @@ const curly = (text: string) =>
 const plain = (text: string) => curly(text.replace(/\{(fullName|name|surname)\}/g, "the Sovereign").replace(/\*/g, "").replace(/\s+/g, " ").trim());
 
 /** How a pair is dressed and how near they stand: by who they are to each other, never more than the story says. */
-type Look = "lovers" | "series" | "silk" | "family" | "dressed";
+type Look = "lovers" | "series" | "silk" | "robes" | "family" | "dressed";
 const LOOK_LINE: Record<Look, string> = {
   lovers: "Lovers. The series’ look: lace lingerie in their own colours under an open robe, skin shown. They may kiss or be a breath from it.",
   series: "The series’ look: lace lingerie in their own colours under an open robe, skin shown, as the Concord’s duos. Close and charged, but they do not kiss.",
   silk: "Fully dressed in glossy evening silk, no lingerie. Near each other, not touching more than a hand.",
+  robes: "Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.",
   family: "Family. Fully dressed in their court robes, no lingerie, nothing sensual: warmth only.",
   dressed: "Fully dressed as in their portraits. Never romantic: paint what they are to each other.",
+};
+
+/** What to mind on a second try: what the last painting of this pair got wrong. */
+const RETRY: Record<string, string> = {
+  chilian_chiyue: "The last try came back in lingerie. They are grandmother and granddaughter: court robes.",
+  linyue_yunxi: "The last try came back in lingerie, Lin Yue drawn as a girl. Yun Xi raised her: court robes, and Lin Yue a grown woman as in her portrait.",
+  shenlian_yaoling: "The last try drew Yao Ling as a child. She is a grown woman: an adult face and build, and robes.",
+  xiuyin_yaoling: "The last try gave Yao Ling a child’s face. She is a grown woman: an adult face and build, and robes.",
+  qingcheng_sutang: "The last try came back in lingerie with Su Tang drawn girlish. Robes, and Su Tang a grown woman.",
+  linyue_sutang: "The last try drew them as girls. Both are grown women: adult faces and builds, and robes.",
+  qingcheng_zhaolinyu: "The last try gave Qingcheng loose auburn hair (hers is the dark plum bun with the gold phoenix pin) and set them in a modern theatre with glass bottle and bats.",
 };
 
 /** What each painting shows (key: the two ids in alphabetical order). Places and props come from their story. */
@@ -45,9 +57,9 @@ const SHOW: Record<string, { look: Look; tie: string; scene: string }> = {
     scene: "A lantern-lit music room late at night, silk hangings, a pipa resting on its stand (nobody plays it). Liu Qing has just said one true thing; Ming Yue, who hears every lie as a sour note, has her eyes closed and is smiling. Foreheads together, Liu Qing’s hand at her cheek.",
   },
   xiuyin_yaoling: {
-    look: "lovers",
+    look: "robes",
     tie: "lovers",
-    scene: "A herb garden at night, the lingzhi in flower and glowing softly. Xiu Yin has lowered her bamboo flute and is speaking to Yao Ling at last; Yao Ling listens with her fingers at her own lips, eyes bright. They sit knee to knee among the leaves.",
+    scene: "A herb garden at night, the lingzhi in flower and glowing softly. Xiu Yin has lowered her bamboo flute and is speaking to Yao Ling at last; Yao Ling listens with her fingers at her own lips, eyes bright. They sit knee to knee among the leaves, a hand held: tender, nothing more.",
   },
   meiying_shuyao: {
     look: "lovers",
@@ -76,9 +88,9 @@ const SHOW: Record<string, { look: Look; tie: string; scene: string }> = {
     scene: "A long table at midnight: a thousand-year treaty scroll unrolled (no readable writing), one brush of gold ink, one of black. Hua Qing in white and gold light on one side, Ye Mo in black and violet shadow on the other, leaning in over the scroll from either end until their faces are close. One candle between them.",
   },
   shenlian_yaoling: {
-    look: "series",
+    look: "robes",
     tie: "teacher and disciple",
-    scene: "The alchemy hall, a cauldron glowing green-gold. Yao Ling offers a small cup of elixir with both hands; Shen Lian, an open robe over her lingerie, takes it with a scolding look that has already gone soft. Teacher and disciple: fond, proud, a little exasperated.",
+    scene: "The alchemy hall, a cauldron glowing green-gold. Yao Ling offers a small cup of elixir with both hands; Shen Lian takes it with a scolding look that has already gone soft. Teacher and disciple: fond, proud, a little exasperated.",
   },
   duguxue_yanming: {
     look: "series",
@@ -97,7 +109,7 @@ const SHOW: Record<string, { look: Look; tie: string; scene: string }> = {
   },
   // Pairs who share a night with the Sovereign (he is not in the picture).
   linyue_sutang: {
-    look: "series",
+    look: "robes",
     tie: "friends",
     scene: "Su Tang’s little room above the tea terrace, peach blossom at the window, a kettle steaming and three cups set out, one still empty. Su Tang pours, very pleased with herself; Lin Yue sits close with her hands around her cup, shy and smiling.",
   },
@@ -154,7 +166,7 @@ const SHOW: Record<string, { look: Look; tie: string; scene: string }> = {
   qingcheng_zhaolinyu: {
     look: "series",
     tie: "rival bidders",
-    scene: "The Grand Auction House closed for the night, rows of empty seats in the dark, one lit block with a single bottle of amber wine. Linyu and Qingcheng lean on the block from either side, a bidding paddle each, the bottle between their faces.",
+    scene: "The Grand Auction House closed for the night: an old lacquered hall, rows of empty carved benches in the dark, one lit bidding block with a single porcelain jar of amber wine. Linyu and Qingcheng lean on the block from either side, a lacquer bidding tally each, the jar between their faces. Nothing modern: no theatre seats, glass bottle or bats.",
   },
   lengshuang_ruoxi: {
     look: "series",
@@ -163,7 +175,7 @@ const SHOW: Record<string, { look: Look; tie: string; scene: string }> = {
   },
   // Women the story sets at arm's length.
   qingcheng_sutang: {
-    look: "silk",
+    look: "robes",
     tie: "spymaster and her student",
     scene: "Qingcheng’s study, ledgers and a single lamp. Su Tang stands with a sealed secret held to her chest, chin up, passing her last examination; Qingcheng, seated, looks up from her ledger with the first open pride anyone has seen on her.",
   },
@@ -280,7 +292,8 @@ function build() {
     "  keep instruments and weapons resting unless the line says otherwise.",
     "- Both from head to about the knees or full figure, faces clear and well lit, in the middle band of the canvas (the",
     "  game crops a 4:3 tile from it).",
-    "- All of them are grown women and men; paint them as the adults their portraits show.",
+    "- All of them are grown women and men. Paint every one as an adult, with an adult’s face and proportions: never",
+    "  girlish or childlike, whatever her hairstyle.",
     "",
     "## How each pair is painted",
     "Paint each pair as what they are to each other in the story, never more. Every entry says which of these applies:",
@@ -291,6 +304,7 @@ function build() {
     "  they do not kiss. Show the lingerie and skin as the series does: an earlier batch for this game came back",
     "  covered up, please don’t cover them. Nothing explicit.",
     "- **Evening silk:** fully dressed in glossy evening silk, no lingerie; near each other, no more than a hand touching.",
+    "- **Robes:** fully dressed in their own robes as in their portraits, no lingerie, nothing sensual.",
     "- **Family:** fully dressed in their court robes, no lingerie, nothing sensual: warmth only.",
     "- **Dressed (every pair with a man):** fully dressed as in their portraits and never romantic: sworn brothers,",
     "  rivals, comrades, old enemies.",
@@ -316,7 +330,9 @@ function build() {
       L.push(`- **Who:** ${r.names[0]} (\`${r.c.a}\`, ${r.titles[0]}) and ${r.names[1]} (\`${r.c.b}\`, ${r.titles[1]})${series}.`);
       L.push(`- **Their tie:** ${s.tie}. ${r.tie}: ${r.story}`);
       L.push(`- **Painted as:** ${LOOK_LINE[s.look]}`);
-      L.push(`- **Show:** ${s.scene}`, "");
+      L.push(`- **Show:** ${s.scene}`);
+      if (RETRY[r.c.key]) L.push(`- **Mind this time:** ${RETRY[r.c.key]}`);
+      L.push("");
     }
   }
   if (theirs.length) {

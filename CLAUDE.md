@@ -163,8 +163,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   it heads their woven story (`companions/PairArcsPanel.tsx`, "mid"; the Concord's painting of the two until then, `CONCORD_PAIRS`)
   and joins the Gallery's Entwined kind once their arc is woven or their night has happened; unpainted, nothing shows.
   `COUPLES_BRIEF.md`, from `npx tsx scripts/couples-brief.ts --zip <out>` (how each pair is dressed and what it shows is the
-  script's `SHOW`: lovers, the series' lingerie look, evening silk, family, or dressed for any pair with a man; a new pair
-  needs a line there). About 0.5 MiB a painting plus its "mid" copy: check the APK's 2 GiB limit before a batch of them lands.
+  script's `SHOW`: lovers, the series' lingerie look, evening silk, robes, family, or dressed for any pair with a man; a new pair
+  needs a line there; `RETRY` says what a second try must mind). Every figure must read as a grown adult: a painting that
+  draws one girlish or childlike is not placed. About 0.5 MiB a painting plus its "mid" copy: check the APK's 2 GiB limit before a batch of them lands.
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`.
   Pictures saved smaller than the phone shows them (boudoir portraits in `src/assets/images` under 700 px, bond and shared

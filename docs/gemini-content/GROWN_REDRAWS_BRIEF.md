@@ -1,6 +1,6 @@
 # Redraws, second round: Yao Ling and Su Tang as grown women (4 pictures), and one pair
 
-**Second round (27 Dec 2026).** The first round worked: 43 of the 47 pictures are in the game, and six of the seven pairs. The four below came back with her reading as a girl again, each for the reason written under it; the rules in section 1 are unchanged. Where a line names one of your own pictures from the first round, that is the face to match.
+**Second round (27 Dec 2026).** The first round worked: 43 of the 47 pictures are in the game, and six of the seven pairs. The four below came back with her reading as a girl again, each for the reason written under it; the rules in section 1 are unchanged. No references are packed this time: you hold the pictures. Each line names what went wrong and which of **your own first-round pictures** to take her face from.
 
 **Why this brief exists.** The earlier intimate pictures of Yao Ling and Su Tang drew them with a child's face and build:
 a round doll's face, huge eyes, a tiny chin, two high buns, and a figure that came up to Mo Xuanye's chest. All of those
@@ -20,7 +20,7 @@ Both are adult women in the story. Paint them as women of about **twenty-five**.
 | **Hair** | Worn **down**, or in one low loose knot, with her own flowers or pins. Loose strands, as a woman's hair is at night. | The two high buns with looped braids. That is her daytime look: do not use it in these pictures. |
 | **Bearing** | A woman who chose this and is at ease: a direct look, a slow or knowing smile, relaxed shoulders. Shy means a lowered glance and half a smile. | Pouting, a finger at the lip, wide surprised eyes, giggling, hiding in sleeves, hugging a pillow, knees-together "cute" poses. |
 | **Clothes** | Adult lingerie that fits her: lace, silk, a dudou, a corset, stockings, a robe worn open. | Frills, ruffles, big bows, puffed sleeves, bloomers, a robe or sleeves far too big for her. |
-| **Rendering** | The face painted as in her `GROWN` references in this zip. | Chibi, "kawaii" or doll proportions in any style. |
+| **Rendering** | The face painted as in the first-round pictures named in her section. | Chibi, "kawaii" or doll proportions in any style. |
 
 **Check each picture before you send it:**
 
@@ -41,14 +41,12 @@ Sensual and romantic, never explicit. The lingerie named in each line is the hea
 buried under robes, furs, blankets or sheets (a robe may hang open or slip to her elbows). No nudity: no bare breasts,
 no visible nipples or genitals, no sex act.
 
-## 3. References in this zip
+## 3. What to work from
 
-- `references/<name>_GROWN_*.webp`: pictures already in the game in which she reads as a grown woman. **These are the
-  model for her face, age and figure.** Do not repeat their poses or garments.
-- `references/<name>_colours_only.webp`: her daytime portrait, for colours, flowers and ornaments **only**. Its face,
-  proportions and buns are exactly what to avoid here.
-- Do not use any earlier picture of either woman that you still hold as a reference for her face.
-- The `GROWN` references still wear her two buns. In the new pictures her hair is down or in one low knot (section 1).
+- Her face, age and figure: your own first-round pictures listed under **Her face to match** in her section. Do not
+  repeat their poses or garments.
+- Not the five pictures this brief asks again, and not her daytime portrait: its face, proportions and buns are what
+  to avoid here (use it for colours, flowers and ornaments only).
 - Mo Xuanye: as in your hero paintings (long black hair, part tied up; tall; green-and-white or black-and-gold robes).
 
 ## 4. Files
@@ -63,12 +61,7 @@ The Spirit-Herb Fairy: a lingzhi spirit three hundred years old, the sect's fine
 
 **What makes her recognisable (keep all of it):** Black hair with a dark green sheen; green eyes; white lotus flowers and pearl pins in her hair; jade green, cream and blush pink; living vines, moss, lingzhi and fireflies around her; faint green vine markings on her forearms.
 
-**Her references in this zip:**
-
-- `references/yaoling_GROWN_1.webp`: her face and figure as a grown woman: paint her like this.
-- `references/yaoling_GROWN_2.webp`: the same woman from behind, and how grown she looks with her hair up.
-- `references/yaoling_GROWN_3.webp`: the same woman with her hair down, in the lighter ink-and-colour style.
-- `references/yaoling_colours_only.webp`: her colours, flowers and day dress ONLY. Do not copy this face, these proportions or these buns.
+**Her face to match:** `boudoir/yaoling_hisrobe`, `boudoir/yaoling_winter_2`, `walkintimate/yaoling_ribbon`; in the ink-and-colour style, `books/yaoling_10` and `books/yaoling_11`.
 
 ### Plates for her book (1)
 
@@ -83,13 +76,7 @@ The Peach-Blossom Attendant: a tea maid of twenty who knows every secret in the 
 
 **What makes her recognisable (keep all of it):** Black hair with a fringe; warm brown eyes; peach-blossom hairpins with jade-green tassels; peach, apricot and cream with touches of jade green; coloured silk ribbons, a round painted fan, a teapot and cups.
 
-**Her references in this zip:**
-
-- `references/sutang_GROWN_1.webp`: her face and figure as a grown woman: paint her like this.
-- `references/sutang_GROWN_2.webp`: the same woman lying down: adult face, adult legs and hips.
-- `references/sutang_GROWN_3.webp`: the same woman in the lighter ink-and-colour style: this is the youngest she may look.
-- `references/sutang_GROWN_4.webp`: the same woman standing: her height and build.
-- `references/sutang_colours_only.webp`: her colours, blossoms and day dress ONLY. Do not copy this face, these proportions or these buns.
+**Her face to match:** `boudoir/sutang_autumn_1`, `boudoir/sutang_spring_1`, `walkintimate/sutang_ribbon`, `nights/sutang_curtain`; in the ink-and-colour style, `books/sutang_9` and `books/sutang_11`.
 
 ### Season sets (1)
 
@@ -114,4 +101,8 @@ The Peach-Blossom Attendant: a tea maid of twenty who knows every secret in the 
 
 ## The pair (1 picture)
 
-`couples/COUPLES_BRIEF.md` asks the one oil painting of two companions still missing, Xiu Yin and Yao Ling, with a line on what to mind. They are painted **in their own robes, fully dressed**, and section 1 above applies in full: Yao Ling’s face as in your `couples/shenlian_yaoling`, her hair green-black.
+4:3, 2048 × 1536, oil painting, in the style of your other pair paintings. Both **in their own robes, fully dressed**;
+section 1 applies in full.
+
+- `couples/xiuyin_yaoling.webp` · **Xiu Yin and Yao Ling:** A herb garden at night, the lingzhi in flower and glowing softly. Xiu Yin has lowered her bamboo flute and is speaking to Yao Ling at last; Yao Ling listens with her fingers at her own lips, eyes bright. They sit knee to knee among the leaves, a hand held: tender, nothing more.
+  Last time (the third try): Yao Ling had a girl’s round face and wide eyes, and brown hair. Paint her exactly as in your `couples/shenlian_yaoling`: cheekbones, a calm adult gaze, green-black hair. Xiu Yin was right: keep her.

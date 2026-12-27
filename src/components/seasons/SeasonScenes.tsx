@@ -378,8 +378,8 @@ const SeasonSheetView: React.FC<{
           )}
         </div>
 
-        {/* Season's Eve */}
-        <div className={row}>
+        {/* Season's Eve: listed once a woman has shared a night with you ("after a first night · Passed" met a new player). */}
+        {(eves.length > 0 || eveDone) && <div className={row}>
           <Seal glyph="夜" tone="vermilion" size={30} />
           <span className="min-w-0 flex-1">
             <span className="block text-[14px] font-bold leading-tight text-ink">{info.name}’s Eve</span>
@@ -400,7 +400,7 @@ const SeasonSheetView: React.FC<{
               {s.day > SEASON_TUNING.eveDays[SEASON_TUNING.eveDays.length - 1] ? "Passed" : DAY[SEASON_TUNING.eveDays[0]]}
             </span>
           )}
-        </div>
+        </div>}
         <SmoothCollapse open={choosing && (eveDone || s.eve) && eves.length > 0}>
           <div className="grid grid-cols-3 gap-2">
             {eves.map((c) => {

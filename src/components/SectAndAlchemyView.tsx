@@ -23,6 +23,7 @@ import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { RitesPage } from "./skills/InnerArtsPages";
 import { SpiritPetFigure } from "./skills/SpiritPetFigure";
 import { GardenMandateSection } from "./sect/GardenMandatePanel";
+import { mandateStatus } from "../game/gardenMandate";
 import { levelForXp } from "../data/skills/xp";
 import {
   BUILDING_MAP_NAME,
@@ -1131,7 +1132,10 @@ const GardenKeeperPanel: React.FC<{
   );
   const keeper = game.companions.find((c) => c.id === keeperId) ?? null;
   const canKeep = Boolean(keeper || choices.length > 0);
-  if (!canKeep && !onSetMandate) return null;
+  // The mandate is late-game (a Hall Master born for the garden, six hearts, Garden Lv.8): its row of locks waits for
+  // the garden's Hall Master, the first of them (a new player saw four locks before meeting anyone).
+  const showMandate = Boolean(onSetMandate && mandateStatus(game).master);
+  if (!canKeep && !showMandate) return null;
   return (
     <Panel>
       <ScrollHeader title="Keeper" />
@@ -1165,7 +1169,7 @@ const GardenKeeperPanel: React.FC<{
           />
         </>
       )}
-      {onSetMandate && (
+      {onSetMandate && showMandate && (
         <GardenMandateSection
           game={game}
           onSetMandate={onSetMandate}

@@ -140,7 +140,7 @@ import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
 import { askTopic, claimCourt, claimRegalia, faceOf, faceSwaps, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, setFace, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
-import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
+import { evaluateStoryObjective, promisedStoryStones, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions, getCompanionBondQuest } from "../src/data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
@@ -173,6 +173,7 @@ import {
   troubleBlocks,
   troubleOpen,
   troubleToAnnounce,
+  venturesKnown,
 } from "../src/game/patronage";
 import { collectAllParcels, collectParcel, deliveryPreview, goodExists, stepVentures, waitingParcels } from "../src/game/ventureReturns";
 import { canDuelTrouble, ventureDuelCombat, ventureDuelSpoils, winVentureDuel } from "../src/game/ventureDuel";
@@ -4182,6 +4183,36 @@ test("the Gallery counts as a collection: kinds, albums and a collector's rank",
   assert.equal(collectorRank(1).next, undefined, "the last rank has none after it");
 });
 
+
+test("Ventures wait for a first one within reach", () => {
+  const base = fresh();
+  const id = VENTURES[0].companionId;
+  const met = (stones: number, affection: number): GameState => ({
+    ...base,
+    stones,
+    companions: base.companions.map((c) => (c.id === id ? { ...c, recruited: true, affection } : c)),
+  });
+  assert.equal(venturesKnown(base), false, "nobody met");
+  assert.equal(venturesKnown(met(1_300, 60)), false, "a purse of 1,300 before a 60,000 venture");
+  assert.equal(venturesKnown(met(30_000, 20)), false, "nobody trusts you with a dream yet");
+  assert.equal(venturesKnown(met(30_000, PATRONAGE_RULES.minAffection)), true, "half the first venture in the purse");
+  assert.equal(venturesKnown({ ...met(0, 0), patronage: { [id]: 1 } }), true, "one funded: it stays");
+});
+
+test("a scene pays the Stones it promised when it began", () => {
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch1_b6"));
+  const bi = MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch1_b6");
+  const beat = MAIN_STORY_CHAPTERS[ci].beats[bi];
+  const began = syncStoryBase({ ...fresh(), storyChapterIndex: ci, storyBeatIndex: bi }, 0, 2);
+  const promised = began.storyBase?.stones;
+  assert.ok(promised && promised >= beat.rewardStones, "settled as the scene begins, never under the written amount");
+  assert.equal(promisedStoryStones(beat, began, 2), promised);
+  assert.equal(promisedStoryStones(beat, { ...began, realmIndex: 5 }, 500), promised, "a breakthrough and more income later change nothing");
+  assert.equal(syncStoryBase({ ...began, realmIndex: 5 }, 0, 500).storyBase?.stones, promised, "nor does a second sync");
+  const old = syncStoryBase({ ...began, storyBase: { key: began.storyBase!.key, at: {} } }, 0, 2);
+  assert.equal(old.storyBase?.stones, promised, "an older save's scene is settled at its next sync");
+  assert.ok(promisedStoryStones(beat, { ...began, realmIndex: 5, samsaraCount: 1 }, 500) > promised!, "a new life reckons it afresh");
+});
 
 test("a scene of two goals shows and routes by the first one still open", () => {
   let s = fresh();

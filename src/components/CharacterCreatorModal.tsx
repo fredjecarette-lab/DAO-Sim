@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, Lock, Sparkles } from "lucide-react";
 import { Button, FadeSwitch, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "./ui";
+import { LaterFold, splitSoon } from "./sect/SectParts";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import {
   COSTUMES,
@@ -276,12 +277,9 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               .map(([title, note, all]) => {
               const claimable = claimableLook;
               const list = [...all.filter(claimable), ...all.filter((c) => !claimable(c))];
-              return (
-              <section key={title}>
-                <ScrollHeader title={title} level={4} className="mb-0" />
-                <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">{note}</p>
-                <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-                  {list.map((costume) => {
+              // Yours, ready to claim and the next three stay in view; the far ones fold (twenty rows, nineteen locked, at the start).
+              const { now, later } = splitSoon(list, (c) => game.protagonist.unlockedCostumes.includes(c.id) || isCostumeEligible(c.id, game), 3);
+              const lookRow = (costume: CostumeDef) => {
                     const unlocked = game.protagonist.unlockedCostumes.includes(costume.id);
                     const eligible = isCostumeEligible(costume.id, game);
                     const equipped = game.protagonist.equippedCostumeId === costume.id;
@@ -301,7 +299,8 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                           <p className="text-[13.5px] font-bold leading-tight text-ink">{costume.name}</p>
                           <p className="text-[11.5px] font-semibold" style={{ color: costume.accentColor }}>{costume.subtitle}</p>
                           {costume.cosmetic ? (
-                            costume.flavour && <p className="mt-0.5 text-[11.5px] leading-snug text-ink-2">{costume.flavour}</p>
+                            // Told once the look is yours to claim: locked looks named companions not yet met.
+                            (unlocked || eligible) && costume.flavour && <p className="mt-0.5 text-[11.5px] leading-snug text-ink-2">{costume.flavour}</p>
                           ) : (
                             <p className="mt-0.5 text-[11.5px] font-semibold tabular-nums text-jade">{costume.bonusLabel}</p>
                           )}
@@ -338,8 +337,15 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                         </div>
                       </li>
                     );
-                  })}
+              };
+              return (
+              <section key={title}>
+                <ScrollHeader title={title} level={4} className="mb-0" />
+                <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">{note}</p>
+                <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                  {now.map(lookRow)}
                 </Stagger>
+                <LaterFold items={later} render={lookRow} />
               </section>
               );
             })}

@@ -81,6 +81,13 @@ export function canSponsor(c: Companion): boolean {
   return (c.recruited || Boolean(c.staysInDomain)) && c.affection >= PATRONAGE_RULES.minAffection;
 }
 
+/** Ventures are worth a button once one is funded, or someone trusts you with her dream and the first is within
+ *  reach of your purse (the ledger's only row cost 60,000 Stones to a new player holding 1,300). */
+export function venturesKnown(state: GameState): boolean {
+  if (Object.values(state.patronage ?? {}).some((t) => t > 0)) return true;
+  return state.stones >= PATRONAGE_RULES.costs[0] / 2 && state.companions.some((c) => BY_ID.has(c.id) && canSponsor(c));
+}
+
 export function nextPatronageCost(state: GameState, id: string): number | null {
   const t = patronageTier(state, id);
   return t >= 3 ? null : PATRONAGE_RULES.costs[t];

@@ -440,7 +440,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   };
 
   // One household block: the Sovereign's household sits inside the Inner Court panel when both show (playtest).
-  const showCourt = recruitedLadies.length > 0 || unreadIds.length > 0;
+  // A court of one read "Inner Court · No favourite · 1 lady" the minute the first refugee joined.
+  const showCourt = recruitedLadies.length > 1 || Boolean(favoriteComp) || unreadIds.length > 0;
   const householdPanel = household ? <HouseholdPanel game={gameState} embedded={showCourt} {...household} /> : null;
 
   // Someone waiting (a new talk, a heart event, her thread, at the gate) comes first, then the Inner Circle.

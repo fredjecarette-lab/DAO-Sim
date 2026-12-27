@@ -26,7 +26,7 @@ import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionG
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText, storyStoneReward, syncStoryBase } from "./data/storyQuests";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText, promisedStoryStones, syncStoryBase } from "./data/storyQuests";
 import { taleRestLeft } from "./game/taleRest";
 import {
   SCENE_BACKDROPS,
@@ -63,7 +63,7 @@ import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
-import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "./game/patronage";
+import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce, venturesKnown } from "./game/patronage";
 import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureReturns";
 import { DeliveriesCard } from "./components/companions/Deliveries";
 import { ventureDuelCompanion } from "./game/ventureDuel";
@@ -671,6 +671,23 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   // Court patronage: the ventures ledger, the Spirit Stones sheet and a trouble opened from its card.
   const [venturesOpen, setVenturesOpen] = useState(false);
+  // Once shown, the Ventures button stays (a purse spent back under the mark must not take it away again).
+  const venturesShown = useMemo(() => {
+    try {
+      // A life begun anew on this phone starts without it.
+      if (!game.companions.some((c) => c.recruited)) {
+        localStorage.removeItem("fated-dao:ventures-known");
+        return false;
+      }
+      if (localStorage.getItem("fated-dao:ventures-known") === "1") return true;
+      if (!venturesKnown(game)) return false;
+      localStorage.setItem("fated-dao:ventures-known", "1");
+    } catch {
+      return venturesKnown(game);
+    }
+    return true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.stones >= 30_000, game.patronage, game.companions]);
   const [stonesOpen, setStonesOpen] = useState(false);
   const [troubleSceneId, setTroubleSceneId] = useState<string | null>(null);
   // The Throne (game/throne.ts): the Hall of the Sovereign's sheet, a Seal scene, the audience being held.
@@ -1173,7 +1190,10 @@ export default function App() {
 
   // A story goal that asks for fresh progress counts from where you stood when its scene began (storyQuests.ts).
   useEffect(() => {
-    setGame((prev) => syncStoryBase(prev, calculateEconomyRates(prev).playerPower));
+    setGame((prev) => {
+      const rates = calculateEconomyRates(prev);
+      return syncStoryBase(prev, rates.playerPower, rates.stonesPerSec);
+    });
   }, [game.storyChapterIndex, game.storyBeatIndex, game.samsaraCount]);
 
   // The main story waits for the player to read on (the story tile glows); when a scene becomes
@@ -3580,8 +3600,8 @@ export default function App() {
       }
 
       const extras = [storyExtras(bt), isChapterEnd && heirloom ? `the ${heirloom.name}` : ""].filter(Boolean).join(", ");
-      // Stones scale with your income (a flat 220 meant nothing mid-game).
-      const storyStones = storyStoneReward(bt, calculateEconomyRates(prev).stonesPerSec, prev.realmIndex);
+      // Stones scale with your income (a flat 220 meant nothing mid-game), as settled when the scene began.
+      const storyStones = promisedStoryStones(bt, prev, calculateEconomyRates(prev).stonesPerSec);
       const summaryMsg = chosen
         ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${storyStones.toLocaleString()} Stones${extras ? `, ${extras}` : ""})`
         : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${storyStones.toLocaleString()} Stones${extras ? `, ${extras}` : ""}.`;
@@ -3642,7 +3662,7 @@ export default function App() {
         protagonistName: game.protagonist.name,
         // What came of the choice only: the moment itself was just read in the scroll, above the choices.
         narrative: chosen.outcomeText || beatNarration(beat, game.storyFlags, game),
-        statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
+        statLine: `+${beat.rewardInsight} Dao Insight · +${promisedStoryStones(beat, game, economy.stonesPerSec).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
         }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered · ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
@@ -4458,7 +4478,7 @@ export default function App() {
         onOpenEpilogue={openEpilogue}
         onOpenStory={() => setStoryOpen(true)}
         // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
-        onOpenVentures={featureOpen(game, "companions") ? () => setVenturesOpen(true) : undefined}
+        onOpenVentures={featureOpen(game, "companions") && venturesShown ? () => setVenturesOpen(true) : undefined}
       />
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
@@ -4954,7 +4974,7 @@ export default function App() {
             onFundVenture={(id, answer) =>
               answer ? handleTroubleAnswer(id, answer) : setGame((prev) => fundVenture(prev, id))
             }
-            onOpenVentures={() => setVenturesOpen(true)}
+            onOpenVentures={venturesShown ? () => setVenturesOpen(true) : undefined}
             onSpendTime={(id, activity, i) => setGame((prev) => spendTime(prev, id, activity, i))}
             onCloseness={(id, kind, i) => setGame((prev) => shareCloseness(prev, id, kind, i))}
             openCompanionId={companionPageId}
@@ -5084,7 +5104,7 @@ export default function App() {
         }}
         // Shut until someone is met, as on the next-step slip (the ledger read “0/41 funded · Locked (10)” at minute 3).
         onOpenVentures={
-          featureOpen(game, "companions")
+          featureOpen(game, "companions") && venturesShown
             ? () => {
                 setMenuOpen(false);
                 setVenturesOpen(true);

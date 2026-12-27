@@ -1486,8 +1486,10 @@ export interface GameState {
   endingsSeen?: string[];
   fateCharge?: { have: number; at: number };
   /** Where each of the current story scene's goals stood when the scene began (data/storyQuests.ts syncStoryBase):
-   *  `key` names the scene (beat id # life), `at` holds the values by condition. Optional: older saves have none. */
-  storyBase?: { key: string; at: Record<string, number> };
+   *  `key` names the scene (beat id # life), `at` holds the values by condition, `stones` the Stones the scene promised
+   *  when it began (they follow your income, and the number shown used to change before it was paid). Optional: older
+   *  saves have none. */
+  storyBase?: { key: string; at: Record<string, number>; stones?: number };
   /** When the last main story scene was written: the next one waits a rest after it (data/storyQuests.ts storyRestLeft). */
   storyBeatAt?: number;
   /** Realm Qi totals the save's Qi was measured against (1 = Dec 2026 recalibration). */

@@ -24,8 +24,8 @@ const STAGE: Record<1 | 2 | 3 | 4 | 5, StageGate> = {
 // =====================================================================================
 const LINYUE: CompanionStoryPack = {
   id: "linyue",
-  age: 19,
-  ageText: "19",
+  age: 20,
+  ageText: "20",
   maturity: "young",
   nature: "pure",
   chapter: 1,

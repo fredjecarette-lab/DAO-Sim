@@ -29,7 +29,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   free more in the workflow's "Make room" step (android.yml).
 - **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
-  an art batch (2035 MiB on 27 Dec 2026; the APK comes out about 6 MiB under it, so some 19 MiB were left). The build
+  an art batch (2047 MiB late on 27 Dec 2026; the APK comes out about 6 MiB under it, so some 7 MiB are left). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, about q95) at q90 in the bundle only;
   the other originals are phone-sized and near WebP q90, so more room means a real choice.
@@ -139,7 +139,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Briefs that ask for an intimate picture print `GROWN_RULE` (scripts/grown-rule.ts): Yao Ling and Su Tang must read as grown
   women. In Dec 2026 their pictures that drew them girlish in lingerie or in bed were removed (the slots fall back as unpainted;
   ladder pose 4 is now an adult boudoir portrait). An intimate painting that draws any woman childlike is never placed.
-  Their redraws are asked in one brief with a model sheet (face, proportions, height, hair, bearing) and scene lines reworded to
+  Their redraws (43 of 47 placed 27 Dec 2026; four came back girlish again and stay out) are asked in one brief with a model sheet (face, proportions, height, hair, bearing) and scene lines reworded to
   drop girlish cues (frills, bows, oversized robes, "innocent"): `GROWN_REDRAWS_BRIEF.md`, a dated one-off. Write a new
   intimate prompt in the same adult register.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk

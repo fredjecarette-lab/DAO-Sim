@@ -39,13 +39,7 @@ const LOOK_LINE: Record<Look, string> = {
 
 /** What to mind on a second try: what the last painting of this pair got wrong. */
 const RETRY: Record<string, string> = {
-  chilian_chiyue: "The last try came back in lingerie. They are grandmother and granddaughter: court robes.",
-  linyue_yunxi: "The last try came back in lingerie, Lin Yue drawn as a girl. Yun Xi raised her: court robes, and Lin Yue a grown woman as in her portrait.",
-  shenlian_yaoling: "The last try drew Yao Ling as a child. She is a grown woman: an adult face and build, and robes.",
-  xiuyin_yaoling: "The last try gave Yao Ling a child’s face. She is a grown woman: an adult face and build, and robes.",
-  qingcheng_sutang: "The last try came back in lingerie with Su Tang drawn girlish. Robes, and Su Tang a grown woman.",
-  linyue_sutang: "The last try drew them as girls. Both are grown women: adult faces and builds, and robes.",
-  qingcheng_zhaolinyu: "The last try gave Qingcheng loose auburn hair (hers is the dark plum bun with the gold phoenix pin) and set them in a modern theatre with glass bottle and bats.",
+  xiuyin_yaoling: "Three tries gave Yao Ling a girl’s round face and wide eyes, the last one brown hair too. She is a grown woman with dark green hair: paint her face as in couples/shenlian_yaoling (cheekbones, a calm adult gaze), hair green-black, in robes.",
 };
 
 /** What each painting shows (key: the two ids in alphabetical order). Places and props come from their story. */

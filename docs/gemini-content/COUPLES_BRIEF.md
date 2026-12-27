@@ -1,4 +1,4 @@
-# Gemini brief: the pairs’ oil paintings (7 pictures)
+# Gemini brief: the pairs’ oil paintings (1 pictures)
 
 Hello Gemini! This is a standalone brief. The game knows certain pairs among the Sovereign’s companions: two whose
 stories entwine, or two women who share a night with him. Each pair gets **one oil painting of the two of them**,
@@ -7,7 +7,7 @@ the player’s reward once their story is finished. Please send your work back a
 
 > Generated from the game data by `scripts/couples-brief.ts`; ids are exact. Pairs already painted are not listed.
 
-**7 pairs:** 7 of two women, 0 of a woman and a man, 0 of two men.
+**1 pairs:** 1 of two women, 0 of a woman and a man, 0 of two men.
 
 ## Format and style
 - **These belong to your oil series, not to the ink-wash style of the rest of the game:** “companions-boudoir-oil-v3”
@@ -45,31 +45,7 @@ In the quoted story lines, “you” is the Sovereign, who is not in the picture
 
 ## The pictures
 
-### Two women (7)
-
-#### Lin Yue & Fairy Yun Xi · `couples/linyue_yunxi.webp`
-
-- **Who:** Lin Yue (`linyue`, Fallen Chosen’s Sister) and Fairy Yun Xi (`yunxi`, Azure Mist Domain Saintess) · one realm sovereign.
-- **Their tie:** the woman who raised her. “The Guardian Takes a Holiday”: Lin Yue wants to guard Azure Mist for a season so the woman who raised her can rest. Yun Xi does not know how.
-- **Painted as:** Family. Fully dressed in their court robes, no lingerie, nothing sensual: warmth only.
-- **Show:** A pavilion in Azure Mist, morning mist on the lotus. Yun Xi has fallen asleep on a daybed with a book on her lap, her first rest in years; Lin Yue stands guard beside her with Yun Xi’s sword held in both arms, very serious, a blanket she has just tucked in.
-- **Mind this time:** The last try came back in lingerie, Lin Yue drawn as a girl. Yun Xi raised her: court robes, and Lin Yue a grown woman as in her portrait.
-
-#### Gu Qingcheng & Su Tang · `couples/qingcheng_sutang.webp`
-
-- **Who:** Gu Qingcheng (`qingcheng`, Phoenix Ledger Spymaster) and Su Tang (`sutang`, Peach-Blossom Attendant).
-- **Their tie:** spymaster and her student. “The Price of a Secret”: Qingcheng sets Su Tang her final examination: sell one true secret to the Upper Court, at the right price, and walk away unowned.
-- **Painted as:** Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.
-- **Show:** Qingcheng’s study, ledgers and a single lamp. Su Tang stands with a sealed secret held to her chest, chin up, passing her last examination; Qingcheng, seated, looks up from her ledger with the first open pride anyone has seen on her.
-- **Mind this time:** The last try came back in lingerie with Su Tang drawn girlish. Robes, and Su Tang a grown woman.
-
-#### Shen Lian & Yao Ling · `couples/shenlian_yaoling.webp`
-
-- **Who:** Shen Lian (`shenlian`, Exiled Cauldron Elder) and Yao Ling (`yaoling`, Spirit-Herb Fairy).
-- **Their tie:** teacher and disciple. “The Disciple Who Will Outlive Her”: Yao Ling has been brewing her own leaves into longevity elixirs for her teacher. Shen Lian is furious, and very slightly moved.
-- **Painted as:** Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.
-- **Show:** The alchemy hall, a cauldron glowing green-gold. Yao Ling offers a small cup of elixir with both hands; Shen Lian takes it with a scolding look that has already gone soft. Teacher and disciple: fond, proud, a little exasperated.
-- **Mind this time:** The last try drew Yao Ling as a child. She is a grown woman: an adult face and build, and robes.
+### Two women (1)
 
 #### Xiu Yin & Yao Ling · `couples/xiuyin_yaoling.webp`
 
@@ -77,31 +53,7 @@ In the quoted story lines, “you” is the Sovereign, who is not in the picture
 - **Their tie:** lovers. “The Hundred-and-First Word”: Xiu Yin talks to everyone but Yao Ling. Yao Ling has been counting. Then the lingzhi flowers, and everyone starts telling the truth.
 - **Painted as:** Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.
 - **Show:** A herb garden at night, the lingzhi in flower and glowing softly. Xiu Yin has lowered her bamboo flute and is speaking to Yao Ling at last; Yao Ling listens with her fingers at her own lips, eyes bright. They sit knee to knee among the leaves, a hand held: tender, nothing more.
-- **Mind this time:** The last try gave Yao Ling a child’s face. She is a grown woman: an adult face and build, and robes.
-
-#### Demoness Chi Lian & Matriarch Chi Yue · `couples/chilian_chiyue.webp`
-
-- **Who:** Demoness Chi Lian (`chilian`, Crimson Lotus Sovereign) and Matriarch Chi Yue (`chiyue`, The Rebel Who Tore the Sky) · realm-maidens-oil-v3.
-- **Their tie:** grandmother and granddaughter. “The Ember and the Wound”: The grandmother who tore the sky and the granddaughter she left in a gorge. They are speaking again. Now comes the harder part: the woman neither of them will name.
-- **Painted as:** Family. Fully dressed in their court robes, no lingerie, nothing sensual: warmth only.
-- **Show:** A terrace in the Crimson Gorge at evening, a small tea table. The Matriarch pours tea for the granddaughter she once left behind; Chi Lian accepts the cup with both hands, guarded, trying not to show what it means. An empty third seat at the table.
-- **Mind this time:** The last try came back in lingerie. They are grandmother and granddaughter: court robes.
-
-#### Lin Yue & Su Tang · `couples/linyue_sutang.webp`
-
-- **Who:** Lin Yue (`linyue`, Fallen Chosen’s Sister) and Su Tang (`sutang`, Peach-Blossom Attendant).
-- **Their tie:** friends. “The Kettle for Three”: Su Tang slips you a cup with a note at the bottom: her little room above the tea terrace, tonight, and Little Mushroom has finally agreed to come. ‘Don’t you dare be late, it took me four days.’
-- **Painted as:** Fully dressed in their own robes as in their portraits, no lingerie, nothing sensual. Both plainly grown women: adult faces and proportions.
-- **Show:** Su Tang’s little room above the tea terrace, peach blossom at the window, a kettle steaming and three cups set out, one still empty. Su Tang pours, very pleased with herself; Lin Yue sits close with her hands around her cup, shy and smiling.
-- **Mind this time:** The last try drew them as girls. Both are grown women: adult faces and builds, and robes.
-
-#### Gu Qingcheng & Zhao Linyu · `couples/qingcheng_zhaolinyu.webp`
-
-- **Who:** Gu Qingcheng (`qingcheng`, Phoenix Ledger Spymaster) and Zhao Linyu (`zhaolinyu`, Golden Vault Heiress).
-- **Their tie:** rival bidders. “Terms Agreed”: Heiress Zhao Linyu has closed the Grand Auction House for one night, a thing that has not happened in eighty years. The only lot on the block is a bottle of vintage amber wine. The only other bidder is Gu Qingcheng.
-- **Painted as:** The series’ look: lace lingerie in their own colours under an open robe, skin shown, as the Concord’s duos. Close and charged, but they do not kiss.
-- **Show:** The Grand Auction House closed for the night: an old lacquered hall, rows of empty carved benches in the dark, one lit bidding block with a single porcelain jar of amber wine. Linyu and Qingcheng lean on the block from either side, a lacquer bidding tally each, the jar between their faces. Nothing modern: no theatre seats, glass bottle or bats.
-- **Mind this time:** The last try gave Qingcheng loose auburn hair (hers is the dark plum bun with the gold phoenix pin) and set them in a modern theatre with glass bottle and bats.
+- **Mind this time:** Three tries gave Yao Ling a girl’s round face and wide eyes, the last one brown hair too. She is a grown woman with dark green hair: paint her face as in couples/shenlian_yaoling (cheekbones, a calm adult gaze), hair green-black, in robes.
 
 ## Already have theirs
 

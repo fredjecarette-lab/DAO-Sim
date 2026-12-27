@@ -1,4 +1,4 @@
-# Gemini brief: the companions, in full (12 pictures)
+# Gemini brief: the companions, in full (1 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
@@ -13,8 +13,8 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 | 2 | Court tales | 0 | 16:9, 1920 × 1080 |
 | 3 | Talks | 0 | 4:5, 1080 × 1350 |
 | 4 | Outfits | 0 | 3:4, at least 900 × 1200 |
-| 5 | Boudoir portraits | 5 | 3:4, at least 900 × 1200 |
-| 6 | Nights | 6 | 4:5, 1080 × 1350 |
+| 5 | Boudoir portraits | 0 | 3:4, at least 900 × 1200 |
+| 6 | Nights | 0 | 4:5, 1080 × 1350 |
 | 7 | Relics and repaints | 0 | square 1024 |
 
 All the women and men are adults. The intimate parts (5 and 6) are sensual and romantic, never explicit: bare
@@ -77,7 +77,7 @@ colours and character: a demoness's festival dress is not a healer's. File: `loo
 | Companion | id | | Outfits |
 |---|---|---|---|
 
-## 5. Boudoir portraits (5)
+## 5. Boudoir portraits (0)
 Women only. They join her lingerie portraits after her first night. Framed like her lingerie portraits; alluring,
 intimate, playful or shy as suits her. File: `boudoir/<id>_<theme>.webp`.
 
@@ -89,10 +89,8 @@ intimate, playful or shy as suits her. File: `boudoir/<id>_<theme>.webp`.
 
 | Companion | id | | Themes |
 |---|---|---|---|
-| Su Tang | `sutang` | woman | hotspring, hisrobe |
-| Yao Ling | `yaoling` | woman | all |
 
-## 6. Nights (6)
+## 6. Nights (0)
 Women only. A night with Mo Xuanye; it fills the dialogue screen when a talk draws the curtain. Framed like the
 talks (faces upper middle). He is seen from behind or in profile, her face leads. File: `nights/<id>_<theme>.webp`.
 
@@ -104,8 +102,6 @@ talks (faces upper middle). He is seen from behind or in profile, her face leads
 
 | Companion | id | | Themes |
 |---|---|---|---|
-| Su Tang | `sutang` | woman | all |
-| Yao Ling | `yaoling` | woman | all |
 
 ## 7. Relics and repaints (0)
 Square 1024 × 1024, the single object on a fully transparent background, centred, about 75%; any glow inside the

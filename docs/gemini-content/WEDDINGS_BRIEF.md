@@ -1,4 +1,4 @@
-# Gemini brief: the brides' great moments (3 paintings, 2 brides)
+# Gemini brief: the brides' great moments (0 paintings, 0 brides)
 
 Hello Gemini! Every woman the Sovereign can marry now has four full-screen scenes, and each needs a painting:
 **the proposal, the wedding, the wedding night and the morning after.** You already have all the game's art, so
@@ -41,18 +41,7 @@ of the frame, or as a hand in hers. Draw him as in your hero paintings (`hero/he
 ## The brides
 The quoted lines are the scene's own text, for mood and setting (“Xuanye” is the Sovereign, the player).
 
-### Su Tang
-- **Who she is:** Peach-Blossom Attendant. Fast, bright, run-on sentences full of 'they say…', 'between you and me', 'you didn't hear it from me'.
-- **Her face, hair and colours:** `char_sutang_base_1794906497247.webp`, `char_sutang_alt1_1794906632438.webp`; her bond scenes `milestones/sutang_m1.webp`, `milestones/sutang_m2.webp`, `milestones/sutang_m3.webp`, `milestones/sutang_m5.webp`.
-- **For the wedding night, her lingerie portraits:** `sutang_lingerie_alt4.webp`.
-- `weddings/sutang_night.webp` · **The wedding night:** She tugs you into the bridal chamber by your belt, kicks the door shut with her heel and starts pulling ribbons from her hair, her collar, her sleeves, an absurd number of them in every colour in the Nine Provinces. “There are eleven, I counted, and you're not allowed to help until I say so...”
 
-### Yao Ling
-- **Who she is:** Spirit-Herb Fairy. Bubbly, quick, plant metaphors; sudden flashes of three-hundred-year-old perspective delivered as cheerful asides ('When I was a sprout this valley was a swamp').
-- **Her face, hair and colours:** `char_yaoling_herbfairy_1794843152426.webp`, `char_yaoling_alt1_1794906882943.webp`; her bond scenes `milestones/yaoling_m1.webp`, `milestones/yaoling_m2.webp`, `milestones/yaoling_m3.webp`, `milestones/yaoling_m5.webp`.
-- **For the wedding night, her lingerie portraits:** `yaoling_lingerie_3.webp`.
-- `weddings/yaoling_night.webp` · **The wedding night:** In the bridal chamber she tugs off her emerald wedding gauze in one eager, artless motion and then sits there bare and luminous, suddenly shy, vines curling up her arms. “Shen Lian's diagrams still don't cover herb spirits,” she whispers, “but I think we wrote the chapter ourselves last time, Sunlight.
-- `weddings/yaoling_morning.webp` · **The morning after:** She wakes humming, rolls over, and peers out of the window. “Oh no. The whole terrace bloomed again overnight. Mm-hm. Shen Lian is going to know.”
 
 ## What to deliver
 ```

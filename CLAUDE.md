@@ -29,7 +29,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   free more in the workflow's "Make room" step (android.yml).
 - **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
-  an art batch (2048 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.591: 2040 MiB from 2046.9), so some 6 MiB are left). The build
+  an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), so some 6 MiB are left). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, about q95) at q90 in the bundle only;
   the other originals are phone-sized and near WebP q90, so more room means a real choice.

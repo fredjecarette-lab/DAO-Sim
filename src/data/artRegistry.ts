@@ -149,6 +149,14 @@ export function thumbFor(url: string): string {
 const KEY_OF_ANY_URL = new Map<string, string>(KEY_OF_URL);
 for (const m of [MID_BY_KEY, THUMB_BY_KEY]) for (const [key, url] of m) KEY_OF_ANY_URL.set(url, key);
 
+// The oil paintings: the rare, glossy ones (her realm nights, the Unwritten nights, the Concord, the seasons' boudoir sets).
+const OIL_ART = /^(realmnights|unwrittennights|concord)\/|^boudoir\/.+_(winter|spring|summer|autumn)_[12](_then)?$/;
+/** Whether a painting (any of its URLs) is one of the oil paintings: the Archive foils their tiles (`HoloFoil`). */
+export function isOilArt(url: string): boolean {
+  const key = KEY_OF_ANY_URL.get(url);
+  return key !== undefined && OIL_ART.test(key);
+}
+
 /** The smallest copy of a drop-in painting for a face drawn at 128 px or less (a roster portrait, a chat avatar),
  *  given any of its URLs: the icon copy, else the tile copy, else the URL itself. */
 export function faceFor(url: string): string {

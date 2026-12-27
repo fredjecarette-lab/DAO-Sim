@@ -11,20 +11,7 @@ import { CARD_KINDS, collectionCounts } from "../data/galleryCollection";
 import { compendiumCount, getCompendiumMilestones } from "../data/craftingData";
 import { GameState } from "../types/game";
 import { DaoImg } from "./DaoImg";
-import {
-  EmptyState,
-  FadeSwitch,
-  FilterChips,
-  InkIcon,
-  Panel,
-  ProgressBar,
-  ScrollHeader,
-  Seal,
-  Sheet,
-  Stagger,
-  cx,
-  FoldToggle,
-} from "./ui";
+import { EmptyState, FadeSwitch, FilterChips, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, Stagger, cx, FoldToggle, HoloFoil } from "./ui";
 import { ArtThumb } from "./world/parts";
 import { Segmented } from "./ui/Segmented";
 import { bringToTop } from "../utils/pageScroll";
@@ -161,6 +148,7 @@ const PlateTile: React.FC<{
           top && !contain && "object-top"
         )}
       />
+      <HoloFoil url={src} />
     </span>
     <span className="block px-2 py-1.5">
       <span className="block truncate text-[12px] font-semibold text-ink">{title}</span>

@@ -4,7 +4,7 @@ import type { LoreArchiveEntry } from "../../data/loreArchive";
 import { collectionCounts, collectorRank, companionAlbums, type Album } from "../../data/galleryCollection";
 import { REALM_MAIDENS } from "../../data/throne/offices";
 import { DaoImg } from "../DaoImg";
-import { Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
+import { HoloFoil, Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
 import { smallArt } from "../../utils/smallArt";
 import { thumbFor } from "../../data/artRegistry";
 import type { LightboxPlate } from "../world/Lightbox";
@@ -204,6 +204,7 @@ export const AlbumShelf: React.FC<{
                         <span className={cx("relative block overflow-hidden rounded-[5px]", shape.aspect)}>
                           {/* The tile copy (thumbFor); the lightbox opens the original. */}
                           <DaoImg src={smallArt(thumbFor(card.url)) ?? card.url} alt="" loading="lazy" className={cx("h-full w-full object-cover", shape.aspect === "aspect-video" ? "object-center" : "object-top")} />
+                          <HoloFoil url={card.url} />
                         </span>
                       </button>
                     ))}

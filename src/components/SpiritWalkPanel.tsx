@@ -648,7 +648,15 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
         <span>
           Road journal{" "}
           <span className="font-normal text-ink-3">
-            · 碑 {j.steles}/{j.totalSteles} · 獸 {j.beasts}/{j.totalBeasts} · 路 {j.regions}/{ZONES.length}
+            {/* Only what has been found is counted on the line: "碑 0/28 · 獸 0/126 · 路 0/14" met a first walk. */}
+            {[
+              j.steles ? `碑 ${j.steles}/${j.totalSteles}` : null,
+              j.beasts ? `獸 ${j.beasts}/${j.totalBeasts}` : null,
+              j.regions ? `路 ${j.regions}/${ZONES.length}` : null,
+            ]
+              .filter(Boolean)
+              .map((t) => ` · ${t}`)
+              .join("") || ` · ${formatNum(game.spiritWalkSteps ?? 0)} li`}
           </span>
         </span>
         <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />

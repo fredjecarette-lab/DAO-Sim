@@ -18,6 +18,7 @@ import { Lock } from "lucide-react";
 import { useSleek } from "../../utils/uiStyle";
 import { Tag } from "../world/parts";
 import { EffectPills, FoldTitle } from "./sleekBits";
+import { LaterFold, splitSoon } from "../sect/SectParts";
 
 type BranchKey = DaoSkillDef["branch"];
 
@@ -92,14 +93,59 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
     />
   ) : null;
 
+  // The keystones you hold and the next one stay in view; the later ones fold (seven rows of "115 ranks" at rank 0).
+  const keystoneRow = (ks: (typeof DAO_KEYSTONES)[number]) => {
+            const unlocked = totalRanks >= ks.reqRanks;
+            if (sleek)
+              return (
+                <li key={ks.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
+                  <FoldTitle
+                    className="min-w-0 flex-1"
+                    title={ks.title.split("·")[1]?.trim() ?? ks.title}
+                    titleClassName={unlocked ? undefined : "text-ink-2"}
+                    prose={ks.desc}
+                  >
+                    <span className="mt-1 flex flex-wrap gap-1">
+                      <Tag tone={unlocked ? "jade" : "gold"}>{unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}</Tag>
+                      <EffectPills text={ks.effectSummary} tone={unlocked ? "jade" : "ink"} />
+                    </span>
+                    {ks === nextKeystone && nextBar}
+                  </FoldTitle>
+                </li>
+              );
+            return (
+              <li key={ks.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
+                <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className={cx("text-[13px] font-semibold", unlocked ? "text-ink" : "text-ink-2")}>{ks.title}</span>
+                    <span className={cx("shrink-0 text-[11.5px] font-semibold tabular-nums", unlocked ? "text-jade" : "text-gold")}>
+                      {unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}
+                    </span>
+                  </div>
+                  <p className="text-[12px] font-medium text-jade">{ks.effectSummary}</p>
+                  <p className="text-[11.5px] leading-snug text-ink-3">{ks.desc}</p>
+                  {ks === nextKeystone && nextBar}
+                </div>
+              </li>
+            );
+  };
+  const keystones = splitSoon([...DAO_KEYSTONES], (k) => totalRanks >= k.reqRanks, 1);
+
   return (
     <div className="space-y-4">
       <Panel animate>
-        <ScrollHeader title="Dao Tree" meta={`${spent}/${daoTreeTotalCost()} Insight invested`} />
+        {/* The whole tree's size (849 Insight, 128 ranks) is said once the first keystone is yours: "0/849" met a new player. */}
+        <ScrollHeader title="Dao Tree" meta={keystonesDone ? `${spent}/${daoTreeTotalCost()} Insight invested` : spent ? `${spent} Insight invested` : undefined} />
         <div className="grid grid-cols-3 gap-2">
           <StatTile label="Insight" value={game.insightPoints} tone="jade" rootProps={{ "data-reward-target": "insight" }} />
-          <StatTile label="Ranks" value={`${totalRanks}/${maxRanks}`} />
-          <StatTile label="Keystones" value={`${keystonesDone}/${DAO_KEYSTONES.length}`} tone="gold" />
+          <StatTile label="Ranks" value={keystonesDone ? `${totalRanks}/${maxRanks}` : totalRanks} />
+          <StatTile
+            label={keystonesDone || !nextKeystone ? "Keystones" : "Keystone at"}
+            value={keystonesDone || !nextKeystone ? `${keystonesDone}/${DAO_KEYSTONES.length}` : `${nextKeystone.reqRanks} ranks`}
+            tone="gold"
+          />
         </div>
       </Panel>
 
@@ -152,44 +198,9 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
       <Panel>
         <ScrollHeader title="Keystones" />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {DAO_KEYSTONES.map((ks) => {
-            const unlocked = totalRanks >= ks.reqRanks;
-            if (sleek)
-              return (
-                <li key={ks.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
-                  <FoldTitle
-                    className="min-w-0 flex-1"
-                    title={ks.title.split("·")[1]?.trim() ?? ks.title}
-                    titleClassName={unlocked ? undefined : "text-ink-2"}
-                    prose={ks.desc}
-                  >
-                    <span className="mt-1 flex flex-wrap gap-1">
-                      <Tag tone={unlocked ? "jade" : "gold"}>{unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}</Tag>
-                      <EffectPills text={ks.effectSummary} tone={unlocked ? "jade" : "ink"} />
-                    </span>
-                    {ks === nextKeystone && nextBar}
-                  </FoldTitle>
-                </li>
-              );
-            return (
-              <li key={ks.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
-                <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className={cx("text-[13px] font-semibold", unlocked ? "text-ink" : "text-ink-2")}>{ks.title}</span>
-                    <span className={cx("shrink-0 text-[11.5px] font-semibold tabular-nums", unlocked ? "text-jade" : "text-gold")}>
-                      {unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}
-                    </span>
-                  </div>
-                  <p className="text-[12px] font-medium text-jade">{ks.effectSummary}</p>
-                  <p className="text-[11.5px] leading-snug text-ink-3">{ks.desc}</p>
-                  {ks === nextKeystone && nextBar}
-                </div>
-              </li>
-            );
-          })}
+          {keystones.now.map(keystoneRow)}
         </Stagger>
+        <LaterFold items={keystones.later} render={keystoneRow} />
       </Panel>
     </div>
   );

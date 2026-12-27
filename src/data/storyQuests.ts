@@ -2582,11 +2582,16 @@ export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState,
  * made from here. Same state back when nothing changes. A save from before baselines whose scene was already done
  * keeps it done (its baseline is set so `more` asks nothing).
  */
-export function syncStoryBase(state: GameState, playerPower: number): GameState {
+export function syncStoryBase(state: GameState, playerPower: number, stonesPerSec?: number): GameState {
   const beat = STORY_CHAPTERS_FOR_STANCE[state.storyChapterIndex]?.beats[state.storyBeatIndex];
   if (!beat) return state;
   const key = storyBaseKey(beat, state);
-  if (state.storyBase?.key === key) return state;
+  // The scene's Stones are settled as it begins, so what it promises is what it pays.
+  const stones = stonesPerSec == null ? undefined : storyStoneReward(beat, stonesPerSec, rewardRealm(beat, state.realmIndex));
+  if (state.storyBase?.key === key) {
+    // A scene begun before this was kept (an older save): settled now.
+    return state.storyBase.stones != null || stones == null ? state : { ...state, storyBase: { ...state.storyBase, stones } };
+  }
   const conds = storyConditions(beat).filter((c) => c.more);
   const firstEver = !state.storyBase;
   const authoredMet = storyConditions(beat).every((c) => {
@@ -2598,7 +2603,16 @@ export function syncStoryBase(state: GameState, playerPower: number): GameState 
     const v = storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower);
     at[condKey(c)] = firstEver && authoredMet ? v - (c.more ?? 0) : v;
   }
-  return { ...state, storyBase: { key, at } };
+  return { ...state, storyBase: stones == null ? { key, at } : { key, at, stones } };
+}
+
+/** The realm a scene's Stones are reckoned at: the one its own goal leads to, when that goal is a breakthrough. */
+const rewardRealm = (beat: MainStoryBeatDef, realmIndex: number) => Math.max(realmIndex, beat.objectiveType === "realm" ? beat.target : 0);
+
+/** The Stones a scene pays: what it promised when it began (syncStoryBase), else as reckoned now. */
+export function promisedStoryStones(beat: MainStoryBeatDef, state: GameState, stonesPerSec: number): number {
+  const kept = state.storyBase?.key === storyBaseKey(beat, state) ? state.storyBase.stones : undefined;
+  return kept ?? storyStoneReward(beat, stonesPerSec, rewardRealm(beat, state.realmIndex));
 }
 
 /**

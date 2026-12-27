@@ -6,7 +6,7 @@ import {
   MAIN_STORY_CHAPTERS,
   evaluateStoryObjective,
   storyObjectiveProgress,
-  storyStoneReward,
+  promisedStoryStones,
   storyRestLeft,
   type StoryConditionStatus,
   type StoryObjectiveStatus,
@@ -191,8 +191,8 @@ function recruitWaitText(beat: MainStoryBeatDef, game: GameState, playerPower: n
   return hours <= 1 ? "The next guest arrives within the hour" : `The next guest arrives in about ${hours} hours`;
 }
 
-/** The scene's Stones as you would receive them now (data/storyQuests.ts storyStoneReward). */
-export const sceneStones = (beat: MainStoryBeatDef, game: GameState) => storyStoneReward(beat, calculateEconomyRates(game).stonesPerSec, game.realmIndex);
+/** The scene's Stones: what the current scene promised when it began, a later one as reckoned now (data/storyQuests.ts). */
+export const sceneStones = (beat: MainStoryBeatDef, game: GameState) => promisedStoryStones(beat, game, calculateEconomyRates(game).stonesPerSec);
 
 export function rewardLine(beat: MainStoryBeatDef, game: GameState): string {
   return [

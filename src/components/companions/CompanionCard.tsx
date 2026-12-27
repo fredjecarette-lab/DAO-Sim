@@ -87,6 +87,8 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
   // On quiet days the card shows what she is privately thinking instead.
   const thought = status ? null : idleThought(c, gameState);
   const sleek = useSleek();
+  // Someone not yet met: a name and a title only (29 strangers each showed 0/10 and a mood, “Teasing Behind a Silk Fan”).
+  const stranger = !c.recruited && !c.staysInDomain && !arrived;
 
   if (sleek) {
     const inCircle = (gameState.innerCircle ?? []).includes(c.id);
@@ -106,7 +108,7 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
               </span>
               <span className="mt-0.5 block truncate text-[12px] text-ink-3">{c.title}</span>
               {/* One row whatever the tag says: a long disposition truncates rather than push Lv. below (audit). */}
-              <span className="mt-1.5 flex min-w-0 items-center gap-1">
+              {!stranger && <span className="mt-1.5 flex min-w-0 items-center gap-1">
                 <Tag tone={bondTone(c)} className="shrink-0">
                   <BondIcon c={c} className="h-3 w-3" />
                   {court.hearts}/10
@@ -122,7 +124,7 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
                   </Tag>
                 )}
                 {showStats && <Tag className="shrink-0">Lv.{c.level}</Tag>}
-              </span>
+              </span>}
             </span>
           </button>
           {canTalk ? (
@@ -175,13 +177,13 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
             {c.title}
             {c.formalRank ? <span className="text-jade"> · {formalRankTitle(c)}</span> : null}
           </p>
-          <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
+          {!stranger && <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
             <BondIcon c={c} className={cx("h-3.5 w-3.5", c.gender === "male" ? "text-jade" : "text-vermilion")} />
             <span className={cx("shrink-0 font-bold tabular-nums", c.gender === "male" ? "text-jade" : "text-vermilion")}>{court.hearts}/10</span>
             <span className="truncate text-ink-3">· {court.dispositionStage}</span>
-          </div>
+          </div>}
           {status && <p className="mt-1 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
-          {thought && <p className="mt-1 text-[11.5px] italic leading-snug text-ink-3">“{thought}”</p>}
+          {thought && !stranger && <p className="mt-1 text-[11.5px] italic leading-snug text-ink-3">“{thought}”</p>}
           {showStats && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               <StatChip label={c.gender === "male" ? "Bond" : "Aff"} value={c.affection} tone="vermilion" />

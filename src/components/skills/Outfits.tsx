@@ -145,6 +145,8 @@ export const GarbButton: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ 
   const def = OUTFIT_BY_SKILL.get(skill);
   if (!def) return null;
   const owned = outfitOwned(game, skill);
+  // Until the first piece of any garb is found, four "?" beside every hall's skill bar said nothing to a new player.
+  if (!Object.values(game.lifeSkills.outfits ?? {}).some((ps) => (ps?.length ?? 0) > 0)) return null;
   return (
     <>
       <button

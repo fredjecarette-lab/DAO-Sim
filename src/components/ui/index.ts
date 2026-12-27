@@ -30,6 +30,7 @@ export { BackLink } from "./BackLink";
 export type { ButtonVariant } from "./Button";
 export { Seal } from "./Seal";
 export { ArtSeal } from "./ArtSeal";
+export { HoloFoil } from "./HoloFoil";
 export type { SealTone } from "./Seal";
 export { StatTile } from "./StatTile";
 export { ProgressBar, CycleBar, TimedBar } from "./ProgressBar";

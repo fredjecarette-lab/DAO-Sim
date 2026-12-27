@@ -139,7 +139,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Briefs that ask for an intimate picture print `GROWN_RULE` (scripts/grown-rule.ts): Yao Ling and Su Tang must read as grown
   women. In Dec 2026 their pictures that drew them girlish in lingerie or in bed were removed (the slots fall back as unpainted;
   ladder pose 4 is now an adult boudoir portrait). An intimate painting that draws any woman childlike is never placed.
-  Their redraws (43 of 47 placed 27 Dec 2026; four came back girlish again and stay out) are asked in one brief with a model sheet (face, proportions, height, hair, bearing) and scene lines reworded to
+  Their redraws (41 of 47 placed 27 Dec 2026; four came back girlish again and two with limbs that did not add up, and stay out) are asked in one brief with a model sheet (face, proportions, height, hair, bearing) and scene lines reworded to
   drop girlish cues (frills, bows, oversized robes, "innocent"): `GROWN_REDRAWS_BRIEF.md`, a dated one-off. Write a new
   intimate prompt in the same adult register.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk

@@ -1,6 +1,6 @@
-# Redraws, second round: Yao Ling and Su Tang as grown women (4 pictures), and one pair
+# Redraws, second round: Yao Ling and Su Tang as grown women (6 pictures), and one pair
 
-**Second round (27 Dec 2026).** The first round worked: 43 of the 47 pictures are in the game, and six of the seven pairs. The four below came back with her reading as a girl again, each for the reason written under it; the rules in section 1 are unchanged. No references are packed this time: you hold the pictures. Each line names what went wrong and which of **your own first-round pictures** to take her face from.
+**Second round (27 Dec 2026).** The first round worked: 41 of the 47 pictures are in the game, and six of the seven pairs. Of the six below, four came back with her reading as a girl again and two had arms that do not add up, each for the reason written under it; the rules in section 1 are unchanged. No references are packed this time: you hold the pictures. Each line names what went wrong and which of **your own first-round pictures** to take her face from.
 
 **Why this brief exists.** The earlier intimate pictures of Yao Ling and Su Tang drew them with a child's face and build:
 a round doll's face, huge eyes, a tiny chin, two high buns, and a figure that came up to Mo Xuanye's chest. All of those
@@ -28,6 +28,7 @@ Both are adult women in the story. Paint them as women of about **twenty-five**.
 2. Cover her face. Is this an adult woman's body?
 3. If he is in the picture: do they read as two adults of a height?
 4. Is her hair down or in one low knot?
+5. Count the limbs: two arms and two legs each, every hand on the end of its own arm, every arm joined to a shoulder. Yao Ling’s vine markings are on **her** forearms only, never on his.
 
 If any answer is no, repaint it. Do not send it.
 
@@ -45,7 +46,7 @@ no visible nipples or genitals, no sex act.
 
 - Her face, age and figure: your own first-round pictures listed under **Her face to match** in her section. Do not
   repeat their poses or garments.
-- Not the five pictures this brief asks again, and not her daytime portrait: its face, proportions and buns are what
+- Not the seven pictures this brief asks again, and not her daytime portrait: its face, proportions and buns are what
   to avoid here (use it for colours, flowers and ornaments only).
 - Mo Xuanye: as in your hero paintings (long black hair, part tied up; tall; green-and-white or black-and-gold robes).
 
@@ -55,7 +56,7 @@ Exact file names as written, `.webp` or `.png`, at the size given in each part o
 back in one zip, in folders by the first part of the name (`boudoir/`, `nights/`, `walkintimate/`, `books/`,
 `weddings/`, `milestones/`, `couples/`).
 
-## Yao Ling (`yaoling`): 1 picture
+## Yao Ling (`yaoling`): 2 pictures
 
 The Spirit-Herb Fairy: a lingzhi spirit three hundred years old, the sect's finest alchemist. Warm, quick, frank about what she wants; her wonder is a grown woman's delight, never a child's.
 
@@ -70,7 +71,16 @@ The Spirit-Herb Fairy: a lingzhi spirit three hundred years old, the sect's fine
 - `books/yaoling_12.webp` · **The Vine Flowers** (after the wedding): Yao Ling's wedding night in the bridal chamber at Cloudpeak: she kneels on red bridal silk on the bed, her emerald-and-red wedding gauze open and slipping from both shoulders to her elbows, and beneath it a bridal bodysuit of red lace worked with tiny green leaves, its sweetheart neckline edged with real small red blossoms, cut high on the hips, with sheer red stockings tied at the thigh with green vine ribbons; her dark green hair loose and crowned with small red and white flowers. She holds up one wrist toward the viewer to show the living vine wound round it, which has just burst into tiny red flowers along its length, and the vine trails away across the bedding to a man's wrist at the very edge of the frame, just in view. Her face is lit with joy and wonder, tears of happiness on her lashes. Red candles, plants in pots and red curtains fill the room, and blossoms open along the window frame at the top of the tall frame where the moon shines in. The eye goes from her flowering wrist to her radiant face. Palette of wedding red, fresh green, candle gold and moonlight; mood joyful, tender and sensual.
   Last time: a woman’s figure under a doll’s face (very large round eyes, round cheeks). Paint her face as in your `books/yaoling_10`: narrower eyes, a longer face; glad, with wet lashes, not a child’s beaming grin.
 
-## Su Tang (`sutang`): 3 pictures
+### Nights with Mo Xuanye (1)
+
+4:5, 1080 × 1350. The two of them; he is seen from behind or in profile, her face leads. Two adults: see the height rule.
+
+- `nights/yaoling_moonbath.webp` · **Moonlit Spring:** Sharing a moonlit hot spring, her back against his chest, his arms around her waist under the water, steam, bare shoulders, her head resting back on his shoulder, eyes half closed.
+  Last time: her face and age were right, but the arms were a tangle. Three forearms carried her vine markings, and one of them ended in his hand. Keep it simple: his two arms round her waist, mostly under the water; her two hands resting on his forearm, both in view. Vine markings on her two forearms only.
+
+A small fix, if you can: in `nights/yaoling_dawn` the hand that comes out of his black sleeve at her hip carries her vine marking. The picture is in the game; send it again with that hand bare and nothing else changed, or leave it.
+
+## Su Tang (`sutang`): 4 pictures
 
 The Peach-Blossom Attendant: a tea maid of twenty who knows every secret in the sect and trades in them. Quick, funny, bold; she teases because she is sure of herself.
 
@@ -78,12 +88,14 @@ The Peach-Blossom Attendant: a tea maid of twenty who knows every secret in the 
 
 **Her face to match:** `boudoir/sutang_autumn_1`, `boudoir/sutang_spring_1`, `walkintimate/sutang_ribbon`, `nights/sutang_curtain`; in the ink-and-colour style, `books/sutang_9` and `books/sutang_11`.
 
-### Season sets (1)
+### Season sets (2)
 
 3:4, 1200 × 1600. She alone. A lace lingerie set, clearly seen, under one seasonal layer worn open. Set I and set II of a season are the same night.
 
 - `boudoir/sutang_winter_1.webp` · **Winter I:** An apricot lace bralette and high-cut briefs under a quilted jacket lined with rabbit fur, hanging open and shoved to her elbows, kneeling bare-legged by a glowing brazier in her room hung with ribbons, snow on the sill.
   Last time: two high buns, round cheeks and a quilted jacket far too big for her, so she read as a girl. Hair down, a fitted jacket or a fur stole slipped off the shoulders, and her face as in your `boudoir/sutang_autumn_1` (sideways glance, cheekbones).
+- `boudoir/sutang_summer_1.webp` · **Summer I:** A mint-green lace halter dudou tied with ribbons at the neck and peach lace briefs, bare legs on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
+  Last time: the body did not join up. The arm she leaned on and the hand with the cup grew from one elbow, and her chest sat on the far side of that arm from her hips. Paint a plain pose: lying on her side along the mat, propped on one forearm, the other hand holding the cup at her throat, shoulders, waist and hips in one line. Hair down this time, not in buns.
 
 ### Plates for her book (1)
 

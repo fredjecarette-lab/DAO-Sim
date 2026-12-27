@@ -199,7 +199,7 @@ ${stories
 ## 4. Intimate moments: \`walkintimate/<companion>_<moment>.webp\` (${n.intimate})
 
 **4:5, 1200 × 1500.** Private moments between a woman and Mo Xuanye on the road, after their first night together. Every
-woman here is an adult (19 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
+woman here is an adult (20 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
 women.
 
 ${GROWN_RULE}

@@ -24,8 +24,8 @@ const STAGE: Record<1 | 2 | 3 | 4 | 5, StageGate> = {
 // =====================================================================================
 const LINYUE: CompanionStoryPack = {
   id: "linyue",
-  age: 19,
-  ageText: "19",
+  age: 20,
+  ageText: "20",
   maturity: "young",
   nature: "pure",
   chapter: 1,
@@ -1513,7 +1513,7 @@ const SHENLIAN: CompanionStoryPack = {
   likes: ["yaoling", "guwen", "linyue", "hanfeng"],
   dislikes: ["qingxue"],
   relations: [
-    { id: "yaoling", kind: "disciple", note: "Her beloved, maddening herb-spirit disciple, who is older than her and acts twelve." },
+    { id: "yaoling", kind: "disciple", note: "Her beloved, maddening herb-spirit disciple, who is older than her and has the worldly sense of a seedling." },
     { id: "guwen", kind: "friend", note: "Old colleague. He testified at her trial; she still sends him her best pills and her worst insults." },
     { id: "linyue", kind: "disciple", note: "Teaching Lin Yue pulse reading and how to tell a man he's dying without flinching." },
     { id: "hanfeng", kind: "friend", note: "Treats his liver, drinks his wine, and calls it research." },

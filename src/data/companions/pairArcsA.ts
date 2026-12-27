@@ -377,7 +377,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“She is not nine any more, Fairy.”",
             outcome:
-              "Yun Xi's hands go still in her lap. “No. She is nineteen, Sect Master, and there is a black knot in her thread.” But she does not say no again. Lin Yue squeezes your sleeve under the table so hard it hurts.",
+              "Yun Xi's hands go still in her lap. “No. She is twenty, Sect Master, and there is a black knot in her thread.” But she does not say no again. Lin Yue squeezes your sleeve under the table so hard it hurts.",
             aAff: -1,
             aTrust: 2,
             bAff: 4,

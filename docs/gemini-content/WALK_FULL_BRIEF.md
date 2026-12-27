@@ -37,7 +37,7 @@ closer they grow.
 ## 4. Intimate moments: `walkintimate/<companion>_<moment>.webp` (8)
 
 **4:5, 1200 × 1500.** Private moments between a woman and Mo Xuanye on the road, after their first night together. Every
-woman here is an adult (19 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
+woman here is an adult (20 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
 women.
 
 **Yao Ling and Su Tang are grown women** (about 21 and 20). Their twin buns and small build led earlier batches to draw them girlish, and those paintings were taken out of the game. Paint each with an adult's face (defined cheekbones and jaw, eyes no larger than the other women's), a woman's proportions, and an adult's height beside Mo Xuanye (her head at his chin); never a round doll's face. A painting that draws either one childlike is not placed.

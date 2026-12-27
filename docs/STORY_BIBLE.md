@@ -251,7 +251,7 @@ domain; joins through her maiden questline).
 ### Chapter 1–2 (Cloudpeak, Azure Mist)
 | id | Name | Age | Nature | Role & hook | Key relationships |
 |---|---|---|---|---|---|
-| linyue | Lin Yue | 19 | pure | Lin Feng's gentle sister, healer; his **luck anchor** — the Script needs her to die so he can awaken in grief | Su Tang (best friend), Yun Xi (raised her), wary of Wan'er |
+| linyue | Lin Yue | 20 | pure | Lin Feng's gentle sister, healer; his **luck anchor** — the Script needs her to die so he can awaken in grief | Su Tang (best friend), Yun Xi (raised her), wary of Wan'er |
 | sutang | Su Tang | 20 | grey | Tea-terrace maid and gossip scout; sees more than she lets on | Lin Yue (best friend) |
 | qingxue | Su Qingxue | 22 | pure | Azure Peak Saintess, frost sword; the Script's "first love" of Lin Feng | rival of Ye Wan'er; respects Bai Ruoxi |
 | waner | Ye Wan'er | 24 | wicked | Crimson Moon enchantress who sees through your mask on day one and wants to watch | rival of Qingxue; friend of Gu Qingcheng |

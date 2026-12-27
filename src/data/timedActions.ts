@@ -79,6 +79,8 @@ export interface TimedJob {
   unitsDone?: number;
   /** Of those, how many failed (burnt, spoiled, smudged: data/skills/failure.ts). */
   failed?: number;
+  /** And how many gave their materials back (a Thrifty speciality: game/speciality.ts). */
+  spared?: number;
   /** Cost of one unit, refunded for units not yet made when cancelled. */
   unitCost?: JobUnitCost;
 }

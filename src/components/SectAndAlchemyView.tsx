@@ -14,6 +14,7 @@ import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { smallArt } from "../utils/smallArt";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
+import { SpecialityLine } from "./skills/Speciality";
 import { xpRate } from "../game/xpTracker";
 import { GarbButton } from "./skills/Outfits";
 import { WorkmateButton } from "./skills/Workmate";
@@ -1118,6 +1119,7 @@ const BuildingScreen: React.FC<
             <div className="min-w-0 flex-1">
               <div className="truncate font-heading text-[15px] font-extrabold leading-tight text-ink">{SKILL_DEFS[stripSkill].name}</div>
               <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[stripSkill] ?? 0} rate={xpRate(game, stripSkill)} skill={stripSkill} />
+              <SpecialityLine game={game} skill={stripSkill} className="mt-1" />
             </div>
             <WorkmateButton game={game} skill={stripSkill} onPick={(id) => lifeActions.setWorkmate(stripSkill, id)} />
             <GarbButton game={game} skill={stripSkill} />

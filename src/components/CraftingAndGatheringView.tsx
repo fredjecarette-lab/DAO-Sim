@@ -910,6 +910,8 @@ interface ScrollsPanelProps {
   busy?: boolean;
   stones: number;
   workshopBuildingLevel: number;
+  /** × on the smudge chance shown (a Sure hand speciality: game/speciality.ts), as the engine applies it. */
+  failMult?: number;
   skillXp: Record<IdleSkillId, number>;
   resources: Record<ResourceKey, number>;
   scrolls: Record<ScrollKey, number>;
@@ -935,6 +937,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   busy = false,
   stones,
   workshopBuildingLevel,
+  failMult = 1,
   skillXp,
   resources,
   scrolls,
@@ -975,7 +978,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
     const count = scrolls[recipe.key] ?? 0;
     const reason = !houseOk ? `Workshop Lv.${recipe.minWorkshopLevel}` : !skillOk ? `Scribing Lv.${recipe.reqSkillLevel}` : null;
     const usable = recipe.kind !== "combat";
-    const failP = houseOk && skillOk ? failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) : 0;
+    const failP = houseOk && skillOk ? failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) * failMult : 0;
     if (sleek)
       return (
         <SleekCraftRow
@@ -1050,9 +1053,9 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
             </div>
             <div className="text-[11.5px] font-semibold text-[#593b8b]">{SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}</div>
             {/* How often the brush still slips for you (data/skills/failure.ts), until it is clean. */}
-            {houseOk && skillOk && failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) > 0 && (
+            {houseOk && skillOk && failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) * failMult > 0 && (
               <div className="fail-line text-[11.5px] font-semibold tabular-nums">
-                {FAIL_RULES.scribe!.verb} {Math.max(1, Math.round(failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) * 100))}% · {FAIL_RULES.scribe!.sure} at Lv.{sureLevel("scribe", recipe.reqSkillLevel)}
+                {FAIL_RULES.scribe!.verb} {Math.max(1, Math.round(failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) * failMult * 100))}% · {FAIL_RULES.scribe!.sure} at Lv.{sureLevel("scribe", recipe.reqSkillLevel)}
               </div>
             )}
             <ClampText>{recipe.desc}</ClampText>

@@ -204,6 +204,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   combat level (`game/shadow.ts`, `data/shadow/`, `shadow/ShadowCard.tsx`) and the world's two tellings of your deeds, read
   from the Chronicle's annals (`game/rumours.ts`, `data/rumours/`, `rumours/WordOfYou.tsx`); their cards share `MomentHero`
   (painted header with motes, `companions/moments.css`).
+- The hunt's standing choices (`game/huntFocus.ts`, on each ground's card in `world/HuntingGrounds.tsx`): a focus per ground
+  (even, spoils, training, trophies: each gives up some of the rest; `stepHunt` reads it) and the week's hunt (each open
+  ground asks 300 kills made a certain way; counted and paid in `stepHunt`, no claim). Groves take neither.
 - Training Grounds drills (`game/training.ts`): an order of rounds (amount picker, up to 12 h), for one companion or the
   whole sect (each round to the lowest), giving battle experience on the hunt's levels (`combatXp`, to Lv.99); it runs
   while away and a stop gives back the rounds not run. Never a flat level. Venture troubles (`game/patronage.ts`
@@ -268,6 +271,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
   worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
   the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.
+- A speciality per station craft (`game/speciality.ts`, `GameState.specialities`; card `skills/Speciality.tsx` on the craft's
+  record): one of two at Lv.25 (Swift / Thrifty) and at Lv.60 (Plenty / Sure hand), first pick free, a swap costs stones by
+  realm. The engine reads its getters (`planCraft`, `craftFailChance`, `skillXpMult`, `finishJob`); a new craft effect goes there, not in the UI.
 - Where an item comes from: `data/itemSources.ts` (`whereToFind`), shown in the one item sheet (`character/ItemInfoSheet.tsx`,
   with a button to each place) and the Menu's Find an item (`shell/ItemFinderSheet.tsx`). Anywhere a needed item is named, make
   it tappable: `ReqChip item={...}`, `NeedChip`, `ItemLink` (a name inside a line of text) or `ItemIcon info`. A new way to
@@ -280,4 +286,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   clink, sheets and cards a lift on opening and a settle on closing (`useOpenFeel`, in Sheet and ParchmentDialog), the ✕ silent (`data-haptic="none"` on a button
   that plays its own feeling); gains, levels, rare finds, threats (heartbeat), callings (knock), strikes and breakthroughs
   each have a pattern. Pick an existing `haptic.*` for a new moment; idle and background ticks stay silent.
+- Pacing from a real save: `npx tsx scripts/lateSim.ts <save.json> [cult|story|acu|skills|hunt|halls|tracks|qi|joint]` runs the
+  engine forward from it (the 27 Dec 2026 save: every track with unlocks ends within two weeks; the Taiyi method's
+  `totalAffection * 0.004` in `computeEconomyRates` makes Qi 20 to 40 times the balance targets once a court is at 100
+  Affection; left as is until the owner decides, since cutting it cuts the rate they see).
 - Ideas for later: `docs/BACKLOG.md`.

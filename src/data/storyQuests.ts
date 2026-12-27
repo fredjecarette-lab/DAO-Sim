@@ -2484,7 +2484,9 @@ function moreCap(c: StoryCondition, state: GameState): number {
     case "realm":
       return TOP_REALM;
     case "layer":
-      return TOP_REALM * 9 + 9;
+      // Never fresh layers inside the last realm: each is 24T to 32T of Qi there, and three such asks held the story
+      // for seven days with nothing else left to unlock (the 27 Dec save run forward, scripts/lateSim.ts).
+      return TOP_REALM * 9 + 1;
     case "acupoints":
       return ACUPOINT_ORDER.filter((id) => (parseAcupoint(id)?.channel.reqRealm ?? 99) <= state.realmIndex).length;
     case "bond_scenes":

@@ -17,6 +17,7 @@ import { getActiveBondCommissions } from "../../data/storyQuests";
 import { RESOURCES } from "../../data/craftingData";
 import { DISHES, TEMPERING_SESSIONS, dishDurationSec, temperingDurationSec } from "../../data/skills/recipes";
 import { planCraft, skillLevel } from "../../game/skillsEngine";
+import { specialityFailMult } from "../../game/speciality";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { JobProgressCard } from "../JobProgressCard";
 import { CraftStage, SCENE_STATIONS } from "./CraftStage";
@@ -145,6 +146,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           herbs={game.herbs}
           resources={game.resources}
           alchemyLevel={game.buildings.alchemy_hall ?? 0}
+          failMult={specialityFailMult(game, "alchemy")}
           skillLevel={skillLevel(game, "alchemy")}
           busy={busy}
           commissions={commissionsFor("alchemy")}
@@ -189,6 +191,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           busy={busy}
           stones={game.stones}
           workshopBuildingLevel={game.buildings.talisman_pavilion ?? 0}
+          failMult={specialityFailMult(game, "scribing")}
           skillXp={game.skillXp}
           resources={game.resources}
           scrolls={game.scrolls}

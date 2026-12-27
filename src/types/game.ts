@@ -1455,6 +1455,8 @@ export interface GameState {
   epilogueSeen?: boolean;
   /** The Sovereign's household: Principal Consort, Imperial Concubines, a wedding under way (game/household.ts). */
   household?: import("../game/household").HouseholdState;
+  /** Each station craft's speciality: the way picked at Lv.25 (t1) and at Lv.60 (t2) (game/speciality.ts). */
+  specialities?: import("../game/speciality").SpecialityPicks;
   /** Each woman's dream, the life after max affection (game/dreams.ts), by companion id. */
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Each companion's turn from the Script's part to your side, by companion id (game/unwritten.ts). */

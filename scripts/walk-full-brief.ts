@@ -14,6 +14,7 @@ import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { WALK_INTIMATE_THEMES } from "../src/data/companionWardrobe";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { existingArt, WALK_LAYERS } from "./art-catalogue";
+import { GROWN_RULE } from "./grown-rule";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/WALK_FULL_BRIEF.md");
@@ -200,6 +201,8 @@ ${stories
 **4:5, 1200 × 1500.** Private moments between a woman and Mo Xuanye on the road, after their first night together. Every
 woman here is an adult (19 and older in the story; long-lived cultivators look 20s to late 30s): paint them as grown
 women.
+
+${GROWN_RULE}
 
 **Please read this carefully: in the last batch most intimate pictures came back covered up** (thick robes,
 blankets, steam or water hiding everything, arms crossed over the chest). That is not what we want. This time:

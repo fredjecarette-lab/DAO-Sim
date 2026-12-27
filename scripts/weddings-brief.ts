@@ -16,6 +16,7 @@ import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { COMPANION_ART_SETS } from "../src/data/companionIllustrations";
 import { getCompanionPack } from "../src/data/companions";
 import { existingArt } from "./art-catalogue";
+import { GROWN_RULE } from "./grown-rule";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/WEDDINGS_BRIEF.md");
@@ -132,6 +133,8 @@ nothing important in the top 10%. No text, no borders, no watermark.
 4. **The morning after** (\`<id>_morning\`). Soft early light, tousled hair, his outer robe around her shoulders or a
    sheet, tea or the window or the bed. Tender, a little playful, unmistakably *after*. Same intimacy level as her
    lingerie portraits or gentler.
+
+${GROWN_RULE}
 
 **The Sovereign** (the player, Mo Xuanye) may appear, but she leads every painting: show him from behind, at the edge
 of the frame, or as a hand in hers. Draw him as in your hero paintings (\`hero/hero_*.webp\`).

@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { SEASON_WRITING } from "../src/data/seasons";
 import type { Season, SeasonOutfitSlot } from "../src/data/seasons/types";
+import { GROWN_RULE } from "./grown-rule";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ART = path.join(ROOT, "src/art/gemini");
@@ -137,6 +138,7 @@ function build() {
       "  differ (colour, lace, cut, setting), in her own colours.",
       "- Set 1 and set 2 of a season belong to the same night: the same mood, a change of clothing or place between them.",
       "- She alone in the frame (the Sovereign at most as a hand or shoulder at the edge).",
+      `- ${GROWN_RULE}`,
       "",
       ...people
         .filter(({ c }) => c.gender === "female")

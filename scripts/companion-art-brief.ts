@@ -21,6 +21,7 @@ import { KEY_TALKS, existingArt } from "./art-catalogue";
 import { HERO_EXTRA_POSES, HERO_POSE_CROPPED, HERO_SCENE_SKILLS, MATE_POSE_NOTES, heroRestId, heroYieldId } from "../src/data/workPoses";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
+import { GROWN_RULE } from "./grown-rule";
 
 await loadCompanionTalks();
 
@@ -138,6 +139,8 @@ const md = [
   "",
   "All the women and men are adults. The intimate parts (5 and 6) are sensual and romantic, never explicit: bare",
   "shoulders, slipping silk, steam, an embrace, a kiss about to happen; no nudity and nothing graphic.",
+  "",
+  GROWN_RULE,
   "",
   `## 1. Work poses (${heroPoseRows.length + mateCount})`,
   "Cut-out figures for the gathering and crafting scenes, exactly like your earlier ones in `figures/gather/` (Mo Xuanye at",

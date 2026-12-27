@@ -14,6 +14,7 @@ import { BOOK_PROMPTS } from "../src/data/bookArt/prompts";
 import { COMPANION_BOOKS } from "../src/data/companionBooks";
 import { MAIN_STORY_CHAPTERS } from "../src/data/storyQuests";
 import { REALM_MAIDENS } from "../src/data/throne/offices";
+import { GROWN_RULE } from "./grown-rule";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ART = path.join(ROOT, "src/art/gemini");
@@ -88,6 +89,7 @@ function build(sent = new Set<string>()) {
       "legs, back and shoulders; don't bury them under robes, cloaks, furs,",
       "blankets or sheets. Daring, never nude: no bare breasts, no visible nipples or genitals, no depicted sex acts.",
       "Every character is an adult and must read as an adult.",
+      GROWN_RULE,
       "**She is the picture.** The companion is the draw: paint her alone, posed for the viewer (the viewer stands where",
       "Mo Xuanye would: she looks at you, reaches for you, waits for you). He is at most a hint at the edge (a hand, a",
       "sleeve, a shoulder out of focus) where the prompt asks for it, never the centre.",

@@ -136,6 +136,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `WALK_INTIMATE_THEMES` in companionWardrobe.ts). **All of the Walk in one names-only brief** (Gemini holds the references):
   `WALK_FULL_BRIEF.md`, from `npx tsx scripts/walk-full-brief.ts`; it tells Gemini to show the lingerie and skin (an earlier
   batch came back covered up) and gives each woman five different sets.
+  Briefs that ask for an intimate picture print `GROWN_RULE` (scripts/grown-rule.ts): Yao Ling and Su Tang must read as grown
+  women. In Dec 2026 their pictures that drew them girlish in lingerie or in bed were removed (the slots fall back as unpainted;
+  ladder pose 4 is now an adult boudoir portrait). An intimate painting that draws any woman childlike is never placed.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill

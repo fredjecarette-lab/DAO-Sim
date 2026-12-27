@@ -29,8 +29,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   free more in the workflow's "Make room" step (android.yml).
 - **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
-  an art batch (1902 MiB in Dec 2026). The build already skips copies that barely shrink a picture and drops the
-  `.woff` fonts (vite.config.ts); originals are already phone-sized and near WebP q90, so more room means a real choice.
+  an art batch (2035 MiB on 27 Dec 2026; the APK comes out about 6 MiB under it, so some 19 MiB were left). The build
+  already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
+  than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, about q95) at q90 in the bundle only;
+  the other originals are phone-sized and near WebP q90, so more room means a real choice.
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
 ## Art
@@ -157,7 +159,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`.
   Pictures saved smaller than the phone shows them (boudoir portraits in `src/assets/images` under 700 px, bond and shared
   scenes at 900 × 502, creatures under 512 px): `SHARPER_BRIEF.md`, from `npx tsx scripts/sharper-brief.ts --zip <out>` (a
-  repaint of the same picture at full size; a returned `lingerie/<file>` replaces the same name in `src/assets/images`).
+  repaint of the same picture at full size; a returned `lingerie/<file>` replaces the same name in `src/assets/images`;
+  a redraw that came back changed gets a line in the script's `RETRY`, which the brief prints as what to mind next time).
   **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 

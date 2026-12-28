@@ -473,7 +473,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   <div className="ink-mountains h-full w-full opacity-30" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
-                <SeasonWeather count={10} />
+                <SeasonWeather count={10} sun={["73%", "24%"]} />
                 {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                 {/* Your Lotus Toad, if you have it, keeps the cave company */}
                 <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />

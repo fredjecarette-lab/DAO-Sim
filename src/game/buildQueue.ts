@@ -106,6 +106,9 @@ export function startBuild(state: GameState, id: string, now = Date.now()): Game
 /** The next hall in the queue a free crew can take: the first no crew is on yet. */
 const nextInQueue = (state: GameState): string | undefined => buildQueue(state).find((id) => !underWork(state, id));
 
+/** The hall the queue puts up next. */
+export const nextQueuedHall = (state: GameState): string | undefined => (state.buildQueue?.length ? nextInQueue(state) : undefined);
+
 /** Free crews take the halls at the head of the queue, as from `at` (the moment the work before them ended, so time
  *  away is not lost). The same state back when nothing waits or the next cannot be paid yet. */
 export function startNextQueued(state: GameState, at = Date.now()): GameState {

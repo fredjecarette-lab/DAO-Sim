@@ -237,6 +237,24 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - The main story never asks more of a goal you reach and keep (realm, layer, acupoints, levels, halls: `REACHED_GOALS`, storyQuests.ts) than
   its written target: `more` on them pushed the owner a realm a chapter (Dec 2026). `more` is for small deeds only. Ahead of the chapter's realm,
   scenes rest 10 minutes, not an hour (`storyCatchingUp`).
+- Realms: 18. The story ends at Eternal Dao Monarch (13); the Beyond stage (14-17, owner, Dec 2026: “I was going through those
+  ranks fast”) opens with the ending (`game/breakthroughHold.ts`), two to three weeks a realm on the owner's save. Each has its
+  Heart Demon, a method, an annal and a law of your own (`data/cultivation/laws.ts`, card `cultivation/LawsCard.tsx`: one of three,
+  first free). Their emblems and method icons (`ascent/<id>`, `techniques/<id>`): `BEYOND_BRIEF.md`, from
+  `npx tsx scripts/beyond-brief.ts --zip <out>` (all eight placed 28 Dec 2026: `npm run art-coverage` then had nothing missing). A new realm goes on top, never in between (saves and the story keep realms by index).
+- Late multipliers (a full court, domains, ranks) lift idle Qi alone. Two rules keep the rest from falling behind: a meditation (and a
+  stride on the Walk, which reads `tapQi`) is never under `meditateIdleSec` of idle Qi times what speeds meditation (about a second on the
+  owner's save), and every art
+  draws on the court's Affection (`TechniqueDef.courtQi`, else `COURT_QI` 0.0008; Taiyi 0.004): without it a full court left the others 80 to 94%
+  behind. An art of your own realm now reaches about 70% of Taiyi, those of the last story realms pass it, and the four past the Script beat them all. A new source of Qi is
+  reckoned from `qiPerSec`, never from `baseGain`; a new art is checked against Taiyi with every heart at 100 (a test does it).
+- Nothing a late save does may pay nothing (audit, 28 Dec 2026). A bond gain goes through `withBond` (`game/bond.ts`: what is past 100
+  becomes battle experience, 100 a point; `bondLine` words what was really given), never `Math.min(100, …)` by hand. Stones written small
+  (rumours, rulings, petitions, patrols) go through `scaleReward` (`game/walkRewards.ts`) or `incomeStones` (`game/incomeStones.ts`), at the payout and in its label alike.
+  A companion's experience is read with `xpOf`, never `combatXp` alone (a guided level comes without any); no flat levels without a cap.
+- Time away: `stepAwayWork` (`game/engine.ts`) walks it half an hour at a time when a standing order or a queued hall waits for materials, so
+  they start when the materials come in. A standing order leaves the next queued hall its materials (`standingRests` “hall”).
+- A raised story goal of a lifetime count is told from where the scene began (“Brew 3 more pills · 0/3”: `from`, storyQuests.ts).
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.

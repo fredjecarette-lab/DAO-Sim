@@ -3857,8 +3857,13 @@ test("rebirth keeps what the soul should keep", () => {
   s.seenDiscoveries = ["d"];
   s.aiFreshProse = true;
   s.lifeSkills = { ...s.lifeSkills, pets: ["fox"] };
+  s.collection = { got: { "cub:misty_thickets": 1, "trophy:x": 3 }, seen: ["cub:misty_thickets", "trophy:x"] };
+  s.builderCrews = 2;
   s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80 } : c));
   const n = rebirthState(s)!;
+  // Cubs are pets and crews are hired for good; the rest of the Collection Log starts over.
+  assert.deepEqual(n.collection, { got: { "cub:misty_thickets": 1 }, seen: ["cub:misty_thickets"] });
+  assert.equal(n.builderCrews, 2);
   assert.equal(n.realmIndex, 0);
   assert.equal(n.daoMarks, 2 + 7 + 4 + 5);
   assert.deepEqual(n.endingsSeen, ["ending_pen_broken"]);
@@ -3887,20 +3892,98 @@ test("breakthrough stakes: bounded loss, a cap on eaten bonuses, flawless surplu
 
 test("at the top of the path, Qi writes pages of the Unwritten", () => {
   const s = fresh();
-  s.realmIndex = 12;
+  const top = REALMS.length - 1;
+  s.realmIndex = top - 1;
   assert.equal(inscriptionCost(s), null, "only in the last realm");
-  s.realmIndex = 13;
+  s.realmIndex = top;
   const cost = inscriptionCost(s)!;
   assert.ok(cost > 0);
-  s.qi = qiAtLayerStart(13, 9);
+  s.qi = qiAtLayerStart(top, 9);
   assert.equal(writeInscription(s), null, "the peak must be full");
-  s.qi = realmQiTotal(13);
+  s.qi = realmQiTotal(top);
   s.cultivation = { ...s.cultivation, reserve: cost };
   const n = writeInscription(s)!;
   assert.equal(n.cultivation.inscriptions, 1);
   assert.equal(n.cultivation.reserve, 0, "the reserve pays first");
   assert.ok(inscriptionCost(n)! > cost, "each page costs a little more");
   assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
+});
+
+test("everything keeps its place late: the arts past the Script beat Taiyi, meditation keeps up, raised goals count from their start", async () => {
+  const { newGameState, TECHNIQUES } = await import("../src/data/gameData");
+  const { shownCount, conditionWords } = await import("../src/components/story/storyShared");
+  const s0 = newGameState();
+  const mastery = Object.fromEntries(TECHNIQUES.map((t) => [t.id, 1e9]));
+  const court = (aff: number) => ({ ...s0, realmIndex: 17, techniqueMastery: mastery, companions: s0.companions.map((c) => ({ ...c, recruited: true, affection: aff })) });
+  const qi = (s: GameState, id: string) => calculateEconomyRates({ ...s, activeTechniqueId: id }).qiPerSec;
+  // Even with every heart at 100, each new art is a step up from the Taiyi method, and from the one before it.
+  let last = qi(court(100), "taiyi_harmony");
+  for (const id of ["open_sky_thunder", "inner_world_garden", "origin_tide", "nameless_breath"]) {
+    const now = qi(court(100), id);
+    assert.ok(now > last, `${id} is a step up`);
+    last = now;
+  }
+  // An art of the late realms is a real choice beside Taiyi, not a tenth of it.
+  assert.ok(qi(court(100), "unwritten_heart_sutra") > qi(court(100), "taiyi_harmony") * 0.75);
+  // A meditation is worth a share of a second of idle Qi at least; a new game's is as written.
+  const late = calculateEconomyRates({ ...court(100), activeTechniqueId: "taiyi_harmony" });
+  assert.ok(late.tapQi >= late.qiPerSec * CULTIVATION_TUNING.meditateIdleSec * 0.99, `${late.tapQi} of ${late.qiPerSec}`);
+  const early = calculateEconomyRates(s0);
+  assert.ok(early.tapQi > early.qiPerSec, "early on a meditation is worth seconds of idle Qi");
+  // “Brew 3 more pills · 0/3”, not “Brew 2,692 pills in total · 2,689/2,692”.
+  const c = { objectiveType: "brewed", current: 2690, target: 2692, met: false, raised: true, from: 2689 } as const;
+  assert.deepEqual(shownCount(c), { current: 1, target: 3 });
+  assert.equal(conditionWords(c, s0), "Brew 3 more pills");
+});
+
+test("past the Script: four realms the ending opens, each with its own words, method and law", async () => {
+  const { breakthroughHeld, STORY_LAST_REALM } = await import("../src/game/breakthroughHold");
+  const { LAWS, LAW_REWRITE_STONES, lawsPending, lawWritten, writeLaw } = await import("../src/data/cultivation/laws");
+  const { ASCENT_REALMS, STAGE_GLYPHS } = await import("../src/data/cultivation/ascent");
+  const { REALM_NAMES_SHORT, REALM_STAGES } = await import("../src/data/cultivation/names");
+  const { REALM_UNLOCK_ROADMAP } = await import("../src/data/storyQuests");
+  const { prepareHeartDemon } = await import("../src/data/cultivation/tribulations");
+  const { getBreakthroughRequirements, describeRealmGains } = await import("../src/data/breakthrough");
+  const { collectLifeBonuses: bonuses } = await import("../src/data/skills/bonuses");
+  // Every list indexed by realm goes as far as the realms do.
+  assert.equal(CULTIVATION_TUNING.realmQi.length, REALMS.length);
+  assert.deepEqual(REALM_NAMES_SHORT, REALMS.map((r) => r.name));
+  assert.equal(ASCENT_REALMS.length, REALMS.length);
+  assert.equal(REALM_STAGES.at(-1)!.to, REALMS.length - 1);
+  assert.equal(STAGE_GLYPHS.length, REALM_STAGES.length);
+  assert.deepEqual(LAWS.map((l) => l.realm), [14, 15, 16, 17]);
+  for (let r = STORY_LAST_REALM + 1; r < REALMS.length; r++) {
+    assert.ok(REALM_UNLOCK_ROADMAP.some((e) => e.realmIndex === r), `realm ${r}: what it unlocks`);
+    assert.ok(describeRealmGains(r - 1, r).unlocks.some((u) => /technique/i.test(u)), `realm ${r}: a method of its own`);
+    const vision = prepareHeartDemon({ alignment: "right", targetRealm: r, name: "Mo", samsaraCount: 0, crushedCount: 0, daoHeart: 40, wardBonus: 0 });
+    assert.equal(vision.scene.id, `realm_${r}`, `realm ${r}: a vision of its own`);
+    const gear = (t: number) => getBreakthroughRequirements(t).find((q) => q.kind === "gear")!.need;
+    assert.ok(gear(r) > gear(r - 1) && gear(r) <= 14, `realm ${r}: a stronger artifact`);
+  }
+  // The way opens with the ending, whichever it was, in old saves too.
+  const s = { ...fresh(), realmIndex: STORY_LAST_REALM };
+  assert.equal(breakthroughHeld(s), MAIN_STORY_CHAPTERS.at(-1)!.beats.at(-1)!.title);
+  assert.equal(breakthroughHeld({ ...s, storyFlags: ["ending_pen_kept"] }), null);
+  assert.equal(breakthroughHeld({ ...s, realmIndex: 12 }), null);
+  // A law: free on a blank page, stones to write over it, kept in the save, and really counted.
+  assert.equal(lawsPending(s).length, 0);
+  assert.equal(writeLaw(s, 14, "made"), null, "its realm not reached");
+  const at15 = { ...s, realmIndex: 15, stones: 100 };
+  assert.equal(lawsPending(at15).length, 2);
+  const one = writeLaw(at15, 14, "made")!;
+  assert.equal(one.stones, 100, "the first writing is free");
+  assert.ok(Math.abs(bonuses(one).craftSpeed - bonuses(at15).craftSpeed - 0.25) < 1e-9);
+  assert.equal(writeLaw(one, 14, "made"), null);
+  assert.equal(writeLaw(one, 14, "sown"), null, "not enough stones");
+  assert.equal(writeLaw(one, 14, "nothing"), null);
+  const two = writeLaw({ ...one, stones: LAW_REWRITE_STONES }, 14, "sown")!;
+  assert.equal(two.stones, 0);
+  assert.equal(bonuses(two).craftSpeed, bonuses(at15).craftSpeed, "the old law no longer holds");
+  const loaded = normalizeState(JSON.parse(JSON.stringify(two)));
+  assert.equal(loaded.realmIndex, 15);
+  assert.equal(lawWritten(loaded, 14)?.id, "sown");
+  assert.equal(lawWritten({ ...loaded, realmIndex: 3 }, 14), null, "nothing holds below its realm");
+  assertFinite(loaded);
 });
 
 test("Open in turn: when an acupoint finishes, the next ready one starts and is paid for", () => {
@@ -4831,7 +4914,7 @@ test("the books' own paintings and the annals of the reign are all written, and 
   for (const r of REALM_TARGETS) assert.ok(ANNALS.conquest[r.id], `no annal for the conquest of ${r.id}`);
   for (const p of AUDIENCES) p.rulings.forEach((_, i) => assert.ok(ANNALS.ruling[`${p.id}:${i}`], `no annal for ruling ${p.id}:${i}`));
   for (const o of OFFICES) assert.ok(ANNALS.office[o.id]?.includes("{who}"), `office ${o.id}: an annal with {who}`);
-  for (let i = 1; i <= 13; i++) assert.ok(ANNALS.realm[String(i)], `no annal for realm ${i}`);
+  for (let i = 1; i < REALMS.length; i++) assert.ok(ANNALS.realm[String(i)], `no annal for realm ${i}`);
   assert.ok(ANNALS.wedding.principal.length >= 2 && ANNALS.wedding.consort.length >= 2, "wedding annals");
   // An old save starts its annals with what it holds and no events; what comes after is recorded with its time.
   const seeded = syncReign(s0, 1000);
@@ -7600,4 +7683,78 @@ test("several used at once are the same uses in a row, and stop when nothing mor
   assert.equal(consumePills({ ...base, pills: { ...base.pills, furyPill: 5 } }, "furyPill", 5, t0)!.used, 1);
   assert.equal(consumePills(base, "furyPill", 1, t0), null);
   assert.equal(useTalismans(s, "companionManual", 1, t0), null, "the manual is given, not used");
+});
+
+test("a full bond's gifts become battle experience; written stones grow with income; growth parts each count", async () => {
+  const { withBond, bondLine, BOND_OVERFLOW_XP } = await import("../src/game/bond");
+  const { xpOf } = await import("../src/game/training");
+  const { incomeStones, STONE_MINUTES } = await import("../src/game/incomeStones");
+  const { scaleReward } = await import("../src/game/walkRewards");
+  const f = fresh();
+  const c = { ...f.companions[0], affection: 98, trust: 100, awe: 50, level: 9, combatXp: undefined };
+  const up = withBond(c, { affection: 8, trust: 4, awe: 3 });
+  assert.deepEqual([up.affection, up.trust, up.awe], [100, 100, 53]);
+  assert.equal(xpOf(up) - xpOf(c), 10 * BOND_OVERFLOW_XP);
+  assert.match(bondLine(c, { affection: 8, trust: 4 }), /^\+2 (Affection|Brotherhood) · \+1,?000 battle XP$|^\+2 (Affection|Brotherhood) · \+1K battle XP$/);
+  // With room to spare nothing spills, and a loss is only a loss.
+  assert.equal(xpOf(withBond({ ...c, affection: 10, trust: 10 }, { affection: 8, trust: -4 })), xpOf(c));
+  assert.equal(withBond({ ...c, trust: 2 }, { trust: -4 }).trust, 0);
+  // Stones: never less than written, a cost grows as a gain does.
+  assert.equal(incomeStones(f, 100, STONE_MINUTES.court) >= 100, true);
+  assert.equal(incomeStones(f, -1000, STONE_MINUTES.ruling), -incomeStones(f, 1000, STONE_MINUTES.ruling));
+  const paid = scaleReward(f, { qi: 40, stones: -30 });
+  assert.ok(paid.qi >= 40 && paid.stones === -30);
+  // The Herb Terrace counts whatever Farming and its master give.
+  const grow = (lvl: number) => calculateEconomyRates({ ...f, skillXp: { ...f.skillXp, farming: XP_TABLE[99] }, buildings: { ...f.buildings, herb_terrace: lvl } }).growTimeMult;
+  assert.ok(grow(10) < grow(5) && grow(5) < grow(1));
+});
+
+test("away as at home: work short of materials starts when they come in, and an order leaves the next hall its own", async () => {
+  const { stepAwayWork } = await import("../src/game/engine");
+  const st = await import("../src/game/standingCraft");
+  const { getBuildingUpgradeCost } = await import("../src/data/sectBuildings");
+  const now = 1_800_000_000_000;
+  const H = 3_600_000;
+  const f = fresh();
+  // An order that would use what the next hall needs rests, and works again once the hall is paid.
+  const pill = PILLS[0];
+  const herb = Object.keys(pill.recipe)[0] as keyof typeof f.herbs;
+  const rich: GameState = {
+    ...f,
+    stones: 0,
+    skillXp: { ...f.skillXp, alchemy: XP_TABLE[60] },
+    buildings: { ...f.buildings, alchemy_hall: 5 },
+    herbs: Object.fromEntries(Object.keys(f.herbs).map((k) => [k, 100_000])) as typeof f.herbs,
+    resources: Object.fromEntries(Object.keys(f.resources).map((k) => [k, 100_000])) as typeof f.resources,
+  };
+  const hall = Object.keys(rich.buildings).find((id) => (getBuildingUpgradeCost(id, rich.buildings[id] || 1, rich).herbs ?? {})[herb]) ?? "alchemy_hall";
+  const built = { ...rich, buildings: { ...rich.buildings, [hall]: rich.buildings[hall] || 1 } };
+  const need = getBuildingUpgradeCost(hall, built.buildings[hall], built);
+  const herbs = Object.fromEntries(Object.keys(f.herbs).map((k) => [k, (need.herbs as Record<string, number> | undefined)?.[k] ?? 0])) as typeof f.herbs;
+  const order = st.setStandingCraft(built, "alchemy", { id: pill.key });
+  if ((need.herbs as Record<string, number> | undefined)?.[herb]) {
+    const tight = { ...order, herbs };
+    assert.equal(st.standingRests(tight, "alchemy"), null, "no hall waits: it works");
+    assert.equal(st.standingRests({ ...tight, buildQueue: [hall] }, "alchemy"), "hall");
+    assert.equal(st.startStandingCrafts({ ...tight, buildQueue: [hall] }, now).jobs?.length ?? 0, 0);
+  }
+  // Nothing set: one pass, as before. Something set: the pieces add up to the same time.
+  assert.equal(stepAwayWork(f, 2 * H, now).skillXp.meditation > f.skillXp.meditation, true);
+  const pieces = stepAwayWork(order, 3 * H, now);
+  assert.ok(pieces.pills[pill.key] > order.pills[pill.key], "made while away");
+  assert.ok((pieces.jobs ?? []).every((j) => j.startedAt <= now));
+});
+
+test("a companion raised without hunting hunts on from there; a patrol and a taken realm never give more than a level", async () => {
+  const { withBattleXp, aLevelMore, xpOf } = await import("../src/game/training");
+  const { withPatrol } = await import("../src/game/patrols");
+  const { TRAINING_MISSIONS } = await import("../src/data/gameData");
+  const f = fresh();
+  const c = { ...f.companions[0], level: 39, combatXp: 247_926 };
+  assert.equal(xpOf(withBattleXp(c, 7515)), XP_TABLE[39] + 7515);
+  for (const level of [1, 9, 32, 98, 99]) {
+    const at = { ...c, level, combatXp: undefined };
+    assert.equal(aLevelMore(at).level, Math.min(99, level + 1));
+    for (const m of TRAINING_MISSIONS) assert.ok(withPatrol(at, m).level <= Math.min(99, level + 1), `${m.id} at ${level}`);
+  }
 });

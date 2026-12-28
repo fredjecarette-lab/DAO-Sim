@@ -5,6 +5,7 @@
 // a grave case she may stay a ruling against her lean (once a chapter): her word, then yours. Art is drop-in:
 // throne/seal_rite, audience/<id>, throne/conclave (the Conclave), the region's zones/<id>, throne/hall(_empress);
 // petitioners/<figure> and seals/<office> cut-outs. Nothing breaks when missing.
+import { formatNum } from "../../utils/formatNum";
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
 import type { AudiencePetition, OfficeId } from "../../types/throne";
@@ -22,6 +23,7 @@ import {
   petitionCase,
   vetoDue,
   rulingAffordable,
+  rulingStones,
   rulingFacts,
   rulingResult,
   rulingsShown,
@@ -290,7 +292,7 @@ export const AudienceScene: React.FC<{
                   <span className="block text-[13.5px] font-semibold leading-snug text-ink">{r.label}</span>
                   {((r.stones ?? 0) < 0 || r.req?.office) && (
                     <span className="block text-[11.5px] text-ink-3">
-                      {[(r.stones ?? 0) < 0 ? `${Math.abs(r.stones ?? 0).toLocaleString()}◆` : "", r.req?.office ? `${officeDef(r.req.office).name}'s find` : ""]
+                      {[(r.stones ?? 0) < 0 ? `${formatNum(Math.abs(rulingStones(game, r)))}◆` : "", r.req?.office ? `${officeDef(r.req.office).name}'s find` : ""]
                         .filter(Boolean)
                         .join(" · ")}
                     </span>

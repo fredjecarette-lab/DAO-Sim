@@ -818,8 +818,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     SCENE_BACKDROPS.dragon,
   ];
   CITIES.forEach((city, cityIdx) => {
-    const minRealm = city.minRealmIndex ?? 0;
-    const unlocked = state.realmIndex >= minRealm;
+    const unlocked = (state.buildings.grand_gate ?? 0) >= city.minGateLevel;
     const cityImg = cityBackdrops[cityIdx % cityBackdrops.length];
     entries.push({
       id: `world_city_${city.id}`,
@@ -828,9 +827,9 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       title: city.name,
       subtitle: city.subtitle,
       regionOrOrigin: "Nine Provinces Caravan Network",
-      threatOrTier: `Unlocks at ${REALMS[minRealm]?.name ?? "Mortal Body"} · Travel ${city.travelSec}s`,
+      threatOrTier: `Mountain Gate Lv.${city.minGateLevel} · Travel ${city.travelSec}s`,
       unlocked,
-      unlockHint: `Reach ${REALMS[minRealm]?.name ?? "higher realm"} & Gate Lv.${city.minGateLevel}`,
+      unlockHint: `Raise the Mountain Gate to Lv.${city.minGateLevel}`,
       summary: city.desc,
       loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} (“${city.merchantGreeting}”), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
         .map((n) => n.name)
@@ -1155,14 +1154,14 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     id: "law_14_realms",
     category: "chronicles",
     subCategory: "Heavenly Cultivation Ladder",
-    title: "The Fourteen Realms",
+    title: "The Ladder of Realms",
     subtitle: `Current Realm: ${REALMS[state.realmIndex]?.name ?? "Mortal Body"} (${state.realmIndex + 1}/${REALMS.length})`,
     regionOrOrigin: "Universal Heavenly Dao",
     threatOrTier: `Stage ${state.realmIndex + 1} of ${REALMS.length}`,
     unlocked: true,
     unlockHint: "Innate Heavenly Law",
     summary:
-      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Void Tribulation, Dao Sovereign and Mahayana Ascension to True Immortal and Eternal Dao Monarch.",
+      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Void Tribulation, Dao Sovereign and Mahayana Ascension to True Immortal, Eternal Dao Monarch and the four realms past the Script.",
     loreText:
       "Every cultivator begins with mortal meridians clogged by worldly dust. Qi is drawn into the dantian, refined through nine layers per realm, and forced through a bottleneck at each breakthrough. For most cultivators the tribulations and Heart Demons at those bottlenecks are simply the price of climbing. For someone the Script has cast as a villain, they are where Heaven pushes hardest.\n\n" +
       REALMS.map(

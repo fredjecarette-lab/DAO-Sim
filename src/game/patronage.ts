@@ -5,6 +5,7 @@
 // story. The third tier is a grand opening with a keepsake of its own. Funded ventures send goods back
 // (game/ventureReturns.ts, kept apart so this file stays light enough for bonuses.ts to import).
 
+import { withBond } from "./bond";
 import type { Companion, GameState } from "../types/game";
 import type { BuffEffects } from "../types/skills";
 import type { PatronageVenture, TroubleChoice, TroubleOption, VentureState, VentureStory } from "../types/patronage";
@@ -144,7 +145,7 @@ export function fundVenture(state: GameState, id: string, now = Date.now()): Gam
     patronage: { ...(state.patronage ?? {}), [id]: tier + 1 },
     ventures: { ...(state.ventures ?? {}), [id]: vs },
     companions: state.companions.map((x) =>
-      x.id === id ? { ...x, affection: Math.min(100, x.affection + PATRONAGE_RULES.affection) } : x
+      x.id === id ? withBond(x, { affection: PATRONAGE_RULES.affection }) : x
     ),
     log: [`Day ${state.day}: You funded ${v.name}: ${v.tiers[tier].title}.`, ...state.log].slice(0, 30),
   };
@@ -181,7 +182,7 @@ export function answerTrouble(state: GameState, id: string, kind: TroubleChoice,
     next = {
       ...next,
       companions: next.companions.map((c) =>
-        c.id === id ? { ...c, affection: Math.min(100, c.affection + R.trustAffection), trust: Math.min(100, (c.trust ?? 0) + R.trustTrust) } : c
+        c.id === id ? withBond(c, { affection: R.trustAffection, trust: R.trustTrust }) : c
       ),
     };
   return next;

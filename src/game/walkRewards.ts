@@ -31,15 +31,23 @@ export function walkEncounterDue(state: Pick<GameState, "spiritWalkSteps" | "wal
   return nextSteps - last >= T.minGap && roll < T.chance;
 }
 
+/** Written Qi and stones grown to `state`, for the Walk, a Fate Encounter and a rumour alike (a loss stays as written). */
+export function scaleReward<C extends { qi?: number; stones?: number }>(state: GameState, ch: C): C {
+  const T = WALK_REWARD_TUNING;
+  if (!ch.qi && !ch.stones) return ch;
+  const rates = calculateEconomyRates(state);
+  const out = { ...ch };
+  if (ch.qi) out.qi = Math.max(ch.qi, Math.round((rates.qiPerSec * T.qiSecondsPer25 * ch.qi) / 25));
+  if (ch.stones) out.stones = Math.max(ch.stones, Math.round((rates.stonesPerSec * T.stoneSecondsPer30 * ch.stones) / 30));
+  return out;
+}
+
 /** The choice with its rewards scaled to `state` (Qi, stones, skill XP, herbs, materials). */
 export function scaleWalkChoice(state: GameState, ch: SpiritWalkChoice): SpiritWalkChoice {
   const T = WALK_REWARD_TUNING;
-  const rates = calculateEconomyRates(state);
   const realm = Math.max(0, state.realmIndex ?? 0);
   const count = (n: number) => Math.max(n, Math.round(n * (1 + T.countPerRealm * realm)));
-  const out: SpiritWalkChoice = { ...ch };
-  if (ch.qi) out.qi = Math.max(ch.qi, Math.round((rates.qiPerSec * T.qiSecondsPer25 * ch.qi) / 25));
-  if (ch.stones) out.stones = Math.max(ch.stones, Math.round((rates.stonesPerSec * T.stoneSecondsPer30 * ch.stones) / 30));
+  const out: SpiritWalkChoice = scaleReward(state, { ...ch });
   if (ch.skillXp) {
     const L = levelForXp(state.skillXp?.[ch.skillXp.skill] ?? 0);
     const toNext = Math.max(1, xpForLevel(L + 1) - xpForLevel(L));
@@ -57,7 +65,7 @@ export function walkMessage(msg: string): string {
 }
 
 /** “+1.77K Qi · +108 Stones · +137 Might XP”, for the log line (compact, as the header’s “+151M Qi”). */
-export function walkRewardLine(ch: SpiritWalkChoice, names: { skill?: (id: IdleSkillId) => string; item?: (key: string) => string; bond?: string } = {}): string {
+export function walkRewardLine(ch: Partial<SpiritWalkChoice>, names: { skill?: (id: IdleSkillId) => string; item?: (key: string) => string; bond?: string } = {}): string {
   const fmt = (n: number) => formatNum(Math.round(n));
   const parts: string[] = [];
   if (ch.qi) parts.push(`+${fmt(ch.qi)} Qi`);

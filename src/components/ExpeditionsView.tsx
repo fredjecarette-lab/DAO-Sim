@@ -1,3 +1,4 @@
+import { patrolStones } from "../game/patrols";
 import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
@@ -674,7 +675,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         tags={
                           <>
                             <Tag>{formatDuration(dur * 1000)}</Tag>
-                            <Tag tone="gold">+{formatNum(mission.rewardStones)} stones</Tag>
+                            <Tag tone="gold">+{formatNum(patrolStones(gameState, mission))} stones</Tag>
                             <Tag tone="jade">
                               +{mission.rewardGrass + (mission.rewardSpecialHerb?.count ?? 0)} herbs
                             </Tag>
@@ -718,7 +719,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       <div className="mt-1.5 flex items-center gap-2">
                         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
                           <Tag tone="gold">
-                            <InkIcon name="stones" size={12} />+{mission.rewardStones}
+                            <InkIcon name="stones" size={12} />+{formatNum(patrolStones(gameState, mission))}
                           </Tag>
                           <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold tabular-nums text-ink-2">
                             <ItemIcon kind="crop" itemKey="grass" size={22} />+{mission.rewardGrass}

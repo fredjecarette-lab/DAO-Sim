@@ -2,13 +2,14 @@
 // advances her tale and pays the reward. One path for a single delivery and for "Deliver all" in a hall's
 // Commissions sheet (playtest, Dec 2026: 17 of 19 ready, one tap each).
 
+import { withBond } from "./bond";
 import type { Companion, CropKey, GameState, GearInstance, ResourceKey, ScrollKey } from "../types/game";
 import { getCompanionBondQuest } from "../data/storyQuests";
 import { computeRomanceStage } from "../data/gameData";
 import { taleRestLeft } from "./taleRest";
 import { KEEPSAKE_CHAPTER, grantKeepsake, hasKeepsake, makeKeepsake } from "./taleKeepsake";
 import { addSkillXp } from "./skillsEngine";
-import { appendLog, clampStat } from "./engine";
+import { appendLog } from "./engine";
 
 export interface CommissionCtx {
   /** Your power (a chapter can ask for it). */
@@ -91,10 +92,7 @@ export function deliverCommission(
     companions: state.companions.map((c) => {
       if (c.id !== companionId) return c;
       const next: Companion = {
-        ...c,
-        affection: clampStat(c.affection + step.affGain),
-        trust: clampStat(c.trust + step.trustGain),
-        awe: clampStat(c.awe + (step.aweGain ?? 0)),
+        ...withBond(c, { affection: step.affGain, trust: step.trustGain, awe: step.aweGain ?? 0 }),
         lastThought: step.innerThought,
       };
       next.romanceStage = computeRomanceStage(next);

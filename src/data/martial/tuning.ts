@@ -52,8 +52,6 @@ export const MARTIAL_TUNING = {
   /** Damage vs a creature weak to / resisting your style. */
   weakMult: 1.5,
   resistMult: 0.6,
-  /** A weapon of another style only gives this share of its attack. */
-  offStyleWeapon: 0.25,
 
   /** Creature strength vs the zone's reference Power, by rank (1–8 regular, 9 elite, 10 guardian). */
   rankPower: [0, 0.7, 0.78, 0.86, 0.94, 1.02, 1.1, 1.18, 1.26, 1.45, 1.7],

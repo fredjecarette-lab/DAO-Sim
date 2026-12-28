@@ -1,3 +1,4 @@
+import { walkMessage, walkRewardLine } from "../game/walkRewards";
 import React from "react";
 import { sceneText } from "./ui/SceneText";
 import { Companion, StoryDispatchEvent } from "../types/game";
@@ -21,6 +22,8 @@ interface StoryDispatchModalProps {
   companions: Companion[];
   /** For outcomes that read the player's story (msgAfter). */
   storyFlags?: string[];
+  /** What a choice pays now (grown to your realm: game/walkRewards.ts). */
+  rewardOf: (ch: StoryDispatchEvent["choices"][number]) => { qi?: number; stones?: number };
   onResolve: (dispatchId: string, choiceIndex: number) => void;
   onDefer: () => void;
 }
@@ -37,11 +40,12 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
   dispatch,
   companions,
   storyFlags = [],
+  rewardOf,
   onResolve,
   onDefer,
 }) => {
   // After a decree the dialog shows how it turned out, until the player closes it (Session 7).
-  const [picked, setPicked] = React.useState<{ id: string; idx: number; flags: string[] } | null>(null);
+  const [picked, setPicked] = React.useState<{ id: string; idx: number; flags: string[]; paid: string } | null>(null);
   // Keep the last dispatch around while the dialog animates out.
   const lastRef = React.useRef<StoryDispatchEvent | null>(dispatch);
   if (dispatch) lastRef.current = dispatch;
@@ -89,8 +93,9 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
             <div className="mt-3 border-l-2 border-gold/60 pl-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">{choiceWords(d.choices[picked.idx]?.tag ?? "")}</p>
               <p className="mt-1 text-[13.5px] leading-relaxed text-ink">
-                <Actions text={laterText(d.choices[picked.idx]?.msg ?? "", d.choices[picked.idx]?.msgAfter, picked.flags)} />
+                <Actions text={walkMessage(laterText(d.choices[picked.idx]?.msg ?? "", d.choices[picked.idx]?.msgAfter, picked.flags))} />
               </p>
+              {picked.paid && <p className="mt-2 text-[12px] font-semibold tabular-nums text-jade">{picked.paid}</p>}
             </div>
           ) : (
             <ChoiceList
@@ -98,7 +103,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
               prompt="Your decree"
               choices={d.choices.map((c) => ({ label: c.tag, tone: c.type }))}
               onChoose={(idx) => {
-                setPicked({ id: d.id, idx, flags: storyFlags });
+                setPicked({ id: d.id, idx, flags: storyFlags, paid: walkRewardLine(rewardOf(d.choices[idx])) });
                 onResolve(d.id, idx);
               }}
             />

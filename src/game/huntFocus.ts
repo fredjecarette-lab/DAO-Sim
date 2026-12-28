@@ -151,6 +151,8 @@ export function countWeekly(state: GameState, zi: number, kills: number, sets: R
   if (!zone || kills <= 0 || !state.martial) return state;
   const week = weekOf(now);
   const old = state.martial.weekly;
+  // A clock set back over Monday pays nothing twice.
+  if (old && old.week > week) return state;
   const w = old && old.week === week ? old : { week, kills: {} as Record<string, number>, paid: [] as string[] };
   if (w.paid.includes(zone.id)) return state;
   if (!askMet(state, zi, weeklyAsk(week, zi), sets)) return state;

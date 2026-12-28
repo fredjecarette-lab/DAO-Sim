@@ -2,13 +2,13 @@
 // her thread has turned violet (game/unwritten.ts, all four steps) and after your first night together. The realm
 // maidens have theirs in their chambers (the mirror night, game/realmHall.ts). Played from her Story page; the first
 // time brings her closer, afterwards it is a memory to replay.
+import { withBond } from "./bond";
 import type { Companion, GameState } from "../types/game";
 import { lingerieUnlocked } from "../data/companionIllustrations";
 import { unwrittenNightOf, type UnwrittenNightDef } from "../data/unwrittenNights";
 import { computeRomanceStage } from "../data/gameData";
 import { unwrittenProgress } from "./unwritten";
 import { journal } from "./bookJournal";
-import { clampStat } from "./engine";
 
 export const UNWRITTEN_NIGHT_TUNING = { affection: 4, trust: 3 };
 
@@ -41,7 +41,7 @@ export function spendUnwrittenNight(state: GameState, id: string, answer?: numbe
       ...state,
       companions: state.companions.map((c) => {
         if (c.id !== id) return c;
-        const next = { ...c, affection: clampStat(c.affection + UNWRITTEN_NIGHT_TUNING.affection), trust: clampStat(c.trust + UNWRITTEN_NIGHT_TUNING.trust) };
+        const next = withBond(c, { affection: UNWRITTEN_NIGHT_TUNING.affection, trust: UNWRITTEN_NIGHT_TUNING.trust });
         next.romanceStage = computeRomanceStage(next);
         return next;
       }),

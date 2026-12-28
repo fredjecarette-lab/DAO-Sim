@@ -1,3 +1,4 @@
+import { STONE_MINUTES, incomeStones } from "../../game/incomeStones";
 import React, { useEffect, useState } from "react";
 import type { GameState } from "../../types/game";
 import { courtProgress, getDomainCourt, petitionOptionVisible } from "../../data/domains";
@@ -181,7 +182,7 @@ export const CourtScene: React.FC<{
                 <Gain key={label as string} glyph={glyph as string} text={`${(n as number) > 0 ? "+" : ""}${n} ${label}`} bad={(n as number) < 0} />
               ) : null
             )}
-            {opt.stones ? <Gain glyph="◆" text={`${opt.stones > 0 ? "+" : ""}${formatNum(opt.stones)} Stones`} bad={opt.stones < 0} /> : null}
+            {opt.stones ? <Gain glyph="◆" text={`${opt.stones > 0 ? "+" : "−"}${formatNum(Math.abs(incomeStones(game, opt.stones, STONE_MINUTES.court)))} Stones`} bad={opt.stones < 0} /> : null}
             <Gain glyph="恩" text={`+${HALL_TUNING.petition} favour`} />
             {throne && <Gain glyph="治" text={`+${COURT_ORDER_GAIN} Order`} />}
           </ul>

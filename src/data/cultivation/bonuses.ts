@@ -72,6 +72,8 @@ export interface CultivationBonuses {
   /** Multipliers (1 = none) on idle and meditation Qi. */
   qiMult: number;
   tapMult: number;
+  /** What meridians and roots add to meditation alone (1 = nothing), for its floor in idle Qi (calculateEconomyRates). */
+  meditation: number;
   /** Multiplier on the realm's base power, and on total power. */
   layerPowerMult: number;
   powerMult: number;
@@ -153,6 +155,7 @@ export function collectCultivationBonuses(
     layer,
     qiMult,
     tapMult,
+    meditation: 1 + ch.tapQiMult + rb.tapQiMult,
     layerPowerMult: 1 + (layer - 1) * T.layerPowerPerLayer,
     powerMult: ch.powerMult + rb.powerMult + (c?.coreGrade ?? 0) * T.coreGradePower + tier.powerMult,
     flatPower: opened * T.acupointPower,

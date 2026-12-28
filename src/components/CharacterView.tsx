@@ -34,7 +34,7 @@ import { BagTab } from "./character/BagTab";
 import { PetsTab } from "./character/PetsTab";
 import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
-import { masteryTier, pathResonance } from "../data/cultivation/techniques";
+import { COURT_QI, masteryTier, pathResonance } from "../data/cultivation/techniques";
 import { elementOf, rootPower } from "../data/cultivation/roots";
 import { formatQi, formatRate } from "./cultivation/format";
 
@@ -202,6 +202,8 @@ const ActiveArtCard: React.FC<{
   // Major Mastery: the art counts as a Common root of its element (data/cultivation/bonuses.ts).
   const root = level >= 7 ? Math.max(16, rootRaw) : rootRaw;
   const path = Math.round(pathResonance(tech.path, align) * 100);
+  // What the court's Affection adds: for the Taiyi method the largest part by far, and shown nowhere until Dec 2026.
+  const court = Math.round(game.companions.reduce((n, c) => n + c.affection, 0) * (tech.courtQi ?? COURT_QI) * 100);
   const signed = (n: number) => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "—");
   return (
     <div className="mb-3 rounded-xl border border-[color:var(--hairline)] bg-paper-4/60 p-3">
@@ -216,8 +218,8 @@ const ActiveArtCard: React.FC<{
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2">
         <StatTile label="Qi/s" value={formatRate(rates.qiPerSec)} tone="jade" />
-        <StatTile label="Meditate" value={`+${formatQi(rates.tapQi)}`} />
         <StatTile label="Art" value={`×${Number(tech.qiPerSecMult.toFixed(2))}`} tone="gold" />
+        <StatTile label="Court" value={signed(court)} tone="jade" />
         <StatTile label="Mastery" value={signed(mastery)} />
         <StatTile label="Root" value={signed(root)} tone={root > 0 ? "jade" : undefined} />
         <StatTile label="Path" value={signed(path)} tone={path > 0 ? "jade" : path < 0 ? "vermilion" : undefined} />
@@ -274,7 +276,10 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
   const best = bestId && bestId !== game.activeTechniqueId && (gain[bestId] ?? 0) >= 0.03 ? TECHNIQUES.find((t) => t.id === bestId) ?? null : null;
   const pct = (g: number) => `${g >= 0 ? "+" : "−"}${Math.abs(Math.round(g * 100))}%`;
   // The art you cultivate now has its own card above the list.
-  const shownArts = arts.filter((a) => a.kind === artFilter && a.tech.id !== game.activeTechniqueId);
+  const shownArts = arts
+    .filter((a) => a.kind === artFilter && a.tech.id !== game.activeTechniqueId)
+    // Open arts strongest first; the others stay in the order they open.
+    .sort((a, b) => (artFilter === "open" ? (gain[b.tech.id] ?? 0) - (gain[a.tech.id] ?? 0) : 0));
   return (
     <div className="space-y-4">
       {/* The meridian chart lives in Cultivate › Meridians: here only what it gives, and the way there. */}

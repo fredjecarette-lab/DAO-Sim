@@ -9,6 +9,7 @@
 //   hand), and an offer left untouched for a day is replaced (audit, Dec 2026: a dewflower delivery sat for a week
 //   in front of a player with no seeds and Foraging 2).
 
+import { withBond } from "./bond";
 import type { GameState, GearInstance, GearRarity, IdleSkillId } from "../types/game";
 import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
 import { FORGE_RECIPES, GATHERING_NODES, RESOURCES } from "../data/craftingData";
@@ -256,7 +257,7 @@ export function claimBounty(state: GameState, index: number, now = Date.now()): 
     stones: next.stones + reward.stones,
     insightPoints: next.insightPoints + reward.insight,
     companions: reward.affection
-      ? next.companions.map((c) => (c.id === b.giver && c.recruited ? { ...c, affection: Math.min(100, c.affection + reward.affection) } : c))
+      ? next.companions.map((c) => (c.id === b.giver && c.recruited ? withBond(c, { affection: reward.affection }) : c))
       : next.companions,
     fame: { ...next.fame, renown: next.fame.renown + reward.renown },
     bounties: {

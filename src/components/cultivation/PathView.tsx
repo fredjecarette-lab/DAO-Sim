@@ -10,13 +10,14 @@ import { foundationGrade } from "../../data/cultivation/bonuses";
 import { layerProgress, layerLabel } from "../../data/cultivation/layers";
 import { ACUPOINT_COUNT, CHANNELS, acupointId } from "../../data/cultivation/meridians";
 import { ELEMENTS, PURITY_NAMES, purifyCost, describeRoots } from "../../data/cultivation/roots";
+import { LawsCard } from "./LawsCard";
 import { masteryTier } from "../../data/cultivation/techniques";
 import { hasHeartDemon, tribulationFor } from "../../data/cultivation/tribulations";
 import { MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
 import { spotDensity, spotLock } from "../../data/cultivation/spots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../../game/cultivationEngine";
-import { ArtSeal, Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
+import { ArtSeal, Button, FoldToggle, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
@@ -37,6 +38,8 @@ export interface PathViewProps {
   onOpenSeclusion: () => void;
   onOpenMeridians: () => void;
   onOpenArts: () => void;
+  /** Write a law of your own (data/cultivation/laws.ts). */
+  onWriteLaw: (realm: number, id: string) => void;
 }
 
 /** Cultivation overview: where you stand on the path and what comes next. */
@@ -51,6 +54,7 @@ export const PathView: React.FC<PathViewProps> = ({
   onOpenSeclusion,
   onOpenMeridians,
   onOpenArts,
+  onWriteLaw,
 }) => {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -115,6 +119,24 @@ export const PathView: React.FC<PathViewProps> = ({
 
   const sleek = useSleek();
   const [ascent, setAscent] = useState(false);
+  const dualList = (
+    <ul className="divide-y divide-[color:var(--hairline)]">
+      {duals.map((comp) => {
+        const cd = (c.dualCooldowns[comp.id] ?? 0) - now;
+        return (
+          <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
+            <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
+              {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage === "Corrupted Thrall" ? "Shadow-Sworn" : comp.romanceStage}</span>
+            </span>
+            <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
+              {cd > 0 ? formatDuration(cd) : "Cultivate"}
+            </Button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <div className="space-y-4">
       <Panel animate>
@@ -158,6 +180,8 @@ export const PathView: React.FC<PathViewProps> = ({
           })()}
         </div>
       </Panel>
+
+      <LawsCard game={game} onWrite={onWriteLaw} />
 
       {game.realmIndex >= 4 && game.realmIndex < 7 && (
         // A glimpse of the sealed Wheel before rebirth opens at Soul Transformation.
@@ -292,29 +316,26 @@ export const PathView: React.FC<PathViewProps> = ({
           <p className={cx("mb-1 text-[12px] leading-snug text-ink-3", sleek && "hidden")}>
             +{Math.round(T.dualQiMult * 100)}% idle Qi for {T.dualMinutes} min
           </p>
-          <ul className="divide-y divide-[color:var(--hairline)]">
-            {duals.map((comp) => {
-              const cd = (c.dualCooldowns[comp.id] ?? 0) - now;
-              return (
-                <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
-                  <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                    {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage === "Corrupted Thrall" ? "Shadow-Sworn" : comp.romanceStage}</span>
-                  </span>
-                  <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
-                    {cd > 0 ? formatDuration(cd) : "Cultivate"}
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
           {(() => {
             const ready = duals.filter((comp) => (c.dualCooldowns[comp.id] ?? 0) <= now).map((comp) => comp.id);
             return onDualCultivateAll && ready.length > 1 ? (
-              <Button variant="jade" size="sm" className="mt-3 w-full" disabled={secluded} onClick={() => onDualCultivateAll(ready)}>
+              <Button variant="jade" size="sm" className="mt-2 w-full" disabled={secluded} onClick={() => onDualCultivateAll(ready)}>
                 Cultivate with all {ready.length}
               </Button>
             ) : null;
           })()}
+          {/* Each gives the same, so past a few the one button does it and the names fold away. */}
+          {duals.length > 3 ? (
+            <details className="group mt-1">
+              <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[13px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1">One by one ({duals.length})</span>
+                <FoldToggle size="sm" />
+              </summary>
+              {dualList}
+            </details>
+          ) : (
+            dualList
+          )}
         </Panel>
       )}
 
@@ -336,14 +357,14 @@ export const PathView: React.FC<PathViewProps> = ({
   );
 };
 
-/** Mortal → Spirit → Saint → Immortal, with where you stand and the next realm. */
+/** Mortal → Spirit → Saint → Immortal → Beyond, with where you stand and the next realm. */
 const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean; onOpen: () => void }> = ({ realmIndex, sleek, onOpen }) => {
   const st = realmStage(realmIndex);
   const next = REALMS[realmIndex + 1];
   return (
     // The whole track opens the Ascent (every realm, stage and layer at a glance).
     <button type="button" onClick={onOpen} className="pressable mt-1.5 block w-full text-left" aria-label="The Ascent: every realm">
-      <ol className="flex items-center gap-1" aria-label="The four great stages">
+      <ol className="flex items-center gap-1" aria-label="The five great stages">
         {REALM_STAGES.map((s, i) => (
           <li key={s.name} className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
             <span

@@ -1,3 +1,4 @@
+import { scaleReward } from "../game/walkRewards";
 import { subTabOpen } from "../game/storyUnlocks";
 import { currentSeason } from "../game/seasons";
 import { artFor } from "../data/artRegistry";
@@ -78,6 +79,8 @@ interface CultivateViewProps {
   onBreakthrough: () => void;
   /** At the peak of the last realm: write a page of the Unwritten (the capstone). */
   onInscribe?: () => void;
+  /** Write a law of your own, past the Script (data/cultivation/laws.ts). */
+  onWriteLaw: (realm: number, id: string) => void;
   /** Phase 7: Meditation skill strip + running gathering action. */
   lifeStrip?: {
     meditationLevel: number;
@@ -186,6 +189,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onMeditate,
   onBreakthrough,
   onInscribe,
+  onWriteLaw,
   lifeStrip,
   cult,
   onSeekFate,
@@ -415,7 +419,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   choices={activeEvent.choices.map((c) => ({ label: c.tag, tone: c.type }))}
                   onChoose={(i) => {
                     const ch = activeEvent.choices[i];
-                    if (ch) setFateDone({ title: activeEvent.title, text: ch.msg, stones: ch.stones, qi: ch.qi });
+                    if (ch) {
+                      const paid = scaleReward(gameState, ch);
+                      setFateDone({ title: activeEvent.title, text: ch.msg, stones: paid.stones, qi: paid.qi });
+                    }
                     onResolveChoice(i);
                   }}
                 />
@@ -481,7 +488,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                 {/* Your Lotus Toad, if you have it, keeps the cave company */}
                 <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
-                <div className="absolute inset-x-3.5 bottom-3">
+                <div className="absolute bottom-3 left-3.5 right-[72px]">
                   <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
                     Method · {activeTech.name}
                   </p>
@@ -491,7 +498,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5">
+              <div className="p-3.5" data-abode-work="">
                 <div className="relative flex items-center gap-3">
                   <div className="relative">
                     <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
@@ -805,6 +812,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             onOpenSeclusion={() => (secluded ? setSubView("abode") : setSeclusionOpen(true))}
             onOpenMeridians={() => setSubView("meridians")}
             onOpenArts={cult.onOpenArts}
+            onWriteLaw={onWriteLaw}
           />
         )}
 

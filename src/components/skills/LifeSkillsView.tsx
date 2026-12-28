@@ -493,7 +493,7 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
     <Panel>
       <ScrollHeader title="Spirit crops" meta={`Lv.${lvl}`} />
       <p className="text-[12.5px] leading-relaxed text-ink-2">
-        Herb Terraces (Sect › Garden) · tended crops teach more, the Garden Keeper’s count half · crops grow {bonus}% faster
+        Sect › Herb Terrace · tended crops teach more, the Garden Keeper’s count half · crops grow {bonus}% faster
       </p>
       <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
         {CROP_ORDER.map((k) => {

@@ -225,7 +225,9 @@ and quietly write yourself as the hero of every story.
 
 Realms: Mortal Body, Qi Condensation I–III, Foundation Establishment, Golden Core,
 Nascent Soul, Soul Transformation, Void Tribulation, Dao Sovereign, Mahayana Ascension,
-Half-Step Immortal, True Immortal, Eternal Dao Monarch. Each realm has 9 layers.
+Half-Step Immortal, True Immortal, Eternal Dao Monarch. Each realm has 9 layers. After the ending, past the
+Script (the Beyond stage): Unbound Heaven, World Bearer, Primordial Origin, Nameless Dao; no Script tempts him
+there, only himself, and he writes one law of his own in each.
 
 Domains (campaign targets): Azure Mist Spirit Valley, Crimson Lotus Gorge, Jade Merchant
 Metropolis, Emerald Bamboo Sanctuary, Frostveil Shattered Star Domain, Ashen Blade Wastes,

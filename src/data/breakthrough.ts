@@ -59,7 +59,14 @@ const LATE_OFFERING: Record<number, BreakthroughRequirement> = {
   11: { kind: "herb", key: "flameberry", need: 3 },
   12: { kind: "herb", key: "goldmillet", need: 2 },
   13: { kind: "herb", key: "goldmillet", need: 3 },
+  14: { kind: "herb", key: "nightlotus", need: 3 },
+  15: { kind: "herb", key: "thundershoot", need: 3 },
+  16: { kind: "herb", key: "cloudrice", need: 3 },
+  17: { kind: "herb", key: "chrysanthemum", need: 3 },
 };
+
+/** The Beyond stage asks more: two of each pill and ward, and an artifact of the late grounds. */
+const BEYOND_GEAR: Record<number, number> = { 14: 8, 15: 9, 16: 10, 17: 12 };
 
 export function getBreakthroughRequirements(targetRealmIndex: number): BreakthroughRequirement[] {
   const t = targetRealmIndex;
@@ -86,15 +93,16 @@ export function getBreakthroughRequirements(targetRealmIndex: number): Breakthro
       { kind: "gear", key: "gear", need: 2 },
     ];
   // Realm 7+: tribulation pills, a ward, rare herbs and ever stronger artifacts.
+  const each = BEYOND_GEAR[t] ? 2 : 1;
   return [
-    { kind: "pill", key: "breakPill", need: 1 },
-    { kind: "pill", key: "tribulationPill", need: 1 },
-    { kind: "scroll", key: "breakTalisman", need: 1 },
+    { kind: "pill", key: "breakPill", need: each },
+    { kind: "pill", key: "tribulationPill", need: each },
+    { kind: "scroll", key: "breakTalisman", need: each },
     // A different garden offering for each late realm (they were the same starter herbs every time), from
     // crops a gardener reaches without a high Farming level, so no realm waits on a far-off skill.
     LATE_OFFERING[t] ?? { kind: "herb", key: "orchid", need: 2 },
     // Artifact tier rises every two realms: T2 at 7-8, T3 at 9-10, T4 at 11-12, T5 at 13.
-    { kind: "gear", key: "gear", need: Math.min(5, 2 + Math.floor((t - 7) / 2)) },
+    { kind: "gear", key: "gear", need: BEYOND_GEAR[t] ?? Math.min(5, 2 + Math.floor((t - 7) / 2)) },
   ];
 }
 

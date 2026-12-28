@@ -87,6 +87,10 @@ export function normalizeCultivation(raw: Partial<CultivationState> | undefined)
         : null,
     lastSeclusion: raw.lastSeclusion && typeof raw.lastSeclusion === "object" ? raw.lastSeclusion : null,
     inscriptions: Math.max(0, Math.round(num(raw.inscriptions, 0))),
+    laws:
+      raw.laws && typeof raw.laws === "object" && !Array.isArray(raw.laws)
+        ? Object.fromEntries(Object.entries(raw.laws).filter((e): e is [string, string] => typeof e[1] === "string"))
+        : undefined,
     recentSeclusions: Array.isArray(raw.recentSeclusions)
       ? raw.recentSeclusions.filter((r) => r && typeof r.at === "number" && typeof r.hours === "number").slice(-6)
       : undefined,

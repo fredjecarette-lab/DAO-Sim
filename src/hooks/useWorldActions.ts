@@ -1,5 +1,8 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { formatNum } from "../utils/formatNum";
+import { patrolStones, withPatrol } from "../game/patrols";
+import { withBond } from "../game/bond";
 import { withInvaderTaunt } from "../game/invaderVoice";
 import { duelSpeedPref, setDuelSpeedPref } from "../utils/duelPrefs";
 import { rollGroveSpoils } from "../game/groveSpoils";
@@ -19,7 +22,7 @@ import { sound } from "../utils/sound";
 import { canPay, payCost } from "../data/sectBuildings";
 import type { GameState } from "../types/game";
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
+import { appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
 import { applyTribute, combineTributes, readyTributes, tributeFor, type DomainTribute } from "../game/domainTribute";
 import { inSeclusion } from "../game/cultivationEngine";
@@ -375,7 +378,7 @@ export function useWorldActions(
         afterGuardian = {
           ...afterGuardian,
           companions: mark.companionId
-            ? afterGuardian.companions.map((c) => (c.id === mark.companionId ? { ...c, affection: clampStat(c.affection + mark.mark.bond) } : c))
+            ? afterGuardian.companions.map((c) => (c.id === mark.companionId ? withBond(c, { affection: mark.mark.bond }) : c))
             : afterGuardian.companions,
         };
         gainedNotes.push(`Guardian's Mark ${mark.mark.roman}`);
@@ -487,7 +490,7 @@ export function useWorldActions(
       if (!def) return prev;
 
       const rates = calculateEconomyRates(prev);
-      const stonesEarned = Math.round(def.rewardStones * rates.skillBonuses.missionLootMult);
+      const stonesEarned = patrolStones(prev, def);
       const grassEarned = Math.round(def.rewardGrass * rates.skillBonuses.missionLootMult);
       const fameEarned = Math.round(def.rewardFame * rates.skillBonuses.fameMult);
 
@@ -512,9 +515,7 @@ export function useWorldActions(
         companions: prev.companions.map((c) => {
           if (!mission.companionIds.includes(c.id)) return c;
           const next = {
-            ...c,
-            level: c.level + 1,
-            trust: clampStat(c.trust + 4),
+            ...withBond(withPatrol(c, def), { trust: 4 }),
           };
           next.romanceStage = computeRomanceStage(next);
           return next;
@@ -523,7 +524,7 @@ export function useWorldActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Expedition returned from ${def.name} (+${stonesEarned} Stones, +${grassEarned} Herbs).`
+          `Expedition returned from ${def.name} (+${formatNum(stonesEarned)} Stones, +${grassEarned} Herbs).`
         ),
       };
     });

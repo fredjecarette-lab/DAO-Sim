@@ -303,7 +303,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span><b>{projectedMarks} Dao Marks</b> and <b>{startingInsight} Insight</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Heirloom: <b>{selectedHeirloom ? selectedHeirloom.name : "none"}</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Life skill levels ({skillLevels.count} trained, {skillLevels.total} in all)</span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}), wardrobe looks and tamed pets</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}), wardrobe looks, tamed pets, guardian cubs and builder crews</span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Spirit roots, Comprehension, half your Dao Heart and attuned spots</span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>This life’s memory: its ending and who stood by you echo on</span></li>
         </ul>

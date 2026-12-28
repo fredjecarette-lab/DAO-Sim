@@ -1,6 +1,7 @@
 // Gatherer's notes and gathering moments (data/gatheringLore.ts): which notes a region has opened, and
 // whether a region's moment happens during a stretch of gathering.
 
+import { withBond } from "./bond";
 import { markCasketShown } from "./trails";
 import { HALL_STAGE_GIFT, type HallStage, hallMomentFor } from "./hallStages";
 import { resolveWorkScene } from "./workTogether";
@@ -79,7 +80,7 @@ export function resolveMoment(state: GameState, now = Date.now()): GameState {
     ...cleared,
     gatherMomentsSeen: [...(state.gatherMomentsSeen ?? []), p.region],
     resources: key ? { ...state.resources, [key]: (state.resources[key] ?? 0) + 5 } : state.resources,
-    companions: comp ? state.companions.map((c) => (c.id === comp.id ? { ...c, affection: Math.min(100, c.affection + 3) } : c)) : state.companions,
+    companions: comp ? state.companions.map((c) => (c.id === comp.id ? withBond(c, { affection: 3 }) : c)) : state.companions,
     lifeSkills: {
       ...state.lifeSkills,
       buffs: [

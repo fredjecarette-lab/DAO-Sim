@@ -4,6 +4,7 @@
 // each at least `restHours` of real time after the last. When the fifth is done the dream comes true: a celebration
 // scene with its own painting and a lasting gift to the sect. Everyday beats and messages unlock as it grows.
 
+import { withBond } from "./bond";
 import type { Companion, GameState, ResourceKey } from "../types/game";
 import type { CompanionMoment } from "../types/companionStory";
 import type { Dream, DreamNeed } from "../data/dreams/types";
@@ -38,9 +39,10 @@ export const DREAM_TUNING = {
   buildingBase: 3,
   buildingPerStep: 2,
   buildingCap: 10,
+  /** A dream never asks for a realm past the story's last. */
   lastRealm: 13,
   /** The lasting gifts of a dream come true. */
-  boon: { qi: 0.04, power: 40, gather: 0.04 },
+  boon: { qi: 0.04, power: 0.03, gather: 0.04 },
   /** Affection and trust when a chapter is done. */
   stepAffection: 2,
   stepTrust: 2,
@@ -177,7 +179,7 @@ export function advanceDream(state: GameState, id: string, now = Date.now()): Ga
     dreams: { ...(state.dreams ?? {}), [id]: { ...p, step, at: now, realmAt: state.realmIndex, ...(step === 5 ? { done: now } : {}) } },
     storyFlags: addFlags(state.storyFlags, [dreamFlag(id, step), ...(step === 5 ? [`dream_${id}_done`] : [])]),
     companions: state.companions.map((c) =>
-      c.id === id ? { ...c, affection: Math.min(100, c.affection + T.stepAffection), trust: Math.min(100, c.trust + T.stepTrust) } : c,
+      c.id === id ? withBond(c, { affection: T.stepAffection, trust: T.stepTrust }) : c,
     ),
   };
 }
@@ -194,13 +196,13 @@ export function dreamBonuses(state: Pick<GameState, "dreams">) {
     else if (d.celebration.boon === "power") power += DREAM_TUNING.boon.power;
     else gather += DREAM_TUNING.boon.gather;
   }
-  return { qiMult: 1 + qi, power, gather };
+  return { qiMult: 1 + qi, powerMult: 1 + power, gather };
 }
 
 /** The boon in a few words, e.g. “+4% Qi”. */
 export function boonText(d: Dream) {
   const b = DREAM_TUNING.boon;
-  return d.celebration.boon === "qi" ? `+${Math.round(b.qi * 100)}% Qi` : d.celebration.boon === "power" ? `+${b.power} Power` : `+${Math.round(b.gather * 100)}% gathering`;
+  return d.celebration.boon === "qi" ? `+${Math.round(b.qi * 100)}% Qi` : d.celebration.boon === "power" ? `+${Math.round(b.power * 100)}% Power` : `+${Math.round(b.gather * 100)}% gathering`;
 }
 
 export const dreamBeatId = (id: string, i: number) => `${id}_dream_b${i}`;

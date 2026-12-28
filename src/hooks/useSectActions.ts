@@ -1,5 +1,7 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
+import { withBond } from "../game/bond";
 import { canWear } from "../game/martialEngine";
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
 import { BREAKTHROUGH_TUNING } from "../data/breakthrough";
@@ -293,9 +295,7 @@ export function useSectActions(
       const nextCompanions = prev.companions.map((c) => {
         if (c.id === companionId) {
           const next = {
-            ...c,
-            affection: clampStat(c.affection + affGain),
-            trust: clampStat(c.trust + 2),
+            ...withBond(c, { affection: affGain, trust: 2 }),
           };
           next.romanceStage = computeRomanceStage(next);
           return next;
@@ -506,7 +506,7 @@ export function useSectActions(
           favoredMsg = ` (${comp.name} delights in this favored gear: +2 Affection!)`;
           nextCompanions = prev.companions.map((c) => {
             if (c.id !== companionId) return c;
-            const updated = { ...c, affection: clampStat(c.affection + 2) };
+            const updated = withBond(c, { affection: 2 });
             updated.romanceStage = computeRomanceStage(updated);
             return updated;
           });
@@ -698,9 +698,7 @@ export function useSectActions(
                 corruption: clampStat(c.corruption + 4),
               }
             : {
-                ...c,
-                affection: clampStat(c.affection + 5),
-                trust: clampStat(c.trust + 5),
+                ...withBond(c, { affection: 5, trust: 5 }),
               };
         updated.romanceStage = computeRomanceStage(updated);
         return updated;
@@ -760,7 +758,8 @@ export function useSectActions(
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const qiBonus = qiFromPct(prev, pet.rewardQiPct / 100);
       sound.harvest();
-      queueRewardBurst("stones", pet.rewardStones, 0);
+      const paid = incomeStones(prev, pet.rewardStones, STONE_MINUTES.hall);
+      queueRewardBurst("stones", paid, 0);
       queueRewardBurst("qi", qiBonus, 110);
 
       const nextMasters = { ...(prev.buildingMasters ?? {}) };
@@ -784,9 +783,7 @@ export function useSectActions(
                 corruption: clampStat(c.corruption + 5),
               }
             : {
-                ...c,
-                affection: clampStat(c.affection + pet.affBonus + 4),
-                trust: clampStat(c.trust + 6),
+                ...withBond(c, { affection: pet.affBonus + 4, trust: 6 }),
               };
         updated.romanceStage = computeRomanceStage(updated);
         return updated;
@@ -794,7 +791,7 @@ export function useSectActions(
 
       return {
         ...prev,
-        stones: prev.stones + pet.rewardStones,
+        stones: prev.stones + paid,
         ...qiGainFields(prev, qiBonus),
         righteous: prev.righteous + (mode === "asked" ? 4 : 0),
         demon: prev.demon + (mode === "ordered" ? 5 : 0),
@@ -808,7 +805,7 @@ export function useSectActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Granted ${comp.name}'s petition to oversee ${def.name} (+${pet.rewardStones} Stones, +${qiBonus} Qi).`
+          `Granted ${comp.name}'s petition to oversee ${def.name} (+${formatNum(paid)} Stones, +${formatNum(qiBonus)} Qi).`
         ),
       };
     });

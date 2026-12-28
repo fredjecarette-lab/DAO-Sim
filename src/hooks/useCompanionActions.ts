@@ -1,5 +1,9 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { bondLine, bondOverflowXp, withBond } from "../game/bond";
+import { emitStatBurst } from "../components/RewardFlyOverlay";
+import { formatNum } from "../utils/formatNum";
+import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
 import { laterText } from "../data/storyQuests";
 import { rememberGift } from "../game/giftKnowledge";
 import { SOCIAL_PACING, canObserve, countSocial, dateKey } from "../game/socialClock";
@@ -36,6 +40,11 @@ export interface UseCompanionActionsOptions {
   }) => void;
 }
 
+/** A full heart's gift rises as battle experience (async: called inside a state updater). */
+function showOverflow(xp: number): void {
+  if (xp > 0) window.setTimeout(() => emitStatBurst([{ key: "level", amount: xp, label: `+${formatNum(xp)} battle XP` }]), 0);
+}
+
 export function useCompanionActions(
   game: GameState,
   setGame: Dispatch<SetStateAction<GameState>>,
@@ -55,14 +64,14 @@ export function useCompanionActions(
       if (!target) return prev;
       sound.message();
       const affGain = 4;
+      showOverflow(bondOverflowXp(target, { affection: affGain, trust: 2 }));
 
       const nextCompanions = prev.companions.map((c) => {
         if (c.id !== companionId) return c;
         const next = {
-          ...c,
-          affection: clampStat(c.affection + affGain),
-          trust: clampStat(c.trust + 2),
-          corruption: clampStat(c.corruption + 5, -100, 100),
+          ...withBond(c, { affection: affGain, trust: 2 }),
+          // Sweet smoke leans a resting heart to Shadow; one you guide keeps to its path (game/heartPath.ts).
+          corruption: prev.heartPath?.[companionId] ? c.corruption : clampStat(c.corruption + 5, -100, 100),
         };
         next.romanceStage = computeRomanceStage(next);
         return next;
@@ -74,7 +83,7 @@ export function useCompanionActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Lit Velvet Lotus Incense with ${target.name} (+${affGain} Affection, +2 Trust).`
+          `Lit Velvet Lotus Incense with ${target.name} (${bondLine(target, { affection: affGain, trust: 2 })}).`
         ),
       };
     });
@@ -131,7 +140,7 @@ export function useCompanionActions(
 
       const resolved: GameState = {
         ...prev,
-        stones: prev.stones + (choice.stones ?? 0),
+        stones: prev.stones + incomeStones(prev, choice.stones ?? 0, STONE_MINUTES.court),
         righteous: prev.righteous + (choice.righteous ?? 0),
         demon: prev.demon + (choice.demon ?? 0),
         companions: prev.companions.map((c) => {
@@ -149,16 +158,11 @@ export function useCompanionActions(
             };
           }
           const next = {
-            ...c,
-            affection: clampStat(
-              c.affection + (isActor ? choice.actorAff ?? 0 : choice.targetAff ?? 0)
-            ),
-            trust: clampStat(
-              c.trust + (isActor ? choice.actorTrust ?? 0 : choice.targetTrust ?? 0)
-            ),
-            awe: clampStat(
-              c.awe + (isActor ? choice.actorAwe ?? 0 : choice.targetAwe ?? 0)
-            ),
+            ...withBond(c, {
+              affection: (isActor ? choice.actorAff : choice.targetAff) ?? 0,
+              trust: (isActor ? choice.actorTrust : choice.targetTrust) ?? 0,
+              awe: (isActor ? choice.actorAwe : choice.targetAwe) ?? 0,
+            }),
             jealousy: clampStat(
               c.jealousy + (isActor ? choice.actorJeal ?? 0 : choice.targetJeal ?? 0)
             ),
@@ -266,9 +270,7 @@ export function useCompanionActions(
           if (c.id !== a.id && c.id !== b.id) return c;
           const isA = c.id === a.id;
           const next = {
-            ...c,
-            affection: clampStat(c.affection + ((isA ? ch.aAff : ch.bAff) ?? 0)),
-            trust: clampStat(c.trust + ((isA ? ch.aTrust : ch.bTrust) ?? 0)),
+            ...withBond(c, { affection: (isA ? ch.aAff : ch.bAff) ?? 0, trust: (isA ? ch.aTrust : ch.bTrust) ?? 0 }),
             interRomance: c.gender === "female" ? (isA ? nextA : nextB) : c.interRomance,
           };
           next.romanceStage = computeRomanceStage(next);
@@ -302,9 +304,7 @@ export function useCompanionActions(
         companions: prev.companions.map((c) => {
           if (c.id === companionId && !isRemoving) {
             const next = {
-              ...c,
-              affection: clampStat(c.affection + 6),
-              trust: clampStat(c.trust + 4),
+              ...withBond(c, { affection: 6, trust: 4 }),
               jealousy: clampStat(c.jealousy - 10),
             };
             next.romanceStage = computeRomanceStage(next);
@@ -357,7 +357,9 @@ export function useCompanionActions(
       const result = evaluateTailoredGift(target, giftKey, prev);
       // The Inner Pavilion's gift bond: given within its walls, a gift means a little more.
       const affGain = result.affGain + pavilionGiftBonus(prev);
-      const affLabel = target.gender === "male" ? "Brotherhood" : "Affection";
+      const given = { affection: affGain, trust: result.trustGain, awe: result.aweGain };
+      const gained = bondLine(target, given);
+      showOverflow(bondOverflowXp(target, given));
 
       const now = Date.now();
       const userMsg: ChatMessage = {
@@ -373,7 +375,7 @@ export function useCompanionActions(
         text: result.replyText,
         innerThought: result.innerThought,
         timestamp: now + 1,
-        statSummary: `${result.tasteLabel} · +${affGain} ${affLabel} · +${result.trustGain} Trust${result.aweGain ? ` · +${result.aweGain} Awe` : ""}`,
+        statSummary: [result.tasteLabel, gained].filter(Boolean).join(" · "),
       };
 
       const nextPills = { ...prev.pills };
@@ -399,10 +401,7 @@ export function useCompanionActions(
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {
-            ...c,
-            affection: clampStat(c.affection + affGain),
-            trust: clampStat(c.trust + result.trustGain),
-            awe: clampStat(c.awe + result.aweGain),
+            ...withBond(c, { affection: affGain, trust: result.trustGain, awe: result.aweGain }),
             jealousy: clampStat(c.jealousy + result.jealousyDelta),
             lastThought: result.innerThought,
           };
@@ -421,7 +420,7 @@ export function useCompanionActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: +${affGain} ${affLabel}, +${result.trustGain} Trust · ${usedToday + 1}/${DAILY_GIFT_LIMIT} gifts today).`
+          `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: ${gained} · ${usedToday + 1}/${DAILY_GIFT_LIMIT} gifts today).`
         ),
       };
       // A strained bond: gifts help win her back (one she loves counts more).

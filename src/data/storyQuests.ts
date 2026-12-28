@@ -2385,7 +2385,27 @@ export const REALM_UNLOCK_ROADMAP: {
   {
     realmIndex: 13,
     title: "Eternal Dao Monarch",
-    unlocks: "The final Heart Demon · Choose your ending · The final realm: its 9 layers are the endgame",
+    unlocks: "The final Heart Demon · Choose your ending · The last realm of the tale: its ending opens the way beyond",
+  },
+  {
+    realmIndex: 14,
+    title: "Unbound Heaven",
+    unlocks: "The Beyond stage · A law of your own: of the world · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 15,
+    title: "World Bearer",
+    unlocks: "Second law: of the self · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 16,
+    title: "Primordial Origin",
+    unlocks: "Third law: of the first word · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 17,
+    title: "Nameless Dao",
+    unlocks: "Last law: of what you leave · Pages of the Unwritten at its peak · A Heart Demon guards the breakthrough",
   },
 ];
 
@@ -2505,7 +2525,12 @@ export interface StoryConditionStatus {
   met: boolean;
   /** The target was raised past the authored one (its words are then written from the numbers). */
   raised: boolean;
+  /** Where a raised goal's count stood as the scene began: shown from there (“0/3”, not “2,689/2,692”). */
+  from?: number;
 }
+
+/** Deeds counted for life: a raised goal of these is told as so many more, from where the scene began. */
+const COUNTED_DEEDS = new Set<StoryCondition["objectiveType"]>(["brewed", "forged", "harvested", "meditates", "groves", "chats"]);
 
 /** Each condition of a scene with its progress and the target in force now. */
 export function storyConditionStatus(beat: MainStoryBeatDef, state: GameState, playerPower: number): StoryConditionStatus[] {
@@ -2515,12 +2540,13 @@ export function storyConditionStatus(beat: MainStoryBeatDef, state: GameState, p
     // "Resolve 2 domains (Crimson Lotus Gorge)": with a targetId, that realm must be among them (Session 6).
     if (c.objectiveType === "conquered" && c.targetId && !state.realmStatus?.[c.targetId]) current = Math.min(current, c.target - 1);
     let target = c.target;
+    let from = 0;
     if (c.more) {
       // Until the scene's baseline is written (syncStoryBase, on the scene's first render), it is where you stand now.
-      const from = base?.[condKey(c)] ?? current;
+      from = base?.[condKey(c)] ?? current;
       target = Math.max(c.target, Math.min(from + c.more, moreCap(c, state)));
     }
-    return { objectiveType: c.objectiveType, targetId: c.targetId, current: Math.min(current, target), target, met: current >= target, raised: target > c.target };
+    return { objectiveType: c.objectiveType, targetId: c.targetId, current: Math.min(current, target), target, met: current >= target, raised: target > c.target, ...(target > c.target && COUNTED_DEEDS.has(c.objectiveType) ? { from: Math.min(from, target) } : {}) };
   });
 }
 

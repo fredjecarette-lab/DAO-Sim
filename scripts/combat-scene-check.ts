@@ -66,7 +66,8 @@ async function look(page: Page): Promise<Seen> {
 
 async function runScenario(page: Page, sc: Scenario): Promise<string[]> {
   const problems: string[] = [];
-  await page.goto(URL);
+  // The dev server is slow to serve the page while other checks load it.
+  await page.goto(URL, { timeout: 120_000 });
   await page.waitForFunction(() => Boolean(window.__cc), undefined, { timeout: 120_000 });
   const ok = await page.evaluate(([c, l, w]: [string, "strong" | "mid" | "godly", number]) => window.__cc.start(c, l, w), [sc.caseId, sc.level, sc.warmMs ?? 0]);
   if (!ok) return [`${sc.name}: the hunt did not start`];

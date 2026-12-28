@@ -91,7 +91,8 @@ export function addDiscoveries(prevIds: string[], keys: string[]): string[] {
 export function stepGatheringAndStewards(
   prev: GameState,
   elapsedMs: number,
-  runStewardPulse: boolean
+  runStewardPulse: boolean,
+  now = Date.now()
 ): GameState {
   const rates = calculateEconomyRates(prev);
   let nextResources = prev.resources;
@@ -114,7 +115,6 @@ export function stepGatheringAndStewards(
   const garden = gardenPlan(prev);
   const gardenTended = garden.tends && (runStewardPulse || elapsedMs > 10_000);
   if (gardenTended) {
-    const now = Date.now();
     const terrace = prev.buildings.herb_terrace ?? 0;
     const doubleChance = Math.min(0.95, 0.25 + terrace * 0.12 + rates.skillBonuses.doubleHarvestBonus);
     const r = tendGardenMandate(prev, now, now - elapsedMs, rates.growTimeMult, doubleChance);
@@ -134,7 +134,6 @@ export function stepGatheringAndStewards(
     }
   }
   if (runStewardPulse) {
-    const now = Date.now();
     const stewardBonus = rates.skillBonuses.stewardBonusRank ?? 0;
 
     // The Garden Keeper's small stipend from the Dao Tree (the garden round itself is above).
@@ -219,7 +218,7 @@ export function stepGatheringAndStewards(
   };
   // Phase 7: your gathering action, overseers, meditation, blessings and buffs.
   // Gear that fills a Collection Log slot counts as soon as it is in the bag (game/collectionLog.ts).
-  return syncCollection(stepLifeSkills(gainFarmingHarvest(merged, stewardHarvests, true), elapsedMs));
+  return syncCollection(stepLifeSkills(gainFarmingHarvest(merged, stewardHarvests, true), elapsedMs, now));
 }
 
 /** Visitors trickle in to the Mountain Gate one at a time (see GATE_TUNING). */
@@ -403,6 +402,31 @@ export function setCraftLootListener(fn: CraftLootListener | null): void {
 const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
 
 const CRAFT_SKILL: Partial<Record<string, import("../types/game").IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
+
+/** How finely time away is walked when something waits for materials that the same time brings in. */
+const AWAY_PIECE_MS = 30 * 60_000;
+
+/** Gathering and jobs over the `ms` up to `now`. With a standing order set or a hall in the builders' queue they are
+ *  walked half an hour at a time, so work that was short of materials starts when they come in (all twelve hours were
+ *  gathered first and the jobs looked at once, at the end: a kitchen short of fish made nothing all night beside the
+ *  55,000 its angler brought home). */
+export function stepAwayWork(state: GameState, ms: number, now: number): GameState {
+  const waits = Boolean(state.buildQueue?.length) || Object.values(state.standingCraft ?? {}).some(Boolean);
+  if (!waits) return stepGatheringAndStewards(state, ms, false, now);
+  const listener = craftLootListener;
+  craftLootListener = null;
+  try {
+    for (let t = now - ms; t < now; ) {
+      const step = Math.min(AWAY_PIECE_MS, now - t);
+      t += step;
+      state = stepGatheringAndStewards(state, step, false, t);
+      if (t < now) state = completeFinishedJobs(state, t);
+    }
+  } finally {
+    craftLootListener = listener;
+  }
+  return state;
+}
 
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
   // The builders are free and a hall waits its turn (its materials were short when the last work ended).

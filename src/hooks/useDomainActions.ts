@@ -1,6 +1,8 @@
 // Domain court actions: hold court (tribute + news + a petition), judge petitions,
 // swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
 
+import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
+import { withBond } from "../game/bond";
 import { shareUnwritten } from "../game/unwritten";
 import { courtReq } from "../game/realmOath";
 import { laterText } from "../data/storyQuests";
@@ -85,19 +87,17 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const opt = pet.options[optionIndex];
       if (!opt || !petitionOptionVisible(opt, her, prev)) return prev;
       sound.breakthrough();
-      if (opt.stones && opt.stones > 0) queueRewardBurst("stones", opt.stones, 0);
+      const stones = incomeStones(prev, opt.stones ?? 0, STONE_MINUTES.court);
+      if (stones > 0) queueRewardBurst("stones", stones, 0);
       // Her realm's region steadies at the Throne too (game/realmCourts.ts).
       return withCourtOrder({
         ...prev,
-        stones: Math.max(0, prev.stones + (opt.stones ?? 0)),
+        stones: Math.max(0, prev.stones + stones),
         righteous: prev.righteous + (opt.righteous ?? 0),
         demon: prev.demon + (opt.demon ?? 0),
         storyFlags: addFlag(addFlag(prev.storyFlags, opt.setFlag), `petition_${pet.id}`),
         companions: updateCompanion(prev.companions, court.companionId, (c) => ({
-          ...c,
-          affection: clampStat(c.affection + (opt.affection ?? 0)),
-          trust: clampStat(c.trust + (opt.trust ?? 0)),
-          awe: clampStat(c.awe + (opt.awe ?? 0)),
+          ...withBond(c, { affection: opt.affection ?? 0, trust: opt.trust ?? 0, awe: opt.awe ?? 0 }),
           corruption: clampStat(c.corruption + (opt.corruption ?? 0), -100, 100),
         })),
         domainCourts: patchCourt(prev, realmId, {
@@ -132,9 +132,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
         insightPoints: prev.insightPoints + 2,
         storyFlags: addFlag(prev.storyFlags, `pact_${court.companionId}`),
         companions: updateCompanion(prev.companions, court.companionId, (c) => ({
-          ...c,
-          affection: clampStat(c.affection + 6),
-          trust: clampStat(c.trust + 8),
+          ...withBond(c, { affection: 6, trust: 8 }),
         })),
         domainCourts: patchCourt(prev, realmId, {
           pact: true,
@@ -174,9 +172,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
         insightPoints: prev.insightPoints + 5,
         storyFlags: addFlag(addFlag(prev.storyFlags, `wed_${court.companionId}`), "wed_any_domain"),
         companions: updateCompanion(prev.companions, court.companionId, (c) => ({
-          ...c,
-          affection: clampStat(c.affection + 10),
-          trust: clampStat(c.trust + 10),
+          ...withBond(c, { affection: 10, trust: 10 }),
           recruited: true,
           staysInDomain: residence === "domain",
         })),

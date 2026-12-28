@@ -9,6 +9,7 @@
 // decide, and once a chapter she may stay a grave ruling she disagrees with.
 // The court is built around its women: most best fits are women (src/data/throne/offices.ts), and the realm maidens
 // who keep their own domains sit at court on audience days once their realm is won (throneBonus.ts maidenAtCourt).
+import { STONE_MINUTES, incomeStones } from "./incomeStones";
 import type { Companion, GameState } from "../types/game";
 import type { AudiencePetition, AudienceRuling, ClimaxScene, CourtVoice, OfficeDef, OfficeId, ThroneState } from "../types/throne";
 import type { CompanionNature } from "../types/companionStory";
@@ -281,8 +282,11 @@ export function rulingsShown(state: GameState, p: AudiencePetition): { r: Audien
   return p.rulings.map((r, i) => ({ r, i })).filter(({ r }) => !r.req?.office || Boolean(holderOf(state, r.req.office)));
 }
 
+/** What a ruling costs or pays, grown to your income (game/incomeStones.ts). */
+export const rulingStones = (state: GameState, r: AudienceRuling): number => incomeStones(state, r.stones ?? 0, STONE_MINUTES.ruling);
+
 /** A ruling that costs stones can be given only when they are in the treasury. */
-export const rulingAffordable = (state: GameState, r: AudienceRuling) => state.stones + (r.stones ?? 0) >= 0;
+export const rulingAffordable = (state: GameState, r: AudienceRuling) => state.stones + rulingStones(state, r) >= 0;
 
 export interface RulingResult {
   renown: number;
@@ -326,7 +330,7 @@ export function rulingResult(state: GameState, p: AudiencePetition, i: number): 
     renown: Math.round(renown > 0 ? renown * (1 + throneValue(state, "renownMult")) : renown),
     dread: Math.round(dread > 0 ? dread * (1 + throneValue(state, "dreadMult")) : dread),
     influence: r.influence ?? 0,
-    stones: r.stones ?? 0,
+    stones: rulingStones(state, r),
     order: Math.round(order < 0 ? order * (1 - throneValue(state, "orderGuard")) : order),
     trust,
     flags: [`aud_${p.id}_${i}`, ...(r.setFlag ? [r.setFlag] : [])],

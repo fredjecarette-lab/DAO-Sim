@@ -20,7 +20,7 @@ export interface ReignAnnals {
    * the shared lines (1-2 sentences with {who}) are the fallback.
    */
   wedding: { principal: string[]; consort: string[]; byCompanion?: Record<string, { principal: string; consort: string }> };
-  /** A breakthrough into a cultivation realm, by realm index (1-13, REALM_NAMES_SHORT): 1-2 sentences. */
+  /** A breakthrough into a cultivation realm, by realm index (1-17, REALM_NAMES_SHORT): 1-2 sentences. */
   realm: Record<string, string>;
   /** A companion's fate thread turned violet (game/unwritten.ts): variants, 1-2 sentences with {who} (the fallback). */
   unwritten?: string[];

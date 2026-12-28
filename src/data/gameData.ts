@@ -47,7 +47,7 @@ import {
 } from "./companionsRoster";
 import { computeSkillBonuses } from "./skillsAndQuests";
 import { CULTIVATION_TUNING } from "./cultivation/tuning";
-import { PHASE8_TECHNIQUES } from "./cultivation/techniques";
+import { COURT_QI, PHASE8_TECHNIQUES } from "./cultivation/techniques";
 import { defaultCultivation, migrateToCultivation, normalizeCultivation } from "./cultivation/state";
 import { layerOf as layerOfQi } from "./cultivation/layers";
 import { collectCultivationBonuses } from "./cultivation/bonuses";
@@ -403,6 +403,11 @@ export const REALMS: Realm[] = [
   { name: "Half-Step Immortal", maxQi: CULTIVATION_TUNING.realmQi[11], baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
   { name: "True Immortal", maxQi: CULTIVATION_TUNING.realmQi[12], baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
   { name: "Eternal Dao Monarch", maxQi: CULTIVATION_TUNING.realmQi[13], baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
+  // The Beyond stage: past the Script, opened by the story's ending (game/breakthroughHold.ts).
+  { name: "Unbound Heaven", maxQi: CULTIVATION_TUNING.realmQi[14], baseGain: 19000, passiveQi: 5400, basePower: 38000, titlePrefix: "Heaven’s Equal" },
+  { name: "World Bearer", maxQi: CULTIVATION_TUNING.realmQi[15], baseGain: 32000, passiveQi: 9200, basePower: 54000, titlePrefix: "Bearer of Worlds" },
+  { name: "Primordial Origin", maxQi: CULTIVATION_TUNING.realmQi[16], baseGain: 54000, passiveQi: 15500, basePower: 76000, titlePrefix: "Lord of the Origin" },
+  { name: "Nameless Dao", maxQi: CULTIVATION_TUNING.realmQi[17], baseGain: 90000, passiveQi: 26000, basePower: 106000, titlePrefix: "The Nameless" },
 ];
 
 export const TECHNIQUES: TechniqueDef[] = [
@@ -470,6 +475,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     tapMult: 1.8,
     powerBonus: 280,
     breakBonus: 12,
+    courtQi: 0.004,
   },
   {
     id: "qingyun_cloud_step",
@@ -2112,7 +2118,6 @@ export function defaultState(): GameState {
     storyBeatIndex: 0,
     pendingDispatches: [],
     seenDispatchIds: [],
-    autoStoryPopups: false,
     counters: {
       meditates: 0,
       forged: 0,
@@ -2190,14 +2195,12 @@ export function defaultState(): GameState {
     aiFreshProse: false,
     gatheringAiProse: true,
     techniqueMastery: {},
-    companionChatMode: "scripted",
     companionArtRotation: {},
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     jobs: [],
     lifeSkills: createInitialSkillsState(),
     injuryUntil: 0,
-    aiChatStatQuota: {},
     favoriteCompanionId: null,
     unreadCompanionIds: [],
     lastReachOutAt: 0,
@@ -2278,19 +2281,6 @@ export const TECHNIQUE_MASTERY_QI_PER_LEVEL = 0.03;
 
 export function getTechniqueMasteryQiBonus(level: number): number {
   return Math.max(0, level - 1) * TECHNIQUE_MASTERY_QI_PER_LEVEL;
-}
-
-/** Keeps only well-formed AI chat quota entries (safe default: {}). */
-function sanitizeChatQuota(value: unknown): GameState["aiChatStatQuota"] {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const out: GameState["aiChatStatQuota"] = {};
-  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    const e = v as { date?: unknown; count?: unknown } | null;
-    if (e && typeof e.date === "string" && typeof e.count === "number" && Number.isFinite(e.count)) {
-      out[k] = { date: e.date, count: Math.max(0, Math.floor(e.count)) };
-    }
-  }
-  return out;
 }
 
 /** Seconds needed to reach the given mastery level. */
@@ -2542,8 +2532,6 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)
       ? parsed.seenDispatchIds
       : [],
-    autoStoryPopups:
-      typeof parsed.autoStoryPopups === "boolean" ? parsed.autoStoryPopups : false,
     counters: {
       meditates: parsed.counters?.meditates ?? 0,
       forged: parsed.counters?.forged ?? (Array.isArray(parsed.inventoryGear) ? parsed.inventoryGear.length : 0),
@@ -2649,14 +2637,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     bookJournal: isPlainRecord(parsed.bookJournal) ? parsed.bookJournal : undefined,
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
-    companionChatMode: parsed.companionChatMode === "ai" ? "ai" : "scripted",
     companionArtRotation: sanitizeNumberRecord(parsed.companionArtRotation),
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     lifeSkills: normalizeSkillsState(parsed.lifeSkills),
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
-    aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
     favoriteCompanionId:
       typeof parsed.favoriteCompanionId === "string" &&
       mergedCompanions.some(
@@ -2934,7 +2920,7 @@ function computeEconomyRates(state: GameState) {
   const harmonyBonus =
     // The Inner Pavilion's aura adds to the Taiyi method instead of being replaced by it (review: for Taiyi
     // users, every Pavilion level did nothing).
-    1 + jadePavilionLvl * 0.08 + (tech.id === "taiyi_harmony" ? totalAffection * 0.004 : 0);
+    1 + jadePavilionLvl * 0.08 + totalAffection * (tech.courtQi ?? COURT_QI);
 
   const formalRankCounts = state.companions.reduce(
     (acc, c) => {
@@ -2989,7 +2975,7 @@ function computeEconomyRates(state: GameState) {
   // Roads walked end to end (game/walkMastery.ts).
   const roadB = roadBonuses(state);
   const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult * dreamB.qiMult * roadB.qiMult;
-  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
+  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult * dreamB.powerMult;
   const samsaraGatherBonus = marks.gather + dreamB.gather;
 
   const partyCompanions = state.companions.filter((c) =>
@@ -3054,7 +3040,7 @@ function computeEconomyRates(state: GameState) {
   const injuryMult = (state.injuryUntil ?? 0) > Date.now() ? ACTION_TUNING.injuryQiMult : 1;
   const qiPerSec = qiPerSecRaw * injuryMult * cultivation.seclusionMult;
 
-  const tapQi = Math.round(
+  const tapQiWritten =
     (realm.baseGain *
       tech.tapMult *
       (1 + scriptureLvl * 0.1) *
@@ -3062,10 +3048,20 @@ function computeEconomyRates(state: GameState) {
       blessing.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
-      samsaraQiMult *
-      (1 + lifeBonuses.tapQiMult) *
-      injuryMult
-  );
+    samsaraQiMult *
+    (1 + lifeBonuses.tapQiMult) *
+    injuryMult;
+  // Most of what a late court gives lifts idle Qi alone, until a meditation was worth a hundredth of a second of it
+  // (owner's save, Dec 2026). It never falls below a share of a second of idle Qi, raised by what speeds meditation.
+  const tapQiFloor =
+    qiPerSecRaw *
+    injuryMult *
+    CULTIVATION_TUNING.meditateIdleSec *
+    cultivation.meditation *
+    blessing.tapMult *
+    skillBonuses.tapQiMult *
+    (1 + lifeBonuses.tapQiMult);
+  const tapQi = Math.round(Math.max(tapQiWritten, tapQiFloor));
 
   const realmTributePerSec = REALM_TARGETS.reduce(
     (sum, t) =>
@@ -3120,7 +3116,6 @@ function computeEconomyRates(state: GameState) {
       cultivation.flatPower +
       tech.powerBonus +
       homeB.power +
-      dreamB.power +
       martialLvl * 45 +
       origin.powerBonus +
       blessing.powerBonus +
@@ -3146,8 +3141,12 @@ function computeEconomyRates(state: GameState) {
   const playerMaxHp = Math.round(playerPower * 2.1 * lifeBonuses.hpMult);
 
   const growTimeMult = Math.max(
-    0.35,
-    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus - farmingGrowBonus(state)
+    0.2,
+    // Each part on its own: summed, Farming and the hall's master alone reached the floor and the Terrace's level gave nothing.
+    (1 - Math.min(0.9, herbTerraceLvl * 0.06)) *
+      (1 - Math.min(0.9, domainBonuses.growBonus)) *
+      (1 - Math.min(0.9, hallMasterBonuses.growSpeedBonus)) *
+      (1 - Math.min(0.9, farmingGrowBonus(state)))
   );
   const missionTimeMult = Math.max(
     0.35,

@@ -21,6 +21,7 @@ import { readyBountyCount } from "../../game/bounties";
 import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
 import { ENDING_FLAGS } from "../../game/consequences";
+import { lawsPending } from "../../data/cultivation/laws";
 import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
 import { freeCrews, underWork } from "../../game/buildQueue";
 import { plotOpen } from "../../data/garden";
@@ -270,6 +271,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       cta: "Read",
       // Opens the story scroll itself (it used to send you to the Journal). The Abode's Chronicle tile shows it already.
       action: { kind: "story" },
+    });
+  }
+  const law = lawsPending(game)[0];
+  if (law) {
+    out.push({
+      id: "law",
+      glyph: "律",
+      tone: "gold",
+      title: "A law of your own",
+      sub: law.title,
+      cta: "Write",
+      action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
   }
   if (breakStage.stage === "ready" && !breakthroughHeld(game)) {

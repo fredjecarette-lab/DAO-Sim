@@ -36,6 +36,7 @@ import { DISHES, DishDef } from "../../data/skills/recipes";
 import { TOOLS, ToolDef, isOwnMake, toolSpeedOf } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { itemSellPrice } from "../../game/skillsEngine";
+import { requestJump } from "../../utils/windowNav";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import type { GearCareActions } from "../../hooks/useSectActions";
 import { canSmelt, duplicateGear, forgeLevelOf, fuseGroups, fuseMatches, smeltXpFor, spareGear, totalYield } from "../../game/gearSmelt";
@@ -342,6 +343,10 @@ export const BagTab: React.FC<BagTabProps> = ({
     return n;
   }, [items]);
   const count = (f: BagFilter) => countOf[f] ?? 0;
+  const materialsWorth = useMemo(
+    () => Object.entries(game.resources).reduce((sum, [k, n]) => sum + (n ?? 0) * itemSellPrice("resource", k), 0),
+    [game.resources]
+  );
   // A kind you hold none of (yet) opens on the first one you do.
   const filter: BagFilter =
     pickedFilter === "all" || count(pickedFilter) > 0
@@ -808,6 +813,19 @@ export const BagTab: React.FC<BagTabProps> = ({
             </div>
           )}
         </>
+      )}
+      {/* What the piles are worth, and the way to a merchant (a late save held 60 hours of income in materials). */}
+      {filter === "materials" && materialsWorth > 0 && (
+        <button
+          type="button"
+          onClick={() => requestJump("expeditions", "world")}
+          className="pressable mb-3 flex min-h-[44px] w-full items-center gap-2 text-left text-[12.5px]"
+        >
+          <span className="min-w-0 flex-1 text-ink-3">
+            Worth <b className="tabular-nums text-ink">{formatNum(materialsWorth)}</b> stones
+          </span>
+          <span className="cta-link shrink-0 text-[13px] font-bold text-vermilion">Sell in a city ›</span>
+        </button>
       )}
       {tiles.length === 0 ? (
         <EmptyState

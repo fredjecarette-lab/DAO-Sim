@@ -665,7 +665,7 @@ const ActiveHunt: React.FC<{
               {styleRate.msToNext !== null && <span className="whitespace-nowrap">Lv.{styleRate.nextLevel} in {formatEta(styleRate.msToNext)}</span>}
               {/* Like crafting's "outgrown": this creature teaches less once you're past it (martialEngine.huntXpFade). */}
               {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
-                <Tag className="shrink-0">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>
+                <Tag className="shrink-0">{fp.xpFade < 1 ? "Outgrown" : "Quick kill"} · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>
               )}
             </div>
           )}
@@ -786,7 +786,7 @@ const MonsterRow: React.FC<{
           ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
-              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${kills >= MASTERY_KILLS ? " · mastered" : ""}${fade ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
+              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${kills >= MASTERY_KILLS ? " · mastered" : ""}${fade ? ` · ${fp.xpFade < 1 ? "outgrown" : "quick kill"}, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
           )}
@@ -920,7 +920,7 @@ const MonsterSheet: React.FC<{
             </div>
           {!unfelled && (fp.xpFade < 1 || fp.xpPace < 0.9) && (
             <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
-              <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</b> ·{" "}
+              <b className="font-semibold text-ink-2">{fp.xpFade < 1 ? "Outgrown" : "Quick kill"} · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</b> ·{" "}
               {fp.xpFade < 1 ? `full XP within ${T.huntXpGrace} Lv of your Combat Lv ${combatLevel(game)}` : "felled faster than it teaches"}
             </p>
           )}

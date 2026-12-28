@@ -53,6 +53,9 @@ export function withBattleXp<C extends Pick<Companion, "level" | "combatXp">>(c:
   return { ...c, combatXp, level };
 }
 
+/** A whole level's experience, to the top and no further (a realm taken). */
+export const aLevelMore = <C extends Pick<Companion, "level" | "combatXp">>(c: C): C => withBattleXp(c, levelProgress(c).left);
+
 /** Progress through their level, 0…1, and the experience still to go. */
 export function levelProgress(c: Pick<Companion, "level" | "combatXp">): { ratio: number; left: number } {
   if (c.level >= TRAINING_RULES.maxLevel) return { ratio: 1, left: 0 };

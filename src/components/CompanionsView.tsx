@@ -67,7 +67,7 @@ interface CompanionsViewProps {
   onChangeRosterFilter?: (filter: RosterFilter) => void;
   onGiftPill: (companionId: string) => void;
   onUseIncense: (companionId: string) => void;
-  onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
+  onHeartPath: (companionId: string, side: "light" | "shadow" | null) => void;
   onAdvanceRecruitQuest: (companionId: string) => void;
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
@@ -148,7 +148,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onChangeRosterFilter,
   onGiftPill,
   onUseIncense,
-  onMentorCompanion,
+  onHeartPath,
   onAdvanceRecruitQuest,
   onReapDomainBenefit,
   onAdvanceMaidenQuest,
@@ -695,7 +695,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onOpenFreeTalk={onOpenFreeTalk}
       onGiftPill={onGiftPill}
       onUseIncense={onUseIncense}
-      onMentorCompanion={onMentorCompanion}
+      onHeartPath={onHeartPath}
       onAdvanceRecruitQuest={onAdvanceRecruitQuest}
       onReapDomainBenefit={onReapDomainBenefit}
       onAdvanceMaidenQuest={onAdvanceMaidenQuest}

@@ -70,7 +70,7 @@ const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓",
 export function reqNote(r: NonNullable<DomainPetitionOption["req"]>): string {
   if (r.minAffection) return "her affection opened this";
   if (r.minAwe) return "her awe opened this";
-  if (r.minCorruption) return "her darker side opened this";
+  if (r.minCorruption) return "her heart in shadow opened this";
   return "your past deeds opened this";
 }
 

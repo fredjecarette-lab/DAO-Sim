@@ -10,16 +10,16 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./refine.css";
 import type { EquipSlot, GameState, GearAffixStat, GearInstance, GearRarity, ResourceKey } from "../../types/game";
 import type { GearCareActions } from "../../hooks/useSectActions";
-import { RESOURCES, getEffectiveGearStats } from "../../data/craftingData";
+import { RESOURCES } from "../../data/craftingData";
 import { artFor } from "../../data/artRegistry";
 import { canAfford, canReroll, nextRarity, reforgeCost, type ReforgeCost } from "../../game/reforge";
 import {
   canSmelt,
   forgeLevelOf,
-  fuseGroups,
   fuseMatches,
-  fuseOutcome,
   fusePickFor,
+  fusePlan,
+  fusePlans,
   smeltYield,
   spareGear,
   totalYield,
@@ -44,6 +44,8 @@ import { ArtHero, ArtSeal, Button, Chip, FilterChips, ItemIcon, Panel, ScrollHea
 import { formatNum } from "../../utils/formatNum";
 import { bringToTop, keepInView } from "../../utils/pageScroll";
 import { takeRefineFocus } from "./refineFocus";
+import { AFFIX_NAME, ON_ANVIL, Tile, affixText, power } from "./refineBits";
+import { FusePanel, FuseSet } from "./FusePanel";
 
 type ArtId = "temper" | "reforge" | "raise" | "fuse" | "pass" | "smelt" | "breakdown";
 const ARTS: { id: ArtId; name: string; glyph: string }[] = [
@@ -56,39 +58,12 @@ const ARTS: { id: ArtId; name: string; glyph: string }[] = [
   { id: "breakdown", name: "Break down", glyph: "拆" },
 ];
 
-const AFFIX_NAME: Record<GearAffixStat, string> = {
-  attack: "Attack",
-  defense: "Defence",
-  hp: "HP",
-  critChanceBonus: "Crit",
-  lifestealPct: "Lifesteal",
-  spoilsPct: "Spoils",
-  qiPerSecBonus: "Qi/s",
-  breakBonus: "Break",
-  power: "Power",
-};
-const affixText = (stat: GearAffixStat, v: number) =>
-  stat === "critChanceBonus" ? `+${Math.round(v * 1000) / 10}% Crit`
-    : stat === "lifestealPct" || stat === "spoilsPct" || stat === "breakBonus" ? `+${v}% ${AFFIX_NAME[stat]}`
-    : `+${v} ${AFFIX_NAME[stat]}`;
-
 type Rack = "all" | "weapons" | "armour" | "jewels" | "spare";
 const ARMOUR: EquipSlot[] = ["armor", "head", "cape", "hands", "belt", "legs", "feet"];
 const RANK: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"];
 const SMELT_GRADES: GearRarity[] = ["Common", "Spirit", "Earth"];
 
-/** Grade colours bright enough for the dark anvil (RARITY_STYLE's text colours are for paper). */
-const ON_ANVIL: Record<GearRarity, string> = {
-  Common: "#ece4d2",
-  Spirit: "#9fe3a8",
-  Earth: "#8ec5ff",
-  Heaven: "#d6a8ff",
-  Immortal: "#ff9f8c",
-  Legendary: "#ffd27a",
-};
-
 const resName = (k: string) => RESOURCES[k as ResourceKey]?.name ?? k;
-const power = (g: GearInstance) => getEffectiveGearStats(g).power;
 const gearArt = (g: GearInstance) => resolveItemArt("gear", g.slot, g.recipeId, false).src;
 
 /** A cost or a yield as small chips, each with what you have when it is a cost. */
@@ -133,54 +108,14 @@ const costChips = (game: GameState, c: ReforgeCost) => (
   <Chips game={game} essence={c.essence} stones={c.stones} mats={c.material ? { [c.material.key]: c.material.amount } : undefined} />
 );
 
-/** Small gear tile for pickers and racks. */
-const Tile: React.FC<{ g: GearInstance; on?: boolean; worn?: boolean; fuse?: boolean; size?: number; onClick: () => void; label?: string }> = ({
-  g,
-  on,
-  worn,
-  fuse,
-  size,
-  onClick,
-  label,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-pressed={on}
-    aria-label={label ?? `${g.name}${g.temperLevel ? ` +${g.temperLevel}` : ""}${worn ? ", worn" : ""}${g.locked ? ", kept" : ""}`}
-    className={cx("pressable relative block w-full rounded-lg p-0.5 text-center", on && "ring-2 ring-gold")}
-  >
-    <ItemIcon
-      kind="gear"
-      itemKey={g.slot}
-      artKey={gearArtKey(g)}
-      rarity={g.rarity}
-      size={size}
-      marker={
-        worn || g.locked ? (
-          <span className="flex flex-col gap-0.5">
-            {worn && <Seal glyph="裝" size={15} />}
-            {g.locked && <Seal glyph="鎖" tone="ink" size={15} />}
-          </span>
-        ) : undefined
-      }
-    />
-    {g.temperLevel > 0 && (
-      <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1 text-[10px] font-bold tabular-nums text-[#ffd27a]">+{g.temperLevel}</span>
-    )}
-    {fuse && <span aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper" />}
-  </button>
-);
-
 /** Tiles shown on a rack before "Show all" (four rows of five). */
 const RACK_SHOWN = 20;
 
 export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> = ({ game, care }) => {
   const forgeLv = forgeLevelOf(game);
   const worn = useMemo(() => wornByMap(game), [game]);
-  const groups = useMemo(() => fuseGroups(game), [game]);
-  const fusable = useMemo(() => new Set(groups.flatMap((g) => g.uids)), [groups]);
-  const fuseMakes = groups.reduce((n, g) => n + Math.floor(g.count / SMELT_TUNING.fuseCount), 0);
+  const plans = useMemo(() => fusePlans(game), [game.inventoryGear, worn]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fusable = useMemo(() => new Set(plans.flatMap((x) => x.pieces.map((g) => g.uid))), [plans]);
 
   // A piece sent from the Bag, else the weapon you wear.
   const [focused] = useState(() => takeRefineFocus());
@@ -235,6 +170,16 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
     const t = window.setTimeout(() => setStrike(null), 1700);
     return () => window.clearTimeout(t);
   }, [strike]);
+
+  /** Fuses three, and puts what came of them on the anvil (the piece chosen may be one that melted into it). */
+  const fuseThem = (uids: string[]): GearInstance | null => {
+    const made = care.fuse(uids);
+    if (!made) return null;
+    strikeWith(made.rarity, ON_ANVIL[made.rarity]);
+    setPartners([]);
+    setSelUid(made.uid);
+    return made;
+  };
 
   // ── What each art can do for the piece on the anvil ──
   const status = (id: ArtId): { ok: boolean; sub: string } => {
@@ -384,6 +329,19 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         </div>
       </Panel>
 
+      {/* ── What fuses now ── */}
+      <FusePanel
+        plans={plans}
+        gear={game.inventoryGear}
+        onFuse={(x) => fuseThem(x.pieces.map((g) => g.uid))}
+        onFuseAll={() => {
+          const made = care.fuseAll();
+          strikeWith(`Fused ${made.length}`);
+          return made;
+        }}
+        onOpen={choose}
+      />
+
       {/* ── The arts ── */}
       {g && (
         <Panel>
@@ -463,21 +421,6 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
       {/* ── Clear the racks ── */}
       <Panel>
         <ScrollHeader title="Clear the racks" />
-        {fuseMakes > 0 && (
-          <Button
-            variant="gold"
-            size="sm"
-            block
-            fx="shimmer"
-            className="mb-3"
-            onClick={() => {
-              care.fuseAll();
-              strikeWith(`Fused ${fuseMakes}`);
-            }}
-          >
-            Fuse all · {fuseMakes}
-          </Button>
-        )}
         <FilterChips<GearRarity>
           label="Highest grade to clear"
           value={upTo}
@@ -650,43 +593,33 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
           return <p className="text-[12.5px] text-ink-3">{g.locked ? "Kept pieces don't fuse" : worn.has(g.uid) ? "Worn · take it off first" : "This piece can't fuse"}</p>;
         const pieces = matches.map((u) => game.inventoryGear.find((x) => x.uid === u)!).filter(Boolean);
         const pick = [g.uid, ...partners].slice(0, 3);
-        const made = pick.length === 3 ? fuseOutcome(game, pick) : null;
+        const plan = fusePlan(game, pick);
         return (
-          <div className="space-y-2">
-            <p className="text-[12.5px] text-ink-2">
-              Three alike → one <span className="rarity-text font-semibold" data-rarity={rarityKey(to)}>{to}</span> · highest temper carries
-            </p>
+          <div className="space-y-3">
+            <FuseSet plan={plan} pieces={pick.map((u) => game.inventoryGear.find((x) => x.uid === u)!).filter(Boolean)} to={to} />
             {pieces.length === 0 ? (
               <p className="text-[12.5px] text-ink-3">No other {g.baseName ?? g.name} of {g.rarity} grade yet</p>
-            ) : (
-              <ul className="grid grid-cols-5 gap-2" aria-label="Pieces to fuse with">
-                {pieces.map((x) => (
-                  <li key={x.uid}>
-                    <Tile
-                      g={x}
-                      size={52}
-                      on={partners.includes(x.uid)}
-                      onClick={() =>
-                        setPartners((p) => (p.includes(x.uid) ? p.filter((u) => u !== x.uid) : [...p, x.uid].slice(-2)))
-                      }
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {made && line("Makes", <span className="rarity-text" data-rarity={rarityKey(to)}>{made.name}{made.temperLevel ? ` +${made.temperLevel}` : ""} · {formatNum(power(made))} Power</span>)}
-            <Button
-              variant="gold"
-              block
-              fx="shimmer"
-              disabled={!made}
-              onClick={() => {
-                care.fuse(pick);
-                strikeWith(to, ON_ANVIL[to]);
-                setPartners([]);
-              }}
-            >
-              {pick.length < 3 ? `Choose ${3 - pick.length} more` : `Fuse 3 → ${to}`}
+            ) : pieces.length > 2 || pick.length < 3 ? (
+              <div>
+                <p className="mb-1.5 text-[11.5px] font-semibold text-ink-3">Alike · {pieces.length}</p>
+                <ul className="grid grid-cols-5 gap-2" aria-label="Pieces to fuse with">
+                  {pieces.map((x) => (
+                    <li key={x.uid}>
+                      <Tile
+                        g={x}
+                        size={52}
+                        on={partners.includes(x.uid)}
+                        onClick={() =>
+                          setPartners((p) => (p.includes(x.uid) ? p.filter((u) => u !== x.uid) : [...p, x.uid].slice(-2)))
+                        }
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <Button variant="gold" block fx="shimmer" disabled={!plan} onClick={() => fuseThem(pick)}>
+              {plan ? "Fuse" : `Choose ${3 - pick.length} more`}
             </Button>
           </div>
         );

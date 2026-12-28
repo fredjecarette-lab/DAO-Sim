@@ -19,6 +19,8 @@ import { PAIR_ARCS } from "../data/companions";
 import { addMendProgress } from "../game/consequences";
 import { journal, type JournalEntry } from "../game/bookJournal";
 import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
+import { setHeartPath } from "../game/heartPath";
+import type { HeartSide } from "../data/heart";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import { useEffect, type Dispatch, type SetStateAction } from "react";
@@ -78,52 +80,10 @@ export function useCompanionActions(
     });
   };
 
-  const handleMentorCompanion = (companionId: string, mode: "train" | "corrupt") => {
+  /** The path a companion's heart is guided on (game/heartPath.ts); null lets them rest. */
+  const handleHeartPath = (companionId: string, side: HeartSide | null) => {
     sound.meditate();
-    setGame((prev) => {
-      const target = prev.companions.find((c) => c.id === companionId);
-      if (!target) return prev;
-      // Once a day per companion (it was free and unlimited: endless levels, Trust and Awe).
-      if (prev.trainedOn?.[companionId] === dateKey()) return prev;
-      const affGain = 2;
-
-      const nextCompanions = prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
-        const next =
-          mode === "train"
-            ? {
-                ...c,
-                level: c.level + 1,
-                trust: clampStat(c.trust + 2),
-                awe: clampStat(c.awe + 2),
-                corruption: clampStat(c.corruption - 5, -100, 100),
-              }
-            : {
-                ...c,
-                level: c.level + 1,
-                affection: clampStat(c.affection + affGain),
-                awe: clampStat(c.awe + 2),
-                corruption: clampStat(c.corruption + 7, -100, 100),
-              };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      });
-
-      return {
-        ...prev,
-        righteous: prev.righteous + (mode === "train" ? 4 : 0),
-        demon: prev.demon + (mode === "corrupt" ? 5 : 0),
-        companions: nextCompanions,
-        trainedOn: { ...(prev.trainedOn ?? {}), [companionId]: dateKey() },
-        log: appendLog(
-          prev.log,
-          prev.day,
-          mode === "train"
-            ? `Guided ${target.name}'s martial path (+Level, +2 Trust, +2 Awe).`
-            : `Whispered forbidden truths to ${target.name} (+Level, +2 Affection, +Corruption).`
-        ),
-      };
-    });
+    setGame((prev) => setHeartPath(prev, companionId, side));
   };
 
   const handleGeneratePulse = () => {
@@ -472,7 +432,7 @@ export function useCompanionActions(
 
   return {
     handleUseIncense,
-    handleMentorCompanion,
+    handleHeartPath,
     handleGeneratePulse,
     handleResolvePulse,
     handleToggleFavoriteCompanion,

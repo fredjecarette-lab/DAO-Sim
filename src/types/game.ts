@@ -242,7 +242,7 @@ export interface Companion {
   trust: number;
   awe: number;
   jealousy: number;
-  corruption: number; // -100 (Pure Righteous) to +100 (Corrupted Devotee)
+  corruption: number; // the heart: -100 Light to +100 Shadow (data/heart.ts)
   romanceStage: RomanceStage;
   level: number;
   bio: string;
@@ -1486,8 +1486,9 @@ export interface GameState {
   rumoursSeen?: number;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
-  /** The day (dateKey) each companion last had her Train / Corrupt session: once a day (it was free and
-   *  unlimited: endless levels, Trust and Awe). */
+  /** The path each companion is guided on, set once (game/heartPath.ts). */
+  heartPath?: Record<string, "light" | "shadow">;
+  /** The day (dateKey) each companion was last guided: once a day. */
   trainedOn?: Record<string, string>;
   /** Journal › Messages (game/inbox.ts): dream notes, court letters, newly unlocked things. */
   inbox?: import("../game/inbox").InboxItem[];

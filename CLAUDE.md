@@ -229,6 +229,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Incense day by day and a companion's next talk comes sooner (10 h, half an hour less a level, to 6 h); the owner's court
   was already at 100 Affection and Trust, so a hall perk that only adds bond is worth nothing to them. Smelting, breaking
   down and fusing give Forging XP (`gearSmelt.ts` `smeltXpFor`, `fuseXp`). A new hall feature follows the same rule: set once, runs away.
+- A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
+  `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
+  (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.
+- Fusing shows itself first: `fusePlans`/`fusePlan` (`game/gearSmelt.ts`) are what goes in, what is sure of the result and what
+  is lost; `FusePanel` lists them and “Fuse all” makes exactly those. New bonus stats are rolled only on the fuse: never preview a roll.
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to

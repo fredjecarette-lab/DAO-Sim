@@ -1,4 +1,5 @@
 import { pickFresh, remember } from "../game/freshPick";
+import { heartHallMult } from "./heart";
 import { throneWorksMult } from "../game/throneBonus";
 // Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
@@ -622,7 +623,9 @@ export function getCompanionHallFit(
     tierMult *
     // Companion levels count up to a point (review: levels have no cap, so the hall bonus ran to ×23).
     (1 + Math.min(HALL_MASTER_CAPS.levelTerm, Math.max(0, companion.level - 1)) * 0.14 + bondStat * 0.005) *
-    (1 + Math.max(0, buildingLevel - 1) * 0.06);
+    (1 + Math.max(0, buildingLevel - 1) * 0.06) *
+    // A heart in Light gives more of itself to the hall.
+    heartHallMult(companion);
 
   // Ordered by Sovereign Decree gives +20% raw Hall output; Asked Kindly grants extra Harmonious Qi
   const decreeMult = mode === "ordered" ? 1.2 : 1.0;

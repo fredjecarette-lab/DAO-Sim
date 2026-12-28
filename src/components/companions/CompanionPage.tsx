@@ -11,7 +11,7 @@ import { formatNum } from "../../utils/formatNum";
 import { emitStatBurst, noteIncomingReward, useAnimatedNumber, type StatBurstKey } from "../RewardFlyOverlay";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
-import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
+import { Check, Crown, Heart, MessageSquare, Moon, Sparkles, Gift, Lock } from "lucide-react";
 import {
   COMPANION_GIFT_CATALOG,
   CROPS,
@@ -55,6 +55,7 @@ import { unwrittenNightFor, unwrittenNightWaiting } from "../../game/unwrittenNi
 import { SharedNightsPanel } from "./SharedNightsPanel";
 import { CompanionBookTile } from "./CompanionBook";
 import { DreamPanel } from "./DreamPanel";
+import { HeartPanel } from "./HeartPanel";
 import { UnwrittenPanel } from "./UnwrittenPanel";
 import { unwrittenReady } from "../../game/unwritten";
 import { XP_TABLE } from "../../data/skills/xp";
@@ -134,7 +135,7 @@ export interface CompanionPageProps {
   onOpenFreeTalk?: (companionId: string) => void;
   onGiftPill: (companionId: string) => void;
   onUseIncense: (companionId: string) => void;
-  onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
+  onHeartPath: (companionId: string, side: "light" | "shadow" | null) => void;
   onAdvanceRecruitQuest: (companionId: string) => void;
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
@@ -495,10 +496,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tastes = knownTastes(gameState, c.id, court);
   const giftsUsedToday = giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
   const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
-  const mentorReady = p.realmIndex >= 2 || c.awe >= 40;
   const readiness = bondReadiness(c, gameState);
-  // One Train / Corrupt session a day each (it was free and unlimited).
-  const trainedToday = gameState.trainedOn?.[c.id] === dateKey();
   const cooldownSec = Math.max(0, Math.ceil(((p.domainBenefitCooldowns[c.homeRealmId] ?? 0) - p.now) / 1000));
 
   const giftsTab =
@@ -555,10 +553,12 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           </Panel>
         )}
 
+        <HeartPanel c={c} game={gameState} onPath={(side) => p.onHeartPath(c.id, side)} />
+
         <Panel>
           <ScrollHeader title="Cultivation" />
           {/* The Qi Pill is given from Gifts when that panel shows (same daily limit; it was here twice). */}
-          <div className={p.onGiftItem ? "grid-fill-3" : "grid grid-cols-2 gap-2"}>
+          <div className={p.onGiftItem ? "" : "grid grid-cols-2 gap-2"}>
             {!p.onGiftItem && (
               <Button
                 variant="jade"
@@ -573,32 +573,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <Button
               variant="ghost"
               size="sm"
+              block
               disabled={incenseCount <= 0}
               onClick={() => p.onUseIncense(c.id)}
               icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
             >
-              Incense ×{formatNum(incenseCount)}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={!mentorReady || trainedToday}
-              onClick={() => p.onMentorCompanion(c.id, "train")}
-              icon={<Shield className="h-4 w-4 text-jade" />}
-            >
-              {trainedToday ? "Trained today" : "Train"}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={!mentorReady || trainedToday}
-              onClick={() => p.onMentorCompanion(c.id, "corrupt")}
-              icon={<Flame className="h-4 w-4 text-vermilion" />}
-            >
-              Truths
+              Incense ×{formatNum(incenseCount)}{p.onGiftItem ? ` · +4 ${c.gender === "male" ? "Brotherhood" : "Affection"}, +5 Shadow` : ""}
             </Button>
           </div>
-
 
           {c.staysInDomain && domainOpen && (
             <Button
@@ -893,6 +875,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   // Levels from training, expeditions or manuals can run ahead of her hunting XP; hunting then needs her XP to
   // reach the next level's mark, so the bar counts from zero in that case.
   const xpPct = xpTo <= 0 ? 1 : xpNow >= xpFrom && xpTo > xpFrom ? Math.min(1, (xpNow - xpFrom) / (xpTo - xpFrom)) : Math.min(1, xpNow / xpTo);
+  const guidedOn = Boolean(gameState.heartPath?.[c.id]);
   const manuals = gameState.scrolls?.companionManual ?? 0;
   const growthPanel = (
     <Panel>
@@ -903,7 +886,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       </p>
       {!sleek && <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
         <li><b className="text-ink">Hunt</b> in your party: XP per kill</li>
-        <li><b className="text-ink">Train</b> (Together): 1 level a day{trainedToday ? " · done today" : ""}</li>
+        <li><b className="text-ink">Guide</b> (Together › Heart): 1 level a day{guidedOn ? " · set" : ""}</li>
         <li><b className="text-ink">Expeditions</b>: 1 level on return</li>
         <li><b className="text-ink">Training Grounds</b>: battle experience by the round</li>
         <li><b className="text-ink">Dao-Heart Manual</b> (Talisman Workshop): +8,000 XP each{manuals ? ` · ${manuals} owned` : ""}</li>
@@ -911,7 +894,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       {sleek ? (
         <div className="mt-2 flex flex-wrap gap-1.5">
           <Tag>Hunt</Tag>
-          <Tag tone={trainedToday ? "jade" : "ink"}>Train{trainedToday ? " ✓" : ""}</Tag>
+          <Tag tone={guidedOn ? "jade" : "ink"}>Guide{guidedOn ? " ✓" : ""}</Tag>
           <Tag>Expeditions</Tag>
           <Tag>Arena</Tag>
           <Tag>Manual{manuals ? ` ×${manuals}` : ""}</Tag>

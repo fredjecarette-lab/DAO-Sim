@@ -96,6 +96,7 @@ import { createInitialSkillsState, migrateLegacySkills, normalizeSkillsState, va
 import { normalizePlot } from "./garden";
 import { CROP_DEFS, CROP_ORDER, farmingGrowBonus, isCropKey, legacyFarmingXp } from "./skills/farming";
 
+import { heartPowerMult } from "./heart";
 import { computeAllHallMasterBonuses } from "./sectBuildings";
 
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
@@ -3096,11 +3097,15 @@ function computeEconomyRates(state: GameState) {
       Boolean(state.companionGear?.[c.id]?.treasure);
     return (
       sum +
-      c.basePower +
-      c.level * 28 +
-      Math.floor((c.affection + c.awe) * 0.8) +
-      cGear.power +
-      (hasEquippedGear ? skillBonuses.companionGearFlatBonus : 0)
+      // A heart in Shadow fights harder at your side.
+      Math.round(
+        (c.basePower +
+          c.level * 28 +
+          Math.floor((c.affection + c.awe) * 0.8) +
+          cGear.power +
+          (hasEquippedGear ? skillBonuses.companionGearFlatBonus : 0)) *
+          heartPowerMult(c)
+      )
     );
   }, 0);
   const partySynergy = computePartySynergy(partyCompanions);

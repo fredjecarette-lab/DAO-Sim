@@ -8,9 +8,9 @@ import { bestCompanionLoadout, smartHeroLoadout, wearSetLoadout } from "../data/
 import { setName } from "../game/gearSets";
 import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
-import type { EquipPos, GearAffixStat } from "../types/game";
+import type { EquipPos, GearAffixStat, GearInstance } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
-import { fuseAllWithPieces, fuseGear, fuseOutcome, smeltGear, toggleGearLock } from "../game/gearSmelt";
+import { fuseAllWithPieces, fuseGear, fuseOutcome, settleMade, smeltGear, toggleGearLock } from "../game/gearSmelt";
 import { breakDownGear, passTemper, rerollHolding, temperGear } from "../game/refinery";
 import { rerollGear, upgradeGear } from "../game/reforge";
 import { emitFuseCelebration } from "../components/skills/craftLoot";
@@ -35,8 +35,9 @@ import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, q
 /** Character › Bag: what to do with spare gear. */
 export interface GearCareActions {
   smelt: (uids: string[]) => void;
-  fuse: (uids: string[]) => void;
-  fuseAll: () => void;
+  /** The piece it made (null: these three can't fuse). */
+  fuse: (uids: string[]) => GearInstance | null;
+  fuseAll: () => GearInstance[];
   toggleLock: (uid: string) => void;
   /** The Forge's Refinery (game/refinery.ts, reforge.ts). */
   temper: (uid: string) => void;
@@ -532,17 +533,21 @@ export function useSectActions(
       setGame((prev) => smeltGear(prev, uids));
     },
     // A fuse that makes an Earth-grade piece or better gets the forge's grade moment (craftLoot.ts).
+    // They hand back what was made, for the anvil to show.
     fuse: (uids) => {
       sound.meditate();
       const made = fuseOutcome(game, uids);
-      setGame((prev) => fuseGear(prev, uids));
-      if (made) emitFuseCelebration([made]);
+      if (!made) return null;
+      setGame((prev) => settleMade(fuseGear(prev, uids), [made]));
+      emitFuseCelebration([made]);
+      return made;
     },
     fuseAll: () => {
       sound.meditate();
       const { pieces } = fuseAllWithPieces(game);
-      setGame((prev) => fuseAllWithPieces(prev).state);
+      setGame((prev) => settleMade(fuseAllWithPieces(prev).state, pieces));
       emitFuseCelebration(pieces);
+      return pieces;
     },
     toggleLock: (uid) => setGame((prev) => toggleGearLock(prev, uid)),
     temper: (uid) => handleTemperGear(uid),

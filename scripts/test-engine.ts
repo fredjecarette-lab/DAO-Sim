@@ -113,6 +113,7 @@ import {
 } from "../src/game/consequences";
 import { ZONES } from "../src/data/martial/zones";
 import { MASTERY_KILLS, groundMastered, masteryXpBonus, setMoveOnMastered, startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
+import { HUNT_FOCUS, WEEKLY_HUNT, askLabel, askMet, countWeekly, focusOf, scaledQty, setHuntFocus, weekOf, weeklyAsk, weeklyProgress, weeklyReward } from "../src/game/huntFocus";
 import { hurryBuildCost } from "../src/data/timedActions";
 import { groveHunt, groveRespawnMs, groveStats, groveGroundIndex, huntFoeStats, rollGroveKill, startGroveHunt } from "../src/game/martialEngine";
 import { rollGroveSpoils } from "../src/game/groveSpoils";
@@ -142,7 +143,7 @@ import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
 import { askTopic, claimCourt, claimRegalia, faceOf, faceSwaps, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, setFace, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
-import { evaluateStoryObjective, promisedStoryStones, storyConditions, syncStoryBase } from "../src/data/storyQuests";
+import { evaluateStoryObjective, promisedStoryStones, storyConditionStatus, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions, getCompanionBondQuest } from "../src/data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
@@ -163,7 +164,7 @@ import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompani
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltXp, smeltXpFor, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -234,6 +235,7 @@ import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } 
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
+import { PAVILION_RULES, incensePerDay, stepPavilion, talkEveryLabel, talkEveryMs } from "../src/game/pavilion";
 import { COMPANION_LIVING } from "../src/data/companions";
 import { chatOrigin, closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES, LINE_GROUND_LEVEL } from "../src/data/martial/gearLines";
@@ -567,6 +569,310 @@ test("crafting: a bulk station takes all you can afford (up to the offline windo
   assert.ok(forgeCap >= 50 && forgeCap <= 250, `forge order ceiling ${forgeCap}`);
   assert.ok(forgeOrderUnits(60_000, base) === forgeCap, "a quick recipe fills the ceiling");
   assert.ok(forgeOrderUnits(30 * 60_000, base) * 30 * 60_000 <= (SKILL_TUNING.offlineCapHours * 3_600_000) / 3, "a slow order outlasts its share of time away");
+});
+
+// ----------------------------------------------------------------------------- a speciality per craft
+import { SPECIALITY_CRAFTS, SPECIALITY_RULES, SPECIALITY_TEXT, chooseSpeciality, hasSpeciality, specialityFailMult, specialityGearRarity, specialityNames, specialityOffer, specialityPending, specialityPlenty, specialitySwapCost, specialityThrift, specialityTimeMult, specialityXp, type SpecialityCraft, type SpecialityPicks } from "../src/game/speciality";
+import { finishJob as specFinishJob } from "../src/game/engine";
+import { skillXpMult as specXpMult } from "../src/game/skillsEngine";
+import type { JobStation as SpecStation } from "../src/data/timedActions";
+
+/** Everything in plenty, the four station crafts at `lvl`, and these picks. */
+const specAt = (lvl: number, picks?: SpecialityPicks, buildings: Record<string, number> = {}) => {
+  const base = fresh();
+  return {
+    ...base,
+    stones: 1e9,
+    skillXp: { ...base.skillXp, alchemy: XP_TABLE[lvl], forging: XP_TABLE[lvl], scribing: XP_TABLE[lvl], cooking: XP_TABLE[lvl] },
+    resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])),
+    herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])),
+    buildings: { ...base.buildings, ...buildings },
+    specialities: picks,
+  } as typeof base;
+};
+const specAll = (tier: "t1" | "t2", id: string): SpecialityPicks => Object.fromEntries(SPECIALITY_CRAFTS.map((c) => [c, { [tier]: id }]));
+/** A first recipe of each craft: at Lv.25 and up it never fails. */
+const SPEC_EASY: Record<SpecialityCraft, [SpecStation, string]> = {
+  alchemy: ["alchemy", "qiPill"],
+  forging: ["forge", "bamboo_sword"],
+  scribing: ["scribe", "shieldTalisman"],
+  cooking: ["cooking", "grilled_minnow"],
+};
+const specRandom = <T,>(rnd: () => number, fn: () => T): T => {
+  const real = Math.random;
+  Math.random = rnd;
+  try {
+    return fn();
+  } finally {
+    Math.random = real;
+  }
+};
+const specSeeded = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/** The first `n` rolls come up `roll`, the rest run on (a fine piece's bonus stats never settle on one fixed roll). */
+const specLead = (roll: number, n: number) => {
+  const after = specSeeded(3);
+  return () => (n-- > 0 ? roll : after());
+};
+/** One round started and finished through the real engine, every roll coming up `roll` (or as `roll` deals them). */
+const specUnit = (s: ReturnType<typeof specAt>, station: SpecStation, id: string, roll: number | (() => number)) => {
+  const q = startCraft(s, station, id, 1);
+  assert.ok(q, `could not start ${id}`);
+  return { q, done: specRandom(typeof roll === "number" ? () => roll : roll, () => specFinishJob(q, q.jobs![0])) };
+};
+/** How many of a craft's item a state holds (pieces for the forge). */
+const specMade = (s: ReturnType<typeof specAt>, craft: SpecialityCraft, id: string): number =>
+  craft === "alchemy" ? (s.pills as Record<string, number>)[id] ?? 0 : craft === "scribing" ? (s.scrolls as Record<string, number>)[id] ?? 0 : craft === "cooking" ? s.lifeSkills.dishes[id] ?? 0 : s.inventoryGear.length;
+
+test("speciality: nothing below Lv.25, the first pick is free, the other way costs stones that grow with the realm", () => {
+  const low = specAt(24);
+  for (const c of SPECIALITY_CRAFTS) {
+    assert.deepEqual(specialityOffer(low, c).map((t) => t.open), [false, false], `${c} offered below Lv.25`);
+    assert.equal(specialityPending(low, c), 0);
+    assert.equal(chooseSpeciality(low, c, "swift"), null, `${c} picked below Lv.25`);
+  }
+  // Only the four station crafts have one.
+  for (const other of ["tempering", "farming", "mining", "meditation"] as const) {
+    assert.deepEqual(specialityOffer(specAt(99), other), []);
+    assert.equal(chooseSpeciality({ ...specAt(99), skillXp: { ...specAt(99).skillXp, [other]: XP_TABLE[99] } }, other, "swift"), null, `${other} took a speciality`);
+  }
+  // Lv.25: the first tier is open, the second waits for Lv.60.
+  const at25 = { ...specAt(25), stones: 500 };
+  assert.deepEqual(specialityOffer(at25, "alchemy").map((t) => [t.level, t.open, t.chosen]), [[25, true, null], [60, false, null]]);
+  assert.equal(specialityPending(at25, "alchemy"), 1);
+  assert.equal(chooseSpeciality(at25, "alchemy", "plenty"), null, "the second tier picked at Lv.25");
+  const picked = chooseSpeciality(at25, "alchemy", "swift")!;
+  assert.ok(picked && hasSpeciality(picked, "alchemy", "swift"), "the first pick failed");
+  assert.equal(picked.stones, 500, "the first pick cost stones");
+  assert.equal(specialityPending(picked, "alchemy"), 0);
+  assert.equal(specialityPending(picked, "cooking"), 1, "one craft's pick answered another's");
+  assert.deepEqual(specialityNames(picked, "alchemy"), [SPECIALITY_TEXT.alchemy.swift.name]);
+  assert.equal(chooseSpeciality(picked, "alchemy", "swift"), null, "the same way picked twice");
+  // The other way: stones, by the realm, and not without them.
+  const cost = specialitySwapCost(picked);
+  assert.equal(cost, SPECIALITY_RULES.swapStonesPerRealm * (picked.realmIndex + 1));
+  assert.ok(specialitySwapCost({ realmIndex: 8 }) === SPECIALITY_RULES.swapStonesPerRealm * 9 && specialitySwapCost({ realmIndex: 8 }) > cost, "the swap does not grow with the realm");
+  assert.equal(chooseSpeciality(picked, "alchemy", "thrifty"), null, "swapped without the stones");
+  assert.equal(chooseSpeciality({ ...picked, stones: cost - 1 }, "alchemy", "thrifty"), null, "swapped one stone short");
+  const swapped = chooseSpeciality({ ...picked, stones: cost + 7 }, "alchemy", "thrifty")!;
+  assert.ok(swapped && hasSpeciality(swapped, "alchemy", "thrifty") && !hasSpeciality(swapped, "alchemy", "swift"));
+  assert.equal(swapped.stones, 7, "the swap took the wrong stones");
+  // Lv.60 opens the second tier; each tier keeps its own pick, and a save keeps both.
+  const at60 = specAt(60, swapped.specialities);
+  assert.equal(specialityPending(at60, "alchemy"), 1);
+  const both = chooseSpeciality(at60, "alchemy", "sure")!;
+  assert.equal(both.stones, at60.stones, "the second tier's first pick cost stones");
+  const loaded = normalizeState(JSON.parse(JSON.stringify(both)));
+  assert.deepEqual(loaded.specialities?.alchemy, { t1: "thrifty", t2: "sure" }, "a save lost the picks");
+  assert.ok(hasSpeciality(loaded, "alchemy", "thrifty") && hasSpeciality(loaded, "alchemy", "sure"));
+  // A pick the level doesn't allow, or a word the game doesn't know, does nothing.
+  const forged = specAt(24, { alchemy: { t1: "swift", t2: "sure" }, cooking: { t1: "plenty" } });
+  assert.equal(specialityTimeMult(forged, "alchemy"), 1);
+  assert.equal(specialityFailMult(forged, "alchemy"), 1);
+  assert.equal(specialityOffer(specAt(70, { cooking: { t1: "plenty", t2: "nonsense" } }), "cooking").some((t) => t.chosen), false, "a wrong word counted as a pick");
+  // Every label stays short: a name of one or two words, an effect of two to four.
+  for (const c of SPECIALITY_CRAFTS) {
+    for (const t of Object.values(SPECIALITY_TEXT[c])) {
+      assert.ok(t.name.split(" ").length <= 2, `${t.name} is long`);
+      const words = t.effect.split(" ").filter((w) => w !== "·").length;
+      assert.ok(words >= 2 && words <= 4 && t.effect.length <= 26, `“${t.effect}” is not a short line`);
+      assert.ok(!/[\u2014"']/.test(t.name + t.effect), `${t.name}: house style`);
+    }
+  }
+});
+
+test("speciality: Swift takes 12% off the real round of its craft, and only of its craft", () => {
+  for (const c of SPECIALITY_CRAFTS) {
+    const [station, id] = SPEC_EASY[c];
+    const plain = planCraft(specAt(25), station, id)!;
+    const swift = specAt(25, { [c]: { t1: "swift" } });
+    const quick = planCraft(swift, station, id)!;
+    assert.ok(Math.abs(quick.unitMs - plain.unitMs * (1 - SPECIALITY_RULES.swiftTime)) <= 1, `${c}: ${plain.unitMs} ms became ${quick.unitMs} ms`);
+    // The order that is started runs at that pace (the job keeps it, away too).
+    const job = startCraft(swift, station, id, 1)!.jobs![0];
+    assert.equal(job.durationMs, quick.unitMs, `${c}: the job does not run at the previewed pace`);
+    const five = c === "forging" ? null : startCraft(swift, station, id, 5)!.jobs![0];
+    if (five) assert.equal(five.endsAt - five.startedAt, quick.unitMs * 5);
+    // Another craft's round is untouched, and so is the other way of the tier.
+    for (const o of SPECIALITY_CRAFTS.filter((x) => x !== c)) assert.equal(planCraft(swift, ...SPEC_EASY[o])!.unitMs, planCraft(specAt(25), ...SPEC_EASY[o])!.unitMs, `${c}'s Swift sped ${o}`);
+    assert.equal(planCraft(specAt(25, { [c]: { t1: "thrifty" } }), station, id)!.unitMs, plain.unitMs);
+  }
+  assert.equal(planCraft(specAt(25, { tempering: { t1: "swift" } }), "tempering", "iron_sand_bath")!.unitMs, planCraft(specAt(25), "tempering", "iron_sand_bath")!.unitMs, "a craft without a speciality sped up");
+});
+
+test("speciality: Thrifty gives a round's materials back (not its stones) 12% of the time, in every craft", () => {
+  const p = SPECIALITY_RULES.thriftChance;
+  for (const c of SPECIALITY_CRAFTS) {
+    const [station, id] = SPEC_EASY[c];
+    const cost = planCraft(specAt(25), station, id)!.unitCost;
+    const mats = Object.entries({ ...cost.resources }) as [string, number][];
+    const herbs = Object.entries({ ...cost.herbs }) as [string, number][];
+    assert.ok(mats.length + herbs.length > 0, `${id} takes no materials`);
+    const plain = specUnit(specAt(25), station, id, p - 0.01).done;
+    const thrifty = specUnit(specAt(25, { [c]: { t1: "thrifty" } }), station, id, p - 0.01).done;
+    for (const [k, n] of mats) assert.equal((thrifty.resources as Record<string, number>)[k] - (plain.resources as Record<string, number>)[k], n, `${c}: ${k} did not come back`);
+    for (const [k, n] of herbs) assert.equal((thrifty.herbs as Record<string, number>)[k] - (plain.herbs as Record<string, number>)[k], n, `${c}: ${k} did not come back`);
+    assert.equal(thrifty.stones, plain.stones, `${c}: the stones came back too`);
+    assert.equal(specMade(thrifty, c, id), specMade(plain, c, id), `${c}: a spared round made a different amount`);
+    // A roll at the chance or above keeps nothing, and another craft's Thrifty is not this one's.
+    const miss = specUnit(specAt(25, { [c]: { t1: "thrifty" } }), station, id, p).done;
+    const others = specUnit(specAt(25, Object.fromEntries(SPECIALITY_CRAFTS.filter((x) => x !== c).map((x) => [x, { t1: "thrifty" }]))), station, id, p - 0.01).done;
+    for (const [k] of mats) {
+      assert.equal((miss.resources as Record<string, number>)[k], (plain.resources as Record<string, number>)[k], `${c}: kept on a miss`);
+      assert.equal((others.resources as Record<string, number>)[k], (plain.resources as Record<string, number>)[k], `${c}: another craft's Thrifty returned its materials`);
+    }
+  }
+  // A whole order through the engine, as after time away: about one round in eight gives back, the rest are paid;
+  // a running order keeps the tally for its card.
+  const s = specAt(30, { cooking: { t1: "thrifty" } });
+  const q = startCraft(s, "cooking", "grilled_minnow", 2000)!;
+  const job = q.jobs![0];
+  const [[key, per]] = Object.entries(job.unitCost!.resources!) as [string, number][];
+  const { half, done } = specRandom(specSeeded(11), () => {
+    const half = completeFinishedJobs(q, job.startedAt + Math.floor(job.durationMs / 2));
+    return { half, done: completeFinishedJobs(half, job.endsAt + 1) };
+  });
+  const back = ((done.resources as Record<string, number>)[key] - (q.resources as Record<string, number>)[key]) / per;
+  assert.ok(back / job.count! > 0.09 && back / job.count! < 0.15, `${back} of ${job.count} rounds gave back`);
+  const spared = half.jobs!.find((j) => j.id === job.id)?.spared ?? 0;
+  assert.ok(spared > 0 && spared <= back, `the running order counts ${spared} spared`);
+  const plainOrder = startCraft(specAt(30), "cooking", "grilled_minnow", 2000)!;
+  const paid = specRandom(specSeeded(11), () => completeFinishedJobs(plainOrder, plainOrder.jobs![0].endsAt + 1));
+  assert.equal((paid.resources as Record<string, number>)[key], (q.resources as Record<string, number>)[key], "materials came back without the speciality");
+});
+
+test("speciality: Plenty makes a second pill, talisman or dish 12% of the time; at the forge, a grade finer", () => {
+  const p = SPECIALITY_RULES.plentyChance;
+  assert.equal(specialityPlenty(specAt(59, specAll("t2", "plenty")), "alchemy"), 0, "Plenty before Lv.60");
+  for (const c of ["alchemy", "scribing", "cooking"] as const) {
+    const [station, id] = SPEC_EASY[c];
+    const plenty = specAt(60, { [c]: { t2: "plenty" } });
+    const made = (s: ReturnType<typeof specAt>, roll: number) => {
+      const { q, done } = specUnit(s, station, id, roll);
+      return specMade(done, c, id) - specMade(q, c, id);
+    };
+    assert.equal(made(plenty, p - 0.01) - made(specAt(60), p - 0.01), 1, `${c}: no second one`);
+    assert.equal(made(plenty, p) - made(specAt(60), p), 0, `${c}: a second one on a miss`);
+    assert.ok(made(specAt(60), 0.6) === 1 && made(plenty, 0.6) === 1, `${c}: a plain round made more than one`);
+    assert.equal(made(specAt(60, { [c]: { t2: "sure" } }), p - 0.01), made(specAt(60), p - 0.01), `${c}: the other way made two`);
+  }
+  // A whole order through the engine: about 12% more pills, and the loot feed counts them.
+  const s = specAt(60, { alchemy: { t2: "plenty" } });
+  const q = startCraft(s, "alchemy", "qiPill", 2000)!;
+  const job = q.jobs![0];
+  const fed: number[] = [];
+  const g = globalThis as { window?: unknown };
+  const had = g.window;
+  g.window = { setTimeout: (f: () => void) => f() };
+  setCraftLootListener((_job, qty) => fed.push(qty));
+  let done: typeof s;
+  try {
+    done = specRandom(specSeeded(5), () => completeFinishedJobs(q, job.endsAt));
+  } finally {
+    setCraftLootListener(null);
+    g.window = had;
+  }
+  const pills = done.pills.qiPill - q.pills.qiPill;
+  assert.ok(pills / job.count! > 1.09 && pills / job.count! < 1.15, `${pills} pills from ${job.count} rounds`);
+  assert.deepEqual(fed, [pills], "the loot feed missed the second pills");
+  // The forge: a second piece makes little sense, so Fine Finish lifts the grade one step, never past Immortal.
+  const fine = specAt(60, { forging: { t2: "plenty" } });
+  const grades = ["Common", "Spirit", "Earth", "Heaven", "Immortal"] as const;
+  grades.forEach((r, i) => {
+    assert.equal(specialityGearRarity(fine, r, () => p - 0.01), grades[Math.min(4, i + 1)], `${r} was not lifted`);
+    assert.equal(specialityGearRarity(fine, r, () => p), r, `${r} lifted on a miss`);
+    assert.equal(specialityGearRarity(specAt(60), r, () => 0), r, "lifted without the speciality");
+  });
+  assert.equal(specialityGearRarity(fine, "Legendary", () => 0), "Legendary");
+  // And the piece the forge really makes (its first rolls: does it fail, its grade, the lift): low enough for the
+  // lift, then the same rolls too high for it.
+  const piece = (st: ReturnType<typeof specAt>, roll: number) => specUnit(st, "forge", "bamboo_sword", specLead(roll, 3)).done.inventoryGear[0].rarity;
+  const plainLow = piece(specAt(60), p - 0.01);
+  assert.ok(plainLow !== "Immortal" && plainLow !== "Common", `a roll of ${p - 0.01} forged ${plainLow}`);
+  assert.equal(piece(fine, p - 0.01), grades[grades.indexOf(plainLow as (typeof grades)[number]) + 1], "the forged piece is not a grade finer");
+  assert.equal(piece(fine, 0.5), piece(specAt(60), 0.5), "a finer piece on a miss");
+});
+
+test("speciality: Sure hand halves the real fail chance and teaches a tenth more; at the forge, no piece is Common", () => {
+  const edge: Record<"alchemy" | "scribing" | "cooking", [SpecStation, string]> = {
+    alchemy: ["alchemy", "thunderWarPill"],
+    scribing: ["scribe", "thunderDrumTalisman"],
+    cooking: ["cooking", "thunder_haunch_roast"],
+  };
+  const halls = { talisman_pavilion: 4, artifact_forge: 10 };
+  const plain = specAt(64, undefined, halls);
+  for (const c of ["alchemy", "scribing", "cooking"] as const) {
+    const [station, id] = edge[c];
+    const sure = specAt(64, { [c]: { t2: "sure" } }, halls);
+    const p0 = craftFailChance(plain, station, id);
+    assert.ok(p0 > 0.05, `${id} never fails at Lv.64 (${p0})`);
+    assert.ok(Math.abs(craftFailChance(sure, station, id) - p0 * SPECIALITY_RULES.sureFailMult) < 1e-12, `${c}: ${p0} became ${craftFailChance(sure, station, id)}`);
+    assert.ok(Math.abs(craftFailChance(sure, station, id, true) - craftFailChance(plain, station, id, true) / 2) < 1e-12, `${c}: not halved under Focus`);
+    assert.equal(craftFailChance(specAt(64, { [c]: { t2: "plenty" } }, halls), station, id), p0, `${c}: the other way steadied the hand`);
+    // A roll between the two chances: the plain round is lost, the sure one is made.
+    const roll = p0 * 0.75;
+    const lost = specUnit(plain, station, id, roll);
+    const kept = specUnit(sure, station, id, roll);
+    assert.equal(specMade(lost.done, c, id) - specMade(lost.q, c, id), 0, `${c}: a failed round made something`);
+    assert.equal((lost.done.counters.failedCrafts ?? 0) - (lost.q.counters.failedCrafts ?? 0), 1);
+    assert.ok(specMade(kept.done, c, id) - specMade(kept.q, c, id) >= 1, `${c}: the sure hand still failed at ${roll}`);
+    assert.equal(kept.done.counters.failedCrafts ?? 0, kept.q.counters.failedCrafts ?? 0);
+  }
+  // Experience: the multiplier the previews read, and what a finished round really adds, in all four crafts.
+  const forgeId = FORGE_RECIPES.filter((r) => r.slot && !r.legendary && !r.cityExclusive && r.reqSkillLevel <= 64 && r.minForgeLevel <= 10).sort((a, b) => b.reqSkillLevel - a.reqSkillLevel)[0].id;
+  const rounds: Record<SpecialityCraft, [SpecStation, string]> = { ...edge, forging: ["forge", forgeId] };
+  for (const c of SPECIALITY_CRAFTS) {
+    const [station, id] = rounds[c];
+    const sure = specAt(64, { [c]: { t2: "sure" } }, halls);
+    assert.equal(specialityXp(sure, c), SPECIALITY_RULES.sureXp);
+    assert.ok(Math.abs(specXpMult(sure, c) / specXpMult(plain, c) - 1.1) < 1e-9, `${c}: the XP multiplier is ×${specXpMult(sure, c) / specXpMult(plain, c)}`);
+    const gain = (st: ReturnType<typeof specAt>) => {
+      const { q, done } = specUnit(st, station, id, 0.999);
+      return done.skillXp[c] - q.skillXp[c];
+    };
+    const g0 = gain(plain);
+    const g1 = gain(sure);
+    assert.ok(g0 >= 20, `${id} teaches only ${g0} XP`);
+    assert.ok(Math.abs(g1 - g0 * 1.1) <= 1, `${c}: ${g0} XP became ${g1}`);
+    for (const o of SPECIALITY_CRAFTS.filter((x) => x !== c)) assert.equal(specXpMult(sure, o), specXpMult(plain, o), `${c}'s Sure hand taught ${o}`);
+  }
+  // The forge has no failures to halve: True Strike never leaves a piece Common.
+  const strike = specAt(64, { forging: { t2: "sure" } }, halls);
+  assert.equal(craftFailChance(plain, "forge", "bamboo_sword"), 0);
+  assert.equal(specialityGearRarity(strike, "Common", () => 0), "Spirit");
+  assert.equal(specialityGearRarity(strike, "Heaven", () => 0), "Heaven");
+  const piece = (st: ReturnType<typeof specAt>) => specUnit(st, "forge", "bamboo_sword", 0.97).done.inventoryGear[0].rarity;
+  assert.equal(piece(plain), "Common", "a roll of 0.97 no longer forges a Common piece");
+  assert.equal(piece(strike), "Spirit", "True Strike left a piece Common");
+});
+
+test("speciality: a save from before it loads, offers the choice and crafts as it always did", () => {
+  const old = normalizeState(JSON.parse(JSON.stringify(specAt(70))));
+  assert.equal(old.specialities, undefined);
+  let draws = 0;
+  const counting = (roll: number) => () => (draws++, roll);
+  for (const c of SPECIALITY_CRAFTS) {
+    const [station, id] = SPEC_EASY[c];
+    // Open and waiting (the dot in the Life grid), with nothing in effect.
+    assert.equal(specialityPending(old, c), 2);
+    assert.deepEqual([specialityTimeMult(old, c), specialityThrift(old, c), specialityPlenty(old, c), specialityFailMult(old, c), specialityXp(old, c)], [1, 0, 0, 1, 0]);
+    assert.equal(specialityGearRarity(old, "Common", () => assert.fail("a roll without a speciality")), "Common");
+    // The same round as a save that says so in full, to the number; and no roll more than it ever drew.
+    const empty = { ...old, specialities: { [c]: {} } };
+    assert.equal(planCraft(old, station, id)!.unitMs, planCraft(empty, station, id)!.unitMs);
+    assert.ok(Math.abs(planCraft(old, station, id)!.unitMs * (1 - SPECIALITY_RULES.swiftTime) - planCraft({ ...old, specialities: { [c]: { t1: "swift" } } }, station, id)!.unitMs) <= 1);
+    const run = (s: typeof old, roll: number) => {
+      const q = startCraft(s, station, id, 1)!;
+      draws = 0;
+      const done = specRandom(counting(roll), () => specFinishJob(q, q.jobs![0]));
+      return { n: draws, made: specMade(done, c, id) - specMade(q, c, id), xp: done.skillXp[c] - q.skillXp[c], mats: JSON.stringify([done.resources, done.herbs]) === JSON.stringify([q.resources, q.herbs]) };
+    };
+    const was = run(old, 0.5);
+    const thrifty = run({ ...old, specialities: { [c]: { t1: "thrifty" } } }, 0.5);
+    assert.equal(was.mats, true, `${c}: an old save got materials back`);
+    assert.equal(thrifty.n, was.n + 1, `${c}: an old save draws ${was.n} rolls, Thrifty ${thrifty.n}`);
+    assert.deepEqual([thrifty.made, thrifty.xp, thrifty.mats], [was.made, was.xp, true]);
+    assert.deepEqual(run(empty, 0.5), was);
+  }
 });
 
 test("outgrown work teaches less, and weak food doesn't count for a campaign", () => {
@@ -1471,6 +1777,107 @@ test("guardians are hunted like any creature: first fall opens the next ground a
   assert.equal(getMartial(after).kills[z.boss.id], report.kills);
 });
 
+test("a ground's focus trades spoils, experience and finds; the week's hunt counts the asked way and pays itself", () => {
+  const base = fresh();
+  const z = ZONES[0];
+  const mon = z.monsters[0];
+  const strong = { ...base, skillXp: { ...base.skillXp, blade: 200_000, ironbody: 200_000, might: 200_000, vitality: 200_000 } } as GameState;
+  const hunting = startHunt(strong, z.id, mon.id)!;
+  assert.ok(hunting, "the hunt did not start");
+  assert.equal(focusOf(hunting, z.id), "even");
+  assert.equal(setHuntFocus(hunting, z.id, "even"), hunting, "no change: the same state");
+  assert.equal(setHuntFocus(hunting, "no_such_ground", "spoils"), hunting);
+  // The same rolls under each focus: only the focus differs.
+  const run = (f: "even" | "spoils" | "training" | "trophies", t = Date.UTC(2026, 11, 28, 12)) => {
+    const real = Math.random;
+    let seed = 11;
+    Math.random = () => 0.3 + 0.7 * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const out = stepHunt(setHuntFocus(hunting, z.id, f), 3_600_000, t);
+    Math.random = real;
+    return out;
+  };
+  const even = run("even");
+  const spoils = run("spoils");
+  const training = run("training");
+  const trophies = run("trophies");
+  assert.ok(even.report.kills > 20 && even.report.kills === spoils.report.kills && even.report.kills === training.report.kills, "a focus changed the pace of the fight");
+  const near = (a: number, b: number, tol = 0.02) => Math.abs(a / b - 1) <= tol;
+  assert.ok(near(spoils.report.stones, even.report.stones * HUNT_FOCUS.spoils.stones), `spoils: ${spoils.report.stones} stones against ${even.report.stones}`);
+  assert.ok(near(spoils.report.xp, even.report.xp * HUNT_FOCUS.spoils.xp), "spoils gave up no experience");
+  assert.ok(near(training.report.xp, even.report.xp * HUNT_FOCUS.training.xp), `training: ${training.report.xp} XP against ${even.report.xp}`);
+  assert.ok(near(training.report.stones, even.report.stones * HUNT_FOCUS.training.stones), "training gave up no stones");
+  assert.ok(near(trophies.report.xp, even.report.xp * HUNT_FOCUS.trophies.xp) && near(trophies.report.stones, even.report.stones * HUNT_FOCUS.trophies.stones));
+  // Drops are rolled (a scaled quantity's fraction is a chance of one more), so they are compared over many hours.
+  const dropSum = (f: "even" | "spoils" | "training") => {
+    let n = 0;
+    const st = setHuntFocus(hunting, z.id, f);
+    for (let i = 0; i < 24; i += 1) n += Object.values(stepHunt(st, 3_600_000).report.drops).reduce((a: number, v) => a + (v ?? 0), 0);
+    return n;
+  };
+  const [dS, dE, dT] = [dropSum("spoils"), dropSum("even"), dropSum("training")];
+  assert.ok(dS > dE * 1.1 && dE > dT * 1.1, `drops ${dS} / ${dE} / ${dT}`);
+  // Finds: with rolls just above the plain gear chance, only the trophy hunt finds gear.
+  {
+    const real = Math.random;
+    Math.random = () => MARTIAL_TUNING.gearChance * 1.2;
+    const plain = stepHunt(hunting, 3_600_000);
+    const keen = stepHunt(setHuntFocus(hunting, z.id, "trophies"), 3_600_000);
+    Math.random = real;
+    assert.equal(plain.state.inventoryGear.length, hunting.inventoryGear.length, "a plain hunt found gear on a roll above its chance");
+    assert.ok(keen.state.inventoryGear.length > hunting.inventoryGear.length, "hunting for trophies found no more gear");
+  }
+  assert.equal(scaledQty(4, 1.25, () => 0.99), 5);
+  assert.equal(scaledQty(1, 0.75, () => 0.8), 0);
+  assert.equal(scaledQty(1, 0.75, () => 0.5), 1);
+  // A focus is kept per ground, and an old save has none.
+  const kept = setHuntFocus(setHuntFocus(hunting, z.id, "spoils"), ZONES[1].id, "trophies");
+  assert.equal(focusOf(kept, z.id), "spoils");
+  assert.equal(focusOf(kept, ZONES[1].id), "trophies");
+  assert.equal(focusOf(normalizeState(JSON.parse(JSON.stringify(kept))), z.id), "spoils", "the focus was lost on load");
+  assert.equal(getMartial(setHuntFocus(kept, z.id, "even")).focus?.[z.id], undefined);
+  assert.equal(focusOf(normalizeState(JSON.parse(JSON.stringify(base))), z.id), "even");
+
+  // The week's hunt: a week's ask differs from the next week's and from the next ground's.
+  const t0 = Date.UTC(2026, 11, 28, 12);
+  const week = weekOf(t0);
+  assert.equal(weekOf(t0 + 7 * 86_400_000), week + 1);
+  for (let zi = 0; zi < ZONES.length; zi += 1) {
+    assert.notDeepEqual(weeklyAsk(week, zi), weeklyAsk(week + 1, zi), `ground ${zi} asks the same two weeks running`);
+    if (zi > 0) assert.notDeepEqual(weeklyAsk(week, zi), weeklyAsk(week, zi - 1), `grounds ${zi - 1} and ${zi} ask the same`);
+    assert.ok(askLabel(weeklyAsk(week, zi)).length <= 24);
+    assert.ok(weeklyReward(zi).stones > 0 && weeklyReward(zi).essence > 0);
+  }
+  // Kills made another way do not count; made the asked way they do, and at the count the reward is paid once.
+  const ask = weeklyAsk(week, 0);
+  const asked = (st: GameState): GameState =>
+    ask.kind === "stance" ? ({ ...st, martial: { ...st.martial!, stance: ask.stance } } as GameState) : ask.kind === "focus" ? setHuntFocus(st, z.id, ask.focus) : st;
+  const sets: Record<number, number> = ask.kind === "set" ? { 0: WEEKLY_HUNT.setPieces } : {};
+  const other: GameState = ask.kind === "stance" ? ({ ...hunting, martial: { ...hunting.martial!, stance: "balanced" } } as GameState) : hunting;
+  assert.equal(countWeekly(other, 0, 50, {}, t0), other, "kills made another way counted");
+  const ready = asked(hunting);
+  assert.ok(askMet(ready, 0, ask, sets));
+  const part = countWeekly(ready, 0, 120, sets, t0);
+  assert.deepEqual([weeklyProgress(part, 0, t0).kills, weeklyProgress(part, 0, t0).done], [120, false]);
+  const done = countWeekly(part, 0, WEEKLY_HUNT.kills, sets, t0);
+  const r = weeklyReward(0);
+  assert.equal(done.stones - part.stones, r.stones);
+  assert.equal((done.resources.refining_essence ?? 0) - (part.resources.refining_essence ?? 0), r.essence);
+  assert.equal((done.resources[r.material!.key] ?? 0) - (part.resources[r.material!.key] ?? 0), r.material!.amount);
+  assert.ok(weeklyProgress(done, 0, t0).done);
+  assert.match(done.log[0], /week’s hunt/);
+  assert.equal(countWeekly(done, 0, 500, sets, t0), done, "the week's hunt paid twice");
+  // Next week it starts afresh, with a new ask.
+  assert.deepEqual([weeklyProgress(done, 0, t0 + 7 * 86_400_000).kills, weeklyProgress(done, 0, t0 + 7 * 86_400_000).done], [0, false]);
+  // Through the real hunt: an hour hunted the asked way counts its kills (a "set" week needs the gear worn, so only
+  // check the count there when the ask is a stance or a focus).
+  if (ask.kind !== "set") {
+    const live = stepHunt(ready, 3_600_000, t0);
+    assert.equal(weeklyProgress(live.state, 0, t0).kills, Math.min(WEEKLY_HUNT.kills, live.report.kills));
+    const off = stepHunt(other, 3_600_000, t0);
+    assert.equal(weeklyProgress(off.state, 0, t0).kills, 0, "an hour hunted another way counted");
+  }
+});
+
 test("groves on the idle hunt: kills yield a duel's spoils, run offline, and fall back without food", () => {
   const base = fresh();
   const strong = { ...base, skillXp: { ...base.skillXp, blade: 200_000, ironbody: 200_000, might: 200_000, vitality: 200_000 } } as GameState;
@@ -1650,6 +2057,26 @@ test("the social clock runs on real time: whispers, messages and conversations a
   s = { ...s, day: s.day + 30, companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, lastCompletedAt: t0, completedEpisodes: [] } } };
   assert.ok(talkedRecently(s, "linyue", t0 + 3600_000));
   assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
+  // The Inner Pavilion from Lv.5: talks come half an hour sooner a level (to six hours), and the burners make incense.
+  {
+    const hall = (lv: number): GameState => ({ ...s, buildings: { ...s.buildings, jade_pavilion: lv } });
+    assert.deepEqual([0, 4, 5, 6, 12, 40].map((lv) => talkEveryMs(hall(lv)) / 3600_000), [10, 10, 9.5, 9, 6, 6]);
+    assert.equal(talkEveryLabel(hall(5)), "9½ h");
+    assert.equal(talkEveryLabel(hall(6)), "9 h");
+    assert.ok(talkedRecently(hall(4), "linyue", t0 + 9.2 * 3600_000));
+    assert.ok(!talkedRecently(hall(6), "linyue", t0 + 9.2 * 3600_000));
+    assert.deepEqual([0, 4, 5, 6, 7, 9, 11, 12].map(incensePerDay), [0, 0, 1, 1, 2, 3, 4, 4]);
+    const low = hall(4);
+    assert.equal(stepPavilion(low, t0), low, "unlit under Lv.5");
+    const lit = stepPavilion(hall(7), t0);
+    assert.equal(lit.pavilion?.at, t0, "the first step only starts the count");
+    assert.equal(stepPavilion(lit, t0 + 86_400_000 - 1), lit);
+    const three = stepPavilion(lit, t0 + 3 * 86_400_000 + 5);
+    assert.equal((three.pills.lotusIncense ?? 0) - (lit.pills.lotusIncense ?? 0), 3 * 2);
+    assert.equal(three.pavilion?.at, t0 + 3 * 86_400_000);
+    const year = stepPavilion(lit, t0 + 365 * 86_400_000);
+    assert.equal((year.pills.lotusIncense ?? 0) - (lit.pills.lotusIncense ?? 0), PAVILION_RULES.maxDays * 2, "a long absence is made up to a month");
+  }
 });
 
 test("one waiting slot per companion: old saves trimmed, busy companions skipped", () => {
@@ -1803,6 +2230,29 @@ test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after 
     assert.equal(after.stones - s.stones, y.stones);
     assert.match(after.log[0], /Smelted/);
     assert.equal(smeltGear(s, [worn.uid, kept.uid]), s, "nothing to smelt: unchanged");
+  });
+
+  test("the anvil's other work teaches Forging: smelting, breaking down and fusing", () => {
+    const common = piece("weapon", "Common", 50);
+    const earth = { ...piece("weapon", "Earth", 50), recipeId: common.recipeId };
+    assert.ok(smeltXp(common) > 0);
+    assert.ok(smeltXp(earth) > smeltXp(common), "a finer piece teaches more");
+    const s = bag([common, earth]);
+    const melted = smeltGear(s, [common.uid, earth.uid]);
+    const gained = (melted.skillXp.forging ?? 0) - (s.skillXp.forging ?? 0);
+    assert.equal(gained, smeltXpFor(s, [common, earth]));
+    assert.ok(gained > 0);
+    assert.match(melted.log[0], /Forging XP/);
+    assert.ok(smeltXp(common) < (FORGE_RECIPES.find((r) => r.id === common.recipeId)?.xp ?? 0), "less than forging it");
+    const apart = breakDownGear(s, [common.uid]);
+    if (apart !== s) assert.equal((apart.skillXp.forging ?? 0) - (s.skillXp.forging ?? 0), smeltXpFor(s, [common]));
+    const three = [piece("weapon", "Common", 50), piece("weapon", "Common", 50), piece("weapon", "Common", 50)].map((g) => ({ ...g, recipeId: common.recipeId }));
+    const fs = bag(three);
+    const fused = fuseGear(fs, three.map((g) => g.uid));
+    assert.equal(fused.inventoryGear.length, 1);
+    assert.ok((fused.skillXp.forging ?? 0) - (fs.skillXp.forging ?? 0) > smeltXpFor(fs, [three[0]]), "a fuse teaches more than a smelt");
+    assert.ok((fuseAll(fs).skillXp.forging ?? 0) > (fs.skillXp.forging ?? 0));
+    assert.equal(smeltXp({ ...common, recipeId: "no_such_blueprint" }), 0);
   });
 
   test("the Refinery: a higher Forge tempers cheaper and smelts more Essence", () => {
@@ -4390,6 +4840,23 @@ test("a scene of two goals shows and routes by the first one still open", () => 
   assert.ok(story.sub.includes("Acupoints 0/"), story.sub);
 });
 
+test("the story never asks for fresh layers inside the last realm", () => {
+  // Each layer there is tens of trillions of Qi: three such asks held the story for a week (the 27 Dec save run forward).
+  const top = REALMS.length - 1;
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch8_b1"));
+  const beat = MAIN_STORY_CHAPTERS[ci].beats.find((b) => b.id === "ch8_b1")!;
+  const at = (realmIndex: number) => {
+    const s = syncStoryBase({ ...fresh(), realmIndex, qi: 0, storyChapterIndex: ci, storyBeatIndex: MAIN_STORY_CHAPTERS[ci].beats.indexOf(beat) }, 0);
+    return storyConditionStatus(beat, s, 0).find((c) => c.objectiveType === "layer")!;
+  };
+  const last = at(top);
+  assert.equal(last.target, top * 9 + 1, "the last realm's first layer is the most it asks");
+  assert.ok(last.met, "and arriving there meets it");
+  const before = at(top - 1);
+  assert.equal(before.target, (top - 1) * 9 + 1 + 2, "a realm below still asks two layers more");
+  assert.ok(!before.met);
+});
+
 test("a story goal already passed asks fresh progress when its scene begins; an old save's finished scene stays finished", () => {
   const base = fresh();
   // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own;
@@ -5265,7 +5732,7 @@ test("a study's skill XP pays the levels it crosses", async () => {
 });
 
 test("a study is an order of rounds: paid up front, stopped with a refund, bounded by what it can give", async () => {
-  const { startStudy, stopStudy, maxStudyRounds, insightLeftToday, studyRests, studySkillXp, studyTechnique, masteredSec, STUDY_RULES } = await import("../src/game/study");
+  const { startStudy, stopStudy, maxStudyRounds, insightLeftToday, insightMeasure, studyRests, studySkillXp, studyTechnique, masteredSec, STUDY_RULES } = await import("../src/game/study");
   const { LIBRARY_STUDIES } = await import("../src/data/sectBuildings");
   const by = (id: string) => LIBRARY_STUDIES.find((d) => d.id === id)!;
   const t0 = new Date(2027, 0, 5, 9, 0, 0).getTime();
@@ -5277,28 +5744,30 @@ test("a study is an order of rounds: paid up front, stopped with a refund, bound
     herbs: { ...base.herbs, grass: 500, lotus: 500 },
     resources: { ...base.resources, spirit_ink: 5000, spirit_bamboo: 5000, copper_ore: 500, runic_sand: 500 },
   };
-  // Insight: a daily measure, three per Archive level; an order holds no more than is left of it.
+  // Insight: a daily measure that grows faster than the Archive's level; an order holds no more than is left of it.
   const slips = by("copy_jade_slips");
-  assert.equal(insightLeftToday(s, t0), 4 * STUDY_RULES.insightPerDayPerLevel);
-  assert.equal(maxStudyRounds(s, slips, t0), 12);
+  assert.deepEqual([0, 1, 2, 3, 4, 6, 10].map(insightMeasure), [3, 3, 8, 13, 20, 36, 80]);
+  assert.ok(STUDY_RULES.insightPerDayPerLevel > 0);
+  assert.equal(insightLeftToday(s, t0), 20);
+  assert.equal(maxStudyRounds(s, slips, t0), 20);
   let a = startStudy(s, slips.id, 1000, t0);
   const job = a.jobs!.find((j) => j.station === "library")!;
-  assert.equal(job.count, 12);
-  assert.equal(s.resources.spirit_ink! - a.resources.spirit_ink!, 12 * 3, "paid up front");
+  assert.equal(job.count, 20);
+  assert.equal(s.resources.spirit_ink! - a.resources.spirit_ink!, 20 * 3, "paid up front");
   assert.equal(startStudy(a, by("smithing_manuals").id, 1, t0), a, "one desk");
   const unit = stationDurationMs(slips.durationSec, 4);
   a = completeFinishedJobs(a, t0 + unit * 5 + 5);
   assert.equal(a.insightPoints - s.insightPoints, 5);
-  // Stopped: the seven rounds not run come back.
+  // Stopped: the rounds not run come back.
   const stopped = stopStudy(a, job.id, t0 + unit * 5 + 10);
   assert.equal(s.resources.spirit_ink! - stopped.resources.spirit_ink!, 5 * 3);
   assert.ok(!stopped.jobs!.some((j) => j.station === "library"));
   // The whole order through: today's measure is taken, tomorrow's is fresh.
-  const done = completeFinishedJobs(a, t0 + unit * 12 + 5);
-  assert.equal(done.insightPoints - s.insightPoints, 12);
-  assert.equal(studyRests(done, slips, t0 + unit * 12 + 10), "insight");
-  assert.equal(startStudy(done, slips.id, 1, t0 + unit * 12 + 10), done);
-  assert.equal(insightLeftToday(done, t0 + 24 * 3600_000), 12);
+  const done = completeFinishedJobs(a, t0 + unit * 20 + 5);
+  assert.equal(done.insightPoints - s.insightPoints, 20);
+  assert.equal(studyRests(done, slips, t0 + unit * 20 + 10), "insight");
+  assert.equal(startStudy(done, slips.id, 1, t0 + unit * 20 + 10), done);
+  assert.equal(insightLeftToday(done, t0 + 24 * 3600_000), 20);
   // Mastery goes to the technique you cultivate, then to the next you know; with all mastered the study rests
   // and takes nothing (it used to take the herbs for seconds past the cap).
   const herbal = by("herbal_contemplation");
@@ -5328,7 +5797,7 @@ test("the Shadow Hall's informants settle regions, lengthen a threat's wait and 
   const t0 = 1_800_000_000_000;
   const base = fresh();
   assert.deepEqual([0, 1, 2, 4, 6, 10].map(informants), [0, 1, 2, 3, 4, 6]);
-  assert.deepEqual([0, 2, 3, 6, 9].map(soughtPerDay), [1, 1, 2, 3, 4]);
+  assert.deepEqual([0, 1, 2, 4, 6, 9].map(soughtPerDay), [1, 1, 2, 3, 4, 5]);
   // No hall: nothing watched, nothing changed, the wait as it was.
   assert.equal(stepNetwork(base, t0), base);
   assert.equal(threatWaitHours(base), SHADOW_TUNING.waitHours);

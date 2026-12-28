@@ -8,6 +8,8 @@ import { FORGE_RECIPES, RESOURCES, getEffectiveGearStats, getGearSalvageEssence 
 import { ZONES } from "../data/martial/zones";
 import { RARITY_STEPS, nextRarity, raisedPiece, value, zoneOf } from "./reforge";
 import { getMartial } from "./martialEngine";
+import { addSkillXp, skillLevel, skillXpMult } from "./skillsEngine";
+import { outgrownXpMult } from "../data/skills/xp";
 
 export const SMELT_TUNING = {
   /** Creature material (the piece's own hunting ground) per smelt, by rarity. A re-roll costs 2, a rarity step 6×. */
@@ -18,7 +20,36 @@ export const SMELT_TUNING = {
   stones: 0.1,
   /** Pieces that fuse into one of the next rarity. */
   fuseCount: 3,
+  /** Forging experience, as a share of what forging the piece gives: the anvil's other work taught nothing (a save
+   *  with 293 pieces forged and hundreds smelted sat at a Forging level far under its other crafts; Dec 2026).
+   *  A smelt gives this share, more per rarity step; a fuse gives a whole forging of the piece it makes. */
+  smeltXp: 0.25,
+  smeltXpPerRarity: 0.25,
+  fuseXp: 1,
 };
+
+/** Forging experience from melting this piece down (before the bonuses every experience gain takes). */
+export function smeltXp(g: GearInstance): number {
+  const recipe = FORGE_RECIPES.find((r) => r.id === g.recipeId);
+  if (!recipe) return 0;
+  const step = Math.max(0, RARITY_STEPS.indexOf(g.rarity));
+  return recipe.xp * SMELT_TUNING.smeltXp * (1 + step * SMELT_TUNING.smeltXpPerRarity);
+}
+
+/** Forging experience from fusing three pieces into this one. */
+export function fuseXp(made: GearInstance): number {
+  const recipe = FORGE_RECIPES.find((r) => r.id === made.recipeId);
+  if (!recipe) return 0;
+  return recipe.xp * SMELT_TUNING.fuseXp * (1 + Math.max(0, RARITY_STEPS.indexOf(made.rarity)) * SMELT_TUNING.smeltXpPerRarity);
+}
+
+/** The anvil's experience as it is added: the bonuses forging takes, and less for work far below your level. */
+export function anvilXp(state: GameState, raw: number, pieces: GearInstance[]): number {
+  if (raw <= 0 || pieces.length === 0) return 0;
+  const lv = skillLevel(state, "forging");
+  const req = Math.max(...pieces.map((g) => FORGE_RECIPES.find((r) => r.id === g.recipeId)?.reqSkillLevel ?? 1));
+  return Math.round(raw * skillXpMult(state, "forging") * outgrownXpMult(lv, req));
+}
 
 export interface SmeltYield {
   essence: number;
@@ -157,6 +188,9 @@ export function duplicateGear(state: GameState, maxRarity: GearRarity): GearInst
 
 const logLine = (state: GameState, text: string) => [`Day ${state.day}: ${text}`, ...state.log].slice(0, 30);
 
+/** Forging experience melting (or taking apart) these pieces gives now, as it will be added. */
+export const smeltXpFor = (state: GameState, pieces: GearInstance[]): number => anvilXp(state, pieces.reduce((n, g) => n + smeltXp(g), 0), pieces);
+
 /** Melt these pieces (worn and locked ones are skipped). One log line. */
 export function smeltGear(state: GameState, uids: string[]): GameState {
   const want = new Set(uids);
@@ -172,13 +206,15 @@ export function smeltGear(state: GameState, uids: string[]): GameState {
     y.stones ? `+${y.stones} Spirit Stones` : "",
   ].filter(Boolean);
   const what = pieces.length === 1 ? pieces[0].name : `${pieces.length} pieces`;
-  return {
-    ...state,
-    stones: state.stones + y.stones,
-    resources,
-    inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)),
-    log: logLine(state, `Smelted ${what}: ${parts.join(", ")}.`),
-  };
+  const xp = smeltXpFor(state, pieces);
+  if (xp > 0) parts.push(`+${xp.toLocaleString()} Forging XP`);
+  // The experience first, so the work's own line stays on top of a level it crossed.
+  const next = addSkillXp(
+    { ...state, stones: state.stones + y.stones, resources, inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)) },
+    "forging",
+    xp
+  );
+  return { ...next, log: logLine(next, `Smelted ${what}: ${parts.join(", ")}.`) };
 }
 
 export interface FuseGroup {
@@ -261,7 +297,9 @@ function fuseOnce(state: GameState, uids: string[]): { state: GameState; to: Gea
 export function fuseGear(state: GameState, uids: string[]): GameState {
   const r = fuseOnce(state, uids);
   if (!r) return state;
-  return { ...r.state, log: logLine(state, `Fused three ${r.piece.baseName ?? r.piece.name} into one of ${r.to} quality!`) };
+  const xp = anvilXp(state, fuseXp(r.piece), [r.piece]);
+  const next = addSkillXp(r.state, "forging", xp);
+  return { ...next, log: logLine(next, `Fused three ${r.piece.baseName ?? r.piece.name} into one of ${r.to} quality!`) };
 }
 
 /** What a fuse would make (nothing changes): the raised piece, or null. */
@@ -293,7 +331,9 @@ export function fuseAllWithPieces(state: GameState): { state: GameState; pieces:
   }
   if (used === 0) return { state, pieces };
   const list = RARITY_STEPS.filter((k) => made[k]).map((k) => `${made[k]} ${k}`);
-  return { state: { ...next, log: logLine(state, `Fused ${used} pieces into ${used / SMELT_TUNING.fuseCount}: ${list.join(", ")}.`) }, pieces };
+  const xp = anvilXp(state, pieces.reduce((n, g) => n + fuseXp(g), 0), pieces);
+  const taught = addSkillXp(next, "forging", xp);
+  return { state: { ...taught, log: logLine(taught, `Fused ${used} pieces into ${used / SMELT_TUNING.fuseCount}: ${list.join(", ")}.`) }, pieces };
 }
 
 /** Keep (lock) a piece, or let it go again. */

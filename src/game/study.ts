@@ -6,8 +6,9 @@
 // - mastery goes to the technique you cultivate, or, once that is mastered, to the next one you know that is not
 //   (it used to take the herbs and add seconds past the cap); with every technique mastered the study rests;
 // - craft experience grows with the craft's own level, so a manual is still worth reading at Lv.60;
-// - Dao Insight has a daily measure, three a day per Archive level: the tree's 849 Insight would otherwise fall to
-//   two nights of copying slips. The Spirit-Gathering Array's Insight comes out of the same measure
+// - Dao Insight has a daily measure that grows faster than the Archive's level (insightMeasure: 3, 8, 13, 20 … 80 at
+//   Lv.10; it was a flat three a level, so a tall Archive was barely worth more than a low one): the tree's 849
+//   Insight would otherwise fall to two nights of copying slips. The Spirit-Gathering Array's Insight comes out of the same measure
 //   (game/consumables.ts): used in number, a thousand scrolls were the whole tree in one tap.
 
 import type { GameState } from "../types/game";
@@ -19,8 +20,9 @@ import { createJob, getJob, jobUnitsDue, stationDurationMs, type TimedJob } from
 import { addSkillXp } from "./skillsEngine";
 
 export const STUDY_RULES = {
-  /** Dao Insight the desk can yield in a day, per Archive level. */
+  /** Dao Insight the desk can yield in a day: this much per Archive level, and half the level squared on top. */
   insightPerDayPerLevel: 3,
+  insightPerDayPerLevelSq: 0.5,
   /** A manual's experience grows by this much per level of its craft. */
   skillXpPerLevel: 0.05,
 } as const;
@@ -44,9 +46,15 @@ export function studyTechnique(state: GameState): string | null {
   return TECHNIQUES.find((t) => known.has(t.id) && !mastered(state, t.id))?.id ?? null;
 }
 
+/** Dao Insight the desk can yield in a day at this Archive level. */
+export function insightMeasure(level: number): number {
+  const L = Math.max(1, level);
+  return L * STUDY_RULES.insightPerDayPerLevel + Math.floor(L * L * STUDY_RULES.insightPerDayPerLevelSq);
+}
+
 /** Dao Insight the desk may still yield today. */
 export function insightLeftToday(state: GameState, now = Date.now()): number {
-  const cap = Math.max(1, state.buildings.scripture_tower ?? 0) * STUDY_RULES.insightPerDayPerLevel;
+  const cap = insightMeasure(state.buildings.scripture_tower ?? 0);
   const used = state.studyInsight?.day === dayKey(now) ? state.studyInsight.n : 0;
   return Math.max(0, cap - used);
 }

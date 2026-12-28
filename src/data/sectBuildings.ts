@@ -449,7 +449,7 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       SCROLL_RECIPES.forEach((s) => add(s.minWorkshopLevel, `Recipe: ${s.name}`));
       break;
     case "scripture_tower":
-      perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation", "Each level: Meditation skill XP +3%");
+      perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation", "Each level: Meditation skill XP +3%", "Each level: more Dao Insight from study in a day (3, 8, 13, 20, 27, 36 … 80 at Lv.10)");
       add(1, "Grand Archive & Art Gallery (Characters, Items, Enemies, Worlds, All Art)");
       LIBRARY_STUDIES.forEach((s) => add(s.minLevel, `Study: ${s.name}`));
       TECHNIQUES.filter((t) => t.unlockTowerLevel > 0).forEach((t) =>
@@ -486,10 +486,16 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       break;
     }
     case "jade_pavilion":
-      perLevel.push("Each level: +8% passive Qi from the companion aura (it adds to the Taiyi Dual-Harmony Method)");
+      perLevel.push(
+        "Each level: +8% passive Qi from the companion aura (it adds to the Taiyi Dual-Harmony Method) · gatherings build bonds 4% more",
+        "Every 3rd level: +1 bond per gift",
+        "From Lv.5, each level: a companion's next talk comes half an hour sooner (to 6 h)",
+        "From Lv.5, every 2nd level: the burners make a Lotus Incense more each day"
+      );
+      add(5, "The burners are lit: 1 Lotus Incense a day, away too");
       break;
     case "shadow_hall":
-      perLevel.push("Each level: threats wait 2h longer · +15% campaign spoils · +2 Influence per conquest", "Every 2nd level: an informant (Order +4 a day in a region)", "Every 3rd level: a rumour more each day");
+      perLevel.push("Each level: threats wait 2h longer · +15% campaign spoils · +2 Influence per conquest", "Every 2nd level: an informant (Order +4 a day in a region)", "Every 2nd level: a rumour more each day");
       break;
     default:
       break;

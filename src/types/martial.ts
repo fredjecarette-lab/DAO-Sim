@@ -8,6 +8,8 @@ export type CombatStyle = "blade" | "flyingsword" | "spellcraft";
 /** The fighting skills: a style (how often your blows land: Attack), Might (how hard: Strength), Iron Body (how
  *  often you are hit: Defence) and Vitality (your health: Hitpoints). The Martial overhaul, Dec 2026. */
 export type CombatStance = "balanced" | "precise" | "fierce" | "guarded";
+/** What a ground is hunted for (game/huntFocus.ts): each gives up some of the rest. */
+export type HuntFocus = "even" | "spoils" | "training" | "trophies";
 
 export type CombatSkillId = CombatStyle | "might" | "ironbody" | "vitality";
 
@@ -123,6 +125,10 @@ export interface MartialState {
   /** Where your fighting XP goes (the stances, Dec 2026): Balanced shares it; Precise to your style (landing blows),
    *  Fierce to Might (damage), Guarded to Iron Body (guard). Vitality always gains a share. Optional: Balanced. */
   stance?: CombatStance;
+  /** What each ground is hunted for (zone id → focus; none is even), kept until changed (game/huntFocus.ts). */
+  focus?: Record<string, HuntFocus>;
+  /** The week's hunt: this local week's kills made the asked way per ground, and the grounds already paid. */
+  weekly?: { week: number; kills: Record<string, number>; paid: string[] };
   /** The spoils of the latest kill(s), for the live view to show them flying out (optional). */
   lastSpoils?: { at: number; monsterId: string; kills: number; stones: number; drops: Partial<Record<string, number>>; trophy?: "new" | "again" };
 }

@@ -186,6 +186,8 @@ const RunningJobBody: React.FC<
                   · {job.failed} {FAIL_RULES[job.station]?.word ?? "lost"}
                 </span>
               )}
+              {/* Rounds a Thrifty speciality gave their materials back (game/speciality.ts). */}
+              {(job.spared ?? 0) > 0 && <span className="ml-1 text-gold">· {job.spared} spared</span>}
             </div>
           )}
         </div>

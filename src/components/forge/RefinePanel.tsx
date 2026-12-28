@@ -38,7 +38,7 @@ import {
   temperCostAt,
   temperDiscount,
 } from "../../game/refinery";
-import { SMELT_ESSENCE_PER_FORGE_LEVEL } from "../../game/gearSmelt";
+import { SMELT_ESSENCE_PER_FORGE_LEVEL, smeltXpFor } from "../../game/gearSmelt";
 import { gearStatLine, wornByMap } from "../character/gear";
 import { ArtHero, ArtSeal, Button, Chip, FilterChips, ItemIcon, Panel, ScrollHeader, Seal, SmoothCollapse, cx, rarityGlow, resolveItemArt } from "../ui";
 import { formatNum } from "../../utils/formatNum";
@@ -92,12 +92,13 @@ const power = (g: GearInstance) => getEffectiveGearStats(g).power;
 const gearArt = (g: GearInstance) => resolveItemArt("gear", g.slot, g.recipeId, false).src;
 
 /** A cost or a yield as small chips, each with what you have when it is a cost. */
-const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats?: Partial<Record<ResourceKey, number>>; gain?: boolean }> = ({
+const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats?: Partial<Record<ResourceKey, number>>; gain?: boolean; xp?: number }> = ({
   game,
   essence,
   stones,
   mats,
   gain,
+  xp,
 }) => {
   const chip = "inline-flex items-center gap-1 rounded-full border py-0.5 pl-1 pr-2.5 text-[12px] font-semibold tabular-nums";
   const tone = (ok: boolean) => (gain ? "border-jade/30 bg-jade/10 text-jade" : ok ? "border-ink/15 bg-paper-4/60 text-ink-2" : "border-vermilion/40 bg-vermilion/10 text-vermilion");
@@ -122,6 +123,8 @@ const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats
         </span>
       ))}
       {stones ? <span className={cx(chip, "pl-2.5", tone(game.stones >= stones))}>{sign}{formatNum(stones)}◆</span> : null}
+      {/* The anvil's work teaches Forging (gearSmelt.ts smeltXpFor). */}
+      {xp ? <span className={cx(chip, "pl-2.5", tone(true))}>+{formatNum(xp)} Forging XP</span> : null}
     </div>
   );
 };
@@ -282,6 +285,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
   const spares = useMemo(() => Object.fromEntries(SMELT_GRADES.map((r) => [r, spareGear(game, r)])) as Record<GearRarity, GearInstance[]>, [game]);
   const spareList = spares[upTo] ?? [];
   const spareYield = totalYield(spareList, forgeLv);
+  const spareXp = smeltXpFor(game, spareList);
   const spareParts = useMemo(() => {
     const out: Partial<Record<ResourceKey, number>> = {};
     spareList.forEach((x) => (Object.entries(breakdownYield(x, forgeLv)) as [ResourceKey, number][]).forEach(([k, n]) => (out[k] = (out[k] ?? 0) + n)));
@@ -500,7 +504,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                 <div className="mb-1.5 flex items-center gap-2 text-[12.5px] font-bold text-ink">
                   <ArtSeal category="refine" id="smelt" glyph="熔" size={22} /> Smelt
                 </div>
-                <Chips game={game} gain essence={spareYield.essence} stones={spareYield.stones} mats={spareYield.materials} />
+                <Chips game={game} gain essence={spareYield.essence} stones={spareYield.stones} mats={spareYield.materials} xp={spareXp} />
                 <Button
                   variant={bulkConfirm === "smelt" ? "primary" : "ghost"}
                   size="sm"
@@ -521,7 +525,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                   <div className="mb-1.5 flex items-center gap-2 text-[12.5px] font-bold text-ink">
                     <ArtSeal category="refine" id="breakdown" glyph="拆" size={22} /> Break down
                   </div>
-                  <Chips game={game} gain mats={spareParts} />
+                  <Chips game={game} gain mats={spareParts} xp={spareXp} />
                   <Button
                     variant={bulkConfirm === "breakdown" ? "primary" : "ghost"}
                     size="sm"
@@ -734,7 +738,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         const y = smeltYield(g, forgeLv);
         return (
           <div className="space-y-2">
-            <Chips game={game} gain essence={y.essence} stones={y.stones} mats={y.material ? { [y.material.key]: y.material.amount } : undefined} />
+            <Chips game={game} gain essence={y.essence} stones={y.stones} mats={y.material ? { [y.material.key]: y.material.amount } : undefined} xp={smeltXpFor(game, [g])} />
             <Button
               variant={confirm ? "primary" : "ghost"}
               block
@@ -755,7 +759,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
           return <p className="text-[12.5px] text-ink-3">{g.locked ? "Kept pieces stay whole" : worn.has(g.uid) ? "Take it off to break it down" : "Its blueprint used no materials"}</p>;
         return (
           <div className="space-y-2">
-            <Chips game={game} gain mats={breakdownYield(g, forgeLv)} />
+            <Chips game={game} gain mats={breakdownYield(g, forgeLv)} xp={smeltXpFor(game, [g])} />
             <Button
               variant={confirm ? "primary" : "ghost"}
               block

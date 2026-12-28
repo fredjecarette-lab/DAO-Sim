@@ -9,7 +9,8 @@
 import type { GameState, GearAffixStat, GearInstance, GearRarity, ResourceKey } from "../types/game";
 import { FORGE_RECIPES, RESOURCES, rollAffixes } from "../data/craftingData";
 import { canAfford, canReroll, reforgeCost, value, type ReforgeCost } from "./reforge";
-import { canSmelt, forgeLevelOf } from "./gearSmelt";
+import { canSmelt, forgeLevelOf, smeltXpFor } from "./gearSmelt";
+import { addSkillXp } from "./skillsEngine";
 
 export const REFINE_TUNING = {
   /** Temper costs this much less per Forge level, up to `temperDiscountMax`. */
@@ -179,10 +180,9 @@ export function breakDownGear(state: GameState, uids: string[]): GameState {
   const gone = new Set(pieces.map((g) => g.uid));
   const what = pieces.length === 1 ? pieces[0].name : `${pieces.length} pieces`;
   const parts = (Object.entries(got) as [ResourceKey, number][]).map(([k, n]) => `+${n} ${resName(k)}`);
-  return {
-    ...state,
-    resources,
-    inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)),
-    log: logLine(state, `Broke down ${what}: ${parts.join(", ")}.`),
-  };
+  // Taking a piece apart teaches what melting it does (gearSmelt.ts SMELT_TUNING.smeltXp).
+  const xp = smeltXpFor(state, pieces);
+  if (xp > 0) parts.push(`+${xp.toLocaleString()} Forging XP`);
+  const next = addSkillXp({ ...state, resources, inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)) }, "forging", xp);
+  return { ...next, log: logLine(next, `Broke down ${what}: ${parts.join(", ")}.`) };
 }

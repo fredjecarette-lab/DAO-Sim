@@ -34,6 +34,8 @@ import { MeditationPage, RitesPage } from "./InnerArtsPages";
 import { MilestonesList } from "./MilestonesList";
 import { ProductionStation } from "./ProductionStation";
 import { SkillSeal, SkillXpStrip, fmtNum } from "./skillUi";
+import { SpecialityCard, SpecialityLine } from "./Speciality";
+import { specialityPending } from "../../game/speciality";
 
 export interface LifeSkillsViewProps {
   game: GameState;
@@ -212,8 +214,12 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
       type="button"
       onClick={onOpen}
       aria-label={`${def.name}, level ${p.level}`}
-      className="ui-panel pressable flex min-h-[84px] w-full min-w-0 flex-col p-2.5 text-left"
+      className="ui-panel pressable relative flex min-h-[84px] w-full min-w-0 flex-col p-2.5 text-left"
     >
+      {/* A speciality open and not yet chosen (game/speciality.ts): a quiet dot, never a pop-up. */}
+      {specialityPending(game, skill) > 0 && (
+        <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold shadow-[0_0_6px_var(--gold)]" aria-label="Speciality to choose" />
+      )}
       <span className="flex w-full items-center gap-2">
         <SkillSeal skill={skill} size={34} />
         <span className="min-w-0 flex-1">
@@ -353,6 +359,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
             <div className="min-w-0 flex-1">
               <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
               <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
+              <SpecialityLine game={game} skill={skill} className="mt-1" />
             </div>
             <WorkmateButton game={game} skill={skill} onPick={(id) => props.actions.setWorkmate(skill, id)} />
             <GarbButton game={game} skill={skill} />
@@ -471,6 +478,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
         )}
       </Panel>
       {combat && <CombatSkillPage game={game} skill={skill} />}
+      <SpecialityCard game={game} skill={skill} onChoose={props.actions.chooseSpeciality} />
       <MilestonesList game={game} skill={skill} />
     </div>
   );

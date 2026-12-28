@@ -11,7 +11,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { activeHuntView } from "../../game/huntView";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
-import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
+import type { CombatStyle, HuntFocus, MonsterDef, ZoneDef } from "../../types/martial";
+import { FOCUS_ORDER, HUNT_FOCUS, askLabel, askMet, focusOf, weeklyProgress, weeklyReward } from "../../game/huntFocus";
 import { GEAR_LINE_RECIPES } from "../../data/martial/gearLines";
 import { getCollection } from "../../game/collectionLog";
 import { ZONES } from "../../data/martial/zones";
@@ -49,6 +50,7 @@ import {
 } from "../../game/martialEngine";
 import type { MartialActions } from "../../hooks/useMartialActions";
 import { Button, FoldToggle, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx, resolveItemArt } from "../ui";
+import { Segmented } from "../ui/Segmented";
 import type { SealTone } from "../ui";
 import { PlaceBanner, Tag } from "./parts";
 import { useSleek } from "../../utils/uiStyle";
@@ -354,6 +356,7 @@ export const HuntingGrounds: React.FC<{
                         {zoneKills(game, zone) > 0 && <Tag>{formatNum(zoneKills(game, zone))} slain</Tag>}
                         {groundMastered(game, zi) && <Tag tone="gold">Mastered</Tag>}
                         {huntZone === zi && <Tag tone="vermilion">Hunting</Tag>}
+                        {focusOf(game, zone.id) !== "even" && <Tag>{HUNT_FOCUS[focusOf(game, zone.id)].name}</Tag>}
                         {outgrown && !groundMastered(game, zi) && <Tag>Outgrown</Tag>}
                       </>
                     ) : (
@@ -410,6 +413,7 @@ export const HuntingGrounds: React.FC<{
                     <PlaceBanner src={artFor("zones", zone.id, "mid")} className="mb-2 h-[110px] w-full" />
                     <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
                     <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
+                    <GroundFocus game={game} zi={zi} onFocus={(f) => actions.setFocus(zone.id, f)} />
                     <ul className="divide-y divide-[color:var(--hairline)]">
                       {zoneCreatures(zone).map((mon) => (
                         <MonsterRow
@@ -523,6 +527,39 @@ const MASTERED_LINES = [
   "“They scatter before you draw. Let's go where something still fights back.”",
   "“You've learned every trick these creatures know. Shall we find new ones?”",
 ];
+
+/** What this ground is hunted for, and its week's hunt (game/huntFocus.ts): one tray, one fact line, one bar. */
+const GroundFocus: React.FC<{ game: GameState; zi: number; onFocus: (f: HuntFocus) => void }> = ({ game, zi, onFocus }) => {
+  const zone = ZONES[zi];
+  const focus = focusOf(game, zone.id);
+  const wk = weeklyProgress(game, zi);
+  const met = !wk.done && askMet(game, zi, wk.ask, combatGear(game).sets);
+  const r = weeklyReward(zi);
+  return (
+    <div className="mb-2 space-y-1.5">
+      <Segmented
+        label="Hunt for"
+        value={focus}
+        onChange={onFocus}
+        options={FOCUS_ORDER.map((f) => ({ id: f, label: <span className="text-[11.5px] font-bold leading-tight">{HUNT_FOCUS[f].name}</span> }))}
+      />
+      <p className="px-0.5 text-[11.5px] leading-snug text-ink-3">{HUNT_FOCUS[focus].line}</p>
+      <div className="rounded-md border border-ink/10 bg-paper-2/70 px-2.5 py-2">
+        <div className="flex items-baseline gap-2 text-[12px]">
+          <span className="shrink-0 font-bold text-ink">This week</span>
+          <span className={cx("min-w-0 flex-1 truncate font-semibold", wk.done ? "text-ink-3" : met ? "text-jade" : "text-ink-2")}>{askLabel(wk.ask)}</span>
+          <span className="shrink-0 tabular-nums text-ink-3">{wk.done ? "Done" : `${wk.kills}/${wk.need}`}</span>
+        </div>
+        <ProgressBar value={wk.kills / wk.need} size="sm" tone={wk.done ? "gold" : "jade"} label={`This week ${wk.kills} of ${wk.need}`} className="mt-1.5" />
+        {!wk.done && (
+          <p className="mt-1 truncate text-[11px] tabular-nums text-ink-3">
+            +{formatNum(r.stones)}◆ · +{r.essence} Essence{r.material ? ` · +${r.material.amount} ${RESOURCES[r.material.key]?.name ?? "spoils"}` : ""}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const GroundMastered: React.FC<{ game: GameState; zi: number; companionName?: string; onMoveOn: (zoneId: string, monsterId: string) => void }> = ({
   game,
@@ -820,6 +857,8 @@ const MonsterSheet: React.FC<{
   const tier = bestiaryTier(kills);
   const isBoss = mon?.rank === 10;
   const unfelled = Boolean(isBoss && zone && !m.bossesDefeated.includes(zone.id));
+  // The odds below are this ground's, as it is hunted now (game/huntFocus.ts).
+  const finds = zone ? HUNT_FOCUS[focusOf(game, zone.id)].finds : 1;
   // The creature itself, large across the top of the sheet (playtest: it was a small icon by the name); its
   // cut-out stands in a soft glow, a dark silhouette until you have met it.
   const heroArt = mon ? artFor("creatures", mon.id) : undefined;
@@ -893,7 +932,7 @@ const MonsterSheet: React.FC<{
                 ? ZONES[zi + 1]
                   ? `first kill opens ${ZONES[zi + 1].name} and drops its legendary`
                   : "first kill drops its legendary"
-                : `gear 1 in ${Math.round(1 / T.guardianGearChance)} · cub 1 in ${CUB_ODDS}`}
+                : `gear 1 in ${Math.round(1 / (T.guardianGearChance * finds))} · cub 1 in ${Math.round(CUB_ODDS / finds)}`}
             </p>
           )}
           {isBoss && <GuardianMarks kills={kills} />}
@@ -949,7 +988,7 @@ const MonsterSheet: React.FC<{
             )}
             {!isBoss && (
               <p className="mt-1 text-[11.5px] text-ink-3">
-                Gear · 1 in {mon.rank === 9 ? Math.round(1 / T.eliteGearChance) : Math.round(1 / T.gearChance)} kills
+                Gear · 1 in {Math.round(1 / ((mon.rank === 9 ? T.eliteGearChance : T.gearChance) * finds))} kills
                 {zone?.gear ? ` (${zone.gear.setName})` : ""}
               </p>
             )}

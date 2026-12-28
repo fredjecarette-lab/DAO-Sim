@@ -19,7 +19,8 @@ import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden"
 import { gardenPlan, tendGardenMandate } from "./gardenMandate";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { outgrownXpMult, paceXpMult } from "../data/skills/xp";
-import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, holdRates, stepLifeSkills } from "./skillsEngine";
+import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, holdRates, stepLifeSkills, thriftReturn } from "./skillsEngine";
+import { rollPlenty, specialityGearRarity, specialityXp } from "./speciality";
 import { collectLifeBonuses } from "../data/skills/bonuses";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
@@ -251,6 +252,18 @@ let batchRates: ReturnType<typeof calculateEconomyRates> | null = null;
 export function finishJob(prev: GameState, job: TimedJob, at = Date.now()): GameState {
   // A round of study at the Archive's desk (game/study.ts): it cannot fail, and it is bounded by its own day.
   if (job.station === "library") return finishStudyRound(prev, job, (batchRates ?? calculateEconomyRates(prev)).skillBonuses.skillXpMult, at);
+  const done = finishCraftUnit(prev, job);
+  if (done === prev) return prev;
+  // A Thrifty speciality (game/speciality.ts): now and then the round's materials come back, whatever came of it.
+  const kept = thriftReturn(done, job);
+  if (kept !== done) sparedTally += 1;
+  return kept;
+}
+
+/** Rounds a Thrifty speciality gave their materials back, since completeFinishedJobs last looked (a job's tally). */
+let sparedTally = 0;
+
+function finishCraftUnit(prev: GameState, job: TimedJob): GameState {
   // A unit can fail (burnt, spoiled, smudged) while the recipe is new to you: its materials are gone and it teaches
   // nothing (data/skills/failure.ts). Counted, so the station and the loot feed can show it.
   if (Math.random() < craftFailChance(prev, job.station, job.targetId, Boolean(job.focused))) {
@@ -271,7 +284,8 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const type = def.key;
     const rates = batchRates ?? calculateEconomyRates(prev);
     const bonusYield = Math.random() < rates.skillBonuses.bonusPillChance ? 1 : 0;
-    const count = 1 + bonusYield;
+    // A Plenty speciality (game/speciality.ts): now and then a second pill.
+    const count = 1 + bonusYield + rollPlenty(prev, "alchemy");
     return {
       ...prev,
       pills: { ...prev.pills, [type]: (prev.pills[type] ?? 0) + count },
@@ -282,8 +296,8 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
         prev.log,
         prev.day,
         bonusYield > 0
-          ? `Masterwork alchemy! Refined 2x ${def.name}${focusNote}.`
-          : `Refined ${def.name}${focusNote}.`
+          ? `Masterwork alchemy! Refined ${count}x ${def.name}${focusNote}.`
+          : `Refined ${count > 1 ? `${count}x ` : ""}${def.name}${focusNote}.`
       ),
     };
   }
@@ -293,16 +307,15 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const rates = batchRates ?? calculateEconomyRates(prev);
     const forgeLvl = prev.buildings.artifact_forge ?? 0;
     const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
-    const rarity = rollGearRarity(
-      forgeLvl,
-      skillLvl,
-      Boolean(prev.stewards.workshop),
-      rates.skillBonuses.rareForgeBonus
+    // The forge's speciality (game/speciality.ts): a grade finer now and then, or never Common.
+    const rarity = specialityGearRarity(
+      prev,
+      rollGearRarity(forgeLvl, skillLvl, Boolean(prev.stewards.workshop), rates.skillBonuses.rareForgeBonus)
     );
     const item = createGearInstance(recipe, rarity);
     // Through addSkillXp with the pace curve, like every craft (it skipped both, and the level rewards with them).
     const forgeLv = getIdleSkillLevel(prev.skillXp.forging ?? 0);
-    const forgeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(forgeLv, recipe.reqSkillLevel) * paceXpMult("forging", forgeLv));
+    const forgeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(forgeLv, recipe.reqSkillLevel) * paceXpMult("forging", forgeLv) * (1 + specialityXp(prev, "forging")));
     return addSkillXp({
       ...prev,
       inventoryGear: [item, ...prev.inventoryGear],
@@ -337,19 +350,21 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const spec = SPECIALTY_BY_KEY.get(key);
     const firstSpecialty = Boolean(spec) && !(prev.specialtiesMade ?? []).includes(key);
     const scribeLv = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
-    const scribeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(scribeLv, recipe.reqSkillLevel) * paceXpMult("scribing", scribeLv));
+    const scribeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(scribeLv, recipe.reqSkillLevel) * paceXpMult("scribing", scribeLv) * (1 + specialityXp(prev, "scribing")));
+    // A Plenty speciality (game/speciality.ts): now and then a second talisman.
+    const twin = rollPlenty(prev, "scribing");
     return addSkillXp({
       ...prev,
       resources,
       ...(firstSpecialty ? { specialtiesMade: [...(prev.specialtiesMade ?? []), key] } : null),
-      scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
+      scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 + twin },
       counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
       discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
       log: appendLog(
         prev.log,
         prev.day,
-        `Scribed ${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.` +
+        `Scribed ${twin ? "2x " : ""}${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.` +
           (firstSpecialty && spec ? ` The first of its kind: ${effectsText(spec.permanent)} for good.` : "")
       ),
     }, "scribing", scribeXp);
@@ -387,6 +402,14 @@ const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
 
 const CRAFT_SKILL: Partial<Record<string, import("../types/game").IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
 
+/** How many of a bulk job's item you hold (pills, talismans, dishes); null for a station that makes pieces. */
+function craftStock(state: GameState, job: TimedJob): number | null {
+  if (job.station === "alchemy") return state.pills[job.targetId as keyof GameState["pills"]] ?? 0;
+  if (job.station === "scribe") return state.scrolls[job.targetId as keyof GameState["scrolls"]] ?? 0;
+  if (job.station === "cooking") return state.lifeSkills?.dishes?.[job.targetId] ?? 0;
+  return null;
+}
+
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
   // The builders are free and a hall waits its turn (its materials were short when the last work ended).
   if (prev.buildQueue?.length && !(prev.jobs ?? []).some((j) => j.station === "build")) prev = startNextQueued(prev, now);
@@ -408,6 +431,8 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     // oldest piece instead, so every forge celebrated the same old item; owner, Dec 2026).
     const gearBefore = job.station === "forge" ? new Set(next.inventoryGear.map((g) => g.uid)) : null;
     const failedBefore = next.counters?.failedCrafts ?? 0;
+    const madeBefore = craftStock(next, job);
+    sparedTally = 0;
     batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
     holdRates(batchRates ? { rates: batchRates, bonuses: collectLifeBonuses(next, now) } : null);
     try {
@@ -418,12 +443,19 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
       holdRates(null);
     }
     const failed = (next.counters?.failedCrafts ?? 0) - failedBefore;
+    const spared = sparedTally;
     // Now and then a sealed slip for a treasure trail (game/trails.ts), about once an hour of crafting.
     const craftSkill = CRAFT_SKILL[job.station];
     if (craftSkill && due > (job.unitsDone ?? 0)) next = rollSlipForCrafting(next, craftSkill, due - (job.unitsDone ?? 0), job.durationMs / Math.max(1, job.count ?? 1), now);
     // A running order keeps its tally of failures (the job card: "37 made · 5 burnt").
-    if (failed > 0 && job.endsAt > now) {
-      next = { ...next, jobs: (next.jobs ?? []).map((j) => (j.id === job.id ? { ...j, failed: (j.failed ?? 0) + failed } : j)) };
+    // And of the rounds a Thrifty speciality gave their materials back ("· 4 spared").
+    if ((failed > 0 || spared > 0) && job.endsAt > now) {
+      next = {
+        ...next,
+        jobs: (next.jobs ?? []).map((j) =>
+          j.id === job.id ? { ...j, ...(failed > 0 ? { failed: (j.failed ?? 0) + failed } : null), ...(spared > 0 ? { spared: (j.spared ?? 0) + spared } : null) } : j
+        ),
+      };
     }
     const gear = gearBefore ? next.inventoryGear.filter((g) => !gearBefore.has(g.uid)).map((g) => ({ name: g.name, rarity: g.rarity, slot: g.slot, recipeId: g.recipeId })) : [];
     // Just finished (not a catch-up after time away): show the pieces arriving. Async, as this runs inside a
@@ -431,7 +463,9 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     const fresh = due - (job.unitsDone ?? 0);
     if (craftLootListener && fresh > 0 && LOOT_STATIONS.has(job.station) && (job.endsAt > now || now - job.endsAt < 5000)) {
       const fn = craftLootListener;
-      window.setTimeout(() => fn(job, fresh - failed, gear, failed), 0);
+      // What was really made: a second pill, talisman or dish (a Plenty speciality, a masterwork) counts in the feed.
+      const made = madeBefore === null ? fresh - failed : Math.max(fresh - failed, (craftStock(next, job) ?? 0) - madeBefore);
+      window.setTimeout(() => fn(job, made, gear, failed), 0);
     }
   }
   // A hall is done: the next in the builders' queue starts from the moment it ended (game/buildQueue.ts), and after

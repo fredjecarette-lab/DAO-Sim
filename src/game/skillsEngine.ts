@@ -64,6 +64,7 @@ import {
 import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
 import { mateCraft, stepWorkTogether } from "./workTogether";
+import { rollPlenty, specialityFailMult, specialityThrift, specialityTimeMult, specialityXp } from "./speciality";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
@@ -145,7 +146,8 @@ const ratesOf = (state: GameState) => heldRates?.rates ?? calculateEconomyRates(
 export function skillXpMult(state: GameState, skill: IdleSkillId, b?: LifeBonuses): number {
   const bonuses = b ?? heldRates?.bonuses ?? collectLifeBonuses(state);
   const rates = ratesOf(state);
-  return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses)) * paceXpMult(skill, skillLevel(state, skill));
+  // A Sure hand speciality (game/speciality.ts) teaches a tenth more, on top of everything else.
+  return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses)) * paceXpMult(skill, skillLevel(state, skill)) * (1 + specialityXp(state, skill));
 }
 
 // -----------------------------------------------------------------------------
@@ -1009,7 +1011,8 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
   const skill = STATION_SKILL[station];
   if (!skill) return null;
   const b = heldRates?.bonuses ?? collectLifeBonuses(state);
-  const speed = craftSpeedMult(state, skill, b);
+  // A Swift speciality (game/speciality.ts) takes its share off every round of the craft, after every other bonus.
+  const speed = craftSpeedMult(state, skill, b) / specialityTimeMult(state, skill);
   const lvl = skillLevel(state, skill);
   const need = (req: number) => (lvl < req ? `Needs ${SKILL_DEFS[skill].name} Lv.${req}` : null);
   const bld = (id: string) => state.buildings?.[id] ?? 0;
@@ -1113,7 +1116,19 @@ export function craftFailChance(state: GameState, station: JobStation, targetId:
       ? SCROLL_RECIPES.find((r) => r.key === targetId)?.reqSkillLevel
       : undefined;
   if (req === undefined) return 0;
-  return failChance(station, skillLevel(state, skill), req, stationBuildingLevel(state, station), focused);
+  // A Sure hand speciality (game/speciality.ts) halves it.
+  return failChance(station, skillLevel(state, skill), req, stationBuildingLevel(state, station), focused) * specialityFailMult(state, skill);
+}
+
+/** A Thrifty speciality (game/speciality.ts): now and then a finished round gives its herbs and materials back (not
+ *  its Spirit Stones). The same state when it doesn't; no number is drawn without the speciality. */
+export function thriftReturn(state: GameState, job: Pick<TimedJob, "station" | "unitCost">): GameState {
+  const skill = STATION_SKILL[job.station];
+  const cost = job.unitCost;
+  if (!skill || !cost || !(cost.resources || cost.herbs)) return state;
+  const p = specialityThrift(state, skill);
+  if (!(p > 0) || Math.random() >= p) return state;
+  return payCost(state, { resources: cost.resources, herbs: cost.herbs }, 1, +1);
 }
 
 /** The level from which this recipe never fails, or null if it can't. */
@@ -1216,7 +1231,8 @@ export function finishLifeCraftUnit(prev: GameState, job: TimedJob): GameState |
   if (job.station === "cooking") {
     const d = DISHES.find((x) => x.id === job.targetId);
     if (!d) return prev;
-    const extra = Math.random() < skillLevel(prev, "cooking") * 0.002 ? 1 : 0;
+    // A second helping now and then: the cook's level, and a Plenty speciality (game/speciality.ts).
+    const extra = (Math.random() < skillLevel(prev, "cooking") * 0.002 ? 1 : 0) + rollPlenty(prev, "cooking");
     let next: GameState = {
       ...prev,
       lifeSkills: { ...prev.lifeSkills, dishes: { ...prev.lifeSkills.dishes, [d.id]: (prev.lifeSkills.dishes[d.id] ?? 0) + 1 + extra } },

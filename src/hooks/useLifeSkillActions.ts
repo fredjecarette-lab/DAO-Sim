@@ -31,6 +31,7 @@ import { setKeepUp } from "../game/consumables";
 import type { BuffSource } from "../types/skills";
 import { setWorkmate } from "../game/workTogether";
 import { offerSurplus } from "../game/surplus";
+import { chooseSpeciality, type SpecialityId } from "../game/speciality";
 
 export interface LifeSkillActions {
   /** Light an Insight Lantern for a skill (game/lanterns.ts). */
@@ -61,6 +62,8 @@ export interface LifeSkillActions {
   sell: (kind: OfferKind, key: string, qty: number) => void;
   chooseSpot: (spotId: string) => void;
   toggleBlessing: (id: string) => void;
+  /** Pick a craft's speciality, or swap to the other for Spirit Stones (game/speciality.ts). */
+  chooseSpeciality: (skill: IdleSkillId, id: SpecialityId) => void;
 }
 
 export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>): LifeSkillActions {
@@ -139,5 +142,6 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
       ),
     chooseSpot: (spotId) => run((g) => chooseMeditationSpot(g, spotId), () => sound.meditate()),
     toggleBlessing: (id) => run((g) => toggleBlessing(g, id), () => sound.meditate()),
+    chooseSpeciality: (skill, id) => run((g) => chooseSpeciality(g, skill, id), () => sound.harvest()),
   };
 }

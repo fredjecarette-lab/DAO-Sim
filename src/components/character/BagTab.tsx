@@ -38,7 +38,7 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { itemSellPrice } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import type { GearCareActions } from "../../hooks/useSectActions";
-import { canSmelt, duplicateGear, forgeLevelOf, fuseGroups, fuseMatches, spareGear, totalYield } from "../../game/gearSmelt";
+import { canSmelt, duplicateGear, forgeLevelOf, fuseGroups, fuseMatches, smeltXpFor, spareGear, totalYield } from "../../game/gearSmelt";
 import { focusRefine } from "../forge/refineFocus";
 import { usedInNumber } from "../../game/consumables";
 import { buffLine } from "../../data/consumableText";
@@ -749,6 +749,7 @@ export const BagTab: React.FC<BagTabProps> = ({
   const sheetRarity = (it: BagItem): GearRarity | null => (it.kind === "gear" ? it.gear.rarity : itemRarity(iconKind(it), iconKey(it)));
 
   const smeltYield = useMemo(() => totalYield(smeltList, forgeLevelOf(game)), [smeltList, game.buildings]); // eslint-disable-line react-hooks/exhaustive-deps
+  const smeltXp = smeltXpFor(game, smeltList);
 
   return (
     <div className="space-y-4">
@@ -876,6 +877,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 `+${formatNum(smeltYield.essence)} Refining Essence`,
                 ...(Object.entries(smeltYield.materials) as [ResourceKey, number][]).map(([k, n]) => `+${formatNum(n)} ${RESOURCES[k]?.name ?? k}`),
                 smeltYield.stones ? `+${formatNum(smeltYield.stones)} Spirit Stones` : "",
+                smeltXp > 0 ? `+${formatNum(smeltXp)} Forging XP` : "",
               ]
                 .filter(Boolean)
                 .join(" · ")}

@@ -1455,6 +1455,8 @@ export interface GameState {
   epilogueSeen?: boolean;
   /** The Sovereign's household: Principal Consort, Imperial Concubines, a wedding under way (game/household.ts). */
   household?: import("../game/household").HouseholdState;
+  /** Each station craft's speciality: the way picked at Lv.25 (t1) and at Lv.60 (t2) (game/speciality.ts). */
+  specialities?: import("../game/speciality").SpecialityPicks;
   /** Each woman's dream, the life after max affection (game/dreams.ts), by companion id. */
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Each companion's turn from the Script's part to your side, by companion id (game/unwritten.ts). */
@@ -1471,6 +1473,8 @@ export interface GameState {
   shadow?: import("../game/shadow").ShadowState;
   /** The Shadow Hall's informants (game/shadowNet.ts): when their days of watching were last counted. */
   shadowNet?: { at?: number };
+  /** The Inner Pavilion's burners (game/pavilion.ts): when their days of incense were last counted. */
+  pavilion?: { at?: number };
   /** The newest word of you already looked at (game/rumours.ts; the Abode's slip shows a dot past it). */
   rumoursSeen?: number;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */

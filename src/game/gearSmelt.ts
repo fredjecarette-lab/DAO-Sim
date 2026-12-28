@@ -3,8 +3,8 @@
 // (they feed Temper and Re-forge). Fuse: three alike pieces (same blueprint, same rarity) become one of the next
 // rarity, built on the best of the three. Lock: a kept piece is never smelted or fused.
 
-import type { GameState, GearInstance, GearRarity, ResourceKey } from "../types/game";
-import { FORGE_RECIPES, RESOURCES, getEffectiveGearStats, getGearSalvageEssence } from "../data/craftingData";
+import type { GameState, GearAffix, GearInstance, GearRarity, ResourceKey } from "../types/game";
+import { AFFIX_COUNT, FORGE_RECIPES, RESOURCES, getEffectiveGearStats, getGearSalvageEssence } from "../data/craftingData";
 import { ZONES } from "../data/martial/zones";
 import { RARITY_STEPS, nextRarity, raisedPiece, value, zoneOf } from "./reforge";
 import { getMartial } from "./martialEngine";
@@ -302,6 +302,60 @@ export function fuseGear(state: GameState, uids: string[]): GameState {
   return { ...next, log: logLine(next, `Fused three ${r.piece.baseName ?? r.piece.name} into one of ${r.to} quality!`) };
 }
 
+/** A fuse as it stands before the anvil falls: which three go in, which one it is built on, and what is sure of the
+ *  piece that comes out. The new bonus stats are rolled only when it is fused, so they are a count here. */
+export interface FusePlan {
+  /** The three, the base first. */
+  pieces: GearInstance[];
+  base: GearInstance;
+  to: GearRarity;
+  /** The new piece without its new bonus stats. */
+  made: GearInstance;
+  /** Bonus stats it will carry, at least and at most. */
+  bonus: [number, number];
+  /** Bonus stats of the two that melt into it (gone). */
+  lost: GearAffix[];
+}
+
+/** What fusing these three would do; null when they can't fuse. */
+export function fusePlan(state: GameState, uids: string[]): FusePlan | null {
+  if (new Set(uids).size !== SMELT_TUNING.fuseCount) return null;
+  const pieces = fusable(state).filter((g) => uids.includes(g.uid)).sort(betterBase);
+  if (pieces.length !== SMELT_TUNING.fuseCount) return null;
+  const [base, ...rest] = pieces;
+  if (rest.some((g) => g.recipeId !== base.recipeId || g.rarity !== base.rarity)) return null;
+  const recipe = FORGE_RECIPES.find((r) => r.id === base.recipeId);
+  const to = nextRarity(base);
+  if (!recipe || !to) return null;
+  const kept = base.affixes?.length ?? 0;
+  const [lo, hi] = AFFIX_COUNT[to];
+  return {
+    pieces,
+    base,
+    to,
+    made: raisedPiece({ ...base, temperLevel: Math.max(...pieces.map((g) => g.temperLevel ?? 0)) }, recipe, to, []),
+    bonus: [Math.max(kept, lo), Math.max(kept, hi)],
+    lost: rest.flatMap((g) => g.affixes ?? []),
+  };
+}
+
+/** The sets "Fuse all" works through, in its order. */
+function fuseSets(state: GameState): string[][] {
+  const n = SMELT_TUNING.fuseCount;
+  // Best three together, so the strongest pieces become the new one; the plainest leftovers wait.
+  return fuseGroups(state).flatMap((grp) => Array.from({ length: Math.floor(grp.uids.length / n) }, (_, i) => grp.uids.slice(i * n, i * n + n)));
+}
+
+/** Every fuse "Fuse all" would make, as plans to look over first. */
+export const fusePlans = (state: GameState): FusePlan[] => fuseSets(state).map((u) => fusePlan(state, u)).filter((p): p is FusePlan => p !== null);
+
+/** Puts the pieces already shown to the player in place of the same ones rolled again (a state update may run on a
+ *  newer state than the screen's: the piece celebrated must be the piece in the bag). */
+export function settleMade(state: GameState, pieces: GearInstance[]): GameState {
+  const by = new Map(pieces.map((g) => [g.uid, g]));
+  return { ...state, inventoryGear: state.inventoryGear.map((g) => (by.get(g.uid)?.rarity === g.rarity ? by.get(g.uid)! : g)) };
+}
+
 /** What a fuse would make (nothing changes): the raised piece, or null. */
 export function fuseOutcome(state: GameState, uids: string[]): GearInstance | null {
   return fuseOnce(state, uids)?.piece ?? null;
@@ -318,16 +372,13 @@ export function fuseAllWithPieces(state: GameState): { state: GameState; pieces:
   let next = state;
   let used = 0;
   const made: Partial<Record<GearRarity, number>> = {};
-  for (const grp of fuseGroups(state)) {
-    // Best three together, so the strongest pieces become the new one; the plainest leftovers wait.
-    for (let i = 0; i + SMELT_TUNING.fuseCount <= grp.uids.length; i += SMELT_TUNING.fuseCount) {
-      const r = fuseOnce(next, grp.uids.slice(i, i + SMELT_TUNING.fuseCount));
-      if (!r) continue;
-      next = r.state;
-      pieces.push(r.piece);
-      used += SMELT_TUNING.fuseCount;
-      made[r.to] = (made[r.to] ?? 0) + 1;
-    }
+  for (const uids of fuseSets(state)) {
+    const r = fuseOnce(next, uids);
+    if (!r) continue;
+    next = r.state;
+    pieces.push(r.piece);
+    used += SMELT_TUNING.fuseCount;
+    made[r.to] = (made[r.to] ?? 0) + 1;
   }
   if (used === 0) return { state, pieces };
   const list = RARITY_STEPS.filter((k) => made[k]).map((k) => `${made[k]} ${k}`);

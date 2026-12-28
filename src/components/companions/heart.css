@@ -1,0 +1,65 @@
+/* A companion's heart (HeartPanel.tsx). Nothing here animates. */
+.heart-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f3d98a 0%, #efe3c4 38%, #cfc4d2 62%, #4b2f63 100%);
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.25);
+}
+.heart-tick {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: rgba(50, 34, 20, 0.45);
+}
+.heart-mark {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2px solid #fff8e6;
+  background: radial-gradient(circle at 35% 30%, #e2604a, #9d2a1c);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.heart-pip {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--thread);
+}
+.heart-pip.is-light {
+  background: #e0b341;
+}
+.heart-pip.is-shadow {
+  background: #6d4a8f;
+}
+.heart-path {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--thread);
+  padding: 8px 4px;
+}
+.heart-path:disabled {
+  opacity: 0.5;
+}
+.heart-path[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--color-gold, #b98a2e);
+}
+.heart-path.is-light[aria-pressed="true"] {
+  background: rgba(240, 205, 110, 0.18);
+}
+.heart-path.is-shadow[aria-pressed="true"] {
+  background: rgba(109, 74, 143, 0.18);
+}

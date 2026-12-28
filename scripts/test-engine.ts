@@ -164,7 +164,9 @@ import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompani
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltXp, smeltXpFor, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { HEART, heartHallMult, heartOf, heartPowerMult } from "../src/data/heart";
+import { HEART_PATH, setHeartPath, stepHeartPaths } from "../src/game/heartPath";
+import { SMELT_TUNING, canSmelt, duplicateGear, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, fusePlan, fusePlans, settleMade, smeltGear, smeltXp, smeltXpFor, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -2396,6 +2398,67 @@ test("a pair arc with afterScenes waits for those scenes (Bai Ke's letter after 
     // fusePickFor keeps your better spares: the piece itself plus the two plainest.
     const five = [100, 90, 80, 70, 60].map((p) => piece("weapon", "Common", p));
     assert.deepEqual(fusePickFor(bag(five), five[0].uid), [five[0].uid, five[3].uid, five[4].uid]);
+  });
+
+  test("a fuse plan shows what goes in and what is sure to come out", () => {
+    const crit = { stat: "critChanceBonus" as const, value: 0.03 };
+    const atk = { stat: "attack" as const, value: 12 };
+    const a = { ...piece("weapon", "Spirit", 100, 1), affixes: [crit] };
+    const b = { ...piece("weapon", "Spirit", 80, 4), affixes: [atk] };
+    const c = { ...piece("weapon", "Spirit", 60, 0), affixes: [] };
+    const s = bag([c, b, a]);
+    const plan = fusePlan(s, [a.uid, b.uid, c.uid])!;
+    assert.equal(plan.base.uid, a.uid);
+    assert.deepEqual(plan.pieces.map((g) => g.uid), [a.uid, b.uid, c.uid], "the base first");
+    assert.deepEqual(plan.lost, [atk]);
+    assert.equal(plan.made.temperLevel, 4);
+    assert.deepEqual(plan.made.affixes, [crit], "new bonus stats are not guessed at");
+    // Every roll keeps to the plan.
+    for (let i = 0; i < 40; i++) {
+      const made = fuseOutcome(s, [a.uid, b.uid, c.uid])!;
+      const n = made.affixes?.length ?? 0;
+      assert.ok(n >= plan.bonus[0] && n <= plan.bonus[1], `${n} bonus stats, planned ${plan.bonus}`);
+      assert.equal(made.stats.power, plan.made.stats.power);
+      assert.equal(made.rarity, plan.to);
+    }
+    // "Fuse all" makes exactly the listed plans, and the piece shown is the piece in the bag.
+    const many = bag([0, 1, 2, 3, 4, 5, 6].map((i) => piece("weapon", "Common", 50 + i)));
+    const plans = fusePlans(many);
+    const done = fuseAllWithPieces(many);
+    assert.deepEqual(plans.map((x) => x.base.uid), done.pieces.map((g) => g.uid));
+    const again = settleMade(fuseAll(many), done.pieces);
+    done.pieces.forEach((g) => assert.deepEqual(again.inventoryGear.find((x) => x.uid === g.uid), g));
+  });
+
+  test("a heart in Light helps its hall, one in Shadow fights harder, and a path runs by itself", () => {
+    assert.deepEqual(heartOf({ corruption: 24 }), { side: null, step: 0 });
+    assert.deepEqual(heartOf({ corruption: -25 }), { side: "light", step: 1 });
+    assert.deepEqual(heartOf({ corruption: 65 }), { side: "shadow", step: 2 });
+    assert.equal(heartHallMult({ corruption: -80 }), 1 + HEART.bonus[2]);
+    assert.equal(heartHallMult({ corruption: 80 }), 1);
+    assert.equal(heartPowerMult({ corruption: 80 }), 1 + HEART.bonus[2]);
+    assert.equal(heartPowerMult({ corruption: -80 }), 1);
+    const base = fresh();
+    const ids = base.companions.slice(0, 2).map((c) => c.id);
+    const day = 86_400_000;
+    const t = new Date(2026, 11, 10, 12).getTime();
+    const s0 = { ...base, realmIndex: 3, trainedOn: { [ids[0]]: "2026-12-01" }, companions: base.companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, corruption: 0, level: 5 } : c)) };
+    const at = (s: GameState, i: number) => s.companions.find((c) => c.id === ids[i])!;
+    let s = setHeartPath(s0, ids[0], "shadow", t);
+    assert.equal(at(s, 0).corruption, HEART_PATH.perDay.shadow, "the days before the path was chosen don't count");
+    assert.equal(at(s, 0).level, 6);
+    assert.equal(s.demon - s0.demon, HEART_PATH.yours.shadow);
+    s = setHeartPath(s, ids[1], "shadow", t);
+    assert.equal(s.demon - s0.demon, HEART_PATH.yours.shadow, "you lean once a day, however many you guide");
+    assert.equal(stepHeartPaths(s, t + 3600_000), s, "once a day");
+    // Changing the path the same day gives no second session.
+    const turned = setHeartPath(s, ids[0], "light", t + 1000);
+    assert.equal(at(turned, 0).level, 6);
+    const later = stepHeartPaths(s, t + 3 * day);
+    assert.equal(at(later, 0).level, 9, "days away are made up");
+    assert.equal(at(stepHeartPaths(s, t + 60 * day), 0).level, 6 + HEART_PATH.maxDays);
+    const rested = setHeartPath(later, ids[0], null, t + 3 * day);
+    assert.equal(at(stepHeartPaths(rested, t + 5 * day), 0).level, 9, "at rest, nothing moves");
   });
 
   test("fuse groups count only free pieces, and fuse all goes one pass", () => {

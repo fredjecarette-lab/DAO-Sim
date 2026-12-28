@@ -99,8 +99,9 @@ export function rerollGear(state: GameState, uid: string): GameState {
 }
 
 /** The piece one rarity step up: base stats grow, and it gains the bonus stats its new rarity allows. Raised to
- *  Immortal, it becomes a masterwork with a name of its own (data/masterworks.ts). Shared with fusing (gearSmelt.ts). */
-export function raisedPiece(g: GearInstance, recipe: ForgeRecipeDef, to: GearRarity): GearInstance {
+ *  Immortal, it becomes a masterwork with a name of its own (data/masterworks.ts). Shared with fusing (gearSmelt.ts).
+ *  `fresh` is the roll of new bonus stats; pass [] to see the piece before any is rolled. */
+export function raisedPiece(g: GearInstance, recipe: ForgeRecipeDef, to: GearRarity, fresh = rollAffixes(recipe, to)): GearInstance {
   const k = RARITY_MULT[to] / RARITY_MULT[g.rarity];
   const scale = (v: number | undefined, dp = 0) => (v ? Number((v * k).toFixed(dp)) : v);
   const stats = {
@@ -117,7 +118,6 @@ export function raisedPiece(g: GearInstance, recipe: ForgeRecipeDef, to: GearRar
     ...(g.stats.hp ? { hp: Math.round(g.stats.hp * k) } : {}),
   };
   // Keep the bonus stats it has; add new ones up to what the new rarity rolls.
-  const fresh = rollAffixes(recipe, to);
   const kept = g.affixes ?? [];
   const have = new Set(kept.map((a) => a.stat));
   const affixes = [...kept, ...fresh.filter((a) => !have.has(a.stat))].slice(0, Math.max(kept.length, fresh.length));

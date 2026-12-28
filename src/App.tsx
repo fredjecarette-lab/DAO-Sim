@@ -114,6 +114,8 @@ import { WordOfYouSheet, wordDeck } from "./components/rumours/WordOfYou";
 import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
 import { netLevel, soughtPerDay, stepNetwork } from "./game/shadowNet";
 import { stepPavilion } from "./game/pavilion";
+import { stepHeartPaths } from "./game/heartPath";
+import { heartDelta } from "./data/heart";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet } from "./components/seasons/SeasonScenes";
 import { eveTaken, festivalTaken, markSeasonGreeted, seasonGreetDue, seasonGreeter, seasonNow } from "./game/seasons";
@@ -605,7 +607,7 @@ export default function App() {
   const martialActions = useMartialActions(setGame);
   const {
     handleUseIncense,
-    handleMentorCompanion,
+    handleHeartPath,
     handleGeneratePulse,
     handleResolvePulse,
     handleAdvancePairArc,
@@ -1097,9 +1099,9 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         const now = Date.now();
-        // The halls' days first (the Inner Pavilion's burners, the Shadow Hall's informants), then what became of a
-        // threat left waiting.
-        const after = expireThreat(stepNetwork(stepPavilion(prev, now), now), now);
+        // The days' standing work first (the hearts you guide, the Inner Pavilion's burners, the Shadow Hall's
+        // informants), then what became of a threat left waiting.
+        const after = expireThreat(stepNetwork(stepPavilion(stepHeartPaths(prev, now), now), now), now);
         const t = nextThreat(after, now);
         return t ? arriveThreat(after, t) : after;
       });
@@ -3094,7 +3096,7 @@ export default function App() {
     if (deltas.trust) statParts.push(`${deltas.trust > 0 ? "+" : ""}${deltas.trust} Trust`);
     if (deltas.awe) statParts.push(`${deltas.awe > 0 ? "+" : ""}${deltas.awe} Awe`);
     if (deltas.jealousy) statParts.push(`${deltas.jealousy > 0 ? "+" : ""}${deltas.jealousy} Jealousy`);
-    if (deltas.corruption) statParts.push(`${deltas.corruption > 0 ? "+" : ""}${deltas.corruption} Corruption`);
+    if (deltas.corruption) statParts.push(heartDelta(deltas.corruption));
     if (option.setFlag) statParts.push(`Remembered · ${getFlagDisplayName(option.setFlag)}`);
 
     const userMsg: ChatMessage = {
@@ -4985,7 +4987,7 @@ export default function App() {
             onChangeRosterFilter={setCompRosterFilter}
             onGiftPill={handleGiftPill}
             onUseIncense={handleUseIncense}
-            onMentorCompanion={handleMentorCompanion}
+            onHeartPath={handleHeartPath}
             onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
             onReapDomainBenefit={handleReapDomainBenefit}
             onAdvanceMaidenQuest={(cid) => {

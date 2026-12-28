@@ -157,6 +157,12 @@ export function petitionOptionVisible(
   return true;
 }
 
+/** How deep in Shadow a ruler's heart must be for each hidden choice at her court (data/heart.ts). */
+export const darkCourtChoices = (companionId: string): number[] =>
+  DOMAIN_COURTS.filter((d) => d.companionId === companionId).flatMap((d) =>
+    d.petitions.flatMap((pt) => pt.options.map((o) => o.req?.minCorruption ?? 0).filter((n) => n > 0))
+  );
+
 /** Extra passive stones/s from pact-bound and wedded domains. */
 export function domainRuleStonesPerSec(state: GameState): number {
   let sum = 0;

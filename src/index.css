@@ -2581,7 +2581,7 @@ html[data-idle] .fx-ascend::before,
 html[data-idle] :is(.xp-pace-dot, .gz-pip-ready, .gz-ready-dot, .lantern-lit .lantern-halo),
 /* Badges, the season's weather, the story glow, pets, the walk and the waiting cards' motes rest too: in quiet mode the
    Abode still restyled 38 times a second (perf audit, Dec 2026). */
-html[data-idle] :is(.nav-badge, .gather-chip-ring, .sw-col, .sw-flake, .sw-sunray, .sw-glint, .sw-layer i, .sp-pet-live, .sw-twinkle,
+html[data-idle] :is(.nav-badge, .gather-chip-ring, .sw-col, .sw-flake, .sw-rays, .sw-sun-core, .sw-glint, .sw-layer i, .sp-pet-live, .sw-twinkle,
   .sw-drift, .sw-scarf, .msm-step),
 html[data-idle] :is(.story-tile-ready, .mh-glow, .mh-rays, .mh-mote)::after,
 html[data-idle] :is(.mh-glow, .mh-rays, .mh-mote),
@@ -2957,8 +2957,8 @@ em .scene-narr, em .scene-speech { color: inherit; }
 .ascent-here { box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 55%, transparent); }
 
 /* ---------------------------------------------------------------------------------------------- the seasons
- * SeasonWeather (components/seasons/SeasonWeather.tsx): snow, cherry blossom, sun rays, small leaves over a scene, and a faint
- * wash of the season's light. Transform and opacity only. */
+ * SeasonWeather (components/seasons/SeasonWeather.tsx): snow, cherry blossom, a shimmering sun, small leaves over a scene, and a
+ * faint wash of the season's light. Transform and opacity only. */
 .sw-wash { opacity: 0.18; mix-blend-mode: soft-light; }
 .sw-winter .sw-wash { background: linear-gradient(180deg, #dbe8ff 0%, transparent 70%); opacity: 0.32; }
 .sw-spring .sw-wash { background: linear-gradient(180deg, #ffd6e4 0%, transparent 75%); }
@@ -2996,27 +2996,29 @@ em .scene-narr, em .scene-speech { color: inherit; }
 }
 .sw-autumn .sw-col:nth-child(3n) .sw-flake { background: #a8392a; }
 .sw-autumn .sw-col:nth-child(4n) .sw-flake { background: #d9a03a; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C18.5 7 18.5 16 12.6 21v2h-1.2v-2C5.5 16 5.5 7 12 1.5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C18.5 7 18.5 16 12.6 21v2h-1.2v-2C5.5 16 5.5 7 12 1.5z'/%3E%3C/svg%3E"); width: 9px; }
-/* Summer: soft rays of sun slanting in, golden motes drifting in the light. */
-.sw-sunray {
-  position: absolute;
-  top: -30%;
-  height: 160%;
-  display: block;
-  background: linear-gradient(90deg, transparent, rgba(255, 232, 160, 0.4) 30%, rgba(255, 246, 210, 0.62) 50%, rgba(255, 232, 160, 0.4) 70%, transparent);
-  mix-blend-mode: screen;
-  transform-origin: 50% 0;
-  transform: rotate(24deg);
-  will-change: transform, opacity;
-  animation: sw-ray 10s ease-in-out infinite;
+/* Summer: a sun at one point (.sw-sun, a zero-size anchor) with its rays fanning out from it. Two copies of the same painted
+ * burst (scripts/sunrays.py), one mirrored, turn slowly against each other: where the beams cross they brighten, so the light
+ * shimmers. Blended once, as a group. Motes ride the columns upwards; small glints flash in place. */
+.sw-sun { position: absolute; width: 100%; height: 0; mix-blend-mode: screen; opacity: 0.82; }
+.sw-rays, .sw-sun-core { position: absolute; left: 0; top: 0; display: block; aspect-ratio: 1; translate: -50% -50%; will-change: transform, opacity; }
+.sw-rays { width: 210%; max-width: none; animation: sw-ray 13s ease-in-out infinite; }
+.sw-rays-b { scale: -1 1; animation-name: sw-ray-b; animation-duration: 8.5s; }
+.sw-sun-core {
+  width: 46%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(255, 252, 236, 0.95) 0%, rgba(255, 240, 184, 0.72) 14%, rgba(255, 214, 122, 0.3) 42%, rgba(255, 196, 92, 0) 100%);
+  animation: sw-sun 5.5s ease-in-out infinite;
 }
+.sw-summer .sw-col { top: 6%; animation-name: sw-rise; }
+.sw-summer .sw-flake { width: 3.5px; height: 3.5px; border-radius: 999px; background: #fff3c4; box-shadow: 0 0 6px 1.5px rgba(255, 220, 128, 0.8); animation-name: sw-sway-soft; }
 .sw-glint {
   position: absolute;
   display: block;
-  width: 3px; height: 3px; border-radius: 999px;
-  background: #fff3c4; box-shadow: 0 0 5px 1px rgba(255, 226, 140, 0.8);
+  width: 13px; height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff6d2' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ffd978' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='6' fill='url(%23g)'/%3E%3Cpath d='M0-12C.7-2 2-.7 12 0 2 .7.7 2 0 12-.7 2-2 .7-12 0-2-.7-.7-2 0-12Z' fill='%23fffbe8'/%3E%3C/svg%3E") center / contain no-repeat;
   scale: var(--sw-s, 1);
   will-change: transform, opacity;
-  animation: sw-glow ease-in-out infinite;
+  animation: sw-twinkle-in ease-in-out infinite;
 }
 @keyframes sw-fall {
   0% { transform: translate3d(0, 0, 0); opacity: 0; }
@@ -3037,19 +3039,35 @@ em .scene-narr, em .scene-speech { color: inherit; }
   50% { transform: translate3d(0, 4px, 0) rotate(10deg) rotateY(160deg); }
   100% { transform: translate3d(16px, 0, 0) rotate(60deg) rotateY(320deg); }
 }
-@keyframes sw-ray {
-  0%, 100% { transform: rotate(24deg) translate3d(0, 0, 0); opacity: 0.5; }
-  50% { transform: rotate(26deg) translate3d(8px, 0, 0); opacity: 1; }
+@keyframes sw-rise {
+  0% { transform: translate3d(0, 100%, 0); opacity: 0; }
+  12% { opacity: 0.95; }
+  80% { opacity: 0.85; }
+  100% { transform: translate3d(-18px, 0, 0); opacity: 0; }
 }
-@keyframes sw-glow {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
-  30% { opacity: 0.9; }
-  60% { transform: translate3d(12px, -16px, 0); opacity: 0.5; }
-  80% { opacity: 0.9; }
-  90% { transform: translate3d(4px, -26px, 0); }
+@keyframes sw-ray {
+  0%, 100% { transform: rotate(-7deg); opacity: 0.6; }
+  35% { opacity: 1; }
+  50% { transform: rotate(7deg); opacity: 0.7; }
+  80% { opacity: 0.95; }
+}
+@keyframes sw-ray-b {
+  0%, 100% { transform: rotate(-9deg); opacity: 0.85; }
+  30% { opacity: 0.35; }
+  50% { transform: rotate(9deg); opacity: 0.9; }
+  75% { opacity: 0.45; }
+}
+@keyframes sw-sun {
+  0%, 100% { transform: scale(0.94); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes sw-twinkle-in {
+  0%, 55%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  72% { transform: scale(1) rotate(20deg); opacity: 1; }
+  88% { transform: scale(0.55) rotate(32deg); opacity: 0.35; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sw-col, .sw-flake, .sw-sunray, .sw-glint { animation: none; opacity: 0.6; }
+  .sw-col, .sw-flake, .sw-rays, .sw-sun-core, .sw-glint { animation: none; opacity: 0.6; }
 }
 
 /* Unwritten (components/companions/UnwrittenPanel.tsx): the fate thread, a fine twisted cord. A glint runs along it

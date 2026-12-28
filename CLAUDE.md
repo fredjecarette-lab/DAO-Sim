@@ -115,6 +115,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (worn only in their season; `LOOK_WORN` in companionWardrobe.ts) and two boudoir sets a season `boudoir/<id>_<season>_<1|2>`
   (women, painted like the realm-night paintings; her Season's Eve plays over them): `SEASONS_BRIEF.md`, from
   `npx tsx scripts/seasons-brief.ts --zip <out>`.
+  Summer's weather is a sun at one point (`SeasonWeather`'s `sun`, set over a painting's own light) with a baked burst of rays
+  (`seasons/sunrays.webp`, painted by `scripts/sunrays.py`), turned and faded only.
+  Extra or broken limbs: every figure picture was checked on 28 Dec 2026; 15 were painted out here, 22 wait for a redraw in
+  `REDRAWS_LIMBS_BRIEF.md` (a dated one-off).
   The Forge's Refinery (Forge › Refine, `components/forge/RefinePanel.tsx`; rules `game/refinery.ts`): the anvil's painting
   `refinery/bench` (16:9 "mid") and its arts' icons `refine/<art>` (cut-out squares, `ArtSeal`): `REFINE_BRIEF.md`, from
   `npx tsx scripts/refine-brief.ts --zip <out>`.

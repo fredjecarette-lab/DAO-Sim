@@ -9,6 +9,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - `npx tsx scripts/text-lint.ts`: house style (below)
 - `npx vite build`
 - Dev server: `npx tsx server.ts` (port 3000). Playwright and Chromium are preinstalled.
+  The owner plays only in the Sleek interface (28 Dec 2026): check and screenshot every screen in it (`localStorage["fated-dao:ui"] = "sleek"`; the save
+  does not carry it, so a loaded save opens in Classic). Classic must still work, but Sleek comes first.
 - After touching the hunting scene (`HuntStage.tsx`), the hunt engine (`stepHunt`) or the Hunt panel: `npm run combat-check`
   (about 25 min; `ONLY=<words>` for one scenario). It runs the real engine and scene under a fast clock (grounds, guardians,
   groves, phone sleeps) and fails if a creature stands at 0, the scene walks while the game fights, or a kill shows no

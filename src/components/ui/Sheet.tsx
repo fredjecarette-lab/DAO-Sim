@@ -174,7 +174,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
     <motion.div
       className={`fixed inset-0 ${overScene ? "z-[80]" : "z-50"} flex items-end justify-center sm:items-center`}
       initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
+      // Reopened while still closing, it must take touches again (see ParchmentDialog).
+      animate={{ opacity: 1, pointerEvents: "auto" }}
       exit={{ opacity: 1, pointerEvents: "none" }}
     >
       {/* The veil's own wrapper lightens as the sheet is pulled down (useDragToClose). */}
@@ -316,8 +317,8 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       initial={{ opacity: 0, transform: "translateY(28px)" }}
       animate={
         ready
-          ? { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
-          : { opacity: 0, transform: "translateY(28px)" }
+          ? { opacity: 1, transform: "translateY(0px)", pointerEvents: "auto", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
+          : { opacity: 0, transform: "translateY(28px)", pointerEvents: "auto" }
       }
       exit={{ opacity: 0, transform: "translateY(16px)", pointerEvents: "none" }}
       transition={{ duration: 0.26, ease: EASE_INK }}

@@ -5992,6 +5992,17 @@ import { WALK_REWARD_TUNING, scaleWalkChoice, walkEncounterDue, walkMessage } fr
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
 import { hasLingeriePose, LINGERIE_MIN_MILESTONES } from "../src/data/companionIllustrations";
 
+test("windows that stop taking touches as they close take them again when reopened", () => {
+  // Dec 2026: the Walk's next moment, opened while the last was still closing, could not be tapped until a restart.
+  for (const f of ["cultivate/ParchmentDialog", "ui/Sheet", "world/Lightbox"]) {
+    const src = readFileSync(`src/components/${f}.tsx`, "utf8");
+    for (const part of src.split("animate={").slice(1)) {
+      const own = part.split("exit={");
+      if (own.length > 1 && own[1].split("\n")[0].includes('pointerEvents: "none"')) assert.ok(own[0].includes('pointerEvents: "auto"'), `${f}: a closing window reopened would ignore touches`);
+    }
+  }
+});
+
 test("walk: encounters come after a gap, the first one early", () => {
   const T = WALK_REWARD_TUNING;
   assert.equal(walkEncounterDue({ spiritWalkSteps: 0 }, 1, 0), false);

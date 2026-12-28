@@ -126,7 +126,9 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           : undefined,
       }}
       initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
+      // Touch comes back by name: reopened while still closing (the Walk's next moment, on Auto), the window kept the
+      // exit's "none" and could not be tapped at all, ✕ included.
+      animate={{ opacity: 1, pointerEvents: "auto" }}
       exit={{ opacity: 1, pointerEvents: "none" }}
     >
       <div ref={veilRef} className="absolute inset-0" style={{ willChange: "opacity" }}>

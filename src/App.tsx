@@ -519,6 +519,8 @@ export default function App() {
     handleToggleWalkTask,
     handleResolveWalkEncounter,
     handleReadWalkDigest,
+    handleResolveWalkTale,
+    handleSetWalkMood,
     handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,
@@ -4699,6 +4701,8 @@ export default function App() {
               if (!inSeclusion(game)) handleSpiritWalkStride(auto);
             }}
             onReadWalkDigest={handleReadWalkDigest}
+            onResolveWalkTale={handleResolveWalkTale}
+            onSetWalkMood={handleSetWalkMood}
             onResolveWalkEncounter={handleResolveWalkEncounter}
             onSetWalkWith={handleSetWalkWith}
             onStartJourney={handleStartJourney}

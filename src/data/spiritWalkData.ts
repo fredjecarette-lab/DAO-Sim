@@ -2,7 +2,7 @@ import { getCompanionPack } from "./companions";
 import { pickLeastSeen } from "../game/freshPick";
 import { GameState, SpiritWalkEncounter } from "../types/game";
 import { REALMS } from "./gameData";
-import { WALK_MOMENT_TUNING, generateWalkMoment } from "./walkMoments";
+import { WALK_MOMENT_TUNING, generateWalkMoment, moodInForce } from "./walkMoments";
 import { pastRevealed } from "../game/reveal";
 import { rumoursOf } from "../game/rumours";
 import { currentSeason } from "../game/seasons";
@@ -1209,8 +1209,9 @@ export function generateSpiritWalkEncounter(state: GameState, opts: { road?: str
   const tag = () => `${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
   // Half the encounters are moments with the one walking beside you (data/walkMoments.ts).
   const mate = state.walkWith ? state.companions.find((c) => c.id === state.walkWith && c.recruited) : undefined;
-  if (mate && Math.random() < WALK_MOMENT_TUNING.withShare) {
-    const moment = generateWalkMoment(state, mate, undefined, undefined, { road: opts.road });
+  const mood = mate ? moodInForce(state, mate) : undefined;
+  if (mate && Math.random() < (mood ? WALK_MOMENT_TUNING.moodShare : WALK_MOMENT_TUNING.withShare)) {
+    const moment = generateWalkMoment(state, mate, undefined, undefined, { road: opts.road, mood });
     if (moment) return { ...moment, id: `walk_with_${mate.id}_${tag()}` };
   }
   // On a journey's road, only what reads true away from the ridge, told on that road.

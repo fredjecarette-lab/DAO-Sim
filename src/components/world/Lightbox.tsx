@@ -66,8 +66,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
           aria-label={plate.title}
           className="fixed inset-0 z-[80] flex flex-col bg-[#120e0b]/[0.97]"
           // The one scene entrance and exit (ui/useSceneLayer): rises 26 px into place, leaves with a fade and drop.
-          initial={{ transform: "translateY(26px)" }}
-          animate={{ transform: "translateY(0px)" }}
+          // Opened again while leaving, it must show and take touches again (see ParchmentDialog).
+          initial={{ opacity: 1, transform: "translateY(26px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", pointerEvents: "auto" }}
           exit={{ opacity: 0, transform: "translateY(12px)", pointerEvents: "none", transition: { duration: 0.2, ease: EASE_INK } }}
           transition={{ duration: 0.26, ease: EASE_INK }}
           onClick={onClose}

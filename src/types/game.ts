@@ -581,8 +581,15 @@ export interface SpiritWalkChoice {
   insight?: number;
   /** A sealed trail slip of this tier (if you could hold one). */
   trailSlip?: "bamboo" | "jade" | "gold";
+  /** At a fork (game/walkEngine.ts): the kind of scene this path leads to, and what can be seen of it from here. */
+  path?: WalkPath;
+  hint?: string;
   msg: string;
 }
+
+/** What the walk leans toward with the one beside you (data/walkMoments.ts); unset: whatever the road brings. */
+export type WalkMood = "stories" | "memories" | "romance";
+export type WalkPath = WalkMood | "everyday";
 
 /** What a journey's end gives (game/walkEngine.ts), rolled when you arrive so the card shows exactly that. */
 export interface WalkSpoils {
@@ -598,7 +605,7 @@ export interface SpiritWalkEncounter {
   id: string;
   /** Which kind of encounter it was (for "recently seen"). */
   templateKey?: string;
-  kind: "companion" | "stele" | "forage" | "skirmish" | "omen" | "road" | "beast" | "together";
+  kind: "companion" | "stele" | "forage" | "skirmish" | "omen" | "road" | "beast" | "together" | "fork";
   title: string;
   subtitle: string;
   speakerId?: string;
@@ -1568,6 +1575,10 @@ export interface GameState {
   walkDigest?: WalkDigest;
   /** Encounters waiting on the road (walking while away, or two at once). */
   walkQueue?: SpiritWalkEncounter[];
+  /** Tales of the road: companions' moments that came on Auto or while away, kept to read whenever you like. */
+  walkTales?: SpiritWalkEncounter[];
+  /** The mood of the walk: which of their scenes come first. */
+  walkMood?: WalkMood;
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
   /** Halls waiting for the builders, in order (game/buildQueue.ts); each is paid for when its work starts. */

@@ -147,9 +147,10 @@ export function buildAwaySummary(
   const walked = (after.spiritWalkSteps ?? 0) - (before.spiritWalkSteps ?? 0);
   if (walked > 0) {
     const waiting = (after.walkQueue?.length ?? 0) + (after.activeWalkEvent ? 1 : 0);
+    const tales = after.walkTales?.length ?? 0;
     const reached = Object.entries(after.walkFinds?.journeys ?? {}).filter(([z, n]) => n > (before.walkFinds?.journeys?.[z] ?? 0)).length;
     gains.unshift(
-      `Walked ${walked.toLocaleString()} li${reached ? " and reached the road’s end" : ""}${waiting ? `, ${waiting} waiting on the road` : ""}`
+      `Walked ${walked.toLocaleString()} li${reached ? " and reached the road’s end" : ""}${waiting ? `, ${waiting} waiting on the road` : ""}${tales ? `, ${tales} ${tales === 1 ? "tale" : "tales"} to read` : ""}`
     );
   }
   const newGear = (after.inventoryGear?.length ?? 0) - (before.inventoryGear?.length ?? 0);

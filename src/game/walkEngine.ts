@@ -31,7 +31,8 @@ import { WORK_TOGETHER } from "../data/companions/workTogether";
 import { routeFor, type RouteLore } from "../data/walkRoutes";
 import { WALK_TOGETHER, WALK_TOGETHER_FAR, type RoadMilestone } from "../data/walkTogether";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
-import { generateWalkMoment, isWalkSeenKey } from "../data/walkMoments";
+import { walkFork } from "../data/walkForks";
+import { generateWalkMoment, isWalkSeenKey, moodInForce, unseenKinds } from "../data/walkMoments";
 import { openLooks } from "../data/companionIllustrations";
 import { artFor } from "../data/artRegistry";
 import { scaleWalkChoice, walkEncounterDue, walkMessage, walkRewardLine } from "./walkRewards";
@@ -51,6 +52,10 @@ export const WALK_JOURNEY_TUNING = {
   perZoneLi: 5,
   /** On a journey with a companion: the share of encounters that are moments with them. */
   mateMoment: 0.4,
+  /** The same with a mood chosen, while scenes of that kind are still unseen. */
+  moodMoment: 0.7,
+  /** A fork in the road (you there to choose, someone beside you with something still unseen): share of encounters. */
+  fork: 0.2,
   /** Otherwise: a stele, a creature, a road find (the rest are the ridge's usual encounters). */
   stele: 0.25,
   beast: 0.35,
@@ -69,6 +74,9 @@ export const WALK_JOURNEY_TUNING = {
   /** Moments that wait on the road (the stages of a journey and the li together always wait). */
   queueMax: 5,
   queueHardMax: 8,
+  /** Tales of the road kept to read later: this many of any kind, and up to the most for scenes not seen before. */
+  talesAny: 5,
+  talesMax: 20,
   /** Finds that settled themselves, kept in the Road digest. */
   digestMax: 24,
 };
@@ -479,8 +487,9 @@ export function journeyEncounter(state: GameState, j: WalkJourney, rng: () => nu
   const zi = ZONES.findIndex((z) => z.id === j.zoneId);
   const route = routeFor(j.zoneId);
   const mate = mateOf(state);
-  if (mate && rng() < T.mateMoment) {
-    const m = generateWalkMoment(state, mate, undefined, undefined, { noMemory: j.remembered, road: route?.road });
+  const mood = mate ? moodInForce(state, mate) : undefined;
+  if (mate && rng() < (mood ? T.moodMoment : T.mateMoment)) {
+    const m = generateWalkMoment(state, mate, undefined, undefined, { noMemory: j.remembered, road: route?.road, mood });
     if (m) return { ...m, id: `walk_with_${mate.id}_${tag(rng)}` };
   }
   if (!route || zi < 0) return generateSpiritWalkEncounter(state);
@@ -582,7 +591,24 @@ function deliver(state: GameState, evs: SpiritWalkEncounter[], keep: boolean | (
   return { ...state, activeWalkEvent: active, walkQueue: queue };
 }
 
+/** A moment told (or kept to be read): untold stories and unshown pictures come before it from now on. */
+function noteSeen(state: GameState, e: SpiritWalkEncounter): GameState {
+  const k = e.seenKey ?? e.templateKey;
+  return k && isWalkSeenKey(k) ? { ...state, walkSeen: [...(state.walkSeen ?? []).filter((x) => x !== k), k].slice(-4000) } : state;
+}
+
+/** Whether the tales of the road have room for this moment: a few of any kind, more for a scene not seen before. */
+function taleFits(state: GameState, e: SpiritWalkEncounter): boolean {
+  const n = state.walkTales?.length ?? 0;
+  if (n < WALK_JOURNEY_TUNING.talesAny) return true;
+  const k = e.seenKey ?? e.templateKey;
+  return n < WALK_JOURNEY_TUNING.talesMax && Boolean(e.withId && k && !(state.walkSeen ?? []).includes(k));
+}
+
 const isStage = (e: SpiritWalkEncounter) => e.kind === "road" || e.kind === "together";
+
+/** A choice settled, and the state after it. */
+export type WalkSettled = ReturnType<typeof settleWalkChoice> & { ev: SpiritWalkEncounter };
 
 export interface StrideResult {
   state: GameState;
@@ -595,12 +621,13 @@ export interface StrideResult {
 }
 
 /**
- * What waits for you on the road, when you walk on Auto or away: the moments with the one beside you (and anyone you
- * meet), the li together, and a journey's setting out and end. The rest (a find, a creature, a stele, the weather, a
+ * What waits for you, when you walk on Auto or away: the moments with the one beside you (and anyone you meet; past
+ * the one in view they go into the tales of the road, to read whenever you like), the li together, and a journey's
+ * setting out and end. The rest (a find, a creature, a stele, the weather, a
  * waypoint) settles itself and goes into the Road digest (owner, Dec 2026: “not easy to just let it walk and come back”).
  */
 export const isWalkMoment = (e: SpiritWalkEncounter) =>
-  e.kind === "companion" || e.kind === "together" || (e.kind === "road" && (Boolean(e.spoils) || e.id.startsWith("walk_depart")));
+  e.kind === "companion" || e.kind === "together" || e.kind === "fork" || (e.kind === "road" && (Boolean(e.spoils) || e.id.startsWith("walk_depart")));
 
 /** The choice a find settles itself with: the first that is not a dark one. */
 const settleIndex = (e: SpiritWalkEncounter) => Math.max(0, e.choices.findIndex((c) => c.tone !== "demon"));
@@ -670,17 +697,20 @@ export function walkStride(
     state = { ...state, walkJourney: null };
   }
 
-  // Now and then an encounter. When the road already holds all the moments it can, only a find comes (it settles
-  // itself on Auto or away; walking by hand it waits its turn), so no story of theirs is spent unseen.
+  // Now and then an encounter. Away, or on Auto past the one in view, a companion's moment goes into the tales of the
+  // road instead of blocking it; when those are full only a find comes, so no story of theirs is spent unseen.
   const T = WALK_JOURNEY_TUNING;
+  const aside = Boolean(opts.idle || (opts.auto && state.activeWalkEvent));
   const waiting = (state.activeWalkEvent ? 1 : 0) + (state.walkQueue?.length ?? 0);
-  const full = waiting > T.queueMax;
-  if ((settle || !full) && walkEncounterDue(prev, steps, rng())) {
-    const plain: GameState = full ? { ...state, walkWith: undefined } : state;
-    const enc = state.walkJourney
-      ? journeyEncounter(plain, full ? { ...state.walkJourney, mate: undefined } : state.walkJourney, rng)
-      : generateSpiritWalkEncounter(plain);
-    if (!(full && isWalkMoment(enc))) {
+  if ((settle || waiting <= T.queueMax) && walkEncounterDue(prev, steps, rng())) {
+    const next = (st: GameState) => (st.walkJourney ? journeyEncounter(st, st.walkJourney, rng) : generateSpiritWalkEncounter(st));
+    const kinds = mate && !opts.idle && !waiting && rng() < T.fork ? unseenKinds(state, mate) : [];
+    let enc: SpiritWalkEncounter | null = kinds.length ? { ...walkFork(mate!, kinds, state.walkJourney?.zoneId, rng), id: `walk_fork_${tag(rng)}` } : next(state);
+    if (aside && enc.kind === "companion" && !taleFits(state, enc)) {
+      enc = next({ ...state, walkWith: undefined });
+      if (isWalkMoment(enc)) enc = null;
+    }
+    if (enc) {
       evs.push(enc);
       if (enc.moment === "memory" && state.walkJourney) state = { ...state, walkJourney: { ...state.walkJourney, remembered: true } };
       state = {
@@ -694,16 +724,18 @@ export function walkStride(
   const kept: SpiritWalkEncounter[] = [];
   // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts); only what you see
   // (settled, or in view or waiting) counts as told.
-  const seen = (e: SpiritWalkEncounter) => {
-    const k = e.seenKey ?? e.templateKey;
-    if (k && isWalkSeenKey(k)) state = { ...state, walkSeen: [...(state.walkSeen ?? []).filter((x) => x !== k), k].slice(-2000) };
-  };
+  const seen = (e: SpiritWalkEncounter) => void (state = noteSeen(state, e));
   for (const e of evs) {
     if (settle && !isWalkMoment(e)) {
       seen(e);
       const r = settleWalkChoice(state, e, settleIndex(e), { now, log: false });
       state = r.state;
       settled.push(r.entry);
+      continue;
+    }
+    if (aside && e.kind === "companion") {
+      state = { ...state, walkTales: [...(state.walkTales ?? []), e] };
+      seen(e);
       continue;
     }
     kept.push(e);
@@ -818,12 +850,32 @@ export function settleWalkChoice(
 }
 
 /** The encounter in view, chosen: settled, and the next one waiting comes into view. */
-export function resolveActiveWalk(prev: GameState, idx: number, now = Date.now()) {
+export function resolveActiveWalk(prev: GameState, idx: number, now = Date.now()): WalkSettled | null {
   const ev = prev.activeWalkEvent;
   if (!ev || !ev.choices[idx]) return null;
   const r = settleWalkChoice(prev, ev, idx, { now });
+  // A path taken at a fork: the scene it leads to comes into view.
+  const path = r.written.path;
+  const mate = path ? mateOf(r.state) : undefined;
+  if (path && mate) {
+    const zone = r.state.walkJourney?.zoneId;
+    const m = generateWalkMoment(r.state, mate, undefined, undefined, { road: zone ? routeFor(zone)?.road : undefined, mood: path });
+    if (m) {
+      const scene: SpiritWalkEncounter = { ...m, id: `walk_with_${mate.id}_${tag(Math.random)}` };
+      const s = noteSeen(r.state, scene);
+      return { ...r, ev, state: { ...s, activeWalkEvent: scene, recentEventIds: scene.templateKey ? remember(s.recentEventIds, scene.templateKey) : s.recentEventIds } };
+    }
+  }
   const queue = r.state.walkQueue ?? [];
   return { ...r, ev, state: { ...r.state, activeWalkEvent: queue[0] ?? null, walkQueue: queue.slice(1) } };
+}
+
+/** A tale of the road read and answered: settled like any moment, and gone from the list. */
+export function resolveWalkTale(prev: GameState, id: string, idx: number, now = Date.now()): WalkSettled | null {
+  const ev = prev.walkTales?.find((e) => e.id === id);
+  if (!ev || !ev.choices[idx]) return null;
+  const r = settleWalkChoice(prev, ev, idx, { now });
+  return { ...r, ev, state: { ...r.state, walkTales: (r.state.walkTales ?? []).filter((e) => e.id !== id) } };
 }
 
 /** What an encounter adds once chosen: Insight, a slip, the Road journal, a journey's chest, a keepsake, a road known. */

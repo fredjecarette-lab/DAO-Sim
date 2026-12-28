@@ -244,6 +244,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Heart Demon, a method, an annal and a law of your own (`data/cultivation/laws.ts`, card `cultivation/LawsCard.tsx`: one of three,
   first free). Their emblems and method icons (`ascent/<id>`, `techniques/<id>`): `BEYOND_BRIEF.md`, from
   `npx tsx scripts/beyond-brief.ts --zip <out>` (all eight placed 28 Dec 2026: `npm run art-coverage` then had nothing missing). A new realm goes on top, never in between (saves and the story keep realms by index).
+- Breakthrough odds: `game/breakthroughOdds.ts` (the roll, the screen and the tests read it). A late court's standing bonuses alone were 163% against
+  the 95% cap, so past Half-Step Immortal each realm asks 18 points more (`lateDropPerRealm`, never under `lateFloor` 35; owner, 28 Dec 2026): on their save the last
+  story realms stay safe, then 97, 75, 53, 35 before pills (+50 at most) and strikes. Check a new breakthrough bonus with `lateSim.ts <save> cult`.
 - Late multipliers (a full court, domains, ranks) lift idle Qi alone. Two rules keep the rest from falling behind: a meditation (and a
   stride on the Walk, which reads `tapQi`) is never under `meditateIdleSec` of idle Qi times what speeds meditation (about a second on the
   owner's save), and every art

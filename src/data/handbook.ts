@@ -266,7 +266,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Your chance",
         items: [
-          "Starts at **80%** (never above 95% or below 10%), minus 4 points per realm after the third.",
+          "Starts at **80%** (never above 95% or below 10%), minus 4 points per realm after the third, and 18 more for each realm past Half-Step Immortal: there your standing bonuses no longer carry you alone, so take a pill or a ward and meet the strikes.",
           "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%; all you eat and burn together add at most +50), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”, and +6 for each failed attempt since your last success (up to +18).",
           "**Lowered by** pill toxicity (up to −12).",
           "**Tribulation**: block the lightning bolts (+6 each, −12 for each miss); letting fate decide costs −10.",

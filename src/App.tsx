@@ -135,6 +135,7 @@ import { FadeSwitch, InkIcon, Seal } from "./components/ui";
 const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "sovereigns", "companions", "character"];
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
+import { breakthroughOdds } from "./game/breakthroughOdds";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance, rawBreakthroughChance } from "./data/breakthrough";
 import { emptyPlot, harvestPlot, plotOpen, plotUnlockTerrace } from "./data/garden";
 import { craftParamsForJob } from "./components/minigames/craftIngredients";
@@ -189,7 +190,7 @@ import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
 import { addPillToxicity, comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
 import { travelPlan } from "./data/worldTravel";
 import { formatQi } from "./components/cultivation/format";
-import { writeInscription, afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
+import { writeInscription, afterBreakthroughFailure, afterBreakthroughSuccess, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
 import { realmQiTotal } from "./data/cultivation/layers";
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
@@ -1585,25 +1586,6 @@ export default function App() {
     });
   };
 
-  const computeBaseBreakChance = (g: GameState): number => {
-    const rates = calculateEconomyRates(g);
-    const tech = TECHNIQUES.find((t) => t.id === g.activeTechniqueId) ?? TECHNIQUES[0];
-    // Not capped here: the cap applies to the final chance, and a surplus makes a flawless breakthrough.
-    return (
-      BREAKTHROUGH_TUNING.baseChance +
-        Math.min(BREAKTHROUGH_TUNING.itemBonusCap, g.breakBonus) +
-        (g.breakPity ?? 0) +
-        tech.breakBonus +
-        rates.blessing.breakBonus +
-        rates.skillBonuses.breakBonus +
-        rates.domainBonuses.breakBonus +
-        rates.protoGearBonus.breakBonus +
-        rates.lifeBonuses.breakBonus +
-        // Phase 8: foundation, Dao Heart, toxicity, core grade… minus the realm's difficulty.
-        cultivationBreakModifier(g, g.realmIndex + 1)
-    );
-  };
-
   /** Opens the full-screen breakthrough event (requirements → challenge → result). */
   const handleBreakthrough = () => {
     if (game.realmIndex >= REALMS.length - 1) return;
@@ -1624,7 +1606,7 @@ export default function App() {
     const r = REALMS[game.realmIndex] ?? REALMS[0];
     const rates = calculateEconomyRates(game);
     const chance = finalBreakthroughChance(
-      computeBaseBreakChance(game),
+      breakthroughOdds(game).base,
       perf.blocked,
       perf.missed,
       perf.skipped,
@@ -1635,7 +1617,7 @@ export default function App() {
     // A surplus well past the cap: a flawless breakthrough, worth a little more Insight.
     const flawless =
       succeeded &&
-      rawBreakthroughChance(computeBaseBreakChance(game), perf.blocked, perf.missed, perf.skipped, perf.heart ? heartOutcomeChance(perf.heart) : 0) >=
+      rawBreakthroughChance(breakthroughOdds(game).base, perf.blocked, perf.missed, perf.skipped, perf.heart ? heartOutcomeChance(perf.heart) : 0) >=
         BREAKTHROUGH_TUNING.maxChance + BREAKTHROUGH_TUNING.flawlessMargin;
     const insightGain = 2 + (flawless ? BREAKTHROUGH_TUNING.flawlessInsight : 0);
     const qiLostPct = succeeded
@@ -5161,7 +5143,7 @@ export default function App() {
       {breakthroughOpen && (
         <BreakthroughModal
           game={game}
-          baseChance={computeBaseBreakChance(game)}
+          odds={breakthroughOdds(game)}
           onAttempt={performBreakthrough}
           onGoTo={(source) => {
             setBreakthroughOpen(false);

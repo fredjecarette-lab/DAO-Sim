@@ -1,6 +1,8 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
-import { bondLine, withBond } from "../game/bond";
+import { bondLine, bondOverflowXp, withBond } from "../game/bond";
+import { emitStatBurst } from "../components/RewardFlyOverlay";
+import { formatNum } from "../utils/formatNum";
 import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
 import { laterText } from "../data/storyQuests";
 import { rememberGift } from "../game/giftKnowledge";
@@ -38,6 +40,11 @@ export interface UseCompanionActionsOptions {
   }) => void;
 }
 
+/** A full heart's gift rises as battle experience (async: called inside a state updater). */
+function showOverflow(xp: number): void {
+  if (xp > 0) window.setTimeout(() => emitStatBurst([{ key: "level", amount: xp, label: `+${formatNum(xp)} battle XP` }]), 0);
+}
+
 export function useCompanionActions(
   game: GameState,
   setGame: Dispatch<SetStateAction<GameState>>,
@@ -57,6 +64,7 @@ export function useCompanionActions(
       if (!target) return prev;
       sound.message();
       const affGain = 4;
+      showOverflow(bondOverflowXp(target, { affection: affGain, trust: 2 }));
 
       const nextCompanions = prev.companions.map((c) => {
         if (c.id !== companionId) return c;
@@ -349,7 +357,9 @@ export function useCompanionActions(
       const result = evaluateTailoredGift(target, giftKey, prev);
       // The Inner Pavilion's gift bond: given within its walls, a gift means a little more.
       const affGain = result.affGain + pavilionGiftBonus(prev);
-      const gained = bondLine(target, { affection: affGain, trust: result.trustGain, awe: result.aweGain });
+      const given = { affection: affGain, trust: result.trustGain, awe: result.aweGain };
+      const gained = bondLine(target, given);
+      showOverflow(bondOverflowXp(target, given));
 
       const now = Date.now();
       const userMsg: ChatMessage = {

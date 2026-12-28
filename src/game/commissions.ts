@@ -9,7 +9,7 @@ import { computeRomanceStage } from "../data/gameData";
 import { taleRestLeft } from "./taleRest";
 import { KEEPSAKE_CHAPTER, grantKeepsake, hasKeepsake, makeKeepsake } from "./taleKeepsake";
 import { addSkillXp } from "./skillsEngine";
-import { appendLog, clampStat } from "./engine";
+import { appendLog } from "./engine";
 
 export interface CommissionCtx {
   /** Your power (a chapter can ask for it). */

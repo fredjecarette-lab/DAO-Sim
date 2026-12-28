@@ -22,7 +22,7 @@ import { sound } from "../utils/sound";
 import { canPay, payCost } from "../data/sectBuildings";
 import type { GameState } from "../types/game";
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
+import { appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
 import { applyTribute, combineTributes, readyTributes, tributeFor, type DomainTribute } from "../game/domainTribute";
 import { inSeclusion } from "../game/cultivationEngine";

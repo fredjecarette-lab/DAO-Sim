@@ -30,7 +30,7 @@ import { calculateEconomyRates, computeRomanceStage, REALM_TARGETS } from "../da
 import { realmNightsOf } from "../data/realmNights";
 import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
 import { lingerieUnlocked } from "../data/companionIllustrations";
-import { appendLog, clampStat } from "./engine";
+import { appendLog } from "./engine";
 import { journal } from "./bookJournal";
 import { unwrittenProgress, unwrittenReady } from "./unwritten";
 import { concordMet, partnerOf } from "./concord";

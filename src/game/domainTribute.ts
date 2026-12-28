@@ -4,7 +4,7 @@
 import { withBond } from "./bond";
 import { CROPS, PILLS, REALM_TARGETS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import type { CropKey, GameState, PillKey } from "../types/game";
-import { appendLog, clampStat } from "./engine";
+import { appendLog } from "./engine";
 import { qiFromPct, qiGainFields } from "./qi";
 
 /** Hours between tributes from one domain, before the Dao Tree's Vassalage ranks. */

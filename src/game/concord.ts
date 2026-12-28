@@ -14,7 +14,7 @@ import type { ConcordSceneDef } from "../data/concord/types";
 import { domainStage, stageAtLeast } from "../data/domains";
 import { realmHallOf } from "../data/realmHalls";
 import { computeRomanceStage } from "../data/gameData";
-import { appendLog, clampStat } from "./engine";
+import { appendLog } from "./engine";
 import { journal } from "./bookJournal";
 
 export interface ConcordState {

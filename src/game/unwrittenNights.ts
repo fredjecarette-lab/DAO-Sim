@@ -9,7 +9,6 @@ import { unwrittenNightOf, type UnwrittenNightDef } from "../data/unwrittenNight
 import { computeRomanceStage } from "../data/gameData";
 import { unwrittenProgress } from "./unwritten";
 import { journal } from "./bookJournal";
-import { clampStat } from "./engine";
 
 export const UNWRITTEN_NIGHT_TUNING = { affection: 4, trust: 3 };
 

@@ -818,7 +818,6 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     SCENE_BACKDROPS.dragon,
   ];
   CITIES.forEach((city, cityIdx) => {
-    const minRealm = city.minRealmIndex ?? 0;
     const unlocked = (state.buildings.grand_gate ?? 0) >= city.minGateLevel;
     const cityImg = cityBackdrops[cityIdx % cityBackdrops.length];
     entries.push({

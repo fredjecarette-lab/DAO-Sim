@@ -43,7 +43,7 @@ import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { personalize } from "./playerName";
 import { zoneUnlocked } from "./martialEngine";
 import { canHoldSlip, rollSlip, tierForZone } from "./trails";
-import { addDiscoveries, advanceQuestProgress, appendLog, clampStat } from "./engine";
+import { addDiscoveries, advanceQuestProgress, appendLog } from "./engine";
 import { remember } from "./freshPick";
 import { qiGainFields } from "./qi";
 

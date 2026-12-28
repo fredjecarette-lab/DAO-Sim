@@ -12,7 +12,7 @@ import { COMBAT, STANCE_SHARES, levelForTier, tierForLevel, typicalWeapon, VITAL
 import { ZONES } from "../data/martial/zones";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
-import { XP_TABLE, paceXpMult, levelForXp } from "../data/skills/xp";
+import { paceXpMult, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { REGALIA_SET, regaliaRealmOf } from "../data/martial/regalia";

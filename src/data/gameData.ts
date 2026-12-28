@@ -475,6 +475,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     tapMult: 1.8,
     powerBonus: 280,
     breakBonus: 12,
+    courtQi: 0.004,
   },
   {
     id: "qingyun_cloud_step",
@@ -2939,7 +2940,7 @@ function computeEconomyRates(state: GameState) {
   const harmonyBonus =
     // The Inner Pavilion's aura adds to the Taiyi method instead of being replaced by it (review: for Taiyi
     // users, every Pavilion level did nothing).
-    1 + jadePavilionLvl * 0.08 + (tech.id === "taiyi_harmony" ? totalAffection * 0.004 : 0);
+    1 + jadePavilionLvl * 0.08 + totalAffection * (tech.courtQi ?? 0);
 
   const formalRankCounts = state.companions.reduce(
     (acc, c) => {
@@ -3059,7 +3060,7 @@ function computeEconomyRates(state: GameState) {
   const injuryMult = (state.injuryUntil ?? 0) > Date.now() ? ACTION_TUNING.injuryQiMult : 1;
   const qiPerSec = qiPerSecRaw * injuryMult * cultivation.seclusionMult;
 
-  const tapQi = Math.round(
+  const tapQiWritten =
     (realm.baseGain *
       tech.tapMult *
       (1 + scriptureLvl * 0.1) *
@@ -3067,10 +3068,20 @@ function computeEconomyRates(state: GameState) {
       blessing.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
-      samsaraQiMult *
-      (1 + lifeBonuses.tapQiMult) *
-      injuryMult
-  );
+    samsaraQiMult *
+    (1 + lifeBonuses.tapQiMult) *
+    injuryMult;
+  // Most of what a late court gives lifts idle Qi alone, until a meditation was worth a hundredth of a second of it
+  // (owner's save, Dec 2026). It never falls below a share of a second of idle Qi, raised by what speeds meditation.
+  const tapQiFloor =
+    qiPerSecRaw *
+    injuryMult *
+    CULTIVATION_TUNING.meditateIdleSec *
+    cultivation.meditation *
+    blessing.tapMult *
+    skillBonuses.tapQiMult *
+    (1 + lifeBonuses.tapQiMult);
+  const tapQi = Math.round(Math.max(tapQiWritten, tapQiFloor));
 
   const realmTributePerSec = REALM_TARGETS.reduce(
     (sum, t) =>

@@ -241,7 +241,13 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   ranks fast”) opens with the ending (`game/breakthroughHold.ts`), two to three weeks a realm on the owner's save. Each has its
   Heart Demon, a method, an annal and a law of your own (`data/cultivation/laws.ts`, card `cultivation/LawsCard.tsx`: one of three,
   first free). Their emblems and method icons (`ascent/<id>`, `techniques/<id>`): `BEYOND_BRIEF.md`, from
-  `npx tsx scripts/beyond-brief.ts --zip <out>`. A new realm goes on top, never in between (saves and the story keep realms by index).
+  `npx tsx scripts/beyond-brief.ts --zip <out>` (all eight placed 28 Dec 2026: `npm run art-coverage` then had nothing missing). A new realm goes on top, never in between (saves and the story keep realms by index).
+- Late multipliers (a full court, domains, ranks) lift idle Qi alone. Two rules keep the rest from falling behind: a meditation (and a
+  stride on the Walk, which reads `tapQi`) is never under `meditateIdleSec` of idle Qi times what speeds meditation (about a second on the
+  owner's save), and the four arts past the Script carry a part of the court's Affection (`TechniqueDef.courtQi`; Taiyi 0.004, they
+  0.0008), so each beats the Taiyi method. The arts before them don't: on that save they sit 80 to 94% under it. A new source of Qi is
+  reckoned from `qiPerSec`, never from `baseGain`; a new art is checked against Taiyi with every heart at 100 (a test does it).
+- A raised story goal of a lifetime count is told from where the scene began (“Brew 3 more pills · 0/3”: `from`, storyQuests.ts).
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.

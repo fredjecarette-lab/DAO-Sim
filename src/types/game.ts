@@ -105,6 +105,8 @@ export interface TechniqueDef {
   tapMult: number;
   powerBonus: number;
   breakBonus: number;
+  /** Idle Qi per point of Affection across the court (0.004 = +0.4%), on top of the Inner Pavilion's aura. */
+  courtQi?: number;
 }
 
 export interface BuildingDef {

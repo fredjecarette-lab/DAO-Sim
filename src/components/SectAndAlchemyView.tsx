@@ -561,8 +561,10 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             onClick={() => setHallsOpen((o) => !o)}
             className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-left"
           >
-            <span className="font-heading text-[15px] font-extrabold text-ink">All halls ({BUILDINGS.length - hiddenHalls.size})</span>
-            {hallsSummary && <span className="min-w-0 truncate text-[11.5px] font-semibold text-jade">{hallsSummary}</span>}
+            <span className="min-w-0">
+              <span className="block font-heading text-[15px] font-extrabold text-ink">All halls ({BUILDINGS.length - hiddenHalls.size})</span>
+              {hallsSummary && <span className="block text-[11.5px] font-semibold leading-snug text-jade">{hallsSummary}</span>}
+            </span>
             <FoldToggle open={hallsOpen} className="ml-auto" />
           </button>
           {!petition && recruitedCompanions.length > 0 && onRequestHallPetition && game.petitionAskedDay !== game.day && (

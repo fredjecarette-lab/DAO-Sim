@@ -77,7 +77,8 @@ const layerWords = (n: number) => {
  * A condition's count as shown. A layer goal is kept as realm × 9 + layer, so “Reach Qi Condensation I, Layer 5”
  * printed “10/14” with its bar at 70% on the first second: show the layers of the realm it names instead (“1/5”).
  */
-export function shownCount(c: Pick<StoryConditionStatus, "objectiveType" | "current" | "target">): { current: number; target: number } {
+export function shownCount(c: Pick<StoryConditionStatus, "objectiveType" | "current" | "target" | "from">): { current: number; target: number } {
+  if (c.from != null) return { current: Math.max(0, Math.min(c.current, c.target) - c.from), target: c.target - c.from };
   if (c.objectiveType !== "layer") return { current: Math.min(c.current, c.target), target: c.target };
   const floor = Math.max(0, Math.floor((c.target - 1) / 9)) * 9;
   return { current: Math.max(0, Math.min(c.current, c.target) - floor), target: c.target - floor };
@@ -86,6 +87,8 @@ export function shownCount(c: Pick<StoryConditionStatus, "objectiveType" | "curr
 /** A condition in words, from its numbers (used when `more` raised it past the authored words). */
 export function conditionWords(c: StoryConditionStatus, game: GameState): string {
   const t = c.target.toLocaleString();
+  // Fresh progress asked of a lifetime count (“Brew 3 more pills”).
+  const left = c.from != null ? c.target - c.from : null;
   switch (c.objectiveType) {
     case "realm":
       return `Break through to ${REALMS[c.target]?.name ?? "the next realm"}`;
@@ -102,17 +105,17 @@ export function conditionWords(c: StoryConditionStatus, game: GameState): string
     case "building":
       return `Raise the ${conditionName(c, game)} to Lv.${t}`;
     case "chats":
-      return `Hold ${t} conversations in total`;
+      return left != null ? `Hold ${left} more ${left === 1 ? "conversation" : "conversations"}` : `Hold ${t} conversations in total`;
     case "groves":
-      return `Fell ${t} grove beasts in total`;
+      return left != null ? `Fell ${left} more ${left === 1 ? "grove beast" : "grove beasts"}` : `Fell ${t} grove beasts in total`;
     case "brewed":
-      return `Brew ${t} pills in total`;
+      return left != null ? `Brew ${left} more ${left === 1 ? "pill" : "pills"}` : `Brew ${t} pills in total`;
     case "forged":
-      return `Forge ${t} artifacts in total`;
+      return left != null ? `Forge ${left} more ${left === 1 ? "artifact" : "artifacts"}` : `Forge ${t} artifacts in total`;
     case "harvested":
-      return `Harvest ${t} herbs in total`;
+      return left != null ? `Harvest ${left} more ${left === 1 ? "herb" : "herbs"}` : `Harvest ${t} herbs in total`;
     case "meditates":
-      return `Meditate ${t} times`;
+      return left != null ? `Meditate ${left} more ${left === 1 ? "time" : "times"}` : `Meditate ${t} times`;
     case "recruited":
       return `Recruit ${t} companions`;
     case "bond": {

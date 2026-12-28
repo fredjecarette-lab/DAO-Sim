@@ -3904,6 +3904,31 @@ test("at the top of the path, Qi writes pages of the Unwritten", () => {
   assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
 });
 
+test("everything keeps its place late: the arts past the Script beat Taiyi, meditation keeps up, raised goals count from their start", async () => {
+  const { newGameState, TECHNIQUES } = await import("../src/data/gameData");
+  const { shownCount, conditionWords } = await import("../src/components/story/storyShared");
+  const s0 = newGameState();
+  const mastery = Object.fromEntries(TECHNIQUES.map((t) => [t.id, 1e9]));
+  const court = (aff: number) => ({ ...s0, realmIndex: 17, techniqueMastery: mastery, companions: s0.companions.map((c) => ({ ...c, recruited: true, affection: aff })) });
+  const qi = (s: GameState, id: string) => calculateEconomyRates({ ...s, activeTechniqueId: id }).qiPerSec;
+  // Even with every heart at 100, each new art is a step up from the Taiyi method, and from the one before it.
+  let last = qi(court(100), "taiyi_harmony");
+  for (const id of ["open_sky_thunder", "inner_world_garden", "origin_tide", "nameless_breath"]) {
+    const now = qi(court(100), id);
+    assert.ok(now > last, `${id} is a step up`);
+    last = now;
+  }
+  // A meditation is worth a share of a second of idle Qi at least; a new game's is as written.
+  const late = calculateEconomyRates({ ...court(100), activeTechniqueId: "taiyi_harmony" });
+  assert.ok(late.tapQi >= late.qiPerSec * CULTIVATION_TUNING.meditateIdleSec * 0.99, `${late.tapQi} of ${late.qiPerSec}`);
+  const early = calculateEconomyRates(s0);
+  assert.ok(early.tapQi > early.qiPerSec, "early on a meditation is worth seconds of idle Qi");
+  // “Brew 3 more pills · 0/3”, not “Brew 2,692 pills in total · 2,689/2,692”.
+  const c = { objectiveType: "brewed", current: 2690, target: 2692, met: false, raised: true, from: 2689 } as const;
+  assert.deepEqual(shownCount(c), { current: 1, target: 3 });
+  assert.equal(conditionWords(c, s0), "Brew 3 more pills");
+});
+
 test("past the Script: four realms the ending opens, each with its own words, method and law", async () => {
   const { breakthroughHeld, STORY_LAST_REALM } = await import("../src/game/breakthroughHold");
   const { LAWS, LAW_REWRITE_STONES, lawsPending, lawWritten, writeLaw } = await import("../src/data/cultivation/laws");

@@ -31,11 +31,12 @@ export const CULTIVATION_TUNING = {
     13_000_000_000_000, // True Immortal (reaching the next realm ends the main story)
     140_000_000_000_000, // Eternal Dao Monarch (the story's last realm; recalibrated Nov 2026)
     // The Beyond stage (owner, Dec 2026: the ranks went by too fast): opened by the story's ending. On the
-    // owner's save each takes a week or more even with a seclusion every night (scripts/lateSim.ts cult).
-    370_000_000_000_000, // Unbound Heaven
-    800_000_000_000_000, // World Bearer
-    1_700_000_000_000_000, // Primordial Origin
-    4_000_000_000_000_000, // Nameless Dao
+    // owner's save each takes a week or more even with a seclusion every night (scripts/lateSim.ts cult), its own art
+    // counted (1.3, 1.6, 1.7 and 2 times the Taiyi method with a full court: `courtQi`, techniques.ts).
+    460_000_000_000_000, // Unbound Heaven
+    1_200_000_000_000_000, // World Bearer
+    2_700_000_000_000_000, // Primordial Origin
+    7_200_000_000_000_000, // Nameless Dao
   ],
   /** Realm totals before the Dec 2026 recalibration: saves keep the same fraction of their realm (realmQiRev). */
   realmQiNov2026: [150, 7_000, 50_000, 380_000, 5_800_000, 68_000_000, 415_000_000, 3_230_000_000, 16_800_000_000, 59_000_000_000, 227_000_000_000, 1_080_000_000_000, 3_250_000_000_000, 31_000_000_000_000],
@@ -47,6 +48,9 @@ export const CULTIVATION_TUNING = {
   /** Stage names by layer (1-based): early 1-3, middle 4-6, late 7-8, peak 9. */
   stageNames: ["", "Early", "Early", "Early", "Middle", "Middle", "Middle", "Late", "Late", "Peak"],
   /** Each layer above 1: idle + meditation Qi +X (0.03 = +3%). */
+  /** A meditation gives at least this many seconds of idle Qi, times what speeds meditation (about one second on a late
+   *  save; at 0.5, half an hour of tapping was a quarter of a realm). */
+  meditateIdleSec: 0.15,
   layerQiPerLayer: 0.03,
   /** Each layer above 1: realm base power +X. */
   layerPowerPerLayer: 0.025,

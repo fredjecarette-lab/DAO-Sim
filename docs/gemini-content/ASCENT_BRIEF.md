@@ -1,4 +1,4 @@
-# Gemini brief: the Ascent (4 pictures)
+# Gemini brief: the Ascent (0 pictures)
 
 Hello Gemini! A standalone brief. Send the pictures back as a zip in the folder `ascent/`.
 
@@ -6,21 +6,6 @@ Hello Gemini! A standalone brief. Send the pictures back as a zip in the folder 
 
 A new page shows the whole path of cultivation as a climb up a mountain: eighteen realms in five great stages
 (Mortal, Spirit, Saint, Immortal, Beyond), each realm a seal on a gold thread, the player's own seal glowing.
-
-## 1. One emblem per realm: `ascent/<id>.webp`
-
-- **Format:** square 1024 × 1024, a painted emblem filling the square (it is cropped to a **circle** and shown
-  at 44 px, so keep the subject centred and bold; no text, no frame, no transparent background needed).
-- **Style:** ink-and-watercolour (guofeng), one clear symbol each, the colours rising from earthy (Mortal)
-  through jade and gold (Spirit) to storm violet (Saint), white-gold light (Immortal) and, past the sky, deep night
-  blue with a single quiet light (Beyond).
-
-| File | Realm | Paint |
-|---|---|---|
-| `ascent/unbound_heaven.webp` | Unbound Heaven | The Script has ended and the sky holds no line for you. You stand in it anyway, and it is only sky. |
-| `ascent/world_bearer.webp` | World Bearer | A small world turns within the dantian, with its own rain and its own mornings. It asks to be kept, not ruled. |
-| `ascent/primordial_origin.webp` | Primordial Origin | The still water before the first word was written. Everything that ever was is a ripple on it, and it remembers each one. |
-| `ascent/nameless_dao.webp` | Nameless Dao | The Dao that needs no name. You set yours down like a cup after tea, and find that nothing of you has gone. |
 
 ## What to deliver
 A zip with the files above in `ascent/`.

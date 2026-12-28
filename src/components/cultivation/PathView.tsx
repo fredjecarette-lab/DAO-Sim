@@ -17,7 +17,7 @@ import { MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
 import { spotDensity, spotLock } from "../../data/cultivation/spots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../../game/cultivationEngine";
-import { ArtSeal, Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
+import { ArtSeal, Button, FoldToggle, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
@@ -119,6 +119,24 @@ export const PathView: React.FC<PathViewProps> = ({
 
   const sleek = useSleek();
   const [ascent, setAscent] = useState(false);
+  const dualList = (
+    <ul className="divide-y divide-[color:var(--hairline)]">
+      {duals.map((comp) => {
+        const cd = (c.dualCooldowns[comp.id] ?? 0) - now;
+        return (
+          <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
+            <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
+              {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage === "Corrupted Thrall" ? "Shadow-Sworn" : comp.romanceStage}</span>
+            </span>
+            <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
+              {cd > 0 ? formatDuration(cd) : "Cultivate"}
+            </Button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <div className="space-y-4">
       <Panel animate>
@@ -298,29 +316,26 @@ export const PathView: React.FC<PathViewProps> = ({
           <p className={cx("mb-1 text-[12px] leading-snug text-ink-3", sleek && "hidden")}>
             +{Math.round(T.dualQiMult * 100)}% idle Qi for {T.dualMinutes} min
           </p>
-          <ul className="divide-y divide-[color:var(--hairline)]">
-            {duals.map((comp) => {
-              const cd = (c.dualCooldowns[comp.id] ?? 0) - now;
-              return (
-                <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
-                  <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                    {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage === "Corrupted Thrall" ? "Shadow-Sworn" : comp.romanceStage}</span>
-                  </span>
-                  <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
-                    {cd > 0 ? formatDuration(cd) : "Cultivate"}
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
           {(() => {
             const ready = duals.filter((comp) => (c.dualCooldowns[comp.id] ?? 0) <= now).map((comp) => comp.id);
             return onDualCultivateAll && ready.length > 1 ? (
-              <Button variant="jade" size="sm" className="mt-3 w-full" disabled={secluded} onClick={() => onDualCultivateAll(ready)}>
+              <Button variant="jade" size="sm" className="mt-2 w-full" disabled={secluded} onClick={() => onDualCultivateAll(ready)}>
                 Cultivate with all {ready.length}
               </Button>
             ) : null;
           })()}
+          {/* Each gives the same, so past a few the one button does it and the names fold away. */}
+          {duals.length > 3 ? (
+            <details className="group mt-1">
+              <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[13px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1">One by one ({duals.length})</span>
+                <FoldToggle size="sm" />
+              </summary>
+              {dualList}
+            </details>
+          ) : (
+            dualList
+          )}
         </Panel>
       )}
 

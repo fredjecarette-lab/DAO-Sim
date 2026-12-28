@@ -302,6 +302,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     closeWindows();
     fn();
   };
+  const tightRealm = Boolean(activeGather) && realmName.length > 16;
   return (
     <header
       ref={ref}
@@ -340,10 +341,11 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="block truncate font-heading text-[15px] font-bold tracking-[0.02em] text-[#f1eee6]">
               {name}
             </span>
-            {/* Realm and path wrap as whole units (never cut off); the path is told apart by colour. */}
-            <span className="flex flex-wrap gap-x-1.5 text-[11px] leading-snug">
-              <span className="whitespace-nowrap text-gold-2">{realmName}</span>
-              <span className="whitespace-nowrap text-[#c9c3b4]">{alignmentLabel}</span>
+            {/* Realm and path wrap as whole units (never cut off); the path is told apart by colour. Beside a running
+                action a long realm name ran under its button: it takes both lines there, and the path waits. */}
+            <span className="flex flex-wrap gap-x-1.5 text-[11px] leading-tight">
+              <span className={cx("text-gold-2", !tightRealm && "whitespace-nowrap")}>{realmName}</span>
+              {!tightRealm && <span className="whitespace-nowrap text-[#c9c3b4]">{alignmentLabel}</span>}
             </span>
           </span>
         </button>

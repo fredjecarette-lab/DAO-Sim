@@ -3,6 +3,10 @@
 
 import type { AlignmentType, TechniqueDef } from "../../types/game";
 
+/** The arts past the Script carry a part of what the Taiyi method makes of a devoted court (idle Qi per Affection), so
+ *  with a full court each is a step up from it; without this the Taiyi method beat all four (Dec 2026). */
+const BEYOND_COURT_QI = 0.0008;
+
 export const PHASE8_TECHNIQUES: TechniqueDef[] = [
   { id: "mountain_bulwark", name: "Mountain-Bearing Bulwark Canon", path: "right", element: "Earth", desc: "The Righteous Alliance's foundation art: slow, heavy breaths that make the body a mountain. Earth arts soften the blows you take.", unlockRealm: 2, unlockTowerLevel: 1, qiPerSecMult: 1.35, tapMult: 1.25, powerBonus: 120, breakBonus: 6 },
   { id: "clear_lake_mirror", name: "Clear-Lake Mirror Heart", path: "right", element: "Water", desc: "Still the heart like a lake at dawn and heaven's Qi reflects into you. Water arts heal you as you strike.", unlockRealm: 2, unlockTowerLevel: 1, qiPerSecMult: 1.45, tapMult: 1.45, powerBonus: 70, breakBonus: 8 },
@@ -22,10 +26,10 @@ export const PHASE8_TECHNIQUES: TechniqueDef[] = [
   { id: "eclipse_devouring", name: "Eclipse-Devouring Scripture", path: "demon", element: "Fire", desc: "Swallow the sun at the Crimson Eclipse and burn with it. Fire arts empower your Martial Arts.", unlockRealm: 12, unlockTowerLevel: 9, qiPerSecMult: 6.1, tapMult: 4.6, powerBonus: 900, breakBonus: 2 },
   { id: "unwritten_heart_sutra", name: "Unwritten Heart Sutra", path: "neutral", element: "Earth", desc: "No Heaven wrote this art. You breathe as you chose in your first lesson, and the world breathes with you. Earth arts soften the blows you take.", unlockRealm: 13, unlockTowerLevel: 10, qiPerSecMult: 6.8, tapMult: 5.4, powerBonus: 950, breakBonus: 12 },
   // The Beyond stage: one art a realm, each past anything the Script allowed.
-  { id: "open_sky_thunder", name: "Open Sky Thunder Canon", path: "right", element: "Thunder", desc: "Lightning that is nobody's sentence. With no Heaven left to throw it, the storm asks where you would like it to fall.", unlockRealm: 14, unlockTowerLevel: 10, qiPerSecMult: 8.2, tapMult: 6.3, powerBonus: 1250, breakBonus: 14 },
-  { id: "inner_world_garden", name: "Garden Within the Sleeve", path: "villain", element: "Wood", desc: "A world folded small enough to smile over. It grows whatever you are too courteous to mention. Wood arts mend you each round of battle.", unlockRealm: 15, unlockTowerLevel: 10, qiPerSecMult: 9.4, tapMult: 7.2, powerBonus: 1500, breakBonus: 12 },
-  { id: "origin_tide", name: "Origin Tide Devouring", path: "demon", element: "Water", desc: "Drink from the water that was there before the first word. It does not run lower. Water arts heal you as you strike.", unlockRealm: 16, unlockTowerLevel: 11, qiPerSecMult: 10.8, tapMult: 8.2, powerBonus: 1900, breakBonus: 8 },
-  { id: "nameless_breath", name: "The Breath Without a Name", path: "neutral", element: "Ice", desc: "The first breath you were ever taught, with everything since let go of. A child could learn it. So far only you have.", unlockRealm: 17, unlockTowerLevel: 11, qiPerSecMult: 12.5, tapMult: 9.4, powerBonus: 2300, breakBonus: 16 },
+  { id: "open_sky_thunder", name: "Open Sky Thunder Canon", path: "right", element: "Thunder", desc: "Lightning that is nobody's sentence. With no Heaven left to throw it, the storm asks where you would like it to fall. Your court's Affection feeds its Qi.", unlockRealm: 14, unlockTowerLevel: 10, qiPerSecMult: 8.2, tapMult: 6.3, powerBonus: 1250, breakBonus: 14, courtQi: BEYOND_COURT_QI },
+  { id: "inner_world_garden", name: "Garden Within the Sleeve", path: "villain", element: "Wood", desc: "A world folded small enough to smile over. It grows whatever you are too courteous to mention, and your court's Affection waters it. Wood arts mend you each round of battle.", unlockRealm: 15, unlockTowerLevel: 10, qiPerSecMult: 9.4, tapMult: 7.2, powerBonus: 1500, breakBonus: 12, courtQi: BEYOND_COURT_QI },
+  { id: "origin_tide", name: "Origin Tide Devouring", path: "demon", element: "Water", desc: "Drink from the water that was there before the first word. It does not run lower, and your court's Affection sweetens it. Water arts heal you as you strike.", unlockRealm: 16, unlockTowerLevel: 11, qiPerSecMult: 10.8, tapMult: 8.2, powerBonus: 1900, breakBonus: 8, courtQi: BEYOND_COURT_QI },
+  { id: "nameless_breath", name: "The Breath Without a Name", path: "neutral", element: "Ice", desc: "The first breath you were ever taught, with everything since let go of. A child could learn it. So far only you have, with your court's Affection in every breath.", unlockRealm: 17, unlockTowerLevel: 11, qiPerSecMult: 12.5, tapMult: 9.4, powerBonus: 2300, breakBonus: 16, courtQi: BEYOND_COURT_QI },
 ];
 
 /** Mastery tiers (technique mastery level → tier). */

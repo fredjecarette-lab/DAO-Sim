@@ -47,7 +47,7 @@ import {
 } from "./companionsRoster";
 import { computeSkillBonuses } from "./skillsAndQuests";
 import { CULTIVATION_TUNING } from "./cultivation/tuning";
-import { PHASE8_TECHNIQUES } from "./cultivation/techniques";
+import { COURT_QI, PHASE8_TECHNIQUES } from "./cultivation/techniques";
 import { defaultCultivation, migrateToCultivation, normalizeCultivation } from "./cultivation/state";
 import { layerOf as layerOfQi } from "./cultivation/layers";
 import { collectCultivationBonuses } from "./cultivation/bonuses";
@@ -2118,7 +2118,6 @@ export function defaultState(): GameState {
     storyBeatIndex: 0,
     pendingDispatches: [],
     seenDispatchIds: [],
-    autoStoryPopups: false,
     counters: {
       meditates: 0,
       forged: 0,
@@ -2196,14 +2195,12 @@ export function defaultState(): GameState {
     aiFreshProse: false,
     gatheringAiProse: true,
     techniqueMastery: {},
-    companionChatMode: "scripted",
     companionArtRotation: {},
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     jobs: [],
     lifeSkills: createInitialSkillsState(),
     injuryUntil: 0,
-    aiChatStatQuota: {},
     favoriteCompanionId: null,
     unreadCompanionIds: [],
     lastReachOutAt: 0,
@@ -2284,19 +2281,6 @@ export const TECHNIQUE_MASTERY_QI_PER_LEVEL = 0.03;
 
 export function getTechniqueMasteryQiBonus(level: number): number {
   return Math.max(0, level - 1) * TECHNIQUE_MASTERY_QI_PER_LEVEL;
-}
-
-/** Keeps only well-formed AI chat quota entries (safe default: {}). */
-function sanitizeChatQuota(value: unknown): GameState["aiChatStatQuota"] {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const out: GameState["aiChatStatQuota"] = {};
-  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    const e = v as { date?: unknown; count?: unknown } | null;
-    if (e && typeof e.date === "string" && typeof e.count === "number" && Number.isFinite(e.count)) {
-      out[k] = { date: e.date, count: Math.max(0, Math.floor(e.count)) };
-    }
-  }
-  return out;
 }
 
 /** Seconds needed to reach the given mastery level. */
@@ -2548,8 +2532,6 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)
       ? parsed.seenDispatchIds
       : [],
-    autoStoryPopups:
-      typeof parsed.autoStoryPopups === "boolean" ? parsed.autoStoryPopups : false,
     counters: {
       meditates: parsed.counters?.meditates ?? 0,
       forged: parsed.counters?.forged ?? (Array.isArray(parsed.inventoryGear) ? parsed.inventoryGear.length : 0),
@@ -2655,14 +2637,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     bookJournal: isPlainRecord(parsed.bookJournal) ? parsed.bookJournal : undefined,
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
-    companionChatMode: parsed.companionChatMode === "ai" ? "ai" : "scripted",
     companionArtRotation: sanitizeNumberRecord(parsed.companionArtRotation),
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     lifeSkills: normalizeSkillsState(parsed.lifeSkills),
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
-    aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
     favoriteCompanionId:
       typeof parsed.favoriteCompanionId === "string" &&
       mergedCompanions.some(
@@ -2940,7 +2920,7 @@ function computeEconomyRates(state: GameState) {
   const harmonyBonus =
     // The Inner Pavilion's aura adds to the Taiyi method instead of being replaced by it (review: for Taiyi
     // users, every Pavilion level did nothing).
-    1 + jadePavilionLvl * 0.08 + totalAffection * (tech.courtQi ?? 0);
+    1 + jadePavilionLvl * 0.08 + totalAffection * (tech.courtQi ?? COURT_QI);
 
   const formalRankCounts = state.companions.reduce(
     (acc, c) => {

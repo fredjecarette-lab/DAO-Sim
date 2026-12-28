@@ -105,7 +105,7 @@ export interface TechniqueDef {
   tapMult: number;
   powerBonus: number;
   breakBonus: number;
-  /** Idle Qi per point of Affection across the court (0.004 = +0.4%), on top of the Inner Pavilion's aura. */
+  /** Idle Qi per point of Affection across the court, where it differs from COURT_QI (Taiyi: 0.004 = +0.4%). */
   courtQi?: number;
 }
 
@@ -1429,7 +1429,6 @@ export interface GameState {
   storyKept?: string[];
   pendingDispatches: StoryDispatchEvent[];
   seenDispatchIds: string[];
-  autoStoryPopups: boolean;
   counters: StoryCounters;
   /** Petitions granted (data/petitions.ts ids: game/petitions.ts). Optional: older saves. */
   petitionsDone?: string[];
@@ -1442,8 +1441,6 @@ export interface GameState {
   unlockedTechniques: string[];
   /** Seconds spent cultivating with each technique (drives the mastery level shown on technique cards). */
   techniqueMastery: Record<string, number>;
-  /** Companion chat input mode: tappable scripted options or free-typed AI chat. */
-  companionChatMode: "scripted" | "ai";
   /** How many times each companion's chat has been opened; picks the rotating illustration. */
   companionArtRotation: Record<string, number>;
   buildings: Record<string, number>;
@@ -1594,8 +1591,6 @@ export interface GameState {
   injuryUntil?: number;
   /** Real-world date (YYYY-MM-DD) the daily mandates were last refreshed. */
   lastMandateRefresh?: string;
-  /** AI free chat: stat-changing messages used per companion today (resets each calendar day). */
-  aiChatStatQuota: Record<string, { date: string; count: number }>;
   /** Daily gift quota per companion (max 2 tailored gifts per companion per sect day). */
   companionGiftQuota?: Record<string, { day: number; count: number }>;
   /** Gift keys tried with each companion: her loved / liked gifts show only once tried (giftKnowledge.ts). */

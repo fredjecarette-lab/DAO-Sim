@@ -27,7 +27,6 @@ import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText, promisedStoryStones, syncStoryBase } from "./data/storyQuests";
-import { taleRestLeft } from "./game/taleRest";
 import {
   SCENE_BACKDROPS,
   MILESTONE_SCENE_CGS,
@@ -45,7 +44,7 @@ import { sound } from "./utils/sound";
 import { useLinger } from "./utils/useLinger";
 import { breakthroughHeld } from "./game/breakthroughHold";
 import { canonNameTaken } from "./game/canonNames";
-import { deliverAllCommissions } from "./game/commissions";
+import { deliverAllCommissions, deliverCommission } from "./game/commissions";
 import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { StartupScreen } from "./components/StartupScreen";
 import { ZONES } from "./data/martial/zones";
@@ -69,7 +68,7 @@ import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureRe
 import { DeliveriesCard } from "./components/companions/Deliveries";
 import { ventureDuelCompanion } from "./game/ventureDuel";
 import type { TroubleChoice } from "./types/patronage";
-import { KEEPSAKE_CHAPTER, grantKeepsake, grantMissedKeepsakes, hasKeepsake, makeKeepsake } from "./game/taleKeepsake";
+import { grantMissedKeepsakes } from "./game/taleKeepsake";
 import { combatLevel } from "./game/martialEngine";
 import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
 import { ThroneHallSheet } from "./components/sect/ThroneHall";
@@ -3816,143 +3815,19 @@ export default function App() {
       showShutNote(`${preview.delivered.length} tales delivered${stones > 0 ? ` · +${formatQi(stones)} Spirit Stones` : ""}`);
     }
   };
+  // One chapter: the same rules and payment as “Deliver all” (game/commissions.ts), then its scene.
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
+    const ctx = { playerPower: economy.playerPower, stoneMult: economy.skillBonuses.bondQuestStoneMult };
+    const at = Date.now();
+    const preview = deliverCommission(game, companionId, ctx, at);
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || !comp.recruited) return;
-    const questDef = getCompanionBondQuest(comp, game);
-    const totalStages = questDef.steps.length;
-
-    const stage = game.companionQuests?.[companionId] ?? 0;
-    if (stage >= totalStages) return;
-    const step = questDef.steps[stage];
-    if (!step) return;
-    // A rest between chapters (game/taleRest.ts).
-    if (taleRestLeft(game, companionId) > 0) return;
-
-    const forgedCount = Math.max(
-      game.counters?.forged ?? 0,
-      game.inventoryGear?.length ?? 0
-    );
-    if (comp.affection < step.reqAffection) return;
-    if (step.reqTrust !== undefined && comp.trust < step.reqTrust) return;
-    if (step.reqStones && game.stones < step.reqStones) return;
-    if (step.reqPills && (game.pills.qiPill ?? 0) < step.reqPills) return;
-    if (step.reqIncense && (game.pills.lotusIncense ?? 0) < step.reqIncense) return;
-    if (step.reqPower && economy.playerPower < step.reqPower) return;
-    if (step.reqForgedCount && forgedCount < step.reqForgedCount) return;
-
-    if (step.reqHerbs) {
-      const ok = (Object.entries(step.reqHerbs) as [CropKey, number][]).every(
-        ([k, amt]) => (game.herbs[k] ?? 0) >= amt
-      );
-      if (!ok) return;
-    }
-    if (step.reqResources) {
-      const ok = (Object.entries(step.reqResources) as [ResourceKey, number][]).every(
-        ([k, amt]) => (game.resources[k] ?? 0) >= amt
-      );
-      if (!ok) return;
-    }
-    if (step.reqScrolls) {
-      const ok = (Object.entries(step.reqScrolls) as [ScrollKey, number][]).every(
-        ([k, amt]) => (game.scrolls[k] ?? 0) >= amt
-      );
-      if (!ok) return;
-    }
-
+    if (!preview || !comp) return;
+    const { stepIndex, stones, insight, keepsake } = preview.delivered;
     sound.breakthrough();
-    const stonesReward = Math.round(
-      step.rewardStones * economy.skillBonuses.bondQuestStoneMult
-    );
-    queueRewardBurst("stones", stonesReward, 0);
-    queueRewardBurst("insight", step.rewardInsight, 110);
-    const nextStage = stage + 1;
-    // Chapter IV leaves a piece of her: a named keepsake to wear (game/taleKeepsake.ts).
-    const keepsake = nextStage === KEEPSAKE_CHAPTER && !hasKeepsake(game, "tale", companionId) ? makeKeepsake(game, comp, "tale") : null;
-
-    const sceneMsg: ChatMessage = {
-      id: `bond_${companionId}_${Date.now()}`,
-      role: "companion",
-      text: step.completionReply,
-      innerThought: step.innerThought,
-      timestamp: Date.now(),
-      statSummary: `Bond Stage ${nextStage}/${totalStages} · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"} · +${step.trustGain} Trust · +${step.rewardInsight} Dao Insight`,
-    };
-
-    setGame((prev) => {
-      const nextHerbs = { ...prev.herbs };
-      if (step.reqHerbs) {
-        (Object.entries(step.reqHerbs) as [CropKey, number][]).forEach(([k, amt]) => {
-          nextHerbs[k] -= amt;
-        });
-      }
-      const nextResources = { ...prev.resources };
-      if (step.reqResources) {
-        (Object.entries(step.reqResources) as [ResourceKey, number][]).forEach(([k, amt]) => {
-          nextResources[k] -= amt;
-        });
-      }
-      const nextScrolls = { ...prev.scrolls };
-      if (step.reqScrolls) {
-        (Object.entries(step.reqScrolls) as [ScrollKey, number][]).forEach(([k, amt]) => {
-          nextScrolls[k] -= amt;
-        });
-      }
-      const nextPills = { ...prev.pills };
-      if (step.reqPills) {
-        nextPills.qiPill = Math.max(0, (nextPills.qiPill ?? 0) - step.reqPills);
-      }
-      if (step.reqIncense) {
-        nextPills.lotusIncense = Math.max(
-          0,
-          (nextPills.lotusIncense ?? 0) - step.reqIncense
-        );
-      }
-      const nextFlags =
-        step.setFlag && !prev.storyFlags.includes(step.setFlag)
-          ? [...prev.storyFlags, step.setFlag]
-          : prev.storyFlags;
-
-      const after: GameState = {
-        ...prev,
-        stones: prev.stones - (step.reqStones ?? 0) + stonesReward,
-        herbs: nextHerbs,
-        resources: nextResources,
-        scrolls: nextScrolls,
-        pills: nextPills,
-        insightPoints: prev.insightPoints + step.rewardInsight,
-        storyFlags: nextFlags,
-        companionQuests: {
-          ...prev.companionQuests,
-          [companionId]: nextStage,
-        },
-        taleFinishedAt: { ...(prev.taleFinishedAt ?? {}), [companionId]: Date.now() },
-        companions: prev.companions.map((c) => {
-          if (c.id !== companionId) return c;
-          const next: Companion = {
-            ...c,
-            affection: clampStat(c.affection + step.affGain),
-            trust: clampStat(c.trust + step.trustGain),
-            awe: clampStat(c.awe + (step.aweGain ?? 0)),
-            lastThought: step.innerThought,
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        // The chapter plays as its own pop-up and is replayed from her page (Story); not repeated in her chat.
-        chatHistory: prev.chatHistory,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `${comp.name}’s tale (${nextStage}/${totalStages}): “${step.title.replace(/^[IVXL]+\.\s*/, "")}” · +${step.rewardInsight} Dao Insight, +${stonesReward} Stones`
-        ),
-      };
-      // Skill XP through addSkillXp, so a level it crosses is announced and its milestone paid (added raw, it never was).
-      const withXp = step.xpBonus ? addSkillXp(after, step.xpBonus.skill, step.xpBonus.amount) : after;
-      return keepsake ? grantKeepsake(withXp, companionId, "tale", keepsake) : withXp;
-    });
-
-    showTaleScene(comp, nextStage - 1, false, stonesReward, keepsake);
+    queueRewardBurst("stones", stones, 0);
+    queueRewardBurst("insight", insight, 110);
+    setGame((prev) => deliverCommission(prev, companionId, ctx, at)?.state ?? prev);
+    showTaleScene(comp, stepIndex, false, stones, keepsake);
   };
 
   const handleResolveDispatch = (dispatchId: string, choiceIndex: number) => {

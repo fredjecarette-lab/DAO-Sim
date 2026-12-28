@@ -484,7 +484,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                 {/* Your Lotus Toad, if you have it, keeps the cave company */}
                 <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
-                <div className="absolute inset-x-3.5 bottom-3">
+                <div className="absolute bottom-3 left-3.5 right-[72px]">
                   <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
                     Method · {activeTech.name}
                   </p>
@@ -494,7 +494,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5">
+              <div className="p-3.5" data-abode-work="">
                 <div className="relative flex items-center gap-3">
                   <div className="relative">
                     <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />

@@ -5,6 +5,7 @@ import { chapterName, currentStory, objectiveText, recruitHint, sceneCompanions,
 import { SceneCast } from "./SceneCast";
 import { useGameNav } from "../shell/navContext";
 import { storyRoute } from "../shell/nextStep";
+import { bringToTop, settle } from "../../utils/pageScroll";
 
 /**
  * The main story on the Cultivate screen (and the Journal): the scene you're in and what it asks;
@@ -103,6 +104,9 @@ export const StoryTile: React.FC<{
             onClick={(e) => {
               e.stopPropagation();
               nav!.jump(go.tab, go.sub);
+              // A goal worked at the Abode, where this tile already is: show the button it means (on the first goal of
+              // the game the tap did nothing).
+              if (go.tab === "cultivate" && go.sub === "abode") settle(() => bringToTop(document.querySelector("[data-abode-work]")));
             }}
             className="pressable tap-40 mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
           >

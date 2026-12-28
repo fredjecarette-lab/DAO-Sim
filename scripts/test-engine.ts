@@ -3918,6 +3918,8 @@ test("everything keeps its place late: the arts past the Script beat Taiyi, medi
     assert.ok(now > last, `${id} is a step up`);
     last = now;
   }
+  // An art of the late realms is a real choice beside Taiyi, not a tenth of it.
+  assert.ok(qi(court(100), "unwritten_heart_sutra") > qi(court(100), "taiyi_harmony") * 0.75);
   // A meditation is worth a share of a second of idle Qi at least; a new game's is as written.
   const late = calculateEconomyRates({ ...court(100), activeTechniqueId: "taiyi_harmony" });
   assert.ok(late.tapQi >= late.qiPerSec * CULTIVATION_TUNING.meditateIdleSec * 0.99, `${late.tapQi} of ${late.qiPerSec}`);

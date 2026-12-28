@@ -1,3 +1,6 @@
+import { scaleReward, walkMessage, walkRewardLine } from "./game/walkRewards";
+import { aLevelMore } from "./game/training";
+import { withBond } from "./game/bond";
 import { shareUnwritten } from "./game/unwritten";
 import { spendUnwrittenNight } from "./game/unwrittenNights";
 import { gearArtKey } from "./game/gearArt";
@@ -180,7 +183,7 @@ import { MAIDEN_QUESTLINES } from "./data/skillsAndQuests";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
-import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst, tickStepMs } from "./game/engine";
+import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepAwayWork, stepTravel, completeFinishedJobs, queueRewardBurst, tickStepMs } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
 import { addPillToxicity, comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
@@ -259,7 +262,7 @@ function catchUpTimeAway(
   };
   // Life skills first (they need to see the seclusion window), then Phase 8 cultivation:
   // idle Qi, seclusion, acupoints, toxicity and layer-ups for the time away.
-  next = stepGatheringAndStewards(next, cappedSec * 1000, false);
+  next = stepAwayWork(next, cappedSec * 1000, now);
   next = stepCultivation(next, cappedSec * 1000, now);
   // Court patronage: troubles that came and deliveries made while away (wall clock, not capped).
   next = stepVentures(next, now);
@@ -1531,7 +1534,8 @@ export default function App() {
       const rates = calculateEconomyRates(prev);
       const isCrit = Math.random() < rates.skillBonuses.tapCritChance;
       const qiGain = Math.round((isCrit ? rates.tapQi * 3 : rates.tapQi) * focusMult);
-      const foundStones = Math.random() < 0.25 ? 2 : 0;
+      // A lucky find: a second of the sect's income.
+      const foundStones = Math.random() < 0.25 ? Math.max(2, Math.round(rates.stonesPerSec)) : 0;
       const nextMeditates = (prev.counters?.meditates ?? 0) + 1;
       queueRewardBurst("qi", qiGain, 0);
       queueRewardBurst("stones", foundStones, 100);
@@ -2586,7 +2590,7 @@ export default function App() {
 
           const next = { ...c };
           if (inParty) {
-            next.level += 1;
+            Object.assign(next, aLevelMore(next));
             next.awe = clampStat(next.awe + 5);
           }
           if (isRuler && verdict === "help") {
@@ -2817,10 +2821,7 @@ export default function App() {
       const d = deltas[c.id];
       if (!d) return c;
       const next = {
-        ...c,
-        affection: clampStat(c.affection + Math.round(d.affection * affectionMult)),
-        trust: clampStat(c.trust + d.trust),
-        awe: clampStat(c.awe + d.awe),
+        ...withBond(c, { affection: Math.round(d.affection * affectionMult), trust: d.trust, awe: d.awe }),
         jealousy: clampStat(
           c.jealousy + (d.jealousy > 0 ? Math.round(d.jealousy * jealousyMult) : d.jealousy)
         ),
@@ -3245,10 +3246,7 @@ export default function App() {
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {
-            ...c,
-            affection: clampStat(c.affection + (deltas.affection ?? 0)),
-            trust: clampStat(c.trust + (deltas.trust ?? 0)),
-            awe: clampStat(c.awe + (deltas.awe ?? 0)),
+            ...withBond(c, { affection: deltas.affection ?? 0, trust: deltas.trust ?? 0, awe: deltas.awe ?? 0 }),
             jealousy: clampStat(c.jealousy + (deltas.jealousy ?? 0)),
             corruption: clampStat(
               c.corruption + (deltas.corruption ?? 0),
@@ -3328,10 +3326,7 @@ export default function App() {
       companions: prev.companions.map((c) => {
         if (c.id !== companionId) return c;
         const next: Companion = {
-          ...c,
-          affection: clampStat(c.affection + (d.affection ?? 0)),
-          trust: clampStat(c.trust + (d.trust ?? 0)),
-          awe: clampStat(c.awe + (d.awe ?? 0)),
+          ...withBond(c, { affection: d.affection ?? 0, trust: d.trust ?? 0, awe: d.awe ?? 0 }),
           jealousy: clampStat(c.jealousy + (d.jealousy ?? 0)),
           corruption: clampStat(c.corruption + (d.corruption ?? 0), -100, 100),
           kissCount:
@@ -3835,14 +3830,14 @@ export default function App() {
       (activeDispatch?.id === dispatchId ? activeDispatch : null) ??
       game.pendingDispatches.find((d) => d.id === dispatchId);
     if (!dispatch) return;
-    const ch = dispatch.choices[choiceIndex];
-    if (!ch) return;
+    const written = dispatch.choices[choiceIndex];
+    if (!written) return;
 
     sound.harvest();
     // The dialog stays open to show how the decree turned out; closing it is the player's (Session 7).
 
     setGame((prev) => {
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const ch = scaleReward(prev, written);
       const nextFlags =
         ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
           ? [...prev.storyFlags, ch.setFlag]
@@ -3870,16 +3865,14 @@ export default function App() {
         companions: prev.companions.map((c) => {
           if (dispatch.speakerId && c.id === dispatch.speakerId) {
             const next = {
-              ...c,
-              affection: clampStat(c.affection + (ch.type === "demon" ? 5 : 4)),
-              trust: clampStat(c.trust + (ch.type === "right" ? 5 : 2)),
+              ...withBond(c, { affection: ch.type === "demon" ? 5 : 4, trust: ch.type === "right" ? 5 : 2 }),
             };
             next.romanceStage = computeRomanceStage(next);
             return next;
           }
           return c;
         }),
-        log: appendLog(prev.log, prev.day, `${dispatch.title}: ${laterText(ch.msg, ch.msgAfter, prev.storyFlags)}`),
+        log: appendLog(prev.log, prev.day, [`${dispatch.title}: ${walkMessage(laterText(ch.msg, ch.msgAfter, prev.storyFlags))}`, walkRewardLine({ qi: ch.qi, stones: ch.stones })].filter(Boolean).join(" ")),
       };
     });
   };
@@ -4762,7 +4755,7 @@ export default function App() {
               },
               claim: () =>
                 setGame((prev) => {
-                  const next = claimExpedition(prev);
+                  const next = claimExpedition(prev, Date.now(), economy.skillBonuses.missionLootMult);
                   if (!next) return prev;
                   sound.harvest();
                   return next;
@@ -5273,6 +5266,7 @@ export default function App() {
         dispatch={activeDispatch}
         companions={game.companions}
         storyFlags={game.storyFlags}
+        rewardOf={(ch) => scaleReward(game, ch)}
         onResolve={handleResolveDispatch}
         onDefer={() => setActiveDispatch(null)}
       />

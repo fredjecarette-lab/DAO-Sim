@@ -5,6 +5,7 @@
 // members (more the one your answer won), adds to the Concord's weight (a small lasting bonus) and, for a couple
 // sealed or the whole court, an annal of the reign. Saves keep loading: `GameState.concord` is optional.
 
+import { withBond } from "./bond";
 import type { DomainStage } from "../types/companionStory";
 import type { GameState } from "../types/game";
 import type { BuffEffects } from "../types/skills";
@@ -203,7 +204,7 @@ export function holdSummit(state: GameState, sceneId: string, answer?: number, n
     companions: state.companions.map((c) => {
       if (!s.members.includes(c.id)) return c;
       const extra = c.id === warmed ? T.warmed : 0;
-      const up = { ...c, affection: clampStat(c.affection + T.affection + extra), trust: clampStat(c.trust + T.trust) };
+      const up = withBond(c, { affection: T.affection + extra, trust: T.trust });
       up.romanceStage = computeRomanceStage(up);
       return up;
     }),

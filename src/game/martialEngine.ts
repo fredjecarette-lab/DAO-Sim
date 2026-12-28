@@ -2,6 +2,8 @@
 // food, retreat, drops, combat XP, bestiary), zone progression and guardian duels.
 // Fights are resolved from expected values, so offline catch-up is cheap and exact.
 
+import { withBattleXp } from "./training";
+import { withBond } from "./bond";
 import { rollSlipForKills } from "./trails";
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
@@ -535,11 +537,8 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   const ironLevel = skillLv(state, "ironbody");
   const vitalityLevel = skillLv(state, "vitality");
   const gear = combatGear(state);
-  const gearAtk =
-    gear.attackByStyle[style] +
-    (Object.entries(gear.attackByStyle) as [CombatStyle, number][])
-      .filter(([s]) => s !== style)
-      .reduce((sum, [, v]) => sum + v * T.offStyleWeapon * 0, 0);
+  // A weapon of another style adds nothing.
+  const gearAtk = gear.attackByStyle[style];
   // Set bonuses: 2 / 4 / 6 pieces of one hunting-ground line.
   let attackPct = 0;
   let defensePct = 0;
@@ -1124,11 +1123,10 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       ...state,
       companions: state.companions.map((c) => {
         if ((!prev.partyIds.includes(c.id) && c.id !== p.companionId) || !c.recruited) return c;
-        const combatXp = (c.combatXp ?? 0) + share;
-        let level = c.level;
-        while (level < 99 && combatXp >= XP_TABLE[level + 1]) level += 1;
-        if (level > c.level) raised.push(`${c.name} Lv.${level}`);
-        return { ...c, combatXp, level };
+        // From what their level stands for: a level guided or brought home from an expedition is not hunted again.
+        const up = withBattleXp(c, share);
+        if (up.level > c.level) raised.push(`${c.name} Lv.${up.level}`);
+        return up;
       }),
     };
     if (raised.length > 0) state = { ...state, log: logLine(state, `Hardened by the hunt: ${raised.join(", ")}.`) };
@@ -1250,7 +1248,7 @@ function guardianFalls(state: GameState, zi: number, before: number, kills: numb
     const raw = companionId ? (GUARDIAN_MARK_LINES[companionId] ?? GUARDIAN_MARK_FALLBACK)[index] : undefined;
     next = {
       ...next,
-      companions: companionId ? next.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + mark.bond) } : c)) : next.companions,
+      companions: companionId ? next.companions.map((c) => (c.id === companionId ? withBond(c, { affection: mark.bond }) : c)) : next.companions,
       log: logLine(next, `${zone.boss.name} has fallen ${mark.at} times: Guardian’s Mark ${mark.roman} on ${mid(zone.name)}.${raw ? ` “${placeName(placeName(raw, "guardian", zone.boss.name), "region", zone.name)}”` : ""}`),
     };
   });

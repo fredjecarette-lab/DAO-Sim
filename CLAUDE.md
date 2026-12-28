@@ -244,9 +244,16 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `npx tsx scripts/beyond-brief.ts --zip <out>` (all eight placed 28 Dec 2026: `npm run art-coverage` then had nothing missing). A new realm goes on top, never in between (saves and the story keep realms by index).
 - Late multipliers (a full court, domains, ranks) lift idle Qi alone. Two rules keep the rest from falling behind: a meditation (and a
   stride on the Walk, which reads `tapQi`) is never under `meditateIdleSec` of idle Qi times what speeds meditation (about a second on the
-  owner's save), and the four arts past the Script carry a part of the court's Affection (`TechniqueDef.courtQi`; Taiyi 0.004, they
-  0.0008), so each beats the Taiyi method. The arts before them don't: on that save they sit 80 to 94% under it. A new source of Qi is
+  owner's save), and every art
+  draws on the court's Affection (`TechniqueDef.courtQi`, else `COURT_QI` 0.0008; Taiyi 0.004): without it a full court left the others 80 to 94%
+  behind. An art of your own realm now runs close to Taiyi and the four past the Script beat it. A new source of Qi is
   reckoned from `qiPerSec`, never from `baseGain`; a new art is checked against Taiyi with every heart at 100 (a test does it).
+- Nothing a late save does may pay nothing (audit, 28 Dec 2026). A bond gain goes through `withBond` (`game/bond.ts`: what is past 100
+  becomes battle experience, 100 a point; `bondLine` words what was really given), never `Math.min(100, …)` by hand. Stones written small
+  (rumours, rulings, petitions, patrols) go through `scaleReward` (`game/walkRewards.ts`) or `incomeStones` (`game/incomeStones.ts`), at the payout and in its label alike.
+  A companion's experience is read with `xpOf`, never `combatXp` alone (a guided level comes without any); no flat levels without a cap.
+- Time away: `stepAwayWork` (`game/engine.ts`) walks it half an hour at a time when a standing order or a queued hall waits for materials, so
+  they start when the materials come in. A standing order leaves the next queued hall its materials (`standingRests` “hall”).
 - A raised story goal of a lifetime count is told from where the scene began (“Brew 3 more pills · 0/3”: `from`, storyQuests.ts).
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once

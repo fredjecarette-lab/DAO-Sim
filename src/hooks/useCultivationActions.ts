@@ -1,3 +1,5 @@
+import { scaleReward } from "../game/walkRewards";
+import { withBond } from "../game/bond";
 import { featureOpen } from "../game/storyUnlocks";
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
@@ -29,6 +31,13 @@ import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine
 import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
 import { addSkillXp } from "../game/skillsEngine";
 
+/** The guardian cubs of this life, for the next one's Collection Log. */
+function cubsKept(prev: GameState): Pick<GameState, "collection"> {
+  const isCub = (id: string) => id.startsWith("cub:");
+  const got = Object.fromEntries(Object.entries(prev.collection?.got ?? {}).filter(([id]) => isCub(id)));
+  return Object.keys(got).length ? { collection: { got, seen: (prev.collection?.seen ?? []).filter(isCub) } } : {};
+}
+
 /** The state after a rebirth on the Wheel (null if it isn't open yet): what the soul keeps, and the new life. */
 export function rebirthState(prev: GameState, heirloomUid?: string): GameState | null {
   if (prev.realmIndex < MARKS_TUNING.minRealm) return null;
@@ -47,6 +56,9 @@ export function rebirthState(prev: GameState, heirloomUid?: string): GameState |
     protagonist: { ...prev.protagonist, unlockedCostumes: [...new Set([...prev.protagonist.unlockedCostumes, ...earned])] },
     // What the soul keeps besides: tamed pets, pictures and features already seen, its settings.
     lifeSkills: { ...fresh.lifeSkills, pets: prev.lifeSkills?.pets ?? [] },
+    // Guardian cubs are pets too, though the Collection Log keeps them; and crews hired for good stay hired.
+    ...cubsKept(prev),
+    builderCrews: prev.builderCrews,
     seenArt: prev.seenArt,
     seenDiscoveries: prev.seenDiscoveries,
     lastDiscoveryAt: prev.lastDiscoveryAt,
@@ -341,8 +353,9 @@ export function useCultivationActions(
   const handleResolveChoice = (idx: number) => {
     setGame((prev) => {
       if (!prev.activeEvent) return prev;
-      const ch = prev.activeEvent.choices[idx];
-      if (!ch) return prev;
+      const written = prev.activeEvent.choices[idx];
+      if (!written) return prev;
+      const ch = scaleReward(prev, written);
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       // A Fate Encounter no longer turns the sect day (it reset the daily gift limit on every draw: review).
       const nextDay = prev.day;
@@ -360,9 +373,7 @@ export function useCultivationActions(
         if (ch.type === "demon") {
           if (cIdx === 1 || cIdx === 4) {
             const next = {
-              ...comp,
-              affection: clampStat(comp.affection + 4),
-              awe: clampStat(comp.awe + 3),
+              ...withBond(comp, { affection: 4, awe: 3 }),
             };
             next.romanceStage = computeRomanceStage(next);
             return next;
@@ -617,10 +628,7 @@ export function useCultivationActions(
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next: Companion = {
-            ...c,
-            affection: clampStat(c.affection + step.affGain),
-            trust: clampStat(c.trust + (step.trustGain ?? 0)),
-            awe: clampStat(c.awe + (step.aweGain ?? 0)),
+            ...withBond(c, { affection: step.affGain, trust: step.trustGain ?? 0, awe: step.aweGain ?? 0 }),
             corruption: clampStat(c.corruption + (step.corruptionGain ?? 0), -100, 100),
             // Her questline done: she is sworn to you but keeps ruling her domain (pact & wedding next).
             recruited: completed ? true : c.recruited,

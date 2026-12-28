@@ -8,6 +8,7 @@
 //   hunting ground mastered).
 // Spaced out (an hour or more apart, a few a day) and one at a time; it waits behind any other card. Words in
 // data/callings (one set per companion). Shown by components/companions/CallingCard.tsx.
+import { withBond } from "./bond";
 import type { Companion, GameState, IdleSkillId } from "../types/game";
 import { CALLINGS, type CallingLines } from "../data/callings";
 import { WORK_TOGETHER } from "../data/companions/workTogether";
@@ -320,7 +321,7 @@ export function answerCalling(state: GameState, now = Date.now()): GameState {
     const b = CALLING_TUNING.answerBond;
     next = {
       ...next,
-      companions: next.companions.map((x) => (x.id === c.id ? { ...x, affection: Math.min(100, x.affection + b), trust: Math.min(100, x.trust + b) } : x)),
+      companions: next.companions.map((x) => (x.id === c.id ? withBond(x, { affection: b, trust: b }) : x)),
     };
   }
   return next;

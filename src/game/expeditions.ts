@@ -3,6 +3,7 @@
 // a chance at its blueprint (city designs are learned; legendary pieces are rarely carried home
 // whole) and at its spirit pet, and one short tale of how it went. Content: data/expeditions.ts.
 
+import { withBond } from "./bond";
 import type { Companion, GameState } from "../types/game";
 import { EXPEDITIONS, type ExpeditionDraft } from "../data/expeditions";
 import { FORGE_RECIPES, RESOURCES, createGearInstance } from "../data/craftingData";
@@ -124,14 +125,15 @@ function joinNames(names: string[]): string {
 }
 
 /** The squad comes home: loot, rare finds, a tale. */
-export function claimExpedition(state: GameState, now = Date.now()): GameState | null {
+export function claimExpedition(state: GameState, now = Date.now(), lootMult = 1): GameState | null {
   const ex = getExpeditions(state);
   const a = ex.active;
   const e = a && expeditionDef(a.id);
   if (!a || !e || now < a.endsAt) return null;
   const squad = state.companions.filter((c) => a.squad.includes(c.id));
   const fit = squadFit(e, squad);
-  const scale = 1 + e.minRealm * 0.12;
+  // Swift Banner March (Dao Tree) fills their packs too, as it says.
+  const scale = (1 + e.minRealm * 0.12) * lootMult;
 
   // Materials: several draws from the loot table (more with a fitting squad).
   const loot: Record<string, number> = {};
@@ -185,7 +187,7 @@ export function claimExpedition(state: GameState, now = Date.now()): GameState |
     lifeSkills: pet ? { ...state.lifeSkills, pets: [...state.lifeSkills.pets, pet] } : state.lifeSkills,
     // A shared journey brings the squad a little closer, and each of them comes home a level stronger (as the
     // companion page promises: "Expeditions: a level for everyone who returns").
-    companions: state.companions.map((c) => (a.squad.includes(c.id) ? { ...c, affection: Math.min(100, c.affection + 2), level: Math.min(99, c.level + 1) } : c)),
+    companions: state.companions.map((c) => (a.squad.includes(c.id) ? { ...withBond(c, { affection: 2 }), level: Math.min(99, c.level + 1) } : c)),
     expeditions: {
       active: null,
       runs: { ...ex.runs, [e.id]: (ex.runs[e.id] ?? 0) + 1 },

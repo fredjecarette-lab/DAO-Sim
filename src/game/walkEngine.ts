@@ -9,6 +9,7 @@
 //   written into their book; at 1,000 li they give you something to mark it; then 3,000 and 10,000 li.
 // - Walking while away: an idle activity like gathering (1 li every few seconds); what the road brings waits.
 // One stride is pure (`walkStride`) so the button, Auto and the idle tick share it.
+import { withBond } from "./bond";
 import type {
   Companion,
   CropKey,
@@ -811,10 +812,7 @@ export function settleWalkChoice(
     ? prev.companions.map((c) => {
         if (c.id !== ch.companionId) return c;
         const updated: Companion = {
-          ...c,
-          affection: clampStat(c.affection + (ch.affection ?? 0)),
-          trust: clampStat(c.trust + (ch.trust ?? 0)),
-          awe: clampStat(c.awe + (ch.awe ?? 0)),
+          ...withBond(c, { affection: ch.affection ?? 0, trust: ch.trust ?? 0, awe: ch.awe ?? 0 }),
         };
         updated.romanceStage = computeRomanceStage(updated);
         return updated;

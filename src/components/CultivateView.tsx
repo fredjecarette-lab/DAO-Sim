@@ -1,3 +1,4 @@
+import { scaleReward } from "../game/walkRewards";
 import { subTabOpen } from "../game/storyUnlocks";
 import { currentSeason } from "../game/seasons";
 import { artFor } from "../data/artRegistry";
@@ -418,7 +419,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   choices={activeEvent.choices.map((c) => ({ label: c.tag, tone: c.type }))}
                   onChoose={(i) => {
                     const ch = activeEvent.choices[i];
-                    if (ch) setFateDone({ title: activeEvent.title, text: ch.msg, stones: ch.stones, qi: ch.qi });
+                    if (ch) {
+                      const paid = scaleReward(gameState, ch);
+                      setFateDone({ title: activeEvent.title, text: ch.msg, stones: paid.stones, qi: paid.qi });
+                    }
                     onResolveChoice(i);
                   }}
                 />

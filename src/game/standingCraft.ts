@@ -9,6 +9,8 @@ import type { GameState } from "../types/game";
 import { SKILL_TUNING } from "../data/skills/tuning";
 import { stationJobs, type JobStation, type TimedJob } from "../data/timedActions";
 import { getTool } from "../data/skills/tools";
+import { getBuildingUpgradeCost } from "../data/sectBuildings";
+import { nextQueuedHall } from "./buildQueue";
 import { affordableUnits, planCraft, startCraft } from "./skillsEngine";
 
 export type StandingStation = Extract<JobStation, "alchemy" | "forge" | "scribe" | "cooking" | "tempering">;
@@ -51,13 +53,29 @@ export function setStandingCraft(state: GameState, station: StandingStation, ord
   return { ...state, standingCraft: { ...rest, [station]: keep ? { id: order.id, keep } : { id: order.id } } };
 }
 
-/** Why a standing order rests now: its stock is full, or materials are short; null while it can work. */
-export function standingRests(state: GameState, station: StandingStation): "stocked" | "short" | null {
+/** How many of an order the materials cover once the hall next in the builders' queue has its own set aside: an order
+ *  that used lotus as fast as it grew kept the Alchemy Hall waiting for ever. Its stones are not held back. */
+function unitsLeft(state: GameState, cost: Parameters<typeof affordableUnits>[1]): number {
+  const id = nextQueuedHall(state);
+  if (!id) return affordableUnits(state, cost);
+  const need = getBuildingUpgradeCost(id, state.buildings[id] ?? 0, state);
+  const less = <T extends object>(have: T, n?: Partial<Record<string, number>>): T => {
+    const out = { ...have } as Record<string, number>;
+    for (const [k, v] of Object.entries(n ?? {})) out[k] = Math.max(0, (out[k] ?? 0) - (v ?? 0));
+    return out as T;
+  };
+  return affordableUnits({ ...state, resources: less(state.resources, need.resources), herbs: less(state.herbs, need.herbs) }, cost);
+}
+
+/** Why a standing order rests now: its stock is full, or materials are short, or what is left is kept for the next hall; null while it
+ *  can work. */
+export function standingRests(state: GameState, station: StandingStation): "stocked" | "short" | "hall" | null {
   const order = state.standingCraft?.[station];
   if (!order) return null;
   if (order.keep && standingStock(state, station, order.id) >= order.keep) return "stocked";
   const plan = planCraft(state, station, order.id);
-  return !plan || plan.blocked || affordableUnits(state, plan.unitCost) < 1 ? "short" : null;
+  if (!plan || plan.blocked || affordableUnits(state, plan.unitCost) < 1) return "short";
+  return unitsLeft(state, plan.unitCost) < 1 ? "hall" : null;
 }
 
 /** Stations with a standing order and free hands start it, as from `at` (the moment the work before it ended, no
@@ -72,7 +90,7 @@ export function startStandingCrafts(state: GameState, now = Date.now(), only?: S
     const byTime = Math.max(1, Math.floor((STANDING_RULES.orderHours * 3_600_000) / Math.max(1, plan.unitMs)));
     const room = order.keep ? order.keep - standingStock(state, station, order.id) : Infinity;
     const from = Math.min(now, Math.max(at, now - SKILL_TUNING.offlineCapHours * 3_600_000));
-    state = startCraft(state, station, order.id, Math.min(byTime, room), from) ?? state;
+    state = startCraft(state, station, order.id, Math.min(byTime, room, unitsLeft(state, plan.unitCost)), from) ?? state;
   }
   return state;
 }

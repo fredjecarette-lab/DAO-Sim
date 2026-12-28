@@ -1,4 +1,5 @@
 // The seasons' feasts (game/seasons.ts): what the Lantern Festival's wish and Season's Eve give, and their records.
+import { withBond } from "./bond";
 import { featureOpen } from "./storyUnlocks";
 import type { Companion, GameState } from "../types/game";
 import { calculateEconomyRates } from "../data/gameData";
@@ -42,7 +43,7 @@ export function takeFestival(state: GameState, hostId: string, wish: FestivalWis
     seasons: { ...state.seasons, festivals: [...(state.seasons?.festivals ?? []), { week, id: hostId, wish, at: now }] },
     companions: state.companions.map((c) =>
       c.id === hostId
-        ? { ...c, affection: Math.min(100, c.affection + 2 + (r.affection ?? 0)), trust: Math.min(100, c.trust + (r.trust ?? 0)) }
+        ? withBond(c, { affection: 2 + (r.affection ?? 0), trust: r.trust ?? 0 })
         : c
     ),
   };
@@ -68,7 +69,7 @@ export function shareEve(state: GameState, id: string, answer?: number, now = Da
     ...state,
     seasons: { ...state.seasons, nights: [...(state.seasons?.nights ?? []), { week: s.week, id, season, answer, at: now }] },
     companions: state.companions.map((c) =>
-      c.id === id ? { ...c, affection: Math.min(100, c.affection + T.eveAffection), trust: Math.min(100, c.trust + T.eveTrust) } : c
+      c.id === id ? withBond(c, { affection: T.eveAffection, trust: T.eveTrust }) : c
     ),
     log: appendLog(state.log, state.day, `${her.name} saw ${season} in with you.`),
   };

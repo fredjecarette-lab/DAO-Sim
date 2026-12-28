@@ -6,6 +6,7 @@
 // good). Content: data/companions/workTogether*.ts. Time is counted in stepLifeSkills (offline too); the scenes
 // are pending moments (MomentDialog), resolved by resolveMoment (game/gatheringLore.ts).
 
+import { withBond } from "./bond";
 import type { GameState, IdleSkillId } from "../types/game";
 import { WORK_TOGETHER, type WorkTogetherDef } from "../data/companions/workTogether";
 import { GATHERING_NODES } from "../data/craftingData";
@@ -156,7 +157,7 @@ function stepOne(state: GameState, id: string, craft: IdleSkillId, elapsedMs: nu
     const give = Math.max(0, Math.min((whole - paid) * WORK_TUNING.bondPerHour, WORK_TUNING.bondPerDay - today));
     next.paid = { ...w.paid, [id]: whole };
     next.day = { key, gained: today + give };
-    if (give > 0) companions = companions.map((c) => (c.id === id ? { ...c, affection: Math.min(100, c.affection + give) } : c));
+    if (give > 0) companions = companions.map((c) => (c.id === id ? withBond(c, { affection: give }) : c));
   }
 
   let pendingMoment = state.pendingMoment;
@@ -201,7 +202,7 @@ export function resolveWorkScene(state: GameState, companionId: string, index: n
   if (!def || !comp) return state;
   let next: GameState = {
     ...state,
-    companions: state.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + WORK_TUNING.sceneBond) } : c)),
+    companions: state.companions.map((c) => (c.id === companionId ? withBond(c, { affection: WORK_TUNING.sceneBond }) : c)),
     log: [`Day ${state.day}: ${def.scenes[index]?.title ?? "Side by side"}, with ${comp.name}.`, ...(state.log ?? [])].slice(0, 30),
   };
   if (index >= 1) {

@@ -69,7 +69,7 @@ export const DAO_SEALS: Record<IdleSkillId, DaoSealDef> = {
 export const SEAL_SET_REWARDS: { count: number; effects: BuffEffects; text: string }[] = [
   { count: 5, effects: { skillXp: 0.05 }, text: "Five seals: +5% all skill XP" },
   { count: 10, effects: { qiMult: 0.1, powerMult: 0.05 }, text: "Ten seals: +10% idle Qi, +5% combat power" },
-  { count: 17, effects: { qiMult: 0.15, powerMult: 0.1, gatherSpeed: 0.1, craftSpeed: 0.1 }, text: "Every seal: +15% idle Qi, +10% power, gathering and crafting" },
+  { count: 17, effects: { qiMult: 0.15, powerMult: 0.1, gatherSpeed: 0.1, craftSpeed: 0.1 }, text: "Seventeen seals: +15% idle Qi, +10% power, gathering and crafting" },
 ];
 
 // --- Spirit pets -----------------------------------------------------------------------------

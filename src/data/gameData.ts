@@ -2975,7 +2975,7 @@ function computeEconomyRates(state: GameState) {
   // Roads walked end to end (game/walkMastery.ts).
   const roadB = roadBonuses(state);
   const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult * dreamB.qiMult * roadB.qiMult;
-  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
+  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult * dreamB.powerMult;
   const samsaraGatherBonus = marks.gather + dreamB.gather;
 
   const partyCompanions = state.companions.filter((c) =>
@@ -3116,7 +3116,6 @@ function computeEconomyRates(state: GameState) {
       cultivation.flatPower +
       tech.powerBonus +
       homeB.power +
-      dreamB.power +
       martialLvl * 45 +
       origin.powerBonus +
       blessing.powerBonus +
@@ -3142,8 +3141,12 @@ function computeEconomyRates(state: GameState) {
   const playerMaxHp = Math.round(playerPower * 2.1 * lifeBonuses.hpMult);
 
   const growTimeMult = Math.max(
-    0.35,
-    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus - farmingGrowBonus(state)
+    0.2,
+    // Each part on its own: summed, Farming and the hall's master alone reached the floor and the Terrace's level gave nothing.
+    (1 - Math.min(0.9, herbTerraceLvl * 0.06)) *
+      (1 - Math.min(0.9, domainBonuses.growBonus)) *
+      (1 - Math.min(0.9, hallMasterBonuses.growSpeedBonus)) *
+      (1 - Math.min(0.9, farmingGrowBonus(state)))
   );
   const missionTimeMult = Math.max(
     0.35,

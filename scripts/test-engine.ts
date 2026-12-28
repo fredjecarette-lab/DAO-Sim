@@ -3857,8 +3857,13 @@ test("rebirth keeps what the soul should keep", () => {
   s.seenDiscoveries = ["d"];
   s.aiFreshProse = true;
   s.lifeSkills = { ...s.lifeSkills, pets: ["fox"] };
+  s.collection = { got: { "cub:misty_thickets": 1, "trophy:x": 3 }, seen: ["cub:misty_thickets", "trophy:x"] };
+  s.builderCrews = 2;
   s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80 } : c));
   const n = rebirthState(s)!;
+  // Cubs are pets and crews are hired for good; the rest of the Collection Log starts over.
+  assert.deepEqual(n.collection, { got: { "cub:misty_thickets": 1 }, seen: ["cub:misty_thickets"] });
+  assert.equal(n.builderCrews, 2);
   assert.equal(n.realmIndex, 0);
   assert.equal(n.daoMarks, 2 + 7 + 4 + 5);
   assert.deepEqual(n.endingsSeen, ["ending_pen_broken"]);
@@ -7678,4 +7683,78 @@ test("several used at once are the same uses in a row, and stop when nothing mor
   assert.equal(consumePills({ ...base, pills: { ...base.pills, furyPill: 5 } }, "furyPill", 5, t0)!.used, 1);
   assert.equal(consumePills(base, "furyPill", 1, t0), null);
   assert.equal(useTalismans(s, "companionManual", 1, t0), null, "the manual is given, not used");
+});
+
+test("a full bond's gifts become battle experience; written stones grow with income; growth parts each count", async () => {
+  const { withBond, bondLine, BOND_OVERFLOW_XP } = await import("../src/game/bond");
+  const { xpOf } = await import("../src/game/training");
+  const { incomeStones, STONE_MINUTES } = await import("../src/game/incomeStones");
+  const { scaleReward } = await import("../src/game/walkRewards");
+  const f = fresh();
+  const c = { ...f.companions[0], affection: 98, trust: 100, awe: 50, level: 9, combatXp: undefined };
+  const up = withBond(c, { affection: 8, trust: 4, awe: 3 });
+  assert.deepEqual([up.affection, up.trust, up.awe], [100, 100, 53]);
+  assert.equal(xpOf(up) - xpOf(c), 10 * BOND_OVERFLOW_XP);
+  assert.match(bondLine(c, { affection: 8, trust: 4 }), /^\+2 (Affection|Brotherhood) · \+1,?000 battle XP$|^\+2 (Affection|Brotherhood) · \+1K battle XP$/);
+  // With room to spare nothing spills, and a loss is only a loss.
+  assert.equal(xpOf(withBond({ ...c, affection: 10, trust: 10 }, { affection: 8, trust: -4 })), xpOf(c));
+  assert.equal(withBond({ ...c, trust: 2 }, { trust: -4 }).trust, 0);
+  // Stones: never less than written, a cost grows as a gain does.
+  assert.equal(incomeStones(f, 100, STONE_MINUTES.court) >= 100, true);
+  assert.equal(incomeStones(f, -1000, STONE_MINUTES.ruling), -incomeStones(f, 1000, STONE_MINUTES.ruling));
+  const paid = scaleReward(f, { qi: 40, stones: -30 });
+  assert.ok(paid.qi >= 40 && paid.stones === -30);
+  // The Herb Terrace counts whatever Farming and its master give.
+  const grow = (lvl: number) => calculateEconomyRates({ ...f, skillXp: { ...f.skillXp, farming: XP_TABLE[99] }, buildings: { ...f.buildings, herb_terrace: lvl } }).growTimeMult;
+  assert.ok(grow(10) < grow(5) && grow(5) < grow(1));
+});
+
+test("away as at home: work short of materials starts when they come in, and an order leaves the next hall its own", async () => {
+  const { stepAwayWork } = await import("../src/game/engine");
+  const st = await import("../src/game/standingCraft");
+  const { getBuildingUpgradeCost } = await import("../src/data/sectBuildings");
+  const now = 1_800_000_000_000;
+  const H = 3_600_000;
+  const f = fresh();
+  // An order that would use what the next hall needs rests, and works again once the hall is paid.
+  const pill = PILLS[0];
+  const herb = Object.keys(pill.recipe)[0] as keyof typeof f.herbs;
+  const rich: GameState = {
+    ...f,
+    stones: 0,
+    skillXp: { ...f.skillXp, alchemy: XP_TABLE[60] },
+    buildings: { ...f.buildings, alchemy_hall: 5 },
+    herbs: Object.fromEntries(Object.keys(f.herbs).map((k) => [k, 100_000])) as typeof f.herbs,
+    resources: Object.fromEntries(Object.keys(f.resources).map((k) => [k, 100_000])) as typeof f.resources,
+  };
+  const hall = Object.keys(rich.buildings).find((id) => (getBuildingUpgradeCost(id, rich.buildings[id] || 1, rich).herbs ?? {})[herb]) ?? "alchemy_hall";
+  const built = { ...rich, buildings: { ...rich.buildings, [hall]: rich.buildings[hall] || 1 } };
+  const need = getBuildingUpgradeCost(hall, built.buildings[hall], built);
+  const herbs = Object.fromEntries(Object.keys(f.herbs).map((k) => [k, (need.herbs as Record<string, number> | undefined)?.[k] ?? 0])) as typeof f.herbs;
+  const order = st.setStandingCraft(built, "alchemy", { id: pill.key });
+  if ((need.herbs as Record<string, number> | undefined)?.[herb]) {
+    const tight = { ...order, herbs };
+    assert.equal(st.standingRests(tight, "alchemy"), null, "no hall waits: it works");
+    assert.equal(st.standingRests({ ...tight, buildQueue: [hall] }, "alchemy"), "hall");
+    assert.equal(st.startStandingCrafts({ ...tight, buildQueue: [hall] }, now).jobs?.length ?? 0, 0);
+  }
+  // Nothing set: one pass, as before. Something set: the pieces add up to the same time.
+  assert.equal(stepAwayWork(f, 2 * H, now).skillXp.meditation > f.skillXp.meditation, true);
+  const pieces = stepAwayWork(order, 3 * H, now);
+  assert.ok(pieces.pills[pill.key] > order.pills[pill.key], "made while away");
+  assert.ok((pieces.jobs ?? []).every((j) => j.startedAt <= now));
+});
+
+test("a companion raised without hunting hunts on from there; a patrol and a taken realm never give more than a level", async () => {
+  const { withBattleXp, aLevelMore, xpOf } = await import("../src/game/training");
+  const { withPatrol } = await import("../src/game/patrols");
+  const { TRAINING_MISSIONS } = await import("../src/data/gameData");
+  const f = fresh();
+  const c = { ...f.companions[0], level: 39, combatXp: 247_926 };
+  assert.equal(xpOf(withBattleXp(c, 7515)), XP_TABLE[39] + 7515);
+  for (const level of [1, 9, 32, 98, 99]) {
+    const at = { ...c, level, combatXp: undefined };
+    assert.equal(aLevelMore(at).level, Math.min(99, level + 1));
+    for (const m of TRAINING_MISSIONS) assert.ok(withPatrol(at, m).level <= Math.min(99, level + 1), `${m.id} at ${level}`);
+  }
 });

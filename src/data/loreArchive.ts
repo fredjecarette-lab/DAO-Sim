@@ -819,7 +819,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
   ];
   CITIES.forEach((city, cityIdx) => {
     const minRealm = city.minRealmIndex ?? 0;
-    const unlocked = state.realmIndex >= minRealm;
+    const unlocked = (state.buildings.grand_gate ?? 0) >= city.minGateLevel;
     const cityImg = cityBackdrops[cityIdx % cityBackdrops.length];
     entries.push({
       id: `world_city_${city.id}`,
@@ -828,9 +828,9 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
       title: city.name,
       subtitle: city.subtitle,
       regionOrOrigin: "Nine Provinces Caravan Network",
-      threatOrTier: `Unlocks at ${REALMS[minRealm]?.name ?? "Mortal Body"} · Travel ${city.travelSec}s`,
+      threatOrTier: `Mountain Gate Lv.${city.minGateLevel} · Travel ${city.travelSec}s`,
       unlocked,
-      unlockHint: `Reach ${REALMS[minRealm]?.name ?? "higher realm"} & Gate Lv.${city.minGateLevel}`,
+      unlockHint: `Raise the Mountain Gate to Lv.${city.minGateLevel}`,
       summary: city.desc,
       loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} (“${city.merchantGreeting}”), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
         .map((n) => n.name)

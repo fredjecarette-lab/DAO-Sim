@@ -126,10 +126,10 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
     id: "gear",
     glyph: "鍛",
     title: "Temper & re-forge",
-    line: "Gear in the Bag · stones + essence",
+    line: "Forge › Refine · stones + essence",
     ready: null,
     cheapest: null,
-    go: { tab: "character", sub: "bag" },
+    go: { tab: "sect", sub: "forge:refine" },
   });
 
   // Tools for the gathering crafts.

@@ -2,6 +2,7 @@
 // Runs every tick and for offline catch-up (stepCultivation), plus player actions.
 // Tunables: src/data/cultivation/tuning.ts.
 
+import { withBond } from "./bond";
 import { INSCRIPTION_LINES, INSCRIPTION_TUNING } from "../data/cultivation/inscriptions";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { CULTIVATION_TUNING as T } from "../data/cultivation/tuning";
@@ -359,7 +360,7 @@ export function resolveSeclusion(state: GameState, at: number, early: boolean): 
   };
   next = withCult(next, { seclusion: null, lastSeclusion: result });
   if (guard && !deviated) {
-    next = { ...next, companions: next.companions.map((c) => (c.id === guard.id ? { ...c, affection: Math.min(100, c.affection + 1) } : c)) };
+    next = { ...next, companions: next.companions.map((c) => (c.id === guard.id ? withBond(c, { affection: 1 }) : c)) };
   }
   return {
     ...next,
@@ -662,7 +663,7 @@ export function dualCultivate(state: GameState, companionId: string, now = Date.
   let next = withCult(
     {
       ...state,
-      companions: state.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + T.dualAffection) } : c)),
+      companions: state.companions.map((c) => (c.id === companionId ? withBond(c, { affection: T.dualAffection }) : c)),
     },
     {
       dualUntil: now + T.dualMinutes * 60_000,

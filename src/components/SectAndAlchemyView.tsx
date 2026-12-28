@@ -1,3 +1,5 @@
+import { formatNum } from "../utils/formatNum";
+import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
 import { featureOpen, hallOpen } from "../game/storyUnlocks";
 import { BookLibrary } from "./companions/BookLibrary";
 import { RefinePanel } from "./forge/RefinePanel";
@@ -415,6 +417,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const hallBonuses = computeAllHallMasterBonuses(game);
   const recruitedCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
   const petition = game.activeHallPetition ?? null;
+  const petitionStones = petition ? incomeStones(game, petition.rewardStones, STONE_MINUTES.hall) : 0;
   const petitionCompanion = petition ? companions.find((c) => c.id === petition.companionId) ?? null : null;
   const petitionFit =
     petition && petitionCompanion ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked", Math.max(1, game.buildings[petition.buildingId] ?? 0)) : null;
@@ -482,7 +485,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-3">
                 <TierBadge tier={petitionFit?.tier ?? "A"} />
                 <span className="tabular-nums">
-                  +{petition.rewardStones} stones · +{petition.rewardQiPct}% Qi
+                  +{formatNum(petitionStones)} stones · +{petition.rewardQiPct}% Qi
                 </span>
               </div>
             </div>
@@ -497,7 +500,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             </Button>
           </div>
           <p className="mt-1.5 text-[11px] leading-snug text-ink-3">
-            Kindly: +affection & trust, +{petition.rewardStones} stones. Command: +awe, +20% hall output.
+            Kindly: +affection & trust, +{formatNum(petitionStones)} stones. Command: +awe, +20% hall output.
           </p>
           <Button variant="quiet" size="sm" className="mt-0.5 text-ink-3" onClick={() => onResolveHallPetition("dismiss")}>
             Set aside

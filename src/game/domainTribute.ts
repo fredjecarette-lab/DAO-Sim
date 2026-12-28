@@ -1,6 +1,7 @@
 // Domain tribute (Reap): a won realm's gift, gathered a few times a day.
 // It was every 90 s and gave ~36 min of idle Qi each time (audit, Dec 2026), which let a player skip whole realms.
 
+import { withBond } from "./bond";
 import { CROPS, PILLS, REALM_TARGETS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import type { CropKey, GameState, PillKey } from "../types/game";
 import { appendLog, clampStat } from "./engine";
@@ -114,7 +115,7 @@ export function applyTribute(state: GameState, t: DomainTribute, now = Date.now(
     },
     companions: state.companions.map((c) => {
       if (c.id !== target.linkedCompanionId) return c;
-      const next = { ...c, affection: clampStat(c.affection + 3), trust: clampStat(c.trust + 2) };
+      const next = withBond(c, { affection: 3, trust: 2 });
       next.romanceStage = computeRomanceStage(next);
       return next;
     }),

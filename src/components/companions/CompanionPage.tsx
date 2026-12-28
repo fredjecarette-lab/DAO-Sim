@@ -58,7 +58,7 @@ import { DreamPanel } from "./DreamPanel";
 import { HeartPanel } from "./HeartPanel";
 import { UnwrittenPanel } from "./UnwrittenPanel";
 import { unwrittenReady } from "../../game/unwritten";
-import { XP_TABLE } from "../../data/skills/xp";
+import { levelProgress } from "../../game/training";
 import { dateKey } from "../../game/socialClock";
 import { showWhereToFind } from "../../data/itemSources";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
@@ -869,20 +869,15 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const gearBonuses = computeCompanionGearStats(c, gameState.companionGear ?? {}, gameState.inventoryGear ?? []);
   // How she grows (playtest: levels were hard to follow): her level, the bar of hunting XP to the next one,
   // what a level does and every way to raise one.
-  const xpNow = c.combatXp ?? 0;
-  const xpFrom = XP_TABLE[Math.min(c.level, XP_TABLE.length - 1)] ?? 0;
-  const xpTo = XP_TABLE[Math.min(c.level + 1, XP_TABLE.length - 1)] ?? xpFrom;
-  // Levels from training, expeditions or manuals can run ahead of her hunting XP; hunting then needs her XP to
-  // reach the next level's mark, so the bar counts from zero in that case.
-  const xpPct = xpTo <= 0 ? 1 : xpNow >= xpFrom && xpTo > xpFrom ? Math.min(1, (xpNow - xpFrom) / (xpTo - xpFrom)) : Math.min(1, xpNow / xpTo);
+  const growth = levelProgress(c);
   const guidedOn = Boolean(gameState.heartPath?.[c.id]);
   const manuals = gameState.scrolls?.companionManual ?? 0;
   const growthPanel = (
     <Panel>
       <ScrollHeader title={`Level ${c.level}`} meta={`+${c.level * 28} Power`} />
-      <ProgressBar value={xpPct} tone="jade" size="sm" label={`${c.name}'s hunting XP`} />
+      <ProgressBar value={growth.ratio} tone="jade" size="sm" label={`${c.name}’s battle XP`} />
       <p className="mt-1 text-[11px] tabular-nums text-ink-3">
-        {`${formatNum(Math.max(0, xpTo - xpNow))} hunting XP to Lv.${c.level + 1}`}
+        {c.level >= 99 ? "At the top" : `${formatNum(growth.left)} battle XP to Lv.${c.level + 1}`}
       </p>
       {!sleek && <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
         <li><b className="text-ink">Hunt</b> in your party: XP per kill</li>

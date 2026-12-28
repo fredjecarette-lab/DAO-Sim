@@ -3,6 +3,7 @@
 // treasury on her realm's regalia (data/martial/regalia.ts), five pieces in three ranks.
 // Saves keep loading: every field lives in DomainCourtProgress and is optional.
 
+import { withBond } from "./bond";
 import type { DomainStage } from "../types/companionStory";
 import type { GameState, GearInstance, ResourceKey } from "../types/game";
 import {
@@ -183,7 +184,7 @@ export function claimCourt(state: GameState, realmId: string): GameState | null 
     companions: t.missed
       ? state.companions.map((c) => {
           if (c.id !== court.companionId) return c;
-          const next = { ...c, affection: clampStat(c.affection + t.missed!) };
+          const next = withBond(c, { affection: t.missed! });
           next.romanceStage = computeRomanceStage(next);
           return next;
         })
@@ -235,7 +236,7 @@ export function askTopic(state: GameState, realmId: string, topicId: string, now
     ...state,
     companions: state.companions.map((c) => {
       if (c.id !== hall.companionId) return c;
-      const next = { ...c, affection: clampStat(c.affection + 1), trust: clampStat(c.trust + 1) };
+      const next = withBond(c, { affection: 1, trust: 1 });
       next.romanceStage = computeRomanceStage(next);
       return next;
     }),
@@ -286,7 +287,7 @@ export function takeStroll(state: GameState, realmId: string, now: number): { st
     resources,
     companions: state.companions.map((c) => {
       if (c.id !== hall.companionId) return c;
-      const next = { ...c, affection: clampStat(c.affection + 2) };
+      const next = withBond(c, { affection: 2 });
       next.romanceStage = computeRomanceStage(next);
       return next;
     }),
@@ -504,7 +505,7 @@ export function spendNight(state: GameState, realmId: string, nightId: string, a
     ...state,
     companions: state.companions.map((c) => {
       if (c.id !== hall.companionId) return c;
-      const next = { ...c, affection: clampStat(c.affection + 4), trust: clampStat(c.trust + 3) };
+      const next = withBond(c, { affection: 4, trust: 3 });
       next.romanceStage = computeRomanceStage(next);
       return next;
     }),

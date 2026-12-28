@@ -31,7 +31,7 @@ import { setKeepUp } from "../game/consumables";
 import type { BuffSource } from "../types/skills";
 import { setWorkmate } from "../game/workTogether";
 import { offerSurplus } from "../game/surplus";
-import { setStandingCraft, startStandingCrafts, type StandingCraft, type StandingStation } from "../game/standingCraft";
+import { STANDING_STATIONS, setStandingCraft, startStandingCrafts, type StandingCraft, type StandingStation } from "../game/standingCraft";
 import { chooseSpeciality, type SpecialityId } from "../game/speciality";
 
 export interface LifeSkillActions {
@@ -109,7 +109,13 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
       ),
     craft: (station, targetId, count) => run((g) => startCraft(g, station, targetId, count), () => sound.meditate()),
     setStanding: (station, order) => run((g) => { const s = setStandingCraft(g, station, order); return s === g ? null : startStandingCrafts(s, Date.now(), station); }, () => sound.meditate()),
-    cancelJob: (jobId) => run((g) => cancelJob(g, jobId, finishJob)),
+    cancelJob: (jobId) =>
+      run((g) => {
+        const job = (g.jobs ?? []).find((j) => j.id === jobId);
+        // Cancelling what a standing order makes lifts the order: it took the work up again a moment later.
+        const station = STANDING_STATIONS.find((s) => job && s === job.station && g.standingCraft?.[s]?.id === job.targetId);
+        return cancelJob(station ? setStandingCraft(g, station, null) : g, jobId, finishJob);
+      }),
     equipTool: (toolId) => run((g) => equipTool(g, toolId), () => sound.harvest()),
     buyTool: (toolId) =>
       run(

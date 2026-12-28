@@ -5,6 +5,8 @@
 // beaten back (they still saw you come). Or you let it be, and it happens without you.
 // Won and fled threats go into the Chronicle (game/reign.ts, `shadow:<at>`) and the world's two tellings
 // (game/rumours.ts). Words in data/shadow. Shown by components/shadow/ShadowCard.tsx.
+import { STONE_MINUTES, incomeStones } from "./incomeStones";
+import { withBond } from "./bond";
 import type { Companion, GameState } from "../types/game";
 import { SHADOW_BY_ID, SHADOW_ECHOES, SHADOW_KINDS, SHADOW_THANKS, type ShadowKind } from "../data/shadow";
 import { REALM_TARGETS } from "../data/gameData";
@@ -68,7 +70,7 @@ export const SHADOW_TUNING = {
   /** Win chance: 55% when even, +7% a level, 5%..99%. */
   evenChance: 0.55,
   perLevel: 0.07,
-  /** Stones per foe level when you win; renown 3 + level/15; dread +1 (the sects' telling). */
+  /** Stones per foe level when you win (grown to your income: STONE_MINUTES.shadow); renown 3 + level/15; dread +1 (the sects' telling). */
   stonesPerLevel: 150,
   /** A companion you saved: affection and trust. */
   wardBond: 3,
@@ -181,7 +183,7 @@ const bond = (state: GameState, id: string | undefined, aff: number, trust: numb
     ? {
         ...state,
         companions: state.companions.map((c) =>
-          c.id === id ? { ...c, affection: Math.max(0, Math.min(100, c.affection + aff)), trust: Math.max(0, Math.min(100, c.trust + trust)) } : c
+          c.id === id ? withBond(c, { affection: aff, trust }) : c
         ),
       }
     : state;
@@ -194,7 +196,7 @@ export function answerThreat(state: GameState): GameState {
   const win = flees || rand(`${t.at}:${t.kind}:roll`) < chance;
   const outcome: ShadowOutcome = flees ? "fled" : win ? "won" : "lost";
   const place = inSentence(ZONES[t.zi]?.name ?? "");
-  const stones = win ? t.foeLevel * SHADOW_TUNING.stonesPerLevel : 0;
+  const stones = win ? incomeStones(state, t.foeLevel * SHADOW_TUNING.stonesPerLevel, STONE_MINUTES.shadow) : 0;
   let next = record(state, { kind: t.kind, zi: t.zi, ward: t.ward, foe: t.foe, foeLevel: t.foeLevel, level, outcome, tale: Math.floor(rand(`${t.at}tale`) * 2), at: t.at, stones });
   if (win) {
     const renown = 3 + Math.floor(t.foeLevel / 15);

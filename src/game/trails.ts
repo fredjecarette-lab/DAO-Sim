@@ -9,6 +9,7 @@
 // knows the craft (their favoured one, its overseer or keeper, or beside you at it) finds the riddles faster and
 // fills the casket richer (owner, Dec 2026: choosing who reads it with you should matter).
 
+import { withBond } from "./bond";
 import type { GameState, IdleSkillId, ResourceKey } from "../types/game";
 import type { TrailTier } from "../data/trails/types";
 import { TRAIL_RIDDLES, TRAIL_TREASURES } from "../data/trails/riddles";
@@ -375,7 +376,7 @@ function openCasket(state: GameState, now: number): GameState {
     stones: state.stones + casket.stones,
     resources,
     companions: a.companionId
-      ? state.companions.map((c) => (c.id === a.companionId ? { ...c, affection: Math.min(100, c.affection + TRAIL_TUNING.bond) } : c))
+      ? state.companions.map((c) => (c.id === a.companionId ? withBond(c, { affection: TRAIL_TUNING.bond }) : c))
       : state.companions,
     trails: { ...t, active: undefined, done: { ...t.done, [a.tier]: (t.done?.[a.tier] ?? 0) + 1 }, casket },
     log: [`Day ${state.day}: At the end of the ${def.name}’s riddles, a casket.`, ...(state.log ?? [])].slice(0, 30),

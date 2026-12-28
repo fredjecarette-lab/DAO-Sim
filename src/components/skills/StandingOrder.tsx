@@ -40,7 +40,7 @@ export const StandingOrder: React.FC<{ game: GameState; station: StandingStation
     <Panel padding="sm">
       <ScrollHeader
         title="Standing order"
-        meta={order ? <span className={cx("font-semibold", rests === "short" ? "text-vermilion" : "text-jade")}>{rests === "stocked" ? "Stocked" : rests === "short" ? "Short of materials" : "At work"}</span> : undefined}
+        meta={order ? <span className={cx("font-semibold", rests === "short" ? "text-vermilion" : "text-jade")}>{rests === "stocked" ? "Stocked" : rests === "short" ? "Short of materials" : rests === "hall" ? "Kept for the next hall" : "At work"}</span> : undefined}
       />
       <div className="flex items-stretch gap-2">
         <ChoicePicker

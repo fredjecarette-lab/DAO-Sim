@@ -38,7 +38,8 @@ if (on("cult")) {
 // --- Cultivation: hours to fill each remaining realm at the save's real rate ------------------------------------
 import { TECHNIQUES, getTechniqueMasteryLevel } from "../src/data/gameData";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
-import { afterBreakthroughSuccess, startSeclusion, cultivationBreakModifier } from "../src/game/cultivationEngine";
+import { afterBreakthroughSuccess, startSeclusion } from "../src/game/cultivationEngine";
+import { breakthroughOdds } from "../src/game/breakthroughOdds";
 import { getBreakthroughRequirements } from "../src/data/breakthrough";
 
 function bestSpot(g: GameState): string {
@@ -99,7 +100,7 @@ if (on("cult")) {
   for (const t of TECHNIQUES.filter((t) => t.unlockRealm >= 6 || g.unlockedTechniques.includes(t.id)))
     console.log(`  ${g.unlockedTechniques.includes(t.id) ? "✓" : " "} ${t.id.padEnd(30)} r${t.unlockRealm} tower${t.unlockTowerLevel} ×${t.qiPerSecMult} ${t.cityExclusive ?? ""} mastery ${getTechniqueMasteryLevel(g.techniqueMastery?.[t.id] ?? 0)}`);
   console.log(`active: ${g.activeTechniqueId} · spot ${g.lifeSkills.meditationSpot} · best spot now ${bestSpot(g)}`);
-  for (let t = 9; t < REALMS.length; t++) console.log(`  into realm ${t}: chance modifier ${cultivationBreakModifier(g, t)} · needs ${getBreakthroughRequirements(t).map((x) => `${x.key}×${x.need}`).join(", ")}`);
+  for (let t = 9; t < REALMS.length; t++) console.log(`  into realm ${t}: chance before the strikes ${breakthroughOdds(g, t).base}% · needs ${getBreakthroughRequirements(t).map((x) => `${x.key}×${x.need}`).join(", ")}`);
   cultRun("idle, same spot", { seclude: false, spots: false });
   cultRun("idle, best spot", { seclude: false, spots: true });
   cultRun("nightly seclusion, best spot", { seclude: true, spots: true });

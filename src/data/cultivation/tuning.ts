@@ -65,6 +65,10 @@ export const CULTIVATION_TUNING = {
   /** Base chance drops by this many points per target realm above `chanceDropFrom`. */
   chanceDropPerRealm: 4,
   chanceDropFrom: 3,
+  /** Past Half-Step Immortal each realm asks this much more (game/breakthroughOdds.ts), never under the floor. */
+  lateDropPerRealm: 18,
+  lateDropFrom: 11,
+  lateFloor: 35,
   /** Toxicity lowers the chance: −toxicity / X points (capped). */
   toxicityChanceDiv: 8,
   toxicityChanceMax: 12,

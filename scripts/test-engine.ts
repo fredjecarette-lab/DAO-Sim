@@ -7758,3 +7758,26 @@ test("a companion raised without hunting hunts on from there; a patrol and a tak
     for (const m of TRAINING_MISSIONS) assert.ok(withPatrol(at, m).level <= Math.min(99, level + 1), `${m.id} at ${level}`);
   }
 });
+
+test("the realms past Half-Step Immortal ask for preparation, and a prepared attempt can always be made", async () => {
+  const { breakthroughOdds } = await import("../src/game/breakthroughOdds");
+  const { getBoltCount } = await import("../src/data/breakthrough");
+  const { CULTIVATION_TUNING: T } = await import("../src/data/cultivation/tuning");
+  const last = REALMS.length - 1;
+  const strong = { ...fresh(), breakBonus: 0 };
+  const o = (g: typeof strong, t: number) => breakthroughOdds(g, t);
+  // Up to Half-Step Immortal nothing changed: 4 points a realm past the third.
+  for (let t = 4; t <= T.lateDropFrom; t++) assert.equal(o(strong, t - 1).base - o(strong, t).base, T.chanceDropPerRealm);
+  for (let t = T.lateDropFrom + 1; t <= last; t++) {
+    const plain = o(strong, t);
+    assert.ok(plain.base <= o(strong, t - 1).base, "never easier than the realm before");
+    // One full measure of pills and wards and a clean trial: as sure as it gets short of a point or two.
+    const ready = o({ ...strong, breakBonus: BREAKTHROUGH_TUNING.itemBonusCap }, t);
+    assert.equal(ready.base - plain.base, BREAKTHROUGH_TUNING.itemBonusCap, "a pill counts in full");
+    assert.ok(finalBreakthroughChance(ready.base, getBoltCount(t), 0, false) >= 90, `realm ${t} can be prepared for`);
+  }
+  // The parts add up to what the screen shows.
+  const p = o({ ...strong, breakBonus: 16, breakPity: 6 }, last);
+  const cult = calculateEconomyRates(strong).cultivation.breakBonus;
+  assert.ok(Math.abs(BREAKTHROUGH_TUNING.baseChance + p.standing + cult + p.items + p.pity - p.difficulty - p.base) <= 1);
+});

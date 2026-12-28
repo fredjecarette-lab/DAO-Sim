@@ -500,7 +500,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             </Button>
           </div>
           <p className="mt-1.5 text-[11px] leading-snug text-ink-3">
-            Kindly: +affection & trust, +{formatNum(petitionStones)} stones. Command: +awe, +20% hall output.
+            Kindly: +{petitionCompanion.gender === "male" ? "Brotherhood" : "Affection"}, Trust, {formatNum(petitionStones)} stones · Command: +Awe, +20% hall output
           </p>
           <Button variant="quiet" size="sm" className="mt-0.5 text-ink-3" onClick={() => onResolveHallPetition("dismiss")}>
             Set aside

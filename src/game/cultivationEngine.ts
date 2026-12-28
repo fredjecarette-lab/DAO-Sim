@@ -142,13 +142,6 @@ function stepChunk(prev: GameState, from: number, to: number): GameState {
 // Breakthrough helpers
 // -----------------------------------------------------------------------------
 
-/** Chance points from cultivation (foundation, Dao Heart, toxicity, core…) minus the realm's difficulty. */
-export function cultivationBreakModifier(state: GameState, targetRealm: number): number {
-  const rates = calculateEconomyRates(state);
-  const drop = Math.max(0, targetRealm - T.chanceDropFrom) * T.chanceDropPerRealm;
-  return rates.cultivation.breakBonus - drop;
-}
-
 /** After a successful major breakthrough (realmIndex already raised, qi = 0). */
 export function afterBreakthroughSuccess(
   state: GameState,

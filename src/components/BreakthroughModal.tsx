@@ -14,6 +14,7 @@ import {
   getBoltCount,
   BREAKTHROUGH_LINES,
 } from "../data/breakthrough";
+import type { BreakthroughOdds } from "../game/breakthroughOdds";
 import { formatDuration } from "../data/timedActions";
 import { MINIGAMES } from "./minigames/MinigameHost";
 import { haptic } from "./minigames/haptics";
@@ -82,8 +83,8 @@ export interface BreakthroughOutcome {
 
 interface BreakthroughModalProps {
   game: GameState;
-  /** Success chance before the tribulation challenge. */
-  baseChance: number;
+  /** Success chance before the tribulation challenge, and what it is made of. */
+  odds: BreakthroughOdds;
   onAttempt: (perf: BreakthroughPerformance) => BreakthroughOutcome | null;
   /** Opens the Sect building where a missing item is made. */
   onGoTo: (source: BreakthroughSource) => void;
@@ -106,7 +107,7 @@ const BUILDUP_LINES = [
  */
 export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   game,
-  baseChance,
+  odds,
   onAttempt,
   onGoTo,
   onUsePrep,
@@ -164,7 +165,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [needsHeart, check.targetRealmIndex, cb.daoHeart, rates.lifeBonuses.heartWard]);
   const [heart, setHeart] = useState<{ outcome: HeartOutcome; choice: number } | null>(null);
-  const realmDrop = Math.max(0, check.targetRealmIndex - CULTIVATION_TUNING.chanceDropFrom) * CULTIVATION_TUNING.chanceDropPerRealm;
+  const baseChance = odds.base;
   const grade = foundationGrade(cb.foundation);
   const modRows = [
     { label: `Foundation (${grade.name})`, value: cb.breakParts.foundation },
@@ -172,8 +173,10 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
     { label: "Pill toxicity", value: cb.breakParts.toxicity },
     { label: "Golden Core", value: cb.breakParts.core },
     { label: "Meridians, roots & mastery", value: cb.breakParts.channels + cb.breakParts.roots + cb.breakParts.mastery },
-    { label: "Realm difficulty", value: -realmDrop },
-    { label: "Steadied by past failures", value: game.breakPity ?? 0 },
+    { label: "Art, gear & rites", value: odds.standing },
+    { label: "Pills & wards", value: odds.items },
+    { label: "Past failures", value: odds.pity },
+    { label: "Realm difficulty", value: -odds.difficulty },
   ].filter((r) => r.value !== 0);
   const prepOwned = PREP_ITEMS.map((it) => {
     const have =
@@ -184,7 +187,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         : it.kind === "dish"
         ? getDish(it.key)?.name
         : [...SCROLL_RECIPES, ...LIFE_SCROLL_RECIPES].find((r) => r.key === it.key)?.name;
-    return { ...it, have, name: name ?? it.key };
+    // The offering takes from the same bag: how many it asks is shown beside what you hold.
+    return { ...it, have, name: name ?? it.key, asked: check.items.find((i) => i.consumed && i.kind === it.kind && i.key === it.key)?.need ?? 0 };
   }).filter((it) => it.have > 0);
   const activeWards = [
     ...(game.lifeSkills.devotion > 0 ? game.lifeSkills.activeBlessings : [])
@@ -356,8 +360,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     <li key={r.label} className="flex min-w-0 justify-between gap-2">
                       <span className="truncate text-[#8f8c86]">{r.label}</span>
                       <span className={`shrink-0 tabular-nums font-semibold ${r.value > 0 ? "text-[#8fd6b4]" : "text-[#f0a3a0]"}`}>
-                        {r.value > 0 ? "+" : ""}
-                        {r.value}%
+                        {r.value > 0 ? "+" : "−"}
+                        {Math.abs(r.value)}%
                       </span>
                     </li>
                   ))}
@@ -384,7 +388,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   <span className="min-w-0 flex-1">
                     A <b>Heart Demon</b> waits · Dao Heart ({Math.round(cb.daoHeart)}) and staying true decide it · win{" "}
                     <b className="text-[#8fd6b4]">+{CULTIVATION_TUNING.heartDemonWin}%</b>, fall{" "}
-                    <b className="text-[#f0a3a0]">{CULTIVATION_TUNING.heartDemonFall}%</b>
+                    <b className="text-[#f0a3a0]">−{Math.abs(CULTIVATION_TUNING.heartDemonFall)}%</b>
                   </span>
                 </p>
               )}
@@ -400,7 +404,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   {prepOwned.map((it) => (
                     <li key={`${it.kind}_${it.key}`} className="flex min-h-[44px] items-center justify-between gap-2 py-1 text-[13px]">
                       <span className="min-w-0 truncate">
-                        {it.name} <span className="text-[#8f8c86]">×{formatNum(it.have)}</span>
+                        {it.name} <span className="text-[#8f8c86]">×{formatNum(it.have)}{it.asked ? ` · offering ${it.asked}` : ""}</span>
                       </span>
                       <button
                         type="button"
@@ -443,7 +447,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   }}
                   className="pressable min-h-[44px] w-full text-[12.5px] font-semibold text-[#b6b3aa] underline-offset-2 hover:text-[#f1eee6] hover:underline"
                 >
-                  Let fate decide (skip, {BREAKTHROUGH_TUNING.skipPenalty}% chance)
+                  Let fate decide (skip, −{Math.abs(BREAKTHROUGH_TUNING.skipPenalty)}% chance)
                 </button>
               )}
             </div>

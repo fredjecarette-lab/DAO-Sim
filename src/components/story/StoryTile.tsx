@@ -61,7 +61,7 @@ export const StoryTile: React.FC<{
         <span className="block text-[11px] font-bold uppercase tracking-[0.12em] cta-link text-vermilion">
           The Chronicle
         </span>
-        <span className="block truncate font-heading text-[16.5px] leading-snug text-ink">
+        <span className="line-clamp-2 font-heading text-[16.5px] leading-snug text-ink">
           {story ? story.beat.title : "Your Chronicle is complete"}
         </span>
         {story && ready && (

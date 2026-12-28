@@ -14,9 +14,7 @@ import { getCompanionPack } from "./companions";
 import { textFlags, withStepVariant } from "../game/stepVariants";
 import { missingCostars } from "./companions/costars";
 import { layerOf } from "./cultivation/layers";
-import { ACUPOINT_ORDER, parseAcupoint } from "./cultivation/meridians";
 import { levelForXp } from "./skills/xp";
-import { SKILL_ORDER } from "./skills/skillDefs";
 import { combatLevelOf } from "../game/combatMath";
 import { bondRung } from "../game/bondLadder";
 
@@ -2472,38 +2470,21 @@ function storyCombatLevel(state: GameState): number {
 const bondCompanions = (state: GameState, targetId?: string) =>
   state.companions.filter((c) => (c.recruited || c.staysInDomain) && (!targetId || c.id === targetId));
 
-/** The highest realm (Eternal Dao Monarch). */
-const TOP_REALM = Math.max(...REALM_UNLOCK_ROADMAP.map((r) => r.realmIndex));
-
 /**
- * The most a goal's `more` can ask now, so it never asks for the impossible: the last realm and layer, the acupoints
- * your realm opens, the bond scenes your companions still have, a hall's top level.
+ * Goals you reach once and keep: realm, layer, acupoints, Combat Level, life levels, halls. A scene never asks these
+ * past its written target (no `more` on them in the chapters). They used to ask “one more” from wherever you stood, so
+ * every chapter's end cost another realm however far ahead you were (owner, Dec 2026: “the reason I am this high of a
+ * realm is because the story demanded it”). Only small deeds (brews, forgings, talks, groves, bond scenes) ask for fresh ones.
  */
+export const REACHED_GOALS: StoryCondition["objectiveType"][] = ["realm", "layer", "acupoints", "combat_level", "life_total", "building"];
+
+/** The most a goal's `more` can ask now, so it never asks for the impossible: the bond scenes your companions still have. */
 function moreCap(c: StoryCondition, state: GameState): number {
-  switch (c.objectiveType) {
-    case "realm":
-      return TOP_REALM;
-    case "layer":
-      // Never fresh layers inside the last realm: each is 24T to 32T of Qi there, and three such asks held the story
-      // for seven days with nothing else left to unlock (the 27 Dec save run forward, scripts/lateSim.ts).
-      return TOP_REALM * 9 + 1;
-    case "acupoints":
-      return ACUPOINT_ORDER.filter((id) => (parseAcupoint(id)?.channel.reqRealm ?? 99) <= state.realmIndex).length;
-    case "bond_scenes":
-      return bondCompanions(state, c.targetId).reduce(
-        (n, x) => n + (getCompanionPack(x.id)?.milestones ?? []).filter((m) => m.stageNum >= 1 && m.stageNum <= 5).length,
-        0
-      );
-    case "building":
-      // Every hall a story goal names goes to Lv.10 at least (gameData BUILDINGS, which this file can't import).
-      return 10;
-    case "combat_level":
-      return 99;
-    case "life_total":
-      return SKILL_ORDER.length * 99;
-    default:
-      return Infinity;
-  }
+  if (c.objectiveType !== "bond_scenes") return Infinity;
+  return bondCompanions(state, c.targetId).reduce(
+    (n, x) => n + (getCompanionPack(x.id)?.milestones ?? []).filter((m) => m.stageNum >= 1 && m.stageNum <= 5).length,
+    0
+  );
 }
 
 /** A scene's conditions: the main one, then its `also`s. */
@@ -2562,11 +2543,25 @@ export const STORY_REST_MS = 60 * 60_000;
 /** Chapters II and III rest less (the story-led tale opens a system in most of their scenes, Dec 2026). */
 export const EARLY_REST_MS = 20 * 60_000;
 
+/** While you stand past the realm its chapter leads to, the tale catches up with you: scenes come this soon. */
+export const CATCH_UP_REST_MS = 10 * 60_000;
+
+/** The realm a chapter leads to: the highest its own realm and layer goals ask. */
+const chapterRealm = (ci: number): number =>
+  Math.max(
+    0,
+    ...(STORY_CHAPTERS_FOR_STANCE[ci]?.beats ?? []).flatMap(storyConditions).map((c) => (c.objectiveType === "realm" ? c.target : c.objectiveType === "layer" ? Math.floor((c.target - 1) / 9) : 0))
+  );
+
+/** The tale lags behind you: you stand past the realm this chapter leads to. */
+export const storyCatchingUp = (state: Pick<GameState, "storyChapterIndex" | "realmIndex">): boolean =>
+  state.storyChapterIndex < STORY_CHAPTERS_FOR_STANCE.length && state.realmIndex > chapterRealm(state.storyChapterIndex);
+
 /** How long until the next scene may be written (0 when it may). A scene that teaches a system (`quick`) never waits. */
-export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "storyBeatAt" | "storyBeatIndex">, now = Date.now()): number {
+export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "storyBeatAt" | "storyBeatIndex" | "realmIndex">, now = Date.now()): number {
   if (state.storyChapterIndex < 1 || !state.storyBeatAt) return 0;
   if (STORY_CHAPTERS_FOR_STANCE[state.storyChapterIndex]?.beats[state.storyBeatIndex]?.quick) return 0;
-  const rest = state.storyChapterIndex <= 2 ? EARLY_REST_MS : STORY_REST_MS;
+  const rest = storyCatchingUp(state) ? CATCH_UP_REST_MS : state.storyChapterIndex <= 2 ? EARLY_REST_MS : STORY_REST_MS;
   return Math.max(0, state.storyBeatAt + rest - now);
 }
 

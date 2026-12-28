@@ -43,10 +43,12 @@ import {
   stationBuildingLevel,
   isBulkStation,
   bulkOrderUnits,
+  STATION_BUILDING,
   forgeOrderUnits,
   stationFull,
   stationLevelMult,
 } from "../data/timedActions";
+import { hallWorkMult } from "../data/sectBuildings";
 import { SKILL_TUNING as T } from "../data/skills/tuning";
 import { paceXpMult, levelForXp, outgrownDropMult, outgrownXpMult } from "../data/skills/xp";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
@@ -1012,7 +1014,8 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
   if (!skill) return null;
   const b = heldRates?.bonuses ?? collectLifeBonuses(state);
   // A Swift speciality (game/speciality.ts) takes its share off every round of the craft, after every other bonus.
-  const speed = craftSpeedMult(state, skill, b) / specialityTimeMult(state, skill);
+  // The hall's master speeds its own work (data/sectBuildings.ts HALL_WORK).
+  const speed = (craftSpeedMult(state, skill, b) * hallWorkMult(state, STATION_BUILDING[station] ?? "")) / specialityTimeMult(state, skill);
   const lvl = skillLevel(state, skill);
   const need = (req: number) => (lvl < req ? `Needs ${SKILL_DEFS[skill].name} Lv.${req}` : null);
   const bld = (id: string) => state.buildings?.[id] ?? 0;
@@ -1169,7 +1172,7 @@ function payCost(state: GameState, cost: JobUnitCost, times: number, sign = -1):
 }
 
 /** Queues a crafting job of `count` units. Returns null if not allowed / not affordable / queue full. */
-export function startCraft(state: GameState, station: JobStation, targetId: string, count = 1): GameState | null {
+export function startCraft(state: GameState, station: JobStation, targetId: string, count = 1, now = Date.now()): GameState | null {
   const plan = planCraft(state, station, targetId);
   if (!plan || plan.blocked) return null;
   if (stationFull(state, station)) return null;
@@ -1179,7 +1182,7 @@ export function startCraft(state: GameState, station: JobStation, targetId: stri
   if (affordableUnits(state, plan.unitCost) < 1) return null;
   // A tool already queued can't be queued twice.
   if (isTool && (state.jobs ?? []).some((j) => j.targetId === targetId)) return null;
-  const startAt = nextJobStart(state, station);
+  const startAt = nextJobStart(state, station, now);
   const job = createJob(station, targetId, plan.label, plan.unitMs, startAt, undefined, { count: n, unitCost: plan.unitCost });
   const paid = payCost(state, plan.unitCost, n);
   return {

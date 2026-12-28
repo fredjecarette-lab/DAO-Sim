@@ -29,10 +29,9 @@ import {
   buildDurationMs,
   hallBuildFactor,
   formatDuration,
-  stationDurationMs,
 } from "../data/timedActions";
 import { Companion, GameState } from "../types/game";
-import { JobProgressCard, buildHurry } from "./JobProgressCard";
+import { JobProgressCard } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
@@ -40,17 +39,17 @@ import { BackLink, Button, ChoicePicker, InkIcon, ItemIcon, Panel, ProgressBar, 
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
 import { openItemInfo } from "../utils/itemInfo";
-import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, trainees } from "../game/training";
+import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, roundMs as drillRoundMs, trainees } from "../game/training";
 import { insightLeftToday, insightMeasure, maxStudyRounds, studyRests, studySkillXp, studyTechnique } from "../game/study";
 import { BatchPicker } from "./skills/skillUi";
 import { PAVILION_RULES, incensePerDay, talkEveryLabel } from "../game/pavilion";
-import { NET_RULES, hallAnswers, informants, soughtPerDay, watchedRegions } from "../game/shadowNet";
+import { NET_RULES, hallAnswers, informants, orderPerDay, soughtPerDay, watchedRegions } from "../game/shadowNet";
 import { threatWaitHours } from "../game/shadow";
 import { THRONE_RULES, regionOrder } from "../game/throneBonus";
 import { socialToday } from "../game/socialClock";
 import { ZONES } from "../data/martial/zones";
-import { canQueueBuild, queuePlace } from "../game/buildQueue";
-import { BuildQueueLine } from "./sect/BuildQueueLine";
+import { canQueueBuild, freeCrews, queuePlace, underWork } from "../game/buildQueue";
+import { BuildersWork } from "./sect/BuildersWork";
 import { formatNum } from "../utils/formatNum";
 import { scrollToWork } from "../utils/scrollToWork";
 import { Portrait } from "./companions/shared";
@@ -84,12 +83,12 @@ const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["
 interface BuildingUpgradesPanelProps {
   buildingId: string;
   game: GameState;
-  buildJob: TimedJob | null;
   onUpgrade: (buildingId: string) => void;
-  onFocusJob: (station: JobStation) => void;
-  onHurryBuild?: () => void;
+  onFocusJob: (station: JobStation, jobId?: string) => void;
+  onHurryBuild?: (jobId: string) => void;
   /** Take this hall off the builders' queue (game/buildQueue.ts). */
   onUnqueue?: (buildingId: string) => void;
+  onHireCrew?: () => void;
   /** Extra section shown under the upgrade (e.g. garden soil upgrades). The Hall Master is chosen from the hall's
    *  header strip, on every tab (owner, Dec 2026: one Hall Master control, not three). */
   children?: React.ReactNode;
@@ -98,11 +97,11 @@ interface BuildingUpgradesPanelProps {
 export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   buildingId,
   game,
-  buildJob,
   onUpgrade,
   onFocusJob,
   onHurryBuild,
   onUnqueue,
+  onHireCrew,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -110,8 +109,8 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const name = BUILDING_SHORT_NAME[buildingId] ?? def.name;
   const level = game.buildings[buildingId] ?? 0;
   const isMax = level >= def.maxLevel;
-  const busy = Boolean(buildJob);
-  const buildingThis = buildJob?.targetId === buildingId;
+  const buildingThis = underWork(game, buildingId);
+  const busy = buildingThis || freeCrews(game) === 0;
   // While this hall's own level is being raised, the order on offer is the level after it (it can wait in the queue).
   const from = buildingThis ? level + 1 : level;
   const noMore = from >= def.maxLevel;
@@ -153,8 +152,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
-      <BuildQueueLine game={game} onUnqueue={onUnqueue} />
+      <BuildersWork game={game} buildingId={buildingId} onFocusJob={onFocusJob} onHurryBuild={onHurryBuild} onUnqueue={onUnqueue} onHireCrew={onHireCrew} />
 
       {/* Main action: restore / upgrade */}
       <Panel animate>
@@ -336,12 +334,12 @@ const HallMasterPickerView: React.FC<{
   const name = BUILDING_SHORT_NAME[buildingId] ?? buildingId;
   const recruited = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const slot = game.buildingMasters?.[buildingId] ?? null;
-  const rank = { S: 3, A: 2, B: 1 } as const;
+  // Who does the most for this hall's own work comes first (a grown A outdoes a new S).
+  const own = (f: ReturnType<typeof getCompanionHallFit>) => f.workPct + f.growSpeedPct + f.gatherSpeedPct;
   const sorted = [...recruited].sort((a, b) => {
     const fitA = getCompanionHallFit(a, buildingId, "asked", Math.max(1, level));
     const fitB = getCompanionHallFit(b, buildingId, "asked", Math.max(1, level));
-    if (rank[fitB.tier] !== rank[fitA.tier]) return rank[fitB.tier] - rank[fitA.tier];
-    return b.level - a.level;
+    return own(fitB) - own(fitA) || b.level - a.level;
   });
   const assign = (id: string, mode: "asked" | "ordered") => {
     onAssignMaster?.(buildingId, id, mode);
@@ -615,7 +613,7 @@ export const LibraryPanel: React.FC<{
   job: TimedJob | null;
   onStartStudy: (id: string, rounds: number) => void;
   onStopStudy: (jobId: string) => void;
-  onFocusJob: (station: JobStation) => void;
+  onFocusJob: (station: JobStation, jobId?: string) => void;
   onOpenUpgrades: () => void;
 }> = ({ game, job, onStartStudy, onStopStudy, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.scripture_tower ?? 0;
@@ -708,7 +706,7 @@ export const TrainingGroundsPanel: React.FC<{
   job: TimedJob | null;
   onStartDrill: (drillId: string, who: string, rounds: number) => void;
   onStopDrill: (jobId: string) => void;
-  onFocusJob: (station: JobStation) => void;
+  onFocusJob: (station: JobStation, jobId?: string) => void;
   onOpenUpgrades: () => void;
 }> = ({ game, job, onStartDrill, onStopDrill, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.martial_arena ?? 0;
@@ -727,7 +725,7 @@ export const TrainingGroundsPanel: React.FC<{
     const most = maxRounds(game, d);
     const n = Math.max(1, Math.min(rounds, most));
     const can = unlocked && most >= 1 && !job && roster.length > 0;
-    const unit = stationDurationMs(d.durationSec, level);
+    const unit = drillRoundMs(game, d);
     return (
       <HallWorkRow
         key={d.id}
@@ -914,7 +912,7 @@ export const ShadowHallPanel: React.FC<{
       <Panel animate>
         <ScrollHeader title="Informants" meta={level > 0 ? `${Math.min(posts, watched.length)}/${posts} posted` : undefined} />
         <p className="-mt-1 mb-3 truncate text-[11.5px] text-ink-3">
-          Order +{NET_RULES.orderPerDay} a day · at {THRONE_RULES.orderHigh}: +{Math.round(THRONE_RULES.orderBoost * 100)}% hunt spoils there
+          Order +{orderPerDay(game)} a day · at {THRONE_RULES.orderHigh}: +{Math.round(THRONE_RULES.orderBoost * 100)}% hunt spoils there
         </p>
         {level > 0 && watched.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">Every region settled</p>
@@ -922,7 +920,7 @@ export const ShadowHallPanel: React.FC<{
           <ul className="space-y-3">
             {watched.map((zi) => {
               const order = regionOrder(game, zi);
-              const days = Math.max(0, Math.ceil((THRONE_RULES.orderHigh - order) / NET_RULES.orderPerDay));
+              const days = Math.max(0, Math.ceil((THRONE_RULES.orderHigh - order) / orderPerDay(game)));
               return (
                 <li key={zi}>
                   <div className="flex items-baseline justify-between gap-2">

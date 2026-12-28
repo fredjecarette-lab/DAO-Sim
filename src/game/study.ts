@@ -13,7 +13,7 @@
 
 import type { GameState } from "../types/game";
 import { TECHNIQUES, TECHNIQUE_MAX_MASTERY, getTechniqueMasteryLevel } from "../data/gameData";
-import { LIBRARY_STUDIES, canPay, costLines, payCost, type ItemCost, type LibraryStudyDef } from "../data/sectBuildings";
+import { LIBRARY_STUDIES, canPay, costLines, hallWorkMult, payCost, type ItemCost, type LibraryStudyDef } from "../data/sectBuildings";
 import { levelForXp } from "../data/skills/xp";
 import { SKILL_TUNING } from "../data/skills/tuning";
 import { createJob, getJob, jobUnitsDue, stationDurationMs, type TimedJob } from "../data/timedActions";
@@ -84,6 +84,10 @@ export function studyRests(state: GameState, def: LibraryStudyDef, now = Date.no
   return null;
 }
 
+/** One round's length: the hall's level and its master (data/sectBuildings.ts HALL_WORK). */
+export const roundMs = (state: GameState, def: LibraryStudyDef): number =>
+  Math.round(stationDurationMs(def.durationSec, state.buildings.scripture_tower ?? 0) / hallWorkMult(state, "scripture_tower"));
+
 const scaled = (cost: ItemCost, n: number): ItemCost => {
   const each = <K extends string>(m?: Partial<Record<K, number>>) =>
     m ? (Object.fromEntries(Object.entries(m).map(([k, v]) => [k, (v as number) * n])) as Partial<Record<K, number>>) : undefined;
@@ -96,7 +100,7 @@ export function maxStudyRounds(state: GameState, def: LibraryStudyDef, now = Dat
   let n = Infinity;
   for (const l of costLines(state, def.cost)) n = Math.min(n, Math.floor(l.have / Math.max(1, l.need)));
   if (n === Infinity) n = 1e9;
-  const unitMs = stationDurationMs(def.durationSec, state.buildings.scripture_tower ?? 0);
+  const unitMs = roundMs(state, def);
   n = Math.min(n, Math.max(1, Math.floor((SKILL_TUNING.offlineCapHours * 3_600_000) / unitMs)));
   if (def.reward.insight) n = Math.min(n, Math.floor(insightLeftToday(state, now) / def.reward.insight));
   if (def.reward.masterySec) {
@@ -120,7 +124,7 @@ export function startStudy(state: GameState, studyId: string, count: number, now
   const n = Math.max(1, Math.min(Math.floor(count) || 1, most));
   const cost = scaled(def.cost, n);
   if (!canPay(state, cost)) return state;
-  const job = createJob("library", def.id, def.name, stationDurationMs(def.durationSec, lvl), now, undefined, { count: n });
+  const job = createJob("library", def.id, def.name, roundMs(state, def), now, undefined, { count: n });
   return {
     ...payCost(state, cost),
     jobs: [...(state.jobs ?? []), job],

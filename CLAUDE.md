@@ -229,6 +229,14 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Incense day by day and a companion's next talk comes sooner (10 h, half an hour less a level, to 6 h); the owner's court
   was already at 100 Affection and Trust, so a hall perk that only adds bond is worth nothing to them. Smelting, breaking
   down and fusing give Forging XP (`gearSmelt.ts` `smeltXpFor`, `fuseXp`). A new hall feature follows the same rule: set once, runs away.
+- Hall masters: `HALL_WORK` (data/sectBuildings.ts) is what each speeds in their own hall (`hallWorkMult`, to +45%, shown first); their
+  Qi is summed under one cap that a late court passes three times over, so give a new hall's master something of its own, never only Qi.
+- Builder crews (`game/buildQueue.ts`: `CREW_COSTS`, `builderCrews`): one, and two more for Spirit Stones, for good; several `build` jobs can
+  run at once, so use `buildJobs`/`underWork`/`freeCrews`, never `getJob(state, "build")`. Crafting stations take a standing order
+  (`game/standingCraft.ts`, `skills/StandingOrder.tsx`): one recipe, an hour at a time, to a stock mark, away too.
+- The main story never asks more of a goal you reach and keep (realm, layer, acupoints, levels, halls: `REACHED_GOALS`, storyQuests.ts) than
+  its written target: `more` on them pushed the owner a realm a chapter (Dec 2026). `more` is for small deeds only. Ahead of the chapter's realm,
+  scenes rest 10 minutes, not an hour (`storyCatchingUp`).
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.

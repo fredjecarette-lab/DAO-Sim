@@ -58,7 +58,7 @@ interface JobProgressCardProps {
   job: TimedJob | null;
   /** Shown when the station is idle (empty string hides the idle card entirely). */
   idleHint: string;
-  onFocus: (station: JobStation) => void;
+  onFocus: (station: JobStation, jobId?: string) => void;
   /** Jobs waiting behind the running one (crafting stations hold a small queue). */
   queued?: TimedJob[];
   /** How many jobs the station holds in total (1 running + queued). */
@@ -74,7 +74,7 @@ interface JobProgressCardProps {
    *  out its idle line and queue count, so an idle station with a scene is just the scene. */
   statusShown?: boolean;
   /** The builders can be hurried for stones (data/timedActions.ts hurryBuildCost). */
-  hurry?: { stonesPerSec: number; stones: number; onHurry: () => void; buildings?: Record<string, number> };
+  hurry?: { stonesPerSec: number; stones: number; onHurry: (jobId: string) => void; buildings?: Record<string, number> };
 }
 
 /**
@@ -212,14 +212,14 @@ const RunningJobBody: React.FC<
         {hurry && remaining > 1000 && (() => {
           const cost = hurryBuildCost(job, hurry.stonesPerSec, now, (hurry.buildings?.[job.targetId] ?? 0) + 1);
           return (
-            <Button variant="ghost" size="sm" disabled={hurry.stones < cost} onClick={hurry.onHurry} aria-label={`Hurry for ${cost.toLocaleString()} stones`}>
+            <Button variant="ghost" size="sm" disabled={hurry.stones < cost} onClick={() => hurry.onHurry(job.id)} aria-label={`Hurry for ${cost.toLocaleString()} stones`}>
               Hurry · {formatNum(cost)}
             </Button>
           );
         })()}
         {/* Only while it saves real time (under five minutes left it is not offered). */}
         {focusWorthwhile(job, now) && (
-          <Button variant="gold" size="sm" onClick={() => onFocus(station)}>
+          <Button variant="gold" size="sm" onClick={() => onFocus(station, job.id)}>
             Focus +{bonusPct}%
           </Button>
         )}
@@ -266,18 +266,19 @@ const RunningJobBody: React.FC<
 /** Compact list of every running job, for screens that don't show the station itself. */
 export const ActiveJobsStrip: React.FC<{
   jobs: TimedJob[];
-  onOpen: (station: JobStation) => void;
-}> = ({ jobs, onOpen }) => {
+  onOpen: (station: JobStation, jobId: string) => void;
+  className?: string;
+}> = ({ jobs, onOpen, className = "mb-3 space-y-1" }) => {
   const now = useNow(1000);
   if (jobs.length === 0) return null;
   return (
-    <section aria-label="Work in progress" className="mb-3 space-y-1">
+    <section aria-label="Work in progress" className={className}>
       {jobs.map((job) => {
         return (
           <button
             key={job.id}
             type="button"
-            onClick={() => onOpen(job.station)}
+            onClick={() => onOpen(job.station, job.id)}
             className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(20,20,30,0.12)]"
           >
             <JobPicture job={job} size={24} tone={job.startedAt > now ? "muted" : "gold"} />
@@ -296,6 +297,6 @@ export const ActiveJobsStrip: React.FC<{
 };
 
 /** The hurry offer for a build card, when the page can pay for it. */
-export function buildHurry(game: GameState, onHurry?: () => void): JobProgressCardProps["hurry"] {
+export function buildHurry(game: GameState, onHurry?: (jobId: string) => void): JobProgressCardProps["hurry"] {
   return onHurry ? { stonesPerSec: calculateEconomyRates(game).stonesPerSec, stones: game.stones, onHurry, buildings: game.buildings } : undefined;
 }

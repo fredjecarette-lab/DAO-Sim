@@ -13,6 +13,7 @@ import {
 } from "../../data/storyQuests";
 import { artFor } from "../../data/artRegistry";
 import { gateGapMs } from "../../data/companionsRoster";
+import { hallWorkMult } from "../../data/sectBuildings";
 import { domainArt } from "../world/art";
 import { DEED_WORDS, type StoryDeed } from "../../game/storyUnlocks";
 import { withCoda } from "../../game/storyCodas";
@@ -185,7 +186,7 @@ function recruitWaitText(beat: MainStoryBeatDef, game: GameState, playerPower: n
   const waiting = game.companions.some((c) => arrivals[c.id] != null && !c.recruited && !c.staysInDomain);
   if (waiting) return GUEST_AT_GATE;
   const times = Object.values(arrivals);
-  const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
+  const due = times.length ? Math.max(...times) + gateGapMs(times.length, hallWorkMult(game, "grand_gate")) - Date.now() : 0;
   if (due <= 60_000) return "A guest is on the road to Cloudpeak";
   const hours = Math.ceil(due / 3600_000);
   return hours <= 1 ? "The next guest arrives within the hour" : `The next guest arrives in about ${hours} hours`;

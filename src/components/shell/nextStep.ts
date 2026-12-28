@@ -22,7 +22,7 @@ import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
 import { ENDING_FLAGS } from "../../game/consequences";
 import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
-import { getJob } from "../../data/timedActions";
+import { freeCrews, underWork } from "../../game/buildQueue";
 import { plotOpen } from "../../data/garden";
 import { gardenPlan } from "../../game/gardenMandate";
 import { ZONES } from "../../data/martial/zones";
@@ -211,7 +211,7 @@ export function buildBlocker(game: GameState, id: string): "max" | "busy" | "cos
   if (!def) return "max";
   const lvl = game.buildings[id] ?? 0;
   if (lvl >= def.maxLevel) return "max";
-  if (getJob(game, "build")) return "busy";
+  if (freeCrews(game) === 0 || underWork(game, id)) return "busy";
   if (!canPay(game, getBuildingUpgradeCost(id, lvl, game))) return "cost";
   // A Hall Master speeds the work but is no longer required (timedActions.ts hallBuildFactor).
   return null;

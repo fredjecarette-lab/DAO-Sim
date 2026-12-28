@@ -31,6 +31,7 @@ import { setKeepUp } from "../game/consumables";
 import type { BuffSource } from "../types/skills";
 import { setWorkmate } from "../game/workTogether";
 import { offerSurplus } from "../game/surplus";
+import { setStandingCraft, startStandingCrafts, type StandingCraft, type StandingStation } from "../game/standingCraft";
 import { chooseSpeciality, type SpecialityId } from "../game/speciality";
 
 export interface LifeSkillActions {
@@ -44,6 +45,8 @@ export interface LifeSkillActions {
   liveGather: (quality: number) => void;
   craft: (station: JobStation, targetId: string, count: number) => void;
   cancelJob: (jobId: string) => void;
+  /** What a station makes by itself while its hands are free, or nothing (null) (game/standingCraft.ts). */
+  setStanding: (station: StandingStation, order: StandingCraft | null) => void;
   equipTool: (toolId: string) => void;
   buyTool: (toolId: string) => void;
   assignOverseer: (skill: GatheringSkillId, companionId: string | null) => void;
@@ -105,6 +108,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
         () => sound.harvest()
       ),
     craft: (station, targetId, count) => run((g) => startCraft(g, station, targetId, count), () => sound.meditate()),
+    setStanding: (station, order) => run((g) => { const s = setStandingCraft(g, station, order); return s === g ? null : startStandingCrafts(s, Date.now(), station); }, () => sound.meditate()),
     cancelJob: (jobId) => run((g) => cancelJob(g, jobId, finishJob)),
     equipTool: (toolId) => run((g) => equipTool(g, toolId), () => sound.harvest()),
     buyTool: (toolId) =>

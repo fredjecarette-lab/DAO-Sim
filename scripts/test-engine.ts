@@ -143,7 +143,7 @@ import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
 import { askTopic, claimCourt, claimRegalia, faceOf, faceSwaps, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, setFace, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
-import { evaluateStoryObjective, promisedStoryStones, storyConditionStatus, storyConditions, syncStoryBase } from "../src/data/storyQuests";
+import { CATCH_UP_REST_MS, REACHED_GOALS, STORY_REST_MS, evaluateStoryObjective, promisedStoryStones, storyConditionStatus, storyConditions, storyRestLeft, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions, getCompanionBondQuest } from "../src/data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
@@ -4903,56 +4903,156 @@ test("a scene of two goals shows and routes by the first one still open", () => 
   assert.ok(story.sub.includes("Acupoints 0/"), story.sub);
 });
 
-test("the story never asks for fresh layers inside the last realm", () => {
-  // Each layer there is tens of trillions of Qi: three such asks held the story for a week (the 27 Dec save run forward).
-  const top = REALMS.length - 1;
-  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch8_b1"));
-  const beat = MAIN_STORY_CHAPTERS[ci].beats.find((b) => b.id === "ch8_b1")!;
-  const at = (realmIndex: number) => {
-    const s = syncStoryBase({ ...fresh(), realmIndex, qi: 0, storyChapterIndex: ci, storyBeatIndex: MAIN_STORY_CHAPTERS[ci].beats.indexOf(beat) }, 0);
-    return storyConditionStatus(beat, s, 0).find((c) => c.objectiveType === "layer")!;
-  };
-  const last = at(top);
-  assert.equal(last.target, top * 9 + 1, "the last realm's first layer is the most it asks");
-  assert.ok(last.met, "and arriving there meets it");
-  const before = at(top - 1);
-  assert.equal(before.target, (top - 1) * 9 + 1 + 2, "a realm below still asks two layers more");
-  assert.ok(!before.met);
+test("the story never asks more realm, layers or halls than its written goal, and catches up when you are ahead", () => {
+  // It asked “one more realm” from wherever you stood, a realm at every chapter's end (owner, Dec 2026).
+  MAIN_STORY_CHAPTERS.forEach((ch) =>
+    ch.beats.forEach((b) => storyConditions(b).forEach((c) => assert.ok(!c.more || !REACHED_GOALS.includes(c.objectiveType), `${b.id} asks fresh ${c.objectiveType}`)))
+  );
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch5_b6"));
+  const bi = MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch5_b6");
+  const beat = MAIN_STORY_CHAPTERS[ci].beats[bi];
+  // At realm 10 with the tale at realm 5: met, even in a save whose scene had begun under the old rule.
+  const ahead: GameState = { ...fresh(), realmIndex: 10, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: `${beat.id}#0`, at: { "realm:": 10 } } };
+  assert.ok(storyConditionStatus(beat, ahead, 0).every((c) => c.met && !c.raised));
+  assert.ok(!storyConditionStatus(beat, { ...ahead, realmIndex: 4 }, 0)[0].met, "its own realm is still asked");
+  // Ahead of the chapter's realm the scenes come every ten minutes, in step every hour.
+  const at = 1_000_000;
+  assert.equal(storyRestLeft({ ...ahead, storyBeatAt: at }, at), CATCH_UP_REST_MS);
+  assert.equal(storyRestLeft({ ...ahead, realmIndex: 5, storyBeatAt: at }, at), STORY_REST_MS);
 });
 
-test("a story goal already passed asks fresh progress when its scene begins; an old save's finished scene stays finished", () => {
+test("a small deed already done asks a fresh one when its scene begins; an old save's finished scene stays finished", () => {
   const base = fresh();
-  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own;
-  // a scene that teaches a system asks you to try it once, and in a story-led game it is closed until then).
-  MAIN_STORY_CHAPTERS.slice(1).forEach((ch) =>
-    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || (b.quick && b.opens?.length) || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
-  );
-  // A strong cultivator (realm 8, every counter high) reaches each later scene: none is done on arrival.
-  const strong = { ...base, realmIndex: 8, qi: 0, counters: { ...base.counters, brewed: 500, forged: 500, chats: 500, groves: 500, harvested: 500, meditates: 500 }, skillXp: Object.fromEntries(Object.keys(base.skillXp).map((k) => [k, XP_TABLE[40]])) as typeof base.skillXp };
-  let premet = 0;
+  const strong = { ...base, realmIndex: 8, counters: { ...base.counters, brewed: 500, forged: 500, chats: 500, groves: 500 } };
+  let asked = 0;
   MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
     ch.beats.forEach((b, bi) => {
-      if (ci === 0 || (b.quick && b.opens?.length)) return;
+      if (!storyConditions(b).some((c) => c.more && c.objectiveType !== "bond_scenes")) return;
       const s = syncStoryBase({ ...strong, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
-      if (evaluateStoryObjective(b, s, 0).met) premet++;
+      assert.ok(!evaluateStoryObjective(b, s, 0).met, `${b.id} is done the moment it begins`);
+      asked++;
     })
   );
-  assert.equal(premet, 0, "scenes done the moment they begin");
-  // The realm scene asks for the next realm, and its words say so.
-  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch2_b6"));
-  const bi = MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch2_b6");
-  const arrived = syncStoryBase({ ...base, realmIndex: 4, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
-  const ev = evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], arrived, 0);
-  assert.equal(ev.target, 5);
-  assert.ok(!ev.met);
-  assert.equal(evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], { ...arrived, realmIndex: 5 }, 0).met, true);
+  assert.ok(asked >= 5);
   // A save from before baselines, its scene already done: still done.
-  const old = syncStoryBase({ ...base, realmIndex: 4, storyChapterIndex: ci, storyBeatIndex: bi }, 0);
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch6_b3"));
+  const bi = MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch6_b3");
+  const old = syncStoryBase({ ...strong, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: undefined }, 0);
   assert.ok(evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], old, 0).met);
-  // Never past the top: at the last realm the last scene can still be written.
+  // At the last realm the last scene can be written.
   const last = MAIN_STORY_CHAPTERS.length - 1;
   const top = syncStoryBase({ ...base, realmIndex: REALMS.length - 1, storyChapterIndex: last, storyBeatIndex: MAIN_STORY_CHAPTERS[last].beats.length - 1, storyBase: { key: "earlier", at: {} } }, 0);
   assert.ok(evaluateStoryObjective(MAIN_STORY_CHAPTERS[last].beats[top.storyBeatIndex], top, 0).met);
+});
+
+test("a hall's master speeds its own work, in full, whoever keeps the other halls", async () => {
+  const { HALL_WORK, HALL_MASTER_CAPS, hallWorkMult, getCompanionHallFit: fitOf } = await import("../src/data/sectBuildings");
+  const { roundMs } = await import("../src/game/training");
+  const { talkEveryMs } = await import("../src/game/pavilion");
+  const { orderPerDay } = await import("../src/game/shadowNet");
+  const { gateGapMs } = await import("../src/data/companionsRoster");
+  const base: GameState = { ...fresh(), skillXp: { ...fresh().skillXp, alchemy: XP_TABLE[30] }, buildings: Object.fromEntries(BUILDINGS.map((b) => [b.id, 5])) };
+  const c = { ...base.companions.find((x) => x.id === "shenlian")!, recruited: true, level: 21, affection: 100, trust: 100 };
+  const led = (hall: string): GameState => ({ ...base, companions: base.companions.map((x) => (x.id === c.id ? c : x)), buildingMasters: { [hall]: { companionId: c.id, mode: "asked", assignedDay: 1 } } });
+  // Every hall gives its master something of its own.
+  for (const b of BUILDINGS) {
+    const f = fitOf(c, b.id, "asked", 5);
+    assert.ok(f.workPct + f.growSpeedPct + f.gatherSpeedPct > 0, `${b.id} gives its master nothing of its own`);
+    assert.ok(f.workPct <= HALL_MASTER_CAPS.workPct && (f.workPct > 0) === Boolean(HALL_WORK[b.id]));
+  }
+  const unit = (s: GameState) => planCraft(s, "alchemy", PILLS[0].key)!.unitMs;
+  assert.equal(hallWorkMult(base, "alchemy_hall"), 1);
+  assert.ok(Math.abs(unit(base) / unit(led("alchemy_hall")) - hallWorkMult(led("alchemy_hall"), "alchemy_hall")) < 0.01);
+  assert.equal(unit(led("artifact_forge")), unit(base), "only their own hall");
+  assert.ok(roundMs(led("martial_arena"), TRAINING_DRILLS[0]) < roundMs(base, TRAINING_DRILLS[0]));
+  assert.ok(talkEveryMs(led("jade_pavilion")) < talkEveryMs(base));
+  assert.ok(orderPerDay(led("shadow_hall")) > orderPerDay(base));
+  assert.ok(gateGapMs(12, 1.25) < gateGapMs(12));
+});
+
+test("builder crews: hired for good, each raises a hall of its own, away too, and never two on one hall", async () => {
+  const q = await import("../src/game/buildQueue");
+  const { buildJobs } = await import("../src/data/timedActions");
+  const t0 = 1_000_000;
+  const plenty = <T extends Record<string, number>>(o: T): T => Object.fromEntries(Object.keys(o).map((k) => [k, 1e7])) as T;
+  const f = fresh();
+  const rich: GameState = { ...f, stones: 1e9, resources: plenty(f.resources), herbs: plenty(f.herbs), pills: plenty(f.pills), scrolls: plenty(f.scrolls) };
+  assert.equal(q.crews(rich), 1);
+  assert.equal(q.hireCrew({ ...rich, stones: q.CREW_COSTS[0] - 1 }).builderCrews, undefined, "not without the stones");
+  // One at work, two waiting: the crew hired takes the first of them at once.
+  let s = q.startBuild(rich, "spirit_vein", t0);
+  s = ["spirit_vein", "spirit_kitchen", "artifact_forge"].reduce(q.queueBuild, s);
+  const before = s.stones;
+  s = q.hireCrew(s, t0);
+  assert.equal(q.crews(s), 2);
+  assert.ok(before - s.stones >= q.CREW_COSTS[0]);
+  assert.deepEqual(buildJobs(s).map((j) => j.targetId), ["spirit_vein", "spirit_kitchen"], "the Vein is under work, so the Kitchen goes first");
+  assert.deepEqual(q.buildQueue(s), ["spirit_vein", "artifact_forge"]);
+  assert.equal(q.startBuild({ ...s, builderCrews: 2 }, "spirit_vein", t0).jobs!.length, 2, "never two crews on one hall");
+  assert.equal(q.freeCrews(s), 0);
+  // The first to end hands its crew the next hall from that moment.
+  const [vein, kitchen] = buildJobs(s);
+  const firstEnd = Math.min(vein.endsAt, kitchen.endsAt);
+  const mid = completeFinishedJobs(s, Math.max(vein.endsAt, kitchen.endsAt) + 1000);
+  assert.ok(buildJobs(mid).some((j) => j.startedAt === firstEnd) || mid.buildings.artifact_forge > (s.buildings.artifact_forge ?? 0) || mid.buildings.spirit_vein > (s.buildings.spirit_vein ?? 0) + 1);
+  // A long time away: everything is built, and both crews are free.
+  const back = completeFinishedJobs(s, t0 + 60 * 24 * 3_600_000);
+  assert.equal(back.buildings.spirit_vein, (rich.buildings.spirit_vein ?? 0) + 2);
+  assert.equal(back.buildings.spirit_kitchen, (rich.buildings.spirit_kitchen ?? 0) + 1);
+  assert.equal(back.buildings.artifact_forge, (rich.buildings.artifact_forge ?? 0) + 1);
+  assert.equal(q.freeCrews(back), 2);
+  // The third is the last.
+  const all = q.hireCrew(back);
+  assert.equal(q.crews(all), 3);
+  assert.equal(q.nextCrewCost(all), null);
+  assert.equal(q.hireCrew(all), all);
+});
+
+test("a standing order: the station makes it by itself, an hour at a time, to its mark, and for no more than the time away counts", async () => {
+  const st = await import("../src/game/standingCraft");
+  const { SKILL_TUNING } = await import("../src/data/skills/tuning");
+  const now = 1_800_000_000_000;
+  const f = fresh();
+  const pill = PILLS[0].key;
+  const base: GameState = {
+    ...f,
+    buildings: { ...f.buildings, alchemy_hall: 5 },
+    skillXp: { ...f.skillXp, alchemy: XP_TABLE[60] },
+    herbs: Object.fromEntries(Object.keys(f.herbs).map((k) => [k, 100_000])) as typeof f.herbs,
+    resources: Object.fromEntries(Object.keys(f.resources).map((k) => [k, 100_000])) as typeof f.resources,
+  };
+  assert.equal(st.startStandingCrafts(base, now), base, "none set, nothing changes");
+  assert.equal(st.setStandingCraft(base, "alchemy", { id: "no_such" }), base);
+  // Set: it starts, with about an hour of work and no more taken from the bag.
+  const open = st.setStandingCraft(base, "alchemy", { id: pill });
+  const going = completeFinishedJobs(open, now);
+  const job = going.jobs!.find((j) => j.station === "alchemy")!;
+  assert.equal(job.startedAt, now);
+  assert.ok(job.durationMs <= 3_600_000 * 1.01 && job.durationMs > 3_600_000 * 0.8);
+  // Away five hours: it went on back to back and is still at work.
+  const later = completeFinishedJobs(going, now + 5 * 3_600_000);
+  const made = (s: GameState) => s.pills[pill] - base.pills[pill];
+  assert.ok(made(later) > 4 * (job.count ?? 1), `${made(later)} made of ${job.count} an hour`);
+  assert.ok(later.jobs!.some((j) => j.station === "alchemy" && j.endsAt > now + 5 * 3_600_000));
+  // Away a month: one time-away's worth, not a month of brewing.
+  const month = completeFinishedJobs(going, now + 30 * 24 * 3_600_000);
+  assert.ok(made(month) <= (job.count ?? 1) * (SKILL_TUNING.offlineCapHours + 3) * 1.6, `${made(month)}`);
+  // A mark: it stops there, and goes on when some are used.
+  const marked = st.setStandingCraft({ ...base, pills: { ...base.pills, [pill]: 0 } }, "alchemy", { id: pill, keep: 7 });
+  const full = completeFinishedJobs(completeFinishedJobs(marked, now), now + 3 * 3_600_000);
+  assert.ok(full.pills[pill] >= 7 && !full.jobs!.length, `${full.pills[pill]} held, ${full.jobs!.length} at work`);
+  assert.equal(st.standingRests(full, "alchemy"), "stocked");
+  assert.equal(completeFinishedJobs({ ...full, pills: { ...full.pills, [pill]: 2 } }, now + 4 * 3_600_000).jobs!.length, 1);
+  // Short of materials it waits; lifted, it makes no more.
+  const bare = { ...open, herbs: f.herbs, resources: Object.fromEntries(Object.keys(f.resources).map((k) => [k, 0])) as typeof f.resources };
+  const none = { ...bare, herbs: Object.fromEntries(Object.keys(f.herbs).map((k) => [k, 0])) as typeof f.herbs };
+  assert.equal(st.standingRests(none, "alchemy"), "short");
+  assert.equal(completeFinishedJobs(none, now), none);
+  assert.equal(st.setStandingCraft(open, "alchemy", null).standingCraft?.alchemy, undefined);
+  // The forge always has a mark, and a tool is never a standing order.
+  const smith = { ...base, buildings: { ...base.buildings, artifact_forge: 5 }, skillXp: { ...base.skillXp, forging: XP_TABLE[60] }, stones: 1e8 };
+  const arm = FORGE_RECIPES.find((r) => !planCraft(smith, "forge", r.id)?.blocked)!;
+  assert.equal(st.setStandingCraft(smith, "forge", { id: arm.id }).standingCraft?.forge?.keep, st.STANDING_RULES.forgeKeep);
 });
 
 test("the slip says when a hunting ground is outgrown, and names an elite or guardian ready and unbeaten", () => {
@@ -7361,7 +7461,7 @@ test("the builders' queue: the next hall starts when one is done, away too, and 
   assert.ok(line.includes(`Qi at cap (+${HALL_MASTER_CAPS.qiPct}%)`), line);
   assert.ok(/\+\d+ Power/.test(line), line);
   const alone: GameState = { ...full, buildingMasters: { scripture_tower: full.buildingMasters!.scripture_tower } };
-  assert.ok(/^\+\d+% Qi/.test(hallMasterRealLine(alone, "scripture_tower", { ...people[0], level: 1, affection: 0, trust: 0 }, "asked")));
+  assert.ok(/^\+\d+% study speed · \+\d+% Qi/.test(hallMasterRealLine(alone, "scripture_tower", { ...people[0], level: 1, affection: 0, trust: 0 }, "asked")));
 
   // The Sect map's idle mark: a restored hall's empty desk that could take an order, and no mark for ruins.
   const ruins = hallDeskStates({ ...fresh(), buildings: {} });

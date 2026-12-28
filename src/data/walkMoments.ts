@@ -12,7 +12,7 @@
 //   memories   a talk, a chapter of their tale or a bond scene you have lived together, remembered on the road and
 //              shown with its painting (the ones not yet shown on the Walk first).
 // Rewards here are the base; the Walk scales them to your realm when you choose (useCultivationActions).
-import type { Companion, GameState, SpiritWalkChoice, SpiritWalkEncounter } from "../types/game";
+import type { Companion, GameState, SpiritWalkChoice, SpiritWalkEncounter, WalkMood, WalkPath } from "../types/game";
 import { artFor } from "./artRegistry";
 import { lingerieUnlocked, openLooks } from "./companionIllustrations";
 import { COMPANION_TALKS, getCompanionPack } from "./companions";
@@ -65,6 +65,8 @@ export const walkIntimate = (c: Companion) => c.gender === "female" && lingerieU
 export const WALK_MOMENT_TUNING = {
   /** Share of ridge encounters that are moments with the one walking beside you. */
   withShare: 0.5,
+  /** The same with a mood chosen (GameState.walkMood), while scenes of that kind are still unseen. */
+  moodShare: 0.8,
   /** Of those, an intimate one once she has shared a night with you. */
   intimate: 0.25,
   /** Of the rest, a romantic one once you have kissed. */
@@ -1174,13 +1176,16 @@ function memoryMoment(state: GameState, c: Companion, list: Memory[]): Built | n
 // ---------------------------------------------------------------------------------------------------------------
 export const walkTidbitsFor = (c: Companion): WalkTidbit[] => (WALK_TIDBITS[c.id] ?? []).filter((t) => (c.affection ?? 0) >= t.minAffection);
 
-function tidbitMoment(state: GameState, c: Companion, t: WalkTidbit): Built {
-  // Its own painting if there is one, else the outfit it is told in, once they have been seen in it.
-  const art = artFor("walkstories", t.id)
+/** Its own painting if there is one, else the outfit it is told in, once they have been seen in it. */
+const tidbitArt = (c: Companion, t: WalkTidbit): SpiritWalkEncounter["art"] =>
+  artFor("walkstories", t.id)
     ? { category: "walkstories", id: t.id, wide: true }
     : t.look && artFor("looks", `${c.id}_${t.look}`) && openLooks(c).length > 0
       ? { category: "looks", id: `${c.id}_${t.look}` }
       : undefined;
+
+function tidbitMoment(state: GameState, c: Companion, t: WalkTidbit): Built {
+  const art = tidbitArt(c, t);
   return {
     kind: "companion",
     title: t.title,
@@ -1208,15 +1213,68 @@ export function walkIntimatePool(c: Companion, opts: { road?: string; season?: S
   return fit.length ? fit : INTIMATE;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// The scenes there are to find with someone (owner, Dec 2026: “a bit annoying to try to get all scenes for a
+// character”): what has been seen, what is left, and what opens later.
+// ---------------------------------------------------------------------------------------------------------------
+export interface WalkScene {
+  /** Its key in GameState.walkSeen. */
+  key: string;
+  title?: string;
+  art?: SpiritWalkEncounter["art"];
+  seen: boolean;
+  /** Kept for you but not read yet (the tales of the road, or waiting on it). */
+  waiting: boolean;
+  /** Opens at this Affection (or Brotherhood). */
+  opensAt?: number;
+}
+/** An intimate scene's key: her private pictures take turns by picture. */
+const intimateKey = (m: Moment, c: Companion) => {
+  const a = momentArt(m, c);
+  return a ? `walkart:${a.category}/${a.id}` : `walkwith:${m.id}`;
+};
+/** Her romantic scenes that fit who she is and the season (once kissed). */
+function romancePool(c: Companion, road?: string): Moment[] {
+  if (c.gender !== "female" || !walkKissed(c)) return [];
+  const kinds = walkKinds(c);
+  const season = currentSeason();
+  return ROMANCE.filter((m) => fits(m, kinds, season, road));
+}
+
+export function walkScenes(state: GameState, c: Companion): Record<WalkMood, WalkScene[]> {
+  const told = new Set(state.walkSeen ?? []);
+  const kept = new Set(
+    [state.activeWalkEvent, ...(state.walkQueue ?? []), ...(state.walkTales ?? [])].flatMap((e) => (e?.withId === c.id ? [e.seenKey ?? e.templateKey ?? ""] : []))
+  );
+  const scene = (key: string, x: Partial<WalkScene>): WalkScene => ({ key, seen: told.has(key) && !kept.has(key), waiting: kept.has(key), ...x });
+  const once = (list: WalkScene[]) => [...new Map(list.map((s) => [s.key, s])).values()];
+  const bond = c.affection ?? 0;
+  return {
+    stories: [...(WALK_TIDBITS[c.id] ?? [])]
+      .sort((a, b) => a.minAffection - b.minAffection)
+      .map((t) => scene(`walktid:${t.id}`, { title: t.title, art: tidbitArt(c, t), ...(bond < t.minAffection ? { opensAt: t.minAffection } : {}) })),
+    memories: walkMemories(state, c).map((m) => scene(`walkart:${m.category}/${m.id}`, { title: m.label, art: { category: m.category, id: m.id, wide: m.category !== "talks" || undefined } })),
+    romance: once([
+      ...romancePool(c).map((m) => scene(withKey(c, m.id), { title: m.build(c).title, art: momentArt(m, c) })),
+      ...(walkIntimate(c) ? walkIntimatePool(c).map((m) => scene(intimateKey(m, c), { title: m.build(c).title, art: momentArt(m, c) })) : []),
+    ]),
+  };
+}
+
+/** Kinds of scene that still hold something unseen and open with this companion. */
+export function unseenKinds(state: GameState, c: Companion): WalkMood[] {
+  const all = walkScenes(state, c);
+  return (["stories", "memories", "romance"] as const).filter((k) => all[k].some((s) => !s.seen && !s.waiting && s.opensAt === undefined));
+}
+/** The mood in force: the one you chose, while it still has something new to show with them. */
+export const moodInForce = (state: GameState, c: Companion): WalkMood | undefined =>
+  state.walkMood && unseenKinds(state, c).includes(state.walkMood) ? state.walkMood : undefined;
+
 /** Her private picture shown longest ago on the Walk (never shown first), then a scene for it not seen lately. */
 function intimateTurn(state: GameState, c: Companion, road?: string): Moment | undefined {
   const seen = state.walkSeen ?? [];
   const pool = walkIntimatePool(c, { road });
-  const keyOf = (m: Moment) => {
-    const a = momentArt(m, c);
-    return a ? `walkart:${a.category}/${a.id}` : `walkwith:${m.id}`;
-  };
-  const order = (m: Moment) => seen.indexOf(keyOf(m));
+  const order = (m: Moment) => seen.indexOf(intimateKey(m, c));
   const next = Math.min(...pool.map(order));
   const turn = pool.filter((m) => order(m) === next);
   return pickFresh(turn, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.max(0, turn.length - 1));
@@ -1272,7 +1330,7 @@ export function generateWalkMoment(
   c: Companion,
   roll = Math.random(),
   kindRoll = Math.random(),
-  opts: { noMemory?: boolean; road?: string } = {}
+  opts: { noMemory?: boolean; road?: string; mood?: WalkPath } = {}
 ): Built | null {
   const female = c.gender === "female";
   const T = WALK_MOMENT_TUNING;
@@ -1280,9 +1338,25 @@ export function generateWalkMoment(
   // A threat you answered for them, still fresh: the next walk together begins there.
   const owed = shadowThanks(state, c, seen);
   if (owed) return owed;
+  // A mood chosen, or a path taken at a fork: a scene of that kind not seen yet, while there is one.
+  if (opts.mood === "stories") {
+    const untold = walkTidbitsFor(c).filter((t) => !seen.has(`walktid:${t.id}`));
+    if (untold.length) return tidbitMoment(state, c, untold[Math.floor(Math.random() * untold.length)]);
+  }
+  if (opts.mood === "memories") {
+    const fresh = walkMemories(state, c).filter((m) => !seen.has(`walkart:${m.category}/${m.id}`));
+    const m = fresh.length ? memoryMoment(state, c, fresh) : null;
+    if (m) return m;
+  }
+  let led: "everyday" | "romance" | "intimate" | undefined = opts.mood === "everyday" ? "everyday" : undefined;
+  if (opts.mood === "romance") {
+    const soft = romancePool(c, opts.road).filter((m) => !seen.has(withKey(c, m.id))).length;
+    const close = walkIntimate(c) ? new Set(walkIntimatePool(c, { road: opts.road }).map((m) => intimateKey(m, c)).filter((k) => !seen.has(k))).size : 0;
+    if (soft + close) led = roll * (soft + close) < close ? "intimate" : "romance";
+  }
   // The deepest tier she has reached sometimes.
-  const intimate = female && walkIntimate(c) && roll < T.intimate;
-  if (!intimate) {
+  const intimate = led ? led === "intimate" : female && walkIntimate(c) && roll < T.intimate;
+  if (!intimate && !led) {
     const tidbits = walkTidbitsFor(c);
     const untold = tidbits.filter((t) => !seen.has(`walktid:${t.id}`));
     if (untold.length && kindRoll < T.tidbit) return tidbitMoment(state, c, untold[Math.floor(Math.random() * untold.length)]);
@@ -1301,7 +1375,7 @@ export function generateWalkMoment(
   if (intimate) {
     pool = INTIMATE;
     tier = "intimate";
-  } else if (female && walkKissed(c) && roll < T.intimate + (1 - T.intimate) * T.romance) {
+  } else if (led ? led === "romance" : female && walkKissed(c) && roll < T.intimate + (1 - T.intimate) * T.romance) {
     pool = ROMANCE;
     tier = "romance";
   } else {

@@ -6345,7 +6345,9 @@ test("walk III: a journey bounty counts arrivals from when it was posted", () =>
 
 // The Walk overhaul (Dec 2026): only your companion, no repeats until all have come, Auto settles finds, ranks and roads.
 import { ROAD_MASTERY_TUNING, WALK_RANKS, roadBonuses, roadProgress, walkRank } from "../src/game/walkMastery";
-import { isWalkMoment, resolveActiveWalk } from "../src/game/walkEngine";
+import { isWalkMoment, resolveActiveWalk, resolveWalkTale } from "../src/game/walkEngine";
+import { walkFork } from "../src/data/walkForks";
+import { walkScenes } from "../src/data/walkMoments";
 
 test("walk: with someone beside you, nobody else walks into the road", () => {
   const s = fresh();
@@ -6388,6 +6390,54 @@ test("walk: on Auto finds settle themselves into the digest; moments wait; the w
   const r = resolveActiveWalk(st, 0)!;
   assert.ok(r && r.state.activeWalkEvent?.id !== st.activeWalkEvent!.id, "choosing brings the next one into view");
   assertFinite(r.state);
+});
+
+test("walk: a mood brings their unseen scenes first; away, they are kept as tales to read", () => {
+  const s = fresh();
+  const mate = { ...s.companions.find((c) => c.gender === "male")!, recruited: true, affection: 100 };
+  const base: GameState = { ...s, walkWith: mate.id, walkMood: "stories", companions: s.companions.map((c) => (c.id === mate.id ? mate : c)) };
+  assert.ok(walkScenes(base, mate).stories.length === 8 && walkScenes(base, mate).stories.every((x) => !x.seen && x.opensAt === undefined));
+  assert.equal(walkScenes(base, { ...mate, affection: 50 }).stories.filter((x) => x.opensAt !== undefined).length, 3, "the closer ones say when they open");
+  assert.ok(generateWalkMoment(base, mate, 0.9, 0.6, { mood: "stories" })!.templateKey!.startsWith("walktid:"));
+  // A night away: all eight stories, within the list's bounds, and the road is not blocked.
+  const night = stepWalkTask({ ...base, activeTask: { kind: "walk", progressMs: 0 } }, 8 * 3600_000);
+  const tales = night.walkTales ?? [];
+  assert.equal(tales.filter((e) => e.templateKey?.startsWith("walktid:")).length, 8, "every story of theirs came");
+  assert.ok(tales.length <= WALK_JOURNEY_TUNING.talesMax && tales.every((e) => e.kind === "companion"));
+  assert.ok([night.activeWalkEvent, ...(night.walkQueue ?? [])].every((e) => !e || e.kind === "together"), "only the li together wait on the road");
+  assert.ok(walkScenes(night, mate).stories.every((x) => x.waiting && !x.seen), "kept, not yet seen");
+  const back = normalizeState(JSON.parse(JSON.stringify(night)));
+  assert.equal(back.walkTales?.length, tales.length, "tales survive a reload");
+  const r = resolveWalkTale(back, tales[0].id, 0)!;
+  assert.equal(r.state.walkTales?.length, tales.length - 1);
+  assert.equal(walkScenes(r.state, mate).stories.filter((x) => x.seen).length, tales[0].templateKey?.startsWith("walktid:") ? 1 : 0);
+  assertFinite(r.state);
+});
+
+test("walk: a fork leads to the kind of scene its path hints at, and never comes while away", () => {
+  const s = fresh();
+  const mate = { ...s.companions.find((c) => c.gender === "male")!, recruited: true, affection: 100 };
+  const base: GameState = { ...s, walkWith: mate.id, companions: s.companions.map((c) => (c.id === mate.id ? mate : c)) };
+  for (let i = 0; i < 30; i += 1) {
+    const fork = { ...walkFork(mate, ["stories"], undefined), id: `f${i}` };
+    assert.equal(fork.choices.length, 2);
+    assert.ok(!/\{mate\}/.test(JSON.stringify(fork)));
+    const to = fork.choices.findIndex((c) => c.path === "stories");
+    const st = resolveActiveWalk({ ...base, activeWalkEvent: fork }, to)!.state;
+    assert.equal(st.activeWalkEvent?.moment, "story", "the path keeps its word");
+    const other = resolveActiveWalk({ ...base, activeWalkEvent: fork }, 1 - to)!.state;
+    assert.equal(other.activeWalkEvent?.moment, "everyday");
+  }
+  let forks = 0;
+  let st = base;
+  for (let i = 0; i < 400; i += 1) {
+    st = walkStride(st, { tapQi: 1, stonesPerSec: 1 }).state;
+    if (st.activeWalkEvent?.kind === "fork") forks += 1;
+    st = { ...st, activeWalkEvent: null, walkQueue: [], walkSeen: [] };
+  }
+  assert.ok(forks > 0, "forks come when you walk");
+  const away = stepWalkTask({ ...base, activeTask: { kind: "walk", progressMs: 0 } }, 3600_000);
+  assert.ok(![away.activeWalkEvent, ...(away.walkQueue ?? []), ...(away.walkTales ?? [])].some((e) => e?.kind === "fork"));
 });
 
 test("walk: total li raise the walking rank, which walks faster while away", () => {

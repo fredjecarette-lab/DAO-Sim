@@ -211,6 +211,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - The hunt's standing choices (`game/huntFocus.ts`, on each ground's card in `world/HuntingGrounds.tsx`): a focus per ground
   (even, spoils, training, trophies: each gives up some of the rest; `stepHunt` reads it) and the week's hunt (each open
   ground asks 300 kills made a certain way; counted and paid in `stepHunt`, no claim). Groves take neither.
+- The Walk is steered (owner, Dec 2026: collecting a companion's scenes was a chore): `walkScenes` (data/walkMoments.ts) counts what
+  is seen and left with them, `GameState.walkMood` puts one kind first while it has unseen scenes, a fork (`data/walkForks.ts`)
+  lets you pick the next scene by a hint, and moments that come away (or behind the one in view on Auto) go to `walkTales`,
+  read when you like; the queue holds only a road's stages and the li together. A new kind of scene joins `walkScenes`.
 - Training Grounds drills (`game/training.ts`): an order of rounds (amount picker, up to 12 h), for one companion or the
   whole sect (each round to the lowest), giving battle experience on the hunt's levels (`combatXp`, to Lv.99); it runs
   while away and a stop gives back the rounds not run. Never a flat level. Venture troubles (`game/patronage.ts`

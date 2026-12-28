@@ -10,7 +10,7 @@ import { endingFlag, endingTier } from "../game/consequences";
 import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { RESOURCES, createInitialResources, createInitialScrolls } from "../data/craftingData";
-import { abandonJourney, readWalkDigest, resolveActiveWalk, startJourney, walkStride } from "../game/walkEngine";
+import { abandonJourney, readWalkDigest, resolveActiveWalk, resolveWalkTale, startJourney, walkStride, type WalkSettled } from "../game/walkEngine";
 import { journal } from "../game/bookJournal";
 import { remember } from "../game/freshPick";
 import { walkMessage } from "../game/walkRewards";
@@ -23,7 +23,7 @@ import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
 import { Companion, CropKey, GearInstance, IdleSkillId, PillKey, ResourceKey } from "../types/game";
 import { COURT_KEEPSAKE_STAGE, grantKeepsake, hasKeepsake, makeKeepsake } from "../game/taleKeepsake";
 import { sound } from "../utils/sound";
-import type { GameState } from "../types/game";
+import type { GameState, WalkMood } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
 import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
@@ -143,11 +143,18 @@ export function useCultivationActions(
     setGame((prev) => ({ ...prev, walkWith: companionId && prev.companions.some((c) => c.id === companionId && c.recruited) ? companionId : undefined }));
   };
 
-  const handleResolveWalkEncounter = (choiceIdx: number) => {
+  /** The mood of the walk: which of their scenes come first (none: whatever the road brings). */
+  const handleSetWalkMood = (mood: WalkMood | null) => setGame((prev) => ({ ...prev, walkMood: mood ?? undefined }));
+
+  const handleResolveWalkEncounter = (choiceIdx: number) => settleWalk((prev) => resolveActiveWalk(prev, choiceIdx));
+  /** A tale of the road, read and answered. */
+  const handleResolveWalkTale = (id: string, choiceIdx: number) => settleWalk((prev) => resolveWalkTale(prev, id, choiceIdx));
+
+  const settleWalk = (resolve: (prev: GameState) => WalkSettled | null) => {
     sound.harvest();
     setGame((prev) => {
       // Rewards grown to your realm and income, the journal, a chest, a road known (game/walkEngine.ts).
-      const r = resolveActiveWalk(prev, choiceIdx);
+      const r = resolve(prev);
       if (!r) return prev;
       const { ev, ch, written } = r;
       const herbSum = Object.values(ch.herbs ?? {}).reduce((sum, n) => sum + (n ?? 0), 0);
@@ -649,6 +656,8 @@ export function useCultivationActions(
     handleToggleWalkTask,
     handleResolveWalkEncounter,
     handleReadWalkDigest,
+    handleResolveWalkTale,
+    handleSetWalkMood,
     handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,

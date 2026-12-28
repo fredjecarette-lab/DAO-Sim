@@ -4,9 +4,10 @@ import { keepInView } from "../utils/pageScroll";
 import { revealSpan } from "../utils/reveal";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
-import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter, WalkDigest } from "../types/game";
+import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter, WalkDigest, WalkMood } from "../types/game";
 import { journeyRoads, roadJournal, steleKey, TOGETHER_MILESTONES } from "../game/walkEngine";
 import { ROAD_MASTERY_TUNING, roadBonuses, roadProgress, walkRank } from "../game/walkMastery";
+import { walkScenes, type WalkScene } from "../data/walkMoments";
 import { routeFor } from "../data/walkRoutes";
 import { ZONES } from "../data/martial/zones";
 import { SpoilChips } from "./world/SpoilsCard";
@@ -17,6 +18,7 @@ import { isNewArt } from "../game/artSeen";
 import { ArtSeal, Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { Segmented } from "./ui/Segmented";
 import { ChoicePicker } from "./ui/ChoicePicker";
 import { Portrait } from "./companions/shared";
 import { artFor } from "../data/artRegistry";
@@ -38,6 +40,7 @@ const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
   road: "路",
   beast: "獸",
   together: "伴",
+  fork: "岐",
 };
 
 interface SpiritWalkPanelProps {
@@ -55,6 +58,10 @@ interface SpiritWalkPanelProps {
   onResolveEncounter: (choiceIdx: number) => void;
   /** The Road digest looked at. */
   onReadDigest: () => void;
+  /** A tale of the road answered (its id, the choice). */
+  onResolveTale: (id: string, choiceIdx: number) => void;
+  /** Which of their scenes come first (null: whatever the road brings). */
+  onSetMood: (mood: WalkMood | null) => void;
   /** Who walks the ridge with you (a companion id), and choosing them. */
   walkWith?: string;
   onSetWalkWith: (companionId: string | null) => void;
@@ -83,6 +90,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   onStartJourney,
   onToggleWalkTask,
   onReadDigest,
+  onResolveTale,
+  onSetMood,
 }) => {
   const journey = game.walkJourney ?? null;
   const route = journey ? routeFor(journey.zoneId) : undefined;
@@ -134,6 +143,9 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   // The original, kept in the Gallery once tapped and seen whole (ArtReveal).
   const momentFull = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id) : undefined;
   const [momentOpen, setMomentOpen] = useState(false);
+  // The tale being read (kept while its window leaves).
+  const [tale, setTale] = useState<SpiritWalkEncounter | null>(null);
+  const [taleOpen, setTaleOpen] = useState(false);
   // A moment that stops the walk comes into view as it arrives (it used to wait below the road's records).
   const encounterRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -348,15 +360,18 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           <EncounterText text={activeEncounter.text} className="mt-2 text-[13px] leading-relaxed text-ink-2" />
           {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
           {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
-          <ChoiceList
-            className="mt-3"
-            rowAttr="data-walk-choice"
-            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
-            onChoose={onResolveEncounter}
-          />
+          <EncounterChoices ev={activeEncounter} rowAttr="data-walk-choice" onChoose={onResolveEncounter} />
           {waiting > 0 && <p className="mt-2 text-[11.5px] text-ink-3">{waiting} more waiting on the road</p>}
           </section>
         )}
+        <RoadTales
+          tales={game.walkTales ?? []}
+          allCompanions={allCompanions}
+          onOpen={(e) => {
+            setTale(e);
+            setTaleOpen(true);
+          }}
+        />
         <RoadDigest digest={game.walkDigest} onRead={onReadDigest} />
         {journey && route && journeyZone && (
           <div className="px-3.5 pb-3.5">
@@ -408,6 +423,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             />
           </div>
         )}
+        {mate && <WalkScenes game={game} mate={mate} onSetMood={onSetMood} />}
         <div className="px-3.5 pb-3.5">
           <Button variant={walkingAway ? "jade" : "ghost"} className="w-full" aria-pressed={walkingAway} onClick={onToggleWalkTask} icon={<Footprints className="h-4 w-4" />}>
             {walkingAway
@@ -423,48 +439,211 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
       </Panel>
 
 
-      {/* A painted moment with her: full screen, like every story moment that shows a painting. */}
+      {/* A painted moment with her, or a tale of the road: full screen, like every story moment. */}
       {activeEncounter && momentArt && (
-        <ParchmentDialog
+        <MomentWindow
+          ev={activeEncounter}
           open={momentOpen}
+          allCompanions={allCompanions}
           onClose={() => setMomentOpen(false)}
-          fullscreen
-          z={56}
-          closeLabel="Close"
-          title={activeEncounter.title}
-          subtitle={activeEncounter.subtitle}
-          leading={
-            encounterSpeaker ? (
-              <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
-                <DaoImg src={smallArt(encounterSpeaker.portraitUrl) ?? encounterSpeaker.portraitUrl} alt={encounterSpeaker.name} className="h-full w-full object-cover object-top" />
-              </span>
-            ) : undefined
-          }
-          hero={
-            <div className={`relative overflow-hidden ${momentWide ? "aspect-video" : momentCutout ? "h-[44dvh] bg-paper-3" : "h-[56dvh]"}`}>
-              <ArtReveal full={momentFull ?? momentArt} label={activeEncounter.title} className="absolute inset-0 h-full w-full">
-                <img src={momentArt} alt="" decoding="async" className={`absolute inset-0 h-full w-full ${momentCutout ? "object-contain p-4" : "object-cover object-top"}`} />
-              </ArtReveal>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
-            </div>
-          }
-        >
-          {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
-          <EncounterText text={activeEncounter.text} className="mt-2 text-[13.5px] leading-relaxed text-ink" />
-          {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
-          {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
-          <ChoiceList
-            className="mt-3"
-            rowAttr="data-walk-moment-choice"
-            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
-            onChoose={(i) => {
-              setMomentOpen(false);
-              onResolveEncounter(i);
-            }}
-          />
-        </ParchmentDialog>
+          onChoose={(i) => {
+            setMomentOpen(false);
+            onResolveEncounter(i);
+          }}
+        />
+      )}
+      {tale && (
+        <MomentWindow
+          ev={tale}
+          open={taleOpen}
+          allCompanions={allCompanions}
+          onClose={() => setTaleOpen(false)}
+          onChoose={(i) => {
+            setTaleOpen(false);
+            onResolveTale(tale.id, i);
+          }}
+        />
       )}
     </div>
+  );
+};
+
+/** A moment on the road, full screen: its painting (if any), its words, its choices. */
+const MomentWindow: React.FC<{
+  ev: SpiritWalkEncounter;
+  open: boolean;
+  allCompanions: Companion[];
+  onClose: () => void;
+  onChoose: (i: number) => void;
+}> = ({ ev, open, allCompanions, onClose, onChoose }) => {
+  const speaker = ev.speakerId ? allCompanions.find((c) => c.id === ev.speakerId) : undefined;
+  const art = ev.art ? artFor(ev.art.category, ev.art.id, "mid") : undefined;
+  const full = ev.art ? artFor(ev.art.category, ev.art.id) : undefined;
+  return (
+    <ParchmentDialog
+      open={open}
+      onClose={onClose}
+      fullscreen
+      z={56}
+      closeLabel="Close"
+      title={ev.title}
+      subtitle={ev.subtitle}
+      leading={
+        speaker ? (
+          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
+            <DaoImg src={smallArt(speaker.portraitUrl) ?? speaker.portraitUrl} alt={speaker.name} className="h-full w-full object-cover object-top" />
+          </span>
+        ) : undefined
+      }
+      hero={
+        art && (
+          <div className={`relative overflow-hidden ${ev.art?.wide ? "aspect-video" : ev.art?.cutout ? "h-[44dvh] bg-paper-3" : "h-[56dvh]"}`}>
+            <ArtReveal full={full ?? art} label={ev.title} className="absolute inset-0 h-full w-full">
+              <img src={art} alt="" decoding="async" className={`absolute inset-0 h-full w-full ${ev.art?.cutout ? "object-contain p-4" : "object-cover object-top"}`} />
+            </ArtReveal>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+          </div>
+        )
+      }
+    >
+      {ev.inscription && <Inscription text={ev.inscription} />}
+      <EncounterText text={ev.text} className="mt-2 text-[13.5px] leading-relaxed text-ink" />
+      {ev.spoils && <RoadSpoils spoils={ev.spoils} />}
+      {ev.keepsake && ev.withId && <RoadGift id={ev.withId} gift={ev.keepsake} />}
+      <EncounterChoices ev={ev} rowAttr="data-walk-moment-choice" onChoose={onChoose} />
+    </ParchmentDialog>
+  );
+};
+
+/** The choices of an encounter; at a fork, the two paths side by side. */
+const EncounterChoices: React.FC<{ ev: SpiritWalkEncounter; rowAttr: string; onChoose: (i: number) => void }> = ({ ev, rowAttr, onChoose }) =>
+  ev.kind === "fork" ? (
+    <div className="mt-3 grid grid-cols-2 gap-2">
+      {ev.choices.map((c, i) => (
+        <button
+          key={i}
+          type="button"
+          {...{ [rowAttr]: i }}
+          onClick={() => onChoose(i)}
+          className="pressable flex min-h-[112px] flex-col items-center justify-center gap-1.5 rounded-md bg-paper-3 px-3 py-3 text-center shadow-[0_0_0_1px_var(--thread)]"
+        >
+          <Seal glyph={i === 0 ? "左" : "右"} size={28} tone="gold" />
+          <span className="font-heading text-[14px] font-bold leading-tight text-ink">{c.label}</span>
+          <span className="text-[12px] italic leading-snug text-ink-2">{c.hint}</span>
+        </button>
+      ))}
+    </div>
+  ) : (
+    <ChoiceList className="mt-3" rowAttr={rowAttr} choices={ev.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))} onChoose={onChoose} />
+  );
+
+/** The mood of the walk, each with how many of their scenes you have seen, and the scenes themselves in a fold. */
+const WalkScenes: React.FC<{ game: GameState; mate: Companion; onSetMood: (m: WalkMood | null) => void }> = ({ game, mate, onSetMood }) => {
+  const all = walkScenes(game, mate);
+  const kinds = (["stories", "memories", "romance"] as const).filter((k) => all[k].length > 0);
+  const seen = (k: WalkMood) => all[k].filter((x) => x.seen).length;
+  const LABEL: Record<WalkMood, string> = { stories: "Stories", memories: "Memories", romance: "Romance" };
+  const mood = game.walkMood && kinds.includes(game.walkMood) ? game.walkMood : "any";
+  const total = kinds.reduce((n, k) => n + all[k].length, 0);
+  const found = kinds.reduce((n, k) => n + seen(k), 0);
+  return (
+    <div className="px-3.5 pb-3.5">
+      <Segmented<WalkMood | "any">
+        label="The mood of the walk"
+        value={mood}
+        onChange={(m) => onSetMood(m === "any" ? null : m)}
+        options={[
+          { id: "any", label: "Surprise", sub: `${found}/${total}` },
+          ...kinds.map((k) => ({ id: k, label: LABEL[k], sub: `${seen(k)}/${all[k].length}` })),
+        ]}
+      />
+      <details className="group text-[12.5px] text-ink-2">
+        <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
+          <span>Scenes with {mate.name}</span>
+          <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+        </summary>
+        <div className="space-y-4 pb-1">
+          {kinds.map((k) => (
+            <section key={k}>
+              <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">
+                {LABEL[k]} {seen(k)}/{all[k].length}
+              </p>
+              <ul className="grid grid-cols-5 gap-2">
+                {all[k].map((x) => (
+                  <li key={x.key}>
+                    <SceneTile scene={x} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+};
+
+/** One scene: its painting once seen (tap to see it whole), a dark tile until then. */
+const SceneTile: React.FC<{ scene: WalkScene }> = ({ scene }) => {
+  const full = scene.art ? artFor(scene.art.category, scene.art.id) : undefined;
+  const box = "aspect-square w-full rounded-md";
+  if (scene.seen && full)
+    return (
+      <ArtReveal full={full} label={scene.title ?? "See the painting whole"} className={`${box} shadow-[0_0_0_1px_var(--thread)]`}>
+        <img src={thumbFor(full)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+      </ArtReveal>
+    );
+  if (scene.seen)
+    return (
+      <span className={`${box} grid place-items-center bg-paper-3 shadow-[0_0_0_1px_var(--thread)]`} role="img" aria-label={scene.title ?? "Seen"}>
+        <Seal glyph="伴" size={26} />
+      </span>
+    );
+  const label = scene.opensAt !== undefined ? `Opens at ${scene.opensAt}` : scene.waiting ? "Waiting to be read" : "Not seen yet";
+  return (
+    <span role="img" aria-label={label} className={`${box} grid place-items-center bg-[#24252b] text-[12px] font-semibold tabular-nums text-[#d8d3c4] ${scene.waiting ? "shadow-[0_0_0_1.5px_var(--vermilion)]" : ""}`}>
+      {scene.opensAt !== undefined ? `${scene.opensAt}♥` : scene.waiting ? "New" : "?"}
+    </span>
+  );
+};
+
+/** Tales of the road: moments that came on Auto or while away, to read whenever you like. */
+const RoadTales: React.FC<{ tales: SpiritWalkEncounter[]; allCompanions: Companion[]; onOpen: (e: SpiritWalkEncounter) => void }> = ({ tales, allCompanions, onOpen }) => {
+  if (!tales.length) return null;
+  return (
+    <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
+      <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden">
+        <span>Tales of the road</span>
+        <span className="flex shrink-0 items-center gap-2">
+          <span className="rounded-full bg-vermilion px-1.5 text-[10.5px] font-bold leading-[18px] text-[#f8f7f3]">{tales.length}</span>
+          <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+        </span>
+      </summary>
+      <ul className="space-y-2 pb-4">
+        {tales.map((e) => {
+          const url = e.art ? artFor(e.art.category, e.art.id) : undefined;
+          const who = allCompanions.find((c) => c.id === (e.withId ?? e.speakerId));
+          return (
+            <li key={e.id}>
+              <button type="button" data-walk-tale={e.id} onClick={() => onOpen(e)} className="pressable flex min-h-[56px] w-full items-center gap-3 rounded-md bg-paper-3 p-2 text-left shadow-[0_0_0_1px_var(--thread)]">
+                {url ? (
+                  <img src={thumbFor(url)} alt="" loading="lazy" decoding="async" className="h-11 w-16 shrink-0 rounded object-cover object-top" />
+                ) : who ? (
+                  <Portrait c={who} round className="h-10 w-10 shrink-0 border border-ink-2/30" />
+                ) : (
+                  <Seal glyph="友" size={36} />
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-heading text-[14px] font-bold text-ink">{e.title}</span>
+                  <span className="block truncate text-[11.5px] text-ink-3">{e.subtitle}</span>
+                </span>
+                <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 };
 

@@ -14,7 +14,7 @@ import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
 import { useGameNav } from "./shell/navContext";
-import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
+import { CostumeDef, Encounter, GameState, IdleSkillId, Realm, WalkMood } from "../types/game";
 import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
@@ -103,6 +103,8 @@ interface CultivateViewProps {
   onResolveChoice: (index: number) => void;
   onSpiritWalkStride: (auto?: boolean) => void;
   onReadWalkDigest: () => void;
+  onResolveWalkTale: (id: string, choiceIdx: number) => void;
+  onSetWalkMood: (mood: WalkMood | null) => void;
   onResolveWalkEncounter: (choiceIdx: number) => void;
   /** Who walks the ridge with you (null: alone). */
   onSetWalkWith: (companionId: string | null) => void;
@@ -192,6 +194,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onResolveChoice,
   onSpiritWalkStride,
   onReadWalkDigest,
+  onResolveWalkTale,
+  onSetWalkMood,
   onResolveWalkEncounter,
   onSetWalkWith,
   onStartJourney,
@@ -367,7 +371,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           { id: "abode", label: "Abode" },
           { id: "path", label: "Path", badge: c.rootChoicePending ? true : undefined },
           { id: "meridians", label: "Meridians" },
-          { id: "walk", label: "Walk", badge: gameState.activeWalkEvent || gameState.walkQueue?.length ? true : undefined },
+          { id: "walk", label: "Walk", badge: gameState.activeWalkEvent || gameState.walkQueue?.length || gameState.walkTales?.length ? true : undefined },
         ].filter((t) => subTabOpen(gameState, "cultivate", t.id)) as { id: CultivateSubView; label: string; badge?: boolean }[]}
       />
       {header}
@@ -825,6 +829,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             onStartJourney={onStartJourney}
             onToggleWalkTask={onToggleWalkTask}
             onReadDigest={onReadWalkDigest}
+            onResolveTale={onResolveWalkTale}
+            onSetMood={onSetWalkMood}
           />
         )}
       </FadeSwitch>

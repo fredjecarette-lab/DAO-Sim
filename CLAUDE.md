@@ -246,7 +246,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   stride on the Walk, which reads `tapQi`) is never under `meditateIdleSec` of idle Qi times what speeds meditation (about a second on the
   owner's save), and every art
   draws on the court's Affection (`TechniqueDef.courtQi`, else `COURT_QI` 0.0008; Taiyi 0.004): without it a full court left the others 80 to 94%
-  behind. An art of your own realm now runs close to Taiyi and the four past the Script beat it. A new source of Qi is
+  behind. An art of your own realm now reaches about 70% of Taiyi, those of the last story realms pass it, and the four past the Script beat them all. A new source of Qi is
   reckoned from `qiPerSec`, never from `baseGain`; a new art is checked against Taiyi with every heart at 100 (a test does it).
 - Nothing a late save does may pay nothing (audit, 28 Dec 2026). A bond gain goes through `withBond` (`game/bond.ts`: what is past 100
   becomes battle experience, 100 a point; `bondLine` words what was really given), never `Math.min(100, …)` by hand. Stones written small

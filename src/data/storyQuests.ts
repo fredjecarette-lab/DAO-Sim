@@ -2385,7 +2385,27 @@ export const REALM_UNLOCK_ROADMAP: {
   {
     realmIndex: 13,
     title: "Eternal Dao Monarch",
-    unlocks: "The final Heart Demon · Choose your ending · The final realm: its 9 layers are the endgame",
+    unlocks: "The final Heart Demon · Choose your ending · The last realm of the tale: its ending opens the way beyond",
+  },
+  {
+    realmIndex: 14,
+    title: "Unbound Heaven",
+    unlocks: "The Beyond stage · A law of your own: of the world · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 15,
+    title: "World Bearer",
+    unlocks: "Second law: of the self · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 16,
+    title: "Primordial Origin",
+    unlocks: "Third law: of the first word · A Heart Demon guards the breakthrough",
+  },
+  {
+    realmIndex: 17,
+    title: "Nameless Dao",
+    unlocks: "Last law: of what you leave · Pages of the Unwritten at its peak · A Heart Demon guards the breakthrough",
   },
 ];
 

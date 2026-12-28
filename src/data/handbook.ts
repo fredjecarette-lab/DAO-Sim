@@ -186,8 +186,8 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Qi is your cultivation. The thin green bar under the top bar is your Qi out of your current realm’s total. Fill it, then break through to the next realm. There are **14 realms**, from Mortal Body to Eternal Dao Monarch.",
-          "The 14 realms fall into four great **stages**: **Mortal** (Mortal Body to Qi Condensation III), **Spirit** (Foundation Establishment to Soul Transformation), **Saint** (Void Tribulation to Mahayana Ascension) and **Immortal** (Half-Step Immortal to Eternal Dao Monarch). Your Path shows the stage you are in and the next realm; tap it (**Ascent ›**) for the whole climb: every realm in its stage with what it means, your own seal glowing, and the nine layers of your realm.",
+          "Qi is your cultivation. The thin green bar under the top bar is your Qi out of your current realm’s total. Fill it, then break through to the next realm. There are **18 realms**: fourteen from Mortal Body to Eternal Dao Monarch, where the story ends, and four past it.",
+          "The realms fall into five great **stages**: **Mortal** (Mortal Body to Qi Condensation III), **Spirit** (Foundation Establishment to Soul Transformation), **Saint** (Void Tribulation to Mahayana Ascension), **Immortal** (Half-Step Immortal to Eternal Dao Monarch) and **Beyond** (Unbound Heaven to Nameless Dao). Your Path shows the stage you are in and the next realm; tap it (**Ascent ›**) for the whole climb: every realm in its stage with what it means, your own seal glowing, and the nine layers of your realm.",
           "“Mortal Body · Early · Layer 1 · 10 / 150 Qi” means: you are in the first layer of the first realm, which needs 150 Qi in all. Your Path › “What do these mean?” explains every number on that screen.",
         ],
       },
@@ -868,7 +868,9 @@ export const HANDBOOK: HandbookChapter[] = [
           "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",
           "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece, your discoveries, tamed pets and every look earned. Everything else starts over, and your companions remember the life before in echoes.",
           "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens. In a new game the Wheel waits in the menu until the tale shows it to you, early in Chapter VIII.",
-          "At the peak of **Eternal Dao Monarch** no realm is left: the Qi you gather there, and your dantian reserve, write **pages of the Unwritten** instead (Abode › Breakthrough). Each page gives +3% Qi and +2% Power for good, up to twenty pages, and each costs a little more than the last.",
+          "**Past the Script**: once the story’s ending is written, four more realms open above Eternal Dao Monarch: **Unbound Heaven**, **World Bearer**, **Primordial Origin** and **Nameless Dao**. Each takes a week or more, asks two of each pill and ward, a late crop and a stronger artifact, and has its own Heart Demon and its own cultivation method.",
+          "**Your laws** (Cultivate › Path): each of those four realms lets you write one law of your own, picked from three (gathering, crafting or the hunt; Qi, Power or experience…). It holds from then on, away too. The first writing is free; writing another over it costs 5M Spirit Stones.",
+          "At the peak of **Nameless Dao** no realm is left: the Qi you gather there, and your dantian reserve, write **pages of the Unwritten** instead (Abode › Breakthrough). Each page gives +3% Qi and +2% Power for good, up to twenty pages, and each costs a little more than the last.",
         ],
       },
     ],

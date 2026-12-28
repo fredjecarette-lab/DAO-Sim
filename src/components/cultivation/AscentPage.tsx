@@ -65,7 +65,7 @@ const RealmSeal: React.FC<{ index: number; state: "done" | "here" | "ahead" }> =
   );
 };
 
-/** The whole path at a glance: four great stages, fourteen realms, nine layers in each. Summit first; opens on you. */
+/** The whole path at a glance: five great stages, eighteen realms, nine layers in each. Summit first; opens on you. */
 export const AscentPage: React.FC<{ open: boolean; onClose: () => void; game: GameState }> = ({ open, onClose, game }) => {
   const here = useRef<HTMLLIElement>(null);
   const lp = layerProgress(game.realmIndex, game.qi);

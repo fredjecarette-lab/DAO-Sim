@@ -187,5 +187,9 @@ export const ANNALS_REST: Omit<ReignAnnals, "ruling"> = {
     "11": "You took the half step that most cultivators spend their last thousand years staring at, and stood with one foot beyond the Heavens. For the first time in this era, the Script found it had to write about you in the present tense.",
     "12": "You became a True Immortal, and your lifespan ceased to be a number anyone troubled to write down. Heaven had once taken everything from you and then settled down to wait; it would have to find some other way to wait you out.",
     "13": "You ascended to Eternal Dao Monarch, and for the first time since the Script was written the Dao of the world turned around a will that Heaven had not authored. There is no realm above it in any record, and by morning every star chart in the Nine Provinces had to be drawn again.",
+    "14": "You rose past the last page of the Script and found the sky there unwritten, and only sky. The records had no word for the realm, so the Chronicler left a space; the disciples, who are less careful, have been calling it Unbound Heaven ever since.",
+    "15": "A small world woke in you, with a river, a mountain and somebody’s supper smoke, and you became the World Bearer. You were seen that evening walking very carefully down the stair, as a man does who carries a full bowl.",
+    "16": "You came to the still water that was there before the first word, stood a while at the Primordial Origin, and let the word fall. Everything recorded in this book happened because of it. You said only that you had been tempted, and that you were glad of the company.",
+    "17": "You reached the Dao that has no name and set your own down beside it. Nothing was lost; the court went on calling you to table by it that same night. After this the Chronicle keeps no more realms. It keeps the days.",
   },
 };

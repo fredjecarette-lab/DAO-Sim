@@ -10,6 +10,7 @@ import { foundationGrade } from "../../data/cultivation/bonuses";
 import { layerProgress, layerLabel } from "../../data/cultivation/layers";
 import { ACUPOINT_COUNT, CHANNELS, acupointId } from "../../data/cultivation/meridians";
 import { ELEMENTS, PURITY_NAMES, purifyCost, describeRoots } from "../../data/cultivation/roots";
+import { LawsCard } from "./LawsCard";
 import { masteryTier } from "../../data/cultivation/techniques";
 import { hasHeartDemon, tribulationFor } from "../../data/cultivation/tribulations";
 import { MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
@@ -37,6 +38,8 @@ export interface PathViewProps {
   onOpenSeclusion: () => void;
   onOpenMeridians: () => void;
   onOpenArts: () => void;
+  /** Write a law of your own (data/cultivation/laws.ts). */
+  onWriteLaw: (realm: number, id: string) => void;
 }
 
 /** Cultivation overview: where you stand on the path and what comes next. */
@@ -51,6 +54,7 @@ export const PathView: React.FC<PathViewProps> = ({
   onOpenSeclusion,
   onOpenMeridians,
   onOpenArts,
+  onWriteLaw,
 }) => {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -158,6 +162,8 @@ export const PathView: React.FC<PathViewProps> = ({
           })()}
         </div>
       </Panel>
+
+      <LawsCard game={game} onWrite={onWriteLaw} />
 
       {game.realmIndex >= 4 && game.realmIndex < 7 && (
         // A glimpse of the sealed Wheel before rebirth opens at Soul Transformation.
@@ -336,14 +342,14 @@ export const PathView: React.FC<PathViewProps> = ({
   );
 };
 
-/** Mortal → Spirit → Saint → Immortal, with where you stand and the next realm. */
+/** Mortal → Spirit → Saint → Immortal → Beyond, with where you stand and the next realm. */
 const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean; onOpen: () => void }> = ({ realmIndex, sleek, onOpen }) => {
   const st = realmStage(realmIndex);
   const next = REALMS[realmIndex + 1];
   return (
     // The whole track opens the Ascent (every realm, stage and layer at a glance).
     <button type="button" onClick={onOpen} className="pressable mt-1.5 block w-full text-left" aria-label="The Ascent: every realm">
-      <ol className="flex items-center gap-1" aria-label="The four great stages">
+      <ol className="flex items-center gap-1" aria-label="The five great stages">
         {REALM_STAGES.map((s, i) => (
           <li key={s.name} className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
             <span

@@ -403,6 +403,11 @@ export const REALMS: Realm[] = [
   { name: "Half-Step Immortal", maxQi: CULTIVATION_TUNING.realmQi[11], baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
   { name: "True Immortal", maxQi: CULTIVATION_TUNING.realmQi[12], baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
   { name: "Eternal Dao Monarch", maxQi: CULTIVATION_TUNING.realmQi[13], baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
+  // The Beyond stage: past the Script, opened by the story's ending (game/breakthroughHold.ts).
+  { name: "Unbound Heaven", maxQi: CULTIVATION_TUNING.realmQi[14], baseGain: 19000, passiveQi: 5400, basePower: 38000, titlePrefix: "Heaven’s Equal" },
+  { name: "World Bearer", maxQi: CULTIVATION_TUNING.realmQi[15], baseGain: 32000, passiveQi: 9200, basePower: 54000, titlePrefix: "Bearer of Worlds" },
+  { name: "Primordial Origin", maxQi: CULTIVATION_TUNING.realmQi[16], baseGain: 54000, passiveQi: 15500, basePower: 76000, titlePrefix: "Lord of the Origin" },
+  { name: "Nameless Dao", maxQi: CULTIVATION_TUNING.realmQi[17], baseGain: 90000, passiveQi: 26000, basePower: 106000, titlePrefix: "The Nameless" },
 ];
 
 export const TECHNIQUES: TechniqueDef[] = [

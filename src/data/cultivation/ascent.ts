@@ -22,8 +22,12 @@ export const ASCENT_REALMS: AscentRealm[] = [
   { id: "mahayana", glyph: "乘", lore: "The great vehicle: a Dao wide enough to carry others. The world’s rules part around such a cultivator like water round a stone." },
   { id: "half_step_immortal", glyph: "半", lore: "One foot beyond the Heavens, one still in the world below. The Heavenly Script begins to read such names with care." },
   { id: "true_immortal", glyph: "仙", lore: "Free of birth and death. Few have stood here in ten thousand years, and the Script remembers every one of them." },
-  { id: "eternal_dao_monarch", glyph: "皇", lore: "The summit of the path, where a Dao no longer follows what Heaven writes, but answers it." },
+  { id: "eternal_dao_monarch", glyph: "皇", lore: "The last realm in any record, where a Dao no longer follows what Heaven writes, but answers it." },
+  { id: "unbound_heaven", glyph: "無", lore: "The Script has ended and the sky holds no line for you. You stand in it anyway, and it is only sky." },
+  { id: "world_bearer", glyph: "界", lore: "A small world turns within the dantian, with its own rain and its own mornings. It asks to be kept, not ruled." },
+  { id: "primordial_origin", glyph: "源", lore: "The still water before the first word was written. Everything that ever was is a ripple on it, and it remembers each one." },
+  { id: "nameless_dao", glyph: "名", lore: "The Dao that needs no name. You set yours down like a cup after tea, and find that nothing of you has gone." },
 ];
 
-/** The four great stages' seals (REALM_STAGES in names.ts). */
-export const STAGE_GLYPHS = ["凡", "靈", "聖", "仙"] as const;
+/** The five great stages' seals (REALM_STAGES in names.ts). */
+export const STAGE_GLYPHS = ["凡", "靈", "聖", "仙", "外"] as const;

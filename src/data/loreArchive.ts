@@ -1155,14 +1155,14 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     id: "law_14_realms",
     category: "chronicles",
     subCategory: "Heavenly Cultivation Ladder",
-    title: "The Fourteen Realms",
+    title: "The Ladder of Realms",
     subtitle: `Current Realm: ${REALMS[state.realmIndex]?.name ?? "Mortal Body"} (${state.realmIndex + 1}/${REALMS.length})`,
     regionOrOrigin: "Universal Heavenly Dao",
     threatOrTier: `Stage ${state.realmIndex + 1} of ${REALMS.length}`,
     unlocked: true,
     unlockHint: "Innate Heavenly Law",
     summary:
-      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Void Tribulation, Dao Sovereign and Mahayana Ascension to True Immortal and Eternal Dao Monarch.",
+      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Void Tribulation, Dao Sovereign and Mahayana Ascension to True Immortal, Eternal Dao Monarch and the four realms past the Script.",
     loreText:
       "Every cultivator begins with mortal meridians clogged by worldly dust. Qi is drawn into the dantian, refined through nine layers per realm, and forced through a bottleneck at each breakthrough. For most cultivators the tribulations and Heart Demons at those bottlenecks are simply the price of climbing. For someone the Script has cast as a villain, they are where Heaven pushes hardest.\n\n" +
       REALMS.map(

@@ -88,7 +88,7 @@ function cultRun(label: string, opts: { seclude: boolean; spots: boolean }) {
     if (opts.spots && hours % 24 === 0) g = { ...g, lifeSkills: { ...g.lifeSkills, meditationSpot: bestSpot(g) } };
   }
   rows.forEach((r) => console.log(r));
-  console.log(`${label} · Eternal Dao Monarch reached after ${(hours / 24).toFixed(1)} days; the last realm's 9 layers: ${num(REALMS[13].maxQi)} at ${num(calculateEconomyRates(g).qiPerSec)}/s = ${fmtH(REALMS[13].maxQi / calculateEconomyRates(g).qiPerSec / H)}`);
+  console.log(`${label} · ${REALMS.at(-1)!.name} reached after ${(hours / 24).toFixed(1)} days; the last realm's 9 layers: ${num(REALMS.at(-1)!.maxQi)} at ${num(calculateEconomyRates(g).qiPerSec)}/s = ${fmtH(REALMS.at(-1)!.maxQi / calculateEconomyRates(g).qiPerSec / H)}`);
   return g;
 }
 import { stepLifeSkills } from "../src/game/skillsEngine";
@@ -99,7 +99,7 @@ if (on("cult")) {
   for (const t of TECHNIQUES.filter((t) => t.unlockRealm >= 6 || g.unlockedTechniques.includes(t.id)))
     console.log(`  ${g.unlockedTechniques.includes(t.id) ? "✓" : " "} ${t.id.padEnd(30)} r${t.unlockRealm} tower${t.unlockTowerLevel} ×${t.qiPerSecMult} ${t.cityExclusive ?? ""} mastery ${getTechniqueMasteryLevel(g.techniqueMastery?.[t.id] ?? 0)}`);
   console.log(`active: ${g.activeTechniqueId} · spot ${g.lifeSkills.meditationSpot} · best spot now ${bestSpot(g)}`);
-  for (let t = 9; t <= 13; t++) console.log(`  into realm ${t}: chance modifier ${cultivationBreakModifier(g, t)} · needs ${getBreakthroughRequirements(t).map((x) => `${x.key}×${x.need}`).join(", ")}`);
+  for (let t = 9; t < REALMS.length; t++) console.log(`  into realm ${t}: chance modifier ${cultivationBreakModifier(g, t)} · needs ${getBreakthroughRequirements(t).map((x) => `${x.key}×${x.need}`).join(", ")}`);
   cultRun("idle, same spot", { seclude: false, spots: false });
   cultRun("idle, best spot", { seclude: false, spots: true });
   cultRun("nightly seclusion, best spot", { seclude: true, spots: true });

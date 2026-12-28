@@ -192,6 +192,7 @@ import { realmQiTotal } from "./data/cultivation/layers";
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
+import { writeLaw } from "./data/cultivation/laws";
 import { aiFetch, aiReady } from "./ai/transport";
 import { preloadImages, preloadNow } from "./game/imagePreload";
 import { smallArt } from "./utils/smallArt";
@@ -4671,6 +4672,10 @@ export default function App() {
             onInscribe={() => {
               sound.breakthrough();
               setGame((prev) => writeInscription(prev) ?? prev);
+            }}
+            onWriteLaw={(realm, id) => {
+              sound.breakthrough();
+              setGame((prev) => writeLaw(prev, realm, id) ?? prev);
             }}
             lifeStrip={(() => {
               const mp = levelProgress(game.skillXp.meditation ?? 0);

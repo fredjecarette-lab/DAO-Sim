@@ -2,7 +2,7 @@
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**0 pictures** below; they can come over many batches, in the order of the parts.
+**4 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -84,7 +84,12 @@ Earth ochre, Ice pale blue, Thunder violet-gold). Its path sets the mood: Immort
 Demon dark and hungry, Fated Villain beautiful with something hidden, Balanced calm. One clear motif, centred,
 on plain rice paper fading out at the edges.
 
-_All done._
+| File | Art | Element · path | What it is |
+|---|---|---|---|
+| `techniques/open_sky_thunder.webp` | Open Sky Thunder Canon | Thunder · Immortal (orthodox) | Lightning that is nobody's sentence. With no Heaven left to throw it, the storm asks where you would like it to fall. |
+| `techniques/inner_world_garden.webp` | Garden Within the Sleeve | Wood · Fated Villain | A world folded small enough to smile over. It grows whatever you are too courteous to mention. Wood arts mend you each round of battle. |
+| `techniques/origin_tide.webp` | Origin Tide Devouring | Water · Heavenly Demon | Drink from the water that was there before the first word. It does not run lower. Water arts heal you as you strike. |
+| `techniques/nameless_breath.webp` | The Breath Without a Name | Ice · Balanced | The first breath you were ever taught, with everything since let go of. A child could learn it. So far only you have. |
 
 ## Part I: the twelve chapters of the main story (16:9 paintings)
 The main story has twelve chapters. Each gets one painting: shown behind the chapter's title card when the

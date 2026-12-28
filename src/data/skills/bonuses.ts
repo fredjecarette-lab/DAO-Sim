@@ -25,6 +25,7 @@ import { levelForXp, masteryLevel } from "./xp";
 import { masteryTotals } from "./mastery";
 import { channelBonuses } from "../cultivation/meridians";
 import { rootSkillSpeed } from "../cultivation/roots";
+import { lawEffects } from "../cultivation/laws";
 import { CULTIVATION_TUNING } from "../cultivation/tuning";
 import { computeSkillBonuses } from "../skillsAndQuests";
 import { specialtyPermanentEffects } from "../regionSpecialties";
@@ -116,6 +117,8 @@ export function collectLifeBonuses(state: GameState, now = lifeClock ?? Date.now
   put("Unwritten threads", unwrittenEffects(state));
   // The Concord of Thrones (game/concord.ts): the realm maidens’ scenes together.
   put("The Concord", concordEffects(state));
+  // The laws of your own, one per realm past the Script (data/cultivation/laws.ts).
+  lawEffects(state).forEach((e) => put("Your laws", e));
   let seals = 0;
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
     if (skillLevelOf(state, s) >= T.maxLevel) {

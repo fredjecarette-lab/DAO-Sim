@@ -289,6 +289,67 @@ const REALM_VISIONS: Record<number, RealmVision> = {
     shaken: "He reaches. You are not sure, afterwards, whether you nodded.",
     fall: "You catch his wrist, and the whole long road tears like paper.",
   },
+  // Past the Script: no author tempts you any more, only yourself.
+  14: {
+    title: "The Empty Sky",
+    text: "You rise past the last star, and nothing is there. No Script, no Scribe, no eye that hates you. For two lives something above you cared how you fell. A small, tired voice, entirely your own, says: “Without it, who is going to notice?”",
+    embrace: {
+      right: "“The people at my table.”",
+      demon: "“I will. That was always enough.”",
+      villain: "“How restful. Nobody to perform for.”",
+      neutral: "“Nobody. Look how much sky there is.”",
+    },
+    deny: "Call for the Script to answer",
+    sever: "Stop listening, and climb",
+    win: "The sky goes on being empty, and it is the kindest thing it has ever done for you.",
+    shaken: "You climb. Now and then you catch yourself looking up for the ink.",
+    fall: "You call and call, until you would have thanked it for a tribulation.",
+  },
+  15: {
+    title: "The World in Your Hands",
+    text: "A small world turns in your dantian: one river, one mountain, a village with smoke at the eaves. A woman there kneels at a shrine that has your face. “Sovereign,” she prays, “my boy is ill. Is it written that he lives?” There is a brush in your hand. You do not remember picking it up.",
+    embrace: {
+      right: "Put the brush down and send a physician",
+      demon: "Break the shrine, and tell her to ask a healer",
+      villain: "Leave a herb on her step, and no note",
+      neutral: "Send rain to the herb field, and let her find it",
+    },
+    deny: "Write that he lives, and then the rest of his life",
+    sever: "Close your hand on the world until it is quiet",
+    win: "The boy sits up and asks for soup. No line anywhere says he would. You find you are weeping, and let the brush fall.",
+    shaken: "The boy lives. You are careful, afterwards, not to look at what you wrote.",
+    fall: "You write him a good life, and then his mother’s, and then the village’s, in a hand you have seen before.",
+  },
+  16: {
+    title: "Before the First Word",
+    text: "Dark water, perfectly still. Nothing has been written yet: no Script, no villains, no burning stair. One word will fall here and everything will follow from it. You could catch it. No one would ever suffer. No one would ever have been, either. The word is already falling.",
+    embrace: {
+      right: "Let it fall, for all of their sakes",
+      demon: "Let it fall. You would fight every day of it again",
+      villain: "Let it fall, and hold your breath for the good parts",
+      neutral: "Let it fall. It was never yours to catch",
+    },
+    deny: "Catch the word, and spare everyone",
+    sever: "Look away from the water",
+    win: "The word touches the water. Ten thousand years away, a boy climbs a mountain stair two steps at a time.",
+    shaken: "It falls. Your hand was half out, and you will never be sure why it stopped.",
+    fall: "You close your fingers, and for one heartbeat there is no one anywhere, not even you.",
+  },
+  17: {
+    title: "Supper at Cloudpeak",
+    text: "Lamps in the hall at Cloudpeak, and everyone you love at one table. They are laughing. There is no empty seat and no one is sad, and when you say your name they look up kindly, as at a traveller. “Come in out of the cold,” someone says. They do not know you. They are happy.",
+    embrace: {
+      right: "Come in, sit at the end, and pass the rice",
+      demon: "Laugh, pull up a stool, and start again",
+      villain: "Bow, and introduce yourself for the first time",
+      neutral: "Stand a while in the doorway, and be glad",
+    },
+    deny: "Tell them everything they owe you",
+    sever: "Close the door before it hurts",
+    win: "You were ready to be no one. Then a hand finds yours under the table, without looking, as it has a thousand times.",
+    shaken: "You smile, and sit, and your own name is loud in your ears all through supper.",
+    fall: "You say your name again, louder, and the lamps go out one by one.",
+  },
 };
 
 export interface HeartDemonContext {

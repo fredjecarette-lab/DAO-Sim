@@ -3887,20 +3887,71 @@ test("breakthrough stakes: bounded loss, a cap on eaten bonuses, flawless surplu
 
 test("at the top of the path, Qi writes pages of the Unwritten", () => {
   const s = fresh();
-  s.realmIndex = 12;
+  const top = REALMS.length - 1;
+  s.realmIndex = top - 1;
   assert.equal(inscriptionCost(s), null, "only in the last realm");
-  s.realmIndex = 13;
+  s.realmIndex = top;
   const cost = inscriptionCost(s)!;
   assert.ok(cost > 0);
-  s.qi = qiAtLayerStart(13, 9);
+  s.qi = qiAtLayerStart(top, 9);
   assert.equal(writeInscription(s), null, "the peak must be full");
-  s.qi = realmQiTotal(13);
+  s.qi = realmQiTotal(top);
   s.cultivation = { ...s.cultivation, reserve: cost };
   const n = writeInscription(s)!;
   assert.equal(n.cultivation.inscriptions, 1);
   assert.equal(n.cultivation.reserve, 0, "the reserve pays first");
   assert.ok(inscriptionCost(n)! > cost, "each page costs a little more");
   assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
+});
+
+test("past the Script: four realms the ending opens, each with its own words, method and law", async () => {
+  const { breakthroughHeld, STORY_LAST_REALM } = await import("../src/game/breakthroughHold");
+  const { LAWS, LAW_REWRITE_STONES, lawsPending, lawWritten, writeLaw } = await import("../src/data/cultivation/laws");
+  const { ASCENT_REALMS, STAGE_GLYPHS } = await import("../src/data/cultivation/ascent");
+  const { REALM_NAMES_SHORT, REALM_STAGES } = await import("../src/data/cultivation/names");
+  const { REALM_UNLOCK_ROADMAP } = await import("../src/data/storyQuests");
+  const { prepareHeartDemon } = await import("../src/data/cultivation/tribulations");
+  const { getBreakthroughRequirements, describeRealmGains } = await import("../src/data/breakthrough");
+  const { collectLifeBonuses: bonuses } = await import("../src/data/skills/bonuses");
+  // Every list indexed by realm goes as far as the realms do.
+  assert.equal(CULTIVATION_TUNING.realmQi.length, REALMS.length);
+  assert.deepEqual(REALM_NAMES_SHORT, REALMS.map((r) => r.name));
+  assert.equal(ASCENT_REALMS.length, REALMS.length);
+  assert.equal(REALM_STAGES.at(-1)!.to, REALMS.length - 1);
+  assert.equal(STAGE_GLYPHS.length, REALM_STAGES.length);
+  assert.deepEqual(LAWS.map((l) => l.realm), [14, 15, 16, 17]);
+  for (let r = STORY_LAST_REALM + 1; r < REALMS.length; r++) {
+    assert.ok(REALM_UNLOCK_ROADMAP.some((e) => e.realmIndex === r), `realm ${r}: what it unlocks`);
+    assert.ok(describeRealmGains(r - 1, r).unlocks.some((u) => /technique/i.test(u)), `realm ${r}: a method of its own`);
+    const vision = prepareHeartDemon({ alignment: "right", targetRealm: r, name: "Mo", samsaraCount: 0, crushedCount: 0, daoHeart: 40, wardBonus: 0 });
+    assert.equal(vision.scene.id, `realm_${r}`, `realm ${r}: a vision of its own`);
+    const gear = (t: number) => getBreakthroughRequirements(t).find((q) => q.kind === "gear")!.need;
+    assert.ok(gear(r) > gear(r - 1) && gear(r) <= 14, `realm ${r}: a stronger artifact`);
+  }
+  // The way opens with the ending, whichever it was, in old saves too.
+  const s = { ...fresh(), realmIndex: STORY_LAST_REALM };
+  assert.equal(breakthroughHeld(s), MAIN_STORY_CHAPTERS.at(-1)!.beats.at(-1)!.title);
+  assert.equal(breakthroughHeld({ ...s, storyFlags: ["ending_pen_kept"] }), null);
+  assert.equal(breakthroughHeld({ ...s, realmIndex: 12 }), null);
+  // A law: free on a blank page, stones to write over it, kept in the save, and really counted.
+  assert.equal(lawsPending(s).length, 0);
+  assert.equal(writeLaw(s, 14, "made"), null, "its realm not reached");
+  const at15 = { ...s, realmIndex: 15, stones: 100 };
+  assert.equal(lawsPending(at15).length, 2);
+  const one = writeLaw(at15, 14, "made")!;
+  assert.equal(one.stones, 100, "the first writing is free");
+  assert.ok(Math.abs(bonuses(one).craftSpeed - bonuses(at15).craftSpeed - 0.25) < 1e-9);
+  assert.equal(writeLaw(one, 14, "made"), null);
+  assert.equal(writeLaw(one, 14, "sown"), null, "not enough stones");
+  assert.equal(writeLaw(one, 14, "nothing"), null);
+  const two = writeLaw({ ...one, stones: LAW_REWRITE_STONES }, 14, "sown")!;
+  assert.equal(two.stones, 0);
+  assert.equal(bonuses(two).craftSpeed, bonuses(at15).craftSpeed, "the old law no longer holds");
+  const loaded = normalizeState(JSON.parse(JSON.stringify(two)));
+  assert.equal(loaded.realmIndex, 15);
+  assert.equal(lawWritten(loaded, 14)?.id, "sown");
+  assert.equal(lawWritten({ ...loaded, realmIndex: 3 }, 14), null, "nothing holds below its realm");
+  assertFinite(loaded);
 });
 
 test("Open in turn: when an acupoint finishes, the next ready one starts and is paid for", () => {
@@ -4831,7 +4882,7 @@ test("the books' own paintings and the annals of the reign are all written, and 
   for (const r of REALM_TARGETS) assert.ok(ANNALS.conquest[r.id], `no annal for the conquest of ${r.id}`);
   for (const p of AUDIENCES) p.rulings.forEach((_, i) => assert.ok(ANNALS.ruling[`${p.id}:${i}`], `no annal for ruling ${p.id}:${i}`));
   for (const o of OFFICES) assert.ok(ANNALS.office[o.id]?.includes("{who}"), `office ${o.id}: an annal with {who}`);
-  for (let i = 1; i <= 13; i++) assert.ok(ANNALS.realm[String(i)], `no annal for realm ${i}`);
+  for (let i = 1; i < REALMS.length; i++) assert.ok(ANNALS.realm[String(i)], `no annal for realm ${i}`);
   assert.ok(ANNALS.wedding.principal.length >= 2 && ANNALS.wedding.consort.length >= 2, "wedding annals");
   // An old save starts its annals with what it holds and no events; what comes after is recorded with its time.
   const seeded = syncReign(s0, 1000);

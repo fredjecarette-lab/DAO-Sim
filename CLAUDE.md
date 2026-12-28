@@ -237,6 +237,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - The main story never asks more of a goal you reach and keep (realm, layer, acupoints, levels, halls: `REACHED_GOALS`, storyQuests.ts) than
   its written target: `more` on them pushed the owner a realm a chapter (Dec 2026). `more` is for small deeds only. Ahead of the chapter's realm,
   scenes rest 10 minutes, not an hour (`storyCatchingUp`).
+- Realms: 18. The story ends at Eternal Dao Monarch (13); the Beyond stage (14-17, owner, Dec 2026: “I was going through those
+  ranks fast”) opens with the ending (`game/breakthroughHold.ts`), two to three weeks a realm on the owner's save. Each has its
+  Heart Demon, a method, an annal and a law of your own (`data/cultivation/laws.ts`, card `cultivation/LawsCard.tsx`: one of three,
+  first free). A new realm goes on top, never in between (saves and the story keep realms by index).
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.

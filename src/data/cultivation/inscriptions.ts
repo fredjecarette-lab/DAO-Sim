@@ -1,4 +1,4 @@
-// The capstone of the path: at the peak of Eternal Dao Monarch there is no realm left to break into, so the Qi
+// The capstone of the path: at the peak of the last realm (Nameless Dao; Eternal Dao Monarch until Dec 2026) there is no realm left to break into, so the Qi
 // you keep gathering (and the dantian reserve) writes pages of the Unwritten instead, each a small permanent gain
 // (review: the last realm and its peak added no depth, and the reserve had no use at the top).
 

@@ -38,6 +38,7 @@ export const DREAM_TUNING = {
   buildingBase: 3,
   buildingPerStep: 2,
   buildingCap: 10,
+  /** A dream never asks for a realm past the story's last. */
   lastRealm: 13,
   /** The lasting gifts of a dream come true. */
   boon: { qi: 0.04, power: 40, gather: 0.04 },

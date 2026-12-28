@@ -57,6 +57,8 @@ export interface CultivationState {
   reserve: number;
   /** Pages of the Unwritten written at the peak of the last realm (data/cultivation/inscriptions.ts). */
   inscriptions?: number;
+  /** The laws of your own, by the realm that opened each (data/cultivation/laws.ts). Optional: old saves. */
+  laws?: Record<string, string>;
   /** Realm*10 + layer the player has seen (drives the layer-up seal stamp). */
   layerSeen: number;
   /** Your spirit roots; empty while the one-time choice is pending. */

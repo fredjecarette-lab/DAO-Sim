@@ -78,6 +78,8 @@ interface CultivateViewProps {
   onBreakthrough: () => void;
   /** At the peak of the last realm: write a page of the Unwritten (the capstone). */
   onInscribe?: () => void;
+  /** Write a law of your own, past the Script (data/cultivation/laws.ts). */
+  onWriteLaw: (realm: number, id: string) => void;
   /** Phase 7: Meditation skill strip + running gathering action. */
   lifeStrip?: {
     meditationLevel: number;
@@ -186,6 +188,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onMeditate,
   onBreakthrough,
   onInscribe,
+  onWriteLaw,
   lifeStrip,
   cult,
   onSeekFate,
@@ -805,6 +808,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             onOpenSeclusion={() => (secluded ? setSubView("abode") : setSeclusionOpen(true))}
             onOpenMeridians={() => setSubView("meridians")}
             onOpenArts={cult.onOpenArts}
+            onWriteLaw={onWriteLaw}
           />
         )}
 

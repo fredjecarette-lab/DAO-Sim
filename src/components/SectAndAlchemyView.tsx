@@ -8,8 +8,8 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { audiencesWaiting, hallRestored } from "../game/throne";
 import { sectWalkers } from "../game/sectWalkers";
 import { hallDeskStates } from "../game/hallDesks";
-import { buildQueue } from "../game/buildQueue";
-import { BuildQueueLine } from "./sect/BuildQueueLine";
+import { buildQueue, freeCrews, underWork } from "../game/buildQueue";
+import { BuildersWork } from "./sect/BuildersWork";
 import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { smallArt } from "../utils/smallArt";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
@@ -66,8 +66,8 @@ import {
 import { BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
 import { MountainSectMap, STROLL_ROUTES } from "./sect/MountainSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
-import { JobProgressCard, STATION_GLYPH, buildHurry } from "./JobProgressCard";
-import { JobStation, TimedJob } from "../data/timedActions";
+import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
+import { JobStation, TimedJob, buildJobs } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { CollectionTab } from "./journal/CollectionTab";
 import { DaoImg } from "./DaoImg";
@@ -252,13 +252,15 @@ interface SectAndAlchemyViewProps {
   /** Running timed actions (brew / forge / scribe / build). */
   jobs: TimedJob[];
   /** Opens the station's minigame (active mode bonus). */
-  onFocusJob: (station: JobStation) => void;
+  onFocusJob: (station: JobStation, jobId?: string) => void;
   onChangeSectStyle: (style: SectStyleId) => void;
   onUpgradeBuilding: (buildingId: string) => void;
   /** Pay stones to finish the running build now. */
-  onHurryBuild?: () => void;
+  onHurryBuild?: (jobId: string) => void;
   /** Take a hall off the builders' queue (game/buildQueue.ts). */
   onUnqueueBuild?: (buildingId: string) => void;
+  /** Hire another crew of builders (game/buildQueue.ts). */
+  onHireCrew?: () => void;
   onSelectSeed: (key: CropKey) => void;
   onTapPlot: (index: number) => void;
   onWaterAll: () => void;
@@ -308,11 +310,12 @@ interface SectAndAlchemyViewProps {
 
 /** Whether each building's next level can be started right now (affordable, and no hall already being restored: the
  *  map kept every 升 and "8 to upgrade" while each hall's button read "Another hall restoring"). */
-function upgradeReadyMap(game: GameState, buildings: Record<string, number>, builderBusy: boolean): Record<string, boolean> {
+function upgradeReadyMap(game: GameState, buildings: Record<string, number>): Record<string, boolean> {
   const out: Record<string, boolean> = {};
+  const free = freeCrews(game) > 0;
   BUILDINGS.forEach((b) => {
     const lvl = buildings[b.id] ?? 0;
-    out[b.id] = !builderBusy && lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl, game));
+    out[b.id] = free && !underWork(game, b.id) && lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl, game));
   });
   return out;
 }
@@ -376,6 +379,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   onFocusJob,
   onHurryBuild,
   onUnqueueBuild,
+  onHireCrew,
   onChangeSectStyle,
   bountyActions,
   onVisitGate,
@@ -388,8 +392,8 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const [hallsOpen, setHallsOpen] = useState(false);
   // A story-led game shows a hall once the tale reaches it (game/storyUnlocks.ts).
   const hiddenHalls = new Set(BUILDINGS.filter((b) => !hallOpen(game, b.id)).map((b) => b.id));
-  const buildJob = jobs.find((j) => j.station === "build") ?? null;
-  const upgradeReady = upgradeReadyMap(game, buildings, Boolean(buildJob));
+  const building = buildJobs(game).map((j) => j.targetId);
+  const upgradeReady = upgradeReadyMap(game, buildings);
   const now = Date.now();
   // Each hall's desks: any at work, any empty that could be (game/hallDesks.ts), and the builders' queue.
   const desks = hallDeskStates(game);
@@ -427,7 +431,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const hallState = (id: string, lvl: number): HallState => {
     const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(id);
     const station = STATION_OF[id];
-    if (buildJob?.targetId === id) return { glyph: "工", tone: "gold", label: "Restoring" };
+    if (building.includes(id)) return { glyph: "工", tone: "gold", label: "Restoring" };
     if (id === "herb_terrace" && readyPlots > 0) return { glyph: "收", tone: "jade", label: `${readyPlots} ready` };
     // An empty desk that could be working comes before one at work: it is the one to act on.
     if (desks[id]?.idle) return { glyph: "閒", tone: "ink", label: "Idle" };
@@ -448,7 +452,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
     const states = shown.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
     // A hall is counted once: one with an empty desk that could work is idle, even while its other desk works.
     const idle = shown.filter((b) => desks[b.id]?.idle).length;
-    const working = shown.filter((b) => !desks[b.id]?.idle && (desks[b.id]?.working || buildJob?.targetId === b.id)).length;
+    const working = shown.filter((b) => !desks[b.id]?.idle && (desks[b.id]?.working || building.includes(b.id))).length;
     // Every hall you can pay for, the Herb Terrace included even while its herbs wait (the Stones sheet counts the same).
     const upgrades = shown.filter((b) => upgradeReady[b.id]).length;
     return [readyPlots > 0 && `${readyPlots} ${readyPlots === 1 ? "herb" : "herbs"} ready`, working > 0 && `${working} working`, idle > 0 && `${idle} idle`, upgrades > 0 && `${upgrades} to upgrade`]
@@ -502,8 +506,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         </div>
       )}
 
-      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
-      <BuildQueueLine game={game} onUnqueue={onUnqueueBuild} />
+      <BuildersWork game={game} onFocusJob={onFocusJob} onHurryBuild={onHurryBuild} onUnqueue={onUnqueueBuild} onHireCrew={onHireCrew} />
 
       {/* The painted map */}
       <Panel padding="none" animate>
@@ -520,7 +523,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             companions={walkers}
             arrivedVisitorsCount={arrivedVisitorsCount}
             upgradeReady={upgradeReady}
-            constructingId={buildJob?.targetId ?? null}
+            constructing={building.join(",")}
             idle={idleKey}
             queued={queued.join(",")}
             onOpenBuilding={onOpenBuilding}
@@ -716,6 +719,7 @@ const BuildingScreen: React.FC<
   onUpgradeBuilding,
   onHurryBuild,
   onUnqueueBuild,
+  onHireCrew,
   onSelectSeed,
   onTapPlot,
   onWaterAll,
@@ -769,7 +773,8 @@ const BuildingScreen: React.FC<
   const canUpgrade =
     Boolean(def) &&
     level < (def?.maxLevel ?? 0) &&
-    !jobs.some((j) => j.station === "build") &&
+    freeCrews(game) > 0 &&
+    !underWork(game, buildingId) &&
     canPay(game, getBuildingUpgradeCost(buildingId, level, game));
   // The Refinery shows a dot while three alike pieces wait to be fused.
   const refineBadge = buildingId === "artifact_forge" && fuseGroups(game).length > 0;
@@ -846,11 +851,11 @@ const BuildingScreen: React.FC<
         <BuildingUpgradesPanel
           buildingId={buildingId}
           game={game}
-          buildJob={jobFor("build")}
           onUpgrade={onUpgradeBuilding}
           onFocusJob={onFocusJob}
           onHurryBuild={onHurryBuild}
           onUnqueue={onUnqueueBuild}
+          onHireCrew={onHireCrew}
         >
           {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>

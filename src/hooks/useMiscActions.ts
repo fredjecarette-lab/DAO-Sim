@@ -13,19 +13,15 @@ export function useMiscActions(
   setGame: Dispatch<SetStateAction<GameState>>
 ) {
   void game;
-  const handleFocusJob = (station: JobStation, success: boolean) => {
+  const handleFocusJob = (station: JobStation, success: boolean, jobId?: string) => {
     if (!success) return;
     sound.harvest();
     setGame((prev) => {
-      const job = getJob(prev, station);
+      const job = jobId ? (prev.jobs ?? []).find((j) => j.id === jobId) : getJob(prev, station);
       if (!job || job.focused) return prev;
-      return {
-        ...prev,
-        jobs: rechainStation(
-          (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j)),
-          station
-        ),
-      };
+      const jobs = (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j));
+      // The crews of builders work side by side; a station's orders follow one another.
+      return { ...prev, jobs: station === "build" ? jobs : rechainStation(jobs, station) };
     });
   };
 

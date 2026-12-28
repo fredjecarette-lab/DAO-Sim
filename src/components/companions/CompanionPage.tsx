@@ -62,7 +62,7 @@ import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
 import { showWhereToFind } from "../../data/itemSources";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
-import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit, BUILDING_SHORT_NAME } from "../../data/sectBuildings";
+import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit, hallWorkMult, BUILDING_SHORT_NAME } from "../../data/sectBuildings";
 import { BUILDINGS } from "../../data/gameData";
 import { dreamNeed, dreamProgress, dreamReady, getDream } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
@@ -217,7 +217,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);
   const canTalk = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && domainOpen);
   const isFavorite = gameState.favoriteCompanionId === c.id;
-  const arrivalInfo = getCompanionArrivalInfo(c, gameState.buildings, p.realmIndex, realmStatus, gameState.gateArrivals ?? {});
+  const arrivalInfo = getCompanionArrivalInfo(c, gameState.buildings, p.realmIndex, realmStatus, gameState.gateArrivals ?? {}, hallWorkMult(gameState, "grand_gate"));
   const affLabel = c.gender === "male" ? "Brotherhood" : "Affection";
   const affShort = c.gender === "male" ? "Brotherhood" : "Aff";
 

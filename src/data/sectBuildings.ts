@@ -526,7 +526,26 @@ export interface CompanionHallFit {
   powerBonus: number;
   growSpeedPct: number;
   gatherSpeedPct: number;
+  /** The hall's own work under them, faster by this (HALL_WORK; 0 where the hall has its own figure already). */
+  workPct: number;
 }
+
+/**
+ * What a master speeds in their own hall. Their Qi is summed over every hall under one cap, which seven masters of a
+ * late court pass three times over (468% promised, 150% counted: the owner's save, 28 Dec 2026), so it hardly mattered who kept
+ * which hall. This part belongs to the hall alone. The Garden and the Spirit Vein already had theirs (grow, gather).
+ */
+export const HALL_WORK: Record<string, string> = {
+  spirit_kitchen: "cooking speed",
+  alchemy_hall: "brewing speed",
+  artifact_forge: "forging speed",
+  talisman_pavilion: "scribing speed",
+  scripture_tower: "study speed",
+  martial_arena: "drill and tempering speed",
+  jade_pavilion: "faster talks",
+  shadow_hall: "Order from informants",
+  grand_gate: "faster guests",
+};
 
 export const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string[]; title: string }> = {
   spirit_kitchen: {
@@ -587,7 +606,7 @@ export const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA:
 };
 
 /** Bounds on what Hall Masters add: companion levels counted, the summed Qi bonus and stones per second. */
-export const HALL_MASTER_CAPS = { levelTerm: 20, qiPct: 150, stonesPerSec: 12 };
+export const HALL_MASTER_CAPS = { levelTerm: 20, qiPct: 150, stonesPerSec: 12, workPct: 45 };
 
 export function getCompanionHallFit(
   companion: Companion,
@@ -636,7 +655,9 @@ export function getCompanionHallFit(
   let powerBonus = 0;
   let growSpeedPct = 0;
   let gatherSpeedPct = 0;
+  const workPct = HALL_WORK[buildingId] ? Math.min(HALL_MASTER_CAPS.workPct, Math.round(4 * scale * decreeMult)) : 0;
   const parts: string[] = [];
+  if (workPct > 0) parts.push(`+${workPct}% ${HALL_WORK[buildingId]}`);
 
   switch (buildingId) {
     case "spirit_vein":
@@ -711,7 +732,15 @@ export function getCompanionHallFit(
     powerBonus,
     growSpeedPct,
     gatherSpeedPct,
+    workPct,
   };
+}
+
+/** How much faster a hall's own work runs under its master (×speed; 1 with none). */
+export function hallWorkMult(state: Pick<GameState, "buildingMasters" | "companions" | "buildings">, buildingId: string): number {
+  const slot = state.buildingMasters?.[buildingId];
+  const master = slot?.companionId ? state.companions.find((c) => c.id === slot.companionId && c.recruited) : null;
+  return master ? 1 + getCompanionHallFit(master, buildingId, slot!.mode, Math.max(1, state.buildings[buildingId] ?? 0)).workPct / 100 : 1;
 }
 
 export function computeAllHallMasterBonuses(state: GameState): {
@@ -774,7 +803,11 @@ export function hallMasterRealLine(state: GameState, buildingId: string, compani
     stones += f.stonesPerSecBonus;
   }
   const real = (cap: number, others: number, own: number) => Math.max(0, Math.min(cap, others + own) - Math.min(cap, others));
+  // The hall's own work first: it counts in full, whoever keeps the other halls.
   const parts: string[] = [];
+  if (fit.workPct > 0) parts.push(`+${fit.workPct}% ${HALL_WORK[buildingId]}`);
+  if (fit.growSpeedPct > 0) parts.push(`−${fit.growSpeedPct}% grow time`);
+  if (fit.gatherSpeedPct > 0) parts.push(`+${fit.gatherSpeedPct}% gather speed`);
   if (fit.stonesPerSecBonus > 0) {
     const add = Number(real(HALL_MASTER_CAPS.stonesPerSec, stones, fit.stonesPerSecBonus).toFixed(2));
     parts.push(add >= fit.stonesPerSecBonus ? `+${add} stones/s` : add > 0 ? `+${add} stones/s (cap ${HALL_MASTER_CAPS.stonesPerSec})` : `Stones at cap (${HALL_MASTER_CAPS.stonesPerSec}/s)`);
@@ -784,8 +817,6 @@ export function hallMasterRealLine(state: GameState, buildingId: string, compani
     parts.push(add >= fit.qiBonusPct ? `+${add}% Qi` : add > 0 ? `+${add}% Qi (cap +${HALL_MASTER_CAPS.qiPct}%)` : `Qi at cap (+${HALL_MASTER_CAPS.qiPct}%)`);
   }
   if (fit.powerBonus > 0) parts.push(`+${fit.powerBonus} Power`);
-  if (fit.growSpeedPct > 0) parts.push(`−${fit.growSpeedPct}% grow time`);
-  if (fit.gatherSpeedPct > 0) parts.push(`+${fit.gatherSpeedPct}% gather speed`);
   return parts.join(" · ");
 }
 

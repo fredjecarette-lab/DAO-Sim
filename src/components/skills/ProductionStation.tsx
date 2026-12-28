@@ -30,6 +30,8 @@ import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
 import { BatchPicker, FailLine, MetaLine, NewTag, fmtSec } from "./skillUi";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import { CraftBatch } from "./craftBatch";
+import { StandingOrder } from "./StandingOrder";
+import type { StandingStation } from "../../game/standingCraft";
 import { ActiveBuffTag, BuffUi, KeepUpButton } from "./buffUi";
 import { buffLine } from "../../data/consumableText";
 
@@ -139,6 +141,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
     <CraftBatch.Provider value={{ count, all: bulk && count === max }}>
     <div className="space-y-4">
       {props.part !== "body" && jobCard}
+      <StandingOrder game={game} station={station as StandingStation} onSet={actions.setStanding} />
 
       {station === "alchemy" && (
         <AlchemyPanel

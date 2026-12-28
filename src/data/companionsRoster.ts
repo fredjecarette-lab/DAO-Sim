@@ -3011,11 +3011,12 @@ export const GATE_TUNING = {
   gapHours: 24,
 };
 
-/** How long after the last arrival the next visitor may come, given how many have come so far. */
-export function gateGapMs(count: number): number {
+/** How long after the last arrival the next visitor may come, given how many have come so far. `speed`: the Mountain
+ *  Gate's master (data/sectBuildings.ts hallWorkMult) brings them sooner. */
+export function gateGapMs(count: number, speed = 1): number {
   if (count < GATE_TUNING.earlyCount) return GATE_TUNING.earlyGapMinutes * 60_000;
-  if (count < GATE_TUNING.rampCount) return GATE_TUNING.rampGapHours * 3600_000;
-  return GATE_TUNING.gapHours * 3600_000;
+  if (count < GATE_TUNING.rampCount) return (GATE_TUNING.rampGapHours * 3600_000) / speed;
+  return (GATE_TUNING.gapHours * 3600_000) / speed;
 }
 
 export function getCompanionArrivalInfo(
@@ -3023,7 +3024,8 @@ export function getCompanionArrivalInfo(
   buildings: Record<string, number>,
   realmIndex: number,
   realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
-  gateArrivals?: Record<string, number>
+  gateArrivals?: Record<string, number>,
+  gateSpeed = 1
 ): { arrived: boolean; requirementHint: string } {
   const base = companionGateReady(c, buildings, realmIndex, realmStatus);
   // The story brings her in: she comes with her scene (admitStoryCompanions), not with her hall or realm rule or
@@ -3036,7 +3038,7 @@ export function getCompanionArrivalInfo(
   if (!gateArrivals || !base.arrived) return base;
   if (gateArrivals[c.id] != null) return base;
   const times = Object.values(gateArrivals);
-  const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
+  const due = times.length ? Math.max(...times) + gateGapMs(times.length, gateSpeed) - Date.now() : 0;
   const hours = Math.ceil(due / 3600_000);
   const when = due <= 60_000 ? "the next visitor is at the gate any moment" : hours <= 1 ? "the next visitor arrives within the hour" : `the next visitor arrives in about ${hours} hours`;
   return { arrived: false, requirementHint: `On the road to Cloudpeak: guests come one at a time, and ${when}` };
@@ -3174,7 +3176,7 @@ export function admitStoryCompanions<T extends {
   storyBeatsSeen?: string[];
   storyLog?: { beatId: string }[];
   gateArrivals?: Record<string, number>;
-}>(state: T, now = Date.now()): T {
+}>(state: T, now = Date.now(), gateSpeed = 1): T {
   const arrivals = state.gateArrivals ?? {};
   const come = state.companions.filter(
     (c) =>
@@ -3202,12 +3204,12 @@ export function admitGateVisitors<T extends {
   storyBeatsSeen?: string[];
   storyLog?: { beatId: string }[];
   gateArrivals?: Record<string, number>;
-}>(state: T, now = Date.now()): T {
+}>(state: T, now = Date.now(), gateSpeed = 1): T {
   const arrivals = state.gateArrivals ?? {};
   const times = Object.values(arrivals);
   const count = times.length;
   const last = times.length ? Math.max(...times) : 0;
-  if (count > 0 && now - last < gateGapMs(count)) return state;
+  if (count > 0 && now - last < gateGapMs(count, gateSpeed)) return state;
   const chapter = state.storyChapterIndex + 1;
   // Turns alternate: someone the current chapter is introducing, then the longest-waiting guest from an
   // earlier chapter (the opening chapters pass in an evening, so their people would otherwise wait weeks).

@@ -22,7 +22,8 @@ interface MountainSectMapProps {
   /** Buildings whose next upgrade is affordable (jade 升 seal on the plaque). */
   upgradeReady: Record<string, boolean>;
   /** Building currently under construction (gold 工 seal on the plaque). */
-  constructingId: string | null;
+  /** The halls under the builders, joined by commas. */
+  constructing: string;
   /** Halls with an empty desk that could be working (ids joined by commas: a small 閒 seal on the medal). */
   idle?: string;
   /** Halls waiting for the builders, in order (ids joined by commas: their place on the medal). */
@@ -311,7 +312,7 @@ const StardustHalo: React.FC = () => {
  */
 function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean {
   if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
-  if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
+  if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructing !== b.constructing) return false;
   if (a.idle !== b.idle || a.queued !== b.queued) return false;
   if (Boolean(a.throne) !== Boolean(b.throne) || a.throne?.waiting !== b.throne?.waiting) return false;
   if ([...(a.hidden ?? [])].join() !== [...(b.hidden ?? [])].join()) return false;
@@ -331,7 +332,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   companions,
   arrivedVisitorsCount,
   upgradeReady,
-  constructingId,
+  constructing: underBuilders,
   idle,
   queued,
   onOpenBuilding,
@@ -392,7 +393,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
           const lvl = buildings[b.id] ?? 0;
           const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
           const tier: Tier = lvl <= 0 ? (usable ? "dormant" : "ruins") : lvl >= 10 ? "sovereign" : lvl >= 7 ? "exalted" : lvl >= 4 ? "grand" : "restored";
-          const constructing = constructingId === b.id;
+          const constructing = underBuilders.split(",").includes(b.id);
           const affordable = Boolean(upgradeReady[b.id]) && !constructing;
           const maxed = lvl >= b.maxLevel;
           const stardust = lvl >= 8;

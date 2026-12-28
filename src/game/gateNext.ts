@@ -3,10 +3,11 @@
 // with nobody waiting the tab said "No one at the gate" and nothing else (halls audit, Dec 2026).
 import type { GameState } from "../types/game";
 import { companionGateReady, gateGapMs } from "../data/companionsRoster";
+import { hallWorkMult } from "../data/sectBuildings";
 import { introOf, introRead, storyBringsIn } from "../data/storyIntro";
 import { MAIN_STORY_CHAPTERS } from "../data/mainStory";
 
-type GateState = Pick<GameState, "companions" | "buildings" | "realmIndex" | "realmStatus" | "storyChapterIndex" | "storyBeatIndex" | "storyBeatsSeen" | "storyLog" | "gateArrivals">;
+type GateState = Pick<GameState, "companions" | "buildings" | "realmIndex" | "realmStatus" | "storyChapterIndex" | "storyBeatIndex" | "storyBeatsSeen" | "storyLog" | "gateArrivals" | "buildingMasters">;
 
 /** The next arrival, or null when everyone has come (or is already waiting at the gate). */
 export function gateNextLine(state: GateState, now = Date.now()): string | null {
@@ -20,7 +21,7 @@ export function gateNextLine(state: GateState, now = Date.now()): string | null 
   const onRoad = due.filter((c) => !storyBringsIn(c) && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived);
   if (onRoad.length > 0) {
     const times = Object.values(arrivals);
-    const wait = times.length ? Math.max(...times) + gateGapMs(times.length) - now : 0;
+    const wait = times.length ? Math.max(...times) + gateGapMs(times.length, hallWorkMult(state, "grand_gate")) - now : 0;
     const hours = Math.ceil(wait / 3_600_000);
     return `Next · ${wait <= 60_000 ? "any moment" : hours <= 1 ? "within the hour" : `in ${hours}h`} · ${guests(onRoad.length)} on the road`;
   }

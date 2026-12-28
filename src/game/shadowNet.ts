@@ -12,6 +12,7 @@ import type { GameState } from "../types/game";
 import { ZONES } from "../data/martial/zones";
 import { THRONE_RULES, getThrone, regionOrder } from "./throneBonus";
 import { zoneUnlocked } from "./martialEngine";
+import { hallWorkMult } from "../data/sectBuildings";
 
 export const NET_RULES = {
   /** A threat waits this many hours longer for you, per hall level. */
@@ -39,6 +40,11 @@ export const soughtPerDay = (level: number): number => 1 + Math.floor(Math.max(0
 
 /** Hours a threat waits longer for you. */
 export const warnHours = (state: Pick<GameState, "buildings">): number => netLevel(state) * NET_RULES.warnHoursPerLevel;
+
+/** Order a watched region gains in a day; the hall's master raises it (data/sectBuildings.ts HALL_WORK). */
+export const orderPerDay = (state: Pick<GameState, "buildings" | "buildingMasters" | "companions">): number =>
+  // Whole points, rounded up: any master adds at least one.
+  Math.ceil(NET_RULES.orderPerDay * hallWorkMult(state, "shadow_hall"));
 
 /** The hall answers for you when the foe would have fled anyway. */
 export const hallAnswers = (state: Pick<GameState, "buildings">): boolean => netLevel(state) >= NET_RULES.answerLevel;
@@ -69,10 +75,11 @@ export function stepNetwork(state: GameState, now = Date.now()): GameState {
   const order = [...(t.order ?? [])];
   while (order.length < ZONES.length) order.push(THRONE_RULES.orderBase);
   const n = informants(level);
+  const perDay = orderPerDay(state);
   for (let d = 0; d < Math.min(days, NET_RULES.maxDays); d += 1) {
     const watched = pickWatched((zi) => order[zi], open, n);
     if (!watched.length) break;
-    for (const zi of watched) order[zi] = Math.min(NET_RULES.orderTo, order[zi] + NET_RULES.orderPerDay);
+    for (const zi of watched) order[zi] = Math.min(NET_RULES.orderTo, order[zi] + perDay);
   }
   return { ...state, throne: { ...t, order }, shadowNet: { ...state.shadowNet, at: at + days * DAY } };
 }

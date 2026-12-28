@@ -11,6 +11,7 @@ import { affordableUnits, skillLevel } from "./skillsEngine";
 import { maxRounds, nextTrainee } from "./training";
 import { maxStudyRounds } from "./study";
 import { hallOpen } from "./storyUnlocks";
+import type { StandingStation } from "./standingCraft";
 
 /** The desks each hall holds (the Training Grounds have two: the drill yard and the tempering chamber). */
 export const HALL_DESKS: Record<string, JobStation[]> = {
@@ -65,6 +66,9 @@ export function deskCouldWork(state: GameState, station: JobStation): boolean {
   }
 }
 
+/** A desk under a standing order rests on purpose (its stock is full) or waits for materials (game/standingCraft.ts). */
+const hasStanding = (state: GameState, d: JobStation) => Boolean(state.standingCraft?.[d as StandingStation]);
+
 /** How each hall's desks stand: any at work, any empty that could be. Halls without desks are left out. */
 export function hallDeskStates(state: GameState): Record<string, { working: boolean; idle: boolean }> {
   const busy = new Set((state.jobs ?? []).map((j) => j.station));
@@ -73,7 +77,7 @@ export function hallDeskStates(state: GameState): Record<string, { working: bool
     const restored = (state.buildings?.[hall] ?? 0) > 0 && hallOpen(state, hall);
     out[hall] = {
       working: desks.some((d) => busy.has(d)),
-      idle: restored && desks.some((d) => !busy.has(d) && deskCouldWork(state, d)),
+      idle: restored && desks.some((d) => !busy.has(d) && !hasStanding(state, d) && deskCouldWork(state, d)),
     };
   }
   return out;

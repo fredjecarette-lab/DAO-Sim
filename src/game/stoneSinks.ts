@@ -3,6 +3,7 @@
 import type { GameState, JumpTarget } from "../types/game";
 import { BUILDINGS } from "../data/gameData";
 import { canPay, getBuildingUpgradeCost } from "../data/sectBuildings";
+import { freeCrews } from "./buildQueue";
 import { getInsightRefineCost } from "../data/skillsAndQuests";
 import { absorbInfo, acupointCostFor } from "./cultivationEngine";
 import { nextFreeAcupoints } from "../data/cultivation/meridians";
@@ -64,8 +65,8 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
     glyph: "殿",
     title: "Halls",
     line: builds.length ? `${builds.length} to upgrade · from ${k(min(builds.map((c) => c.stones ?? 0))!)}◆ + materials` : "All at their peak",
-    // One hall is restored at a time: none can start while another is under way.
-    ready: (state.jobs ?? []).some((j) => j.station === "build") ? 0 : builds.filter((c) => canPay(state, c)).length,
+    // One hall to a crew: none can start while every crew is at work.
+    ready: freeCrews(state) === 0 ? 0 : builds.filter((c) => canPay(state, c)).length,
     cheapest: min(builds.map((c) => c.stones ?? 0)),
     go: { tab: "sect", sub: "city" },
   });

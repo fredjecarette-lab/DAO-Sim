@@ -8,8 +8,10 @@ import { hallStageEntry, hallStageOf, queueHallMoment } from "./hallStages";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { finishDrillRound } from "./training";
 import { startNextQueued } from "./buildQueue";
+import { STANDING_STATIONS, craftStock, startStandingCrafts } from "./standingCraft";
 import { finishStudyRound } from "./study";
 import { admitGateVisitors } from "../data/companionsRoster";
+import { hallWorkMult } from "../data/sectBuildings";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { SPECIALTY_BY_KEY, effectsText } from "../data/regionSpecialties";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
@@ -222,7 +224,7 @@ export function stepGatheringAndStewards(
 
 /** Visitors trickle in to the Mountain Gate one at a time (see GATE_TUNING). */
 export function stepGateVisitors(prev: GameState, now: number): GameState {
-  const next = admitGateVisitors(prev, now);
+  const next = admitGateVisitors(prev, now, hallWorkMult(prev, "grand_gate"));
   if (next === prev) return prev;
   const newId = Object.keys(next.gateArrivals ?? {}).find((id) => !(prev.gateArrivals ?? {})[id]);
   const comp = newId ? prev.companions.find((c) => c.id === newId) : undefined;
@@ -402,27 +404,25 @@ const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
 
 const CRAFT_SKILL: Partial<Record<string, import("../types/game").IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
 
-/** How many of a bulk job's item you hold (pills, talismans, dishes); null for a station that makes pieces. */
-function craftStock(state: GameState, job: TimedJob): number | null {
-  if (job.station === "alchemy") return state.pills[job.targetId as keyof GameState["pills"]] ?? 0;
-  if (job.station === "scribe") return state.scrolls[job.targetId as keyof GameState["scrolls"]] ?? 0;
-  if (job.station === "cooking") return state.lifeSkills?.dishes?.[job.targetId] ?? 0;
-  return null;
-}
-
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
   // The builders are free and a hall waits its turn (its materials were short when the last work ended).
-  if (prev.buildQueue?.length && !(prev.jobs ?? []).some((j) => j.station === "build")) prev = startNextQueued(prev, now);
+  prev = startNextQueued(prev, now);
+  // A station whose hands are free takes up its standing order (game/standingCraft.ts).
+  prev = startStandingCrafts(prev, now);
+  // With more crews than one, halls finish one at a time in the order they end, so each crew takes the next hall in
+  // the queue from its own moment; a station with a standing order likewise takes up its next round at once.
+  const dueBuilds = (prev.jobs ?? []).filter((j) => j.station === "build" && j.endsAt <= now).sort((a, b) => a.endsAt - b.endsAt);
+  const laterBuilds = prev.buildQueue?.length ? dueBuilds.slice(1) : [];
   const jobs = prev.jobs ?? [];
   // Batch jobs deliver their units one by one; everything else finishes at the end.
   const progressed = jobs.filter(
-    (j) => j.endsAt <= now || ((j.count ?? 1) > 1 && j.startedAt <= now && jobUnitsDue(j, now) > (j.unitsDone ?? 0))
+    (j) => !laterBuilds.includes(j) && (j.endsAt <= now || ((j.count ?? 1) > 1 && j.startedAt <= now && jobUnitsDue(j, now) > (j.unitsDone ?? 0)))
   );
   if (progressed.length === 0) return prev;
   let next: GameState = {
     ...prev,
     jobs: jobs
-      .filter((j) => j.endsAt > now)
+      .filter((j) => j.endsAt > now || laterBuilds.includes(j))
       .map((j) => ((j.count ?? 1) > 1 && j.startedAt <= now ? { ...j, unitsDone: jobUnitsDue(j, now) } : j)),
   };
   for (const job of progressed) {
@@ -470,12 +470,21 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
   }
   // A hall is done: the next in the builders' queue starts from the moment it ended (game/buildQueue.ts), and after
   // a long time away that one may be done too.
+  let again = laterBuilds.length > 0;
   const built = progressed.find((j) => j.station === "build" && j.endsAt <= now);
   if (built && next.buildQueue?.length) {
     const started = startNextQueued(next, Math.min(now, built.endsAt));
-    if (started !== next) return completeFinishedJobs(started, now);
+    again ||= started !== next;
+    next = started;
   }
-  return next;
+  for (const station of next.standingCraft ? STANDING_STATIONS : []) {
+    const ends = progressed.filter((j) => j.station === station && j.endsAt <= now).map((j) => j.endsAt);
+    if (!ends.length) continue;
+    const started = startStandingCrafts(next, now, station, Math.max(...ends));
+    again ||= started !== next;
+    next = started;
+  }
+  return again ? completeFinishedJobs(next, now) : next;
 }
 
 export function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {

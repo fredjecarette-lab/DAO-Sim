@@ -107,7 +107,7 @@ if (on("cult")) {
 
 // --- The main story: every scene left, its goals against the save ---------------------------------------------
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
-import { storyConditionStatus, storyConditions, STORY_REST_MS } from "../src/data/storyQuests";
+import { storyCatchingUp, storyConditionStatus, storyConditions, CATCH_UP_REST_MS, STORY_REST_MS } from "../src/data/storyQuests";
 
 if (on("story")) {
   console.log("\n=== MAIN STORY ===");
@@ -683,7 +683,7 @@ function jointRun(label: string, opts: { sessionHours: number[]; seclude: boolea
       });
       if (blocked.length) { for (const b of blocked) { const k = b.replace(/ \d+\/\d+.*| \(built.*/, ""); sceneWait[k] = (sceneWait[k] ?? 0) + 1; } return; }
       if (!beat.quick) {
-        if (nonQuick >= 1 || t - lastSceneAt < STORY_REST_MS / 1000) return;
+        if (nonQuick >= 1 || t - lastSceneAt < (storyCatchingUp(g) ? CATCH_UP_REST_MS : STORY_REST_MS) / 1000) return;
         nonQuick += 1;
         lastSceneAt = t;
       }

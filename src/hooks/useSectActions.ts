@@ -19,7 +19,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, hurryBuildCost, scribeDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, buildJobs, forgeDurationMs, hallBuildFactor, hurryBuildCost, scribeDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import { startStudy, stopStudy } from "../game/study";
 import { consumePills, useTalismans } from "../game/consumables";
 import { TRAINING_RULES, withBattleXp } from "../game/training";
@@ -28,7 +28,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
 import { tallyGains } from "../game/itemTally";
-import { queueBuild, startBuild, unqueueBuild } from "../game/buildQueue";
+import { hireCrew, queueBuild, startBuild, unqueueBuild } from "../game/buildQueue";
 import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
@@ -68,10 +68,19 @@ export function useSectActions(
     setGame((prev) => unqueueBuild(prev, buildingId));
   };
 
-  /** Pay the builders to finish the running build now (data/timedActions.ts hurryBuildCost). */
-  const handleHurryBuild = () => {
+  /** Hire another crew of builders for good (game/buildQueue.ts CREW_COSTS). */
+  const handleHireCrew = () => {
     setGame((prev) => {
-      const job = getJob(prev, "build");
+      const next = hireCrew(prev);
+      if (next !== prev) sound.breakthrough();
+      return next;
+    });
+  };
+
+  /** Pay the builders to finish a running build now (data/timedActions.ts hurryBuildCost). */
+  const handleHurryBuild = (jobId: string) => {
+    setGame((prev) => {
+      const job = buildJobs(prev).find((j) => j.id === jobId);
       const now = Date.now();
       if (!job || job.endsAt <= now) return prev;
       const cost = hurryBuildCost(job, calculateEconomyRates(prev).stonesPerSec, now, (prev.buildings?.[job.targetId] ?? 0) + 1);
@@ -824,6 +833,7 @@ export function useSectActions(
     handleUpgradeBuilding,
     handleHurryBuild,
     handleUnqueueBuild,
+    handleHireCrew,
     handleAssignBuildingMaster,
     handleRequestHallPetition,
     handleResolveHallPetition,

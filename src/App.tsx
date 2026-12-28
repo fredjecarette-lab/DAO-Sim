@@ -541,6 +541,7 @@ export default function App() {
     handleUpgradeBuilding,
     handleHurryBuild,
     handleUnqueueBuild,
+    handleHireCrew,
     handleChangeSectStyle,
     handleSelectSeed,
     handleBuySeed,
@@ -1797,16 +1798,16 @@ export default function App() {
   };
 
   // --- Sect Buildings, Farm & Alchemy ---
-  const openStationFocus = (station: JobStation) => {
+  const openStationFocus = (station: JobStation, jobId?: string) => {
     if (minigame) return;
-    const job = getJob(game, station);
+    const job = jobId ? (game.jobs ?? []).find((j) => j.id === jobId) : getJob(game, station);
     if (!job || job.focused) return;
     setMinigame({
       id: STATION_MINIGAME[station],
       title: station === "build" ? `Reinforce: ${job.label}` : `Focus: ${job.label}`,
       bonusLabel: `+${Math.round(ACTION_TUNING.activeBonus * 100)}% speed on this job`,
       params: STATION_MINIGAME[station] === "craft" ? craftParamsForJob(job) : { difficulty: 0.3 },
-      onDone: (result) => handleFocusJob(station, result.success),
+      onDone: (result) => handleFocusJob(station, result.success, job.id),
     });
   };
 
@@ -4785,6 +4786,7 @@ export default function App() {
             onUpgradeBuilding={handleUpgradeBuilding}
             onHurryBuild={handleHurryBuild}
             onUnqueueBuild={handleUnqueueBuild}
+            onHireCrew={handleHireCrew}
             onSelectSeed={handleSelectSeed}
             onTapPlot={handleTapPlot}
             onWaterAll={openGardenTend}

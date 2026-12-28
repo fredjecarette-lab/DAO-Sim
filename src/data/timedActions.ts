@@ -198,6 +198,9 @@ export function getJob(state: GameState, station: JobStation): TimedJob | null {
   return state.jobs?.find((j) => j.station === station) ?? null;
 }
 
+/** Every hall under the builders now, first begun first (one per crew: game/buildQueue.ts). */
+export const buildJobs = (state: Pick<GameState, "jobs">): TimedJob[] => (state.jobs ?? []).filter((j) => j.station === "build");
+
 /** Stations that accept a small queue of jobs (others run one job at a time). */
 export const QUEUED_STATIONS: JobStation[] = ["alchemy", "forge", "scribe", "cooking", "tempering"];
 

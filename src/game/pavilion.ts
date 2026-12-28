@@ -5,6 +5,7 @@
 // - your companions come to talk sooner: half an hour less between a companion's talks per level, to six hours.
 
 import type { GameState } from "../types/game";
+import { hallWorkMult } from "../data/sectBuildings";
 
 export const PAVILION_RULES = {
   /** The level at which the burners are lit and talks come sooner. */
@@ -27,15 +28,17 @@ export const pavilionLevel = (state: Pick<GameState, "buildings">): number => st
 export const incensePerDay = (level: number): number =>
   level < PAVILION_RULES.fromLevel ? 0 : 1 + Math.floor((level - PAVILION_RULES.fromLevel) / PAVILION_RULES.incenseEveryLevels);
 
-/** The wait between one companion's talks. */
-export function talkEveryMs(state: Pick<GameState, "buildings">): number {
+/** The wait between one companion's talks; the hall's master shortens it further (data/sectBuildings.ts HALL_WORK). */
+export function talkEveryMs(state: Pick<GameState, "buildings" | "buildingMasters" | "companions">): number {
   const R = PAVILION_RULES;
   const past = Math.max(0, pavilionLevel(state) - (R.fromLevel - 1));
-  return Math.max(R.talkFloorMs, R.talkEveryMs - past * R.talkLessPerLevelMs);
+  const wait = Math.max(R.talkFloorMs, R.talkEveryMs - past * R.talkLessPerLevelMs) / hallWorkMult(state, "jade_pavilion");
+  // In half hours, rounded down: any master makes it sooner.
+  return Math.floor(wait / R.talkLessPerLevelMs) * R.talkLessPerLevelMs;
 }
 
 /** The same wait in hours, for a tile ("9½ h"). */
-export function talkEveryLabel(state: Pick<GameState, "buildings">): string {
+export function talkEveryLabel(state: Pick<GameState, "buildings" | "buildingMasters" | "companions">): string {
   const h = talkEveryMs(state) / 3600_000;
   return `${Math.floor(h)}${h % 1 ? "½" : ""} h`;
 }

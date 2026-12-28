@@ -7,7 +7,7 @@
 
 import type { Companion, GameState } from "../types/game";
 import { computeRomanceStage } from "../data/gameData";
-import { TRAINING_DRILLS, canPay, costLines, payCost, type ItemCost, type TrainingDrillDef } from "../data/sectBuildings";
+import { TRAINING_DRILLS, canPay, costLines, hallWorkMult, payCost, type ItemCost, type TrainingDrillDef } from "../data/sectBuildings";
 import { XP_TABLE } from "../data/skills/xp";
 import { SKILL_TUNING } from "../data/skills/tuning";
 import { createJob, getJob, jobUnitsDue, stationDurationMs, type TimedJob } from "../data/timedActions";
@@ -62,6 +62,10 @@ export function levelProgress(c: Pick<Companion, "level" | "combatXp">): { ratio
   return { ratio: Math.min(1, Math.max(0, (xp - from) / Math.max(1, to - from))), left: Math.max(0, to - xp) };
 }
 
+/** One round's length: the hall's level and its master (data/sectBuildings.ts HALL_WORK). */
+export const roundMs = (state: GameState, def: TrainingDrillDef): number =>
+  Math.round(stationDurationMs(def.durationSec, state.buildings.martial_arena ?? 0) / hallWorkMult(state, "martial_arena"));
+
 const scaled = (cost: ItemCost, n: number): ItemCost => {
   const each = <K extends string>(m?: Partial<Record<K, number>>) =>
     m ? (Object.fromEntries(Object.entries(m).map(([k, v]) => [k, (v as number) * n])) as Partial<Record<K, number>>) : undefined;
@@ -77,7 +81,7 @@ export function affordableRounds(state: GameState, def: TrainingDrillDef): numbe
 
 /** The most rounds one order holds: what the supplies pay for, and no more than a night away covers. */
 export function maxRounds(state: GameState, def: TrainingDrillDef): number {
-  const unitMs = stationDurationMs(def.durationSec, state.buildings.martial_arena ?? 0);
+  const unitMs = roundMs(state, def);
   const byTime = Math.max(1, Math.floor((SKILL_TUNING.offlineCapHours * 3_600_000) / unitMs));
   return Math.max(0, Math.min(affordableRounds(state, def), byTime));
 }
@@ -93,7 +97,7 @@ export function startTraining(state: GameState, drillId: string, who: string, co
   const n = Math.max(1, Math.min(Math.floor(count) || 1, maxRounds(state, def)));
   const cost = scaled(def.cost, n);
   if (!canPay(state, cost)) return state;
-  const job = createJob("training", def.id, `${def.name}: ${sect ? "the whole sect" : one.name}`, stationDurationMs(def.durationSec, lvl), now, sect ? TRAINING_RULES.wholeSect : one.id, { count: n });
+  const job = createJob("training", def.id, `${def.name}: ${sect ? "the whole sect" : one.name}`, roundMs(state, def), now, sect ? TRAINING_RULES.wholeSect : one.id, { count: n });
   return {
     ...payCost(state, cost),
     jobs: [...(state.jobs ?? []), job],

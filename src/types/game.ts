@@ -1260,7 +1260,7 @@ export type StoryObjectiveType =
   /** A system tried once (targetId = a StoryDeed, game/storyUnlocks.ts): the do-it task of a scene that opens it. */
   | "did";
 
-/** One condition of a story scene. `more`: it also asks this much progress made since the scene began
+/** One condition of a story scene. `more` (small deeds only: storyQuests REACHED_GOALS): it also asks this much progress made since the scene began
  *  (the target becomes the larger of the two), so a goal already passed still asks something when it is reached. */
 export interface StoryCondition {
   objectiveType: StoryObjectiveType;
@@ -1584,6 +1584,10 @@ export interface GameState {
   jobs: import("../data/timedActions").TimedJob[];
   /** Halls waiting for the builders, in order (game/buildQueue.ts); each is paid for when its work starts. */
   buildQueue?: string[];
+  /** Builder crews hired beside the first, for good (game/buildQueue.ts CREW_COSTS). */
+  builderCrews?: number;
+  /** What each crafting station makes by itself while its hands are free (game/standingCraft.ts). */
+  standingCraft?: import("../game/standingCraft").StandingCrafts;
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
   injuryUntil?: number;
   /** Real-world date (YYYY-MM-DD) the daily mandates were last refreshed. */

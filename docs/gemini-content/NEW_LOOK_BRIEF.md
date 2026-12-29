@@ -16,7 +16,7 @@ beside the other figures, calm bearing.
 ## How
 - `old/` holds each picture as it is now. Keep the scene, the light, the other people and the size; repaint the woman.
 - Send each back under the **same folder and name** as in the table (`story/ch2_walk.webp`), so that two never share a name.
-- Same painted ink-and-watercolour style as the references. Count hands, arms and feet before sending.
+- Sections 1 and 2: the ink-and-watercolour style of the references. Section 3 is oil. Count hands, arms and feet before sending.
 - `figures/companions/sutang` needs a transparent background, also inside loops of hair and sleeves.
 
 ## 1. Su Tang (15)
@@ -69,7 +69,7 @@ shows the painted look (a lantern scene of the same series, and paintings of the
 | `lantern/sutang.webp` | 1920 × 1080 | She sets a paper lantern on the canal below the terraces, the Sovereign beside her. Bring back the deep night and warm lantern light of `painted_before/`; keep her new face and hair. |
 | `lantern/yaoling.webp` | 1920 × 1080 | On the cliff with a glowing lantern, the river full of lights below. The same: the painted night of `painted_before/`, her new face and hair. |
 | `walkintimate/sutang_waterfall.webp` | 1200 × 1500 | Seen from behind in the pool below the waterfall, in her long peach gown. Keep pose, gown and setting; paint it in oils. |
-| `boudoir/sutang_redsilk.webp` | 900 × 1200 | She rests in her red silk robe by lantern light. Keep pose, robe and room; paint it in oils. |
+| `boudoir/sutang_redsilk.webp` | 1200 × 1600 | She rests in her red silk robe by lantern light. Keep pose, robe and room; paint it in oils. |
 
 ## 4. The same picture, larger (14)
 Nothing to repaint: these are good, only saved small. Send the original at full size under the same name

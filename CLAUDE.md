@@ -148,6 +148,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Their redraws (all 47 placed 27 Dec 2026, after three rounds: some came back girlish again, two with limbs that did not add up) were asked in one brief with a model sheet (face, proportions, height, hair, bearing) and scene lines reworded to
   drop girlish cues (frills, bows, oversized robes, "innocent"): `GROWN_REDRAWS_BRIEF.md`, a dated one-off. Write a new
   intimate prompt in the same adult register.
+  **Their new look (owner, 29 Dec 2026: mid twenties)**: 203 pictures replaced in two rounds, nothing left in the old look but
+  `books/sutang_1` (Su Tang at ten; it stays). Su Tang: long black hair down, half pinned, peach blossoms, jade tassels. Yao Ling: long
+  wavy dark green hair, white lotuses and pearls, leaf tattoos. Looped hair buns are the old look: don't place one again.
+  `NEW_LOOK_BRIEF.md` was the second round's brief (a dated one-off): asked to keep the folders, Gemini sent all 58 back under the right names;
+  the first round came flat (`sutang_1__dup2`) and had to be matched by size and by eye. Compare a redraw's style too: painted ones came back inked.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill

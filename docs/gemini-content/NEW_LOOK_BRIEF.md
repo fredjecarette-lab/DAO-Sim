@@ -2,7 +2,8 @@
 
 29 December 2026. The new look of both women is in the game (145 pictures placed). These 32 still show
 the old one (looped hair buns, a girlish face), and 4 new
-ones lost their oil-painting style, and 14 came back smaller than the phone shows them. Every original is in the zip.
+ones lost their oil-painting style, and 14 came back smaller than the phone shows them. Their originals are in the zip.
+Section 5 lists 8 more by name only.
 
 ## The look
 The references are in `references/`. Both are grown women in their mid twenties: adult face and proportions, adult height
@@ -92,3 +93,18 @@ Nothing to repaint: these are good, only saved small. Send the original at full 
 | `milestones/sutang_m2.webp` | 960 × 536 | 1920 × 1080 |
 | `milestones/sutang_m3.webp` | 960 × 536 | 1920 × 1080 |
 | `milestones/sutang_m5.webp` | 960 × 536 | 1920 × 1080 |
+
+## 5. Names only (8)
+No originals in the zip: the owner describes these in the chat. Both women have the new look above and are plainly grown,
+mid twenties. The names and sizes, so that each lands in its place:
+
+| File | Size |
+|---|---|
+| `unwrittennights/sutang_front.webp` | 1792 × 2400 |
+| `unwrittennights/sutang_back.webp` | 2400 × 1792 |
+| `unwrittennights/yaoling_back.webp` | 1792 × 2400 |
+| `boudoir/yaoling_summer_1.webp` | 1200 × 1600 |
+| `portraits/sutang_lingerie_alt4.webp` | 1200 × 1600 |
+| `portraits/sutang_lingerie_v2.webp` | 1200 × 1600 |
+| `portraits/yaoling_lingerie_v2.webp` | 1200 × 1600 |
+| `portraits/yaoling_lingerie_alt4.webp` | 1200 × 1600 |

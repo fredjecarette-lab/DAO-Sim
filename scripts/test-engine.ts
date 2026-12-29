@@ -6135,8 +6135,9 @@ test("shrine: out of Devotion the chosen blessings go dormant, and the next offe
   // 0.5 Devotion a minute: ten last twenty minutes; an hour away runs the shrine dry.
   const now = Date.now();
   const dry = stepLifeSkills(lit, 3_600_000, now);
-  // The same hour with nothing chosen (Meditation levels in that hour add Qi of their own).
-  const plain = stepLifeSkills(base, 3_600_000, now);
+  // The same hour's end with nothing chosen (Meditation levels in that hour add Qi of their own, by luck: a second
+  // hour played for comparison ended a level apart now and then).
+  const plain = { ...dry, lifeSkills: { ...dry.lifeSkills, activeBlessings: [] } } as typeof base;
   assert.equal(dry.lifeSkills.devotion, 0);
   assert.deepEqual(dry.lifeSkills.activeBlessings, ["ancestor_breath"], "the chosen blessing is kept");
   assert.ok(blessingsDormant(dry));

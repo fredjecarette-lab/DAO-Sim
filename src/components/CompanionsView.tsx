@@ -27,7 +27,7 @@ import {
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
 import { Button, Chip, EmptyState, FadeSwitch, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
-import { CompanionCard, companionStatus } from "./companions/CompanionCard";
+import { CompanionCard, companionStatus, sameCard, type RosterEntryProps } from "./companions/CompanionCard";
 import { RosterGrid, type RosterView } from "./companions/RosterGrid";
 
 const ROSTER_VIEW_KEY = "dao:roster-view";
@@ -292,6 +292,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const prevOpenIdRef = useRef(openId);
   const rosterScrollRef = useRef(0);
+  const waitingSeen = useRef(new Map<string, { entry: RosterEntryProps; waiting: boolean }>());
   const prevSubTabRef = useRef(subTab);
   const prevPageTabRef = useRef(pageTab);
   const pageOpenedRef = useRef<string | null>(null);
@@ -448,8 +449,13 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const waitingIds = new Set(
     filteredCompanions
       .filter((c) => {
-        const info = cardInfo(c);
-        return companionStatus(c, gameState, { unread: unreadIds.includes(c.id), milestoneReady: info.milestoneReady, canTalk: info.canTalk, arrived: info.arrived }) !== null;
+        // Looked up again only when her card would be (sameCard), not on every tick of the game.
+        const entry: RosterEntryProps = { c, gameState, unread: unreadIds.includes(c.id), ...cardInfo(c), onOpen: () => {} };
+        const last = waitingSeen.current.get(c.id);
+        if (last && sameCard(last.entry, entry)) return last.waiting;
+        const waiting = companionStatus(c, gameState, entry) !== null;
+        waitingSeen.current.set(c.id, { entry, waiting });
+        return waiting;
       })
       .map((c) => c.id)
   );
@@ -565,7 +571,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               const info = cardInfo(c);
               return {
                 c,
-                status: companionStatus(c, gameState, { unread: unreadIds.includes(c.id), milestoneReady: info.milestoneReady, canTalk: info.canTalk, arrived: info.arrived }),
+                gameState,
+                unread: unreadIds.includes(c.id),
+                ...info,
                 inCircle: circle.includes(c.id),
                 onOpen: () =>
                   !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest ? setGreetId(c.id) : setOpenId(c.id),

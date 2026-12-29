@@ -279,6 +279,8 @@ export const FOUNDING_ART: Record<string, string[]> = {
 /** Paintings thrown out for good, not to be asked for again: their place shows nothing, as a talk without a CG does
  *  (owner, Dec 2026: “just throw it out, no point in replacing”). Counted as done by every brief. */
 export const RETIRED_ART = new Set<string>([
+  // Owner, Dec 2026: “big head small body… get that out of the game, I think we have enough art”; the moment shows her red silk.
+  "walkintimate/zhaolinyu_ribbon",
   "talks/mingyue_t05", // three hands on the pipa
 ]);
 

@@ -160,6 +160,13 @@ export function isOilArt(url: string): boolean {
   return key !== undefined && OIL_ART.test(key);
 }
 
+/** The tile copy (432 px on the short side) of a drop-in painting, given any of its URLs: thumbFor knows the originals
+ *  only. The roster's portrait grid drew season outfits at up to 1200 x 1600 in a 110 px tile (frame drops, Dec 2026). */
+export function tileFor(url: string): string {
+  const key = KEY_OF_ANY_URL.get(url);
+  return (key && THUMB_BY_KEY.get(key)) || url;
+}
+
 /** The smallest copy of a drop-in painting for a face drawn at 128 px or less (a roster portrait, a chat avatar),
  *  given any of its URLs: the icon copy, else the tile copy, else the URL itself. */
 export function faceFor(url: string): string {

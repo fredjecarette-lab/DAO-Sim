@@ -1,7 +1,8 @@
 # Su Tang and Yao Ling: the last pictures in the old look
 
 29 December 2026. The new look of both women is in the game (145 pictures placed). These 32 still show
-the old one (looped hair buns, a girlish face), and 18 new ones came back smaller than the phone shows them.
+the old one (looped hair buns, a girlish face), and 4 new
+ones lost their oil-painting style, and 14 came back smaller than the phone shows them. Every original is in the zip.
 
 ## The look
 The references are in `references/`. Both are grown women in their mid twenties: adult face and proportions, adult height
@@ -58,20 +59,29 @@ beside the other figures, calm bearing.
 | `walkstories/yaoling_soup_funeral.webp` | 1600 × 900 | The hut in the woods. |
 | `walkstories/yaoling_too_small_yet.webp` | 1600 × 900 | By the waterfall, a little sprout too small yet. |
 
-## 3. The same picture, larger (18)
-Nothing to repaint: these are good, only saved small. Send the original at full size under the same name.
+## 3. Back to oil painting (4)
+These belong to the painted series: realistic fantasy oils, soft brushwork, deep shadow, glowing light on skin and silk,
+**no ink outlines, no watercolour paper**. The redraws came back inked. `inked_now/` holds them as they are, `oil_style/`
+shows the painted look (a lantern scene of the same series, and paintings of these two women).
+
+| File | Size | Scene |
+|---|---|---|
+| `lantern/sutang.webp` | 1920 × 1080 | She sets a paper lantern on the canal below the terraces, the Sovereign beside her. Bring back the deep night and warm lantern light of `painted_before/`; keep her new face and hair. |
+| `lantern/yaoling.webp` | 1920 × 1080 | On the cliff with a glowing lantern, the river full of lights below. The same: the painted night of `painted_before/`, her new face and hair. |
+| `walkintimate/sutang_waterfall.webp` | 1200 × 1500 | Seen from behind in the pool below the waterfall, in her long peach gown. Keep pose, gown and setting; paint it in oils. |
+| `boudoir/sutang_redsilk.webp` | 900 × 1200 | She rests in her red silk robe by lantern light. Keep pose, robe and room; paint it in oils. |
+
+## 4. The same picture, larger (14)
+Nothing to repaint: these are good, only saved small. Send the original at full size under the same name
+(`too_small/` holds what came back).
 
 | File | Came as | Needed |
 |---|---|---|
 | `char_sutang_alt1_1794906632438.webp` | 560 × 750 | 1200 × 1600 |
 | `sutang_bashful_alt3.webp` | 560 × 750 | 1200 × 1600 |
 | `sutang_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
-| `sutang_lingerie_alt4.webp` | 560 × 750 | 1200 × 1600 |
-| `sutang_lingerie_v2.webp` | 560 × 750 | 1200 × 1600 |
 | `char_yaoling_alt1_1794906882943.webp` | 560 × 750 | 1200 × 1600 |
 | `yaoling_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
-| `yaoling_lingerie_alt4.webp` | 560 × 750 | 1200 × 1600 |
-| `yaoling_lingerie_v2.webp` | 560 × 750 | 1200 × 1600 |
 | `yaoling_bashful.webp` | 560 × 750 | 1200 × 1600 |
 | `cg_joint_shenlian_yaoling.webp` | 960 × 536 | 1920 × 1080 |
 | `cg_joint_sutang_linyue.webp` | 960 × 536 | 1920 × 1080 |

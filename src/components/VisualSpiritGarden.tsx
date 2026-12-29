@@ -401,7 +401,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         <span className={cx(!unlocked && "opacity-60 grayscale")}>
           <ItemIcon kind="crop" itemKey={key} size={44} info />
         </span>
-        <div className={cx("min-w-0", !unlocked && "opacity-60")}>
+        <div className={cx("min-w-0", !unlocked && "opacity-75")}>
           <div className="truncate text-[14px] font-semibold leading-tight text-ink">{crop.name}</div>
           <div className="mt-0.5 truncate text-[11.5px] tabular-nums text-ink-3">
             {cropInSeason(key) && <span className="font-semibold text-jade">{SEASON_INFO[currentSeason()].glyph} +25% · </span>}
@@ -509,7 +509,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               className={cx(
                 "pressable flex min-w-0 flex-col items-center gap-0.5 rounded-lg border px-0.5 pb-1 pt-1.5 transition-colors",
                 active ? "border-jade bg-[#e3efe7] shadow-[inset_0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
-                !unlocked && "cursor-not-allowed opacity-55 grayscale"
+                !unlocked && "cursor-not-allowed opacity-75 grayscale"
               )}
             >
               <ItemIcon kind="seed" itemKey={key} size={30} />

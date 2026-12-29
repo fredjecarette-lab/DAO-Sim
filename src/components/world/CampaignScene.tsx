@@ -213,7 +213,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                               type="button"
                               disabled={!check.ok}
                               onClick={() => onResolveChoice(idx)}
-                              className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-50"
+                              className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-75"
                             >
                               <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
                                 {["壹", "貳", "參", "肆"][idx] ?? "·"}

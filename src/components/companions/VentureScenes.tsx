@@ -157,7 +157,7 @@ export const TroubleScene: React.FC<{
                 }}
                 className={cx(
                   "pressable flex w-full items-center gap-3 rounded-xl border border-[color:var(--hairline)] bg-paper-4 p-3 text-left",
-                  !ready.ok && "opacity-55"
+                  !ready.ok && "opacity-75"
                 )}
               >
                 <Seal glyph={KIND_GLYPH[o.kind]} tone={o.kind === "dread" ? "vermilion" : o.kind === "trust" ? "jade" : "gold"} size={32} />

@@ -291,13 +291,13 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                           alt={costume.name}
                           className={cx(
                             "h-[80px] w-[60px] shrink-0 rounded-md object-cover object-top",
-                            !unlocked && !eligible && "opacity-60 grayscale"
+                            !unlocked && !eligible && "opacity-75 grayscale"
                           )}
                           style={{ boxShadow: `0 0 0 1.5px ${costume.accentColor ?? "var(--thread)"}` }}
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-[13.5px] font-bold leading-tight text-ink">{costume.name}</p>
-                          <p className="text-[11.5px] font-semibold" style={{ color: costume.accentColor }}>{costume.subtitle}</p>
+                          <p className="tint-text text-[11.5px] font-semibold" style={{ "--tint": costume.accentColor } as React.CSSProperties}>{costume.subtitle}</p>
                           {costume.cosmetic ? (
                             // Told once the look is yours to claim: locked looks named companions not yet met.
                             (unlocked || eligible) && costume.flavour && <p className="mt-0.5 text-[11.5px] leading-snug text-ink-2">{costume.flavour}</p>

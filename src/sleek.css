@@ -281,10 +281,10 @@
 }
 :root[data-ui="sleek"] .iwm-locked .iwm-plaque {
   background: rgba(251, 248, 241, 0.62);
-  color: #6b6455;
+  color: #4f493c;
   box-shadow: none;
 }
-:root[data-ui="sleek"] .iwm-locked .iwm-lock { color: #6b6455; }
+:root[data-ui="sleek"] .iwm-locked .iwm-lock { color: #4f493c; }
 :root[data-ui="sleek"] .iwm-sub { color: #6b6455; }
 :root[data-ui="sleek"] .iwm-here .iwm-plaque { border-color: rgba(168, 50, 42, 0.6); }
 

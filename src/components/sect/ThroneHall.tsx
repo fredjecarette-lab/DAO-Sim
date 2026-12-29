@@ -83,7 +83,7 @@ const ThroneHallSheetView: React.FC<{
                       className={cx(
                         "pressable flex h-full min-h-[64px] w-full items-center gap-2 rounded-lg border bg-paper-4 p-2 text-left",
                         c ? (fit ? "border-gold/60" : "border-[color:var(--thread)]") : "border-[color:var(--hairline)]",
-                        !isOpen && "opacity-55"
+                        !isOpen && "opacity-75"
                       )}
                     >
                       <ArtSeal category="seals" id={o.id} glyph={o.seal} tone={!isOpen ? "muted" : c ? "gold" : "ink"} size={48} />
@@ -184,7 +184,7 @@ const AppointSheet: React.FC<{
           disabled={!can}
           onClick={() => office && onAppoint(office, c.id)}
           aria-label={`Appoint ${personal(c.name)}${fit ? ", best fit" : ""}`}
-          className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", !can && "opacity-55")}
+          className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", !can && "opacity-75")}
         >
           <Portrait c={c} round className={cx("h-10 w-10", fit ? "ring-2 ring-gold" : "")} />
           <span className="min-w-0 flex-1">

@@ -314,6 +314,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   screen below its row (RibbonTabs sets it) so a short tab never drops the row below the screen.
 - Anything that unrolls brings itself into view: `SmoothCollapse` and `ChoicePicker` scroll the page or sheet just
   enough when the opened part would end below the screen, and so does every `<details>` (utils/reveal.ts).
+- Dark theme colours (owner, Dec 2026: “the answer text is gone from the button”): `--gold`, `--jade` and `--vermilion` are lifted at night
+  to read as text, so they are never a field under cream letters: use `--fill-gold|jade|vermilion` (a plain `bg-gold` with `text-white` or
+  a light hex gets it by itself, index.css). `text-paper-*` turns dark at night and goes only on `bg-ink`; dark letters on a fill that stays
+  bright go in KEEP (scripts/dark-theme.ts). A colour from the data as words: `.tint-text` with `--tint`. A row that says what it needs fades
+  to 75, never 50. Look at a new button in the dark too.
 - Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding
   shut); every `<details>` folds the same way by itself (`installDetailsMotion`). Both go through `utils/foldMotion.ts`
   (FLIP: the layout changes once, then the opened part slides from under its header and what lies below glides, all

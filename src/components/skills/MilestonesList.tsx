@@ -120,7 +120,7 @@ const splitName = (name: string): [string, string | null] => {
 const UnlockTile: React.FC<{ u: SkillUnlock; size: number; dim?: boolean }> = ({ u, size, dim }) => {
   const [name, note] = splitName(u.name);
   return (
-    <div className={cx("min-w-0 text-center", dim && "opacity-60")} title={u.text}>
+    <div className={cx("min-w-0 text-center", dim && "opacity-75")} title={u.text}>
       <div className="flex justify-center">
         <UnlockIcon u={u} size={size} />
       </div>

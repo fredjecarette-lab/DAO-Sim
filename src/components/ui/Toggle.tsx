@@ -22,7 +22,7 @@ export const Toggle: React.FC<{
     aria-label={rest["aria-label"]}
     disabled={disabled}
     onClick={() => onChange(!on)}
-    className={cx("pressable flex min-h-[44px] items-center gap-2.5 text-left disabled:opacity-45", className)}
+    className={cx("pressable flex min-h-[44px] items-center gap-2.5 text-left disabled:opacity-60", className)}
   >
     <span className="min-w-0 flex-1">
       <span className="block text-[13px] font-semibold leading-snug text-ink">{label}</span>

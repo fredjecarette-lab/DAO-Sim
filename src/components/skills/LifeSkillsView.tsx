@@ -500,7 +500,7 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
           const c = CROPS[k];
           const open = lvl >= c.reqLevel;
           return (
-            <li key={k} className={cx("flex items-start gap-3 py-2.5 last:pb-0", !open && "opacity-60 grayscale")}>
+            <li key={k} className={cx("flex items-start gap-3 py-2.5 last:pb-0", !open && "opacity-75 grayscale")}>
               <ItemIcon kind="crop" itemKey={k} size={44} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
@@ -578,7 +578,7 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
               const ok = lvl >= need;
               const next = !ok && (t === 1 || lvl >= (opens === "weapon" ? levelForTier(t - 1) : Math.max(1, levelForTier(t - 1) - COMBAT.ironTrail)));
               return (
-                <li key={t} className={cx("flex min-h-[40px] items-center gap-2.5 py-1.5", !ok && !next && "opacity-55")}>
+                <li key={t} className={cx("flex min-h-[40px] items-center gap-2.5 py-1.5", !ok && !next && "opacity-75")}>
                   <span
                     className={cx(
                       "grid h-7 w-7 shrink-0 place-items-center rounded-full font-heading text-[12px] font-bold",

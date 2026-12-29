@@ -358,7 +358,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                   onClick={() => pickArt(a.id)}
                   className={cx(
                     "refine-art pressable flex min-h-[56px] items-center gap-2.5 rounded-lg border border-[color:var(--thread)] bg-paper-4/60 px-2.5 py-2 text-left",
-                    !st.ok && "opacity-60"
+                    !st.ok && "opacity-75"
                   )}
                 >
                   <ArtSeal category="refine" id={a.id} glyph={a.glyph} size={34} tone={st.ok ? "vermilion" : "muted"} />

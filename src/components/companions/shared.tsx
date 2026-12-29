@@ -240,7 +240,7 @@ export const InkChoice: React.FC<{
     disabled={disabled}
     onClick={onClick}
     className={cx(
-      "pressable group flex min-h-[48px] w-full items-start gap-2.5 rounded-lg border border-ink/20 bg-paper-4/80 px-3 py-2.5 text-left transition-colors hover:border-gold hover:bg-paper-4 disabled:cursor-not-allowed disabled:opacity-50",
+      "pressable group flex min-h-[48px] w-full items-start gap-2.5 rounded-lg border border-ink/20 bg-paper-4/80 px-3 py-2.5 text-left transition-colors hover:border-gold hover:bg-paper-4 disabled:cursor-not-allowed disabled:opacity-75",
       className
     )}
   >
@@ -419,7 +419,7 @@ export const GiftTile: React.FC<{
       disabled={disabled}
       onClick={onGive}
       aria-label={`Give ${name} (${count} owned)${loved ? ", loved" : liked ? ", liked" : ""}`}
-      className="pressable flex min-w-0 flex-col items-center gap-1 rounded-lg p-1 text-center disabled:cursor-not-allowed disabled:opacity-45"
+      className="pressable flex min-w-0 flex-col items-center gap-1 rounded-lg p-1 text-center disabled:cursor-not-allowed disabled:opacity-75"
     >
       <span className="relative w-full">
         <ItemIcon

@@ -218,7 +218,7 @@ const MedalRing: React.FC<{ tier: Tier; ink: string }> = ({ tier, ink }) => (
         )}
         {tier === "sovereign" && (
           <>
-            <circle cx="50" cy="50" r="47.4" fill="none" style={{ stroke: "var(--vermilion, #a8322a)" }} strokeWidth="1" opacity="0.8" />
+            <circle cx="50" cy="50" r="47.4" fill="none" style={{ stroke: "var(--fill-vermilion)" }} strokeWidth="1" opacity="0.8" />
             {[45, 135, 225, 315].map((a) => (
               <rect
                 key={a}
@@ -479,7 +479,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     data-badge=""
                     aria-label="Max level"
                     className="font-seal absolute left-1/2 top-0 grid h-[18px] w-[18px] -translate-x-1/2 -translate-y-[28%] place-items-center rounded-[3px] text-[12px] leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_0_8px_rgba(214,188,124,0.9)]"
-                    style={{ background: "linear-gradient(160deg, var(--gold-2, #d6bc7c), var(--gold, #a8853a))" }}
+                    style={{ background: "linear-gradient(160deg, #a67e33, #7f5c1c)" }}
                   >
                     極
                   </span>
@@ -487,7 +487,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                 {(constructing || affordable) && (
                   <span className="absolute right-[-3px] top-[-1px]">
                     {constructing ? (
-                      <span data-badge="" role="img" aria-label="Restoring" className={STATUS_SEAL} style={{ background: "var(--gold, #a8853a)" }}>
+                      <span data-badge="" role="img" aria-label="Restoring" className={STATUS_SEAL} style={{ background: "var(--fill-gold)" }}>
                         工
                       </span>
                     ) : (
@@ -496,7 +496,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                         data-badge=""
                         aria-label="Upgrade available"
                         className={cx(STATUS_SEAL, "msm-pulse")}
-                        style={{ background: "var(--jade, #2f7d62)" }}
+                        style={{ background: "var(--fill-jade)" }}
                       >
                         升
                       </span>
@@ -523,7 +523,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     aria-hidden="true"
                     data-badge=""
                     className="absolute left-[-4px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-full px-1 text-[10.5px] font-bold tabular-nums leading-none text-white shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_2px_4px_rgba(10,10,14,0.35)]"
-                    style={{ background: "var(--vermilion, #a8322a)" }}
+                    style={{ background: "var(--fill-vermilion)" }}
                   >
                     {visitors > 99 ? "99+" : visitors}
                   </span>
@@ -646,7 +646,7 @@ const ThroneMedal: React.FC<{ waiting: number; onOpen: () => void; paperHi: stri
             aria-hidden="true"
             data-badge=""
             className="absolute left-[-4px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-full px-1 text-[10.5px] font-bold tabular-nums leading-none text-white shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_2px_4px_rgba(10,10,14,0.35)]"
-            style={{ background: "var(--vermilion, #a8322a)" }}
+            style={{ background: "var(--fill-vermilion)" }}
           >
             {waiting}
           </span>

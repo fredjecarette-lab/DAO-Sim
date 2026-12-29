@@ -544,7 +544,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 const isNext = !open && all.findIndex((n) => !canUseNode(game, n)) === i;
                 const sp = speedOf(node);
                 return (
-                  <li key={node.id} className={cx("flex items-center gap-3 py-2.5 first:pt-1 last:pb-1", !open && !isNext && "opacity-60")}>
+                  <li key={node.id} className={cx("flex items-center gap-3 py-2.5 first:pt-1 last:pb-1", !open && !isNext && "opacity-75")}>
                     <span className={cx("shrink-0", !open && "grayscale-[0.6]")}>
                       <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={40} info />
                     </span>
@@ -737,7 +737,7 @@ const OverseerQueueList: React.FC<{ game: GameState; skill: GatheringSkillId; no
           const now = target?.id === node.id;
           const unreached = openEnd >= 0 && i > openEnd;
           return (
-            <li key={e.nodeId} className={cx("flex items-center gap-2 py-1.5 first:pt-0 last:pb-0", unreached && "opacity-55")}>
+            <li key={e.nodeId} className={cx("flex items-center gap-2 py-1.5 first:pt-0 last:pb-0", unreached && "opacity-75")}>
               <span
                 className={cx("rarity-disc grid h-10 w-10 shrink-0 place-items-center overflow-hidden", now && "rarity-disc-now")}
                 data-rarity={(itemRarity("resource", node.primaryDrop.key) ?? "common").toLowerCase()}
@@ -865,7 +865,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
       <Sheet open={picking && roster.length > 0} onClose={() => setPicking(false)} title="Overseer" subtitle={SKILL_DEFS[skill].name} leading={<Seal glyph="監" tone="gold" size={34} />}>
         <ul className="divide-y divide-[color:var(--hairline)]">
           {roster.map(({ c, post, beside }) => (
-            <li key={c.id} className={cx("flex items-center gap-3 py-2 first:pt-0 last:pb-0", beside && "opacity-55")}>
+            <li key={c.id} className={cx("flex items-center gap-3 py-2 first:pt-0 last:pb-0", beside && "opacity-75")}>
               <DaoImg src={smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-ink-2/30 object-cover object-top" />
               <div className="min-w-0 flex-1">
                 <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{c.name}</div>

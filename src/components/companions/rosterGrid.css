@@ -1,13 +1,18 @@
 /* RosterGrid: what marks a portrait with something waiting. A vermilion seal set inside its corner like a chop mark,
    stamped in once, then breathing slowly and glowing faintly with its own ink; a thin gold inner line on
-   the frame; a soft light passing over the portrait every few seconds. Opacity and transforms only (compositor), and
+   the frame; at 2 a row, a soft light passing over the portrait every few seconds. Opacity and transforms only (compositor), and
    it all rests with the other loops when the screen is left alone (html[data-idle], utils/idleMotion.ts). The seal sits
    inside the frame and its glow stays close (playtest, Dec 2026: a ring swelling to twice the seal spilled over the
    neighbouring cards and headers). */
 .roster-waiting { box-shadow: inset 0 0 0 1px rgba(232, 185, 84, 0.35), 0 4px 14px -8px rgba(232, 185, 84, 0.45); }
-.roster-seal {
-  filter: drop-shadow(0 2px 3px rgba(20, 8, 4, 0.45));
-  animation: rosterSealIn 620ms cubic-bezier(0.3, 1.6, 0.5, 1) both, rosterSealBreath 4.8s ease-in-out 900ms infinite;
+.roster-seal { animation: rosterSealIn 620ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+/* The shadow is a plain box shadow: a drop-shadow filter on something that moves is worked out again every frame. */
+.roster-seal-beat {
+  position: relative;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(20, 8, 4, 0.45);
+  animation: rosterSealBreath 4.8s ease-in-out 900ms infinite;
 }
 @keyframes rosterSealIn {
   from { opacity: 0; transform: translateY(-3px) scale(1.3) rotate(-14deg); }
@@ -44,8 +49,12 @@
   22% { transform: translateX(120%); }
   100% { transform: translateX(120%); }
 }
-html[data-idle] :is(.roster-seal, .roster-seal-glow, .roster-sheen) { animation-play-state: paused; }
+/* A tile out of view (utils/offscreenPause.ts, data-ambient) lets its loops go instead of holding them paused: a paused
+   loop still keeps a layer of its own, and a full court had over thirty of them (frame drops, Dec 2026). */
+.anim-off :is(.roster-seal-beat, .roster-seal-glow) { animation: none; }
+.anim-off .roster-sheen { display: none; }
+html[data-idle] :is(.roster-seal-beat, .roster-seal-glow, .roster-sheen) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .roster-seal { animation: none; }
+  .roster-seal, .roster-seal-beat { animation: none; }
   .roster-seal-glow, .roster-sheen { display: none; }
 }

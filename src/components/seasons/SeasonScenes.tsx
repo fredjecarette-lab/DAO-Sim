@@ -409,7 +409,7 @@ const SeasonSheetView: React.FC<{
                   <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md ring-1 ring-gold/50">
                     {/* Her portrait, not the eve's painting: that shows only once the eve is entered (owner, Dec 2026). */}
                     <DaoImg src={smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
-                    {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-ink/60 py-0.5 text-center text-[10px] font-bold text-white">Again</span>}
+                    {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-black/60 py-0.5 text-center text-[10px] font-bold text-white">Again</span>}
                   </span>
                   <span className="w-full truncate text-center text-[11.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
                 </button>

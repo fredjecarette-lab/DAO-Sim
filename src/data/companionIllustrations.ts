@@ -567,7 +567,9 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
   ],
   zhaolinyu: [
     "/src/assets/images/char_zhaolinyu_heiress_1794843147891.webp",
-    "/src/assets/images/char_zhaolinyu_alt1_1794906881039.webp",
+    // Her Pavilion pose was drawn with a big head and tiny arms and is out for good (owner, Dec 2026: “enough art
+    // anyway”); her first portrait keeps the place, since the ladder's order is fixed.
+    "/src/assets/images/char_zhaolinyu_heiress_1794843147891.webp",
     "/src/assets/images/zhaolinyu_flirty_alt2.webp",
     "/src/assets/images/zhaolinyu_bashful_alt3.webp",
     "/src/assets/images/zhaolinyu_lingerie_alt4.webp",

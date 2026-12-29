@@ -2,15 +2,16 @@
 // character portraits, 2 or 4 per row, like the views of a folder on your PC”). Anyone with something waiting wears a
 // small vermilion seal on her portrait's corner, like a chop mark on a painting, its character saying what waits
 // (信 messages, 言 a conversation, 心 a heart event, 門 at your gate, 歉 strained); it breathes slowly and sends out an
-// ink glow now and then, and a soft light passes over the portrait (playtest, Dec 2026: the old gold ring looked
+// ink glow now and then, and at 2 a row a soft light passes over the portrait (playtest, Dec 2026: the old gold ring looked
 // basic next to the rest).
 import React from "react";
 import type { Companion } from "../../types/game";
 import { DaoImg } from "../DaoImg";
 import { rosterPortrait } from "../../data/companionIllustrations";
+import { tileFor } from "../../data/artRegistry";
 import { smallArt } from "../../utils/smallArt";
 import { Seal, cx } from "../ui";
-import { shortStatus } from "./CompanionCard";
+import { companionStatus, sameCard, shortStatus, type RosterEntryProps } from "./CompanionCard";
 
 /** The seal's character for what is waiting (CompanionCard.companionStatus). */
 function statusGlyph(status: string): string {
@@ -26,12 +27,8 @@ import "./rosterGrid.css";
 
 export type RosterView = "list" | "grid2" | "grid3" | "grid4";
 
-export interface RosterGridTile {
-  c: Companion;
-  /** What is waiting with her (companionStatus), or null. */
-  status: string | null;
+export interface RosterGridTile extends RosterEntryProps {
   inCircle: boolean;
-  onOpen: () => void;
 }
 
 /** Portraits a little smaller than their column, with room between them (playtest: “a bit smaller so there is a bit
@@ -42,10 +39,20 @@ const GRID: Record<2 | 3 | 4, string> = {
   4: "grid-cols-4 gap-x-3.5 gap-y-3.5 px-1",
 };
 
-export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> = ({ tiles, cols }) => (
-  <ul className={cx("grid", GRID[cols])} aria-label="Companions">
-    {tiles.map(({ c, status, inCircle, onOpen }) => (
-      <li key={c.id}>
+/** The picture at a tile's size: a season's outfit as its tile copy (they came as whole paintings, up to 1200 x 1600
+ *  each, and scrolling a full court dropped frames; owner, Dec 2026), a portrait as its small copy from 3 a row. */
+function tileArt(c: Companion, cols: 2 | 3 | 4): string {
+  const url = tileFor(rosterPortrait(c));
+  return (cols >= 3 ? smallArt(url) : url) ?? c.portraitUrl;
+}
+
+// One tile, drawn again only when something it shows changed (sameCard, as the list's cards): every game tick rebuilt
+// the whole grid, and looked up each companion's next talk for its seal.
+const RosterTile = React.memo<RosterGridTile & { cols: 2 | 3 | 4 }>(
+  ({ c, gameState, unread, milestoneReady, canTalk, arrived, inCircle, onOpen, cols }) => {
+    const status = companionStatus(c, gameState, { unread, milestoneReady, canTalk, arrived });
+    return (
+      <li data-ambient="">
         <button
           type="button"
           onClick={onOpen}
@@ -60,9 +67,10 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
                 status ? "roster-waiting border-gold/45" : "border-ink-2/20"
               )}
             >
-              {status && <span aria-hidden="true" className="roster-sheen pointer-events-none absolute inset-0 z-[1]" />}
+              {/* 2 a row only: a light moving inside every rounded tile of a full court was the dearest thing on the page. */}
+              {status && cols === 2 && <span aria-hidden="true" className="roster-sheen pointer-events-none absolute inset-0 z-[1]" />}
               <DaoImg
-                src={(cols >= 3 ? smallArt(rosterPortrait(c)) : rosterPortrait(c)) ?? c.portraitUrl}
+                src={tileArt(c, cols)}
                 alt=""
                 className="h-full w-full object-cover object-top"
               />
@@ -74,8 +82,10 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
             </span>
             {status && (
               <span aria-hidden="true" className={cx("roster-seal absolute z-[2]", cols === 4 ? "right-1 top-1" : "right-1.5 top-1.5")}>
-                <span className="roster-seal-glow" />
-                <Seal glyph={statusGlyph(status)} tone="vermilion" size={SEAL_SIZE[cols]} />
+                <span className="roster-seal-beat">
+                  <span className="roster-seal-glow" />
+                  <Seal glyph={statusGlyph(status)} tone="vermilion" size={SEAL_SIZE[cols]} className="align-top" />
+                </span>
               </span>
             )}
           </span>
@@ -89,6 +99,15 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
           )}
         </button>
       </li>
+    );
+  },
+  (a, b) => a.cols === b.cols && a.inCircle === b.inCircle && sameCard(a, b),
+);
+
+export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> = ({ tiles, cols }) => (
+  <ul className={cx("grid", GRID[cols])} aria-label="Companions">
+    {tiles.map((t) => (
+      <RosterTile key={t.c.id} {...t} cols={cols} />
     ))}
   </ul>
 );

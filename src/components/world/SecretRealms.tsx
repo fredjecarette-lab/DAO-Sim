@@ -295,7 +295,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                         aria-pressed={on}
                         disabled={full}
                         onClick={() => togglePick(c.id)}
-                        className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", full && "opacity-50")}
+                        className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", full && "opacity-75")}
                       >
                         <span className={cx("h-10 w-10 shrink-0 overflow-hidden rounded-full", on ? "ring-2 ring-jade" : "ring-1 ring-ink/15")}>
                           <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />

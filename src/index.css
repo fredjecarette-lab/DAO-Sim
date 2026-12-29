@@ -36,6 +36,11 @@
   --gold: #a8853a;
   --gold-2: #d6bc7c;
   --jade: #2f7d62;
+  /* The field of a filled seal, tag or badge with cream letters on it. The dark theme lifts gold, jade and vermilion
+     so they read as text; as fields they must stay deep, or the letters go (owner, Dec 2026). */
+  --fill-gold: #8f6c26;
+  --fill-jade: #2f7d62;
+  --fill-vermilion: #a8322a;
   --jade-2: #4fa584;
   --vermilion: #a8322a;
   --vermilion-2: #c4473c;
@@ -330,6 +335,15 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   --seal-ink-muted: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper-2));
 }
 :root[data-theme="dark"] .seal-ink-glyph { color: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper-2)); }
+
+/* Words in a colour of the data's own (an outfit's cloth): as it is by day, lifted towards the page's ink by night. */
+.tint-text { color: var(--tint); }
+:root[data-theme="dark"] .tint-text { color: color-mix(in srgb, var(--tint) 42%, var(--ink)); }
+
+/* Cream or white letters on a plain gold, jade or vermilion field: the deep field (--fill-*), in both themes. */
+.bg-gold:is(.text-white, [class*="text-[#f"], [class*="text-[#e"]) { background-color: var(--fill-gold); }
+.bg-jade:is(.text-white, [class*="text-[#f"], [class*="text-[#e"]) { background-color: var(--fill-jade); }
+.bg-vermilion:is(.text-white, [class*="text-[#f"], [class*="text-[#e"]) { background-color: var(--fill-vermilion); }
 
 /* Motion: scroll unroll entrance + seal stamp. */
 @keyframes uiUnroll {
@@ -2268,7 +2282,7 @@ img[data-dao-img="in"] {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.12); }
 }
-.gz-check-done { background: var(--jade); border-color: var(--jade); color: #eafaf2; }
+.gz-check-done { background: var(--fill-jade); border-color: var(--fill-jade); color: #eafaf2; }
 .gz-ready-dot { animation: gzDot 1.8s ease-in-out infinite; box-shadow: 0 0 6px var(--gold); }
 @keyframes gzDot {
   0%, 100% { opacity: 0.55; transform: scale(0.85); }
@@ -2373,7 +2387,7 @@ img[data-dao-img="in"] {
 }
 html[data-idle] .level-badge-next::after { animation-play-state: paused; }
 :root[data-theme="dark"] .level-badge-next { color: #7fd9b2; }
-.level-next-tag { color: #eafaf2; background: var(--jade); }
+.level-next-tag { color: #eafaf2; background: var(--fill-jade); }
 
 /* The XP tracker's line (skills/skillUi › XpPace): it fades in when work starts, and its dot breathes slowly
    while the work goes on. */
@@ -2637,7 +2651,7 @@ html[data-scene-still] [data-under-scene] * { animation-play-state: paused !impo
   animation: armsGlow 3.6s ease-in-out infinite;
 }
 @keyframes armsGlow { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-.arms-rung-done > button { opacity: 0.5; filter: grayscale(0.85); }
+.arms-rung-done > button { opacity: 0.75; filter: grayscale(0.85); }
 .arms-need-ok { border-color: color-mix(in srgb, var(--jade) 45%, transparent); color: var(--jade); }
 html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .arms-rung-yours > button::after { animation: none; } }

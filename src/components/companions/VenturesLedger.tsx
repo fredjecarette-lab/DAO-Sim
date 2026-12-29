@@ -130,7 +130,7 @@ const VenturesLedgerView: React.FC<{
           type="button"
           disabled={rank === 6}
           onClick={() => onGo(v.companionId)}
-          className={cx("pressable flex w-full items-center gap-3 py-2.5 text-left", rank === 6 && "opacity-50")}
+          className={cx("pressable flex w-full items-center gap-3 py-2.5 text-left", rank === 6 && "opacity-75")}
         >
           <span className="relative h-12 w-12 shrink-0">
             {art ? (

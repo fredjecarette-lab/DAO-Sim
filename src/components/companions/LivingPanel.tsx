@@ -92,7 +92,7 @@ export const LivingPanel: React.FC<{
               disabled={spentToday || !scene}
               aria-label={`${h.name}, ${h.blurb}${known ? `, ${FEELING_LABEL[known]}` : ""}`}
               onClick={() => scene && setOpen({ kind: "hangout", activity: h.id, title: scene.title, scene: scene.scene, options: scene.options })}
-              className="pressable flex min-h-[64px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left disabled:opacity-50"
+              className="pressable flex min-h-[64px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left disabled:opacity-75"
             >
               <ArtSeal category="pastimes" id={h.id} glyph={h.glyph} tone={known === "loves" ? "vermilion" : "ink"} size={28} />
               <span className="min-w-0 flex-1">

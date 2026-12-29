@@ -314,7 +314,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
                         actions.handleAskTopic(realmId, t.id);
                         setMoment({ kind: "topic", id: t.id });
                       }}
-                      className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-55"
+                      className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-75"
                     >
                       <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
                         {open ? (["壹", "貳", "參", "肆", "伍", "陸", "柒", "捌", "玖", "拾", "拾壹", "拾貳", "拾參", "拾肆", "拾伍", "拾陸"][i] ?? "問") : <InkIcon name="lock" size={13} />}

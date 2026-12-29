@@ -312,7 +312,8 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
   const ladder = COMPANION_ART_SETS[comp.id] ?? [];
   const everyday = ladder
     .map((url, i) => ({ url, label: getCompanionLookLabel(i, ladder.length, comp.gender), i }))
-    .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
+    // (A portrait standing in for a retired pose is listed once.)
+    .filter((p) => (!hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX) && ladder.indexOf(p.url) === p.i)
     .map(({ url, label }) => ({ url, label }));
   const looks = openLooks(comp);
   return [...everyday, ...looks, ...intimatePoses(comp)];
@@ -1384,7 +1385,7 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
     const artSet = galleryPoses(comp).filter((p) => !intimate.some((q) => q.url === p.url));
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
     // Her lingerie pose stays out of the count until her first night (it is not spoiled as a total).
-    const total = (COMPANION_ART_SETS[comp.id]?.length ?? 1) - (hasLingeriePose(comp) ? 1 : 0) + outfitLooks(comp).length;
+    const total = (new Set(COMPANION_ART_SETS[comp.id]).size || 1) - (hasLingeriePose(comp) ? 1 : 0) + outfitLooks(comp).length;
     const intimateTotal = lingerieUnlocked(comp)
       ? (COMPANION_LINGERIE[comp.id]?.length ?? 0) + (hasLingeriePose(comp) ? 1 : 0) + boudoirPortraits(comp).length + nightPaintings(comp).length
       : 0;

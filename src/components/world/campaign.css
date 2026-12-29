@@ -200,8 +200,11 @@
   background: var(--book-ink);
   color: var(--paper-4);
 }
+/* By night too: the house rule for .talk-answer (index.css) laid its brown bar under these dark letters. */
 :root[data-theme="dark"] .maiden-talk .talk-answer {
+  background: var(--book-ink);
   color: #1b1712;
+  box-shadow: none;
 }
 .maiden-talk .talk-answer svg {
   color: inherit;

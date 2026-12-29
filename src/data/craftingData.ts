@@ -1071,7 +1071,7 @@ export const RARITY_STYLE: Record<
     text: "#9e2433",
   },
   Legendary: {
-    badge: "border-[#e8b768] bg-[linear-gradient(90deg,#fff3d6,#fde4c4)] text-[#9a4f0a]",
+    badge: "border-[#e8b768] bg-[#fdebcd] text-[#9a4f0a]",
     border: "#d07a12",
     text: "#b8620c",
   },

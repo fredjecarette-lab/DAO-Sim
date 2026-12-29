@@ -24,11 +24,12 @@ export function shortStatus(status: string): string {
   return status;
 }
 
-export interface CompanionCardProps {
+/** What a roster entry (a card, or a tile of the portrait grid) is drawn from; `sameCard` compares it. */
+export interface RosterEntryProps {
   c: Companion;
   gameState: GameState;
-  isActiveChat: boolean;
-  isFavorite: boolean;
+  isActiveChat?: boolean;
+  isFavorite?: boolean;
   unread: boolean;
   milestoneReady: boolean;
   canTalk: boolean;
@@ -36,8 +37,13 @@ export interface CompanionCardProps {
   arrived: boolean;
   /** An open recruit / maiden / bond quest step exists. */
   hasQuest: boolean;
-  onTalk: () => void;
   onOpen: () => void;
+}
+
+export interface CompanionCardProps extends RosterEntryProps {
+  isActiveChat: boolean;
+  isFavorite: boolean;
+  onTalk: () => void;
 }
 
 /** What is waiting with her, in a few words, or null on a quiet day (the roster card's status line and the
@@ -236,7 +242,7 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
  * second and rebuilt all forty cards each time (perf audit, Dec 2026). Its handlers only close over her id and these
  * flags, so a stale closure does the same thing.
  */
-const sameCard = (a: CompanionCardProps, b: CompanionCardProps): boolean =>
+export const sameCard = (a: RosterEntryProps, b: RosterEntryProps): boolean =>
   a.c === b.c &&
   a.isActiveChat === b.isActiveChat &&
   a.isFavorite === b.isFavorite &&

@@ -317,7 +317,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   disabled={disabled}
                   onClick={() => setOccasion(occ.id)}
                   className={cx(
-                    "pressable flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    "pressable flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-75",
                     sleek ? "min-h-[48px]" : "min-h-[52px]",
                     active ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                   )}

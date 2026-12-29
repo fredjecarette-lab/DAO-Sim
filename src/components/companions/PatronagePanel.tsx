@@ -79,7 +79,7 @@ export const PatronagePanel: React.FC<{
           const done = i < tier;
           const nextTier = i === tier;
           return (
-            <li key={t.title} className={cx("flex items-start gap-2 text-[12px] leading-snug", !done && !nextTier && "opacity-60")}>
+            <li key={t.title} className={cx("flex items-start gap-2 text-[12px] leading-snug", !done && !nextTier && "opacity-75")}>
               <span
                 className={cx(
                   "mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10.5px] font-bold",

@@ -159,7 +159,7 @@ const SmallAction: React.FC<{
       {label}
     </span>
     {sub && (
-      <span className="flex max-w-full items-center gap-0.5 truncate text-[11px] font-semibold tabular-nums text-ink-3">
+      <span className={cx("flex max-w-full items-center gap-0.5 truncate text-[11px] font-semibold tabular-nums", rest.disabled ? "text-ink-2" : "text-ink-3")}>
         {locked && <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />}
         <span className="truncate">{sub}</span>
       </span>

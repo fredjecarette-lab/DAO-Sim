@@ -284,7 +284,7 @@ export const AudienceScene: React.FC<{
                 onClick={() => pick(i)}
                 className={cx(
                   "pressable flex min-h-[52px] w-full items-center gap-2.5 rounded-lg border border-gold/50 bg-paper-4 px-3 py-2 text-left hover:border-vermilion",
-                  !afford && "opacity-55"
+                  !afford && "opacity-75"
                 )}
               >
                 <Seal glyph={NUM[n]} tone="gold" size={22} />

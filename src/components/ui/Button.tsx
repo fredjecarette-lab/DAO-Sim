@@ -31,7 +31,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 const VARIANT: Record<ButtonVariant, string> = {
   primary:
     "bg-[linear-gradient(#b23b30,#8f2a22)] text-[#fffaf2] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
-  gold: "bg-[linear-gradient(#c79a43,#a27526)] text-[#fffcf6] shadow-[0_2px_0_#7a5718,inset_0_0_0_1px_rgba(255,255,255,0.18)] hover:brightness-105",
+  gold: "bg-[linear-gradient(#ab7e30,#87601d)] text-[#fffcf6] shadow-[0_2px_0_#664812,inset_0_0_0_1px_rgba(255,255,255,0.18)] hover:brightness-105",
   jade: "bg-[linear-gradient(#3a8d6f,#2a6f56)] text-white shadow-[0_2px_0_#1f5341,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
   // Parchment tablet with gold corner fittings (.btn-ghost in index.css), in both themes. Labels on
   // all lacquer and parchment buttons use the calligraphic --font-button.
@@ -78,7 +78,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={cx(
-        "pressable relative isolate inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] leading-tight disabled:cursor-not-allowed disabled:opacity-45",
+        "pressable relative isolate inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] leading-tight disabled:cursor-not-allowed disabled:opacity-60",
         VARIANT[variant],
         lacquer && "btn-lacquer",
         SIZE[size],

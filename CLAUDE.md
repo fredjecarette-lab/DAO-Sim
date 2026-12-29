@@ -70,7 +70,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   original (a 1920 px painting in a 64 px banner was re-decoded on every scroll back). `Portrait` uses `smallArt`.
   The story paintings (books, tales, talks, bond scenes, dreams, nights, weddings, chapters, looks…) also get a tile copy
   (432 px short side): `thumbFor(originalUrl)` (artRegistry.ts) wherever one is drawn as a small tile (the Gallery);
-  the lightbox and the books keep the originals. Figures get the same tile copy: `artFor("figures/…", id, "tile")` where one
+  the lightbox and the books keep the originals (`tileFor(anyUrl)` takes a mid URL too: the roster's portrait grid). Figures get the same tile copy: `artFor("figures/…", id, "tile")` where one
   stands about 130 px tall (the hunting scene, the work scenes); cards that show a pose large keep "mid".
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
@@ -314,6 +314,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   screen below its row (RibbonTabs sets it) so a short tab never drops the row below the screen.
 - Anything that unrolls brings itself into view: `SmoothCollapse` and `ChoicePicker` scroll the page or sheet just
   enough when the opened part would end below the screen, and so does every `<details>` (utils/reveal.ts).
+- Dark theme colours (owner, Dec 2026: “the answer text is gone from the button”): `--gold`, `--jade` and `--vermilion` are lifted at night
+  to read as text, so they are never a field under cream letters: use `--fill-gold|jade|vermilion` (a plain `bg-gold` with `text-white` or
+  a light hex gets it by itself, index.css). `text-paper-*` turns dark at night and goes only on `bg-ink`; dark letters on a fill that stays
+  bright go in KEEP (scripts/dark-theme.ts). A colour from the data as words: `.tint-text` with `--tint`. A row that says what it needs fades
+  to 75, never 50. Look at a new button in the dark too.
 - Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding
   shut); every `<details>` folds the same way by itself (`installDetailsMotion`). Both go through `utils/foldMotion.ts`
   (FLIP: the layout changes once, then the opened part slides from under its header and what lies below glides, all

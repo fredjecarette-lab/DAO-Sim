@@ -546,6 +546,17 @@ const WalkScenes: React.FC<{ game: GameState; mate: Companion; onSetMood: (m: Wa
   const mood = game.walkMood && kinds.includes(game.walkMood) ? game.walkMood : "any";
   const total = kinds.reduce((n, k) => n + all[k].length, 0);
   const found = kinds.reduce((n, k) => n + seen(k), 0);
+  // Romance reads as two lists: the hours in her everyday clothes, and those after her first night (owner, Dec 2026).
+  const groups = kinds
+    .flatMap((k) =>
+      k === "romance"
+        ? [
+            { id: "romance", label: LABEL.romance, list: all.romance.filter((x) => !x.intimate) },
+            { id: "intimate", label: "Intimate", list: all.romance.filter((x) => x.intimate) },
+          ]
+        : [{ id: k as string, label: LABEL[k], list: all[k] }]
+    )
+    .filter((g) => g.list.length > 0);
   return (
     <div className="px-3.5 pb-3.5">
       <Segmented<WalkMood | "any">
@@ -563,19 +574,8 @@ const WalkScenes: React.FC<{ game: GameState; mate: Companion; onSetMood: (m: Wa
           <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
         </summary>
         <div className="space-y-4 pb-1">
-          {kinds.map((k) => (
-            <section key={k}>
-              <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">
-                {LABEL[k]} {seen(k)}/{all[k].length}
-              </p>
-              <ul className="grid grid-cols-5 gap-2">
-                {all[k].map((x) => (
-                  <li key={x.key}>
-                    <SceneTile scene={x} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+          {groups.map((g) => (
+            <SceneGroup key={`${mate.id}:${g.id}`} label={g.label} list={g.list} />
           ))}
         </div>
       </details>
@@ -583,8 +583,31 @@ const WalkScenes: React.FC<{ game: GameState; mate: Companion; onSetMood: (m: Wa
   );
 };
 
-/** One scene: its painting once seen (tap to see it whole), a dark tile until then. */
-const SceneTile: React.FC<{ scene: WalkScene }> = ({ scene }) => {
+/** One kind of scene: its count, its tiles, and the title of the seal you tapped. */
+const SceneGroup: React.FC<{ label: string; list: WalkScene[] }> = ({ label, list }) => {
+  const [named, setNamed] = useState<string | null>(null);
+  const title = list.find((x) => x.key === named)?.title;
+  return (
+    <section>
+      <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">
+        {label} {list.filter((x) => x.seen).length}/{list.length}
+      </p>
+      <ul className="grid grid-cols-5 gap-2">
+        {list.map((x) => (
+          <li key={x.key}>
+            <SceneTile scene={x} named={x.key === named} onName={() => setNamed((n) => (n === x.key ? null : x.key))} />
+          </li>
+        ))}
+      </ul>
+      <p aria-live="polite" className={title ? "mt-2 font-heading text-[14px] font-bold text-ink" : "sr-only"}>
+        {title}
+      </p>
+    </section>
+  );
+};
+
+/** One scene: its painting once seen (tap to see it whole), a seal that says its title if it has none, a dark tile until then. */
+const SceneTile: React.FC<{ scene: WalkScene; named: boolean; onName: () => void }> = ({ scene, named, onName }) => {
   const full = scene.art ? artFor(scene.art.category, scene.art.id) : undefined;
   const box = "aspect-square w-full rounded-md";
   if (scene.seen && full)
@@ -595,9 +618,16 @@ const SceneTile: React.FC<{ scene: WalkScene }> = ({ scene }) => {
     );
   if (scene.seen)
     return (
-      <span className={`${box} grid place-items-center bg-paper-3 shadow-[0_0_0_1px_var(--thread)]`} role="img" aria-label={scene.title ?? "Seen"}>
+      <button
+        type="button"
+        data-scene-seal
+        aria-label={scene.title ?? "Seen"}
+        aria-pressed={named}
+        onClick={onName}
+        className={`pressable ${box} grid place-items-center bg-paper-3 ${named ? "shadow-[0_0_0_1.5px_var(--vermilion)]" : "shadow-[0_0_0_1px_var(--thread)]"}`}
+      >
         <Seal glyph="伴" size={26} />
-      </span>
+      </button>
     );
   const label = scene.opensAt !== undefined ? `Opens at ${scene.opensAt}` : scene.waiting ? "Waiting to be read" : "Not seen yet";
   return (

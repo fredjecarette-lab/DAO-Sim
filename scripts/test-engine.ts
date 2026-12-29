@@ -6638,6 +6638,17 @@ test("walk: on Auto finds settle themselves into the digest; moments wait; the w
   assertFinite(r.state);
 });
 
+test("walk: romance and intimate scenes are told apart, and one mood asks for both", () => {
+  const s = fresh();
+  const her = { ...s.companions.find((c) => c.gender === "female")!, recruited: true, affection: 100, trust: 100, formalRank: undefined, completedMilestones: [], kissCount: 0 };
+  assert.equal(walkScenes(s, her).romance.length, 0, "nothing before a kiss");
+  const kissed = walkScenes(s, { ...her, kissCount: 1 }).romance;
+  assert.ok(kissed.length > 0 && kissed.every((x) => !x.intimate && x.title), "a kiss opens the tender ones only");
+  const night = walkScenes(s, { ...her, kissCount: 1, completedMilestones: ["m1", "m2", "m3", "m4", "m5"] }).romance;
+  assert.equal(night.filter((x) => !x.intimate).length, kissed.length);
+  assert.ok(night.some((x) => x.intimate), "her first night opens the others");
+});
+
 test("walk: a mood brings their unseen scenes first; away, they are kept as tales to read", () => {
   const s = fresh();
   const mate = { ...s.companions.find((c) => c.gender === "male")!, recruited: true, affection: 100 };

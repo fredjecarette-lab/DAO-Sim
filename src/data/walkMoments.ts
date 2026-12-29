@@ -1227,6 +1227,8 @@ export interface WalkScene {
   waiting: boolean;
   /** Opens at this Affection (or Brotherhood). */
   opensAt?: number;
+  /** After her first night: listed apart from the tender hours of a kiss (the same mood asks for both). */
+  intimate?: true;
 }
 /** An intimate scene's key: her private pictures take turns by picture. */
 const intimateKey = (m: Moment, c: Companion) => {
@@ -1256,7 +1258,7 @@ export function walkScenes(state: GameState, c: Companion): Record<WalkMood, Wal
     memories: walkMemories(state, c).map((m) => scene(`walkart:${m.category}/${m.id}`, { title: m.label, art: { category: m.category, id: m.id, wide: m.category !== "talks" || undefined } })),
     romance: once([
       ...romancePool(c).map((m) => scene(withKey(c, m.id), { title: m.build(c).title, art: momentArt(m, c) })),
-      ...(walkIntimate(c) ? walkIntimatePool(c).map((m) => scene(intimateKey(m, c), { title: m.build(c).title, art: momentArt(m, c) })) : []),
+      ...(walkIntimate(c) ? walkIntimatePool(c).map((m) => scene(intimateKey(m, c), { title: m.build(c).title, art: momentArt(m, c), intimate: true })) : []),
     ]),
   };
 }

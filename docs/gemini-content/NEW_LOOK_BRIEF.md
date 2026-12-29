@@ -1,5 +1,7 @@
 # Su Tang and Yao Ling: the last pictures in the old look
 
+**All 58 came back and were placed on 29 December 2026.**
+
 29 December 2026. The new look of both women is in the game (145 pictures placed). These 32 still show
 the old one (looped hair buns, a girlish face), and 4 new
 ones lost their oil-painting style, and 14 came back smaller than the phone shows them. Their originals are in the zip.

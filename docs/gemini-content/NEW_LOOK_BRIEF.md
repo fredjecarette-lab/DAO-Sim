@@ -15,7 +15,8 @@ beside the other figures, calm bearing.
 
 ## How
 - `old/` holds each picture as it is now. Keep the scene, the light, the other people and the size; repaint the woman.
-- Send each back under the **same folder and name** as in the table (`story/ch2_walk.webp`), so that two never share a name.
+- **Keep the folders in the zip you send back**: each picture in the folder and under the name its table gives
+  (`story/ch2_walk.webp`). No flat list and no `__dup2` names: many pictures share a name and differ only by folder.
 - Sections 1 and 2: the ink-and-watercolour style of the references. Section 3 is oil. Count hands, arms and feet before sending.
 - `figures/companions/sutang` needs a transparent background, also inside loops of hair and sleeves.
 
@@ -77,17 +78,17 @@ Nothing to repaint: these are good, only saved small. Send the original at full 
 
 | File | Came as | Needed |
 |---|---|---|
-| `char_sutang_alt1_1794906632438.webp` | 560 × 750 | 1200 × 1600 |
-| `sutang_bashful_alt3.webp` | 560 × 750 | 1200 × 1600 |
-| `sutang_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
-| `char_yaoling_alt1_1794906882943.webp` | 560 × 750 | 1200 × 1600 |
-| `yaoling_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
-| `yaoling_bashful.webp` | 560 × 750 | 1200 × 1600 |
-| `cg_joint_shenlian_yaoling.webp` | 960 × 536 | 1920 × 1080 |
-| `cg_joint_sutang_linyue.webp` | 960 × 536 | 1920 × 1080 |
-| `cg_joint_yaoling_xiuyin.webp` | 960 × 536 | 1920 × 1080 |
-| `leaves_and_ink.webp` | 960 × 536 | 1920 × 1080 |
-| `sutang_m1.webp` | 960 × 536 | 1920 × 1080 |
-| `sutang_m2.webp` | 960 × 536 | 1920 × 1080 |
-| `sutang_m3.webp` | 960 × 536 | 1920 × 1080 |
-| `sutang_m5.webp` | 960 × 536 | 1920 × 1080 |
+| `portraits/char_sutang_alt1_1794906632438.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/sutang_bashful_alt3.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/sutang_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/char_yaoling_alt1_1794906882943.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/yaoling_flirty_alt2.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/yaoling_bashful.webp` | 560 × 750 | 1200 × 1600 |
+| `portraits/cg_joint_shenlian_yaoling.webp` | 960 × 536 | 1920 × 1080 |
+| `portraits/cg_joint_sutang_linyue.webp` | 960 × 536 | 1920 × 1080 |
+| `portraits/cg_joint_yaoling_xiuyin.webp` | 960 × 536 | 1920 × 1080 |
+| `joint/leaves_and_ink.webp` | 960 × 536 | 1920 × 1080 |
+| `milestones/sutang_m1.webp` | 960 × 536 | 1920 × 1080 |
+| `milestones/sutang_m2.webp` | 960 × 536 | 1920 × 1080 |
+| `milestones/sutang_m3.webp` | 960 × 536 | 1920 × 1080 |
+| `milestones/sutang_m5.webp` | 960 × 536 | 1920 × 1080 |

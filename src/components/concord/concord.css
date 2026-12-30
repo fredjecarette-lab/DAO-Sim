@@ -48,14 +48,14 @@
 
 /* The weight bar: gold on lacquer. */
 .cc-bar {
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(0 0 0 / 0.45);
+  box-shadow: 0 0 0 1px rgb(208 166 84 / 0.42);
 }
 .cc-bar > span {
   display: block;
   height: 100%;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--cc-gold-deep), var(--cc-gold));
-  box-shadow: 0 0 8px rgb(232 192 105 / 0.6);
+  background: linear-gradient(#ffefc0 0%, #e0b050 30%, #a97a24 74%, #835a16 100%);
 }
 
 /* ---- The constellation ---- */

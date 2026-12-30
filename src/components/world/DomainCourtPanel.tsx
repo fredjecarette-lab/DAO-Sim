@@ -283,10 +283,10 @@ export const DomainCourtPanel: React.FC<{
           <div className="mt-3 space-y-2">
             {petition.options.map((opt, i) =>
               petitionOptionVisible(opt, her, game) ? (
-                <Button key={i} variant="ghost" block size="sm" className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left" onClick={() => actions.handleResolveDomainPetition(realmId, i)}>
+                <button key={i} type="button" className="answer pressable text-[13px] font-semibold leading-snug text-ink" onClick={() => actions.handleResolveDomainPetition(realmId, i)}><span className="min-w-0">
                   {opt.label}
                   {opt.req ? <span className="ml-1 text-[11px] font-normal text-ink-3">· {reqNote(opt.req)}</span> : null}
-                </Button>
+                </span></button>
               ) : null
             )}
           </div>

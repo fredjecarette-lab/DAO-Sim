@@ -316,9 +316,9 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
                         actions.handleAskTopic(realmId, t.id);
                         setMoment({ kind: "topic", id: t.id });
                       }}
-                      className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-75"
+                      className="answer pressable"
                     >
-                      <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                      <span aria-hidden className="answer-mark font-heading text-[13px]">
                         {open ? (["壹", "貳", "參", "肆", "伍", "陸", "柒", "捌", "玖", "拾", "拾壹", "拾貳", "拾參", "拾肆", "拾伍", "拾陸"][i] ?? "問") : <InkIcon name="lock" size={13} />}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -377,14 +377,11 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             <ThemeFrame theme={theme} />
             <div className="relative">{quarters[room].body}</div>
             {room === "market" && (
-              <button type="button" onClick={() => go("treasury")} className="cs-choice pressable relative mt-4 flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left">
-                <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">寶</span>
+              <button type="button" onClick={() => go("treasury")} className="answer pressable mt-4">
+                <span aria-hidden className="answer-mark font-heading text-[13px]">寶</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13.5px] font-bold leading-snug text-ink">{hall.regalia.setName}</span>
                   <span className="block text-[11.5px] text-ink-3">Her treasury · for her favour</span>
-                </span>
-                <span className="shrink-0 text-[color:var(--book-ink)]">
-                  <InkIcon name="chevronRight" size={18} />
                 </span>
               </button>
             )}
@@ -971,14 +968,11 @@ const PlaceNotes: React.FC<{ game: GameState; realmId: string; placeId: string; 
         }
         if (i < open) {
           return i === read ? (
-            <button key={i} type="button" onClick={onRead} className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left">
-              <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">{ROMAN[i]}</span>
+            <button key={i} type="button" onClick={onRead} className="answer pressable">
+              <span aria-hidden className="answer-mark font-heading text-[13px]">{ROMAN[i]}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13.5px] font-bold text-ink">Read note {ROMAN[i]}</span>
                 <span className="block text-[11.5px] font-semibold text-jade">+{HALL_TUNING.note} favour</span>
-              </span>
-              <span className="shrink-0 text-[color:var(--book-ink)]">
-                <InkIcon name="chevronRight" size={18} />
               </span>
             </button>
           ) : null;

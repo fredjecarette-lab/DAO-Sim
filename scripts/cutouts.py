@@ -18,29 +18,32 @@ from PIL import Image
 from rembg import new_session, remove
 
 W = 300
-FACES: dict[str, list[float]] = {}
-OUT = "src/art/cutouts"
+# A face the finder misses or mistakes.
+FACES: dict[str, list[float]] = {"chilian_spring": [0.505, 0.2, 0.085], "fengling_flirty_alt2": [0.672, 0.29, 0.13]}
+OUT = os.environ.get("OUT", "src/art/cutouts")
 
 
 def solid(m: np.ndarray, face) -> np.ndarray:
-    """A crisper mask: faint paper dropped, the figure filled, crumbs away from it dropped, the face always whole."""
+    """A crisper mask: faint paper dropped, the figure filled, crumbs away from it dropped, the face always whole.
+    `m` is the stronger of two models' masks (one alone lost a chest or a cheek; an oval drawn over the face to mend that
+    showed as a pale halo behind the head, Dec 2026)."""
     a = np.clip((m.astype(np.float32) / 255 - 0.3) / 0.4, 0, 1)
+    h, w = a.shape
     n, lab, stats, _ = cv2.connectedComponentsWithStats((a > 0.35).astype(np.uint8), 8)
     if n > 1:
         big = stats[1:, cv2.CC_STAT_AREA].max()
         keep = np.isin(lab, [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] > big * 0.04])
         a *= cv2.GaussianBlur(cv2.dilate(keep.astype(np.uint8), np.ones((5, 5))).astype(np.float32), (0, 0), 1.5)
-    # Small holes inside the figure (a pale face read as paper) are filled; big ones (an arm's loop) stay.
-    n, lab, stats, _ = cv2.connectedComponentsWithStats((a < 0.6).astype(np.uint8), 4)
-    h, w = a.shape
-    for i in range(1, n):
-        x, y, bw, bh, area = stats[i]
-        if x > 0 and y > 0 and x + bw < w and y + bh < h and area < w * h * 0.004:
-            a[lab == i] = 1
     if face:
         el = np.zeros((h, w), np.float32)
-        cv2.ellipse(el, (int(face[0] * w), int(face[1] * h)), (int(face[2] * h * 0.42), int(face[2] * h * 0.52)), 0, 0, 360, 1, -1)
-        a = np.maximum(a, cv2.GaussianBlur(el, (0, 0), 2))
+        cv2.ellipse(el, (int(face[0] * w), int(face[1] * h)), (int(face[2] * h * 0.27), int(face[2] * h * 0.36)), 0, 0, 360, 1, -1)
+        a = np.maximum(a, cv2.GaussianBlur(el, (0, 0), 1.5))
+    # Small holes inside the figure (a pale throat read as paper) are filled; big ones (an arm's loop) stay.
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((a < 0.6).astype(np.uint8), 4)
+    for i in range(1, n):
+        x, y, bw, bh, area = stats[i]
+        if x > 0 and y > 0 and x + bw < w and y + bh < h and area < w * h * 0.006:
+            a[lab == i] = 1
     return (a * 255).astype(np.uint8)
 
 
@@ -71,7 +74,7 @@ def main() -> None:
     files = [f for f in open(sys.argv[1]).read().split("\n") if f]
     part, of = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "0/1").split("/"))
     finder = cv2.CascadeClassifier(sys.argv[2])
-    gen = new_session("isnet-general-use")
+    gens = [new_session("isnet-general-use"), new_session("isnet-anime")]
     os.makedirs(OUT, exist_ok=True)
     out = {}
     for f in files[part::of]:
@@ -85,7 +88,7 @@ def main() -> None:
         if not face and len(found):
             x, y, fw, fh = max(found, key=lambda r: r[2])
             face = [round((x + fw / 2) / w, 3), round((y + fh / 2) / h, 3), round(fh / h, 3)]
-        m = np.array(remove(small, session=gen, only_mask=True).resize((W, round(W * h / w)), Image.LANCZOS))
+        m = np.max([np.array(remove(small, session=g, only_mask=True).resize((W, round(W * h / w)), Image.LANCZOS)) for g in gens], axis=0)
         a = trim_paper(solid(m, face), np.array(small), face)
         mid = float(((m > 60) & (m < 200)).sum() / max(1, (m > 60).sum()))
         img = Image.new("RGBA", (a.shape[1], a.shape[0]), (0, 0, 0, 0))

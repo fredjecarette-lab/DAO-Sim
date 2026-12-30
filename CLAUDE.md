@@ -290,6 +290,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted
   in the scene. Bars: `.bar-groove` with `.bar-jade|gold|cinnabar|violet` (ProgressBar has them); small round buttons: `.round-lacquer` over a painting, `.round-jade` for − and +
   (index.css). A new file in `src/art/play` shows in a running dev server only once playArt.tsx is touched.
+- Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
+  scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
+- Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty
+  pictures go in `NOT_AT_TABLE`. Masks: `scripts/cutouts.py` (two models together, no oval drawn over the face: that left a pale halo).
 - Standing orders of the Forge and the Shrine: `game/standingOrders.ts` (`autoSmelt`, `lifeSkills.standingOffer`), stepped with the
   gathering, away too. Qi earned past a full reserve hardens into stones, a tenth of income (`gainQi(…, earned)`, game/qi.ts): only idle,
   meditation and Walk Qi pass `earned`; Qi from pills or stones never does, or it would be a money loop.

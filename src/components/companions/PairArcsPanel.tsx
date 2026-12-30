@@ -134,12 +134,10 @@ export const PairArcsPanel: React.FC<{
                   <div className="mt-3 space-y-2">
                     {step.choices.map((ch, i) =>
                       choiceVisible(gameState, arc, ch) ? (
-                        <Button
+                        <button
                           key={i}
-                          variant={ch.req ? "gold" : "ghost"}
-                          block
-                          size="sm"
-                          className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left"
+                          type="button"
+                          className="answer pressable text-[13px] font-semibold leading-snug text-ink"
                           onClick={() => advance(arc.id, i)}
                         >
                           <span className="flex w-full items-start gap-2">
@@ -149,12 +147,12 @@ export const PairArcsPanel: React.FC<{
                             </span>
                             <RomanceMark shift={arcRomanceShift(a, b, ch.romance)} className="mt-[3px]" />
                           </span>
-                        </Button>
+                        </button>
                       ) : choiceLockHint(gameState, arc, ch, (i) => REALMS[i]?.name ?? "a higher realm") ? (
-                        <Button key={i} variant="ghost" block size="sm" disabled className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left opacity-60">
+                        <button key={i} type="button" disabled className="answer text-[13px] font-semibold leading-snug text-ink-3">
                           {"✦ "}
                           {ch.label} · {choiceLockHint(gameState, arc, ch, (i) => REALMS[i]?.name ?? "a higher realm")}
-                        </Button>
+                        </button>
                       ) : null
                     )}
                   </div>

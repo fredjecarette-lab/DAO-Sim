@@ -49,6 +49,8 @@ export interface TableProgress {
   /** Rounds paid today. */
   day?: string;
   paid?: number;
+  /** Times you have sat down here: the dress changes with each. */
+  sat?: number;
   /** Greetings and remarks used, so the same one does not come twice running. */
   turn?: number;
 }
@@ -131,7 +133,7 @@ export function tableGreeting(state: GameState, words: TableWords, late: boolean
 /** You have sat down: what was remembered has been said. */
 export function satDown(state: GameState, id: string): GameState {
   const p = tableProgress(state, id);
-  return put(state, id, { recall: null, after: null, turn: (p.turn ?? 0) + 1 });
+  return put(state, id, { recall: null, after: null, turn: (p.turn ?? 0) + 1, sat: (p.sat ?? 0) + 1 });
 }
 
 /** Do they ask how you are now? */
@@ -335,22 +337,46 @@ export function dressChoices(state: GameState, c: Companion): TableDress[] {
 }
 export const chooseDress = (state: GameState, id: string, slot: string): GameState => put(state, id, { wear: slot || undefined });
 
-/** At the late-night table (after her first night): her playful portrait, and her bashful one when you have just won. */
-export function lateDress(state: GameState, c: Companion, now: number, beaten = false): { url: string; slot?: string } {
+/** Plain, scowling or too close a picture for the table (every cut-out was looked over, Dec 2026). */
+const NOT_AT_TABLE = new Set(["xuanji:1", "huaqing:autumn2", "fengzhi:spring2", "chiyue:spring", "chiyue:winter2"]);
+/** The portraits of COMPANION_ART_SETS they sit down in, the finest: base, second, playful, sovereign. */
+const DAY_PORTRAITS = [2, 0, 5, 1];
+/** Her late-night portraits: playful and bared-shoulder ones, where hers is one (else the bashful one takes its turn). */
+const LATE_PORTRAITS: Record<string, number[]> = { xuanji: [2, 3], huaqing: [2, 3], chiyue: [2, 3] };
+
+const turn = <T,>(pool: T[], c: Companion, seat: number): T | undefined => (pool.length ? pool[(seat + c.id.length) % pool.length] : undefined);
+/** How many times you have sat down here: each sitting, the next dress. */
+export const tableSeat = (state: GameState, id: string): number => tableProgress(state, id).sat ?? 0;
+
+/** Every picture of the late-night table (after her first night). */
+export const latePool = (c: Companion): { url: string; slot?: string }[] => {
   const set = COMPANION_ART_SETS[c.id] ?? [];
-  const url = beaten ? set[3] ?? set[2] : set[2];
-  return url ? { url } : tableDress(state, c, now);
+  return (LATE_PORTRAITS[c.id] ?? [2, 1]).flatMap((i) => (set[i] ? [{ url: set[i] }] : []));
+};
+/** At the late-night table: the next of those, and her bashful portrait when you have just won. */
+export function lateDress(state: GameState, c: Companion, now: number, seat: number, beaten = false): { url: string; slot?: string } {
+  const set = COMPANION_ART_SETS[c.id] ?? [];
+  const next = turn(latePool(c), c, seat);
+  if (!next) return tableDress(state, c, now, seat);
+  return beaten && set[3] ? { url: next.url === set[3] ? set[2] : set[3] } : next;
 }
 
-/** What she sits down in: the outfit you chose, else today's (her outfits of the season and her everyday poses, a different one each day). */
-export function tableDress(state: GameState, c: Companion, now: number): { url: string; slot?: string } {
+/** Every picture they may sit down in today: the finest portraits, and for a maiden her outfits of the season and her regalia. */
+export function dayPool(c: Companion, now: number): { url: string; slot?: string }[] {
+  const set = COMPANION_ART_SETS[c.id] ?? [c.portraitUrl];
+  const maiden = Boolean(maidenRealm(c.id));
+  const portraits = (maiden ? DAY_PORTRAITS : [0, 1, 2]).filter((i) => set[i] && !NOT_AT_TABLE.has(`${c.id}:${i}`)).map((i) => ({ url: set[i], slot: undefined as string | undefined }));
+  // No armour and no travelling hat at the table; those can still be chosen for her.
+  const looks = maiden ? looksNow(c, "mid", now).filter((l) => l.slot !== "battle" && l.slot !== "travel" && !NOT_AT_TABLE.has(`${c.id}:${l.slot}`)) : [];
+  // Portraits and outfits in turn, so two sittings never look alike.
+  return Array.from({ length: Math.max(portraits.length, looks.length) }, (_, i) => [portraits[i], looks[i] && { url: looks[i].url, slot: looks[i].slot }]).flat().filter((x): x is { url: string; slot: string | undefined } => Boolean(x));
+}
+/** What they sit down in: the outfit you chose, else the next of today's at each sitting (owner, Dec 2026: “so it rotates a bit … the nicest looking ones”). */
+export function tableDress(state: GameState, c: Companion, now: number, seat: number): { url: string; slot?: string } {
   const wear = tableProgress(state, c.id).wear;
-  const looks = openLooks(c, "mid");
-  const chosen = wear && looks.find((l) => l.slot === wear);
+  const chosen = wear && openLooks(c, "mid").find((l) => l.slot === wear);
   if (chosen) return { url: chosen.url, slot: chosen.slot };
-  const everyday = (COMPANION_ART_SETS[c.id] ?? [c.portraitUrl]).slice(0, 2).map((url) => ({ url, slot: undefined as string | undefined }));
-  const pool = [...everyday, ...(maidenRealm(c.id) ? looksNow(c, "mid", now).map((l) => ({ url: l.url, slot: l.slot })) : [])];
-  return pool[Math.floor(now / 86_400_000 + c.id.length) % pool.length];
+  return turn(dayPool(c, now), c, seat) ?? { url: c.portraitUrl };
 }
 
 const PEEK_KEY = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.\w+$/, "");

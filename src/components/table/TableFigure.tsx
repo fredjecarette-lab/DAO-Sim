@@ -52,8 +52,9 @@ export const TableFigure: React.FC<{
     const m = `url("${mask}")`;
     style = { width: w, height: h, left: size.w * at - fx * w, top: eye - fy * h, maskImage: m, WebkitMaskImage: m, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" };
   }
+  // Cut at the table and the sides, never above: a tall crown runs up behind the title.
   return (
-    <div ref={box} className={cx("overflow-hidden", className)}>
+    <div ref={box} className={className} style={{ clipPath: "inset(-90px 0 0 0)" }}>
       <div key={act?.n ?? 0} className={cx("absolute inset-0", act && `tb-act-${act.kind}`)}>
         <div className="tb-breath absolute inset-0" data-ambient="">
           {size &&

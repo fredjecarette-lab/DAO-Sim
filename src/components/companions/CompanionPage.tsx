@@ -1487,18 +1487,17 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
           ) : (
             <div className="space-y-2">
               {scene.options.map((o, i) => (
-                <Button
+                <button
                   key={i}
-                  variant="ghost"
-                  block
-                  className="!h-auto !min-h-[44px] whitespace-normal py-2"
+                  type="button"
+                  className="answer pressable text-[13.5px] font-semibold leading-snug text-ink"
                   onClick={() => {
                     setReply(o.reply);
                     setPicked(i);
                   }}
                 >
                   {o.label}
-                </Button>
+                </button>
               ))}
             </div>
           )}

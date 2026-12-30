@@ -68,7 +68,6 @@
 /* A long story takes a little more of the width, in a slightly smaller hand. */
 .tb-words-long { left: 36%; }
 .tb-words-long .tb-bubble-side { padding: 8px 11px; font-size: 12.75px; line-height: 1.34; }
-.tb-words-side .tb-answer { min-height: 36px; padding-block: 4px; }
 @keyframes tb-bubble { from { opacity: 0; transform: scale(0.94) translate3d(0, 6px, 0); } }
 .tb-chip {
   display: inline-flex;
@@ -85,7 +84,7 @@
   color: #fff;
 }
 .tb-chip-on { border-color: var(--her); background: color-mix(in srgb, var(--her) 34%, #120d0e); }
-.tb-answer { border-color: color-mix(in srgb, var(--you) 65%, transparent); min-height: 38px; border-radius: 13px 3px 13px 13px; animation: tb-in 0.35s ease-out both; }
+.answer.tb-answer { min-height: 38px; border-radius: 9px; padding: 5px 10px 5px 12px; font-size: 13px; font-weight: 600; line-height: 1.25; color: #fff6e3; animation: tb-in 0.35s ease-out both; }
 
 /* ---- The table ---- */
 .tb-table { background: url("../../art/table/table.webp") 50% 0 / cover #140a09; box-shadow: 0 -14px 30px rgb(0 0 0 / 0.55); }

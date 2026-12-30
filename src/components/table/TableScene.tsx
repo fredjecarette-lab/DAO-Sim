@@ -34,6 +34,7 @@ import {
   tableGames,
   tableGreeting,
   tableProgress,
+  tableSeat,
   tableSkill,
   tookPeek,
   wishCost,
@@ -120,7 +121,8 @@ export const TableScene: React.FC<{
   const [gesture, setGesture] = useState<{ kind: FigureAct; n: number } | null>(null);
   const [mood, setMood] = useState<{ glyph: string; n: number } | null>(null);
   const [full, setFull] = useState<string | null>(null);
-  const [dress, setDress] = useState(() => (late ? lateDress : tableDress)(game, c, Date.now()));
+  const [seat] = useState(() => tableSeat(game, c.id));
+  const [dress, setDress] = useState(() => (late ? lateDress : tableDress)(game, c, Date.now(), seat));
   const games = tableGames(words);
   const p = tableProgress(game, c.id);
   const live = useRef({ game, talk, late });
@@ -153,7 +155,7 @@ export const TableScene: React.FC<{
     if (v === late) return;
     haptic.turn();
     setLate(v);
-    setDress((v ? lateDress : tableDress)(game, c, Date.now()));
+    setDress((v ? lateDress : tableDress)(game, c, Date.now(), seat));
     const l = line(v ? "night" : "day", v ? words.greet.night : words.greet.day);
     if (l) speak(l, "lean", v ? "♥" : undefined);
   };
@@ -165,7 +167,7 @@ export const TableScene: React.FC<{
     setN((x) => x + 1);
     setPhase("play");
     // A dress you chose, or simply a new sitting's: never changed in the middle of a round.
-    setDress((late ? lateDress : tableDress)(game, c, Date.now()));
+    setDress((late ? lateDress : tableDress)(game, c, Date.now(), seat));
     beats.current = { moves: 0, quip: 0, told: beats.current.told };
     speak(words.pick[id] ?? "", words.love?.includes(id) ? "proud" : words.poor === id ? "sulk" : "nod");
   };
@@ -236,7 +238,7 @@ export const TableScene: React.FC<{
     if (r.end === "won") sound.pluck();
     setTalk(null);
     const good = r.good || (tableProgress(next, c.id).run?.[which] ?? 0) >= 2;
-    if (late) setDress(lateDress(live.current.game, c, now, r.end === "won"));
+    if (late) setDress(lateDress(live.current.game, c, now, seat, r.end === "won"));
     setRound({ end: r.end, good, line: r.line, pays });
     setPhase("after");
     speak(line(r.end, r.end === "won" ? words.lost : r.end === "lost" ? words.won : words.draw) ?? "", r.end === "won" ? "sulk" : r.end === "lost" ? "proud" : "laugh", r.end === "won" ? "♥" : "♪");
@@ -347,14 +349,14 @@ export const TableScene: React.FC<{
             </div>
           )}
           {talk && read && (
-            <button type="button" data-haptic="none" onClick={() => setRead(false)} className="tb-chip tb-answer pressable shrink-0 self-end">
-              Answer ›
+            <button type="button" data-haptic="none" onClick={() => setRead(false)} className="answer answer-night tb-answer pressable shrink-0">
+              Answer
             </button>
           )}
           {talk && !read && (
             <div className="flex shrink-0 flex-col items-end gap-1.5">
               {talk.replies.map((r, i) => (
-                <button key={i} type="button" data-haptic="none" onClick={() => reply(talk, i)} className="tb-chip tb-answer pressable" style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
+                <button key={i} type="button" data-haptic="none" onClick={() => reply(talk, i)} className="answer answer-night tb-answer pressable" style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
                   {personalize(r.say)}
                 </button>
               ))}
@@ -376,7 +378,7 @@ export const TableScene: React.FC<{
               {due && (
                 <div>
                   <p className="mb-2 px-1 text-[13.5px] italic leading-snug text-white/90"><Said text={askLine} /></p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-2 gap-2">
                     {checkInMoods(words).map((m) => (
                       <button
                         key={m.mood}
@@ -388,7 +390,7 @@ export const TableScene: React.FC<{
                           act((prev) => answerCheckIn(prev, c.id, m.mood, Date.now()));
                           speak(words.checkIn.moods[m.mood]!.back, m.mood === "good" ? "laugh" : "lean", "♥");
                         }}
-                        className="tb-chip pressable"
+                        className="answer answer-night tb-answer tb-ask pressable"
                       >
                         {personalize(m.say)}
                       </button>

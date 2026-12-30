@@ -7905,6 +7905,37 @@ test("the table pays five rounds a day, remembers what you said and grants a wis
   assert.ok(g.companions.filter((c) => c.gender === "male").every((c) => !T.lateTable(c) && T.peekCards(g, c).length === 0));
 });
 
+test("the game table dresses them from the finest pictures, all cut out, a new one each sitting", async () => {
+  const { dayPool, latePool, tableDress, lateDress, tableSeat, satDown } = await import("../src/game/gameTable");
+  const CUT = (await import("../src/data/cutouts.json")).default as Record<string, number[]>;
+  const REALM_MAIDENS = ["yunxi", "chilian", "fengzhi", "xuanji", "lengshuang", "fengling", "yemo", "huaqing", "xinglan", "chiyue"];
+  let state = normalizeState(fresh());
+  const keyOf = (c: string, d: { url: string; slot?: string }) => (d.slot ? `${c}_${d.slot}` : d.url.split("/").pop()!.replace(/\.\w+$/, "").replace(/-[\w-]{8}$/, ""));
+  for (const c0 of state.companions) {
+    const c = { ...c0, affection: 100, trust: 100 };
+    for (let week = 0; week < 4; week++) {
+      const now = Date.UTC(2026, 11, 30) + week * 7 * 86_400_000;
+      const pool = dayPool(c, now);
+      if (REALM_MAIDENS.includes(c.id)) assert.ok(pool.length >= 3, `${c.id} has only ${pool.length} pictures for the table`);
+      for (const d of pool) assert.ok(CUT[keyOf(c.id, d)] || !REALM_MAIDENS.includes(c.id), `${keyOf(c.id, d)} has no cut-out`);
+    }
+    for (const d of REALM_MAIDENS.includes(c.id) ? latePool(c) : []) assert.ok(CUT[keyOf(c.id, d)], `${d.url} has no cut-out`);
+  }
+  const her = { ...state.companions.find((c) => c.id === "yunxi")!, affection: 100, trust: 100 };
+  const now = Date.UTC(2026, 11, 30);
+  const seen = new Set<string>();
+  let last = "";
+  for (let i = 0; i < 6; i++) {
+    const d = tableDress(state, her, now, tableSeat(state, her.id));
+    assert.notEqual(d.url, last, "the same dress twice running");
+    last = d.url;
+    seen.add(d.url);
+    state = satDown(state, her.id);
+  }
+  assert.ok(seen.size >= 4);
+  assert.notEqual(lateDress(state, her, now, 0).url, lateDress(state, her, now, 1).url);
+});
+
 test("the maidens’ gossip is whole: every line keyed to what is real, and a view of everyone", async () => {
   const { GOSSIP } = await import("../src/data/tables/gossip");
   const { CHOICE_CONSEQUENCES } = await import("../src/data/consequences/choices");

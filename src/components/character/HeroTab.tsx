@@ -547,7 +547,7 @@ const SetRow: React.FC<{ s: HeroSet; onWear?: (key: string) => void; onHunt?: ()
               className={cx(
                 "h-1.5 flex-1 rounded-full",
                 s.tiers.some((t) => t.pieces === i) ? "ml-1.5" : i > 0 && "ml-0.5",
-                i < s.worn ? "bg-[#593b8b]" : i < s.reach ? "bg-[#593b8b]/35" : "bg-ink/10"
+                i < s.worn ? "bar-violet" : i < s.reach ? "bar-violet opacity-40" : "bar-groove"
               )}
             />
           ))}

@@ -107,9 +107,9 @@ export const CourtScene: React.FC<{
                 onRule(i);
                 next();
               }}
-              className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
+              className="answer pressable"
             >
-              <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+              <span aria-hidden className="answer-mark font-heading text-[13px]">
                 {NUM[i]}
               </span>
               <span className="min-w-0 flex-1">

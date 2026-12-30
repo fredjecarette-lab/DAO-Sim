@@ -17,10 +17,10 @@ const shen = "/src/assets/images/portrait_shen_lian_1794841688556.webp"; // serv
 const dragon = "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp"; // served as a file by server.ts
 const garden = "/src/assets/images/spirit_herb_garden_1794843101433.webp"; // served as a file by server.ts
 const vista = "/src/assets/images/sect_village_vista_1794841687084.webp"; // served as a file by server.ts
-// Stand-ins for future cut-out figures (any transparent picture will do for the layout).
-import cutReady from "../art/gemini/creatures/relic_ruins_exiled_genius_echo.webp";
-import cutStrike from "../art/gemini/creatures/frostveil_steppe_frozen_bannerman.webp";
-import cutAlly from "../art/gemini/creatures/abyss_underways_yinsi.webp";
+// The game's own cut-out figures, as the hunt draws them (HuntPanel).
+import { artFor } from "../data/artRegistry";
+const fig = (group: "hero" | "companions", id: string) => artFor(`figures/${group}`, id, "tile") ?? artFor(`figures/${group}`, id);
+const HERO_FIGURE = { ready: fig("hero", "ready")!, strike: fig("hero", "blade_strike"), walk: fig("hero", "walk"), hurt: fig("hero", "hurt") };
 
 const Z0 = ZONES[0];
 const byId = (id: string) => [...ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss])].find((m) => m.id === id)!;
@@ -37,27 +37,27 @@ const CASES: Case[] = [
   {
     label: "Blade · art · companion strike · crit 30%",
     fightMs: 6000,
-    props: { monster: byId("bamboo_hollows_withered_shade"), heroPortrait: heroImg, heroMs: 1400, foeMs: 2100, hit: 142, foeHit: 38, combatStyle: "blade", crit: 0.3, backdrop: dragon, respawnMs: 2500, companion: { name: "Lin Yue", portrait: linYue, perks: ["strike"] } },
+    props: { monster: byId("bamboo_hollows_withered_shade"), heroPortrait: heroImg, heroFigure: HERO_FIGURE, heroMs: 1400, foeMs: 2100, hit: 142, foeHit: 38, combatStyle: "blade", crit: 0.3, backdrop: dragon, respawnMs: 2500, companion: { name: "Lin Yue", portrait: linYue, figure: fig("companions", "linyue"), perks: ["strike"] } },
   },
   {
     label: "Flying sword · no art · companion weaken",
     fightMs: 5000,
-    props: { monster: Z0.monsters[0], heroPortrait: heroImg, heroMs: 1200, foeMs: 1900, hit: 88, foeHit: 21, combatStyle: "flyingsword", crit: 0.15, backdrop: garden, respawnMs: 2500, companion: { name: "Bai Ruoxi", portrait: bai, perks: ["weaken"] } },
+    props: { monster: Z0.monsters[0], heroPortrait: heroImg, heroFigure: { ...HERO_FIGURE, strike: fig("hero", "flyingsword_cast") }, heroMs: 1200, foeMs: 1900, hit: 88, foeHit: 21, combatStyle: "flyingsword", crit: 0.15, backdrop: garden, respawnMs: 2500, companion: { name: "Bai Ruoxi", portrait: bai, figure: fig("companions", "ruoxi"), perks: ["weaken"] } },
   },
   {
     label: "Spellcraft · art · companion crit mark · ink mountains",
     fightMs: 7000,
-    props: { monster: byId("bamboo_hollows_mistweaver_moth"), heroPortrait: heroImg, heroMs: 1600, foeMs: 2300, hit: 1230, foeHit: 240, combatStyle: "spellcraft", crit: 0.1, respawnMs: 2500, companion: { name: "Shen Lian", portrait: shen, perks: ["crit"] } },
+    props: { monster: byId("bamboo_hollows_mistweaver_moth"), heroPortrait: heroImg, heroFigure: { ...HERO_FIGURE, strike: fig("hero", "spellcraft_cast") }, heroMs: 1600, foeMs: 2300, hit: 1230, foeHit: 240, combatStyle: "spellcraft", crit: 0.1, respawnMs: 2500, companion: { name: "Shen Lian", portrait: shen, figure: fig("companions", "shenlian"), perks: ["crit"] } },
   },
   {
     label: "Blade · guard companion · art",
     fightMs: 6000,
-    props: { monster: byId("misty_thickets_shrine_lion"), heroPortrait: heroImg, heroMs: 1300, foeMs: 1500, hit: 610, foeHit: 95, combatStyle: "blade", crit: 0.2, backdrop: vista, respawnMs: 2500, companion: { name: "Lin Yue", portrait: linYue, perks: ["guard"] } },
+    props: { monster: byId("misty_thickets_shrine_lion"), heroPortrait: heroImg, heroFigure: HERO_FIGURE, heroMs: 1300, foeMs: 1500, hit: 610, foeHit: 95, combatStyle: "blade", crit: 0.2, backdrop: vista, respawnMs: 2500, companion: { name: "Lin Yue", portrait: linYue, figure: fig("companions", "linyue"), perks: ["guard"] } },
   },
   {
     label: "Spellcraft · mend companion · no art",
     fightMs: 5000,
-    props: { monster: Z0.monsters[3], heroPortrait: heroImg, heroMs: 1500, foeMs: 2000, hit: 77, foeHit: 19, combatStyle: "spellcraft", crit: 0.2, backdrop: dragon, respawnMs: 2500, companion: { name: "Bai Ruoxi", portrait: bai, perks: ["mend"] } },
+    props: { monster: Z0.monsters[3], heroPortrait: heroImg, heroFigure: { ...HERO_FIGURE, strike: fig("hero", "spellcraft_cast") }, heroMs: 1500, foeMs: 2000, hit: 77, foeHit: 19, combatStyle: "spellcraft", crit: 0.2, backdrop: dragon, respawnMs: 2500, companion: { name: "Bai Ruoxi", portrait: bai, figure: fig("companions", "ruoxi"), perks: ["mend"] } },
   },
   {
     label: "Old call (no clock), blade, no companion, no portrait",
@@ -66,9 +66,9 @@ const CASES: Case[] = [
     props: { monster: byId("bamboo_hollows_ruin_scavenger"), heroMs: 1100, foeMs: 1700, hit: 55, foeHit: 12, combatStyle: "blade" },
   },
   {
-    label: "Cut-out figures (stand-ins) · blade · glint companion",
+    label: "No portrait · blade · glint companion",
     fightMs: 6000,
-    props: { monster: byId("bamboo_hollows_ironclaw_fox"), heroFigure: { ready: cutReady, strike: cutStrike }, heroMs: 1400, foeMs: 2000, hit: 300, foeHit: 50, combatStyle: "blade", crit: 0.25, backdrop: garden, respawnMs: 2500, companion: { name: "Yinsi", figure: cutAlly, perks: ["spoils"] } },
+    props: { monster: byId("bamboo_hollows_ironclaw_fox"), heroFigure: HERO_FIGURE, heroMs: 1400, foeMs: 2000, hit: 300, foeHit: 50, combatStyle: "blade", crit: 0.25, backdrop: garden, respawnMs: 2500, companion: { name: "Ye Wan'er", figure: fig("companions", "waner"), perks: ["spoils"] } },
   },
 ];
 

@@ -150,7 +150,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(-1);
                   }}
                   aria-label="Previous illustration"
-                  className="pressable absolute left-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
+                  className="pressable absolute left-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full round-lacquer"
                 >
                   <InkIcon name="back" size={20} />
                 </button>
@@ -161,7 +161,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(1);
                   }}
                   aria-label="Next illustration"
-                  className="pressable absolute right-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
+                  className="pressable absolute right-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full round-lacquer"
                 >
                   <InkIcon name="chevronRight" size={20} />
                 </button>

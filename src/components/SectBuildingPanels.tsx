@@ -790,8 +790,8 @@ export const TrainingGroundsPanel: React.FC<{
             {picked && prog && (
               <div className="mt-3 flex items-center gap-2 text-[11.5px] tabular-nums text-ink-3">
                 <span className="shrink-0 font-bold text-ink-2">Lv.{picked.level}</span>
-                <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-paper-4">
-                  <span className="block h-full origin-left rounded-full bg-jade" style={{ transform: `scaleX(${prog.ratio})` }} />
+                <span className="h-1.5 min-w-0 flex-1 bar-groove overflow-hidden rounded-full">
+                  <span className="block h-full origin-left rounded-full bar-jade" style={{ transform: `scaleX(${prog.ratio})` }} />
                 </span>
                 <span className="shrink-0">{formatNum(prog.left)} XP to Lv.{picked.level + 1}</span>
               </div>

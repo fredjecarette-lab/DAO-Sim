@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Piece } from "./playArt";
 import { CultivationStyles, InkBurst, ScaleMeter } from "./cultivationPieces";
 
 /**
@@ -270,13 +271,10 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
               data-state={state}
             >
               <span aria-hidden="true" key={wrong === i ? `w${misses}` : "s"} className={`cm-star-body ${wrong === i ? "cv-shake" : ""}`}>
-                <svg viewBox="-12 -12 24 24" className="cm-star-svg" style={{ animationDelay: `${-(i * 0.77) % 3}s` }}>
-                  <circle className="cm-halo" r="10" />
-                  <path className="cm-glint cm-glint-dim" d="M0 -8 Q1 -1 8 0 Q1 1 0 8 Q-1 1 -8 0 Q-1 -1 0 -8 Z" />
-                  <path className="cm-glint cm-glint-lit" d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10 Z" />
-                  <path className="cm-glint cm-glint-bad" d="M0 -9 Q1.2 -1.2 9 0 Q1.2 1.2 0 9 Q-1.2 1.2 -9 0 Q-1.2 -1.2 0 -9 Z" />
-                  <circle className="cm-core" r="1.8" />
-                </svg>
+                <span className="cm-star-svg" style={{ animationDelay: `${-(i * 0.77) % 3}s` }}>
+                  <span className="cm-halo" />
+                  <Piece id="star" className="cm-star-art" />
+                </span>
               </span>
             </button>
           );
@@ -299,22 +297,15 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
 const STAR_CSS = `
 .cm-sky { background: radial-gradient(120% 100% at 50% 30%, rgba(30,26,40,.18) 0%, rgba(10,10,16,.55) 100%); }
 .cm-star { -webkit-tap-highlight-color: transparent; }
-.cm-star-body { display: block; width: 26px; height: 26px; }
-.cm-star-svg { width: 100%; height: 100%; overflow: visible; transition: transform 320ms cubic-bezier(.16,1,.3,1); animation: cmTwinkle 3s ease-in-out infinite; }
-.cm-halo { fill: rgba(243,230,200,.16); transition: opacity 320ms ease; opacity: .7; }
-.cm-glint { transition: opacity 260ms ease; }
-.cm-glint-dim { fill: #dcd2bb; opacity: .82; }
-.cm-glint-lit { fill: #f5d78a; opacity: 0; }
-.cm-glint-bad { fill: #d66054; opacity: 0; }
-.cm-core { fill: #fffaf0; opacity: .9; }
-.cm-star[data-state="lit"] .cm-star-svg { transform: scale(1.22); animation: none; }
-.cm-star[data-state="lit"] .cm-halo { fill: rgba(232,185,84,.32); opacity: 1; }
-.cm-star[data-state="lit"] .cm-glint-dim { opacity: 0; }
-.cm-star[data-state="lit"] .cm-glint-lit { opacity: 1; }
-.cm-star[data-state="wrong"] .cm-star-svg { animation: none; }
-.cm-star[data-state="wrong"] .cm-halo { fill: rgba(184,69,60,.4); opacity: 1; }
-.cm-star[data-state="wrong"] .cm-glint-dim { opacity: 0; }
-.cm-star[data-state="wrong"] .cm-glint-bad { opacity: 1; }
+.cm-star-body { display: block; width: 34px; height: 34px; }
+.cm-star-svg { position: relative; display: block; width: 100%; height: 100%; transition: transform 320ms cubic-bezier(.16,1,.3,1); animation: cmTwinkle 3s ease-in-out infinite; }
+.cm-star-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(.45) brightness(.86); }
+.cm-halo { position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,120,.75), rgba(255,190,80,.22) 55%, transparent); opacity: .16; transition: opacity 260ms ease; }
+.cm-star[data-state] .cm-star-svg { transform: scale(1.2); animation: none; }
+.cm-star[data-state="lit"] .cm-star-art { filter: brightness(1.22); }
+.cm-star[data-state="lit"] .cm-halo { opacity: 1; }
+.cm-star[data-state="wrong"] .cm-star-art { filter: sepia(1) hue-rotate(-50deg) saturate(3.4) brightness(.8); }
+.cm-star[data-state="wrong"] .cm-halo { background: radial-gradient(closest-side, rgba(230,84,66,.8), rgba(184,50,40,.25) 55%, transparent); opacity: 1; }
 @keyframes cmTwinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.86); opacity: .72; } }
 .cm-draw { transform-box: fill-box; transform-origin: 0% 50%; animation: cmDraw 420ms cubic-bezier(.16,1,.3,1) both; }
 @keyframes cmDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }

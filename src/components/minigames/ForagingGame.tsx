@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Ground, paintedProps, shuffled } from "./playArt";
 import { DrainMeter, FernClump, GatherHud, GatherStyle, InkBurst, SpiritHerb } from "./gatherPieces";
 
 const ROUNDS = 3;
@@ -10,6 +11,10 @@ const TILES = 12;
 const LEAD_MS = 300;
 const HINT_DELAY_MS = 250;
 const GAP_MS = 450;
+
+/** Plants that make the thicket, and the herbs worth finding under them. */
+const PLANTS = ["dew_grass", "cloud_fern", "mist_mint", "star_grass"];
+const HERBS = ["spirit_ginseng", "frost_lotus", "nine_leaf_grass", "snow_lotus", "glowcap"];
 
 type Outcome = { found: boolean; speed: number };
 type Mark = { tile: number; kind: "found" | "wrong" | "reveal" };
@@ -24,6 +29,11 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const roundMs = Math.round(2400 - difficulty * 700);
   const hintMs = Math.round(750 - difficulty * 350);
   const reduce = useReducedMotion();
+  const [thicket] = useState(() => {
+    const have = paintedProps(PLANTS);
+    return Array.from({ length: TILES }, (_, i) => have[(i * 7 + Math.floor(i / 4)) % have.length]);
+  });
+  const [herbs] = useState(() => shuffled(paintedProps(HERBS)));
 
   const [round, setRound] = useState(-1);
   const [target, setTarget] = useState<number | null>(null);
@@ -174,6 +184,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       <div className="mg-stage w-full p-2">
+        <Ground id="forage" at="50% 96%" zoom={150} light={1.7} />
         <div className="grid w-full gap-1" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
           {Array.from({ length: TILES }, (_, i) => {
             const m = mark.find((x) => x.tile === i);
@@ -196,7 +207,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 <span
                   key={m?.kind === "wrong" ? `w-${outcomes.length}` : "f"}
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-[6%] ${m?.kind === "wrong" ? "gp-shake" : ""}`}
+                  className={`pointer-events-none absolute inset-[-16%] ${m?.kind === "wrong" ? "gp-shake" : ""}`}
                 >
                   <span
                     className="block h-full w-full"
@@ -204,7 +215,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                       transform: `translate(${((i * 37) % 9) - 4}px, ${((i * 23) % 7) - 3}px) rotate(${((i * 53) % 13) - 6}deg) scale(${0.88 + ((i * 29) % 21) / 100})`,
                     }}
                   >
-                    <FernClump variant={(i * 7) % 4} dim={herb} />
+                    <FernClump plant={thicket[i]} flip={i % 2 === 1} dim={herb} />
                   </span>
                 </span>
 
@@ -212,10 +223,10 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 {herb && (
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-[22%] ${m.kind === "found" ? "gp-pop" : "gp-fade-in"}`}
+                    className={`pointer-events-none absolute inset-[-10%] ${m.kind === "found" ? "gp-pop" : "gp-fade-in"}`}
                     style={{ opacity: m.kind === "reveal" ? 0.6 : 1 }}
                   >
-                    <SpiritHerb />
+                    <SpiritHerb herb={herbs[(outcomes.length - 1 + herbs.length) % herbs.length]} />
                   </span>
                 )}
 
@@ -264,7 +275,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                     x={50}
                     y={50}
                     tone={m.kind === "found" ? "gold" : "miss"}
-                    size={m.kind === "found" ? 96 : 70}
+                    size={m.kind === "found" ? 130 : 80}
                   />
                 )}
               </button>

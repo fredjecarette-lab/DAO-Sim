@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Piece } from "./playArt";
 import { CultivationStyles } from "./cultivationPieces";
 
 /**
@@ -113,7 +114,7 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
     : "Hold to draw it in";
 
   return (
-    <div className="flex select-none flex-col items-center gap-4">
+    <div className="flex select-none flex-col items-center gap-3">
       <CultivationStyles />
       <style>{QI_CSS}</style>
       <p className="mg-prompt">
@@ -121,15 +122,6 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
       </p>
 
       <div className="qi-vessel" data-zone={inZone ? "" : undefined} data-over={over ? "" : undefined}>
-        {/* Lotus finial above the vessel */}
-        <svg aria-hidden="true" viewBox="0 0 80 30" className="qi-finial">
-          <path d="M40 3 C34 10 33 17 40 24 C47 17 46 10 40 3 Z" fill="#2a2620" stroke="#d9b465" strokeWidth="1.3" />
-          <path d="M40 24 C31 23 25 17 24 11 C31 12 36 16 40 24 Z" fill="#1b1a1f" stroke="#d9b465" strokeWidth="1.1" />
-          <path d="M40 24 C49 23 55 17 56 11 C49 12 44 16 40 24 Z" fill="#1b1a1f" stroke="#d9b465" strokeWidth="1.1" />
-          <path d="M18 27 H62" stroke="#d9b465" strokeWidth="1.6" strokeLinecap="round" />
-          <circle cx="40" cy="12" r="1.6" fill="#ecc66e" />
-        </svg>
-
         {/* Measure ticks, like marks on an incense clock */}
         <svg aria-hidden="true" viewBox="0 0 10 100" preserveAspectRatio="none" className="qi-ticks">
           {Array.from({ length: 9 }, (_, k) => (
@@ -163,12 +155,8 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
           <span aria-hidden="true" className="qi-glass" />
         </div>
 
-        {/* Bronze stand */}
-        <svg aria-hidden="true" viewBox="0 0 90 26" className="qi-stand">
-          <path d="M14 4 H76 L70 14 H20 Z" fill="#2a2620" stroke="#d9b465" strokeWidth="1.3" strokeLinejoin="round" />
-          <path d="M24 9 h6 M36 9 h6 M48 9 h6 M60 9 h6" stroke="#d9b465" strokeOpacity=".55" strokeWidth="1.2" />
-          <path d="M24 14 L18 24 M66 14 L72 24 M45 14 V23" stroke="#8a6a2e" strokeWidth="3" strokeLinecap="round" />
-        </svg>
+        <span aria-hidden="true" className="qi-aura" data-tone={over ? "red" : inZone ? "gold" : undefined} style={{ opacity: 0.25 + fill / 130 }} />
+        <Piece id="vessel" className="qi-bronze" />
       </div>
 
       <button
@@ -189,26 +177,26 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
 };
 
 const QI_CSS = `
-.qi-vessel { position: relative; width: 64px; height: 236px; margin: 26px 0 22px; }
-.qi-finial { position: absolute; left: 50%; top: -27px; width: 80px; height: 30px; transform: translateX(-50%); z-index: 2; }
-.qi-stand { position: absolute; left: 50%; bottom: -24px; width: 90px; height: 26px; transform: translateX(-50%); z-index: 2; }
-.qi-ticks { position: absolute; left: -16px; top: 0; width: 10px; height: 100%; }
+.qi-vessel { --q: min(226px, 27vh); position: relative; width: calc(var(--q) * .37); height: var(--q); margin: calc(var(--q) * .33) 0 calc(var(--q) * .31); }
+.qi-bronze { position: absolute; z-index: 2; left: 50%; top: -32.8%; height: 163.7%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 12px 12px rgba(0,0,0,.55)); }
+.qi-aura { position: absolute; z-index: -1; inset: -12% -130%; background: radial-gradient(closest-side, rgba(120,255,200,.6), rgba(70,200,150,.2) 55%, transparent); transition: opacity 120ms linear; }
+.qi-aura[data-tone="gold"] { background: radial-gradient(closest-side, rgba(255,226,140,.8), rgba(255,190,80,.25) 55%, transparent); }
+.qi-aura[data-tone="red"] { background: radial-gradient(closest-side, rgba(255,120,90,.7), rgba(200,50,40,.25) 55%, transparent); }
+.qi-ticks { position: absolute; left: -15px; top: 0; width: 9px; height: 100%; }
 .qi-tube {
-  position: absolute; inset: 0; overflow: hidden; border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(10,10,14,.62) 0%, rgba(22,22,28,.36) 45%, rgba(10,10,14,.62) 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(217,180,101,.62), inset 0 0 0 5px rgba(8,8,11,.4), inset 0 0 0 6px rgba(217,180,101,.16), 0 8px 26px rgba(0,0,0,.5);
-  -webkit-mask-image: -webkit-radial-gradient(white, black); /* keep the clip round on Android WebView */
+  position: absolute; inset: -1% 0; overflow: hidden; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(4,20,16,.78) 0%, rgba(24,52,44,.5) 45%, rgba(4,20,16,.78) 100%);
 }
 .qi-zone {
   position: absolute; left: 0; right: 0;
-  background: linear-gradient(90deg, rgba(232,185,84,.08), rgba(232,185,84,.24) 50%, rgba(232,185,84,.08));
+  background: linear-gradient(90deg, rgba(255,214,120,.25), rgba(255,226,150,.5) 50%, rgba(255,214,120,.25));
 }
 .qi-zone-edge { position: absolute; left: 0; right: 0; pointer-events: none; box-shadow: inset 0 1px 0 rgba(236,198,110,.85), inset 0 -1px 0 rgba(236,198,110,.85); }
 .qi-fill { position: absolute; inset: 0; will-change: transform; }
 .qi-layer { position: absolute; inset: 0; transition: opacity 260ms ease; }
-.qi-mist { background: linear-gradient(0deg, rgba(47,125,97,.55) 0%, rgba(79,165,132,.3) 45%, rgba(160,214,190,.36) 86%, rgba(226,240,230,.62) 100%); }
-.qi-gold { background: linear-gradient(0deg, rgba(128,90,30,.62) 0%, rgba(214,168,76,.34) 45%, rgba(240,210,140,.55) 86%, rgba(252,238,200,.85) 100%); }
-.qi-red { background: linear-gradient(0deg, rgba(110,32,28,.62) 0%, rgba(184,69,60,.44) 45%, rgba(214,96,84,.6) 86%, rgba(244,176,156,.85) 100%); }
+.qi-mist { background: radial-gradient(70% 34% at 50% 12%, rgba(236,255,246,.85), transparent), linear-gradient(90deg, rgba(4,60,38,.55), rgba(150,255,212,.35) 42%, rgba(4,60,38,.5)), linear-gradient(0deg, #0c6b45 0%, #25a873 40%, #74e8b6 84%, #dcfff0 100%); }
+.qi-gold { background: radial-gradient(70% 34% at 50% 12%, rgba(255,253,236,.95), transparent), linear-gradient(90deg, rgba(120,66,6,.5), rgba(255,240,180,.35) 42%, rgba(120,66,6,.45)), linear-gradient(0deg, #a5630f 0%, #e6a636 40%, #ffdc86 84%, #fffbe2 100%); }
+.qi-red { background: linear-gradient(90deg, rgba(70,6,4,.5), rgba(255,200,170,.3) 42%, rgba(70,6,4,.45)), linear-gradient(0deg, #7c130d 0%, #cf3a26 40%, #ff9468 84%, #ffe2cc 100%); }
 .qi-surface { position: absolute; left: -150%; top: -6px; width: 300%; height: 12px; animation: qiWave 2.4s linear infinite; }
 @keyframes qiWave { from { transform: translateX(0); } to { transform: translateX(50%); } }
 .qi-wisps { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -218,17 +206,16 @@ const QI_CSS = `
 @keyframes qiWisp { 0% { opacity: 0; transform: translateY(30%) scaleY(.7); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-25%) scaleY(1.1); } }
 .qi-glass {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(90deg, transparent 18%, rgba(255,255,255,.14) 26%, transparent 36%, transparent 74%, rgba(0,0,0,.25) 100%);
+  background: linear-gradient(90deg, rgba(0,0,0,.35) 0%, transparent 14%, rgba(255,255,255,.42) 20%, rgba(255,255,255,.08) 30%, transparent 40%, transparent 78%, rgba(255,255,255,.2) 88%, rgba(0,0,0,.35) 100%);
 }
-.qi-bracket { position: absolute; left: -9px; right: -9px; pointer-events: none; }
-.qi-bracket::before, .qi-bracket::after, .qi-bracket-glow::before, .qi-bracket-glow::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; }
-.qi-bracket::before { left: 0; border: 1.5px solid #e2b85c; border-right: 0; border-radius: 3px 0 0 3px; }
-.qi-bracket::after { right: 0; border: 1.5px solid #e2b85c; border-left: 0; border-radius: 0 3px 3px 0; }
+.qi-bracket { position: absolute; z-index: 3; left: -11px; right: -11px; pointer-events: none; }
+.qi-bracket::before, .qi-bracket::after, .qi-bracket-glow::before, .qi-bracket-glow::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; }
+.qi-bracket::before { left: 0; border: 2.5px solid #ffd98a; border-right: 0; border-radius: 3px 0 0 3px; }
+.qi-bracket::after { right: 0; border: 2.5px solid #ffd98a; border-left: 0; border-radius: 0 3px 3px 0; }
 .qi-bracket-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 220ms ease; }
 .qi-bracket-glow::before { left: -3px; border-left: 2px solid #f6dc95; box-shadow: -4px 0 10px rgba(232,185,84,.6); }
 .qi-bracket-glow::after { right: -3px; border-right: 2px solid #f6dc95; box-shadow: 4px 0 10px rgba(232,185,84,.6); }
 .qi-vessel[data-zone] .qi-bracket-glow { opacity: 1; }
-.qi-vessel[data-over] .qi-tube { box-shadow: inset 0 0 0 1.5px rgba(214,96,84,.85), inset 0 0 0 5px rgba(8,8,11,.4), inset 0 0 0 6px rgba(214,96,84,.2), 0 8px 26px rgba(0,0,0,.5); }
 @media (prefers-reduced-motion: reduce) {
   .qi-surface, .qi-wisp { animation: none; }
   .qi-wisp { opacity: .35; }

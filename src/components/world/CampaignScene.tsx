@@ -116,7 +116,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
         type="button"
         onClick={closeScene}
         aria-label="Close"
-        className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
+        className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full round-lacquer"
       >
         <InkIcon name="close" size={18} />
       </button>
@@ -380,16 +380,16 @@ const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct:
               {before}% → {after}%
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-white/20">
+          <div className="h-2 bar-groove overflow-hidden rounded-full">
             <div className="h-full" style={{ width: `${(before / full) * 100}%` }}>
-              <div className="cs-bar h-full rounded-full bg-jade" style={{ ["--cs-to" as string]: ours }} />
+              <div className="cs-bar h-full rounded-full bar-jade" style={{ ["--cs-to" as string]: ours }} />
             </div>
           </div>
         </div>
         <div>
           <div className="mb-0.5 text-[11px] font-semibold text-white/90">{target.enemyName}’s line</div>
-          <div className="h-2 overflow-hidden rounded-full bg-white/20">
-            <div className="cs-bar h-full rounded-full bg-vermilion" style={{ ["--cs-to" as string]: 0 }} />
+          <div className="h-2 bar-groove overflow-hidden rounded-full">
+            <div className="cs-bar h-full rounded-full bar-cinnabar" style={{ ["--cs-to" as string]: 0 }} />
           </div>
         </div>
       </div>

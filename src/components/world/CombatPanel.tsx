@@ -462,7 +462,7 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
           />
         </div>
       )}
-      <button type="button" onClick={onDone} aria-label="Close" className="absolute right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white">
+      <button type="button" onClick={onDone} aria-label="Close" className="absolute right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full round-lacquer">
         <InkIcon name="close" size={18} />
       </button>
       <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">

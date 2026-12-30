@@ -29,9 +29,9 @@ export const ItemLoreNotes: React.FC<{ game: GameState; lore: { kind: LoreKind; 
         {v.next && (
           <div className="flex items-center gap-2 opacity-75">
             <Seal glyph={GLYPH[v.tier]} tone="muted" size={20} className="shrink-0" label={`Note ${NUMERAL[v.tier]}`} />
-            <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-ink/10">
+            <span className="relative h-1 flex-1 bar-groove overflow-hidden rounded-full">
               <span
-                className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-gold/70"
+                className="absolute inset-y-0 left-0 w-full origin-left rounded-full bar-gold"
                 style={{ transform: `scaleX(${Math.min(1, v.next.have / v.next.need)})` }}
               />
             </span>

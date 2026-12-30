@@ -10,9 +10,11 @@ import { DOMAIN_COURTS, domainStage } from "../data/domains";
 import { computeRomanceStage } from "../data/gameData";
 import { tableWords, TABLE_GAMES, type TableAsk, type TableGame, type TableMood, type TableTalk, type TableWish, type TableWords } from "../data/tables";
 import { hasSeenArt } from "./artSeen";
+import { gossipTalks, madeTalk, newsTalks, pickGossip, tablesTalk, viewAsks } from "./gossip";
 import { bondLine, withBond, type BondDelta } from "./bond";
 import { incomeStones } from "./incomeStones";
 import { withFavour } from "./realmHall";
+import { gossipOf } from "../data/tables/gossip";
 
 export interface TableProgress {
   /** Rounds played, and how they went. */
@@ -24,6 +26,9 @@ export interface TableProgress {
   run?: Partial<Record<TableGame, number>>;
   best?: Partial<Record<TableGame, number>>;
   lastAt?: number;
+  /** The last round here, for the other maidens to talk about; and when this one last had such talk to hand. */
+  last?: { game: TableGame; end: "won" | "lost" | "drawn"; at: number };
+  heardAt?: number;
   /** How the last round went, until they have said something about it. */
   after?: "won" | "lost" | null;
   /** The last time they asked how you were, and what you said. */
@@ -156,14 +161,37 @@ export function answerCheckIn(state: GameState, id: string, mood: TableMood, now
   return put(bond(state, id, { trust: 1 }), id, { askedAt: now, mood, recall: m.later });
 }
 
-/** What they talk about next between two moves: something new first; once all of it is told, the oldest again. */
-export function nextTableTalk(state: GameState, words: TableWords, late: boolean, skip: readonly string[] = []): TableTalk | undefined {
-  const told = tableProgress(state, words.id).told ?? [];
-  const open = words.talks.filter((t) => (late || !t.night) && !skip.includes(t.id));
+/** What they talk about next between two moves. A maiden first has news of you (one a sitting: your last deed, or whose
+ *  table you have been at), then her own days and gossip about the others in turn (game/gossip.ts); everyone else, their
+ *  own small talk. Something new first; once all of it is told, the oldest again. */
+export function nextTableTalk(state: GameState, words: TableWords, late: boolean, skip: readonly string[] = [], now = Date.now()): TableTalk | undefined {
+  const id = words.id;
+  const told = tableProgress(state, id).told ?? [];
+  const made = (x: string) => x.startsWith(`${id}_news_`) || x.startsWith(`${id}_tables_`);
+  if (!skip.some(made)) {
+    const news = tablesTalk(state, id, now) ?? newsTalks(state, id, now)[0];
+    if (news) return news;
+  }
+  const own = words.talks.filter((t) => (late || !t.night) && !skip.includes(t.id));
   // The late table opens with what is said only there.
-  const fresh = open.filter((t) => !told.includes(t.id));
-  if (fresh.length) return (late ? fresh.find((t) => t.night) : undefined) ?? fresh[0];
-  return told.map((id) => open.find((t) => t.id === id)).find(Boolean);
+  const freshOwn = own.filter((t) => !told.includes(t.id));
+  const small = (late ? freshOwn.find((t) => t.night) : undefined) ?? freshOwn[0];
+  const gossip = pickGossip(state, id, late, told, skip);
+  if (small && gossip) {
+    const last = [...told, ...skip].filter((x) => !made(x)).at(-1);
+    return words.talks.some((t) => t.id === last) ? gossip : small;
+  }
+  if (small || gossip) return small ?? gossip;
+  const open: TableTalk[] = [...own, ...gossipTalks(state, id, late).filter((t) => !skip.includes(t.id))];
+  return told.map((x) => open.find((t) => t.id === x)).find(Boolean);
+}
+/** A talk by its id: her own, gossip, or one made from a deed of yours. */
+const talkById = (state: GameState, words: TableWords, talkId: string): TableTalk | undefined =>
+  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? [])].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
+/** They said it, whether or not you answer: it is not told again until everything else has been. */
+export function heardTalk(state: GameState, id: string, talkId: string, now: number): GameState {
+  const told = tableProgress(state, id).told ?? [];
+  return put(state, id, { told: [...told.filter((x) => x !== talkId), talkId], ...(talkId.startsWith(`${id}_tables_`) ? { heardAt: now } : {}) });
 }
 export function nextTheirQuestion(state: GameState, words: TableWords, late: boolean): TableTalk | undefined {
   const answers = tableProgress(state, words.id).answers ?? {};
@@ -173,7 +201,7 @@ export function nextTheirQuestion(state: GameState, words: TableWords, late: boo
 /** You answered (a talk between moves, or their question after a round). */
 export function answerTalk(state: GameState, id: string, talkId: string, reply: number): GameState {
   const words = tableWords(id);
-  const t = words && [...words.talks, ...words.hers].find((x) => x.id === talkId);
+  const t = words && talkById(state, words, talkId);
   const r = t?.replies[reply];
   if (!t || !r) return state;
   const p = tableProgress(state, id);
@@ -186,18 +214,26 @@ export function answerTalk(state: GameState, id: string, talkId: string, reply: 
   return first ? bond(next, id, { affection: 1 }) : next;
 }
 
-/** Up to three things you may ask now: what you have not asked, then what you have (heard again for free). */
+/** Up to three things you may ask now: what you have not asked, then what you have (heard again for free). With a maiden
+ *  one or two of them are what she thinks of the others. */
 export function tableAsks(state: GameState, words: TableWords, late: boolean): (TableAsk & { heard: boolean })[] {
-  const asked = tableProgress(state, words.id).asked ?? [];
+  const p = tableProgress(state, words.id);
+  const asked = p.asked ?? [];
+  const views = viewAsks(state, words.id);
+  const newViews = views.filter((a) => !asked.includes(a.id));
   const open = words.asks.filter((a) => late || !a.night);
   const fresh = open.filter((a) => !asked.includes(a.id));
   const list = late ? [...fresh.filter((a) => a.night), ...fresh.filter((a) => !a.night)] : fresh;
-  const again = asked.map((id) => open.find((a) => a.id === id)).filter((a): a is TableAsk => Boolean(a));
-  return [...list.map((a) => ({ ...a, heard: false })), ...again.map((a) => ({ ...a, heard: true }))].slice(0, 3);
+  const some = list.slice(0, newViews.length ? 2 : 3);
+  // Someone different to ask about after each win.
+  const at = newViews.length ? p.won % newViews.length : 0;
+  const about = [...newViews.slice(at), ...newViews.slice(0, at)].slice(0, 3 - some.length);
+  const again = asked.map((id) => [...open, ...views].find((a) => a.id === id)).filter((a): a is TableAsk => Boolean(a));
+  return [...[...some, ...about].map((a) => ({ ...a, heard: false })), ...again.map((a) => ({ ...a, heard: true }))].slice(0, 3);
 }
 export function askAtTable(state: GameState, id: string, askId: string): GameState {
   const p = tableProgress(state, id);
-  if (!tableWords(id)?.asks.some((a) => a.id === askId)) return state;
+  if (!tableWords(id)?.asks.some((a) => a.id === askId) && !viewAsks(state, id).some((a) => a.id === askId)) return state;
   const first = !(p.asked ?? []).includes(askId);
   const next = put(state, id, { asked: [...(p.asked ?? []).filter((x) => x !== askId), askId] });
   return first ? bond(next, id, { affection: 1, trust: 1 }) : next;
@@ -274,6 +310,7 @@ export function finishRound(state: GameState, id: string, game: TableGame, end: 
     run: { ...(p.run ?? {}), [game]: end === "won" ? Math.max(0, run) + 1 : end === "lost" ? Math.min(0, run) - 1 : 0 },
     ...(score !== undefined ? { best: { ...(p.best ?? {}), [game]: Math.max(score, p.best?.[game] ?? 0) } } : {}),
     lastAt: now,
+    last: { game, end, at: now },
     after: end === "won" ? "won" : end === "lost" ? "lost" : null,
     day: dayKey(now),
     paid: (same ? p.paid ?? 0 : 0) + (pay ? 1 : 0),

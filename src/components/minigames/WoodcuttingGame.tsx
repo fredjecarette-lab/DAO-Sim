@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { FracMeter, GOLD_HI, GatherHud, GatherStyle, INK, InkBurst, PAPER } from "./gatherPieces";
+import { FracMeter, GatherHud, GatherStyle, InkBurst } from "./gatherPieces";
+import { Piece, playArt } from "./playArt";
 
 const SWINGS = 3;
 const TIME_LIMIT_MS = 9000;
@@ -19,33 +20,26 @@ const randomZone = (width: number): Zone => ({
   width,
 });
 
-/** Ink bark on the trunk (viewBox 120 x 220): long broken furrows down the trunk and a few cross-cracks,
- *  the way ink paintings draw old pine (a grid of plates read as windows). */
-const BARK: { furrows: string[]; cracks: string[] } = (() => {
-  let seed = 7;
-  const rnd = () => {
-    seed = (seed * 9301 + 49297) % 233280;
-    return seed / 233280;
-  };
-  const t = (v: number) => v.toFixed(1);
-  const furrows: string[] = [];
-  const cracks: string[] = [];
-  for (let x = 47; x < 78; x += 4.2 + rnd() * 2.2) {
-    for (let y = 4 + rnd() * 18; y < 186; ) {
-      const len = 22 + rnd() * 46;
-      const end = Math.min(190, y + len);
-      const bend = (rnd() - 0.5) * 3;
-      furrows.push(`M${t(x)} ${t(y)} C${t(x + bend)} ${t(y + len * 0.35)} ${t(x - bend)} ${t(y + len * 0.7)} ${t(x + bend * 0.4)} ${t(end)}`);
-      if (rnd() < 0.35) cracks.push(`M${t(x - 1.5)} ${t(end + 2)} q${t(2 + rnd() * 3)} ${t(-1 - rnd() * 2)} ${t(5 + rnd() * 3)} 0`);
-      y = end + 5 + rnd() * 10;
-    }
-  }
-  return { furrows, cracks };
-})();
+const CHIPS = [
+  [44, -30, 240, 15],
+  [60, -4, -200, 12],
+  [48, 26, 300, 16],
+  [26, -50, -160, 10],
+  [30, 46, 220, 11],
+  [70, 18, -260, 9],
+];
+
+const AXE_CSS = `
+.wc-axe { transform-origin: 70% 100%; transform: rotate(34deg); }
+.wc-swing { animation: wcSwing 520ms cubic-bezier(.5,0,.3,1) both; }
+@keyframes wcSwing { 0% { transform: rotate(46deg); } 16% { transform: rotate(-9deg); } 34% { transform: rotate(-9deg); } 100% { transform: rotate(34deg); } }
+.wc-rail { border: solid transparent; border-width: 0 32px; border-image: url("${playArt("rail")}") 0 50 fill / 0 32px stretch; filter: drop-shadow(0 4px 5px rgba(0,0,0,.5)); }
+.wc-zone { border-radius: 5px; background: linear-gradient(180deg, #d9ffeb 0%, #6fdcaa 24%, #26935f 75%, #0f5a39 100%); box-shadow: 0 0 0 1.5px #f0cb7c, 0 0 14px rgba(120,255,195,.55); }
+`;
 
 /**
  * Woodcutting: a marker sweeps back and forth along the bar. Tap anywhere to swing
- * when it is inside the gold notch. Each clean hit notches the trunk and the notch
+ * when it is inside the jade notch. Each clean hit notches the trunk and the notch
  * shrinks and moves. Quality is the average accuracy of three swings.
  */
 export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
@@ -162,8 +156,8 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
   const hits = swings.filter((a) => a >= 0.6).length;
   const timePct = Math.max(0, 100 - (elapsed / TIME_LIMIT_MS) * 100);
   const inZone = marker >= zone.start && marker <= zone.start + zone.width;
-  // Notch i sits at this height on the trunk (viewBox units, 220 tall).
-  const notchY = (i: number) => 220 * (0.22 + i * 0.22);
+  // Cut i sits at this height on the trunk, in % (as carved in trunk_cut).
+  const cutY = (i: number) => 21.9 + i * 22.1;
 
   return (
     <div
@@ -179,8 +173,9 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
       onContextMenu={(e) => e.preventDefault()}
     >
       <GatherStyle />
+      <style>{AXE_CSS}</style>
       <p className="mg-prompt">
-        Tap to swing when the marker is in the <span className="mg-em">gold notch</span>.
+        Tap to swing when the bead is in the <span className="mg-em">jade notch</span>.
       </p>
 
       <div className="flex w-full flex-col gap-2">
@@ -193,153 +188,60 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
         <FracMeter frac={timePct / 100} />
       </div>
 
-      {/* The trunk, standing in the painted grove */}
-      <div className="mg-stage h-56 w-full">
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full"
-          viewBox="0 0 100 20"
-          preserveAspectRatio="none"
-        >
-          <path d="M0 13 C20 10 34 14 50 12 S80 10 100 13 L100 20 L0 20 Z" fill="#0c0c0f" opacity=".55" />
-          <path d="M0 13 C20 10 34 14 50 12 S80 10 100 13" fill="none" stroke={PAPER} strokeOpacity=".18" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <div className="absolute inset-y-0 left-1/2 w-[120px] -translate-x-1/2">
-          <div
-            key={chop ? `t-${chop.n}` : "t"}
-            className={`absolute inset-0 ${chop && !reduce ? "gp-shake" : ""}`}
-          >
-            <svg aria-hidden="true" viewBox="0 0 120 220" preserveAspectRatio="none" className="h-full w-full overflow-visible">
-              {/* a sawn-off branch */}
-              <path d="M39 74 L19 63 L16 70 L38 84 Z" fill="url(#gp-bark)" stroke={PAPER} strokeOpacity=".2" strokeWidth="1" />
-              <ellipse cx="17.5" cy="66.5" rx="2.6" ry="4" transform="rotate(30 17.5 66.5)" fill="url(#gp-wood)" opacity=".85" />
-              <path
-                d="M38 -6 C37 60 36 150 33 186 C30 198 20 205 6 211 L114 211 C100 205 90 198 87 186 C84 150 83 60 82 -6 Z"
-                fill="url(#gp-bark)"
-                stroke={PAPER}
-                strokeOpacity=".24"
-                strokeWidth="1"
-              />
-              {/* bark plates */}
-              <g fill="none" strokeLinecap="round">
-                {BARK.furrows.map((d, k) => (
-                  <path key={k} d={d} stroke="#000" strokeOpacity={k % 3 === 0 ? ".42" : ".26"} strokeWidth={k % 4 === 0 ? 1.6 : 1.05} />
-                ))}
-                {BARK.furrows.map((d, k) =>
-                  k % 2 === 0 ? <path key={`h${k}`} d={d} transform="translate(1.4 0)" stroke={PAPER} strokeOpacity=".07" strokeWidth=".8" /> : null
-                )}
-                {BARK.cracks.map((d, k) => (
-                  <path key={`c${k}`} d={d} stroke="#000" strokeOpacity=".32" strokeWidth=".9" />
-                ))}
-              </g>
-              <path d="M44 4 C42 70 42 140 39 190" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="3" />
-              <path d="M78 4 C79 70 80 140 82 190" fill="none" stroke={PAPER} strokeOpacity=".1" strokeWidth="2" />
-              <path d="M22 206 c7 -4 12 -10 14 -18 M98 206 c-7 -4 -12 -10 -14 -18" fill="none" stroke="#000" strokeOpacity=".5" strokeWidth="1.2" />
-              {Array.from({ length: SWINGS }, (_, i) =>
-                swings[i] !== undefined && swings[i] >= 0.6 ? (
-                  <g key={i} className="gp-pop" style={{ transformBox: "fill-box", transformOrigin: "right center" }}>
-                    <path d={`M86 ${notchY(i) - 14} L56 ${notchY(i)} L86 ${notchY(i) + 14} Z`} fill="url(#gp-wood)" />
-                    <path d={`M86 ${notchY(i) - 14} L56 ${notchY(i)} L86 ${notchY(i)} Z`} fill="#000" opacity=".22" />
-                    <path
-                      d={`M86 ${notchY(i) - 14} L56 ${notchY(i)} L86 ${notchY(i) + 14}`}
-                      fill="none"
-                      stroke={INK}
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                ) : null
-              )}
-            </svg>
+      {/* The old trunk in the painted grove, and the axe that bites it */}
+      <div className="mg-stage h-64 w-full">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: "linear-gradient(0deg, rgba(8,10,8,.75), transparent)" }} />
+        <div className="absolute bottom-[-16px] left-1/2 h-[284px] w-[169px] -translate-x-[58%]">
+          <div key={chop ? `t-${chop.n}` : "t"} className={`absolute inset-0 ${chop && !reduce ? "gp-shake" : ""}`}>
+            <Piece id="trunk" className="absolute inset-0 h-full w-full" />
+            {swings.map((a, i) =>
+              a >= 0.6 ? (
+                <Piece key={i} id="trunk_cut" className="absolute inset-0 h-full w-full" style={{ clipPath: `inset(${cutY(i) - 9}% 0 ${100 - cutY(i) - 9}% 0)` }} />
+              ) : null
+            )}
           </div>
-
-          {/* The axe's arc and the flying chips */}
           {chop && !reduce && (
-            <span
-              key={`fx-${chop.n}`}
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[71%]"
-              style={{ top: `${(notchY(chop.n - 1) / 220) * 100}%` }}
-            >
-              <svg viewBox="0 0 80 80" className="gp-arc absolute bottom-0 left-0 h-[80px] w-[80px] overflow-visible" style={{ transformOrigin: "0% 100%" }}>
-                <path
-                  d="M3 78 C8 40 36 10 78 3 C46 18 20 42 12 78 Z"
-                  fill={chop.hit ? "url(#gp-gold)" : PAPER}
-                  opacity={chop.hit ? 1 : 0.5}
-                />
-              </svg>
+            <span key={`fx-${chop.n}`} aria-hidden="true" className="pointer-events-none absolute left-[70%]" style={{ top: `${cutY(chop.n - 1)}%` }}>
               {chop.hit ? (
-                [
-                  [26, -22, 140],
-                  [38, -6, -120],
-                  [30, 14, 200],
-                  [18, -34, -80],
-                ].map(([dx, dy, rot], k) => (
-                  <span
-                    key={k}
-                    className="gp-chip absolute left-0 top-0 block h-[5px] w-[9px] rounded-[1px]"
-                    style={
-                      {
-                        background: k % 2 ? "#d8be8c" : "#f3e2bb",
-                        boxShadow: "0 0 0 .5px rgba(17,17,21,.6)",
-                        "--dx": `${dx}px`,
-                        "--dy": `${dy}px`,
-                        "--rot": `${rot}deg`,
-                      } as React.CSSProperties
-                    }
-                  />
-                ))
+                <>
+                  <InkBurst x={0} y={0} tone="gold" size={110} />
+                  {CHIPS.map(([dx, dy, rot, w], k) => (
+                    <span
+                      key={k}
+                      className="gp-chip absolute left-0 top-0 block rounded-[2px]"
+                      style={{ width: w, height: w * 0.45, background: k % 2 ? "linear-gradient(120deg,#e9c58b,#b07c40)" : "linear-gradient(120deg,#fbe7bd,#d3a463)", "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg` } as React.CSSProperties}
+                    />
+                  ))}
+                </>
               ) : (
-                <InkBurst x={0} y={0} tone="miss" size={64} />
+                <InkBurst x={0} y={0} tone="miss" size={70} />
               )}
             </span>
           )}
+          <span aria-hidden="true" className="absolute left-[74%] h-[132px] w-[62px]" style={{ top: `calc(${cutY(Math.min(chop ? chop.n - 1 : 0, SWINGS - 1))}% - 26px)` }}>
+            <span key={chop ? `a-${chop.n}` : "a"} className={`wc-axe block h-full w-full ${chop && !reduce ? "wc-swing" : ""}`}>
+              <Piece id="axe" className="h-full w-auto" style={{ filter: "drop-shadow(0 5px 5px rgba(0,0,0,.55))" }} />
+            </span>
+          </span>
         </div>
       </div>
 
-      {/* The swing track: a lacquered rail with the gold notch and the sweeping marker */}
+      {/* The swing track: a lacquer rail, a jade notch and the bead that runs along it */}
       <div className="relative h-11 w-full" aria-hidden="true">
-        <span
-          className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full"
-          style={{
-            background: "linear-gradient(180deg, rgba(8,8,11,.75), rgba(30,28,24,.7))",
-            boxShadow: "inset 0 0 0 1px rgba(236,230,214,.16), 0 2px 8px rgba(0,0,0,.4)",
-          }}
-        />
-        <span
-          key={`z-${swings.length}`}
-          className="gp-fade-in absolute top-1/2 h-6 -translate-y-1/2 rounded-[6px]"
-          style={{
-            left: `${zone.start}%`,
-            width: `${zone.width}%`,
-            background: "linear-gradient(180deg, rgba(236,198,110,.42), rgba(184,138,53,.28))",
-            boxShadow: `inset 0 0 0 1.5px ${GOLD_HI}, 0 0 12px rgba(232,185,84,.3)`,
-          }}
-        />
-        <span className="absolute inset-0" style={{ transform: `translateX(${marker}%)` }}>
-          <span className="absolute left-0 top-0 h-full w-0">
-            <span
-              className="absolute -left-[9px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full"
-              style={{
-                background: "radial-gradient(circle, rgba(255,233,168,.9) 0%, rgba(232,185,84,.35) 50%, transparent 72%)",
-                opacity: inZone ? 1 : 0,
-                transition: "opacity 90ms ease-out",
-                transform: "scale(2.2)",
-              }}
-            />
-            <span
-              className="absolute -left-[1.5px] top-0.5 bottom-0.5 w-[3px] rounded-full"
-              style={{ background: inZone ? "#fff1c4" : PAPER, boxShadow: "0 0 0 1px rgba(17,17,21,.55)" }}
-            />
-            <span
-              className="absolute -left-[5px] -top-0.5 h-[10px] w-[10px] rotate-45 rounded-[2px]"
-              style={{ background: inZone ? GOLD_HI : PAPER, boxShadow: "0 0 0 1px rgba(17,17,21,.6)" }}
-            />
+        <span className="wc-rail absolute inset-0" />
+        <div className="absolute inset-y-0 left-[32px] right-[32px]">
+          <span key={`z-${swings.length}`} className="wc-zone gp-fade-in absolute top-1/2 h-[24px] -translate-y-1/2" style={{ left: `${zone.start}%`, width: `${zone.width}%` }} />
+          <span className="absolute inset-0" style={{ transform: `translateX(${marker}%)` }}>
+            <span className="absolute left-0 top-1/2 block h-[34px] w-[34px] -translate-x-1/2 -translate-y-1/2">
+              <span
+                className="absolute inset-[-55%] rounded-full"
+                style={{ background: "radial-gradient(closest-side, rgba(255,240,186,.95), rgba(255,206,104,.4) 50%, transparent)", opacity: inZone ? 1 : 0, transition: "opacity 90ms ease-out" }}
+              />
+              <Piece id="bead" className="absolute inset-0 h-full w-full" />
+            </span>
           </span>
-        </span>
-        {chop && !reduce && (
-          <InkBurst key={`m-${chop.n}`} x={chop.x} y={50} tone={chop.hit ? "gold" : "miss"} size={chop.hit ? 70 : 56} />
-        )}
+          {chop && !reduce && <InkBurst key={`m-${chop.n}`} x={chop.x} y={50} tone={chop.hit ? "gold" : "miss"} size={chop.hit ? 90 : 60} />}
+        </div>
       </div>
 
       <div className="mg-hold mt-1" data-active={pressed ? "" : undefined}>

@@ -144,7 +144,7 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
           data-haptic="detent"
           disabled={value <= min}
           onClick={() => set(value - 1)}
-          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-2/20 bg-paper-4 text-ink-2 disabled:opacity-40"
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-jade disabled:opacity-40"
         >
           <Minus className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -172,7 +172,7 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
           data-haptic="detent"
           disabled={value >= top}
           onClick={() => set(value + 1)}
-          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-2/20 bg-paper-4 text-ink-2 disabled:opacity-40"
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-jade disabled:opacity-40"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>

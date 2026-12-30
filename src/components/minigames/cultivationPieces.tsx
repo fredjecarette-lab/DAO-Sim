@@ -3,6 +3,7 @@
 // Transform/opacity animations only; nothing loops or bursts under prefers-reduced-motion.
 
 import React from "react";
+import { GoldBurst } from "./playArt";
 
 const CSS = `
 .cv-burst { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
@@ -17,20 +18,10 @@ const CSS = `
   border-radius: 9999px; background: radial-gradient(circle, var(--g) 0%, transparent 68%);
   animation: cvWash 620ms cubic-bezier(.16, 1, .3, 1) both;
 }
-.cv-burst .cv-dot {
-  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 9999px; background: var(--c);
-  box-shadow: 0 0 6px var(--g);
-  animation: cvDot 680ms cubic-bezier(.16, 1, .3, 1) both;
-}
-.cv-burst .cv-dot:nth-child(even) { width: 4px; height: 4px; margin: -2px 0 0 -2px; animation-duration: 560ms; }
 .cv-burst[data-tone="gold"] { --c: #ecc66e; --g: rgba(232, 185, 84, .68); }
 .cv-burst[data-tone="vermilion"] { --c: #d66054; --g: rgba(184, 69, 60, .62); }
 @keyframes cvRing { 0% { opacity: 1; transform: scale(.25); } 45% { opacity: .85; } 100% { opacity: 0; transform: scale(1.25); } }
 @keyframes cvWash { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.1); } }
-@keyframes cvDot {
-  0% { opacity: 1; transform: rotate(var(--r)) translateX(4px) scale(1.2); }
-  100% { opacity: 0; transform: rotate(var(--r)) translateX(var(--d)) scale(.4); }
-}
 .cv-shake { animation: cvShake 380ms cubic-bezier(.36, .07, .19, .97) both; }
 @keyframes cvShake {
   10%, 90% { transform: translateX(-1px); }
@@ -57,19 +48,18 @@ export const InkBurst: React.FC<{
   y: number | string;
   tone?: "gold" | "vermilion";
   size?: number;
-  drops?: number;
-}> = ({ x, y, tone = "gold", size = 56, drops = 8 }) => (
+}> = ({ x, y, tone = "gold", size = 56 }) => (
   <span aria-hidden="true" className="cv-burst" data-tone={tone} style={{ left: x, top: y, ["--s" as string]: `${size}px` }}>
-    <i className="cv-wash" />
-    <i className="cv-ring" />
-    {tone === "gold" &&
-      Array.from({ length: drops }, (_, k) => (
-        <i
-          key={k}
-          className="cv-dot"
-          style={{ ["--r" as string]: `${(360 / drops) * k + 12}deg`, ["--d" as string]: `${size * (k % 2 ? 0.42 : 0.6)}px` }}
-        />
-      ))}
+    {tone === "gold" ? (
+      <span className="absolute" style={{ left: -size, top: -size, width: size * 2, height: size * 2 }}>
+        <GoldBurst size={size * 1.7} />
+      </span>
+    ) : (
+      <>
+        <i className="cv-wash" />
+        <i className="cv-ring" />
+      </>
+    )}
   </span>
 );
 

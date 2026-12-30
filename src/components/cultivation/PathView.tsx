@@ -371,7 +371,7 @@ const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean; onOpen: () => 
               aria-hidden="true"
               className={cx(
                 "h-1.5 w-full rounded-full",
-                i < st.index ? "bg-jade" : i === st.index ? "bg-gold" : "bg-ink/15"
+                i < st.index ? "bar-jade" : i === st.index ? "bar-gold" : "bg-ink/15"
               )}
             />
             <span

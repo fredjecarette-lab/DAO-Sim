@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Piece } from "./playArt";
 import { BoltStrike, Cultivator, EASE, GOLD, GOLD_2, TribStyle, jaggedRing, useShake } from "./tribulationPieces";
 import { useReducedMotion } from "motion/react";
 
@@ -128,7 +129,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
   const misses = results.filter((r) => !r).length;
   useShake(stageRef, misses, reduce);
   const last = results.length ? results[results.length - 1] : null;
-  const ringScale = 0.4 + ring * 0.6;
+  const ringScale = 0.58 + ring * 0.42;
   const low = reserve < 25;
 
   return (
@@ -145,7 +146,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
         Heavenly lightning gathers. <span className="mg-em">Hold anywhere</span> as the ring closes; holding drains your Qi.
       </p>
 
-      <div className="mg-hud w-full" style={{ maxWidth: STAGE_W }}>
+      <div className="mg-hud w-full" style={{ maxWidth: BAR_W }}>
         <span>
           Bolt {Math.min(boltIdx + 1, boltCount)} / {boltCount}
         </span>
@@ -160,8 +161,9 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
         </span>
       </div>
 
-      <div className="relative aspect-square" style={{ width: STAGE_W }}>
-        <div ref={stageRef} className="mg-stage" style={{ position: "absolute", inset: 0, borderRadius: 9999 }}>
+      <div className="relative my-[11%] aspect-square" style={{ width: STAGE_W }}>
+        <Piece id="dial" className="absolute left-1/2 top-1/2 h-[138%] w-[138%] -translate-x-1/2 -translate-y-1/2" style={{ filter: "drop-shadow(0 10px 14px rgba(0,0,0,.55))" }} />
+        <div ref={stageRef} className="absolute inset-0 overflow-hidden rounded-full" style={{ background: "radial-gradient(circle, rgba(30,34,60,.35), rgba(8,8,20,.72))" }}>
           {/* the storm darkens as the bolt gathers */}
           <span
             aria-hidden="true"
@@ -188,7 +190,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
                 );
               })}
               {/* where the bolt lands: the shield's edge */}
-              <circle cx="50" cy="50" r="20" stroke={GOLD_2} strokeOpacity={0.25 + (1 - ring) * 0.35} strokeWidth=".6" strokeDasharray="2 1.6" />
+              <circle cx="50" cy="50" r="28" stroke={GOLD_2} strokeOpacity={0.25 + (1 - ring) * 0.35} strokeWidth=".6" strokeDasharray="2 1.6" />
             </g>
           </svg>
 
@@ -210,7 +212,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           {/* the golden shield */}
           <span
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[38%] w-[38%] rounded-full"
+            className="absolute left-1/2 top-1/2 h-[56%] w-[56%] rounded-full"
             style={{
               opacity: shieldUp ? 1 : 0,
               transform: `translate(-50%, -50%) scale(${shieldUp ? 1 : 0.82})`,
@@ -219,14 +221,14 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
               boxShadow: `inset 0 0 0 1.5px ${GOLD_2}, 0 0 22px rgba(232,185,84,.45)`,
             }}
           />
-          <span aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%]">
-            <Cultivator size={84} tone={flash === "hit" ? "bad" : shieldUp ? "good" : "calm"} />
+          <span aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[52%]">
+            <Cultivator size={122} tone={flash === "hit" ? "bad" : shieldUp ? "good" : "calm"} />
           </span>
         </div>
-        {last !== null && <BoltStrike key={results.length} ok={last} seed={results.length * 7 + 1} shieldR={0.19} />}
+        {last !== null && <BoltStrike key={results.length} ok={last} seed={results.length * 7 + 1} shieldR={0.28} />}
       </div>
 
-      <div className="w-full" style={{ maxWidth: STAGE_W }}>
+      <div className="w-full" style={{ maxWidth: BAR_W }}>
         <div className="mg-hud mb-1.5">
           <span>Qi reserve</span>
           <span className="tabular-nums">{Math.round(reserve)}%</span>
@@ -240,9 +242,9 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
         </div>
       </div>
 
-      <span aria-hidden="true" className="mg-hold" data-active={holding ? "" : undefined} style={{ width: 96, height: 96 }}>
+      <span aria-hidden="true" className="mg-hold" data-active={holding ? "" : undefined} style={{ width: 104, height: 104 }}>
         <span className="flex flex-col items-center leading-tight">
-          <span className="font-seal text-[26px] text-[#ecc66e]">{shieldUp ? "盾" : "雷"}</span>
+          <span className="font-seal text-[26px] text-[#fff3cf]">{shieldUp ? "盾" : "雷"}</span>
           <span className="text-[13px]">{shieldUp ? "Shielded" : holding ? "Spent" : "Brace"}</span>
         </span>
       </span>
@@ -255,7 +257,8 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
   );
 };
 
-const STAGE_W = "min(100%, 300px, 38vh)";
+const STAGE_W = "min(71%, 236px, 30vh)";
+const BAR_W = 300;
 const RING_A = jaggedRing(47, 56, 1.8, 3);
 const RingHalo = React.memo(() => (
   <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">

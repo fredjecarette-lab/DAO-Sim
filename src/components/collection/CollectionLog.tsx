@@ -210,8 +210,8 @@ const ShelfButton: React.FC<{ game: GameState; page: LogPage; seen: Set<string>;
       {lead && <img src={lead} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.16]" />}
       <span className="relative min-w-0 flex-1">
         <span className="line-clamp-2 block text-[12.5px] font-bold leading-tight text-ink">{page.title.replace(/^The /, "")}</span>
-        <span className="mt-1 block h-1 overflow-hidden rounded-full bg-ink-2/15">
-          <span className="block h-full rounded-full bg-gold" style={{ width: `${(got / total) * 100}%` }} />
+        <span className="mt-1 block h-1 bar-groove overflow-hidden rounded-full">
+          <span className="block h-full rounded-full bar-gold" style={{ width: `${(got / total) * 100}%` }} />
         </span>
       </span>
       <span className={cx("relative shrink-0 text-[11.5px] font-semibold tabular-nums", got === total ? "text-gold" : "text-ink-3")}>

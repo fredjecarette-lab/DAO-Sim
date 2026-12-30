@@ -7905,6 +7905,108 @@ test("the table pays five rounds a day, remembers what you said and grants a wis
   assert.ok(g.companions.filter((c) => c.gender === "male").every((c) => !T.lateTable(c) && T.peekCards(g, c).length === 0));
 });
 
+test("the maidens’ gossip is whole: every line keyed to what is real, and a view of everyone", async () => {
+  const { GOSSIP } = await import("../src/data/tables/gossip");
+  const { CHOICE_CONSEQUENCES } = await import("../src/data/consequences/choices");
+  const { CONCORD_SCENES } = await import("../src/data/concord");
+  const { PAIR_ARCS, JOINT_SCENES } = await import("../src/data/companions");
+  const all = normalizeState(fresh()).companions;
+  const ids = all.map((c) => c.id);
+  const beats = new Set(MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.map((b) => b.id)));
+  const seen = new Set<string>();
+  const vars = (x: unknown, ok: string[], at: string) => {
+    for (const v of JSON.stringify(x).match(/\{\w+\}/g) ?? []) assert.ok(["{name}", "{surname}", "{fullName}", ...ok].includes(v), `${at}: ${v}`);
+  };
+  assert.equal(GOSSIP.length, 10);
+  for (const g of GOSSIP) {
+    assert.ok(g.talks.length >= 30, `${g.id}: a big library`);
+    for (const t of g.talks) {
+      assert.ok(t.id.startsWith(`${g.id}_g_`) && !seen.has(t.id), t.id);
+      seen.add(t.id);
+      assert.ok(t.replies.length >= 2 && t.replies.length <= 3, t.id);
+      assert.ok(t.about.length && t.about.every((x) => ids.includes(x) && x !== g.id), `${t.id}: about`);
+      // Whoever is named must be yours before she speaks of them.
+      const text = JSON.stringify([t.line, t.replies]);
+      for (const c of all) {
+        const short = c.name.replace(/^(Fairy|Demoness|Princess|Matron|Queen|War-Queen|Empress|Saintess|Matriarch) /, "");
+        if (c.id !== g.id && text.includes(short)) assert.ok(t.about.includes(c.id), `${t.id} names ${short}`);
+      }
+      vars(t, [], t.id);
+      const w = t.when ?? {};
+      if (w.beat) assert.ok(beats.has(w.beat), `${t.id}: ${w.beat}`);
+      for (const f of w.flag ?? []) assert.ok(CHOICE_CONSEQUENCES.some((c) => c.flag === f), `${t.id}: ${f}`);
+      if (w.concord) assert.ok(CONCORD_SCENES.some((s) => s.id === w.concord), `${t.id}: ${w.concord}`);
+      if (w.arc) assert.ok(PAIR_ARCS.some((s) => s.id === w.arc), `${t.id}: ${w.arc}`);
+      if (w.joint) assert.ok(JOINT_SCENES.some((s) => s.id === w.joint), `${t.id}: ${w.joint}`);
+    }
+    for (const [k, xs] of Object.entries(g.news)) {
+      assert.ok(xs.length >= 2, `${g.id} news.${k}`);
+      vars(xs, k === "conquest" || k === "realm" ? ["{realm}"] : k === "shadow" || k === "ruling" ? [] : ["{who}"], `${g.id} news.${k}`);
+    }
+    for (const xs of [g.tables.lost, g.tables.won]) {
+      assert.ok(xs.length >= 3);
+      vars(xs, ["{who}", "{game}"], `${g.id} tables`);
+    }
+    for (const id of ids) if (id !== g.id) assert.ok(g.views[id], `${g.id} has no view of ${id}`);
+  }
+});
+
+test("gossip knows your court and your deeds, comes in turn, and is not told twice", async () => {
+  const T = await import("../src/game/gameTable");
+  const G = await import("../src/game/gossip");
+  const { gossipOf } = await import("../src/data/tables/gossip");
+  const { tableWords } = await import("../src/data/tables");
+  const now = new Date(2026, 11, 30, 21).getTime();
+  const words = tableWords("yunxi")!;
+  const alone = normalizeState(fresh());
+  assert.equal(G.gossipTalks({ ...alone, companions: alone.companions.map((c) => ({ ...c, recruited: false })) }, "yunxi", true).length, 0, "nobody to talk about yet");
+  let g: GameState = {
+    ...alone,
+    realmStatus: Object.fromEntries(REALM_TARGETS.map((r) => [r.id, "dominated" as const])),
+    companions: alone.companions.map((c) => ({ ...c, recruited: true })),
+  };
+  const open = G.gossipTalks(g, "yunxi", true);
+  assert.ok(open.length > 0);
+  const byId = new Map(gossipOf("yunxi")!.talks.map((t) => [t.id, t]));
+  assert.ok(open.every((t) => !t.when?.beat && !t.when?.flag && !t.when?.concord), "what has not happened is not told");
+  const gated = gossipOf("yunxi")!.talks.find((t) => t.when?.flag && t.about.every((x) => G.inYourCourt(g, x)))!;
+  assert.ok(G.gossipReady({ ...g, storyFlags: [...g.storyFlags, gated.when!.flag![0]] }, "yunxi", gated), "your choice opens it");
+  // Her own days and gossip take turns, never the same talk twice before all are told.
+  const heard: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    const t = T.nextTableTalk(g, words, false, [], now)!;
+    assert.ok(!heard.includes(t.id), t.id);
+    heard.push(t.id);
+    g = T.heardTalk(g, "yunxi", t.id, now);
+  }
+  assert.ok(heard.filter((x) => byId.has(x)).length >= 4, "gossip among them");
+  // A deed is news once; another table is talked about once; both filled in, neither twice in a sitting.
+  g = { ...g, reign: { known: [], events: [{ key: "arrival:linyue", at: now - 3_600_000 }] } };
+  const news = T.nextTableTalk(g, words, false, [], now)!;
+  assert.equal(news.id, "yunxi_news_arrival:linyue");
+  assert.ok(!/\{(who|realm|game)\}/.test(JSON.stringify(news)));
+  assert.ok(!T.nextTableTalk(g, words, false, [news.id], now)!.id.includes("_news_"), "one a sitting");
+  g = T.answerTalk(g, "yunxi", news.id, 0);
+  g = T.heardTalk(g, "yunxi", news.id, now);
+  assert.ok(!T.nextTableTalk(g, words, false, [], now)!.id.includes("_news_"), "told once");
+  assert.equal(G.newsTalks({ ...g, tables: {} }, "yunxi", now + 8 * 86_400_000).length, 0, "old news");
+  g = T.finishRound(g, "chilian", "four", "lost", now);
+  const told = T.nextTableTalk(g, words, false, [], now + 60_000)!;
+  assert.ok(told.id.startsWith("yunxi_tables_chilian_lost_four"));
+  assert.ok(/Chi Lian/.test(JSON.stringify(told)) && !/\{(who|realm|game)\}/.test(JSON.stringify(told)));
+  g = T.heardTalk(g, "yunxi", told.id, now + 60_000);
+  assert.ok(!T.nextTableTalk(g, words, false, [], now + 120_000)!.id.includes("_tables_"));
+  // What she thinks of someone is one of the questions a win opens, and is paid once.
+  const ask = T.tableAsks(g, words, false).find((a) => a.id.includes("_view_"))!;
+  assert.ok(ask.title.startsWith("About "));
+  const trust = (s: GameState) => s.companions.find((c) => c.id === "yunxi")!.trust;
+  const after = T.askAtTable(g, "yunxi", ask.id);
+  assert.ok(trust(after) > trust(g) && trust(T.askAtTable(after, "yunxi", ask.id)) === trust(after));
+  // Those who are not maidens keep their own small talk, and an old save has none of the new fields.
+  assert.equal(G.viewAsks(g, "linyue").length, 0);
+  assert.ok(T.nextTableTalk({ ...g, tables: undefined, reign: undefined }, words, false, [], now));
+});
+
 test("Qi past a full reserve hardens into stones, for Qi you earn, never for Qi you buy", async () => {
   const { gainQi, qiGainFields, spillPerHour, SPILL_SHARE } = await import("../src/game/qi");
   const f = fresh();

@@ -285,7 +285,7 @@ export const ActiveJobsStrip: React.FC<{
             <span className="w-[38%] shrink-0 truncate text-[12px] font-semibold text-ink">
               {job.startedAt > now ? `Queued · ${job.label}` : job.label}
             </span>
-            <TimedBar className="flex-1" size="sm" startedAt={job.startedAt} endsAt={job.endsAt} fillClassName="bg-[linear-gradient(90deg,var(--jade),var(--gold-2))]" />
+            <TimedBar className="flex-1" size="sm" startedAt={job.startedAt} endsAt={job.endsAt} />
             <span className="w-14 shrink-0 text-right text-[11.5px] tabular-nums text-ink-3">
               {formatDuration(job.endsAt - now)}
             </span>

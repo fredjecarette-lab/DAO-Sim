@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { artFor, faceFor, thumbFor } from "../../data/artRegistry";
 import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
@@ -17,6 +17,7 @@ import {
   finishRound,
   grantWish,
   hearWish,
+  heardTalk,
   isLate,
   lateDress,
   lateTable,
@@ -193,6 +194,7 @@ export const TableScene: React.FC<{
         b.told.push(t.id);
         b.quip = b.moves;
         setTalk(t);
+        act((prev) => heardTalk(prev, c.id, t.id, now));
         speak(t.line, "lean", "…");
         haptic.knock();
         return;
@@ -207,6 +209,14 @@ export const TableScene: React.FC<{
     else if (lead < 0 && roll < 0.5) speak(line("ahead", q.ahead)!, "proud");
     else if (roll < 0.7) speak(line("think", q.think)!, "nod");
   };
+
+  // A long story on a small phone: the whole of it first, the answers behind one tap (they cut its last lines off).
+  const bubble = useRef<HTMLDivElement>(null);
+  const [read, setRead] = useState(false);
+  useLayoutEffect(() => {
+    const el = bubble.current;
+    setRead(Boolean(talk && el && el.scrollHeight > el.clientHeight + 4));
+  }, [talk]);
 
   const reply = (t: TableTalk, i: number) => {
     const r: TableReply = t.replies[i];
@@ -305,7 +315,7 @@ export const TableScene: React.FC<{
         {phase === "seat" ? (
           <span className="h-10 w-10 shrink-0" />
         ) : (
-          <button type="button" aria-label="Back to the table" onClick={() => { setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-white">
+          <button type="button" aria-label="Back to the table" onClick={() => { setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
             <InkIcon name="back" size={17} />
           </button>
         )}
@@ -317,7 +327,7 @@ export const TableScene: React.FC<{
             </p>
           )}
         </div>
-        <button type="button" onClick={leave} aria-label="Leave the table" className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-white">
+        <button type="button" onClick={leave} aria-label="Leave the table" className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
           <InkIcon name="close" size={17} />
         </button>
       </header>
@@ -330,14 +340,19 @@ export const TableScene: React.FC<{
             {mood.glyph}
           </span>
         )}
-        <div className={cx("tb-words absolute z-[2] flex flex-col gap-1.5", phase === "play" ? "tb-words-side" : "tb-words-foot")}>
+        <div className={cx("tb-words absolute z-[2] flex flex-col gap-1.5", phase === "play" ? "tb-words-side" : "tb-words-foot", phase === "play" && (say.text?.length ?? 0) > 140 && "tb-words-long")}>
           {say.text && (
-            <div key={say.n} className={cx("tb-bubble", phase === "play" && "tb-bubble-side")} aria-live="polite">
+            <div key={say.n} ref={bubble} className={cx("tb-bubble", phase === "play" && "tb-bubble-side")} aria-live="polite">
               <Said text={say.text} />
             </div>
           )}
-          {talk && (
-            <div className="flex flex-col items-end gap-1.5">
+          {talk && read && (
+            <button type="button" data-haptic="none" onClick={() => setRead(false)} className="tb-chip tb-answer pressable shrink-0 self-end">
+              Answer ›
+            </button>
+          )}
+          {talk && !read && (
+            <div className="flex shrink-0 flex-col items-end gap-1.5">
               {talk.replies.map((r, i) => (
                 <button key={i} type="button" data-haptic="none" onClick={() => reply(talk, i)} className="tb-chip tb-answer pressable" style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
                   {personalize(r.say)}

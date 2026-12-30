@@ -213,19 +213,23 @@
 }
 .hs-hud { transition: opacity 400ms ease; }
 .hs-hud-off { opacity: 0; transition: opacity 500ms ease 450ms; }
-.hs-track { background: rgba(0, 0, 0, 0.5); }
+/* The table's finish (src/art/play): a lacquer groove with a gold rim, the health in it like polished jade or cinnabar. */
+.hs-track {
+  background: linear-gradient(#160807, #35140f);
+  box-shadow: 0 0 0 1px rgba(208, 166, 84, 0.75), inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
 .hs-bar-hero {
   transform-origin: 0 50%;
-  background: linear-gradient(#58c79a, #23795a);
-  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1), background-color 400ms ease;
+  background: linear-gradient(#c5f3da 0%, #58c79a 28%, #23805e 72%, #17573f 100%);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.hs-bar-hero-low { background: linear-gradient(#e0703f, #9c2a1c); }
+.hs-bar-hero-low { background: linear-gradient(#ffd0a8 0%, #e0703f 30%, #a32c1c 75%, #74170d 100%); }
 .hs-bar-fill,
 .hs-bar-ghost {
   transform-origin: 0 50%;
 }
 .hs-bar-fill {
-  background: linear-gradient(#d4523f, #8e2219);
+  background: linear-gradient(#ffc0a8 0%, #dc5742 28%, #9c271c 74%, #6c130d 100%);
   transition: transform 140ms ease-out;
 }
 .hs-bar-ghost {
@@ -251,14 +255,38 @@
 }
 .hs-at-tip { translate: -100% -50%; }
 .hs-orb {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, #fffdf5 0%, #fffdf5 30%, rgba(47, 157, 124, 0.8) 60%, rgba(47, 157, 124, 0));
+  background:
+    radial-gradient(circle at 38% 32%, #fff 0 9%, transparent 24%),
+    radial-gradient(closest-side, #f3fff8 0%, #9ff0ca 26%, rgba(47, 174, 134, 0.9) 48%, rgba(47, 174, 134, 0.35) 70%, rgba(47, 174, 134, 0));
 }
 .hs-orb-crit {
-  background: radial-gradient(closest-side, #fffdf5 0%, #fffdf5 30%, rgba(217, 165, 60, 0.85) 60%, rgba(217, 165, 60, 0));
+  background:
+    radial-gradient(circle at 38% 32%, #fff 0 9%, transparent 24%),
+    radial-gradient(closest-side, #fffdf0 0%, #ffe39a 26%, rgba(226, 165, 52, 0.92) 48%, rgba(217, 150, 40, 0.35) 70%, rgba(217, 150, 40, 0));
 }
+/* The point of contact: a white bloom with four long rays. */
+.hs-flare {
+  width: 58px;
+  height: 58px;
+  background:
+    radial-gradient(closest-side, #fff 0 10%, rgba(255, 238, 190, 0.75) 26%, rgba(255, 214, 130, 0.25) 52%, transparent 78%),
+    radial-gradient(50% 3.5% at 50% 50%, #fff 0 30%, rgba(255, 240, 200, 0.7) 60%, transparent),
+    radial-gradient(3.5% 50% at 50% 50%, #fff 0 30%, rgba(255, 240, 200, 0.7) 60%, transparent);
+}
+.hs-spark {
+  position: absolute;
+  width: 15px;
+  height: 2.5px;
+  margin-top: -1px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #bff3dd 45%, #fff);
+}
+.hs-spark-gold { background: linear-gradient(90deg, transparent, #ffc95c 45%, #fffbe8); }
 .hs-num {
   position: absolute;
   translate: -50% -50%;

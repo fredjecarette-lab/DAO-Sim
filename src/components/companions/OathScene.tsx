@@ -117,7 +117,7 @@ const SwornCeremony: React.FC<{ scene: OathSceneData; onClose: () => void }> = (
         type="button"
         onClick={closeScene}
         aria-label="Close"
-        className="fixed right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white"
+        className="fixed right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full round-lacquer"
       >
         <InkIcon name="close" size={18} />
       </button>

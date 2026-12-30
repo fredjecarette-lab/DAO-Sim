@@ -19,3 +19,6 @@ crowned stone (asked for as “more like jade”).
 A new maiden: her character and jade in `discs.py`, her name in `W` and her feathers in `C` (`export.py`).
 The boards' frames are counted in squares, and the games' CSS and code hold the same numbers (`table.css`, `ShogiGame.tsx` `edge`),
 as do the vase (`pieces.py` `vase`, `PitchGame.tsx`) and its ears.
+
+`play.py` makes the minigames' pieces (`src/art/play`): `python play.py orb dial …` renders, `python play.py to=<repo>/src/art/play`
+writes the WebPs. The seated Sovereign (`seated.webp`) is the snow robe's portrait cut out with isnet-anime (`seated.py`).

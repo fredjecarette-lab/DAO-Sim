@@ -33,7 +33,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
   an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2053.4 on 30 Dec, so barely 1.5 MiB are left: make room before the next art batch). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
-  than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, about q95) at q90 in the bundle only;
+  than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, and eight more since 30 Dec) at q90 in the bundle only;
   the other originals are phone-sized and near WebP q90, so more room means a real choice.
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
@@ -280,6 +280,16 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.2 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.
+- Gossip at the maidens' tables (owner, 30 Dec 2026: “it is kinda gossip hour as well … keep things fresh every time with a big library. And it knows about what
+  we did in the story”): words `data/tables/gossip/<maiden>.ts` (34 to 44 talks each, news of your deeds, the other tables, and a view of everyone), rules `game/gossip.ts`,
+  order in `nextTableTalk`: one piece of news a sitting, then her own days and gossip in turn, nothing twice before all is told. She speaks only of people in your court
+  (`about` lists everyone a talk names: a test checks it) and only of what this save has lived (`when`: beat, flag, summit, arc, night, office…). A new companion needs a
+  view in all ten files (a test fails without); a new kind of deed in the annals that they should talk of, a pool in `news`.
+- One finish for what you touch (owner, 30 Dec 2026: “style cohesion”): carved jade, lacquer and gold for pieces, bars and round buttons; people and places stay
+  painted. Minigames: `minigames/playArt.tsx` (`Piece`, `Prop`, `Ground`, `GoldBurst`), pieces in `src/art/play` rendered by `scripts/table-art/play.py` (and `seated.py`:
+  the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted
+  in the scene. Bars: `.bar-groove` with `.bar-jade|gold|cinnabar|violet` (ProgressBar has them); small round buttons: `.round-lacquer` over a painting, `.round-jade` for − and +
+  (index.css). A new file in `src/art/play` shows in a running dev server only once playArt.tsx is touched.
 - Standing orders of the Forge and the Shrine: `game/standingOrders.ts` (`autoSmelt`, `lifeSkills.standingOffer`), stepped with the
   gathering, away too. Qi earned past a full reserve hardens into stones, a tenth of income (`gainQi(…, earned)`, game/qi.ts): only idle,
   meditation and Walk Qi pass `earned`; Qi from pills or stones never does, or it would be a money loop.

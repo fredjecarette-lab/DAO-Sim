@@ -237,7 +237,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
       {/* Over the painting: back, the room's name, her favour, close. */}
       <header className="rh-head cs-dark absolute inset-x-0 top-0 z-[3] flex items-start gap-2 px-3 pb-6" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
         {room !== "hall" ? (
-          <button type="button" onClick={back} aria-label="Back" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+          <button type="button" onClick={back} aria-label="Back" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer">
             <InkIcon name="back" size={18} />
           </button>
         ) : (
@@ -249,7 +249,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             {roomTitle[room]}
           </h1>
         </div>
-        <button type="button" onClick={closeScene} aria-label="Close" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+        <button type="button" onClick={closeScene} aria-label="Close" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer">
           <InkIcon name="close" size={18} />
         </button>
       </header>

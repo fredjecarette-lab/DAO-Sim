@@ -159,4 +159,4 @@ def frame():
     k=meander(W,W,int(.2*c),int(.2*c),W-int(.2*c),W-int(.2*c),int(.4*c),6);cp,ch,cd=rosette(W,W,int(b*c));k=k*~cp;line=(np.abs(e-.07)<.045)|(np.abs(e-.73)<.045)
     h=.18*np.clip(e/.08,0,1)**.5+.07*bevel(k,3)+.06*line*~cp+1.8*ch;g=np.where(cp,(~cd)*1.,np.maximum(k,line*1.));reset(880,880,48);m=inlaid('r',srgb('#4a120c'),srgb('#74241a'),rough=.25,coat=.7,n=(1.2,(1,5,1),.8))
     field(h,0,L,0,L,m,g,np.where(cp,cd*.9,((e>.12)&(e<.68))*.6),e>b);cam(L,0,target=(L/2,L/2,0));area((-6,19,14),8,4200,(1,.93,.82),(L/2,L/2,0));area((19,-1,10),8,1200,(.75,.86,1),(L/2,L/2,0));render('out/frame.png')
-globals()[sys.argv[1]]()
+if __name__=='__main__':globals()[sys.argv[1]]()

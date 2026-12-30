@@ -110,9 +110,9 @@ function smallArtCopies() {
  * too, in the bundle only: the repo keeps the pictures as painted. A picture this shrinks by less than 7% was near
  * q90 already and is left as it is. It freed 35 MiB when the sharper bond scenes and boudoir portraits came in
  * (Dec 2026): the APK must stay under GitHub's 2 GiB limit for a release file. A new batch that lands heavy
- * (`du -sb dist` after a build) adds its folder here.
+ * (`du -sb dist` after a build) adds its folder here. The last eight joined on 30 Dec 2026 for about 7 MiB more.
  */
-const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights)\/[^?]+\.webp$/;
+const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights|concord|weddings|milestones|walkstories|boudoir|bookpages|sworn|nights)\/[^?]+\.webp$/;
 function evenArtQuality() {
   return {
     name: 'even-art-quality',

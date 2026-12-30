@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Piece } from "./playArt";
 import { CultivationStyles } from "./cultivationPieces";
 
 /**
@@ -196,17 +197,14 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         onContextMenu={(e) => e.preventDefault()}
         onKeyDown={(e) => (e.key === " " || e.key === "Enter") && e.preventDefault()}
         style={{ touchAction: "none" }}
-        className="br-wheel relative grid aspect-square w-full max-w-[260px] place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2b85c]"
+        className="br-wheel relative my-[46px] grid aspect-square w-[72%] max-w-[232px] place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2b85c]"
         data-want={cur ? (want ? "in" : "out") : undefined}
         data-sync={cur ? (inSync ? "yes" : "no") : undefined}
       >
         {/* The frame: a translucent disc ringed in gold, so the misty dawn shows through */}
         <span aria-hidden="true" className="br-disc" />
+        <Piece id="dial" className="br-dial" />
         <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-          {/* Twelve faint marks, like a water clock face */}
-          {Array.from({ length: 12 }, (_, k) => (
-            <line key={k} x1="50" y1="1.8" x2="50" y2={k % 3 ? 3.4 : 4.6} stroke="#d9b465" strokeOpacity=".5" strokeWidth=".6" transform={`rotate(${k * 30} 50 50)`} />
-          ))}
           {/* Brush-stroke arc: the rhythm of this half-breath (it also carries the rhythm under reduced motion) */}
           <g transform="rotate(-90 50 50)" opacity={cur ? 1 : 0} style={{ transition: "opacity 300ms ease" }}>
             <circle cx="50" cy="50" r={R} fill="none" stroke={want ? "#4fa584" : "#e2b85c"} strokeOpacity=".22" strokeWidth="5" strokeDasharray={C} strokeDashoffset={C * (1 - (cur ? p : 0))} strokeLinecap="round" />
@@ -222,11 +220,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         <span aria-hidden="true" className="br-orb" style={{ transform: `scale(${orbScale})` }}>
           <i className="br-orb-layer br-orb-in" style={{ opacity: want ? 1 : 0 }} />
           <i className="br-orb-layer br-orb-out" style={{ opacity: want ? 0 : 1 }} />
-          <svg viewBox="-50 -50 100 100" className="br-swirl" style={{ opacity: 0.25 + size * 0.5 }}>
-            <path d="M-26 26 C -14 16, 6 34, 24 22" />
-            <path d="M-14 36 C -4 30, 8 40, 16 34" strokeOpacity=".55" />
-            <path d="M-22 -26 C -10 -36, 8 -18, 22 -30" strokeOpacity=".45" />
-          </svg>
+          <i className="br-orb-shine" />
           <i className="br-orb-ring" />
           <i className="br-orb-ring br-ring-sync" style={{ opacity: inSync ? 1 : 0 }} />
           <i className="br-orb-ring br-ring-off" style={{ opacity: cur && holding && !inSync ? 1 : 0 }} />
@@ -237,7 +231,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           <span key={scores.length} aria-hidden="true" className="br-ripple" data-tone={lastScore >= PASS ? "gold" : "vermilion"} />
         )}
 
-        <span className="relative font-heading text-[20px] tracking-[.06em] text-[#fbf6e8] [text-shadow:0_1px_4px_rgba(0,0,0,.85)]" aria-live="polite">
+        <span className="relative font-heading text-[20px] tracking-[.06em] text-[#fbf6e8] [text-shadow:0_1px_2px_rgba(0,20,12,.95),0_0_10px_rgba(0,30,18,.9)]" aria-live="polite">
           {!cur ? (elapsed < LEAD_MS ? "Settle…" : "…") : want ? "Inhale" : "Exhale"}
         </span>
       </button>
@@ -251,11 +245,8 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
 
 const BREATH_CSS = `
 .br-wheel { -webkit-tap-highlight-color: transparent; }
-.br-disc {
-  position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, rgba(236,230,214,.06) 0%, rgba(12,13,17,.22) 55%, rgba(8,9,12,.5) 100%);
-  box-shadow: inset 0 0 0 1px rgba(217,180,101,.42), inset 0 0 0 5px rgba(8,8,11,.25), inset 0 0 0 6px rgba(217,180,101,.14), inset 0 0 40px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.35);
-}
+.br-disc { position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; background: radial-gradient(circle, rgba(10,34,28,.35) 0%, rgba(6,14,14,.72) 78%, rgba(4,8,8,.9) 100%); }
+.br-dial { position: absolute; left: 50%; top: 50%; width: 139%; height: 139%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
 .br-bead-track { position: absolute; inset: 0; pointer-events: none; transition: opacity 300ms ease; }
 .br-bead {
   position: absolute; left: 50%; top: 4%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 9999px;
@@ -265,12 +256,12 @@ const BREATH_CSS = `
 .br-wheel[data-want="in"] .br-bead { background: radial-gradient(circle at 40% 35%, #effaf3, #6fc4a0 55%, #2f7d61); box-shadow: 0 0 10px rgba(111,196,160,.75); }
 .br-orb { position: absolute; inset: 14%; border-radius: 9999px; pointer-events: none; will-change: transform; }
 .br-orb-layer, .br-orb-ring { position: absolute; inset: 0; border-radius: inherit; transition: opacity 320ms ease; }
-.br-orb-in { background: radial-gradient(circle at 50% 40%, rgba(220,240,228,.34) 0%, rgba(111,196,160,.24) 40%, rgba(47,125,97,.16) 70%, rgba(47,125,97,0) 100%); }
-.br-orb-out { background: radial-gradient(circle at 50% 40%, rgba(250,236,200,.3) 0%, rgba(226,184,92,.2) 40%, rgba(168,122,44,.12) 70%, rgba(168,122,44,0) 100%); }
+.br-orb-in { background: radial-gradient(circle at 50% 112%, rgba(206,255,232,.95) 0%, rgba(120,236,184,.55) 30%, transparent 58%), radial-gradient(circle at 42% 34%, #c9f7e0 0%, #58cf9a 30%, #1f8f60 62%, #0a4a31 100%); box-shadow: 0 0 34px 6px rgba(110,245,185,.5); }
+.br-orb-out { background: radial-gradient(circle at 50% 112%, rgba(255,246,206,.95) 0%, rgba(255,214,120,.5) 30%, transparent 58%), radial-gradient(circle at 42% 34%, #fff1c4 0%, #eebf5e 30%, #b57a22 62%, #5c370c 100%); box-shadow: 0 0 34px 6px rgba(255,206,110,.45); }
 .br-orb-ring { box-shadow: inset 0 0 0 1.2px rgba(236,230,214,.35); }
 .br-ring-sync { box-shadow: inset 0 0 0 2px rgba(236,198,110,.95), 0 0 22px rgba(232,185,84,.4), inset 0 0 18px rgba(232,185,84,.25); }
 .br-ring-off { box-shadow: inset 0 0 0 2px rgba(214,96,84,.9), 0 0 18px rgba(184,69,60,.35); }
-.br-swirl { position: absolute; inset: 18%; width: 64%; height: 64%; fill: none; stroke: #f1eee6; stroke-width: 2.2; stroke-linecap: round; transition: opacity 200ms linear; }
+.br-orb-shine { position: absolute; left: 22%; top: 9%; width: 42%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); transform: rotate(-18deg); }
 .br-ripple {
   position: absolute; inset: 14%; border-radius: 9999px; pointer-events: none;
   border: 2px solid #ecc66e; box-shadow: 0 0 16px rgba(232,185,84,.45);

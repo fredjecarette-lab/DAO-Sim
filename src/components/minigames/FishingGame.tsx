@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { GOLD, GOLD_HI, GatherHud, GatherStyle, INK, InkBurst, PAPER, VERMILION } from "./gatherPieces";
+import { GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, VERMILION } from "./gatherPieces";
+import { Piece } from "./playArt";
 
 const CASTS = 3;
 const PAUSE_MS = 450;
@@ -142,17 +143,8 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
   const floatY = phase === "bite" ? 14 : phase === "hooked" ? -16 : phase === "missed" ? 4 : 0;
   const failed = phase === "spooked" || phase === "missed";
 
-  /** The float, drawn twice: bright above the water line, faint below it. */
-  const floatBody = (
-    <svg viewBox="0 0 20 64" width="24" height="77" className="block overflow-visible">
-      <path d="M10 1 V15" stroke={PAPER} strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M10 1 V8" stroke={VERMILION} strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M10 14 C15.5 22 15.5 40 10 52 C4.5 40 4.5 22 10 14 Z" fill="url(#gp-float)" stroke={INK} strokeWidth="1" />
-      <path d="M5.6 28 H14.4" stroke={GOLD} strokeWidth="2" />
-      <path d="M6 34 H14" stroke={INK} strokeWidth="1" opacity=".6" />
-      <path d="M10 52 V62" stroke={PAPER} strokeWidth="1.2" strokeLinecap="round" opacity=".7" />
-    </svg>
-  );
+  /** The float, shown twice: bright above the water line, faint below it. */
+  const floatBody = <Piece id="float" className="block h-[104px] w-auto" />;
   const floatMotion = (child: React.ReactNode) => (
     <span
       className="absolute inset-0 block"
@@ -170,15 +162,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
       <GatherStyle />
-      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <linearGradient id="gp-float" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#bdb39a" />
-            <stop offset=".45" stopColor="#f6f0e0" />
-            <stop offset="1" stopColor="#a89e86" />
-          </linearGradient>
-        </defs>
-      </svg>
+      <style>{WATER_CSS}</style>
       <p className="mg-prompt">
         Wait for the float to <span className="mg-em">dip</span>, then tap at once.
       </p>
@@ -199,36 +183,27 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         style={{
           touchAction: "manipulation",
           WebkitTapHighlightColor: "transparent",
-          background: "radial-gradient(120% 90% at 50% 45%, rgba(10,11,14,0) 0%, rgba(10,11,14,.08) 55%, rgba(10,11,14,.42) 100%)",
+          background: "radial-gradient(120% 90% at 50% 45%, rgba(40,110,120,.16) 0%, rgba(10,40,52,.3) 60%, rgba(6,20,30,.6) 100%) padding-box",
         }}
       >
-        {/* Two lily pads resting on the painted pond */}
+        {/* Light moving on the painted pond, a koi circling the bait, two lotus leaves */}
+        <span aria-hidden="true" className="fs-glim" />
+        <span aria-hidden="true" className="fs-glim b" />
+        <span aria-hidden="true" className="absolute left-1/2 top-[62%] h-0 w-0">
+          <span className={reduce ? "block" : "fs-swim"} style={{ opacity: failed ? 0 : 1, transition: "opacity 300ms ease" }}>
+            <svg viewBox="-34 -14 68 28" className="absolute -left-[88px] -top-[14px] h-[28px] w-[68px] overflow-visible">
+              <path d="M30 0 C22 -9 2 -10 -12 -3 C-19 -5 -26 -10 -33 -10 C-29 -4 -29 4 -33 10 C-26 10 -19 5 -12 3 C2 10 22 9 30 0 Z M8 -7 L-1 -14 L-4 -6 Z M8 7 L-1 14 L-4 6 Z" fill="#06131a" opacity=".55" />
+              <path d="M26 0 C18 -4 0 -4 -10 0" fill="none" stroke="#f08a4a" strokeWidth="3" opacity=".5" strokeLinecap="round" />
+            </svg>
+          </span>
+        </span>
         {[
-          { x: 13, y: 80, r: 30, rot: 20 },
-          { x: 87, y: 17, r: 22, rot: 200 },
+          { x: 15, y: 83, w: 104, flip: 1 },
+          { x: 89, y: 13, w: 74, flip: -1 },
         ].map((pad) => (
-          <svg
-            key={pad.x}
-            aria-hidden="true"
-            viewBox="-12 -12 24 24"
-            className="pointer-events-none absolute"
-            style={{
-              left: `${pad.x}%`,
-              top: `${pad.y}%`,
-              width: pad.r * 2,
-              height: pad.r * 1.4,
-              marginLeft: -pad.r,
-              marginTop: -pad.r * 0.7,
-            }}
-            preserveAspectRatio="none"
-          >
-            <g transform={`rotate(${pad.rot})`}>
-              <path d="M0 0 L10.2 -2.6 A10.5 10.5 0 1 0 10.2 2.6 Z" fill="#141b18" fillOpacity=".85" stroke="#9fc2ae" strokeOpacity=".35" strokeWidth=".5" />
-              <g stroke="#9fc2ae" strokeOpacity=".18" strokeWidth=".4">
-                <path d="M0 0 L-9 -5 M0 0 L-10 1 M0 0 L-7 7.5 M0 0 L-1 10 M0 0 L5 9 M0 0 L-2 -10 M0 0 L5 -9" />
-              </g>
-            </g>
-          </svg>
+          <span key={pad.x} aria-hidden="true" className="gp-bob pointer-events-none absolute" style={{ left: `${pad.x}%`, top: `${pad.y}%`, width: pad.w, marginLeft: -pad.w / 2, marginTop: -pad.w * 0.33, animationDuration: "3.6s" }}>
+            <Piece id="pad" className="w-full" style={{ transform: `scaleX(${pad.flip})`, filter: "drop-shadow(0 6px 5px rgba(0,0,0,.45))" }} />
+          </span>
         ))}
 
         {/* Ink ripples around the float */}
@@ -262,7 +237,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
               />
             )}
           </svg>
-          {phase === "hooked" && !reduce && <InkBurst key={`hook-${castIdx}`} x={0} y={-28} tone="gold" size={110} />}
+          {phase === "hooked" && !reduce && <InkBurst key={`hook-${castIdx}`} x={0} y={-28} tone="gold" size={150} />}
           {phase === "spooked" && !reduce && <InkBurst key={`spook-${castIdx}`} x={0} y={0} tone="miss" size={90} />}
         </span>
 
@@ -274,7 +249,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
                 className="absolute left-1/2 h-full w-1/2 overflow-visible"
-                style={{ bottom: 47 }}
+                style={{ bottom: 53 }}
               >
                 <path
                   d="M0 100 C30 80 62 34 104 -6"
@@ -285,16 +260,16 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-              <span className="absolute left-1/2 -ml-[12px]" style={{ bottom: -29 }}>
+              <span className="absolute left-1/2 -translate-x-1/2" style={{ bottom: -50 }}>
                 {floatBody}
               </span>
             </>
           )}
         </span>
         {/* Below the water: the float's sunken half, dim */}
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] overflow-hidden opacity-30">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] overflow-hidden opacity-45">
           {floatMotion(
-            <span className="absolute left-1/2 -ml-[12px]" style={{ top: -48 }}>
+            <span className="absolute left-1/2 -translate-x-1/2" style={{ top: -54 }}>
               {floatBody}
             </span>
           )}
@@ -318,3 +293,18 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
     </div>
   );
 };
+
+/** Two bands of light sliding over the water at their own pace. */
+const GLIM = encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120"><g fill="none" stroke="#dff6ef" stroke-linecap="round"><path d="M10 18q22-9 44 0t44 0" stroke-width="2"/><path d="M136 34q16-7 32 0t32 0" stroke-width="1.4"/><path d="M48 62q26-10 52 0t52 0" stroke-width="2.2"/><path d="M176 84q14-6 28 0t28 0" stroke-width="1.6"/><path d="M16 104q18-7 36 0t36 0" stroke-width="1.5"/></g></svg>`
+);
+const WATER_CSS = `
+.fs-glim { position: absolute; left: -240px; right: 0; top: 0; bottom: 0; pointer-events: none; opacity: .2; background: url("data:image/svg+xml,${GLIM}"); animation: fsGlim 11s linear infinite; }
+.fs-glim.b { opacity: .13; background-size: 340px 170px; left: -340px; animation: fsGlimB 17s linear infinite reverse; }
+@keyframes fsGlim { to { transform: translate3d(240px, 0, 0); } }
+@keyframes fsGlimB { to { transform: translate3d(340px, 0, 0); } }
+.fs-swim { position: absolute; left: 0; top: 0; transform: scaleY(.55); }
+.fs-swim > svg { animation: fsSwim 7s linear infinite; transform-origin: 88px 14px; }
+@keyframes fsSwim { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fs-glim, .fs-swim > svg { animation: none; } }
+`;

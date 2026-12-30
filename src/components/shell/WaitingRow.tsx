@@ -6,7 +6,7 @@ import { Panel, cx } from "../ui";
 /** Cards that are not urgent (an invitation, someone seeking you, a venture's trouble, a season's greeting, a found
  *  outfit piece, the ventures' deliveries) no longer open by themselves (owner, Dec 2026: too many pop-ups, too fast). They wait here, on the
  *  Abode, and open when tapped. */
-export type QuietKind = "visit" | "call" | "trouble" | "season" | "outfit" | "parcels" | "threat" | "festival" | "eve" | "word";
+export type QuietKind = "visit" | "call" | "trouble" | "season" | "outfit" | "parcels" | "threat" | "festival" | "eve" | "word" | "table";
 
 export interface WaitingItem {
   kind: QuietKind;

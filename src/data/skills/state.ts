@@ -106,6 +106,7 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
     meditationSpot: typeof r.meditationSpot === "string" ? r.meditationSpot : base.meditationSpot,
     devotion: typeof r.devotion === "number" && Number.isFinite(r.devotion) ? Math.max(0, r.devotion) : 0,
     activeBlessings: strArray(r.activeBlessings),
+    ...(typeof r.standingOffer === "number" && r.standingOffer >= 0 ? { standingOffer: r.standingOffer } : {}),
     overseers,
     levelUps: Array.isArray(r.levelUps) ? r.levelUps.slice(0, 20) : [],
     actions: numRecord(r.actions) as SkillsState["actions"],

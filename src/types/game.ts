@@ -1585,6 +1585,8 @@ export interface GameState {
   buildQueue?: string[];
   /** Builder crews hired beside the first, for good (game/buildQueue.ts CREW_COSTS). */
   builderCrews?: number;
+  /** The Forge smelts spares up to this grade once the racks fill (game/standingOrders.ts). Absent: never. */
+  autoSmelt?: GearRarity;
   /** What each crafting station makes by itself while its hands are free (game/standingCraft.ts). */
   standingCraft?: import("../game/standingCraft").StandingCrafts;
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
@@ -1701,6 +1703,9 @@ export interface GameState {
   collection?: import("../game/collectionLog").CollectionState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
+  /** The game table with each companion (game/gameTable.ts), and the day its invitation was answered. */
+  tables?: Record<string, import("../game/gameTable").TableProgress>;
+  tableAskedDay?: string;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */
   gateArrivals?: Record<string, number>;
   /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */

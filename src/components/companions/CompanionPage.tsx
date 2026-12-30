@@ -1,3 +1,5 @@
+import { tableOpen } from "../../game/gameTable";
+import { openGameTable } from "../../utils/gameTableOpen";
 import { gearFightStats } from "../../game/martialEngine";
 import { formalRankTitle } from "../../data/companionsRoster";
 import { gearArtKey } from "../../game/gearArt";
@@ -1303,6 +1305,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 </Button>
               )}
             </div>
+            {tableOpen(gameState, c.id) && (
+              <div className="px-3.5 pb-3.5">
+                <Button variant="ghost" size="md" block onClick={() => openGameTable(c.id)} icon={<span aria-hidden className="font-heading text-[16px] leading-none text-gold">{getDomainCourtByCompanion(c.id) ? "棋" : "壺"}</span>}>
+                  {getDomainCourtByCompanion(c.id) ? "Game table" : "Pitch-pot"}
+                </Button>
+              </div>
+            )}
           </>
         )}
         {!canTalk && <div className="h-0.5" />}

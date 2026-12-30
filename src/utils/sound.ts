@@ -41,6 +41,17 @@ class SoundEngine {
     }
   }
 
+  /** A stone, a tile or a piece set down on a board. */
+  stone(high = false) {
+    this.tone(high ? 620 : 470, 0.07, "triangle", 0.05);
+    this.tone(high ? 1240 : 940, 0.04, "sine", 0.02, 0.005);
+  }
+
+  /** A round won at the game table: three plucked notes. */
+  pluck() {
+    [523.25, 659.25, 880].forEach((f, i) => this.tone(f, 0.28, "triangle", 0.035, i * 0.09));
+  }
+
   meditate() {
     this.tone(440, 0.14, "sine", 0.03);
     this.tone(660, 0.18, "triangle", 0.025, 0.05);

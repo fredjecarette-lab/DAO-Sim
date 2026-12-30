@@ -186,6 +186,8 @@ export default defineConfig(({ command }) => {
     define: {
       __APP_VERSION__: JSON.stringify(process.env.APP_VERSION_NAME ?? 'dev'),
     },
+    // The game table's cut-out masks (src/art/cutouts, 3 KB each) stay files: inlined they would weigh on every start.
+    build: {assetsInlineLimit: (file: string) => (file.includes('/cutouts/') ? false : undefined)},
     plugins: [
       react(),
       tailwindcss(),

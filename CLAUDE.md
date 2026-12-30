@@ -269,6 +269,17 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - A companion's heart (`corruption`, −100 Light … +100 Shadow; the saved key stays; “Corrupt” meant nothing to the owner, Dec 2026):
   `data/heart.ts` (Light: their hall gives more; Shadow: more Power in the party), guided by a path set once
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.
+- The game table (owner, Dec 2026: “make them feel like humans, like checking in with your girl”): `game/gameTable.ts` (rounds,
+  check-ins, what they remember, asks, wishes, dress, peeks; `GameState.tables`), rules and opponents `game/tableGames/`, words
+  `data/tables/` (a file per maiden; `lightA..D` for the others: pitch-pot only), scene `components/table/` (opened with
+  `openGameTable(id)`, utils/gameTableOpen.ts). Nothing is lost by losing, play is unlimited, five rounds a day pay. The peek is an
+  option after a win at the late-night table, never a slow uncovering (owner). A new companion needs a file or entry in `data/tables`.
+  Figures are existing portraits cut out by masks alone (`src/art/cutouts/<file name>.webp`, a few KB, framed by the face in
+  `data/cutouts.json`): run `python3 scripts/cutouts.py` for a new or redrawn portrait (without a mask it shows in a soft oval).
+  Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
+- Standing orders of the Forge and the Shrine: `game/standingOrders.ts` (`autoSmelt`, `lifeSkills.standingOffer`), stepped with the
+  gathering, away too. Qi earned past a full reserve hardens into stones, a tenth of income (`gainQi(…, earned)`, game/qi.ts): only idle,
+  meditation and Walk Qi pass `earned`; Qi from pills or stones never does, or it would be a money loop.
 - Fusing shows itself first: `fusePlans`/`fusePlan` (`game/gearSmelt.ts`) are what goes in, what is sure of the result and what
   is lost; `FusePanel` lists them and “Fuse all” makes exactly those. New bonus stats are rolled only on the fuse: never preview a roll.
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread

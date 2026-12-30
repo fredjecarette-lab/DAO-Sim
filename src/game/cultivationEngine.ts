@@ -102,7 +102,7 @@ function stepChunk(prev: GameState, from: number, to: number): GameState {
   if (sec0 && sec0.endsAt > from) secluded = Math.max(0, Math.min(sec, (sec0.endsAt - from) / 1000));
   const mult = sec0?.mult ?? 1;
   const gained = baseRate * (sec - secluded) + baseRate * secluded * mult;
-  state = gainQi(state, gained);
+  state = gainQi(state, gained, true);
   if (sec0 && secluded > 0) {
     state = withCult(state, { seclusion: { ...sec0, bonusQi: sec0.bonusQi + baseRate * secluded * (mult - 1) } });
   }
@@ -472,6 +472,9 @@ export function nextQueuedAcupoint(state: GameState): string | null {
   }
   return null;
 }
+
+/** How many acupoints could be opened now (Qi, stones and channel order all there). */
+export const readyAcupoints = (state: GameState): number => CHANNELS.reduce((t, ch) => t + [0, 1, 2].filter((i) => canOpenAcupoint(state, acupointId(ch.id, i)).ok).length, 0);
 
 /** "Open in turn": starts the next ready acupoint, paying for it as a tap on Open does (null if none can open). */
 export function startNextQueuedAcupoint(state: GameState, now = Date.now()): GameState | null {

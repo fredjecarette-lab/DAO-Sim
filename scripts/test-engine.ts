@@ -1169,7 +1169,7 @@ test("move on when mastered goes on to the guardian, and past it to the next gro
   assert.equal(task?.zoneId, ZONES[1].id, "the hunt did not move on to the next ground");
 });
 
-test("the breakthrough slip says when Qi goes to waste and what to do about a missing herb", () => {
+test("the breakthrough slip says when Qi brims over and what to do about a missing herb", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const now = 2_000_000_000_000;
   const full = { ...base, realmIndex: 2, qi: CULTIVATION_TUNING.realmQi[2], pills: { ...base.pills, qiPill: 3 }, herbs: { ...base.herbs, lotus: 0 }, seeds: { ...base.seeds, lotus: 2 } } as GameState;
@@ -1178,7 +1178,7 @@ test("the breakthrough slip says when Qi goes to waste and what to do about a mi
   assert.equal(calm?.title, "Prepare for breakthrough");
   assert.match(calm!.sub, /Jade Lotus · plant one · 18 min/);
   const waste = getNextSteps({ ...full, cultivation: { ...full.cultivation!, reserve: 1e12 } }, now).find((x) => x.id === "breakthrough");
-  assert.equal(waste?.title, "Qi going to waste");
+  assert.equal(waste?.title, "Qi brims over");
   const ready = getNextSteps({ ...full, plots: [{ crop: "lotus", watered: false, endTime: now - 1, level: 0 }] } as GameState, now).find((x) => x.id === "breakthrough");
   assert.match(ready!.sub, /harvest it/);
 });
@@ -4001,7 +4001,8 @@ test("Open in turn: when an acupoint finishes, the next ready one starts and is 
   assert.ok(on.stones < s.stones, "and pays for it");
   const after = stepCultivation(on, 6 * 3600_000, now + 6 * 3600_000);
   assert.ok(after.cultivation.acupoints.length >= 3, `the queue keeps opening (${after.cultivation.acupoints.length})`);
-  assert.ok(after.stones < on.stones, "each one paid as a tap on Open would");
+  // (Qi past the full reserve hardens into a few stones meanwhile: the same for both.)
+  assert.ok(after.stones - on.stones < plain.stones - one.stones, "each one paid as a tap on Open would");
   const r = normalizeState(JSON.parse(JSON.stringify(after)));
   assert.equal(r.cultivation.openInTurn, true, "the choice survives a reload");
   const off = setOpenInTurn(after, false, now);
@@ -7792,4 +7793,172 @@ test("the realms past Half-Step Immortal ask for preparation, and a prepared att
   const p = o({ ...strong, breakBonus: 16, breakPity: 6 }, last);
   const cult = calculateEconomyRates(strong).cultivation.breakBonus;
   assert.ok(Math.abs(BREAKTHROUGH_TUNING.baseChance + p.standing + cult + p.items + p.pity - p.difficulty - p.base) <= 1);
+});
+
+test("every companion has words for the table, each line its own, and no portrait's cut-out is lost", async () => {
+  const { TABLES } = await import("../src/data/tables");
+  const { companionsData } = { companionsData: fresh().companions };
+  const { readdirSync, readFileSync } = await import("node:fs");
+  assert.deepEqual(TABLES.map((t) => t.id).sort(), companionsData.map((c) => c.id).sort());
+  const ids = TABLES.flatMap((t) => [...t.talks, ...t.asks, ...t.hers, ...(t.wishes ?? [])].map((x) => x.id));
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  for (const t of TABLES) {
+    assert.ok(t.pick.pitch, `${t.id} plays pitch-pot`);
+    for (const list of [t.greet.day, t.greet.soon, t.greet.missed, t.greet.afterWin, t.greet.afterLoss, t.checkIn.ask, t.quips.yours, t.quips.hers, t.quips.think, t.quips.ahead, t.quips.behind, t.lost, t.won, t.draw, t.talks, t.asks, t.hers])
+      assert.ok(list.length > 0, `${t.id} has every kind of line`);
+    for (const x of [...t.talks, ...t.hers]) assert.ok(x.replies.length >= 2, x.id);
+  }
+  const masks = readdirSync("src/art/cutouts").map((f) => f.replace(".webp", ""));
+  const faces = Object.keys(JSON.parse(readFileSync("src/data/cutouts.json", "utf8")));
+  assert.deepEqual(faces.filter((f) => !masks.includes(f)), []);
+});
+
+test("the table's games follow their rules and always come to an end", async () => {
+  const F = await import("../src/game/tableGames/four");
+  const D = await import("../src/game/tableGames/draughts");
+  const S = await import("../src/game/tableGames/shogi");
+  const L = await import("../src/game/tableGames/tiles");
+  let seed = 7;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  // Four: a full column takes no stone, and a row of four is seen.
+  let b = F.fourStart();
+  for (let i = 0; i < F.FOUR_H; i++) b = F.fourDrop(b, 0, i % 2 ? 1 : 2)!;
+  assert.equal(F.fourDrop(b, 0, 1), null);
+  b = F.fourStart();
+  for (let c = 0; c < 3; c++) b = F.fourDrop(b, c, 1)!;
+  assert.equal(F.fourPick(b, 2, 1, rng), 3, "a good player blocks three in a row");
+  b = F.fourDrop(b, 3, 1)!;
+  assert.equal(F.fourLine(b)?.length, 4);
+  // Draughts: a capture must be taken.
+  let d = D.drStart();
+  let side: 1 | 2 = 1;
+  let moves = 0;
+  while (moves < 300) {
+    const m = D.drPick(d, side, 0.4, rng);
+    if (!m) break;
+    d = D.drApply(d, m);
+    side = side === 1 ? 2 : 1;
+    moves++;
+  }
+  assert.ok(moves > 4);
+  // Shogi: never a move that leaves your own king taken.
+  for (const size of ["little", "court"] as const) {
+    let st = S.shogiStart(size);
+    for (let n = 0; n < 40 && !S.shogiWinner(st); n++) {
+      const m = S.shogiPick(st, 0.3, rng);
+      if (!m) break;
+      const mover = st.turn;
+      st = S.shogiApply(st, m);
+      assert.equal(st.turn, mover === 1 ? 2 : 1);
+      if (size === "court") assert.ok(!S.shogiInCheck(st, mover));
+    }
+  }
+  // Tiles: every wall can be cleared or shuffled until it is.
+  for (let i = 0; i < 6; i++) {
+    let all = L.tilesStart(rng);
+    let guard = 0;
+    while (all.some((t) => !(t as { gone?: boolean }).gone) && all.length && guard++ < 400) {
+      const p = L.tilesPick(all, 1, rng);
+      if (!p) { all = L.tilesShuffle(all, rng); continue; }
+      const gone = new Set(p);
+      all = all.filter((t) => !gone.has(t));
+    }
+    assert.equal(all.length, 0, "the wall comes down");
+  }
+});
+
+test("the table pays five rounds a day, remembers what you said and grants a wish once", async () => {
+  const T = await import("../src/game/gameTable");
+  const { tableWords } = await import("../src/data/tables");
+  const now = new Date(2026, 11, 30, 21).getTime();
+  const f = fresh();
+  const words = tableWords("yunxi")!;
+  assert.ok(!T.tableOpen(f, "yunxi"), "her realm first");
+  let g: typeof f = { ...f, stones: 1e12, companions: f.companions.map((c) => (c.id === "yunxi" ? { ...c, recruited: true, affection: 40, trust: 40 } : c)) };
+  const her = () => g.companions.find((c) => c.id === "yunxi")!;
+  assert.equal(T.tableGreeting(g, words, false, now).line, words.greet.first);
+  assert.ok(T.checkInDue(g, "yunxi", now));
+  g = T.answerCheckIn(g, "yunxi", "tired", now);
+  assert.ok(!T.checkInDue(g, "yunxi", now + 3_600_000));
+  assert.deepEqual(T.tableGreeting(g, words, false, now), { line: words.checkIn.moods.tired!.later, remembers: true });
+  g = T.satDown(g, "yunxi");
+  assert.ok(!T.tableGreeting(g, words, false, now).remembers, "said once");
+  const before = her().affection;
+  for (let i = 0; i < 8; i++) g = T.finishRound(g, "yunxi", "four", "won", now);
+  assert.equal(her().affection, before + T.TABLE_TUNING.paidADay * 1);
+  assert.equal(T.tableProgress(g, "yunxi").won, 8);
+  assert.ok(T.roundPays(g, "yunxi", "won", now + 86_400_000), "paid again tomorrow");
+  assert.ok(T.tableSkill(g, words, "four") > T.tableSkill(f, words, "four"));
+  // Her first wish slips out, and is granted once, for stones.
+  const w = T.nextWish(g, words)!;
+  assert.equal(T.grantWish(g, "yunxi", w.id), null, "not before you know it");
+  g = T.hearWish(g, "yunxi", w.id);
+  assert.equal(T.nextWish(g, words), undefined, "one at a time");
+  const stones = g.stones;
+  const cost = T.wishCost(g, words, w.id);
+  g = T.grantWish(g, "yunxi", w.id)!;
+  assert.equal(g.stones, stones - cost);
+  assert.equal(T.grantWish(g, "yunxi", w.id), null);
+  assert.equal(T.nextWish(g, words)?.id, words.wishes![1].id);
+  // Kept by a save, and a man never has a late table.
+  assert.equal(T.tableProgress(normalizeState(JSON.parse(JSON.stringify(g))), "yunxi").won, 8);
+  assert.ok(g.companions.filter((c) => c.gender === "male").every((c) => !T.lateTable(c) && T.peekCards(g, c).length === 0));
+});
+
+test("Qi past a full reserve hardens into stones, for Qi you earn, never for Qi you buy", async () => {
+  const { gainQi, qiGainFields, spillPerHour, SPILL_SHARE } = await import("../src/game/qi");
+  const f = fresh();
+  const max = REALMS[f.realmIndex].maxQi;
+  const cap = calculateEconomyRates({ ...f, qi: max }).cultivation.reserveCap;
+  const full: GameState = { ...f, qi: max, buildings: { ...f.buildings, spirit_vein: 5 }, cultivation: { ...f.cultivation!, reserve: cap * 3 } };
+  const r = calculateEconomyRates(full);
+  assert.ok(r.stonesPerSec > 0 && r.qiPerSec > 0);
+  const hour = r.qiPerSec * 3600;
+  const due = r.stonesPerSec * 3600 * SPILL_SHARE;
+  // A reserve above its cap (the cap shrank) never turns into stones itself.
+  assert.ok(Math.abs(gainQi(full, hour, true).stones - full.stones - due) <= 1);
+  assert.equal(gainQi(full, hour).stones, full.stones, "a pill never turns into stones");
+  assert.equal(gainQi(f, 1, true).stones, f.stones, "nothing while there is room");
+  assert.equal(spillPerHour(f), 0);
+  assert.equal(spillPerHour(full), Math.round(due));
+  // A stride keeps the caller's own stones: what hardened comes with the next gain.
+  const day = hour * 24;
+  const gift = { ...full, stones: full.stones + 50, ...qiGainFields(full, day, true) };
+  assert.equal(gift.stones, full.stones + 50);
+  assert.ok(gainQi(gift, 1, true).stones >= gift.stones + due * 24 - 2);
+  let small = full;
+  for (let i = 0; i < 100; i++) small = gainQi(small, day / 100, true);
+  assert.ok(Math.abs(small.stones - gainQi(full, day, true).stones) <= 1, "many small gains are worth one large one");
+});
+
+test("a standing offering keeps the shrine lit for days, and takes nothing you keep", async () => {
+  const { setStandingOffer } = await import("../src/game/standingOrders");
+  const { stepLifeSkills, devotionCap } = await import("../src/game/skillsEngine");
+  const f = fresh();
+  const rich = { ...f, resources: { ...f.resources, beast_hide: 20_000 }, lifeSkills: { ...f.lifeSkills, devotion: 0, activeBlessings: [] as string[] } };
+  const on = setStandingOffer(rich, 1000);
+  assert.ok(on.lifeSkills.activeBlessings.length > 0, "a blessing is lit");
+  assert.ok(on.lifeSkills.devotion > devotionCap(on) * 0.5);
+  const later = stepLifeSkills(on, 3 * 86_400_000, 1);
+  assert.ok(later.lifeSkills.devotion > 0, "still lit");
+  assert.ok((later.resources.beast_hide ?? 0) < 20_000 && (later.resources.beast_hide ?? 0) >= 1000);
+  assert.equal(setStandingOffer(later, null).lifeSkills.standingOffer, undefined);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(on))).lifeSkills.standingOffer, 1000);
+});
+
+test("the Forge clears its racks by itself, and never a worn, kept, finer or fusable piece", async () => {
+  const { stepAutoSmelt, ORDERS_TUNING } = await import("../src/game/standingOrders");
+  const { fusePlans } = await import("../src/game/gearSmelt");
+  const f = fresh();
+  const piece = (i: number, rarity: string, more = {}) =>
+    ({ uid: `x${i}`, recipeId: `made_${i}`, name: `Blade ${i}`, slot: "weapon", rarity, level: 1, temperLevel: 0, stats: { power: 10 + i }, ...more }) as unknown as (typeof f.inventoryGear)[number];
+  const gear = Array.from({ length: 90 }, (_, i) => piece(i, i < 70 ? "Common" : "Heaven", i === 3 ? { locked: true } : {}));
+  const g = { ...f, inventoryGear: gear, protagonistGear: { ...f.protagonistGear, weapon: "x5" } };
+  assert.equal(stepAutoSmelt(g), g, "off unless set");
+  const out = stepAutoSmelt({ ...g, autoSmelt: "Spirit" as const });
+  assert.equal(out.inventoryGear.length, ORDERS_TUNING.racksAfter);
+  for (const uid of ["x3", "x5", ...gear.filter((x) => x.rarity === "Heaven").map((x) => x.uid)]) assert.ok(out.inventoryGear.some((x) => x.uid === uid), uid);
+  const few = { ...g, autoSmelt: "Spirit" as const, inventoryGear: gear.slice(0, 50) };
+  assert.equal(stepAutoSmelt(few), few, "the racks have room");
+  assert.ok(Array.isArray(fusePlans(out)));
 });

@@ -1,5 +1,7 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import type { GearRarity } from "../types/game";
+import { setAutoSmelt } from "../game/standingOrders";
 import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
 import { withBond } from "../game/bond";
 import { canWear } from "../game/martialEngine";
@@ -37,6 +39,8 @@ import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, q
 /** Character › Bag: what to do with spare gear. */
 export interface GearCareActions {
   smelt: (uids: string[]) => void;
+  /** Smelt spares up to this grade by itself (null: never). */
+  setAutoSmelt: (upTo: GearRarity | null) => void;
   /** The piece it made (null: these three can't fuse). */
   fuse: (uids: string[]) => GearInstance | null;
   fuseAll: () => GearInstance[];
@@ -541,6 +545,7 @@ export function useSectActions(
       sound.harvest();
       setGame((prev) => smeltGear(prev, uids));
     },
+    setAutoSmelt: (upTo) => setGame((prev) => setAutoSmelt(prev, upTo)),
     // A fuse that makes an Earth-grade piece or better gets the forge's grade moment (craftLoot.ts).
     // They hand back what was made, for the anvil to show.
     fuse: (uids) => {

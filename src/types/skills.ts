@@ -128,6 +128,8 @@ export interface SkillsState {
   /** Dao Rites points spent by active blessings. */
   devotion: number;
   activeBlessings: string[];
+  /** The shrine's standing offering: what is kept of each material (game/standingOrders.ts). Absent: none. */
+  standingOffer?: number;
   overseers: Partial<Record<GatheringSkillId, OverseerSlot>>;
   /** The companion working beside you and the hours you have shared (game/workTogether.ts). Optional: older saves. */
   work?: import("../game/workTogether").WorkState;

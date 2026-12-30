@@ -69,6 +69,8 @@ export interface CultivationState {
   opening: AcupointOpening | null;
   /** "Open in turn": when an acupoint finishes opening, the next ready one starts (Qi and stones permitting). */
   openInTurn?: boolean;
+  /** Part of a Spirit Stone hardening from Qi past a full reserve (game/qi.ts). */
+  spill?: number;
   /** Foundation events (tribulations, deviations…) added on top of the derived foundation score. */
   foundationEvents: number;
   /** 0 = no Golden Core yet, otherwise 1..9 (9 = Nine-Turn Perfect Core). */

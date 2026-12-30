@@ -1,0 +1,580 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { artFor, faceFor, thumbFor } from "../../data/artRegistry";
+import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
+import { shortName } from "../../data/domains";
+import { tableWords, type TableAsk, type TableGame, type TableReply, type TableTalk, type TableWish } from "../../data/tables";
+import { markArtSeen } from "../../game/artSeen";
+import {
+  answerCheckIn,
+  answerTalk,
+  askAtTable,
+  checkInDue,
+  checkInLine,
+  checkInMoods,
+  chooseDress,
+  dressChoices,
+  finishRound,
+  grantWish,
+  hearWish,
+  isLate,
+  lateDress,
+  lateTable,
+  maidenRealm,
+  nextTableTalk,
+  nextTheirQuestion,
+  nextWish,
+  openWish,
+  peekCards,
+  roundLine,
+  satDown,
+  tableAsks,
+  tableDress,
+  tableGames,
+  tableGreeting,
+  tableProgress,
+  tableSkill,
+  tookPeek,
+  wishCost,
+  wishGives,
+  type RoundEnd,
+  type TableDress,
+} from "../../game/gameTable";
+import { personalize } from "../../game/playerName";
+import type { Companion, GameState } from "../../types/game";
+import { seasonNow } from "../../game/seasons";
+import { formatNum } from "../../utils/formatNum";
+import { sound } from "../../utils/sound";
+import { claimEscape } from "../../utils/windowNav";
+import { ArtView } from "../ArtView";
+import { nightLook } from "../companions/maidenLook";
+import { haptic } from "../minigames/haptics";
+import { InkIcon, cx, useSceneLayer } from "../ui";
+import { TableFigure, type FigureAct } from "./TableFigure";
+import { CraneGame } from "./games/CraneGame";
+import { DraughtsGame } from "./games/DraughtsGame";
+import { FourGame } from "./games/FourGame";
+import { PitchGame } from "./games/PitchGame";
+import { ShogiGame } from "./games/ShogiGame";
+import { TilesGame } from "./games/TilesGame";
+import type { Beat, TableGameProps } from "./games/types";
+import "./table.css";
+
+const GAMES: Record<TableGame, React.FC<TableGameProps & { faces: [string, string]; back?: string }>> = {
+  tiles: TilesGame,
+  four: FourGame,
+  draughts: DraughtsGame,
+  shogi: ShogiGame,
+  crane: CraneGame,
+  pitch: PitchGame,
+};
+
+type Phase = "seat" | "play" | "after";
+interface Round {
+  end: RoundEnd;
+  good: boolean;
+  line: string;
+  pays: string;
+}
+/** What the panel under them shows once a round is over. */
+type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
+
+/** How long a remark stays before another may take its place. */
+const readMs = (text: string) => 1600 + text.split(/\s+/).length * 230;
+/** Moves of yours between two things they tell you. */
+const TALK_EVERY = 4;
+
+/**
+ * The game table (game/gameTable.ts, words in data/tables): a companion sits across from you in a portrait of theirs
+ * cut free of its page, and talks while you play. They ask how you are, tell you things between moves (answer, or
+ * play on: nothing waits for you), and after a round the winner asks. Late at night, after a good win, she may offer
+ * a peek at one of her own pictures, only if you want it.
+ */
+export const TableScene: React.FC<{
+  game: GameState;
+  companion: Companion;
+  act: (fn: (prev: GameState) => GameState) => void;
+  onClose: () => void;
+}> = ({ game, companion: c, act, onClose }) => {
+  const words = tableWords(c.id)!;
+  const { sceneClass, leave } = useSceneLayer(onClose);
+  useEffect(() => claimEscape(60, leave, true), [leave]);
+  const realm = maidenRealm(c.id);
+  const look = useMemo(() => nightLook(c.id), [c.id]);
+  const name = shortName(c.name);
+  const her = c.gender === "female";
+  const canLate = lateTable(c);
+  const [late, setLate] = useState(() => canLate && isLate(Date.now()));
+  const [phase, setPhase] = useState<Phase>("seat");
+  const [which, setWhich] = useState<TableGame | null>(null);
+  const [n, setN] = useState(0);
+  const [round, setRound] = useState<Round | null>(null);
+  const [after, setAfter] = useState<After>({ kind: "rest" });
+  const [greeting] = useState(() => tableGreeting(game, words, canLate && isLate(Date.now()), Date.now()));
+  const [say, setSay] = useState<{ text: string; n: number }>(() => ({ text: greeting.line, n: 0 }));
+  const [talk, setTalk] = useState<TableTalk | null>(null);
+  const [due, setDue] = useState(() => checkInDue(game, c.id, Date.now()));
+  const [askLine] = useState(() => checkInLine(game, words));
+  const [gesture, setGesture] = useState<{ kind: FigureAct; n: number } | null>(null);
+  const [mood, setMood] = useState<{ glyph: string; n: number } | null>(null);
+  const [full, setFull] = useState<string | null>(null);
+  const [dress, setDress] = useState(() => (late ? lateDress : tableDress)(game, c, Date.now()));
+  const games = tableGames(words);
+  const p = tableProgress(game, c.id);
+  const live = useRef({ game, talk, late });
+  live.current = { game, talk, late };
+  const holdUntil = useRef(0);
+  const beats = useRef({ moves: 0, quip: 0, told: [] as string[] });
+  const used = useRef<Record<string, number>>({});
+
+  // They have said what they remembered: next time it is something else.
+  useEffect(() => {
+    act((prev) => satDown(prev, c.id));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const speak = (text: string, g?: FigureAct, glyph?: string) => {
+    const at = Date.now();
+    holdUntil.current = at + readMs(text);
+    setSay({ text, n: at });
+    if (g) setGesture({ kind: g, n: at });
+    if (glyph) setMood({ glyph, n: at });
+  };
+  /** The next line of a list, in turn, starting somewhere new each day. */
+  const line = (key: string, list: readonly string[] | undefined): string | undefined => {
+    if (!list?.length) return undefined;
+    const at = used.current[key] ?? Math.floor(Math.random() * list.length);
+    used.current[key] = at + 1;
+    return list[at % list.length];
+  };
+
+  const sitLate = (v: boolean) => {
+    if (v === late) return;
+    haptic.turn();
+    setLate(v);
+    setDress((v ? lateDress : tableDress)(game, c, Date.now()));
+    const l = line(v ? "night" : "day", v ? words.greet.night : words.greet.day);
+    if (l) speak(l, "lean", v ? "♥" : undefined);
+  };
+
+  const play = (id: TableGame) => {
+    setWhich(id);
+    setRound(null);
+    setTalk(null);
+    setN((x) => x + 1);
+    setPhase("play");
+    // A dress you chose, or simply a new sitting's: never changed in the middle of a round.
+    setDress((late ? lateDress : tableDress)(game, c, Date.now()));
+    beats.current = { moves: 0, quip: 0, told: beats.current.told };
+    speak(words.pick[id] ?? "", words.love?.includes(id) ? "proud" : words.poor === id ? "sulk" : "nod");
+  };
+
+  /** Something happened on the board. */
+  const onBeat = (beat: Beat, lead: number) => {
+    sound.stone(beat === "yours");
+    const b = beats.current;
+    b.moves++;
+    const now = Date.now();
+    if (beat === "yours") setMood({ glyph: "！", n: now });
+    if (beat === "hers") setMood({ glyph: "♪", n: now });
+    if (live.current.talk) {
+      // They have waited long enough for an answer; the game goes on.
+      if (b.moves - b.quip > 12) setTalk(null);
+      else return;
+    }
+    if (now < holdUntil.current) {
+      if (beat === "yours") setGesture({ kind: "sulk", n: now });
+      if (beat === "hers") setGesture({ kind: "laugh", n: now });
+      return;
+    }
+    if (b.moves - b.quip >= TALK_EVERY * 2 - 1 || (b.quip === 0 && b.moves >= 4)) {
+      const t = nextTableTalk(live.current.game, words, live.current.late, b.told);
+      if (t) {
+        b.told.push(t.id);
+        b.quip = b.moves;
+        setTalk(t);
+        speak(t.line, "lean", "…");
+        haptic.knock();
+        return;
+      }
+    }
+    const q = words.quips;
+    const roll = Math.random();
+    if (beat === "yours") speak(line("yours", q.yours)!, "sulk");
+    else if (beat === "hers") speak(line("hers", q.hers)!, "laugh");
+    else if (live.current.late && q.night && roll < 0.3) speak(line("qnight", q.night)!, "lean", "♥");
+    else if (lead > 0 && roll < 0.5) speak(line("behind", q.behind)!, "sulk");
+    else if (lead < 0 && roll < 0.5) speak(line("ahead", q.ahead)!, "proud");
+    else if (roll < 0.7) speak(line("think", q.think)!, "nod");
+  };
+
+  const reply = (t: TableTalk, i: number) => {
+    const r: TableReply = t.replies[i];
+    haptic.select();
+    act((prev) => answerTalk(prev, c.id, t.id, i));
+    setTalk(null);
+    beats.current.quip = beats.current.moves;
+    speak(r.back, i === 1 ? "laugh" : "nod", i === 1 ? "♪" : "♥");
+  };
+
+  const onEnd = (r: { end: RoundEnd; good: boolean; score?: number; line: string }) => {
+    if (!which) return;
+    const now = Date.now();
+    const pays = roundLine(live.current.game, c.id, r.end, now);
+    const next = finishRound(live.current.game, c.id, which, r.end, now, r.score);
+    act((prev) => finishRound(prev, c.id, which, r.end, now, r.score));
+    if (r.end === "won") sound.pluck();
+    setTalk(null);
+    const good = r.good || (tableProgress(next, c.id).run?.[which] ?? 0) >= 2;
+    if (late) setDress(lateDress(live.current.game, c, now, r.end === "won"));
+    setRound({ end: r.end, good, line: r.line, pays });
+    setPhase("after");
+    speak(line(r.end, r.end === "won" ? words.lost : r.end === "lost" ? words.won : words.draw) ?? "", r.end === "won" ? "sulk" : r.end === "lost" ? "proud" : "laugh", r.end === "won" ? "♥" : "♪");
+    if (r.end === "won") {
+      const more = (her && !late && words.dress && dressChoices(next, c).length > 1) || (late && good && words.peek && peekCards(next, c).length === 3);
+      setAfter({ kind: more ? "prize" : "asks" });
+    }
+    else if (r.end === "lost") {
+      const q = nextTheirQuestion(next, words, late);
+      setAfter(q ? { kind: "question", talk: q } : { kind: "rest" });
+    } else setAfter({ kind: "rest" });
+  };
+
+  /** A prize taken: a wish may slip out behind it. */
+  const settle = () => {
+    const w = nextWish(live.current.game, words);
+    if (w && round?.end === "won") {
+      act((prev) => hearWish(prev, c.id, w.id));
+      setAfter({ kind: "wish", wish: w });
+      speak(w.text, "lean", "願");
+    } else setAfter({ kind: "rest" });
+  };
+
+  const give = (w: TableWish) => {
+    if (!grantWish(game, c.id, w.id)) return;
+    act((prev) => grantWish(prev, c.id, w.id) ?? prev);
+    haptic.fanfare();
+    sound.pluck();
+    speak(w.granted, "lean", "♥");
+    setAfter({ kind: "rest" });
+    setPhase((x) => (x === "seat" ? x : "after"));
+  };
+
+  const asks = after.kind === "asks" || after.kind === "prize" ? tableAsks(game, words, late) : [];
+  const dresses = useMemo(() => (after.kind === "prize" && her && !late && words.dress ? dressChoices(game, c) : []), [after.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = useMemo(() => (after.kind === "prize" && late && round?.good && words.peek ? peekCards(game, c) : []), [after.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const wish = openWish(game, words);
+  /** Something they want slips out before the next round. */
+  const waits = after.kind === "rest" && round?.end === "won" && Boolean(nextWish(game, words));
+  const Game = which ? GAMES[which] : null;
+  // Her hall's own painting (the one of its rooms nobody is painted in); anyone else sits with you in the Abode.
+  const back = realm ? artFor("realmhall", `${realm}_hall`, "mid") : artFor("seasons", seasonNow().season, "mid");
+  const cut = dress.slot ? `${c.id}_${dress.slot}` : undefined;
+  const faces = useMemo<[string, string]>(() => [artFor("figures/hero", "ready", "tile") ?? c.portraitUrl, (COMPANION_ART_SETS[c.id] ?? [c.portraitUrl])[0]], [c.id, c.portraitUrl]);
+
+  const wishRow = (w: TableWish) => {
+    const cost = wishCost(game, words, w.id);
+    const can = game.stones >= cost;
+    return (
+      <button type="button" disabled={!can} onClick={() => give(w)} className="tb-row tb-row-gold pressable disabled:opacity-75">
+        <span aria-hidden className="tb-seal">願</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14px] font-bold leading-tight text-white">{w.gift}</span>
+          <span className="mt-0.5 block text-[11.5px] font-semibold text-white/75">{wishGives(c)}</span>
+        </span>
+        <span className={cx("shrink-0 text-[13px] font-bold tabular-nums", can ? "text-[#f2c152]" : "text-[#ff9d8a]")}>◆ {formatNum(cost)}</span>
+      </button>
+    );
+  };
+
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label={`The game table with ${c.name}`} className={cx("tb-scene book-ink cs-dark fixed inset-0 z-[56] flex flex-col overflow-clip", late && "tb-late", sceneClass)} style={look.style}>
+      <div aria-hidden className="tb-backdrop absolute inset-x-0 top-0">
+        {back && <img key={back} src={back} alt="" decoding="async" className="h-full w-full object-cover" />}
+        <span className="tb-veil absolute inset-0" />
+      </div>
+      {late && (
+        <div aria-hidden data-ambient="" className="pointer-events-none absolute inset-0">
+          {[12, 30, 52, 71, 88].map((x, i) => (
+            <i key={x} className="tb-mote absolute" style={{ left: `${x}%`, bottom: "52%", animationDelay: `${-i * 1.9}s`, animationDuration: `${8 + (i % 3) * 2}s` }} />
+          ))}
+        </div>
+      )}
+
+      <header className="relative z-[4] flex items-center gap-2 px-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
+        {phase === "seat" ? (
+          <span className="h-10 w-10 shrink-0" />
+        ) : (
+          <button type="button" aria-label="Back to the table" onClick={() => { setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-white">
+            <InkIcon name="back" size={17} />
+          </button>
+        )}
+        <div className="min-w-0 flex-1 text-center">
+          <h1 className="truncate font-heading text-[18px] leading-tight text-white">{phase === "seat" ? name : games.find((g) => g.id === which)?.name}</h1>
+          {p.won + p.lost > 0 && (
+            <p className="text-[11.5px] font-semibold tabular-nums text-white/75">
+              You {p.won} · {name} {p.lost}
+            </p>
+          )}
+        </div>
+        <button type="button" onClick={leave} aria-label="Leave the table" className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-white">
+          <InkIcon name="close" size={17} />
+        </button>
+      </header>
+
+      {/* Across the table: them, and what they say. */}
+      <div className={cx("tb-across relative min-h-0 flex-1", phase === "play" && "tb-across-play")}>
+        <TableFigure key={phase === "play" ? "play" : "seat"} url={dress.url} cut={cut} alt={c.name} act={gesture} at={phase === "play" ? 0.23 : 0.5} className="tb-in absolute inset-0" />
+        {mood && (
+          <span key={mood.n} aria-hidden className="tb-emote absolute font-heading" style={{ left: phase === "play" ? "38%" : "66%", top: phase === "play" ? "7%" : "10%" }}>
+            {mood.glyph}
+          </span>
+        )}
+        <div className={cx("tb-words absolute z-[2] flex flex-col gap-1.5", phase === "play" ? "tb-words-side" : "tb-words-foot")}>
+          {say.text && (
+            <div key={say.n} className={cx("tb-bubble", phase === "play" && "tb-bubble-side")} aria-live="polite">
+              <Said text={say.text} />
+            </div>
+          )}
+          {talk && (
+            <div className="flex flex-col items-end gap-1.5">
+              {talk.replies.map((r, i) => (
+                <button key={i} type="button" data-haptic="none" onClick={() => reply(talk, i)} className="tb-chip tb-answer pressable" style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
+                  {personalize(r.say)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* The table. */}
+      <div className={cx("tb-table relative z-[3] shrink-0", phase === "play" && "tb-table-play", phase === "play" && which === "shogi" && "tb-table-shogi")}>
+        <span aria-hidden className="tb-edge absolute inset-x-0 top-0" />
+        <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5">
+          {phase === "play" && Game && (
+            <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} onBeat={onBeat} onEnd={onEnd} />
+          )}
+
+          {phase === "seat" && (
+            <div className="tb-in space-y-3">
+              {due && (
+                <div>
+                  <p className="mb-2 px-1 text-[13.5px] italic leading-snug text-white/90"><Said text={askLine} /></p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {checkInMoods(words).map((m) => (
+                      <button
+                        key={m.mood}
+                        type="button"
+                        data-haptic="none"
+                        onClick={() => {
+                          haptic.select();
+                          setDue(false);
+                          act((prev) => answerCheckIn(prev, c.id, m.mood, Date.now()));
+                          speak(words.checkIn.moods[m.mood]!.back, m.mood === "good" ? "laugh" : "lean", "♥");
+                        }}
+                        className="tb-chip pressable"
+                      >
+                        {personalize(m.say)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {wish && wishRow(wish)}
+              {canLate && words.greet.night && (
+                <div className="flex justify-center gap-1.5" role="group" aria-label="Time of day">
+                  {[false, true].map((v) => (
+                    <button key={String(v)} type="button" data-haptic="none" aria-pressed={late === v} onClick={() => sitLate(v)} className={cx("tb-chip pressable min-w-[108px] justify-center", late === v && "tb-chip-on")}>
+                      {v ? "Late night" : "By day"}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className={cx("grid gap-2", games.length > 1 ? "grid-cols-3" : "grid-cols-1")}>
+                {games.map((g) => {
+                  const rec = p.games?.[g.id];
+                  return (
+                    <button key={g.id} type="button" onClick={() => play(g.id)} className={cx("tb-game pressable", games.length === 1 && "tb-game-one")}>
+                      <span aria-hidden className="tb-game-glyph font-heading">{g.glyph}</span>
+                      <span className="block font-heading text-[14px] leading-tight text-white">{g.name}</span>
+                      <span className="mt-0.5 block text-[11px] font-semibold tabular-nums text-white/70">{rec ? `${rec[0]} – ${rec[1]}` : words.love?.includes(g.id) ? (her ? "Her best" : "His best") : "New"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {phase === "after" && round && (
+            <div className="tb-in space-y-3">
+              <div className="text-center">
+                <p className="font-heading text-[21px] leading-tight text-white">{round.end === "won" ? "You win" : round.end === "lost" ? `${name} wins` : "Even"}</p>
+                <p className="mt-0.5 text-[12px] font-semibold tabular-nums text-white/75">{[round.line, round.pays].filter(Boolean).join(" · ")}</p>
+              </div>
+
+              {after.kind === "prize" && (
+                <div className="flex gap-2">
+                  <Prize glyph="問" title={her ? "Ask her" : "Ask him"} onTap={() => setAfter({ kind: "asks" })} />
+                  {dresses.length > 1 && <Prize glyph="衣" title="Her dress" onTap={() => setAfter({ kind: "dress", list: dresses })} />}
+                  {cards.length === 3 && (
+                    <Prize
+                      glyph="夜"
+                      title="A peek"
+                      warm
+                      onTap={() => {
+                        setAfter({ kind: "peek", cards, open: null });
+                        speak(line("offer", words.peek!.offer)!, "lean", "♥");
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+
+              {after.kind === "asks" && (
+                <div className="space-y-2">
+                  {asks.map((a) => (
+                    <AskRow
+                      key={a.id}
+                      ask={a}
+                      onTap={() => {
+                        act((prev) => askAtTable(prev, c.id, a.id));
+                        speak(a.text, "lean");
+                        setAfter({ kind: "rest" });
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {after.kind === "dress" && (
+                <div className="grid grid-cols-3 gap-2">
+                  {after.list.map((d) => (
+                    <button
+                      key={d.slot}
+                      type="button"
+                      onClick={() => {
+                        act((prev) => chooseDress(prev, c.id, d.slot));
+                        setDress({ url: d.url, slot: d.slot });
+                        speak(line("dress", words.dress)!, "proud", "♪");
+                        setAfter({ kind: "rest" });
+                      }}
+                      className="tb-dress pressable relative aspect-[3/4] overflow-hidden rounded-lg"
+                    >
+                      <img src={thumbFor(artFor("looks", `${c.id}_${d.slot}`) ?? d.url)} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                      <span className="tb-dress-name absolute inset-x-0 bottom-0 px-1 pb-1.5 pt-5 text-center text-[11.5px] font-semibold leading-tight text-white">{d.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {after.kind === "peek" && (
+                <div className="tb-fan flex justify-center">
+                  {after.cards.map((x, i) => (
+                    <button
+                      key={x.key}
+                      type="button"
+                      data-haptic="none"
+                      aria-label={`Card ${i + 1}`}
+                      disabled={after.open !== null}
+                      onClick={() => {
+                        haptic.turn();
+                        setAfter({ ...after, open: i });
+                        act((prev) => tookPeek(prev, c.id, x.key));
+                        window.setTimeout(() => {
+                          markArtSeen(x.url);
+                          haptic.rare();
+                          setFull(x.url);
+                        }, 900);
+                      }}
+                      className={cx("tb-card relative", after.open === i && "tb-card-open", after.open !== null && after.open !== i && "tb-card-away")}
+                      style={{ "--r": `${(i - 1) * 7}deg`, "--y": `${Math.abs(i - 1) * 8}px` } as React.CSSProperties}
+                    >
+                      <span className="tb-card-in absolute inset-0">
+                        <span className="tb-card-back absolute inset-0 grid place-items-center rounded-lg font-heading">{look.glyph ?? "夜"}</span>
+                        <span className="tb-card-front absolute inset-0 overflow-hidden rounded-lg">{after.open === i && <img src={thumbFor(x.url)} alt="" className="h-full w-full object-cover object-top" />}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {after.kind === "question" && (
+                <div className="space-y-2">
+                  <p className="px-1 text-[14px] italic leading-relaxed text-white"><Said text={after.talk.line} /></p>
+                  {after.talk.replies.map((r, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      data-haptic="none"
+                      onClick={() => {
+                        reply(after.talk, i);
+                        setAfter({ kind: "rest" });
+                      }}
+                      className="tb-row pressable"
+                    >
+                      <span className="text-[13.5px] font-semibold leading-snug text-white">{personalize(r.say)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {after.kind === "wish" && wishRow(after.wish)}
+
+              {(after.kind === "rest" || after.kind === "wish") && (
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => (waits ? settle() : play(which!))} className="tb-go pressable flex-[2]">
+                    {waits ? "Go on" : "Again"}
+                  </button>
+                  <button type="button" onClick={() => { setPhase("seat"); setWhich(null); }} className="tb-go tb-go-quiet pressable flex-1">
+                    {games.length > 1 ? "Other games" : "Rest"}
+                  </button>
+                </div>
+              )}
+              {(after.kind === "prize" || after.kind === "asks") && (
+                <button type="button" onClick={settle} className="mx-auto block min-h-[36px] px-4 text-[12.5px] font-semibold text-white/75">
+                  Play on
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      {full && (
+        <ArtView
+          images={[{ src: full }]}
+          onClose={() => {
+            setFull(null);
+            speak(line("peeked", words.peek?.after) ?? "", "lean", "♥");
+            setAfter({ kind: "rest" });
+          }}
+        />
+      )}
+    </div>,
+    document.body
+  );
+};
+
+/** Their words: *actions* set apart in italics. */
+const Said: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {personalize(text)
+      .split(/(\*[^*]+\*)/g)
+      .filter(Boolean)
+      .map((b, i) => (b.startsWith("*") ? <em key={i} className="tb-act-text">{b.slice(1, -1)}</em> : <React.Fragment key={i}>{b}</React.Fragment>))}
+  </>
+);
+
+const Prize: React.FC<{ glyph: string; title: string; warm?: boolean; onTap: () => void }> = ({ glyph, title, warm, onTap }) => (
+  <button type="button" onClick={onTap} className={cx("tb-game pressable flex-1", warm && "tb-game-warm")}>
+    <span aria-hidden className="tb-game-glyph font-heading">{glyph}</span>
+    <span className="block font-heading text-[14px] leading-tight text-white">{title}</span>
+  </button>
+);
+
+const AskRow: React.FC<{ ask: TableAsk & { heard: boolean }; onTap: () => void }> = ({ ask, onTap }) => (
+  <button type="button" onClick={onTap} className="tb-row pressable">
+    <span aria-hidden className="tb-seal">問</span>
+    <span className="min-w-0 flex-1 text-[13.5px] font-semibold leading-snug text-white">{personalize(ask.title)}</span>
+    {ask.heard && <span className="shrink-0 text-[11.5px] font-semibold text-white/70">Again</span>}
+  </button>
+);

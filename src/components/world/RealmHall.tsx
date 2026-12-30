@@ -1,3 +1,5 @@
+import { tableProgress } from "../../game/gameTable";
+import { openGameTable } from "../../utils/gameTableOpen";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gearArtKey } from "../../game/gearArt";
 import { showWhereToFind } from "../../data/itemSources";
@@ -628,6 +630,8 @@ const HallRoom: React.FC<{
   const held = Object.keys(heldRegalia(game, realmId)).length;
   const threadStirs = hallThreadReady(game, realmId, now);
   const firstPlace = hall.places[0];
+  const companionId = getDomainCourt(realmId)?.companionId ?? "";
+  const table = tableProgress(game, companionId);
   const doors: { room: Room; title: string; glyph: string; art?: string; note: string; hot: boolean }[] = [
     {
       room: "throne",
@@ -713,6 +717,18 @@ const HallRoom: React.FC<{
           </button>
         ))}
       </Stagger>
+      <button type="button" onClick={() => openGameTable(companionId)} className="rh-door cs-dark pressable relative mx-3 mt-3 flex min-h-[84px] w-[calc(100%-1.5rem)] items-center gap-3 overflow-hidden rounded-lg px-3 py-2 text-left">
+        {hallArt(realmId, "chamber", true) && <img src={hallArt(realmId, "chamber", true)} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_72%]" />}
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+        <span className="book-seal relative grid h-10 w-10 shrink-0 place-items-center rounded-[4px] font-heading text-[19px]">棋</span>
+        <span className="relative min-w-0 flex-1">
+          <span className="block font-heading text-[18px] leading-tight text-white">Game table</span>
+          <span className="mt-0.5 block text-[11.5px] font-semibold tabular-nums text-white/80">{table.won + table.lost ? `You ${table.won} · ${shortName(herName)} ${table.lost}` : "Six games, and her company"}</span>
+        </span>
+        <span className="relative shrink-0 text-[color:var(--book-ink)]">
+          <InkIcon name="chevronRight" size={18} />
+        </span>
+      </button>
       {quarters && (
         <div className="grid-fill-3 mx-3 mt-3 grid grid-cols-3 gap-2">
           {(["market", "outpost", "people"] as Quarter[]).map((q) => (

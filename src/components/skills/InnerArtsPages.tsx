@@ -1,5 +1,6 @@
 // Inner Arts screens: Meditation (spots) and Dao Rites (offerings + blessings).
 
+import { Toggle } from "../ui/Toggle";
 import React, { useMemo, useRef, useState } from "react";
 import { Lock, SlidersHorizontal } from "lucide-react";
 import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
@@ -172,9 +173,10 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
       <ProgressBar className="mt-1" tone="gold" value={devotion / cap} label="Devotion" />
     </>
   );
+  const standing = game.lifeSkills.standingOffer;
   const [filter, setFilter] = useState<OfferFilter>("materials");
   const rows = useMemo(() => offerableRows(game, filter), [game, filter]);
-  const [keep, setKeep] = useState<string>(String(DEFAULT_SURPLUS_KEEP));
+  const [keep, setKeep] = useState<string>(String(standing ?? DEFAULT_SURPLUS_KEEP));
   // The row whose amount is being chosen on the wheel (ui/AmountPicker), kept while the sheet closes.
   const [pickKey, setPickKey] = useState<string | null>(null);
   const [pickAll, setPickAll] = useState(false);
@@ -304,14 +306,17 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   return (
     <div className="space-y-4">
       {header}
-      {anySurplus && (
+      {(anySurplus || standing !== undefined) && (
         // Piles from the hunting grounds and gathering spots, offered in one go (audit, Dec 2026: no sink for them).
         <Panel>
           <ScrollHeader title="Surplus" meta={`${fmtNum(surplus.pieces)} pieces`} />
           <FilterChips<string>
             label="Keep of each"
             value={keep}
-            onChange={setKeep}
+            onChange={(k) => {
+              setKeep(k);
+              if (standing !== undefined) actions.setStandingOffer(Number(k));
+            }}
             options={SURPLUS_KEEP.map((k) => ({ id: String(k), label: `Keep ${fmtNum(k)}` }))}
           />
           <div className="flex items-center gap-2">
@@ -322,6 +327,13 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
               Offer surplus
             </Button>
           </div>
+          <Toggle
+            className="mt-3 w-full border-t border-[color:var(--hairline)] pt-2"
+            on={standing !== undefined}
+            onChange={(on) => actions.setStandingOffer(on ? Number(keep) : null)}
+            label="Standing offering"
+            sub={standing !== undefined ? `Keeps ${fmtNum(standing)} of each · feeds the shrine as it runs low` : "Feeds the shrine from the surplus, away too"}
+          />
         </Panel>
       )}
       <Panel>

@@ -65,6 +65,7 @@ export function normalizeCultivation(raw: Partial<CultivationState> | undefined)
     acupoints,
     opening,
     ...(raw.openInTurn === true ? { openInTurn: true } : {}),
+    ...(typeof raw.spill === "number" && raw.spill > 0 ? { spill: raw.spill } : {}),
     foundationEvents: Math.max(-30, Math.min(30, num(raw.foundationEvents, 0))),
     coreGrade: Math.max(0, Math.min(9, Math.round(num(raw.coreGrade, 0)))),
     daoHeart: Math.max(0, Math.min(100, num(raw.daoHeart, base.daoHeart))),

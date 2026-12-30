@@ -1,6 +1,7 @@
 // Pure game-logic helpers shared by the action hooks and App.
 // Moved out of App.tsx unchanged.
 
+import { stepAutoSmelt } from "./standingOrders";
 import { rollSlipForCrafting } from "./trails";
 import { syncCollection } from "./collectionLog";
 import { HALL_MEMORIES } from "../data/hallMemories";
@@ -218,7 +219,7 @@ export function stepGatheringAndStewards(
   };
   // Phase 7: your gathering action, overseers, meditation, blessings and buffs.
   // Gear that fills a Collection Log slot counts as soon as it is in the bag (game/collectionLog.ts).
-  return syncCollection(stepLifeSkills(gainFarmingHarvest(merged, stewardHarvests, true), elapsedMs, now));
+  return syncCollection(stepAutoSmelt(stepLifeSkills(gainFarmingHarvest(merged, stewardHarvests, true), elapsedMs, now)));
 }
 
 /** Visitors trickle in to the Mountain Gate one at a time (see GATE_TUNING). */

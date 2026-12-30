@@ -1,5 +1,6 @@
 // "What should I do next?": one prioritised suggestion for the Next-step slip,
 // plus the Journal badge count.
+import { readyAcupoints } from "../../game/cultivationEngine";
 import { DEED_PLACE, hallOpen, hallScreen, placeOpen, type StoryDeed } from "../../game/storyUnlocks";
 import { unreadMessages } from "../../game/inbox";
 import {
@@ -308,7 +309,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       id: "breakthrough",
       glyph: "備",
       tone: overflowing ? "gold" : "ink",
-      title: overflowing ? "Qi going to waste" : "Prepare for breakthrough",
+      title: overflowing ? "Qi brims over" : "Prepare for breakthrough",
       sub: `Missing: ${breakStage.missing.join(", ")}${hint ? ` · ${hint}` : ""}`,
       needs: breakStage.parts.flatMap((p) => (p.item && !p.ok ? [p.item] : [])),
       // Beside the chips only the garden's word says something new ("growing · 12 min"); "brew it" repeats the button.
@@ -316,6 +317,20 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       cta: place ? place.cta : "Cultivate",
       action: place ? { kind: "jump", tab: "sect", sub: place.sub } : { kind: "jump", tab: "cultivate", sub: "abode" },
     });
+  }
+  // Several acupoints ready and nobody opening them (owner's save, Dec 2026: 28 of 60, the story soon asks 32).
+  if (game.cultivation && !game.cultivation.openInTurn && !game.cultivation.opening) {
+    const ready = readyAcupoints(game);
+    if (ready > 1)
+      out.push({
+        id: "acupoints",
+        glyph: "穴",
+        tone: "jade",
+        title: `${ready} acupoints ready`,
+        sub: "Open them in turn",
+        cta: "Go",
+        action: { kind: "jump", tab: "cultivate", sub: "meridians" },
+      });
   }
   // The Throne (game/throne.ts): an audience waiting in the Hall of the Sovereign, else an open office with no holder.
   const audiences = audiencesWaiting(game);

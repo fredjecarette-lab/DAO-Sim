@@ -1,3 +1,5 @@
+import { formatNum } from "../utils/formatNum";
+import { spillPerHour } from "../game/qi";
 import { scaleReward } from "../game/walkRewards";
 import { subTabOpen } from "../game/storyUnlocks";
 import { currentSeason } from "../game/seasons";
@@ -518,7 +520,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     </p>
                     <p className="truncate text-[12px] text-ink-3 tabular-nums">
                       {lp.peakFull
-                        ? `Reserve ${formatQi(c.reserve)}`
+                        ? spillPerHour(gameState) > 0
+                          ? `Brims over · +${formatNum(spillPerHour(gameState))}◆/h`
+                          : `Reserve ${formatQi(c.reserve)}`
                         : qiPerSec > 0
                         ? `Next layer in ${formatDuration(nextLayerMs)}`
                         : `${Math.round(lp.frac * 100)}%`}

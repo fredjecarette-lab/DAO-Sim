@@ -24,3 +24,22 @@ def finish(src,dst,size,ink=.9,ow=1.0,q=88,crop=False,sharp=60):
     if sharp:
         r,g,b,A=o.split();o=Image.merge('RGBA',(*Image.merge('RGB',(r,g,b)).filter(ImageFilter.UnsharpMask(1.2,sharp,1)).split(),A))
     os.makedirs(os.path.dirname(dst),exist_ok=True);o.save(dst,quality=q,method=6,alpha_quality=90);return os.path.getsize(dst)
+def jade(name,deep,mid,pale,gold=(.9,.62,.22),scale=1.5,glow=.8,stretch=(1,1,1),vein=.35,clear=.5):
+    """polished jade: light goes in and comes out again, clouds of three tones, pale threads. Attributes: `p` lifts a carving, `d` sinks the ground, `g` is gold."""
+    m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;L=nt.links;b=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED');N=nt.nodes.new
+    tc=N('ShaderNodeTexCoord');mp=N('ShaderNodeMapping');mp.inputs['Scale'].default_value=stretch;mp.inputs['Location'].default_value=(sum(map(ord,name))%7*1.7,0,3);L.new(tc.outputs['Object'],mp.inputs[0])
+    def noise(sc,det,dis):
+        n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc;n.inputs['Detail'].default_value=det;n.inputs['Distortion'].default_value=dis;L.new(mp.outputs[0],n.inputs['Vector']);return n.outputs[0]
+    r=N('ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.33;e[0].color=(*deep,1);e[1].position=.72;e[1].color=(*pale,1);q=e.new(.52);q.color=(*mid,1);L.new(noise(scale,5,.9),r.inputs[0])
+    # threads: where a second cloud crosses its middle
+    v=N('ShaderNodeMath');v.operation='SUBTRACT';v.inputs[1].default_value=.5;L.new(noise(scale*1.3,4,2.2),v.inputs[0]);w=N('ShaderNodeMath');w.operation='ABSOLUTE';L.new(v.outputs[0],w.inputs[0]);t=N('ShaderNodeMapRange');t.inputs['From Max'].default_value=.028;t.inputs['To Min'].default_value=vein;t.inputs['To Max'].default_value=0;L.new(w.outputs[0],t.inputs['Value'])
+    def mix(f,a,c,mode='MIX'):
+        x=N('ShaderNodeMix');x.data_type='RGBA';x.blend_type=mode;L.new(f,x.inputs['Factor']);L.new(a,x.inputs[6]);x.inputs[7].default_value=(*c,1);return x.outputs[2]
+    A={}
+    for k in 'pdg':
+        a=N('ShaderNodeAttribute');a.attribute_name=k;A[k]=a.outputs['Fac']
+    c=mix(t.outputs[0],r.outputs[0],pale);c=mix(A['d'],c,tuple(x*.42+.02 for x in deep),'MIX');c=mix(A['p'],c,tuple(min(1,x*1.12+.05) for x in pale));c=mix(A['g'],c,gold);L.new(c,b.inputs['Base Color'])
+    b.inputs['Subsurface Weight'].default_value=glow;b.inputs['Subsurface Radius'].default_value=tuple(.35+x for x in mid);b.inputs['Subsurface Scale'].default_value=.16;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.04;b.inputs['IOR'].default_value=1.62
+    def rng(k,lo,hi,inp):
+        x=N('ShaderNodeMapRange');x.inputs['To Min'].default_value=lo;x.inputs['To Max'].default_value=hi;L.new(A[k],x.inputs['Value']);L.new(x.outputs[0],b.inputs[inp])
+    rng('g',0,1,'Metallic');rng('g',.2,.2,'Roughness');rng('g',glow,0,'Subsurface Weight');return m

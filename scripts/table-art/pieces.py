@@ -38,15 +38,22 @@ def rbox(w,h,z0,z1,r,m,bev=.04):
     for off,z in prof:R.append(np.stack([a[:,0]+a[:,2]*off,a[:,1]+a[:,3]*off,np.full(len(a),z)],-1))
     c=R[-1].copy();c[:,:2]=0;R.append(c);V,F=grid(np.array(R));return mesh('b',V,F,m)
 def tile():
-    for nm,ca,cb in (('tile','#efe3c8','#fffaf0'),('tiledear','#e9b85a','#ffe9ae')):
-        reset(300,420,64);w,h=1.0,1.36
-        jade=mat('j',srgb('#0f6b4a'),.15,sss=.3,coat=.8,noise=(srgb('#4fc79a'),2.2,(1,1,1),1.5));ivory=mat('i',srgb(ca),.22,sss=.25,coat=.5,noise=(srgb(cb),1.6,(1,4,1),.8))
-        rbox(w,h,0,.17,.13,jade,.03);rbox(w,h,.17,.36,.13,ivory,.055)
-        # a fine engraved frame
-        o=cam(1.75,0);a=math.radians(20);b=math.radians(-13);import mathutils
+    """a mahjong tile all of jade: a pale face with green drifting in from its corners, a deep green back, a carved line round the face"""
+    import mathutils
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    for nm,c in (('tile',('#1f9c63','#8fd9b0','#e6fbea')),('tiledear',('#cf7d12','#f6bf45','#fff1c4'))):
+        reset(300,420,64);w,h=1.0,1.36;back=jade('b',srgb('#0a5c3a'),srgb('#1f9a64'),srgb('#84dcae'),scale=1.7);top=jade('t'+nm,*[srgb(x) for x in c],scale=1.15,vein=.5,glow=.85)
+        rbox(w,h,0,.18,.13,back,.035);rbox(w,h,.18,.30,.13,top,.02)
+        # the face: a fine grid, so the frame can be cut into it
+        n,mm=340,250;v=np.linspace(-h/2,h/2,n);u=np.linspace(-w/2,w/2,mm);X,Y=np.meshgrid(u,v);r=.13;qx=np.maximum(np.abs(X)-(w/2-r),0);qy=np.maximum(np.abs(Y)-(h/2-r),0);e=r-np.hypot(qx,qy)-0*X;e=np.where((qx==0)|(qy==0),np.minimum(w/2-np.abs(X),h/2-np.abs(Y)),e);e=np.maximum(e,0)
+        sx=np.where((qx>0)&(qy>0)&(np.hypot(qx,qy)>r),r/np.maximum(np.hypot(qx,qy),1e-6),1);X=np.sign(X)*(np.abs(X)-qx+qx*sx);Y=np.sign(Y)*(np.abs(Y)-qy+qy*sx)
+        line=np.clip(1-((e-.085)/.013)**2,0,1)**.5;Z=.30+.07*np.sqrt(np.clip(1-(1-np.clip(e/.06,0,1))**2,0,1))-.016*line
+        V,F=grid(np.stack([X,Y,Z],-1));o_=mesh('f',V,F,top)
+        for k,a in (('g',line*(nm!='tile')),('d',line*.75*(nm=='tile')),('p',np.clip((e-.03)/.2,0,1)*.42)):
+            at=o_.data.attributes.new(k,'FLOAT','POINT');at.data.foreach_set('value',a.reshape(-1).astype(np.float32))
+        o=cam(1.75,0);a=math.radians(20);b=math.radians(-13)
         rot=mathutils.Euler((a,0,0)).to_matrix()@mathutils.Euler((0,-b,0)).to_matrix();o.rotation_euler=rot.to_euler();tg=Vector((0,0,.2));o.location=tg+rot@Vector((0,0,20))
-        area((-3,4,5),3,430,(1,.94,.85));area((4,-2,4),4,110,(.75,.86,1));area((1,-5,2),2,70,(1,.85,.7))
-        from bpy_extras.object_utils import world_to_camera_view as wc
+        area((-3,4,5),2.6,410,(1,.95,.86));area((4,-2,4),3,170,(1,.98,.92));area((1,-5,1.6),2.4,210,(1,.97,.88))
         bpy.context.view_layer.update();render(f'out/{nm}.png')
         print('CORNERS',nm,[tuple(round(v,4) for v in wc(bpy.context.scene,o,Vector((x*w/2,y*h/2,.36)))[:2]) for x,y in ((-1,1),(1,1),(1,-1),(-1,-1))])
 def vase():

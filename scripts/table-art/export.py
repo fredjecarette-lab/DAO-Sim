@@ -1,14 +1,14 @@
 from lib2 import *
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')+'/src/art/table/';tot=0
-# the straight-on stones have one lamp on them: lift them a little
+# the straight-on stones stand behind the screen, in its shade: lift them a little
 from PIL import ImageEnhance as IE
 def lift(f):
-    im=Image.open(f'out/{f}.png').convert('RGBA');r=IE.Color(IE.Brightness(im.convert('RGB')).enhance(1.28)).enhance(1.12);r.putalpha(im.getchannel('A'));r.save(f'out/{f}_lit.png')
+    im=Image.open(f'out/{f}.png').convert('RGBA');r=IE.Color(IE.Brightness(im.convert('RGB')).enhance(1.16)).enhance(1.2);r.putalpha(im.getchannel('A'));r.save(f'out/{f}_lit.png');return f+'_lit'
 W='you yunxi chilian fengzhi xuanji lengshuang fengling yemo huaqing xinglan chiyue'.split()
 def f(a,b,size,**k):
     global tot;n=finish(f'out/{a}.png',D+b+'.webp',size,**k);tot+=n;return n
 for w in W:
-    for k,s in (('man',160),('king',160),('face',148)):(lift(f'{k}_{w}') if k=='face' else None,f(f'{k}_{w}'+('_lit' if k=='face' else ''),f'{k}_{w}',s,crop=True,q=84))
+    for k,s in (('man',160),('king',160),('face',148)):f(lift(f'{k}_{w}') if k=='face' else f'{k}_{w}',f'{k}_{w}',s,crop=True,q=86)
 print('discs',tot)
 for s in (1,2):
     for k in 'K G S B R P E J pS pB pR pP'.split():f(f'k{s}_{k}',f'koma{s}_{k}',190,crop=True,q=84)

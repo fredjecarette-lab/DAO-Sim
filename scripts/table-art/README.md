@@ -13,6 +13,9 @@ v/bin/python $A/pieces.py koma|tile|vase|arrow|floor|frame|pagoda|lanterns
 v/bin/python $A/export.py                                # all of it into src/art/table
 ```
 
+The stones and tiles are `jade` (`lib2.py`): light goes in and comes out, three tones of cloud, pale threads; gold only on a
+crowned stone (asked for as “more like jade”).
+
 A new maiden: her character and jade in `discs.py`, her name in `W` and her feathers in `C` (`export.py`).
 The boards' frames are counted in squares, and the games' CSS and code hold the same numbers (`table.css`, `ShogiGame.tsx` `edge`),
 as do the vase (`pieces.py` `vase`, `PitchGame.tsx`) and its ears.

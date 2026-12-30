@@ -66,7 +66,7 @@ export const FourGame: React.FC<TableGameProps> = ({ skill, name, companionId, b
             ) : null
           )}
         </div>
-        <img src={tableArt("four")} alt="" draggable={false} className="tb-four-front pointer-events-none absolute inset-0 h-full w-full" />
+        <img src={tableArt("four")} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full" />
         <div className="tb-four-area absolute">
           {!line && last >= 0 && <span key={last} className="tb-last absolute" style={at(last)} />}
           {line?.map((i, n) => <span key={`w${i}`} className="tb-glow absolute" style={{ ...at(i), animationDelay: `${n * 110}ms` }} />)}

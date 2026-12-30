@@ -44,6 +44,29 @@ def solid(m: np.ndarray, face) -> np.ndarray:
     return (a * 255).astype(np.uint8)
 
 
+def trim_paper(a: np.ndarray, picture: np.ndarray, face) -> np.ndarray:
+    """The oval that keeps a face whole reaches past the cheek: white paper joined to the outside is dropped from it again.
+    Look at white fur beside a face afterwards (it can be taken for paper)."""
+    if not face:
+        return a
+    H, W = picture.shape[:2]
+    big = cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255
+    lo, hi = picture.min(-1).astype(int), picture.max(-1).astype(int)
+    paper = ((lo > 222) & (hi - lo < 26)).astype(np.uint8)
+    _, lab = cv2.connectedComponents(paper, connectivity=4)
+    outside = np.setdiff1d(np.unique(lab[(big < 0.25) & (paper > 0)]), [0])
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = ((xx - face[0] * W) / (face[2] * H * 0.42 + 14)) ** 2 + ((yy - face[1] * H) / (face[2] * H * 0.52 + 14)) ** 2
+    cut = (np.isin(lab, outside) & (r < 1) & (r > 0.25) & (big > 0.1)).astype(np.uint8)
+    cut = cv2.morphologyEx(cut, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    if cut.sum() < 0.004 * (face[2] * H) ** 2:
+        return a
+    near = cv2.dilate(cut, np.ones((45, 45), np.uint8)) > 0
+    big *= 1 - cv2.GaussianBlur((cv2.dilate(cut, np.ones((5, 5), np.uint8)) * (lo > 190)).astype(np.float32), (0, 0), 1)
+    big[near & (big < 0.55) & (lo > 150)] = 0
+    return (cv2.resize(big, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA) * 255).astype(np.uint8)
+
+
 def main() -> None:
     files = [f for f in open(sys.argv[1]).read().split("\n") if f]
     part, of = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "0/1").split("/"))
@@ -63,7 +86,7 @@ def main() -> None:
             x, y, fw, fh = max(found, key=lambda r: r[2])
             face = [round((x + fw / 2) / w, 3), round((y + fh / 2) / h, 3), round(fh / h, 3)]
         m = np.array(remove(small, session=gen, only_mask=True).resize((W, round(W * h / w)), Image.LANCZOS))
-        a = solid(m, face)
+        a = trim_paper(solid(m, face), np.array(small), face)
         mid = float(((m > 60) & (m < 200)).sum() / max(1, (m > 60).sum()))
         img = Image.new("RGBA", (a.shape[1], a.shape[0]), (0, 0, 0, 0))
         img.putalpha(Image.fromarray(a))

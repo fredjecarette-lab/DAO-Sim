@@ -31,7 +31,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   free more in the workflow's "Make room" step (android.yml).
 - **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
-  an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), so some 6 MiB are left). The build
+  an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2053.4 on 30 Dec, so barely 1.5 MiB are left: make room before the next art batch). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, about q95) at q90 in the bundle only;
   the other originals are phone-sized and near WebP q90, so more room means a real choice.
@@ -277,6 +277,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Figures are existing portraits cut out by masks alone (`src/art/cutouts/<file name>.webp`, a few KB, framed by the face in
   `data/cutouts.json`): run `python3 scripts/cutouts.py` for a new or redrawn portrait (without a mask it shows in a soft oval).
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
+  The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
+  `src/art/table/*.webp` (1.2 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
+  `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.
 - Standing orders of the Forge and the Shrine: `game/standingOrders.ts` (`autoSmelt`, `lifeSkills.standingOffer`), stepped with the
   gathering, away too. Qi earned past a full reserve hardens into stones, a tenth of income (`gainQi(…, earned)`, game/qi.ts): only idle,
   meditation and Walk Qi pass `earned`; Qi from pills or stones never does, or it would be a money loop.

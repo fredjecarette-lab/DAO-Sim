@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { artFor } from "../../../data/artRegistry";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
+import { Burst, tableArt } from "./art";
 import type { TableGameProps } from "./types";
 
 const FLIGHTS = 3;
@@ -26,6 +27,8 @@ const LAYERS = [
   { id: "near", w: 1200, v: 1 },
 ] as const;
 const GATES = 3;
+/** Motes the crane leaves behind it. */
+const TRAIL = 7;
 
 interface Gate {
   x: number;
@@ -45,6 +48,9 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
   const crane = useRef<HTMLDivElement>(null);
   const layers = useRef<(HTMLDivElement | null)[]>([]);
   const gates = useRef<(HTMLDivElement | null)[]>([]);
+  const trail = useRef<(HTMLElement | null)[]>([]);
+  const path = useRef<{ x: number; y: number }[]>([]);
+  const [spark, setSpark] = useState<{ y: number; n: number; gold: boolean } | null>(null);
   const size = useRef({ w: 360, h: 400 });
   const run = useRef({ y: 0.45, v: 0, dist: 0, gates: [] as Gate[], score: 0, tilt: 0 });
   const phaseRef = useRef(phase);
@@ -67,6 +73,16 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
     const { w, h } = size.current;
     const r = run.current;
     if (crane.current) crane.current.style.transform = `translate3d(${w * 0.26 - 33}px, ${r.y * h - 30}px, 0) rotate(${r.tilt.toFixed(1)}deg)`;
+    // Where it has been, drifting back with the wind.
+    const pts = path.current;
+    for (const q of pts) q.x -= phaseRef.current === "fly" ? 2.6 : 1;
+    if (!pts.length || w * 0.26 - pts[0].x > 13) {
+      pts.unshift({ x: w * 0.26 - 16, y: r.y * h + 4 });
+      pts.length = Math.min(pts.length, TRAIL);
+    }
+    trail.current.forEach((el, i) => {
+      if (el && pts[i]) el.style.transform = `translate3d(${pts[i].x.toFixed(1)}px, ${pts[i].y.toFixed(1)}px, 0) scale(${(1 - i / TRAIL).toFixed(2)})`;
+    });
     LAYERS.forEach((l, i) => {
       const el = layers.current[i];
       if (el) el.style.transform = `translate3d(${-((r.dist * l.v) % ((l.w * h) / 560)).toFixed(1)}px, 0, 0)`;
@@ -144,6 +160,7 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
             r.score++;
             setScore(r.score);
             haptic.tick();
+            setSpark({ y: r.y, n: Date.now(), gold: r.score > mark });
             if (r.score === mark + 1) {
               haptic.success();
               cb.current.onBeat("yours", 1);
@@ -174,17 +191,17 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
   };
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="mb-2 flex items-center justify-between px-1 text-[12px] font-semibold tabular-nums text-white/80">
-        <span>
-          {name}’s mark <b className="ml-1 text-white">{mark}</b>
+      <div className="tb-turns mb-2 flex items-center justify-between gap-2 text-[12.5px] font-semibold tabular-nums">
+        <span className="tb-turn">
+          {name}’s mark <b className="tb-score">{mark}</b>
         </span>
         <span aria-label={`Flight ${flight} of ${FLIGHTS}`} className="flex gap-1">
           {Array.from({ length: FLIGHTS }, (_, i) => (
-            <i key={i} className={cx("h-2 w-2 rounded-full", i < flight ? "bg-[color:var(--book-ink-dark)]" : "bg-white/25")} />
+            <img key={i} src={artFor("treasures", "tt_errand_crane", true)} alt="" className={cx("h-6 w-6 object-contain", i >= flight && "opacity-30 grayscale")} />
           ))}
         </span>
-        <span>
-          Best <b className="ml-1 text-white">{Math.max(top, score)}</b>
+        <span className="tb-turn">
+          Best <b key={Math.max(top, score)} className="tb-score">{Math.max(top, score)}</b>
         </span>
       </div>
       <button
@@ -202,23 +219,33 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
             beat();
           }
         }}
-        className="tb-sky relative block min-h-0 w-full flex-1 touch-none select-none overflow-hidden rounded-xl"
+        className="tb-sky relative block min-h-0 w-full flex-1 touch-none select-none overflow-hidden"
       >
         {LAYERS.slice(0, 3).map((l, i) => (
           <Strip key={l.id} l={l} i={i} zone={zone} refs={layers} />
         ))}
         <span aria-hidden className="tb-haze absolute inset-0" />
+        <span aria-hidden className="tb-sun absolute" />
+        <Strip l={LAYERS[3]} i={3} zone={zone} refs={layers} />
         {Array.from({ length: GATES }, (_, i) => (
           <div key={i} ref={(el) => void (gates.current[i] = el)} className="tb-gate absolute left-0 top-0 h-full w-[52px]" style={{ "--gap": `${gap(score) * 50}%` } as React.CSSProperties}>
-            <span className="tb-gate-a" />
-            <span className="tb-gate-b" />
+            <span className="tb-gate-a">
+              <i className="tb-lantern-glow" />
+              <img src={tableArt("lanterns")} alt="" draggable={false} />
+            </span>
+            <span className="tb-gate-b">
+              <img src={tableArt("pagoda")} alt="" draggable={false} />
+            </span>
           </div>
         ))}
-        <Strip l={LAYERS[3]} i={3} zone={zone} refs={layers} />
+        {Array.from({ length: TRAIL }, (_, i) => (
+          <i key={i} ref={(el) => void (trail.current[i] = el)} aria-hidden className="tb-trail absolute left-0 top-0" />
+        ))}
+        {spark && <Burst key={spark.n} gold={spark.gold} x="26%" y={`${spark.y * 100}%`} />}
         <div ref={crane} className="absolute left-0 top-0 h-[60px] w-[66px] will-change-transform">
           <img src={artFor("treasures", "tt_errand_crane", true)} alt="" draggable={false} className={cx("tb-crane h-full w-full object-contain", phase === "fly" && "tb-crane-fly")} />
         </div>
-        <span className="tb-sky-score pointer-events-none absolute inset-x-0 top-3 text-center font-heading text-[40px] leading-none text-white">{phase === "ready" ? "" : score}</span>
+        <span key={score} className="tb-sky-score tb-sky-pop pointer-events-none absolute inset-x-0 top-3 text-center font-heading text-[46px] leading-none text-white">{phase === "ready" ? "" : score}</span>
         {phase === "ready" && (
           <span className="pointer-events-none absolute inset-x-0 bottom-[22%] text-center font-heading text-[18px] text-white tb-sky-score">{flight === 1 ? "Tap to fly" : `Flight ${flight} · tap`}</span>
         )}

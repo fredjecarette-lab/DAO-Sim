@@ -3,22 +3,22 @@ import { SHOGI_MOVES, shogiApply, shogiInCheck, shogiKey, shogiMoves, shogiPick,
 import type { Side } from "../../../game/tableGames/types";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
-import { TurnLine } from "./FourGame";
+import { Burst, TurnLine, tableArt } from "./art";
 import { ponder, type TableGameProps } from "./types";
 
-const FACE: Record<ShogiKind, { glyph: string; name: string }> = {
-  K: { glyph: "王", name: "King" },
-  G: { glyph: "金", name: "Gold" },
-  S: { glyph: "銀", name: "Silver" },
-  B: { glyph: "角", name: "Bishop" },
-  R: { glyph: "飛", name: "Rook" },
-  P: { glyph: "兵", name: "Pawn" },
-  E: { glyph: "士", name: "Elder" },
-  J: { glyph: "衛", name: "Guard" },
-  "+S": { glyph: "全", name: "Silver" },
-  "+B": { glyph: "馬", name: "Bishop" },
-  "+R": { glyph: "龍", name: "Rook" },
-  "+P": { glyph: "成", name: "Pawn" },
+const FACE: Record<ShogiKind, { name: string }> = {
+  K: { name: "King" },
+  G: { name: "Gold" },
+  S: { name: "Silver" },
+  B: { name: "Bishop" },
+  R: { name: "Rook" },
+  P: { name: "Pawn" },
+  E: { name: "Elder" },
+  J: { name: "Guard" },
+  "+S": { name: "Silver" },
+  "+B": { name: "Bishop" },
+  "+R": { name: "Rook" },
+  "+P": { name: "Pawn" },
 };
 interface Koma {
   id: number;
@@ -38,13 +38,14 @@ const readSize = (): ShogiSize => {
 const lay = (st: ShogiState): Koma[] => st.board.flatMap((p, sq) => (p ? [{ id: sq, k: p.k, s: p.s, sq }] : []));
 
 /** Shogi, small: 3 x 4 or 5 x 5. Every piece wears dots where it may step, and lights the squares it can reach. */
-export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd }) => {
+export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, onBeat, onEnd }) => {
   const [size, setSize] = useState<ShogiSize>(readSize);
   const [st, setSt] = useState<ShogiState>(() => shogiStart(readSize()));
   const [koma, setKoma] = useState<Koma[]>(() => lay(shogiStart(readSize())));
   const [picked, setPicked] = useState<{ sq: number } | { drop: ShogiKind } | null>(null);
   const [count, setCount] = useState(0);
   const [last, setLast] = useState<number | null>(null);
+  const [hit, setHit] = useState<{ sq: number; n: number } | null>(null);
   const seen = useRef<Map<string, number>>(new Map());
   const winner = useMemo(() => shogiWinner(st), [st]);
   const moves = useMemo(() => (st.turn === 1 && !winner ? shogiMoves(st) : []), [st, winner]);
@@ -72,7 +73,8 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
 
   const play = (m: ShogiMove) => {
     const side = st.turn;
-    const hit = st.board[m.to];
+    const taken = st.board[m.to];
+    if (taken || m.promote) setHit({ sq: m.to, n: Date.now() });
     const next = shogiApply(st, m);
     const key = shogiKey(next);
     seen.current.set(key, (seen.current.get(key) ?? 0) + 1);
@@ -86,10 +88,10 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
     setPicked(null);
     setLast(m.to);
     setCount((n) => n + 1);
-    if (hit || m.promote) haptic.stamp();
+    if (taken || m.promote) haptic.stamp();
     else haptic.select();
     const lead = shogiScore(next, 1);
-    const good = Boolean(hit && hit.k !== "P") || shogiInCheck(next, next.turn);
+    const good = Boolean(taken && taken.k !== "P") || shogiInCheck(next, next.turn);
     window.setTimeout(() => cb.current.onBeat(good ? (side === 1 ? "yours" : "hers") : "move", lead > 6 ? 1 : lead < -6 ? -1 : 0), 300);
   };
 
@@ -114,14 +116,16 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
   const targets = picked ? moves.filter((m) => ("sq" in picked ? m.from === picked.sq : m.drop === picked.drop)) : [];
   const can = new Set(moves.map((m) => m.from).filter((x) => x !== undefined));
   const [cw, ch] = [100 / st.w, 100 / st.h];
+  /** The board's frame, in squares (scripts/table-art). */
+  const edge = (0.24 * st.w) / 3;
   const chosen = picked ? ("sq" in picked ? st.board[picked.sq]?.k : picked.drop) : undefined;
   const hand = (s: Side) => (
-    <div className={cx("tb-hand flex min-h-[42px] items-center gap-1 px-1.5", s === 2 && "justify-end")} style={{ width: "var(--sw)" }}>
+    <div className={cx("tb-hand my-1.5 flex h-[var(--hand)] items-center gap-1.5 px-2", s === 2 && "justify-end")} style={{ width: "var(--sw)" }}>
       {[...new Set(st.hands[s - 1])].map((k) => {
         const n = st.hands[s - 1].filter((x) => x === k).length;
         const on = Boolean(picked && "drop" in picked && picked.drop === k && s === 1);
         return (
-          <button key={k} type="button" data-haptic="none" disabled={s === 2 || !moves.some((m) => m.drop === k)} onClick={() => { haptic.tick(); setPicked(on ? null : { drop: k }); }} aria-label={`${FACE[k].name} in hand`} className={cx("tb-koma-hand relative h-[40px] w-[36px]", on && "tb-picked")}>
+          <button key={k} type="button" data-haptic="none" disabled={s === 2 || !moves.some((m) => m.drop === k)} onClick={() => { haptic.tick(); setPicked(on ? null : { drop: k }); }} aria-label={`${FACE[k].name} in hand`} className={cx("tb-koma-hand relative h-[calc(var(--hand)-6px)] w-[calc(var(--hand)-9px)]", on && "tb-picked")}>
             <KomaFace k={k} s={s} />
             {n > 1 && <b className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-black/75 px-1 text-[10px] text-white">{n}</b>}
           </button>
@@ -131,10 +135,12 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
   );
   return (
     <div className="mx-auto flex h-full w-full flex-col items-center justify-center">
-      <TurnLine you={st.turn === 1} over={over} name={name} />
-      <div className="tb-shogi flex flex-col items-center" style={{ "--sw": size === "little" ? "min(66vw, calc((62vh - 205px) * 0.75), 280px)" : "min(88vw, calc(62vh - 205px), 370px)" } as React.CSSProperties}>
+      <TurnLine you={st.turn === 1} over={over} name={name} companionId={companionId} />
+      <div className="tb-shogi flex flex-col items-center" style={{ "--sw": size === "little" ? "min(72vw, calc(var(--sh) * 0.78), 300px)" : "min(92vw, var(--sh), 380px)" } as React.CSSProperties}>
         {hand(2)}
-        <div className="tb-board tb-shogi-board relative" style={{ width: "var(--sw)", aspectRatio: size === "little" ? "3 / 4" : "1 / 1" }}>
+        <div className="tb-shogi-board relative" style={{ width: "var(--sw)", aspectRatio: `${st.w + 2 * edge} / ${st.h + 2 * edge}` }}>
+          <img src={tableArt(size === "little" ? "shogi_little" : "shogi_court")} alt="" draggable={false} className="tb-board-art absolute inset-0 h-full w-full" />
+          <div className="absolute" style={{ inset: `${(edge * 100) / (st.h + 2 * edge)}% ${(edge * 100) / (st.w + 2 * edge)}%` }}>
           {st.board.map((_, i) => (
             <span key={i} className={cx("tb-shogi-sq absolute", last === i && "tb-sq-last")} style={{ left: `${(i % st.w) * cw}%`, top: `${Math.floor(i / st.w) * ch}%`, width: `${cw}%`, height: `${ch}%` }} />
           ))}
@@ -161,6 +167,8 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
               <i />
             </button>
           ))}
+          {hit && <Burst key={hit.n} x={`${((hit.sq % st.w) + 0.5) * cw}%`} y={`${(Math.floor(hit.sq / st.w) + 0.5) * ch}%`} />}
+          </div>
         </div>
         {hand(1)}
       </div>
@@ -191,16 +199,13 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, onBeat, onEnd
 const KomaFace: React.FC<{ k: ShogiKind; s: Side }> = ({ k, s }) => {
   const m = SHOGI_MOVES[k];
   const f = s === 1 ? 1 : -1;
-  const at = (dr: number, dc: number): React.CSSProperties => ({ left: `${50 + dc * 36}%`, top: `${50 + dr * f * 39}%` });
+  const at = (dr: number, dc: number): React.CSSProperties => ({ left: `${50 + dc * 41}%`, top: `${50 + dr * f * 47}%` });
   return (
     <span className={cx("tb-koma-face absolute inset-[5%]", s === 1 ? "tb-koma-you" : "tb-koma-her", k.startsWith("+") && "tb-koma-up")}>
-      <span aria-hidden className="tb-koma-shape absolute inset-0" />
+      <img src={tableArt(`koma${s}_${k.replace("+", "p")}`)} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain" />
       {m.step.map(([r, c]) => <i key={`s${r}${c}`} className="tb-pip" style={at(r, c)} />)}
       {m.slide.map(([r, c]) => <i key={`l${r}${c}`} className="tb-pip tb-pip-long" style={at(r, c)} />)}
-      <span className="relative flex h-full flex-col items-center justify-center leading-none">
-        <b className="font-heading">{FACE[k].glyph}</b>
-        <small>{FACE[k].name}</small>
-      </span>
+      <small>{FACE[k].name}</small>
     </span>
   );
 };

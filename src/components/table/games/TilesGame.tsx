@@ -5,7 +5,7 @@ import type { Side } from "../../../game/tableGames/types";
 import { smallArt } from "../../../utils/smallArt";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
-import { TurnLine } from "./FourGame";
+import { Burst, TurnLine, tableArt } from "./art";
 import { ponder, type TableGameProps } from "./types";
 
 /** The ten pictures: five herbs, three treasures, and the two of you (worth the most). */
@@ -22,7 +22,7 @@ const PICS: [string, string][] = [
 const TAKE_MS = 460;
 
 /** Jade tiles: take a pair in turn from one stack; the rarer the picture, the more it is worth. */
-export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: string] }> = ({ skill, name, faces, onBeat, onEnd }) => {
+export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: string] }> = ({ skill, name, companionId, faces, onBeat, onEnd }) => {
   const [tiles, setTiles] = useState<Tile[]>(() => tilesStart(Math.random));
   const [turn, setTurn] = useState<Side>(1);
   const [score, setScore] = useState<[number, number]>([0, 0]);
@@ -30,6 +30,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
   const [taking, setTaking] = useState<{ ids: number[]; side: Side; off?: boolean } | null>(null);
   const [no, setNo] = useState<number | null>(null);
   const [stir, setStir] = useState(0);
+  const [won, setWon] = useState<{ x: number; y: number; worth: number; n: number }[]>([]);
   const cb = useRef({ onBeat, onEnd });
   cb.current = { onBeat, onEnd };
   const timers = useRef<number[]>([]);
@@ -44,6 +45,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
     setTaking({ ids: [a.id, b.id], side });
     later(() => {
       setTaking({ ids: [a.id, b.id], side, off: true });
+      setWon([a, b].map((t, i) => ({ x: t.x, y: t.y, worth, n: Date.now() + i })));
       haptic[worth > 1 ? "coin" : "stamp"]();
     }, side === 2 ? 420 : 60);
     later(() => {
@@ -104,7 +106,8 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
   // Seven tiles across, five rows at most: placed in half tiles.
   return (
     <div className="mx-auto flex h-full w-full flex-col items-center justify-center">
-      <TurnLine you={turn === 1} over={done} name={name} left={score[0]} right={score[1]} />
+      <TurnLine you={turn === 1} over={done} name={name} companionId={companionId} left={score[0]} right={score[1]} />
+      <div className="tb-felt">
       <div key={stir} className={cx("tb-tiles relative", stir > 0 && "tb-stir")}>
         {tiles
           .slice()
@@ -124,17 +127,23 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
                   picked === t.id && "tb-tile-on",
                   mine && want === t.kind && picked !== t.id && free.has(t.id) && "tb-tile-mate",
                   going && (taking!.off ? (taking!.side === 1 ? "tb-tile-you" : "tb-tile-her") : "tb-tile-on"),
-                  no === t.id && "tb-no",
-                  TILE_WORTH[t.kind] === 3 && "tb-tile-dear"
+                  no === t.id && "tb-no"
                 )}
                 style={{ left: `calc(var(--tw) * ${t.x / 2} - ${t.z * 3}px)`, top: `calc(var(--th) * ${t.y / 2} - ${t.z * 5}px)`, zIndex: t.z * 20 + t.y }}
               >
+                <img src={tableArt(TILE_WORTH[t.kind] === 3 ? "tiledear" : "tile")} alt="" draggable={false} className="tb-tile-body" />
                 {pics[t.kind] && <img src={pics[t.kind]} alt="" draggable={false} className={cx("tb-tile-pic", t.kind > 7 && "tb-tile-face")} />}
                 <span aria-hidden className="tb-tile-worth">{"•".repeat(TILE_WORTH[t.kind])}</span>
               </button>
             );
           })}
+        {won.map((w) => (
+          <React.Fragment key={w.n}>
+            <Burst gold={w.worth > 1} x={`calc(var(--tw) * ${w.x / 2 + 0.5})`} y={`calc(var(--th) * ${w.y / 2 + 0.5})`} />
+          </React.Fragment>
+        ))}
         {stuck && <p className="absolute inset-0 z-[90] grid place-items-center font-heading text-[18px] text-white">No pairs left · they are shuffled</p>}
+      </div>
       </div>
     </div>
   );

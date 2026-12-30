@@ -51,6 +51,7 @@ import { nightLook } from "../companions/maidenLook";
 import { haptic } from "../minigames/haptics";
 import { InkIcon, cx, useSceneLayer } from "../ui";
 import { TableFigure, type FigureAct } from "./TableFigure";
+import { Stone, tableArt } from "./games/art";
 import { CraneGame } from "./games/CraneGame";
 import { DraughtsGame } from "./games/DraughtsGame";
 import { FourGame } from "./games/FourGame";
@@ -395,7 +396,7 @@ export const TableScene: React.FC<{
                   const rec = p.games?.[g.id];
                   return (
                     <button key={g.id} type="button" onClick={() => play(g.id)} className={cx("tb-game pressable", games.length === 1 && "tb-game-one")}>
-                      <span aria-hidden className="tb-game-glyph font-heading">{g.glyph}</span>
+                      <GameIcon game={g.id} companionId={c.id} />
                       <span className="block font-heading text-[14px] leading-tight text-white">{g.name}</span>
                       <span className="mt-0.5 block text-[11px] font-semibold tabular-nums text-white/70">{rec ? `${rec[0]} – ${rec[1]}` : words.love?.includes(g.id) ? (her ? "Her best" : "His best") : "New"}</span>
                     </button>
@@ -578,3 +579,52 @@ const AskRow: React.FC<{ ask: TableAsk & { heard: boolean }; onTap: () => void }
     {ask.heard && <span className="shrink-0 text-[11.5px] font-semibold text-white/70">Again</span>}
   </button>
 );
+
+/** What each game is played with, laid out as on a tray. */
+const GameIcon: React.FC<{ game: TableGame; companionId: string }> = ({ game, companionId }) => {
+  const img = (src: string | undefined, className: string) => <img src={src} alt="" draggable={false} decoding="async" className={cx("absolute", className)} />;
+  return (
+    <span aria-hidden className="tb-game-pic relative mb-1 block h-[52px] w-[74px]">
+      {game === "four" && (
+        <>
+          <Stone kind="face" side={2} companionId={companionId} className="absolute left-0 top-2 w-[38px]" />
+          <Stone kind="face" side={1} companionId={companionId} className="absolute right-0 top-1.5 w-[42px]" />
+        </>
+      )}
+      {game === "draughts" && (
+        <>
+          <Stone side={2} companionId={companionId} className="absolute left-0 top-3 w-[38px]" />
+          <Stone kind="king" side={1} companionId={companionId} className="absolute right-0 top-0 w-[44px]" />
+        </>
+      )}
+      {game === "shogi" && (
+        <>
+          {img(tableArt("koma2_R"), "left-1 top-1 w-[36px] -rotate-12")}
+          {img(tableArt("koma1_K"), "right-1 top-1 w-[40px] rotate-6")}
+        </>
+      )}
+      {game === "tiles" &&
+        [
+          ["tile", "crop/nightlotus", "left-1 top-1 -rotate-6"],
+          ["tiledear", "crop/pantao", "right-1 top-0.5 rotate-6"],
+        ].map(([body, pic, at]) => (
+          <span key={pic} className={cx("absolute h-[48px] w-[36px]", at)}>
+            {img(tableArt(body), "inset-0 h-full w-full")}
+            {img(artFor("items", pic, true), "left-[8%] top-[12%] h-[66%] w-[74%] object-contain")}
+          </span>
+        ))}
+      {game === "crane" && (
+        <>
+          {img(tableArt("pagoda"), "right-1 top-0 h-[104px] w-auto max-w-none [clip-path:inset(0_0_50%_0)]")}
+          {img(artFor("treasures", "tt_errand_crane", true), "left-0 top-1 w-[46px]")}
+        </>
+      )}
+      {game === "pitch" && (
+        <>
+          {img(tableArt("arrow_you"), "left-[-6px] top-3 w-[58px] rotate-[38deg]")}
+          {img(tableArt("vase"), "right-0 top-[-2px] w-[48px]")}
+        </>
+      )}
+    </span>
+  );
+};

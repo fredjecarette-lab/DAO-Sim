@@ -1,14 +1,15 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { artFor } from "../../../data/artRegistry";
 import type { Side } from "../../../game/tableGames/types";
 import { capturePointer, haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
-import { TurnLine } from "./FourGame";
+import { Burst, TurnLine, tableArt } from "./art";
 import type { TableGameProps } from "./types";
 
 const ARROWS = 5;
 /** Heights and speeds in fractions of the field's height, so every phone throws alike. */
 const G = 2.1;
-const HAND = { x: 0.13, y: 0.8 };
+const HAND = { x: 0.2, y: 0.76 };
 const FLOOR = 0.95;
 /** The mouth of the vase, its two ears (from its middle), in fractions of the field's height. */
 const MOUTH = 0.05;
@@ -26,7 +27,7 @@ interface Stuck {
 }
 
 /** Pitch-pot: draw back anywhere, let go, and the arrow flies. The mouth is worth 2, a narrow ear 3; five arrows each. */
-export const PitchGame: React.FC<TableGameProps & { back?: string }> = ({ skill, name, back, onBeat, onEnd }) => {
+export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, back, onBeat, onEnd }) => {
   const field = useRef<HTMLDivElement>(null);
   const arrow = useRef<HTMLDivElement>(null);
   const dots = useRef<(HTMLElement | null)[]>([]);
@@ -36,7 +37,7 @@ export const PitchGame: React.FC<TableGameProps & { back?: string }> = ({ skill,
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [stuck, setStuck] = useState<Stuck[]>([]);
   const [vase, setVase] = useState(0.74);
-  const [call, setCall] = useState<{ text: string; n: number } | null>(null);
+  const [call, setCall] = useState<{ text: string; n: number; pts?: number; x?: number } | null>(null);
   const [flying, setFlying] = useState(false);
   const raf = useRef(0);
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -79,7 +80,7 @@ export const PitchGame: React.FC<TableGameProps & { back?: string }> = ({ skill,
       if (pts) haptic[pts === 3 ? "rare" : "stamp"]();
       else haptic.fold();
       setStuck((l) => [...l, { id: l.length, side, x, y, rot, inVase }]);
-      setCall({ text, n: Date.now() });
+      setCall({ text, n: Date.now(), pts, x: (x * h) / w });
       const sc: [number, number] = side === 1 ? [score[0] + pts, score[1]] : [score[0], score[1] + pts];
       const th: [number, number] = side === 1 ? [thrown[0] + 1, thrown[1]] : [thrown[0], thrown[1] + 1];
       setScore(sc);
@@ -157,10 +158,10 @@ export const PitchGame: React.FC<TableGameProps & { back?: string }> = ({ skill,
   const mine = turn === 1 && !flying && !over;
   return (
     <div className="flex h-full w-full flex-col">
-      <TurnLine you={turn === 1} over={over} name={name} left={score[0]} right={score[1]} />
+      <TurnLine you={turn === 1} over={over} name={name} companionId={companionId} left={score[0]} right={score[1]} />
       <div
         ref={field}
-        className="tb-court relative min-h-0 w-full flex-1 touch-none select-none overflow-hidden rounded-xl"
+        className="tb-court relative min-h-0 w-full flex-1 touch-none select-none overflow-hidden"
         onPointerDown={(e) => {
           if (!mine) return;
           capturePointer(e);
@@ -187,70 +188,47 @@ export const PitchGame: React.FC<TableGameProps & { back?: string }> = ({ skill,
         }}
       >
         {back && <img src={back} alt="" draggable={false} className="tb-court-back absolute inset-0 h-full w-full object-cover" />}
-        <span aria-hidden className="tb-court-floor absolute inset-x-0 bottom-0 h-[16%]" />
+        <span aria-hidden className="tb-court-light absolute inset-0" />
+        <img src={tableArt("floor")} alt="" draggable={false} className="tb-court-floor absolute inset-x-0 bottom-0 h-[21%] w-full" />
+        <img src={artFor("treasures", "tt_homeward_lantern", true)} alt="" draggable={false} className="tb-hang absolute left-[5%] top-[-3%] w-[19%]" />
         {/* The vase, with the arrows standing in it behind its front. */}
+        <span aria-hidden className="tb-vase-shade absolute left-0" style={{ top: `${0.905 * h}px`, width: `${0.36 * h}px`, height: `${0.05 * h}px`, transform: `translate3d(${(pot - 0.18) * h}px, 0, 0)` }} />
         <div className="tb-vase absolute left-0 top-0" style={{ transform: `translate3d(${pot * h}px, ${VASE_TOP * h}px, 0)` }}>
+          <img src={tableArt("vase")} alt="" draggable={false} style={{ position: "absolute", left: -0.1955 * h, top: -0.0374 * h, width: 0.391 * h, maxWidth: "none" }} />
           {stuck.filter((s) => s.inVase).map((s) => (
-            <Arrow key={s.id} side={s.side} style={{ transform: `translate(${s.x * h}px, ${(s.y - VASE_TOP) * h + 14}px) rotate(${s.rot}rad)` }} h={h} />
+            <Arrow key={s.id} who={companionId} side={s.side} style={{ transform: `translate(${s.x * h}px, ${(s.y - VASE_TOP) * h + 14}px) rotate(${s.rot}rad)` }} h={h} />
           ))}
-          <Vase h={h} />
+          <img key={`v${stuck.filter((s) => s.inVase).length}`} src={tableArt("vase_front")} alt="" draggable={false} style={{ position: "absolute", left: -0.1955 * h, top: -0.0374 * h, width: 0.391 * h, maxWidth: "none" }} />
         </div>
         {stuck.filter((s) => !s.inVase).map((s) => (
-          <Arrow key={s.id} side={s.side} className="opacity-70" style={{ transform: `translate(${s.x * h}px, ${s.y * h}px) rotate(${s.rot}rad)` }} h={h} />
+          <Arrow key={s.id} who={companionId} side={s.side} className="opacity-70" style={{ transform: `translate(${s.x * h}px, ${s.y * h}px) rotate(${s.rot}rad)` }} h={h} />
         ))}
         {!over && (
           <div ref={arrow} className="absolute left-0 top-0 will-change-transform">
-            <Arrow side={turn} h={h} />
+            <Arrow who={companionId} side={turn} h={h} />
           </div>
         )}
         {Array.from({ length: 9 }, (_, i) => (
           <i key={i} ref={(el) => void (dots.current[i] = el)} className="tb-aim absolute left-0 top-0" style={{ opacity: 0 }} />
         ))}
+        {call && Boolean(call.pts) && <Burst key={`b${call.n}`} big={call.pts === 3} gold x={`${(call.x ?? 0.7) * 100}%`} y={`${VASE_TOP * 100}%`} />}
         {call && (
-          <span key={call.n} className="tb-call pointer-events-none absolute left-0 top-[18%] w-full text-center font-heading text-[22px] text-white">
+          <span key={call.n} className={cx("tb-call pointer-events-none absolute left-0 top-[18%] w-full text-center font-heading text-[26px]", call.pts ? "text-[#ffe3a0]" : "text-white")}>
             {call.text}
           </span>
         )}
-        <span className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-[11.5px] font-semibold text-white/75">{over ? "" : mine ? (thrown[0] === 0 ? "Draw back, then let go" : `${ARROWS - thrown[0]} left`) : ""}</span>
+        <span className="pointer-events-none absolute inset-x-0 top-2.5 text-center text-[12.5px] font-semibold text-white [text-shadow:0_1px_3px_#000,0_0_10px_#000]">{over ? "" : mine ? (thrown[0] === 0 ? "Draw back, then let go" : `${ARROWS - thrown[0]} left`) : ""}</span>
       </div>
     </div>
   );
 };
 
-/** An arrow whose point stands at the origin, flying right. */
-const Arrow: React.FC<{ side: Side; h: number; style?: React.CSSProperties; className?: string }> = ({ side, h, style, className }) => (
-  <span className={cx("tb-arrow absolute left-0 top-0 block", side === 1 ? "tb-arrow-you" : "tb-arrow-her", className)} style={style}>
-    <svg width={h * 0.24} height="14" viewBox="0 0 120 14" style={{ position: "absolute", right: 0, top: -7 }} aria-hidden>
-      <path d="M18 7H108" stroke="#d9b98a" strokeWidth="3" />
-      <path d="M120 7 104 2v10z" fill="#e9e2d2" />
-      <path d="M2 1h20l8 6-8 6H2l7-6z" fill="currentColor" />
-    </svg>
-  </span>
-);
-
-const Vase: React.FC<{ h: number }> = ({ h }) => {
-  const u = h / 100;
+/** An arrow whose point stands at the origin, flying right: yours fletched jade, theirs in their own colour. */
+const Arrow: React.FC<{ side: Side; h: number; who: string; style?: React.CSSProperties; className?: string }> = ({ side, h, who, style, className }) => {
+  const w = h * 0.27;
   return (
-    <svg aria-hidden width={34 * u} height={40 * u} viewBox="-17 0 34 40" style={{ position: "absolute", left: -17 * u, top: 0 }}>
-      <defs>
-        <linearGradient id="tbVase" x1="0" x2="1">
-          <stop offset="0" stopColor="#8fb7ae" />
-          <stop offset="0.35" stopColor="#e9f3ec" />
-          <stop offset="1" stopColor="#5d8a82" />
-        </linearGradient>
-      </defs>
-      {/* Its ears, level with the mouth. */}
-      {[-1, 1].map((s) => (
-        <g key={s} transform={`scale(${s} 1)`}>
-          <path d="M8 1h5.4v9.5q-2.6 2-5.4 0z" fill="url(#tbVase)" stroke="#31564f" strokeWidth="0.6" />
-          <ellipse cx="10.7" cy="1" rx="2.7" ry="0.9" fill="#1f3a35" />
-          <path d="M8 6H4M8 10H4" stroke="#31564f" strokeWidth="1.1" />
-        </g>
-      ))}
-      <path d="M-5.4 1 -4.4 14C-13 18-14 30-7 38.5H7C14 30 13 18 4.4 14L5.4 1Z" fill="url(#tbVase)" stroke="#31564f" strokeWidth="0.7" />
-      <ellipse cx="0" cy="1" rx="5.4" ry="1.3" fill="#1f3a35" stroke="#cfe3da" strokeWidth="0.5" />
-      <path d="M-9.6 24q4.8-5 9.6 0t9.6 0M-9 29q4.5-4 9 0t9 0" fill="none" stroke="#2f6f8a" strokeWidth="0.8" opacity="0.8" />
-      <path d="M-4.6 12.5h9.2" stroke="#c9a35a" strokeWidth="1" />
-    </svg>
+    <span className={cx("absolute left-0 top-0 block", className)} style={style}>
+      <img src={tableArt(`arrow_${side === 1 ? "you" : who}`) ?? tableArt("arrow_other")} alt="" draggable={false} style={{ position: "absolute", right: 0, top: -(w * 0.133) / 2, width: w, maxWidth: "none" }} />
+    </span>
   );
 };

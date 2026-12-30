@@ -6,6 +6,8 @@ export interface TableGameProps {
   /** How well they play now (0..1). */
   skill: number;
   companionId: string;
+  /** Their country or the Abode, painted. */
+  back?: string;
   /** Short name, for a score line. */
   name: string;
   /** Your best in this game with them. */

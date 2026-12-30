@@ -12,8 +12,8 @@ export interface TableGameProps {
   name: string;
   /** Your best in this game with them. */
   best?: number;
-  /** `lead`: above 0 when you stand better, below when they do. */
-  onBeat: (beat: Beat, lead: number) => void;
+  /** `lead`: above 0 when you stand better, below when they do. `cue`: what the move was (game/tableGames/cues.ts). */
+  onBeat: (beat: Beat, lead: number, cue?: string) => void;
   onEnd: (r: { end: RoundEnd; good: boolean; score?: number; line: string }) => void;
 }
 /** How long they think before a move. */

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { draughtsCue } from "../../../game/tableGames/cues";
 import { DR_N, drApply, drCrowned, drMoves, drPick, drScore, drSide, drStart, type DrBoard, type DrMove } from "../../../game/tableGames/draughts";
 import type { Side } from "../../../game/tableGames/types";
 import { haptic } from "../../minigames/haptics";
@@ -52,7 +53,7 @@ export const DraughtsGame: React.FC<TableGameProps> = ({ skill, name, companionI
       setTurn(side === 1 ? 2 : 1);
       setMoving(false);
       const lead = drScore(next, 1);
-      cb.current.onBeat(m.taken.length ? (side === 1 ? "yours" : "hers") : "move", lead > 12 ? 1 : lead < -12 ? -1 : 0);
+      cb.current.onBeat(m.taken.length ? (side === 1 ? "yours" : "hers") : "move", lead > 12 ? 1 : lead < -12 ? -1 : 0, draughtsCue(board, m, next, side));
     }, m.path.length * HOP_MS + 60);
   };
 

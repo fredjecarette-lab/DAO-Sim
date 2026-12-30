@@ -7867,6 +7867,73 @@ test("the table's games follow their rules and always come to an end", async () 
   }
 });
 
+test("a realm maiden remarks on the very move, and takes a prize every other time she wins", async () => {
+  const { PLAYS } = await import("../src/data/tables/plays");
+  const Q = await import("../src/game/tableGames/cues");
+  const F = await import("../src/game/tableGames/four");
+  const S = await import("../src/game/tableGames/shogi");
+  const T = await import("../src/game/gameTable");
+  const maidens = ["yunxi", "chilian", "fengzhi", "xuanji", "lengshuang", "fengling", "yemo", "huaqing", "xinglan", "chiyue"];
+  assert.deepEqual(Object.keys(PLAYS).sort(), maidens.sort());
+  const seen = new Set<string>();
+  for (const p of Object.values(PLAYS)) {
+    for (const [game, cues] of Object.entries(p.plays))
+      for (const [cue, lines] of Object.entries(cues as Record<string, string[]>)) {
+        assert.ok(lines.length >= 2, `${p.id} ${game} ${cue}: at least two`);
+        for (const l of lines) {
+          assert.ok(!seen.has(l), `said twice: ${l}`);
+          seen.add(l);
+          assert.ok(l.split(/\s+/).length <= 40, `too long for a game going on: ${l}`);
+        }
+      }
+    assert.ok(p.claims.day.length >= 3 && p.claims.night.length >= 3);
+    for (const c of [...p.claims.day, ...p.claims.night]) for (const s of c.pay) assert.ok(s.length <= 28, s);
+  }
+  // Four: three with the fourth open, the block, and the win walked past.
+  let b = F.fourStart();
+  for (const [c, s] of [[1, 1], [1, 2], [2, 1], [2, 2]] as const) b = F.fourDrop(b, c, s)!;
+  assert.equal(Q.fourCue(b, 3, 1), "three");
+  b = F.fourDrop(b, 3, 1)!;
+  assert.deepEqual(Q.fourWins(b, 1).sort(), [0, 4]);
+  assert.equal(Q.fourCue(b, 4, 2), "blockHers");
+  assert.equal(Q.fourCue(b, 6, 1), "slip");
+  assert.equal(Q.fourCue(b, 4, 1), undefined, "a win says itself");
+  // Every cue a game can send has its words.
+  const words = PLAYS.yunxi.plays as unknown as Record<string, Record<string, string[]>>;
+  for (let i = 0; i < 12; i++) {
+    let st = S.shogiStart(i % 2 ? "court" : "little");
+    for (let n = 0; n < 40 && !S.shogiWinner(st); n++) {
+      const m = S.shogiPick(st, 0.5, Math.random);
+      if (!m) break;
+      const cue = Q.shogiCue(st, m);
+      if (cue) assert.ok(words.shogi[cue], cue);
+      st = S.shogiApply(st, m);
+    }
+  }
+  for (const side of [1, 2] as const) for (const pts of [0, 2, 3]) assert.ok(words.pitch[Q.pitchCue(pts, side)]);
+  // Her prize and her question take turns.
+  const at = (lost: number) => ({ ...fresh(), tables: { yunxi: { won: 0, lost, drawn: 0 } } }) as unknown as ReturnType<typeof fresh>;
+  assert.equal(T.nextClaim(at(1), "yunxi", false), PLAYS.yunxi.claims.day[0]);
+  assert.equal(T.nextClaim(at(2), "yunxi", true), undefined);
+  assert.equal(T.nextClaim(at(3), "yunxi", true), PLAYS.yunxi.claims.night[1]);
+  assert.equal(T.nextClaim(at(1), "qingxue", true), undefined, "the others ask");
+});
+
+test("in jade tiles her face pairs with yours", async () => {
+  const L = await import("../src/game/tableGames/tiles");
+  assert.ok(L.tilesMatch(8, 9) && L.tilesMatch(9, 8) && L.tilesMatch(3, 3));
+  assert.ok(!L.tilesMatch(8, 8) && !L.tilesMatch(9, 9) && !L.tilesMatch(7, 8));
+  for (let i = 0; i < 12; i++) {
+    let all = L.tilesStart(Math.random, i % L.TILE_SHAPES.length);
+    const count = (k: number) => all.filter((t) => t.kind === k).length;
+    assert.equal(count(8), count(9));
+    const p = L.tilesPick(all, 1, Math.random)!;
+    all = L.tilesShuffle(all.filter((t) => !p.includes(t)), Math.random);
+    assert.equal(count(8), count(9), "still two by two after a stir");
+    for (let k = 0; k < 8; k++) assert.equal(count(k) % 2, 0);
+  }
+});
+
 test("the table pays five rounds a day, remembers what you said and grants a wish once", async () => {
   const T = await import("../src/game/gameTable");
   const { tableWords } = await import("../src/data/tables");

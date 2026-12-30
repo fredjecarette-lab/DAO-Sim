@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FOUR_H, FOUR_W, fourColumns, fourDrop, fourLine, fourPick, fourRow, fourScore, fourStart, type FourBoard } from "../../../game/tableGames/four";
+import { fourCue } from "../../../game/tableGames/cues";
 import type { Side } from "../../../game/tableGames/types";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
@@ -26,7 +27,7 @@ export const FourGame: React.FC<TableGameProps> = ({ skill, name, companionId, b
     if (side === 1) haptic.stamp();
     else haptic.select();
     const gain = fourScore(next, side) - before;
-    window.setTimeout(() => cb.current.onBeat(gain >= 9 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc(fourScore(next, 1) / 8))), 380);
+    window.setTimeout(() => cb.current.onBeat(gain >= 9 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc(fourScore(next, 1) / 8)), fourCue(board, col, side)), 380);
   };
 
   useEffect(() => {

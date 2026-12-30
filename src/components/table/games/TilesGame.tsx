@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { artFor, faceFor } from "../../../data/artRegistry";
-import { TILE_WORTH, tileFree, tilePairs, tilesPick, tilesShuffle, tilesStart, type Tile } from "../../../game/tableGames/tiles";
+import { TILE_WORTH, tileFree, tilePairs, tilesMatch, tilesPick, tilesShuffle, tilesStart, type Tile } from "../../../game/tableGames/tiles";
 import type { Side } from "../../../game/tableGames/types";
 import { smallArt } from "../../../utils/smallArt";
 import { haptic } from "../../minigames/haptics";
@@ -54,7 +54,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
       const next: [number, number] = side === 1 ? [score[0] + worth, score[1]] : [score[0], score[1] + worth];
       setScore(next);
       setTurn(side === 1 ? 2 : 1);
-      cb.current.onBeat(worth === 3 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((next[0] - next[1]) / 3)));
+      cb.current.onBeat(worth === 3 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((next[0] - next[1]) / 3)), worth === 3 ? (side === 1 ? "rare" : "rareHers") : undefined);
     }, (side === 2 ? 420 : 60) + TAKE_MS);
   };
 
@@ -67,7 +67,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
       setStir((n) => n + 1);
       setPicked(null);
       setTiles((list) => tilesShuffle(list, Math.random));
-      cb.current.onBeat("shuffle", 0);
+      cb.current.onBeat("shuffle", 0, "stir");
     }, 700);
     return () => window.clearTimeout(t);
   }, [stuck, tiles]);
@@ -97,7 +97,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
     }
     if (picked === t.id) return setPicked(null);
     const first = tiles.find((x) => x.id === picked);
-    if (first && first.kind === t.kind) return take(first, t, 1);
+    if (first && tilesMatch(first.kind, t.kind)) return take(first, t, 1);
     haptic.select();
     setPicked(t.id);
   };
@@ -125,7 +125,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
                   "tb-tile absolute",
                   !free.has(t.id) && "tb-tile-shut",
                   picked === t.id && "tb-tile-on",
-                  mine && want === t.kind && picked !== t.id && free.has(t.id) && "tb-tile-mate",
+                  mine && want !== undefined && tilesMatch(want, t.kind) && picked !== t.id && free.has(t.id) && "tb-tile-mate",
                   going && (taking!.off ? (taking!.side === 1 ? "tb-tile-you" : "tb-tile-her") : "tb-tile-on"),
                   no === t.id && "tb-no"
                 )}

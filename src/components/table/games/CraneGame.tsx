@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { craneCue } from "../../../game/tableGames/cues";
 import { artFor } from "../../../data/artRegistry";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
@@ -111,7 +112,7 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
       haptic.strike();
       setPhase("down");
       const lastOne = flight >= FLIGHTS || topRef.current >= mark + 6;
-      cb.current.onBeat(got > mark ? "yours" : got < 2 ? "hers" : "move", Math.sign(topRef.current - mark));
+      cb.current.onBeat(got > mark ? "yours" : got < 2 ? "hers" : "move", Math.sign(topRef.current - mark), craneCue(got, mark));
       window.setTimeout(() => {
         if (lastOne) {
           setPhase("over");
@@ -163,7 +164,7 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
             setSpark({ y: r.y, n: Date.now(), gold: r.score > mark });
             if (r.score === mark + 1) {
               haptic.success();
-              cb.current.onBeat("yours", 1);
+              cb.current.onBeat("yours", 1, "past");
             }
           }
         }

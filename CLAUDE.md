@@ -285,6 +285,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   order in `nextTableTalk`: one piece of news a sitting, then her own days and gossip in turn, nothing twice before all is told. She speaks only of people in your court
   (`about` lists everyone a talk names: a test checks it) and only of what this save has lived (`when`: beat, flag, summit, arc, night, office…). A new companion needs a
   view in all ten files (a test fails without); a new kind of deed in the annals that they should talk of, a pool in `news`.
+- She plays, too (owner, 30 Dec 2026: “react to the gameplay and tease or strategise”): each game names the move it just saw (`game/tableGames/cues.ts`, `onBeat`'s third argument) and a maiden has
+  lines for it in `data/tables/plays/<maiden>.ts` (each line once a round; `LOUD_CUES` cut in, `plan` is said when you think for 13 s and must be true advice for our rules). Prizes go both ways:
+  any late win offers the peek; every other loss she takes a `claim` (a forfeit by day; late, she turns up one of her own cards). In Jade Tiles her face pairs with yours (`tilesMatch`). Day or night is the sun/moon button in the table's corner.
 - One finish for what you touch (owner, 30 Dec 2026: “style cohesion”): carved jade, lacquer and gold for pieces, bars and round buttons; people and places stay
   painted. Minigames: `minigames/playArt.tsx` (`Piece`, `Prop`, `Ground`, `GoldBurst`), pieces in `src/art/play` rendered by `scripts/table-art/play.py` (and `seated.py`:
   the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted
@@ -293,7 +296,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty
-  pictures go in `NOT_AT_TABLE`. Masks: `scripts/cutouts.py` (two models together, no oval drawn over the face: that left a pale halo).
+  pictures go in `NOT_AT_TABLE`. Masks: `scripts/cutouts.py` (BiRefNet, strand by strand: the earlier models left paper between locks of hair and under arms, which showed white on the dark table; never fill holes in a mask).
 - Standing orders of the Forge and the Shrine: `game/standingOrders.ts` (`autoSmelt`, `lifeSkills.standingOffer`), stepped with the
   gathering, away too. Qi earned past a full reserve hardens into stones, a tenth of income (`gainQi(…, earned)`, game/qi.ts): only idle,
   meditation and Walk Qi pass `earned`; Qi from pills or stones never does, or it would be a money loop.

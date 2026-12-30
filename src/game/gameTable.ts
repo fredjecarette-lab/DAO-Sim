@@ -4,6 +4,7 @@
 // wishes to grant and, after her first night, a late-night table; everyone else has a round of pitch-pot. There is no limit on playing and
 // nothing is lost by losing: a win lets you ask, a loss lets them ask.
 // Everything lives in GameState.tables (optional: saves keep loading).
+import { PLAYS, type TableClaim } from "../data/tables/plays";
 import type { Companion, GameState } from "../types/game";
 import { COMPANION_ART_SETS, lingeriePortraits, lingerieUnlocked, looksNow, nightPaintings, openLooks, walkIntimatePaintings } from "../data/companionIllustrations";
 import { DOMAIN_COURTS, domainStage } from "../data/domains";
@@ -199,6 +200,12 @@ export function nextTheirQuestion(state: GameState, words: TableWords, late: boo
   const answers = tableProgress(state, words.id).answers ?? {};
   const open = words.hers.filter((t) => late || !t.night);
   return open.find((t) => answers[t.id] === undefined) ?? nth(open, tableProgress(state, words.id).lost);
+}
+/** A realm maiden won: every other time she takes a prize rather than ask (read after the round is counted). */
+export function nextClaim(state: GameState, id: string, late: boolean): TableClaim | undefined {
+  const list = PLAYS[id]?.claims[late ? "night" : "day"];
+  const lost = tableProgress(state, id).lost;
+  return list?.length && lost % 2 === 1 ? list[((lost - 1) / 2) % list.length] : undefined;
 }
 /** You answered (a talk between moves, or their question after a round). */
 export function answerTalk(state: GameState, id: string, talkId: string, reply: number): GameState {

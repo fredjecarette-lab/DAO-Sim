@@ -144,6 +144,12 @@
 .tb-card-front { transform: rotateY(180deg); background: #180710; }
 .tb-card-open { z-index: 2; transform: translate3d(0, -8px, 0) scale(1.12); }
 .tb-card-open .tb-card-in { transform: rotateY(180deg); }
+/* Her own card, turned up for you when she has won. */
+.tb-claim { position: relative; width: 31%; max-width: 128px; aspect-ratio: 3 / 4; perspective: 900px; transform: rotate(-4deg); }
+.tb-claim .tb-card-in { animation: tb-turn-up 0.8s cubic-bezier(0.4, 0.1, 0.2, 1) 0.9s both; }
+@keyframes tb-turn-up { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+.tb-daynight { color: #ffd98f; animation: tb-rise-sky 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes tb-rise-sky { from { opacity: 0; transform: translate3d(0, 12px, 0) rotate(-70deg) scale(0.6); } to { opacity: 1; transform: none; } }
 .tb-card-away { opacity: 0.25; transform: translate3d(0, 22px, 0) rotate(var(--r)) scale(0.92); }
 
 /* ---- Stones, men and boards (pictures: src/art/table, rendered by scripts/table-art) ---- */

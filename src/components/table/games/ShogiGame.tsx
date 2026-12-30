@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { shogiCue } from "../../../game/tableGames/cues";
 import { SHOGI_MOVES, shogiApply, shogiInCheck, shogiKey, shogiMoves, shogiPick, shogiScore, shogiStart, shogiWinner, type ShogiKind, type ShogiMove, type ShogiSize, type ShogiState } from "../../../game/tableGames/shogi";
 import type { Side } from "../../../game/tableGames/types";
 import { haptic } from "../../minigames/haptics";
@@ -92,7 +93,7 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
     else haptic.select();
     const lead = shogiScore(next, 1);
     const good = Boolean(taken && taken.k !== "P") || shogiInCheck(next, next.turn);
-    window.setTimeout(() => cb.current.onBeat(good ? (side === 1 ? "yours" : "hers") : "move", lead > 6 ? 1 : lead < -6 ? -1 : 0), 300);
+    window.setTimeout(() => cb.current.onBeat(good ? (side === 1 ? "yours" : "hers") : "move", lead > 6 ? 1 : lead < -6 ? -1 : 0, shogiCue(st, m)), 300);
   };
 
   useEffect(() => {

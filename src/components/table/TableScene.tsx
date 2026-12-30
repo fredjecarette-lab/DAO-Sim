@@ -23,6 +23,7 @@ import {
   lateTable,
   maidenRealm,
   nextTableTalk,
+  nextClaim,
   nextTheirQuestion,
   nextWish,
   openWish,
@@ -52,6 +53,8 @@ import { ArtView } from "../ArtView";
 import { nightLook } from "../companions/maidenLook";
 import { haptic } from "../minigames/haptics";
 import { InkIcon, cx, useSceneLayer } from "../ui";
+import { LOUD_CUES } from "../../game/tableGames/cues";
+import { playLines, type TableClaim } from "../../data/tables/plays";
 import { TableFigure, type FigureAct } from "./TableFigure";
 import { Stone, tableArt } from "./games/art";
 import { CraneGame } from "./games/CraneGame";
@@ -75,23 +78,25 @@ const GAMES: Record<TableGame, React.FC<TableGameProps & { faces: [string, strin
 type Phase = "seat" | "play" | "after";
 interface Round {
   end: RoundEnd;
-  good: boolean;
   line: string;
   pays: string;
 }
 /** What the panel under them shows once a round is over. */
-type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
+type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "claim"; claim: TableClaim; card: { key: string; url: string } | null; paid?: boolean } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
 
 /** How long a remark stays before another may take its place. */
 const readMs = (text: string) => 1600 + text.split(/\s+/).length * 230;
 /** Moves of yours between two things they tell you. */
 const TALK_EVERY = 4;
+/** You have been thinking this long: she has advice, or a plan she cannot keep to herself. */
+const MUSE_MS = 13000;
 
 /**
  * The game table (game/gameTable.ts, words in data/tables): a companion sits across from you in a portrait of theirs
  * cut free of its page, and talks while you play. They ask how you are, tell you things between moves (answer, or
- * play on: nothing waits for you), and after a round the winner asks. Late at night, after a good win, she may offer
- * a peek at one of her own pictures, only if you want it.
+ * play on: nothing waits for you), and they remark on the very move just made (data/tables/plays). After a round the
+ * winner is owed: your win late at night may be paid with a peek at one of her own pictures, only if you want it; when a
+ * realm maiden wins she asks you something, or takes a prize of her own.
  */
 export const TableScene: React.FC<{
   game: GameState;
@@ -128,7 +133,10 @@ export const TableScene: React.FC<{
   const live = useRef({ game, talk, late });
   live.current = { game, talk, late };
   const holdUntil = useRef(0);
-  const beats = useRef({ moves: 0, quip: 0, told: [] as string[] });
+  const spokeAt = useRef(0);
+  const beats = useRef({ moves: 0, quip: 0, told: [] as string[], cues: {} as Record<string, number> });
+  const muse = useRef(0);
+  useEffect(() => () => window.clearTimeout(muse.current), []);
   const used = useRef<Record<string, number>>({});
 
   // They have said what they remembered: next time it is something else.
@@ -138,6 +146,7 @@ export const TableScene: React.FC<{
 
   const speak = (text: string, g?: FigureAct, glyph?: string) => {
     const at = Date.now();
+    spokeAt.current = at;
     holdUntil.current = at + readMs(text);
     setSay({ text, n: at });
     if (g) setGesture({ kind: g, n: at });
@@ -168,16 +177,37 @@ export const TableScene: React.FC<{
     setPhase("play");
     // A dress you chose, or simply a new sitting's: never changed in the middle of a round.
     setDress((late ? lateDress : tableDress)(game, c, Date.now(), seat));
-    beats.current = { moves: 0, quip: 0, told: beats.current.told };
+    beats.current = { moves: 0, quip: 0, told: beats.current.told, cues: {} };
+    ponderAloud(id);
     speak(words.pick[id] ?? "", words.love?.includes(id) ? "proud" : words.poor === id ? "sulk" : "nod");
   };
 
+  /** What she says about something in this game, each line once a round. */
+  const remark = (id: TableGame, cue: string): string | undefined => {
+    const list = playLines(c.id, id, cue);
+    const said = beats.current.cues[cue] ?? 0;
+    if (!list || said >= list.length) return undefined;
+    beats.current.cues[cue] = said + 1;
+    return line(`${id}/${cue}`, list);
+  };
+  /** You take your time: she thinks aloud about the game (true advice, or a scheme). */
+  const ponderAloud = (id: TableGame) => {
+    window.clearTimeout(muse.current);
+    muse.current = window.setTimeout(() => {
+      // The vase has only been moved once somebody has thrown.
+      if (live.current.talk || Date.now() < holdUntil.current || (id === "pitch" && !beats.current.moves)) return;
+      const l = remark(id, "plan");
+      if (l) speak(l, "lean", "…");
+    }, MUSE_MS);
+  };
+
   /** Something happened on the board. */
-  const onBeat = (beat: Beat, lead: number) => {
+  const onBeat = (beat: Beat, lead: number, cue?: string) => {
     sound.stone(beat === "yours");
     const b = beats.current;
     b.moves++;
     const now = Date.now();
+    ponderAloud(which!);
     if (beat === "yours") setMood({ glyph: "！", n: now });
     if (beat === "hers") setMood({ glyph: "♪", n: now });
     if (live.current.talk) {
@@ -185,10 +215,21 @@ export const TableScene: React.FC<{
       if (b.moves - b.quip > 12) setTalk(null);
       else return;
     }
-    if (now < holdUntil.current) {
+    // A great move cuts in once her last words have been up a moment; a common one waits its turn.
+    const loud = Boolean(cue && LOUD_CUES.has(cue));
+    if (now < holdUntil.current && !(loud && now - spokeAt.current > 1500)) {
       if (beat === "yours") setGesture({ kind: "sulk", n: now });
       if (beat === "hers") setGesture({ kind: "laugh", n: now });
       return;
+    }
+    const mine = !cue?.endsWith("Hers");
+    if (cue && (loud || Math.random() < 0.75)) {
+      const l = remark(which!, cue);
+      if (l) {
+        const scared = mine && !["slip", "near", "low", "miss", "stir"].includes(cue);
+        speak(l, scared ? "sulk" : mine ? "laugh" : cue === "missHers" ? "sulk" : "proud");
+        return;
+      }
     }
     if (b.moves - b.quip >= TALK_EVERY * 2 - 1 || (b.quip === 0 && b.moves >= 4)) {
       const t = nextTableTalk(live.current.game, words, live.current.late, b.told);
@@ -229,6 +270,22 @@ export const TableScene: React.FC<{
     speak(r.back, i === 1 ? "laugh" : "nod", i === 1 ? "♪" : "♥");
   };
 
+  /** Her prize, paid. Late at night she also hands you what she turned up. */
+  const pay = (a: Extract<After, { kind: "claim" }>) => {
+    haptic.select();
+    if (a.card) {
+      const { key, url } = a.card;
+      act((prev) => tookPeek(prev, c.id, key));
+      markArtSeen(url);
+      haptic.rare();
+      setAfter({ ...a, paid: true });
+      setFull(url);
+    } else {
+      speak(a.claim.back, "laugh", "♥");
+      setAfter({ kind: "rest" });
+    }
+  };
+
   const onEnd = (r: { end: RoundEnd; good: boolean; score?: number; line: string }) => {
     if (!which) return;
     const now = Date.now();
@@ -236,19 +293,22 @@ export const TableScene: React.FC<{
     const next = finishRound(live.current.game, c.id, which, r.end, now, r.score);
     act((prev) => finishRound(prev, c.id, which, r.end, now, r.score));
     if (r.end === "won") sound.pluck();
+    window.clearTimeout(muse.current);
     setTalk(null);
-    const good = r.good || (tableProgress(next, c.id).run?.[which] ?? 0) >= 2;
     if (late) setDress(lateDress(live.current.game, c, now, seat, r.end === "won"));
-    setRound({ end: r.end, good, line: r.line, pays });
+    setRound({ end: r.end, line: r.line, pays });
     setPhase("after");
     speak(line(r.end, r.end === "won" ? words.lost : r.end === "lost" ? words.won : words.draw) ?? "", r.end === "won" ? "sulk" : r.end === "lost" ? "proud" : "laugh", r.end === "won" ? "♥" : "♪");
     if (r.end === "won") {
-      const more = (her && !late && words.dress && dressChoices(next, c).length > 1) || (late && good && words.peek && peekCards(next, c).length === 3);
+      const more = (her && !late && words.dress && dressChoices(next, c).length > 1) || (late && words.peek && peekCards(next, c).length === 3);
       setAfter({ kind: more ? "prize" : "asks" });
     }
     else if (r.end === "lost") {
-      const q = nextTheirQuestion(next, words, late);
-      setAfter(q ? { kind: "question", talk: q } : { kind: "rest" });
+      const claim = nextClaim(next, c.id, late);
+      const q = claim ? undefined : nextTheirQuestion(next, words, late);
+      const card = claim && late ? peekCards(next, c)[0] ?? null : null;
+      if (claim) window.setTimeout(() => haptic.turn(), 900);
+      setAfter(claim ? { kind: "claim", claim, card } : q ? { kind: "question", talk: q } : { kind: "rest" });
     } else setAfter({ kind: "rest" });
   };
 
@@ -274,7 +334,7 @@ export const TableScene: React.FC<{
 
   const asks = after.kind === "asks" || after.kind === "prize" ? tableAsks(game, words, late) : [];
   const dresses = useMemo(() => (after.kind === "prize" && her && !late && words.dress ? dressChoices(game, c) : []), [after.kind]); // eslint-disable-line react-hooks/exhaustive-deps
-  const cards = useMemo(() => (after.kind === "prize" && late && round?.good && words.peek ? peekCards(game, c) : []), [after.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = useMemo(() => (after.kind === "prize" && late && words.peek ? peekCards(game, c) : []), [after.kind]); // eslint-disable-line react-hooks/exhaustive-deps
   const wish = openWish(game, words);
   /** Something they want slips out before the next round. */
   const waits = after.kind === "rest" && round?.end === "won" && Boolean(nextWish(game, words));
@@ -314,10 +374,14 @@ export const TableScene: React.FC<{
       )}
 
       <header className="relative z-[4] flex items-center gap-2 px-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
-        {phase === "seat" ? (
+        {phase === "seat" && canLate && words.greet.night ? (
+          <button type="button" data-haptic="none" aria-label={late ? "By day" : "Late night"} onClick={() => sitLate(!late)} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
+            <DayNight key={String(late)} night={late} />
+          </button>
+        ) : phase === "seat" ? (
           <span className="h-10 w-10 shrink-0" />
         ) : (
-          <button type="button" aria-label="Back to the table" onClick={() => { setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
+          <button type="button" aria-label="Back to the table" onClick={() => { window.clearTimeout(muse.current); setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
             <InkIcon name="back" size={17} />
           </button>
         )}
@@ -399,15 +463,6 @@ export const TableScene: React.FC<{
                 </div>
               )}
               {wish && wishRow(wish)}
-              {canLate && words.greet.night && (
-                <div className="flex justify-center gap-1.5" role="group" aria-label="Time of day">
-                  {[false, true].map((v) => (
-                    <button key={String(v)} type="button" data-haptic="none" aria-pressed={late === v} onClick={() => sitLate(v)} className={cx("tb-chip pressable min-w-[108px] justify-center", late === v && "tb-chip-on")}>
-                      {v ? "Late night" : "By day"}
-                    </button>
-                  ))}
-                </div>
-              )}
               <div className={cx("grid gap-2", games.length > 1 ? "grid-cols-3" : "grid-cols-1")}>
                 {games.map((g) => {
                   const rec = p.games?.[g.id];
@@ -528,11 +583,36 @@ export const TableScene: React.FC<{
                         reply(after.talk, i);
                         setAfter({ kind: "rest" });
                       }}
-                      className="tb-row pressable"
+                      className="answer answer-night tb-answer pressable w-full"
                     >
-                      <span className="text-[13.5px] font-semibold leading-snug text-white">{personalize(r.say)}</span>
+                      {personalize(r.say)}
                     </button>
                   ))}
+                </div>
+              )}
+
+              {after.kind === "claim" && (
+                <div className="tb-in flex items-center gap-3">
+                  {after.card && (
+                    <div aria-hidden className="tb-claim shrink-0">
+                      <span className="tb-card-in absolute inset-0">
+                        <span className="tb-card-back absolute inset-0 grid place-items-center rounded-lg font-heading">{look.glyph ?? "夜"}</span>
+                        <span className="tb-card-front absolute inset-0 overflow-hidden rounded-lg">
+                          <img src={thumbFor(after.card.url)} alt="" className="h-full w-full object-cover object-top" />
+                        </span>
+                      </span>
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <p className="px-1 text-[14px] italic leading-relaxed text-white"><Said text={after.claim.line} /></p>
+                    <div className={after.card ? "space-y-2" : "grid grid-cols-2 gap-2"}>
+                      {after.claim.pay.map((say) => (
+                        <button key={say} type="button" data-haptic="none" disabled={after.paid} onClick={() => pay(after)} className="answer answer-night tb-answer pressable w-full">
+                          {personalize(say)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -562,7 +642,7 @@ export const TableScene: React.FC<{
           images={[{ src: full }]}
           onClose={() => {
             setFull(null);
-            speak(line("peeked", words.peek?.after) ?? "", "lean", "♥");
+            speak(after.kind === "claim" ? after.claim.back : line("peeked", words.peek?.after) ?? "", "lean", "♥");
             setAfter({ kind: "rest" });
           }}
         />
@@ -580,6 +660,20 @@ const Said: React.FC<{ text: string }> = ({ text }) => (
       .filter(Boolean)
       .map((b, i) => (b.startsWith("*") ? <em key={i} className="tb-act-text">{b.slice(1, -1)}</em> : <React.Fragment key={i}>{b}</React.Fragment>))}
   </>
+);
+
+/** The sun by day, the moon late at night (a phone's own sign for it), rising into place. */
+const DayNight: React.FC<{ night: boolean }> = ({ night }) => (
+  <svg aria-hidden viewBox="0 0 24 24" className="tb-daynight h-[21px] w-[21px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+    {night ? (
+      <path d="M19.6 14.6A8.2 8.2 0 0 1 9.4 4.4a8.2 8.2 0 1 0 10.2 10.2Z" fill="currentColor" stroke="none" />
+    ) : (
+      <>
+        <circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" />
+        {Array.from({ length: 8 }, (_, i) => <path key={i} d="M12 2.6v2.6" transform={`rotate(${i * 45} 12 12)`} />)}
+      </>
+    )}
+  </svg>
 );
 
 const Prize: React.FC<{ glyph: string; title: string; warm?: boolean; onTap: () => void }> = ({ glyph, title, warm, onTap }) => (

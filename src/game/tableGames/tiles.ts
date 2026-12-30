@@ -12,8 +12,13 @@ export interface Tile {
   kind: number;
 }
 
-/** What a pair of each kind is worth: ten kinds, four tiles of each. */
+/** What a pair of each kind is worth: ten kinds, four tiles of each. The last two are the two of you: her face pairs with yours. */
 export const TILE_WORTH = [1, 1, 1, 1, 1, 2, 2, 2, 3, 3];
+const HER = 8;
+const YOU = 9;
+export const tilesMatch = (a: number, b: number): boolean => (a >= HER || b >= HER ? a + b === HER + YOU : a === b);
+/** The two pictures of a pair. */
+const pairOf = (kind: number): [number, number] => (kind >= HER ? [HER, YOU] : [kind, kind]);
 
 type Spot = [x: number, y: number, z: number];
 const grid = (cols: number[], rows: number[], z: number): Spot[] => rows.flatMap((y) => cols.map((x): Spot => [x, y, z]));
@@ -43,7 +48,7 @@ export function tileFree(t: Tile, all: readonly Tile[]): boolean {
 export function tilePairs(all: readonly Tile[]): [Tile, Tile][] {
   const free = all.filter((t) => tileFree(t, all));
   const out: [Tile, Tile][] = [];
-  for (let i = 0; i < free.length; i++) for (let j = i + 1; j < free.length; j++) if (free[i].kind === free[j].kind) out.push([free[i], free[j]]);
+  for (let i = 0; i < free.length; i++) for (let j = i + 1; j < free.length; j++) if (tilesMatch(free[i].kind, free[j].kind)) out.push([free[i], free[j]]);
   return out;
 }
 
@@ -64,14 +69,14 @@ function lay(spots: Tile[], kinds: number[], rng: Rng): Tile[] {
     while (rest.length) {
       const free = shuffle(rest.filter((t) => tileFree(t, rest)), rng);
       if (free.length < 2) break;
-      const kind = bag[out.length / 2];
-      out.push({ ...free[0], kind }, { ...free[1], kind });
+      const [a, b] = pairOf(bag[out.length / 2]);
+      out.push({ ...free[0], kind: a }, { ...free[1], kind: b });
       rest = rest.filter((t) => t !== free[0] && t !== free[1]);
     }
     if (!rest.length) return out.sort((a, b) => a.id - b.id);
   }
   // A last heap that will not come apart in pairs (a column): the pictures as they fall.
-  const bag = shuffle(kinds.flatMap((k) => [k, k]), rng);
+  const bag = shuffle(kinds.flatMap(pairOf), rng);
   return spots.map((t, i) => ({ ...t, kind: bag[i] }));
 }
 
@@ -86,7 +91,7 @@ export function tilesShuffle(all: readonly Tile[], rng: Rng): Tile[] {
   const kinds: number[] = [];
   const seen = new Map<number, number>();
   for (const t of all) seen.set(t.kind, (seen.get(t.kind) ?? 0) + 1);
-  for (const [k, n] of seen) for (let i = 0; i < n / 2; i++) kinds.push(k);
+  for (const [k, n] of seen) if (k !== YOU) for (let i = 0; i < (k === HER ? n : n / 2); i++) kinds.push(k);
   const out = lay(all.slice(), kinds, rng);
   if (tilePairs(out).length) return out;
   // The last few stand on one another: they are laid out side by side.

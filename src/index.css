@@ -256,7 +256,8 @@ h1, h2, h3, h4, .font-heading, .font-seal {
    fade-from-zero is an empty screen, which reads as a flash (playtest, Nov 2026). */
 @keyframes uiStaggerUp {
   from {
-    opacity: 0.45;
+    /* Half-dark under a page that was coming in as well, a list blinked at every change of page. */
+    opacity: 0.75;
     transform: translate3d(0, 8px, 0);
   }
   to {
@@ -265,7 +266,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   }
 }
 .anim-stagger {
-  animation: uiStaggerUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: uiStaggerUp 380ms cubic-bezier(0.32, 0.72, 0, 1) both;
   animation-delay: calc(min(var(--i, 0), 10) * 25ms);
 }
 /* A freshly stamped seal (ui/Seal.tsx) gives off a faint glow of its own ink that fades: a soft light, not an
@@ -348,8 +349,8 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 /* Motion: scroll unroll entrance + seal stamp. */
 @keyframes uiUnroll {
   0% {
-    opacity: 0.45;
-    transform: translate3d(0, 6px, 0) scaleY(0.97);
+    opacity: 0.75;
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
@@ -393,7 +394,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 .anim-unroll {
   transform-origin: top center;
-  animation: uiUnroll 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: uiUnroll 380ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 .anim-art-pop {
   animation: uiArtPop 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
@@ -433,15 +434,15 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   animation: uiSealStamp 640ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
 }
 .anim-sheet-up {
-  animation: uiSheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: uiSheetUp 400ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 .anim-fade {
-  animation: uiFade 160ms ease-out;
+  animation: uiFade 260ms ease-out;
 }
 /* A full-screen window (a talk, free talk): solid from its first visible frame, rising a little into
    place (like FullScreenPage). Shown only once its pictures are ready (useWindowReady). */
 .anim-window-rise {
-  animation: uiWindowRise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: uiWindowRise 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 @keyframes uiWindowRise {
   from {
@@ -453,7 +454,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 }
 /* A scene leaving (ui/useSceneLayer): a short fade and drop, the page showing again beneath. */
 .anim-scene-out {
-  animation: uiSceneOut 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: uiSceneOut 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
   pointer-events: none;
 }
 @keyframes uiSceneOut {

@@ -69,5 +69,5 @@ export { cx } from "./cx";
  *  Sheet / FullScreenPage  slide up + backdrop fade, animated close (AnimatePresence).
  *  App root is wrapped in <MotionConfig reducedMotion="user">.
  */
-export { FadeSwitch, Reveal, Stagger, TickNumber, EASE_INK, AnimatePresence, motion } from "./Motion";
+export { FadeSwitch, Reveal, Stagger, TickNumber, EASE_GLIDE, EASE_INK, AnimatePresence, motion } from "./Motion";
 export { useSceneLayer } from "./useSceneLayer";

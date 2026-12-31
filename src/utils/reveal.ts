@@ -43,22 +43,36 @@ export function revealSpan(anchor: HTMLElement, top: number, bottom: number, mar
   else window.scrollBy({ top: by, behavior });
 }
 
+/** The scroller a thing sits in: a sheet's body, else the page (document.body). */
+export function scrollRoot(el: HTMLElement): HTMLElement {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const oy = getComputedStyle(p).overflowY;
+    if (oy === "auto" || oy === "scroll") return p;
+  }
+  return document.body;
+}
+
 /**
- * For a block that is about to open: `head` is what was tapped (or the block's top), `body` the opened content, laid
- * out but still shut. Measures where it will end, lets `open` give it its room, then scrolls: scrolling first did
- * nothing at the foot of a page (the page wasn't any longer yet), so a picker there unrolled under the bottom nav.
+ * How far to scroll so an opened `block` shows, never past `head` (what was tapped). Measured with the block already
+ * open; the glide (utils/foldMotion.ts) then moves the scroll on its own clock. `above`: what a fold above this one,
+ * shutting at the same time, will still take away.
  */
-export function revealOpened(head: HTMLElement, body: HTMLElement, open: () => void, margin?: number) {
-  const top = head.getBoundingClientRect().top;
-  // The content is laid out at full height even while its fold is still shut (only clipped), so its bottom is
-  // where the opened block will end.
-  const r = body.getBoundingClientRect();
-  // A list with its own scroll (max-height) ends at its box, not at its content.
-  const own = getComputedStyle(body).overflowY;
-  const bottom = r.top + (own === "auto" || own === "scroll" ? body.offsetHeight : body.scrollHeight);
-  open();
-  // A sheet that grows with its content moves up as it opens, the control with it: measured before, the control's
-  // place was stale, and the scroll ran past it to the foot of the opened part (a slip's 41 faces, Dec 2026).
-  const moved = head.getBoundingClientRect().top - top;
-  revealSpan(head, top + moved, bottom + moved, margin);
+export function revealBy(head: HTMLElement, block: HTMLElement, root: HTMLElement, above = 0, margin = 16): number {
+  const page = root === document.body;
+  const box = root.getBoundingClientRect();
+  const nav = page ? document.querySelector<HTMLElement>('nav[aria-label="Mobile Navigation"]') : null;
+  const bar = page ? document.querySelector<HTMLElement>("[data-app-topbar]") : null;
+  const viewTop = page ? (bar ? bar.getBoundingClientRect().bottom : cssPx("--topbar-h")) : box.top;
+  const viewBottom = page ? (nav && nav.offsetHeight ? nav.getBoundingClientRect().top : window.innerHeight) : box.bottom;
+  const top = head.getBoundingClientRect().top - above;
+  const bottom = block.getBoundingClientRect().bottom - above;
+  // What was tapped would end above the view (the one shutting above it was tall): back up to it.
+  if (top < viewTop) return above > 0 ? top - viewTop - margin : 0;
+  const need = bottom + margin - viewBottom;
+  const by = Math.min(need, top - viewTop - margin);
+  if (need <= 4 || by <= 4) return 0;
+  const [y, max] = page
+    ? [window.scrollY, document.documentElement.scrollHeight - window.innerHeight]
+    : [root.scrollTop, root.scrollHeight - root.clientHeight];
+  return Math.min(by, Math.max(0, max - y));
 }

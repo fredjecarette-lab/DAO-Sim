@@ -1,10 +1,18 @@
-import React, { useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
+import { holdHeavyWork } from "../../utils/motionBusy";
 import { formatNum } from "../../utils/formatNum";
 import { AnimatePresence, motion } from "motion/react";
 import { useAnimatedNumber } from "../RewardFlyOverlay";
 
 /** Shared easing: fast start, soft landing (like a brush stroke settling). */
 export const EASE_INK = [0.16, 1, 0.3, 1] as const;
+
+/** Windows, sheets and page changes (owner, Dec 2026: “I prefer smooth over snappy”): sets off gently and lands softly.
+ *  EASE_INK covered a third of a sheet's way in its first frame, so the sheet seemed to pop in rather than rise. */
+export const EASE_GLIDE = [0.32, 0.72, 0, 1] as const;
+/** Seconds: a sheet or window coming in, and leaving. */
+export const GLIDE_IN = 0.46;
+export const GLIDE_OUT = 0.36;
 
 export interface FadeSwitchProps {
   /** Changing this plays the transition (e.g. the active tab id). */
@@ -30,16 +38,18 @@ export const FadeSwitch: React.FC<FadeSwitchProps> = ({ switchKey, index, classN
     prev.current = { key: switchKey, index, dir };
   }
   const dir = prev.current.dir;
+  useLayoutEffect(() => holdHeavyWork(500), [switchKey]);
   return (
     <motion.div
       key={switchKey}
       className={className}
-      // Half-visible from the first frame: a fade from nothing shows an empty screen on a busy phone.
+      // Mostly visible from the first frame: a fade from nothing shows an empty screen on a busy phone, and from half it
+      // read as a dark flash at every change of page.
       // Transform strings run on the compositor (x/y would be driven from JavaScript and stutter
       // while the new screen is still being built).
-      initial={{ opacity: 0.5, transform: `translate(${dir * 14}px, ${dir === 0 ? 5 : 0}px)` }}
+      initial={{ opacity: 0.72, transform: `translate(${dir * 18}px, ${dir === 0 ? 8 : 0}px)` }}
       animate={{ opacity: 1, transform: "translate(0px, 0px)" }}
-      transition={{ duration: 0.22, ease: EASE_INK }}
+      transition={{ duration: 0.42, ease: EASE_GLIDE }}
     >
       {children}
     </motion.div>
@@ -58,9 +68,9 @@ export const Reveal: React.FC<RevealProps> = ({ className, children, delay = 0 }
   <motion.div
     className={className}
     style={{ transformOrigin: "top center" }}
-    initial={{ opacity: 0.5, transform: "translateY(5px) scaleY(0.97)" }}
+    initial={{ opacity: 0.6, transform: "translateY(8px) scaleY(1)" }}
     animate={{ opacity: 1, transform: "translateY(0px) scaleY(1)" }}
-    transition={{ duration: 0.24, ease: EASE_INK, delay }}
+    transition={{ duration: 0.4, ease: EASE_GLIDE, delay }}
   >
     {children}
   </motion.div>

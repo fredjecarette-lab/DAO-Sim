@@ -2,11 +2,11 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
 
 /** How long a scene takes to leave (`.anim-scene-out`, index.css). */
-const SCENE_OUT_MS = 200;
+const SCENE_OUT_MS = 280;
 
 /**
  * One entrance and one exit for every full-screen scene (a talk, Free talk, a realm's hall, a campaign, the Concord,
- * an oath, the lightbox): it rises 26 px into place (260 ms, EASE_INK; `.anim-window-rise`) and leaves with a short
+ * an oath, the lightbox): it rises 26 px into place (420 ms, EASE_GLIDE; `.anim-window-rise`) and leaves with a short
  * fade and drop (`.anim-scene-out`); ParchmentDialog's full-screen scenes move the same way. While it is open it counts
  * as a window layer and covers the page beneath (utils/windowNav.ts › holdSceneCover); the cover lifts as it starts
  * to leave, so its exit shows the page.

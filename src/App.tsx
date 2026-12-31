@@ -206,6 +206,7 @@ import { writeLaw } from "./data/cultivation/laws";
 import { aiFetch, aiReady } from "./ai/transport";
 import { preloadImages, preloadNow } from "./game/imagePreload";
 import { smallArt } from "./utils/smallArt";
+import { motionBusy } from "./utils/motionBusy";
 import { warmFonts } from "./game/fontWarmup";
 import paperNoiseUrl from "./art/paper-noise.webp";
 import parchmentGrainUrl from "./art/parchment-grain.webp";
@@ -967,6 +968,8 @@ export default function App() {
     const id = window.setInterval(() => {
       // In the background nothing needs drawing: skip the tick (the time is caught up on return).
       if (document.hidden) return;
+      // Something is gliding: the next tick pays this second too (utils/motionBusy.ts).
+      if (motionBusy()) return;
       secCount += 1;
       const runSteward = secCount % 10 === 0;
       const tickNow = Date.now();
@@ -1028,7 +1031,7 @@ export default function App() {
     const elapsed = now - lastSaveAtRef.current;
     // Every 15 s (the save is about 900 KB of text: every 5 s cost the phone a 45 ms hitch each time; perf audit,
     // Dec 2026), and always when the app goes to the background (below).
-    if (elapsed >= SAVE_EVERY_MS) {
+    if (elapsed >= SAVE_EVERY_MS && !motionBusy()) {
       lastSaveAtRef.current = now;
       saveState(game);
       return;

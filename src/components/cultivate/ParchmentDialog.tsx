@@ -1,9 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useOpenFeel } from "../../utils/haptics";
 import { createPortal } from "react-dom";
-import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
+import { AnimatePresence, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
 import { useDragToClose } from "../ui/Sheet";
+import { EASE_GLIDE, GLIDE_IN, GLIDE_OUT } from "../ui/Motion";
 import { useIsPresent } from "motion/react";
 import { backdropCarriesOver, claimEscape, holdSceneCover, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
@@ -141,8 +142,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         onClick={onClose}
         initial={{ opacity: carry ? 1 : 0 }}
         animate={{ opacity: ready || carry ? 1 : 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.26, ease: EASE_INK }}
+        exit={{ opacity: 0, transition: { duration: GLIDE_OUT, ease: EASE_GLIDE } }}
+        transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       />
       </div>
       <div ref={wrapRef} className={cx("relative flex w-full justify-center", fullscreen ? "h-full" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]")} style={center ? undefined : { willChange: "transform" }}>
@@ -187,20 +188,20 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
               ? { opacity: 0, transform: "translateY(10px) scale(0.96)" }
               : { transform: "translateY(100%)" }
             : fullscreen
-            ? { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
+            ? { opacity: 1, transform: "translateY(0px)", transition: { duration: GLIDE_IN, ease: EASE_GLIDE, opacity: { duration: 0 } } }
             : center
             ? // Turns solid quickly (a half-transparent card over the page reads as text on text).
-              { opacity: 1, transform: "translateY(0px) scale(1)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0.1 } } }
+              { opacity: 1, transform: "translateY(0px) scale(1)", transition: { duration: GLIDE_IN, ease: EASE_GLIDE, opacity: { duration: 0.1 } } }
             : { transform: "translateY(0%)" }
         }
         exit={
           fullscreen
-            ? { opacity: 0, transform: "translateY(12px)", transition: { duration: 0.2, ease: EASE_INK } }
+            ? { opacity: 0, transform: "translateY(12px)", transition: { duration: GLIDE_OUT, ease: EASE_GLIDE } }
             : center
-            ? { opacity: 0, transform: "translateY(8px) scale(0.97)" }
-            : { transform: "translateY(100%)" }
+            ? { opacity: 0, transform: "translateY(8px) scale(0.97)", transition: { duration: 0.28, ease: EASE_GLIDE } }
+            : { transform: "translateY(100%)", transition: { duration: GLIDE_OUT, ease: EASE_GLIDE } }
         }
-        transition={{ duration: 0.26, ease: EASE_INK }}
+        transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       >
         <div {...(!center && !hero ? grab : {})} className={cx("shrink-0", !center && !hero && "cursor-grab select-none active:cursor-grabbing")}>
         {!center && !hero && (

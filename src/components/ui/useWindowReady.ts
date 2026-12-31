@@ -1,3 +1,4 @@
+import { holdHeavyWork } from "../../utils/motionBusy";
 import { useLayoutEffect, useState, type RefObject } from "react";
 
 /**
@@ -35,6 +36,8 @@ export function useWindowReady(ref: RefObject<HTMLElement | null>, opts: { activ
       done = true;
       window.clearTimeout(timer);
       root.removeAttribute("data-window-wait");
+      // The slide in is not to share the phone with the game's own tick (utils/motionBusy.ts).
+      holdHeavyWork(560);
       setReady(true);
     };
     root.setAttribute("data-window-wait", "");

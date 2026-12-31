@@ -359,10 +359,14 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   a light hex gets it by itself, index.css). `text-paper-*` turns dark at night and goes only on `bg-ink`; dark letters on a fill that stays
   bright go in KEEP (scripts/dark-theme.ts). A colour from the data as words: `.tint-text` with `--tint`. A row that says what it needs fades
   to 75, never 50. Look at a new button in the dark too.
-- Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding
-  shut); every `<details>` folds the same way by itself (`installDetailsMotion`). Both go through `utils/foldMotion.ts`
-  (FLIP: the layout changes once, then the opened part slides from under its header and what lies below glides, all
-  transforms). Never `{open && <div className="anim-unroll">}` for a fold: it popped in and vanished at once. Seals, stamps and icons sit straight (no resting tilt).
+- Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then uncovers them, keeps them while folding
+  shut); every `<details>` folds the same way by itself (`installDetailsMotion`). Both go through `utils/foldMotion.ts`: the page is laid
+  out once, open, and what lies below, the panels' cut edges, the scroll and a growing sheet all move on **one clock** that never skips a
+  slow frame. Separate animations fell out of step, which was the flicker (owner, 31 Dec 2026: “very smooth … I prefer smooth over snappy”). Two folds at
+  once add up, a second tap turns one round, one kind of block for another (cards for rows) is `swapGlide`.
+  Never `{open && <div className="anim-unroll">}` for a fold: it popped in and vanished at once. Seals, stamps and icons sit straight (no resting tilt).
+- Windows and page changes ease with `EASE_GLIDE` / `GLIDE_IN` / `GLIDE_OUT` (ui/Motion), about 0.4 s: `EASE_INK` covered a third of the way in its first frame and read as a pop.
+  An entrance never starts under 0.7 opacity over a page (a dark flash). While something glides the game's tick and the save wait (`utils/motionBusy.ts`).
 - Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
   worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
   the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.

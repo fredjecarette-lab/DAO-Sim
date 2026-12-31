@@ -16,6 +16,8 @@ const pathStance = (t: string) =>
   t === "neutral" ? null : { verdict: (t === "right" ? "help" : t === "demon" ? "destroy" : "takeover") as "help" | "destroy" | "takeover", label: "your path" };
 import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { swapGlide } from "../utils/foldMotion";
 import { HuntingGrounds } from "./world/HuntingGrounds";
 import { GroveList } from "./world/GroveList";
 import { findDuelTarget, isVentureDuel } from "../game/martialEngine";
@@ -328,8 +330,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     }
   });
   const thronesFolded = foldPref ?? shownRealms.length > 3;
+  const thronesRef = useRef<HTMLDivElement>(null);
   const foldThrones = (v: boolean) => {
-    setFoldPref(v);
+    // Cards for banners: the new ones come in softly and what lies below glides (they swapped in one blink).
+    if (thronesRef.current) swapGlide(thronesRef.current, () => flushSync(() => setFoldPref(v)));
+    else setFoldPref(v);
     try {
       localStorage.setItem("dao.thronesFolded", v ? "1" : "0");
     } catch {
@@ -542,6 +547,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     {lockedRealms[0].name} opens at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”
                   </p>
                 )}
+                <div ref={thronesRef}>
                 <SovereignCards
                   game={gameState}
                   now={now}
@@ -554,6 +560,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   onReturnToCampaign={() => setSteppedOut(null)}
                   compact={thronesFolded}
                 />
+                </div>
                 {domainBonuses && domainBonuses.activeCount > 0 && (
                   <Panel padding="sm">
                     <ScrollHeader title="Your domains" meta={`${domainBonuses.activeCount} active`} className="mb-2" />

@@ -87,18 +87,18 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "“Then you’ll have to say so.”",
           tone: "righteous",
-          reply: "“Number thirty-one,” the Fairy tells the crowd, clear and cold, “should be taken out and buried. Whoever made it was showing off.” There’s a gasp. She has never said such a thing in her life. A hundred people look at one another’s wives. “It was me,” says Yun Xi. You can hear the spring running. Then somebody’s grandmother comes through with her sleeves rolled up. “You never scalded the jar,” she says. “Did you? No. Well, nobody liked to *say*, dear.” It seems that they haven’t liked to say for sixty years.",
+          reply: "“Number thirty-one,” the Fairy tells the crowd, clear and cold, “should be taken out and buried. Whoever made it was showing off.” There’s a gasp. She has never said such a thing in her life. A hundred people look at one another’s wives. “It was me,” says Yun Xi. You can hear the spring running. Then somebody’s grandmother comes through with her sleeves rolled up. “You never scalded the jar,” she says. “Did you? No. Well, nobody liked to say, dear.” It seems that they haven’t liked to say for sixty years.",
           later: "I scalded the jar, and I used half the vinegar. Granny Wen has tried it. She says that it is still dreadful, Sect Master, but that it is now dreadful in the usual way.",
         },
         {
           label: "Take the spoon and try one.",
           tone: "neutral",
-          reply: "It’s like being told something very unkind by a lemon. You chew, and it goes on. She’s watching you with her hands clasped, and behind her a hundred people are watching you as well. “There’s a lot in it,” you say, when you can. “Is there not?” she says humbly. You swallow. There’s one more on the spoon, and you eat that too, so that nobody can say it was left. Yun Xi looks at you as if you’d carried somebody out of a fire. “You have gone *grey*,” she whispers. And she ties the ribbon on number six, and puts her hand under your elbow.",
+          reply: "It’s like being told something very unkind by a lemon. You chew, and it goes on. She’s watching you with her hands clasped, and behind her a hundred people are watching you as well. “There’s a lot in it,” you say, when you can. “Is there not?” she says humbly. You swallow. There’s one more on the spoon, and you eat that too, so that nobody can say it was left. Yun Xi looks at you as if you’d carried somebody out of a fire. “You have gone grey,” she whispers. And she ties the ribbon on number six, and puts her hand under your elbow.",
         },
         {
           label: "“First prize.”",
           tone: "demon",
-          reply: "She has the red ribbon on it before she can think better. There’s a cheer; and then, as the custom is, the winning jar goes round. You watch it go. A hundred honest people stand in the sun, each with a lotus seed in one cheek, and nod, while the tears run down. “It’s very... *forward*,” says a miller. “You can tell that it’s had a prize,” somebody agrees. The schoolmaster asks hoarsely who made it. “It does not say,” says the Fairy, from behind her sleeve. “I expect that they are shy.”",
+          reply: "She has the red ribbon on it before she can think better. There’s a cheer; and then, as the custom is, the winning jar goes round. You watch it go. A hundred honest people stand in the sun, each with a lotus seed in one cheek, and nod, while the tears run down. “It’s very... forward,” says a miller. “You can tell that it’s had a prize,” somebody agrees. The schoolmaster asks hoarsely who made it. “It does not say,” says the Fairy, from behind her sleeve. “I expect that they are shy.”",
           later: "They have all asked for the recipe of number thirty-one. I said that its maker had carried it to the grave. It was put to me, Sect Master, that this was quick work.",
         },
       ],
@@ -111,7 +111,7 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "Ask him to carry a letter for you.",
           tone: "righteous",
-          reply: "You come out on the road as though you’d only just walked up it. Is he going by Cloudpeak? There’s a letter that ought to be there tonight. It’s an old bill for candles; you seal it with great care. Ke looks at it. He looks at his foot. “I could drop it in,” he says. “It’s on the way.” And he’s off, with his chin out, a man with an errand, and he never once turns round. Yun Xi ties his ribbon on for him, since he forgot. “A hundred years,” she says, and blows her nose, “I have been giving them *advice*.”",
+          reply: "You come out on the road as though you’d only just walked up it. Is he going by Cloudpeak? There’s a letter that ought to be there tonight. It’s an old bill for candles; you seal it with great care. Ke looks at it. He looks at his foot. “I could drop it in,” he says. “It’s on the way.” And he’s off, with his chin out, a man with an errand, and he never once turns round. Yun Xi ties his ribbon on the thorn for him, since he forgot. “A hundred years,” she says, and blows her nose, “I have been giving them advice.”",
           later: "Ke the basket-maker’s boy delivered your letter, and your steward gave him some soup and a receipt. He has written home four pages. Three of them are about the receipt.",
         },
         {
@@ -123,7 +123,7 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "“First one to the milestone!”",
           tone: "demon",
-          reply: "You go past him at a dead run with your coat flying. He’s nineteen: he’s over the line and after you before he has had time to think. He wins, too, basket and all, and hangs round the milestone whooping. Then he looks back. It’s only eighty paces. There’s the smoke, and the thorn, and a woman in white who’s forgotten that she was hiding. “I won!” he yells. “I SAW!” calls the Fairy, and puts her fingers to her throat, to find out where that came from. Ke hitches up his basket. “Best of three?” he says to you, and turns the other way, and runs.",
+          reply: "You go past him at a dead run with your coat flying. He’s seventeen: he’s over the line and after you before he has had time to think. He wins, too, basket and all, and hangs round the milestone whooping. Then he looks back. It’s only eighty paces. There’s the smoke, and the thorn, and a woman in white who’s forgotten that she was hiding. “I won!” he yells. “I SAW!” calls the Fairy, and puts her fingers to her throat, to find out where that came from. Ke hitches up his basket. “Best of three?” he says to you, and turns the other way, and runs.",
         },
       ],
     },
@@ -136,19 +136,19 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "Shake your head. Wait at the gate.",
           tone: "righteous",
-          reply: "She gives you a look of pure betrayal. Then she bends down over the ducks again; you can see her doing them on her fingers, behind her sleeve. When the bell goes she comes out last, rather pale. You’ve got her a hot bun, because one of the mothers told you that was what one did. She can’t eat it. She holds it. At sunset they read out the names from the bottom up, and hers is fourth from the top. “Fourth,” says Yun Xi. “Did you hear? Out of *fourteen*. The girl behind me is extremely good at fractions, Sect Master.” The bun goes in two bites.",
+          reply: "She gives you a look of pure betrayal. Then she bends down over the ducks again; you can see her doing them on her fingers, behind her sleeve. When the bell goes she comes out last, rather pale. You’ve got her a hot bun, because one of the mothers told you that was what one did. She can’t eat it. She holds it. At sunset they read out the names from the bottom up, and hers is fourth from the top. “Fourth,” says Yun Xi. “Did you hear? Out of fourteen. The girl behind me is extremely good at fractions, Sect Master.” The bun goes in two bites.",
           later: "Ask me about ducks. Any number of ducks. Go on, Sect Master, I have been keeping it up.",
         },
         {
           label: "Hold up three fingers.",
           tone: "neutral",
-          reply: "“OUT,” says the schoolmaster, who has eyes in the back of his head. He means both of you. So you stand side by side with your faces to the cliff, you and the Guardian of the valley, while thirteen children enjoy it more than anything that has ever happened to them. “I was never sent out before,” she whispers. “What does one *do*?” You show her how to pull a face at a rock. He lets her in again for the essay. When her paper comes back there’s a line in red at the foot of it. *Arithmetic: assisted.*",
+          reply: "“OUT,” says the schoolmaster, who has eyes in the back of his head. He means both of you. So you stand side by side with your faces to the cliff, you and the Guardian of the valley, while thirteen children enjoy it more than anything that has ever happened to them. “I was never sent out before,” she whispers. “What does one do?” You show her how to pull a face at a rock. He lets her in again for the essay. When her paper comes back there’s a line in red at the foot of it. *Arithmetic: assisted.*",
           later: "I told one of the mothers that I had been sent out of class. So had she, by the same man’s father. There are nine of us, Sect Master. We are going to have a supper.",
         },
         {
           label: "Have a quiet word with the schoolmaster.",
           tone: "demon",
-          reply: "You mention your sword. You mention a new roof for the school. He hears you out, a small man with chalk in his eyebrows. “If she passes, she’ll know that it was her that did it,” he says. “And if she doesn’t, she’ll know that too. Which was it you wanted to buy?” Then he gives you a cushion and a paper of your own. The ducks are harder than you’d think. When the marks go up on the stone Yun Xi is fourth, and you’re ninth. “*Hasty,*” she reads over your shoulder, enchanted. “*Shows promise.* But he never gives anybody ‘promise’!”",
+          reply: "You mention your sword. You mention a new roof for the school. He hears you out, a small man with chalk in his eyebrows. “If she passes, she’ll know that it was her that did it,” he says. “And if she doesn’t, she’ll know that too. Which was it you wanted to buy?” Then he gives you a cushion and a paper of your own. The ducks are harder than you’d think. When the marks go up on the stone Yun Xi is fourth, and you’re ninth. “‘Hasty,’” she reads over your shoulder, enchanted. “‘Shows promise.’ But he never gives anybody ‘promise’!”",
         },
       ],
     },
@@ -162,11 +162,11 @@ export const VISIT_YUNXI: VisitWords = {
         {
           say: "Let’s follow it.",
           back: "My own mist? It would be dreadfully undignified. *She’s already looking round for a shawl.* We should have to wear something dark. And neither of us must sneeze. Do you sneeze, Sect Master? I have never thought to ask.",
-          later: "I could not wait for you. I followed it! I took a lantern, and I trod in a pond, and I know where my mist goes. Do ask me. I am bursting with it.",
+          later: "I could not wait for you. I followed it! I took a lantern, and I fell in a pond, and I know where my mist goes. Do ask me. I am bursting with it.",
         },
         {
           say: "Everybody needs one secret.",
-          back: "Yes. I told myself so. I lay there being wise about it for an entire month. *Her fingers drum upon her cup.* It is only that I am very fond of onions, Sect Master. It might at least have *asked*.",
+          back: "Yes. I told myself so. I lay there being wise about it for an entire month. *Her fingers drum upon her cup.* It is only that I am very fond of onions, Sect Master. It might at least have asked.",
           later: "I left a note for the mist, on the sill. ‘If there should be any over.’ I woke up this morning with half an onion on my pillow.",
         },
       ],
@@ -282,7 +282,7 @@ export const VISIT_YUNXI: VisitWords = {
         },
         {
           say: "And if one of them fell ill?",
-          back: "One has. He has had a cough since the winter. And his brother has begun to turn up here, on Thursdays, to ask me about coughs *in general*. I told him that soup was the thing, and that it need not be kind. He is taking some round. He means to put in far too much pepper.",
+          back: "One has. He has had a cough since the winter. And his brother has begun to turn up here, on Thursdays, to ask me about coughs in general. I told him that soup was the thing, and that it need not be kind. He is taking some round. He means to put in far too much pepper.",
           later: "The brothers on the fifty-second have spoken! One of them shouted ‘TOO MUCH PEPPER’ through the door. I was so happy that I had to go and lie down.",
         },
       ],
@@ -327,7 +327,7 @@ export const VISIT_YUNXI: VisitWords = {
       replies: [
         {
           say: "Is there room in it for two?",
-          back: "I measured. You would have to give up your second-best boots. *She hears what she has just told you. She picks up the teapot, finds nothing to do with it, and puts it down.* I was measuring for something else. I was measuring the *bag*.",
+          back: "I measured. You would have to give up your second-best boots. *She hears what she has just told you. She picks up the teapot, finds nothing to do with it, and puts it down.* I was measuring for something else. I was measuring the bag.",
           later: "I have had to buy a larger bag. It was on account of the cheese. I merely mention that it would now take two hairbrushes.",
         },
         {
@@ -391,8 +391,8 @@ export const VISIT_YUNXI: VisitWords = {
       id: "yunxi_vf_hat",
       title: "A hat for the road",
       glyph: "笠",
-      ask: "What did you ask that pedlar, just now?",
-      asked: "“The price of a hat,” says Yun Xi. She looks round for somewhere to put her hands. “He goes through a place called Three Forks. It is a crossroads, with a pump. I do not suppose that anybody has ever thought about it twice. But there is a signpost, Sect Master, and he tells me that one of the arms on it says, *Azure Mist, two days*.”\n\nShe says it over again to herself, like the name of some great city. “I have never been anywhere that was two days from me. I know exactly how far off everything else is. I should like to go and see how far away I am.” She straightens a sleeve. “One would need a pack. And a hat with something to let down in front. They know my face on that road, you see, and they would only kneel in it.”",
+      ask: "What are you measuring on that map?",
+      asked: "“Nothing,” says Yun Xi, and moves her finger and thumb. There’s a teacup standing on the place. She takes it off. “It is called Three Forks. It is a crossroads, with a pump. I do not suppose that anybody has ever thought about it twice. But there is a signpost, Sect Master, and I am told that one of the arms on it says, ‘Azure Mist, two days’.”\n\nShe says it over again to herself, like the name of some great city. “I have never been anywhere that was two days from me. I know exactly how far off everything else is. I should like to go and see how far away I am.” She straightens a sleeve. “One would need a pack. And a hat with something to let down in front. They know my face on that road, you see, and they would only kneel in it.”",
       answers: [
         {
           label: "“Go by yourself. I’ll mind the valley.”",
@@ -407,7 +407,7 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "“Go under a wicked name.”",
           tone: "demon",
-          reply: "“I could not possibly,” she says, and draws her cushion closer. “How wicked?” You offer her one or two. She tries them under her breath. She turns down the Widow Thunder, because of the widow, and the Fang of the West on account of the fang. “Somebody who has been asked to leave places,” says the Saintess of Azure Mist slowly. “Who owes money.” In the end she has it, and tells you in a whisper. It’s Black Plum Ru. “She *spits*,” says Yun Xi.",
+          reply: "“I could not possibly,” she says, and draws her cushion closer. “How wicked?” You offer her one or two. She tries them under her breath. She turns down the Widow Thunder, because of the widow, and the Fang of the West on account of the fang. “Somebody who has been asked to leave places,” says the Saintess of Azure Mist slowly. “Who owes money.” In the end she has it, and tells you in a whisper. It’s Black Plum Ru. “She spits,” says Yun Xi.",
         },
       ],
       needs: [
@@ -417,8 +417,8 @@ export const VISIT_YUNXI: VisitWords = {
       ],
       bring: "Put the hat on her",
       made: [
-        "She goes at dawn, by the kitchen, so as not to be waved to. It’s all pale blue and grey: short sleeves, her wrists bound, a bedroll, one sword on her back and one at her hip, and the great straw hat with its white veil pushed aside so that she can see what she’s doing wrong with the straps. “How do I look?” You say, like somebody passing through. She’s so happy with that that she forgets to say goodbye.\n\nYou do five days on her cushion. You give the man the blue ink. On the fifth evening there’s a step on the stair, a slow one, with a limp. “I sat under it,” says Yun Xi, before she has got the pack off. “And a carter stopped, and asked me the way to Azure Mist. I *pointed*, Sect Master. I put out my arm. He said, ‘Is it far?’ And I said, ‘Two days.’”",
-        "She meets you at the line in pale blue and grey, short in the sleeve and bound at the wrists, with a bedroll, two swords, and the great straw hat with its white veil blowing out behind her. “I have packed for all weathers,” she says. She has. You can hear it clanking.\n\nIt takes you three days, because she stops to read the milestones. Nobody kneels. A carter tells her to mind her back. And at Three Forks there’s a pump, and a dog asleep, and there’s the post. The man who painted it had left out a stroke. *Azure Moss*, it says. *Two days.* “Moss,” says Yun Xi. She puts back her veil and lays her hand flat on the wood. “I have been so careful of it. And from here it is *moss*!” You’ve got a brush with you. She won’t let you touch it.",
+        "She goes at dawn, by the kitchen, so as not to be waved to. It’s all pale blue and grey: short sleeves, her wrists bound, a bedroll, one sword on her back and one at her hip, and the great straw hat with its white veil pushed aside so that she can see what she’s doing wrong with the straps. “How do I look?” You say, like somebody passing through. She’s so happy with that that she forgets to say goodbye.\n\nYou do five days on her cushion. You give the man the blue ink. On the fifth evening there’s a step on the stair, a slow one, with a limp. “I sat under it,” says Yun Xi, before she has got the pack off. “And a carter stopped, and asked me the way to Azure Mist. I pointed, Sect Master. I put out my arm. He said, ‘Is it far?’ And I said, ‘Two days.’”",
+        "She meets you at the line in pale blue and grey, short in the sleeve and bound at the wrists, with a bedroll, two swords, and the great straw hat with its white veil blowing out behind her. “I have packed for all weathers,” she says. She has. You can hear it clanking.\n\nIt takes you three days, because she stops to read the milestones. Nobody kneels. A carter tells her to mind her back. And at Three Forks there’s a pump, and a dog asleep, and there’s the post. The man who painted it must have been told by somebody with a cold. *Azure Moss*, it says. *Two days.* “Moss,” says Yun Xi. She puts back her veil and lays her hand flat on the wood. “I have been so careful of it. And from here it is Moss!” You’ve got a brush with you. She won’t let you touch it.",
         "Black Plum Ru leaves at dusk, as such people do. She’s in pale blue, there wasn’t any black; but her wrists are bound for trouble, she has two swords, and the great straw hat is pulled down so low that she walks into the thorn tree.\n\nAt the tea stall by Three Forks she puts a boot up on the bench. “Come from Azure Mist,” she growls. “Had to leave.” They make room for her at once. Is it true about the Guardian? Is she really nine feet tall? “She snores,” says Black Plum Ru, with relish. “She reads trash. She cheats at tiles.” There’s an awful hush. Then an old carter gets up, trembling, and says that he won’t hear one word against the Fairy, and would the lady care to step outside. The veil turns slowly round to you. Under the edge of it, her chin’s wobbling. She buys him a drink.",
       ],
       thanks: [
@@ -435,7 +435,7 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "“What do the other arms say?”",
           tone: "demon",
-          reply: "She had been hoping that you’d ask. The map’s under her cushion; she’s been sitting on it. “There are three,” says Yun Xi, smoothing it flat. “One is me. One has been rubbed out. And the third says, *Willow Ferry, four days*.” Her finger has started along the road already. It gets to the ferry, and to the edge of the paper, and goes on a little way across the table, all by itself. She looks at it. “I should have to see about socks,” she says.",
+          reply: "She had been hoping that you’d ask. The map’s under her cushion; she’s been sitting on it. “There are three,” says Yun Xi, smoothing it flat. “One is me. One has been rubbed out. And the third says, ‘Willow Ferry, four days’.” Her finger has started along the road already. It gets to the ferry, and to the edge of the paper, and goes on a little way across the table, all by itself. She looks at it. “I should have to see about socks,” she says.",
         },
       ],
       look: "travel",
@@ -445,22 +445,22 @@ export const VISIT_YUNXI: VisitWords = {
       title: "Elder Sister Qing’s yoke",
       glyph: "擔",
       ask: "What has that yoke ever done to you?",
-      asked: "“Listen to it,” says Yun Xi. Something’s going down the stair outside with a creak at every step, like an old gate out for a walk. That’s Elder Sister Qing, with the buckets. She has fetched the spring water twice a day since she was nineteen, on a yoke that was her grandmother’s. “It is cracked, and it pinches. She has a place on her left shoulder which she believes that I do not know about.”\n\n“I have offered her a new one. I have offered nine times. She says, ‘There’s nothing wrong with this one,’ and she looks at me as if I had suggested a new grandmother.” She waits with her eyes shut until the creak has gone round the bend. “I once talked an army into going home, Sect Master. I cannot get that woman to put down a *stick*.”",
+      asked: "“Listen to it,” says Yun Xi. Something’s going down the stair outside with a creak at every step, like an old gate out for a walk. That’s Elder Sister Qing, with the buckets. She has fetched the spring water twice a day since she was nineteen, on a yoke that was her grandmother’s. “It is cracked, and it pinches. She has a place on her left shoulder which she believes that I do not know about.”\n\n“I have offered her a new one. I have offered nine times. She says, ‘There’s nothing wrong with this one,’ and she looks at me as if I had suggested a new grandmother.” She waits with her eyes shut until the creak has gone round the bend. “I once talked an army into going home, Sect Master. I cannot get that woman to put down a stick.”",
       answers: [
         {
           label: "“Build the new one round the old.”",
           tone: "righteous",
-          reply: "She opens her eyes. “New wood outside,” you say, “and the old piece down the middle. It’d still be her grandmother’s.” “It would still be wrong in all the same places,” says Yun Xi; and then, slowly, “But it *would*, would it not? She could go on being cross with it.” She’s measuring the air between her hands. “We should have to get it away from her for a night. She sleeps with one eye open. I believe that it is the left.”",
+          reply: "She opens her eyes. “New wood outside,” you say, “and the old piece down the middle. It’d still be her grandmother’s.” “It would still be wrong in all the same places,” says Yun Xi; and then, slowly, “But it would, would it not? She could go on being cross with it.” She’s measuring the air between her hands. “We should have to get it away from her for a night. She sleeps with one eye open. I believe that it is the left.”",
         },
         {
           label: "“Swap it while she’s asleep.”",
           tone: "neutral",
-          reply: "“She would know at the first step.” “She’d know,” you say. “Would she mention it?” You watch that go in. A great deal in this valley has been managed for years, and managed beautifully, by Elder Sister Qing’s not mentioning it. “Then it will have to creak,” says Yun Xi. “Just as it does now. If it did not creak, she would be *obliged* to notice.” She bends her head towards the stair, like a musician. “It is two notes. The second one is lower.”",
+          reply: "“She would know at the first step.” “She’d know,” you say. “Would she mention it?” You watch that go in. A great deal in this valley has been managed for years, and managed beautifully, by Elder Sister Qing’s not mentioning it. “Then it will have to creak,” says Yun Xi. “Just as it does now. If it did not creak, she would be obliged to notice.” She bends her head towards the stair, like a musician. “It is two notes. The second one is lower.”",
         },
         {
           label: "“Order her. You’re the Guardian.”",
           tone: "demon",
-          reply: "“I have never given Qing an order in my life,” she says. “She gives them to me. It is how the valley is run.” She takes a sip of tea. She takes another. “I suppose that I *could*.” A small cold wind goes round the pavilion. “In the white. With the diadem. There would have to be a scroll, and a seal on it.” She looks you up and down, for size. “And you would stand in front of me,” says Yun Xi, “in case she threw the bucket.”",
+          reply: "“I have never given Qing an order in my life,” she says. “She gives them to me. It is how the valley is run.” She takes a sip of tea. She takes another. “I suppose that I could.” A small cold wind goes round the pavilion. “In the white. With the diadem. There would have to be a scroll, and a seal on it.” She looks you up and down, for size. “And you would stand in front of me,” says Yun Xi, “in case she threw the bucket.”",
         },
       ],
       needs: [
@@ -470,9 +470,9 @@ export const VISIT_YUNXI: VisitWords = {
       ],
       bring: "Make the yoke",
       made: [
-        "You do it on the pavilion floor by one lamp. The old wood is as black as tea, and there are two dips in it, where three women’s necks have been. You lay it down the middle, and close the camphor over it like a pair of hands.\n\nAt dawn Elder Sister Qing takes it off its nail, and stops. She smells it. She puts it across her shoulders with both buckets full, and goes down one step, and comes up one, and nobody in the pavilion breathes. “Somebody’s been messing with this,” says Qing. “Is it worse?” asks Yun Xi, in a very small voice. Qing considers it from every side. “It’s *heavier*,” she says. It’s half the weight. She goes off down the stair with her back as straight as a girl’s.",
-        "The creak takes longest. You’ve got resin in the joint, and you walk it up and down the pavilion in your socks, with two empty buckets, while Yun Xi lies with her ear to the boards. “Lower. No, that is a duck. Lower. *There*.” It’s on its nail by the fourth bell.\n\nAt dawn it goes down the stair. Creak, creak. It doesn’t slow. The two of you look at one another. Then, just past the bend, it stops. You hear the buckets set down. For quite some time you don’t hear anything at all; and then, creak, creak, on it goes to the spring. Not a word is said at breakfast. But there’s an egg on Yun Xi’s rice, and an egg on yours, and Elder Sister Qing tells the wall that her shoulder’s been a lot better lately, it must be the weather.",
-        "She does it in the white, with the diadem, and the mist drawn up behind her like a curtain. “Elder Sister Qing,” says the Guardian of Azure Mist, in a voice that would stop a flood. “You will set down that yoke.” Elder Sister Qing looks at her. The wind drops. The wind would like to be excused.\n\n“It has carried water for three lifetimes,” you read out, “and is hereby retired, with honours, to a peg.” There’s a pension for it, in oil. Qing hears about the pension with her mouth folded. “And what’s *that*?” she says, of the camphor one. “That is its granddaughter,” says Yun Xi. It’s very quiet. Qing gets it on to her shoulder, and shifts it, and turns half away from you both to look at the view. “She’s got a lot to learn,” she says gruffly.",
+        "You do it on the pavilion floor by one lamp. The old wood is as black as tea, and there are two dips in it, where three women’s necks have been. You lay it down the middle, and close the camphor over it like a pair of hands.\n\nAt dawn Elder Sister Qing takes it off its nail, and stops. She smells it. She puts it across her shoulders with both buckets full, and goes down one step, and comes up one, and nobody in the pavilion breathes. “Somebody’s been messing with this,” says Qing. “Is it worse?” asks Yun Xi, in a very small voice. Qing considers it from every side. “It’s heavier,” she says. It’s half the weight. She goes off down the stair with her back as straight as a girl’s.",
+        "The creak takes longest. You’ve got resin in the joint, and you walk it up and down the pavilion in your socks, with two empty buckets, while Yun Xi lies with her ear to the boards. “Lower. No, that is a duck. Lower. There.” It’s on its nail by the fourth bell.\n\nAt dawn it goes down the stair. Creak, creak. It doesn’t slow. The two of you look at one another. Then, just past the bend, it stops. You hear the buckets set down. For quite some time you don’t hear anything at all; and then, creak, creak, on it goes to the spring. Not a word is said at breakfast. But there’s an egg on Yun Xi’s rice, and an egg on yours, and Elder Sister Qing tells the wall that her shoulder’s been a lot better lately, it must be the weather.",
+        "She does it in the white, with the diadem, and the mist drawn up behind her like a curtain. “Elder Sister Qing,” says the Guardian of Azure Mist, in a voice that would stop a flood. “You will set down that yoke.” Elder Sister Qing looks at her. The wind drops. The wind would like to be excused.\n\n“It has carried water for three lifetimes,” you read out, “and is hereby retired, with honours, to a peg.” There’s a pension for it, in oil. Qing hears about the pension with her mouth folded. “And what’s that?” she says, of the camphor one. “That is its granddaughter,” says Yun Xi. It’s very quiet. Qing gets it on to her shoulder, and shifts it, and turns half away from you both to look at the view. “She’s got a lot to learn,” she says gruffly.",
       ],
       thanks: [
         {
@@ -488,58 +488,58 @@ export const VISIT_YUNXI: VisitWords = {
         {
           label: "“Next, her boots.”",
           tone: "demon",
-          reply: "“No,” says Yun Xi. “No! I have used up all my courage. You did not see her *eyes*.” But she has pulled a sheet of paper towards her. She writes *boots*, and glances at the door, and underlines it. “She has had that pair since the flood. The left one lets in water, and she says that it is letting it out.” You lean over and add *fur inside*. Then you both hear it: outside the door, two buckets have stopped. The Guardian of Azure Mist puts the paper in her mouth, and eats it.",
+          reply: "“No,” says Yun Xi. “No! I have used up all my courage. You did not see her eyes.” But she has pulled a sheet of paper towards her. She writes *boots*, and glances at the door, and underlines it. “She has had that pair since the flood. The left one lets in water, and she says that it is letting it out.” You lean over and add *fur inside*. Then you both hear it: outside the door, two buckets have stopped. The Guardian of Azure Mist puts the paper in her mouth, and eats it.",
         },
       ],
     },
     {
-      id: "yunxi_vf_board",
-      title: "A word on a board",
-      glyph: "牌",
-      ask: "What’s all this you’ve been crossing out?",
-      asked: "“It is for a board,” says Yun Xi. There’s paper all round her cushion, sheets of it, each with a line or two in her lovely hand and a stroke through the middle. “The cheese-man at the road-head has one. It hangs by his door. One side says *Open*. And when he wishes to eat his dinner, he turns it round.”\n\nShe looks at the pavilion doors. They’ve stood wide for so long that there’s a wren nesting in one of the hinges. “I have been here for a hundred years, Sect Master, and I have never been shut. I thought, perhaps, for one afternoon. At the new moon.” She takes up the brush, and lays it down. “But I cannot find how to put it. Everything that I write has an apology in it.”",
+      id: "yunxi_vf_stroke",
+      title: "A stroke too few",
+      glyph: "家",
+      ask: "Why are you scowling at the old stone?",
+      asked: "“It is the word for ‘home’,” says Yun Xi. An inspector has been up from the Inkstone Academy to read the school’s papers, and he has marked it wrong in every one. “It has a stroke too few. They all write it so. I write it so. We had it from the stone, Sect Master, it is how we learn.” She’s got it on her palm in ink. “I suppose that the man who cut it was tired. And nobody has liked to say.”\n\nShe rubs at it with her thumb. “We have been losing marks for it in every examination in the Nine Provinces. There was a boy who might have been a judge.” The ink won’t come off. “And yet one could always tell,” she says. “A letter came from far away, and that word had its stroke missing, and I knew that it was one of ours.”",
       answers: [
         {
-          label: "“‘Back at sunset.’ That’s plenty.”",
+          label: "“Leave it. Cut a note beside it.”",
           tone: "righteous",
-          reply: "“But they will wonder where I have gone.” “Let them.” She writes it out, and looks at it with her head on one side. It’s three words. There isn’t a *regret* in it anywhere, nor a *kindly*. “It sounds as though I had somewhere to be,” says Yun Xi, and a little colour has come up. “Suppose that it rains?” “Isn’t there a roof on the stair?” There is. She had it put there herself. “So there is,” she says slowly, and blots it.",
+          reply: "“A note?” “So that they’ll know both. One for the examiner, and one for letters.” She looks at you for some time. “There is only the one blank corner,” she says. “It is low down, where the little ones sit. It would have to be short.” She starts to count out the words on her fingers, and runs out, and borrows yours. “‘In the world, thus’,” she tries. “‘Here, thus.’ No. It sounds like a tax.” She goes off to look for a smaller brush.",
         },
         {
-          label: "“‘Asleep.’ Nobody argues with that.”",
+          label: "“It’s one stroke. Put it in.”",
           tone: "neutral",
-          reply: "“In the *afternoon*?” She looks over her shoulder, in case Elder Sister Qing has heard. “The Guardian of Azure Mist does not...” Then her eye goes to the cushions, and the big square of sun on the boards. She has clearly had plans for that square. “It would have to be true,” says Yun Xi. “I could not hang that up, and then sit behind it wide awake. It would be a lie.” She writes it quite small. “Which of those should you say was the softest?”",
+          reply: "“I?” She puts the hand behind her. “It is the saint’s own stone. People touch it for rain.” “And who’s its Guardian?” She looks round for somebody else. It would be as long as a grain of rice. She has turned back armies with less trouble. She picks up a chopstick and tries it out on the edge of the table: *tick*. “I should have to do it at night,” says Yun Xi. “I could not look at it by day, and be the person who had done it.”",
         },
         {
-          label: "“‘No.’”",
+          label: "“The Academy’s wrong. Tell them so.”",
           tone: "demon",
-          reply: "“No what?” “Just ‘No.’” She waits politely for the rest. When she sees that there isn’t any, her lips part. “One could not,” she says. “It is so *bald*.” But she writes it down, to show you. It looks wonderful. It sits in the middle of that sheet like a cat in the middle of a road. She tries it over under her breath; she hasn’t had the practice, and it comes out with a small bow on the end. “Might I have it in red?” says Yun Xi.",
+          reply: "“They are the Inkstone Academy.” “How old’s their dictionary?” It’s six hundred years old; she had it by heart when she was ten. “And how old’s your stone?” There’s a pause. “Oh,” says the Fairy of Azure Mist. A small cold breeze goes round, turning over the papers. “Then it is they who have a stroke too many.” She draws a clean sheet towards her, and smiles at it. “I believe that we should send them a copy. In stone, Sect Master. So that it is not mislaid.”",
         },
       ],
       needs: [
-        { kind: "resource", key: "ironwood", qty: 3, use: "A board the wind can’t argue with" },
-        { kind: "resource", key: "cinnabar_ore", qty: 5, use: "Red, so nobody can say they missed it" },
+        { kind: "resource", key: "cold_iron", qty: 5, use: "Chisels. Small ones, for a small word" },
+        { kind: "resource", key: "galena", qty: 3, use: "To mark it out, in case she loses her nerve" },
       ],
-      bring: "Hang up the board",
+      bring: "Take the chisels down",
       made: [
-        "It’s black, with red letters. *Back at sunset.* You turn it round for her, because her hand has gone back up her sleeve; then you pull the doors to, and the wren flies out in a temper.\n\nShe doesn’t go anywhere. It turns out that she’d never got that far. So you sit on the floor inside with your backs against the door, the pair of you, and listen. “Back at sunset,” somebody reads out. “Is she ill?” “It doesn’t say she’s ill.” They sit down on the step to wait. They’ve come about a wall, the one against the other. Towards the middle of the afternoon you hear a pipe being lent. “It was never much of a wall,” says somebody; and the feet go off down the stair, both pairs together. Yun Xi has you by the wrist. “They did not need me in the *least*,” she whispers. She’s radiant.",
-        "*Asleep*, it says, and she’s so anxious for it to be true that she can’t shut her eyes. “I can hear them reading it,” she says from the cushions. And then you can’t hear anything. A hush goes down the hill, one terrace after another. The hammers stop. Somebody picks up a hen. A hundred and seven families are on tiptoe down there, and a small boy has been put beside the spring, to tell it *shh*.\n\n“This is unbearable,” whispers Yun Xi. “I have never in my life been so *awake*.” So you lie down as well, in the square of sun, and you tell her about the east granary. You tell her about the roof of it, beam by beam. You’re at the fourth beam when you look round. Her mouth’s open. At sunset she has a cushion printed all down one cheek, and you can hear the whole valley let out its breath.",
-        "*No.* It’s bright red, and nobody could miss it. You’re hardly behind the screen before there’s a step outside, and a deep breath. “Fairy,” says a man’s voice, “should I sell the ox?” It goes quiet while he reads the board. “That’s what I thought,” he says. “I’d have missed him.”\n\nYun Xi turns to you with both hands over her mouth. They come all afternoon. Was it her fault, what happened to the jug? No. Ought he to be ashamed of himself? No. Is it too late, then? They go away with such straight backs. And towards evening there’s a young voice, rather high. “If I asked her,” it says, “would she laugh?” There’s a pause; and then feet, running, all the way to the bottom. “It is better at it than I am,” says the Fairy of Azure Mist. “It has been here for *three hours*.”",
+        "The corner’s at just the right height if you’re six. She marks it out in grey, and rubs it out, and marks it again; then she lies down on her side in the grass, in the white, to get at it. *Tick*, goes the chisel. It takes the whole afternoon. The children come, and are allowed to blow away the dust.\n\n*One more stroke, out there*, it says, when she’s done. *Not here.* The schoolmaster reads it, and takes off his hat. A girl with no front teeth puts a wet finger in the old word and goes round it, and then she looks at the new one. “So if I write to you from away,” she says to the Fairy, “I do it wrong. So as you’ll know that it’s me.” “That is it exactly,” says Yun Xi. She’s grey all down one side of her face with stone dust, except for a line or two.",
+        "It’s past midnight. You hold the lantern. She sets the chisel to the stone, and takes it away, and sets it back. *Tick.* There. The word’s right, for the first time since the stone was cut, and you both stand back to look at it. It might be anybody’s.\n\nIn the morning the stroke’s gone. Somebody has filled it in with clay, and smoothed it over with a thumb. She picks it out with a hairpin. The next day it’s moss, very neatly fitted. The day after that it’s porridge. So on the fourth night she sits up for them in the reeds with a shawl on; and at the third bell, along the road in his slippers, with a little pot, comes the schoolmaster. He sees her. “I mark them down for it,” he says. He’s almost in tears. “I’ve marked them down for thirty years!” Yun Xi takes the pot from him. She does the corners herself.",
+        "You cut it between you, on a slab of valley slate: one word, very large, with a stroke too few. It takes four oxen. A letter goes with it, in her loveliest hand, regretting that the Academy should have been wrong for six hundred years, and hoping that it hasn’t been a worry to them.\n\nFor a month there’s nothing. Then there are five old men in black, who’ve walked, and who get down in front of the stone with lenses and go all round the word on their knees. They whisper. “It is undoubtedly the earlier form,” says the eldest, like a man who’s found a tooth in his soup. So there’s a new edition. You have it open on the pavilion floor, with both your heads over it. *Home*, it says, with a stroke too few; and beneath, quite small: *an extra stroke is sometimes met with in the provinces.* “In the provinces,” breathes Yun Xi. She has to go outside.",
       ],
       thanks: [
         {
-          label: "“Same again next month.”",
+          label: "“What became of that boy?”",
           tone: "righteous",
-          reply: "“If the valley is still standing,” says Yun Xi, and goes out on the step to see. It is. The smoke’s going up, and somebody’s calling the ducks in. She looks it over from end to end, as you’d look over a child who’s been left for the day with an aunt. “They have managed very nicely,” she says. Then she turns the board to its other side, and dusts it, and pats it. “I shall want you on the ninth,” she tells it. She has got as far as the cushion before she adds, “And the tenth.”",
+          reply: "“He keeps a ferry,” says Yun Xi. “He is seventy. He told me once that he would have made a very bad judge, since he always liked both of them.” She’s wiping the chisels, one by one, on the hem of a robe that will never be the same. “He ought to know, all the same, that it was the stone.” She takes up her brush. You watch her get as far as that word. She goes round it slowly, as people go round their own house last thing at night, and leaves out the stroke.",
         },
         {
-          label: "“What’s on the back of it?”",
+          label: "Write the word on her palm.",
           tone: "neutral",
-          reply: "She’d been hoping that you wouldn’t ask, and also that you would. The back ought to say *Open*. It does. But there’s a second line, very small and a bit crooked, since she did it last night on her knees with the lamp between her feet. You have to bend down. *If it is the Sect Master*, it says, *open on both sides.* “I could not find a way of putting it more briefly,” says Yun Xi, to the wren.",
+          reply: "She holds it out flat, and looks the other way, because it tickles. You do the roof, and then the beam, and then what’s under it. You lift the brush. There’s the place where the last stroke would go; she’s waiting for it. “You have left something out, Sect Master,” says Yun Xi. “Have I?” She turns round to look. Then she shuts her fingers over it while it’s still wet. She keeps that hand closed all through supper, and manages an entire fish with the other.",
         },
         {
-          label: "“I want one for my own gate.”",
+          label: "“What shall we correct next?”",
           tone: "demon",
-          reply: "“With that same word?” She thinks about it; and about you, and the pile of letters that you answer before breakfast. “They would never believe it of you,” she says. “They would suppose that the paint had run.” She has the brush in her hand already. She does yours larger. A week after it goes up she has a stiff little note from your steward, asking if the Fairy could possibly see her way to taking it back. She returns it to him by the same courier, with one word on it, in red.",
+          reply: "“There is a wrong date in the Statute of Rivers,” she says at once. She’s been keeping a list. It’s under the cushion, and it goes back to when she was thirty. The harbour almanac has the moon the wrong way round; there’s a hymn with a cow in it that was never meant. “I had thought that one simply bore it,” says the Fairy of Azure Mist, rolling up her sleeves. “Would you pass me the small chisel? And the letter paper. The very thin sort. It means that I am cross.”",
         },
       ],
     },

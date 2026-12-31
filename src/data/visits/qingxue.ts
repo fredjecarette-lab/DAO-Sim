@@ -77,7 +77,7 @@ export const VISIT_QINGXUE: VisitWords = {
       id: "qingxue_vs_tooth",
       place: { art: "halls/martial_arena_3", name: "Up on the sword hall roof" },
       hour: "night",
-      find: "There’s a light going to and fro on the roof of the sword hall. It’s Su Qingxue, in black, on her hands and knees, with a candle. “It is a question of a tooth,” she says. “It is Nian’s. She is our smallest, she is six. In her village one throws it on the roof, and in the night a sparrow takes it, and leaves a copper.” She sits back on her heels. She has the copper all ready in her glove. “Last night no sparrow came. She was very brave about it. Therefore I am the sparrow. But I cannot find the tooth, and one cannot pay for goods that have not been collected. It would be fraud.” She holds the candle out over the roof. It’s made of nine thousand small white tiles.",
+      find: "There’s a light going to and fro on the sword hall roof. It’s Su Qingxue, in black, on her hands and knees, with a candle. “It is a question of a tooth,” she says. “It is Nian’s. She is our smallest, she is six. In her village one throws it on the roof, and in the night a sparrow takes it, and leaves a copper.” She sits back on her heels. The copper’s ready in her glove. “Last night no sparrow came. She was very brave about it. Therefore I am the sparrow. But I cannot find the tooth, and one cannot pay for goods that have not been collected. It would be fraud.” She holds the candle out over the roof. It’s nine thousand small white tiles.",
       answers: [
         {
           label: "Start from the other end.",

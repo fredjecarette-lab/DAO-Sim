@@ -84,24 +84,25 @@ export const VISIT_CHILIAN: VisitWords = {
       id: "chilian_vs_sorry",
       place: { art: "realmhall/crimson_lotus_gorge_hall", name: "The hall, long after hours" },
       hour: "night",
-      find: "There’s one lantern lit in the great cavern, and the Demoness of the Gorge is under it, up to her knees in the water, talking to a bolster. She’s propped it on the petitioners’ step, with a tea towel round its head. “I’m s...” she tells it. She shakes out her shoulders and tries again. “Widow Gan, I’m s... I’m SURROUNDED BY IDIOTS!” It echoes. She sees you, and shuts her eyes. “I called my head laundress a blind old bat,” she says. “In front of everybody. Over a sash. She hadn’t lost it. I was SITTING on it, boy. And I’ve never said the other thing. I don’t think it goes through my mouth.”",
+      find: "There’s one lantern lit in the great cavern, and there’s a heap under it. You can make out a gold mangle, a chest of silk, the deeds to a hill, and a small brass cannon. On top of the heap sits the Demoness of the Gorge, with her chin in her hands. Everything has a laundry ticket pinned to it. *Not ours*, they say. *Returned with thanks.* “I called my head laundress a blind old bat,” says Chi Lian. “Widow Gan. In front of everybody. Over a sash. She hadn’t lost it. I was SITTING on it, boy. And I’ve sent her all this, and she’s sent it BACK.” She kicks the cannon. “What does the woman WANT?”",
       answers: [
         {
-          label: "Take the towel. Be Widow Gan.",
+          label: "“You know which word she wants.”",
           tone: "righteous",
-          reply: "You move the bolster over, and tie the towel under your chin, and fold your arms. Chi Lian looks at you. It ought to be funny; you’d both been counting on that. “Forty-four years,” you say. “I’ve got up at three in the morning for you for forty-four years.” Her face changes. “I know,” she says. “I hear the pump.” And then it’s out, quite quietly, all one word, like something that’s been dropped down a well; she claps a hand to her mouth to see if she’s still got her teeth. “Do it again, quick,” says Chi Lian, “before it heals up.”",
-          later: "I did it. Widow Gan. I said the word. She said, “Lift your arm, dear, you’ve a thread hanging,” and bit it off. Was that a yes? I’ve had it embroidered, the arm.",
+          reply: "“I don’t think it goes through my mouth,” says Chi Lian. But she gets up. She shakes out her shoulders. “I’m s...” she says. “I’m s... I’m SURROUNDED BY IDIOTS!” It echoes. It’s like watching a cat with a fishbone. “She’s been getting up at three in the morning for you for forty-four years,” you say. “I KNOW she has,” says Chi Lian. “I hear the pump.” And then it’s out, quite quietly, all in one word, like something dropped down a well. She claps a hand to her mouth to see if her teeth are still there. “Do it again, quick,” she says, “before it heals up.”",
+          later: "I did it. Widow Gan. I said the word. She said, “Lift your arm, dear, you’ve a thread hanging,” and she bit it off. Was that a yes? I’ve kept the thread.",
         },
         {
-          label: "“Why not say it to the sash?”",
+          label: "“Start with the sash.”",
           tone: "neutral",
-          reply: "“To the...” But she’s got it round her waist, and she looks down. She gathers up the end of it. “I’m sorry,” she tells it, straight off, as easy as spitting out a pip. She stares at you. “I’m sorry I sat on you! I’m sorry I shouted!” She’s wading up and down with it now, getting louder. “I’m sorry she cried! I didn’t know that she’d...” There’s a sniff from over by the arch. It’s a small old woman in clogs, with an armful of towels. “I only came for the lamp-cloths,” says Widow Gan. “Don’t mind me, ducky. You go on.”",
-          later: "Widow Gan’s told the whole wash-house. They’ve all been in, one by one, with things that I might like to say sorry to. There was a kettle, boy. I’d no idea what I’d done to the kettle.",
+          reply: "“Start WHAT with the...” But she’s got it round her waist, and she looks down. She picks up the end. “I’m sorry,” she tells it, straight off, as easy as spitting out a pip. She stares at you. “I’m sorry I sat on you! I’m sorry I SHOUTED!” She’s wading up and down with it now, getting louder. “I’m sorry she cried! I didn’t know that she’d...” There’s a sniff from over by the arch. It’s a small old woman in clogs, with an armful of towels. “I only came for the lamp-cloths,” says Widow Gan. “Don’t mind me, ducky. You go on.”",
+          later: "Widow Gan’s told the whole wash-house. They’ve all been in, one by one, with things I might like to say sorry to. There was a kettle, boy. I’d no idea what I’d done to the kettle.",
         },
         {
-          label: "“You’re a queen. Give her a hill.”",
+          label: "“What does a hill do for her knees?”",
           tone: "demon",
-          reply: "“I DID! I gave her one this afternoon! She sent it back!” She drops down on the step beside the bolster and puts her arm round its neck. “She said, ‘What’d I want with a hill, at my knees?’” You ask what a laundress does want, at her knees. Chi Lian starts to say something clever. Then she gets up and goes out, with her skirts dripping. When you find her she’s in the wash-house at three in the morning, alone in the steam, and she’s been at that pump for some time. All forty tubs are full. She’s warming the last one with her feet.",
+          reply: "“Her KNEES? What have her knees got to do with...” She stops. Then she gets down off the heap and goes out without a word, dripping. When you find her it’s three in the morning, and she’s in the wash-house, all by herself in the steam. She’s been at that pump for some time. Her sleeves are tied up with string, and there are thirty-nine tubs full. She’s sitting on the edge of the fortieth, scowling, with both feet in it. “She likes it hot,” says Chi Lian. “Go away. I’ve nearly got it hot.”",
+          later: "She never said anything, Widow Gan. She just asked the whole wash-house, very loudly, who’d filled the tubs so BADLY. And then she sent me up a clean sash, boy. Ironed.",
         },
       ],
     },
@@ -120,7 +121,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“Which end does one start with?”",
           tone: "neutral",
-          reply: "“The feet,” says Chi Lian at once, and walks round him. “You leave the head, for manners.” Liu Bao’s eyes are enormous. Then they narrow. “You’d have to take my boots off,” he says. “They’ve got nails in.” “I like the nails.” “You’ll get indigestion.” “I’ve HAD indigestion. I had a bishop.” There’s a very small snort. He gets the better of it, but he has seen her mouth twitch, and she’s seen his; and he picks up one end of the trunk, and waits for you to take the other. “She doesn’t really, does she?” he asks you, on the way down.",
+          reply: "“The feet,” says Chi Lian at once, and walks round him. “You leave the head, for manners.” Liu Bao’s eyes are enormous. Then they narrow. “You’d have to take my boots off,” he says. “They’ve got nails in.” “I like the nails.” “You’ll get indigestion.” “I’ve HAD indigestion. I had a judge.” There’s a very small snort. He gets the better of it, but he has seen her mouth twitch, and she’s seen his; and he picks up one end of the trunk, and waits for you to take the other. “She doesn’t really, does she?” he asks you, on the way down.",
           later: "I’ve had a letter from Liu Bao. He’s asked if he can be the hostage again next year. He says he’s been practising being late.",
         },
         {
@@ -151,7 +152,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "Get below, and answer her.",
           tone: "demon",
-          reply: "There’s a ladder, and a ledge. You’ve hardly got your feet on it when her voice comes down past you like a dropped piano of brass. “I ATE HONG’S BIRTHDAY FISH AND I BLAMED THE SWANS!” You let it die away. Then you put your hands round your mouth. “WE KNOW,” you say, in the voice of the deep earth. There’s a shriek overhead. There’s a silence. “...Do the swans know?” calls the Demoness, rather small. By nightfall there’s a queue right back to the rope-way. They’ve all heard that number nine’s started giving advice.",
+          reply: "There’s a ladder, and a ledge. You’ve hardly got your feet on it when her voice comes down past you like a dropped tray. “I ATE HONG’S BIRTHDAY FISH AND I BLAMED THE SWANS!” You let it die away. Then you put your hands round your mouth. “WE KNOW,” you say, in the voice of the deep earth. There’s a shriek overhead. There’s a silence. “...Do the swans know?” calls the Demoness, rather small. By nightfall there’s a queue right back to the rope-way. They’ve all heard that number nine’s started giving advice.",
           later: "I know that it was you down number nine. I’ve known since Tuesday. I went back and asked it whether I’m beautiful, and all I got was a BAT.",
         },
       ],
@@ -161,7 +162,7 @@ export const VISIT_CHILIAN: VisitWords = {
     {
       id: "chilian_v_insult",
       ask: "What’s the best insult you ever had?",
-      line: "‘A kettle in a crown.’ *She lays it out like a jewel on a cloth.* Old Abbot Du, of the Bronze Bell, across eleven yards of negotiating table. The whole room went for its swords. And I thought, well, that’s ME, that is. I laughed till I came out in steam, which didn’t help my case. He got a village out of it.",
+      line: "‘A kettle in a crown.’ *She lays it out like a jewel on a cloth.* Old Abbot Du, of the Bronze Bell, across nine yards of negotiating table. The whole room went for its swords. And I thought, well, that’s ME, that is. I laughed till I came out in steam, which didn’t help my case. He got a village out of it.",
       replies: [
         {
           say: "You’re more of a soup.",
@@ -176,8 +177,8 @@ export const VISIT_CHILIAN: VisitWords = {
     },
     {
       id: "chilian_v_bandit",
-      ask: "What did you want to be, when you were small?",
-      line: "A bandit. I ran off to be one. I was eight, I’d a cushion, a fork and a ham. I got up on a rock on the rim road, and I yelled ‘YOUR MONEY OR YOUR LIFE!’ at the first cart that came by. *She spreads her hands.* And he stopped, boy! Some great lump of a carter! He put his hands up!",
+      ask: "What was your very first crime?",
+      line: "Highway robbery. I ran off to be a bandit. I was eight, I’d a cushion, a fork and a ham. I got up on a rock on the rim road, and I yelled ‘YOUR MONEY OR YOUR LIFE!’ at the first cart that came by. *She spreads her hands.* And he stopped, boy! Some great lump of a carter! He put his hands up!",
       replies: [
         {
           say: "What did you take off him?",
@@ -215,7 +216,7 @@ export const VISIT_CHILIAN: VisitWords = {
       replies: [
         {
           say: "I didn’t say a word.",
-          back: "You LOOKED receptive! It’s an interrogator’s face, that, you should be licensed. *She sinks down in the water until only her eyes are left. They’re miserable.* It’s primrose,” she says, or bubbles do. “With a border.",
+          back: "You LOOKED receptive! It’s an interrogator’s face, that, you should be licensed. *She sinks in the water until there’s nothing left of her but two miserable eyes; and then she comes up again.* And it’s primrose! With a BORDER!",
           later: "He knows. About the yellow. I never told him! I only said, ‘How do you feel about primrose, Hong?’ I said it lightly!",
         },
         {
@@ -237,7 +238,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           say: "I forbid you to miss me, then.",
           back: "You WHAT? *A long, slow, terrible delight comes up over her like a sunrise.* Oh, that’s good. You wicked man. Is there a fine? Say it again, in the voice. No, wait, put it in writing, I want to break it properly.",
-          later: "I broke your rule. I broke it on the stairs, and at supper, and twice in front of a bishop. What’s the fine up to? I’d like to run it up a bit more before I pay.",
+          later: "I broke your rule. I broke it on the stairs, and at supper, and twice in front of an abbot. What’s the fine up to? I’d like to run it up a bit more before I pay.",
         },
       ],
     },
@@ -294,7 +295,7 @@ export const VISIT_CHILIAN: VisitWords = {
     {
       id: "chilian_v_cherry",
       ask: "What are you best at? Honestly.",
-      line: "Honestly? Cherry stones. I can spit one through a finger-ring at thirty paces. *She glances over at the arch and drops her voice.* Nobody KNOWS, it isn’t queenly. I’ve had hymns about my eyes and my wrath, and there’s this whole great gift of mine that’s never had so much as a limerick.",
+      line: "Honestly? Cherry stones. I can spit one through a finger-ring at thirty paces. *She glances over at the arch and drops her voice.* Nobody KNOWS, it isn’t queenly. I’ve had hymns about my eyes and my wrath, and there’s this whole great gift of mine that’s never had so much as a couplet.",
       replies: [
         {
           say: "Show me.",
@@ -331,7 +332,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           say: "What did you give mine?",
           back: "You’ve never WRITTEN me one! *A pause; she looks for something in the bottom of her cup.* You sent a line about the big storm. ‘I hope that it hasn’t had your roof off.’ I gave it nine. I took one off, because I haven’t got a roof, I’ve got a cave. Then I put it back on.",
-          later: "I had your letter out again. The one about my roof. I’ve given it eleven. It isn’t out of anything any more.",
+          later: "I had your letter out again. The one about my roof. I’ve given it twelve. It isn’t out of anything any more.",
         },
         {
           say: "Has anyone had full marks?",
@@ -360,7 +361,7 @@ export const VISIT_CHILIAN: VisitWords = {
       id: "chilian_v_shirt",
       night: true,
       ask: "Is that my shirt you’ve got on?",
-      line: "No. *She looks down at it. It’s got your darn in the elbow.* Yes. I’ve had it since the spring. It’s been to three councils and a hanging, boy, underneath. There I am, six pins, forty pounds of gold thread, being the wrath of the south, and all the time I’m thinking, ‘If you only KNEW.’",
+      line: "No. *She looks down at it. It’s got your darn in the elbow.* Yes. I’ve had it since the spring. It’s been to three councils and a launching, boy, underneath. There I am, six pins, forty pounds of gold thread, being the wrath of the south, and all the time I’m thinking, ‘If you only KNEW.’",
       replies: [
         {
           say: "I turned out two chests for that.",
@@ -397,12 +398,12 @@ export const VISIT_CHILIAN: VisitWords = {
       title: "One afternoon on parade",
       glyph: "甲",
       ask: "Why are you standing to attention?",
-      asked: "“I’m seeing how long I can do it.” She has got her heels together and her chin up, and she’s going slightly purple. She lets go of it all at once and drops on to the cushions. “As long as it takes to sing the first verse of something,” says Chi Lian. “They do it from noon to DUSK, boy. Every Muster Day. The whole Crimson Guard, in the sun, in forty pounds of lacquer, and I lie on a sofa with a fan.”\n\nShe pulls a thread out of the sofa. “Last year one of them went over. Clang! I laughed. And I saw the lad next to him put out his foot, just an inch or so, and stop the helmet from rolling.” She winds the thread round her thumb. “He didn’t look at me. None of them looked at me. I’ve never had any armour, you know. They measured me for everything else.”",
+      asked: "“I’m seeing how long I can do it.” She has got her heels together and her chin up, and she’s going slightly purple. She lets go of it all at once and drops on to the cushions. “As long as it takes to sing the first verse of something,” says Chi Lian. “They do it from noon to DUSK, boy. Every Muster Day. The whole Crimson Guard, in the sun, in forty pounds of lacquer, and I lie on a couch with a fan.”\n\nShe pulls a thread out of the cushion. “Last year one of them went over. Clang! I laughed. And I saw the lad next to him put out his foot, just an inch or so, and stop the helmet from rolling.” “He didn’t look at me. None of them looked at me. I’ve never had any armour, you know. They’ve measured me for everything else.”",
       answers: [
         {
           label: "“Stand it with them. End of the line.”",
           tone: "righteous",
-          reply: "“In the RANKS?” “Front row, left-hand end. That’s where they put the new one.” She’s about to laugh; and she sees how it would look from there, with the sofa up at the far end, and nobody on it. “I’d be dreadful,” she says. “I’d itch.” “They all itch.” She sits there and thinks about that for longer than you’d expect. “Nobody’s to be told,” says Chi Lian. “If they know that it’s me they’ll hold their breath, and then they’ll ALL go over.”",
+          reply: "“In the RANKS?” “Front row, left-hand end. That’s where they put the new one.” She’s about to laugh; and she sees how it would look from there, with the couch up at the far end, and nobody on it. “I’d be dreadful,” she says. “I’d itch.” “They all itch.” She sits there and thinks about that for longer than you’d expect. “Nobody’s to be told,” says Chi Lian. “If they know that it’s me they’ll hold their breath, and then they’ll ALL go over.”",
         },
         {
           label: "“You’d never last till dusk.”",
@@ -412,7 +413,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“They need someone to fight.”",
           tone: "demon",
-          reply: "“There isn’t anyone! I’ve frightened them all off!” “There’s you.” You wait. It goes in at one ear, and you can watch it catch, like a spark in a hayloft. “They’ve guarded me for a hundred and sixty years,” she says slowly, “and they’ve never once found out what they’re guarding against.” She’s up on the sofa with her fists on her hips. “I’d come in by the river. No, I’d come in by the ROOF. Oh, the poor darlings. Oh, they’ll be so HAPPY.”",
+          reply: "“There isn’t anyone! I’ve frightened them all off!” “There’s you.” You wait. It goes in at one ear, and you can watch it catch, like a spark in a hayloft. “They’ve guarded me for a hundred and sixty years,” she says slowly, “and they’ve never once found out what they’re guarding against.” She’s up on the couch with her fists on her hips. “I’d come in by the river. No, I’d come in by the ROOF. Oh, the poor darlings. Oh, they’ll be so HAPPY.”",
         },
       ],
       needs: [
@@ -422,9 +423,9 @@ export const VISIT_CHILIAN: VisitWords = {
       ],
       bring: "Buckle her into it",
       made: [
-        "Dark scale over red, with a sword at her side, and her hair scraped up behind in a tail with red ribbons. Nobody gives the new one at the end a second look, except for Lieutenant Fang, who’s inspecting. She comes down the line. She stops. “Chin,” she says. The chin goes up. “Better,” says the lieutenant, and walks on.\n\nIt’s a hot, white, endless sort of noon. By the third hour there’s steam coming out at both of the new one’s elbows. By the fourth, the lad on her right has started to sway. You’re watching from the wall. She doesn’t turn her head; but her hand goes out behind him, gets a good hold of his belt, and stays there. It’s there for two hours. The sofa stands up at the far end in its own shade with a fan on it. Once, just before dusk, you see the whole front rank look at that sofa, and grin.",
+        "Dark scale over red, with a sword at her side, and her hair scraped up behind in a tail with red ribbons. Nobody gives the new one at the end a second look, except for Lieutenant Fang, who’s inspecting. She comes down the line. She stops. “Chin,” she says. The chin goes up. “Better,” says the lieutenant, and walks on.\n\nIt’s a hot, white, endless sort of noon. By the third hour there’s steam coming out at both of the new one’s elbows. By the fourth, the lad on her right has started to sway. You’re watching from the wall. She doesn’t turn her head; but her hand goes out behind him, gets a good hold of his belt, and stays there. It’s there for two hours. The couch stands up at the far end in its own shade with a fan on it. Once, just before dusk, you see the whole front rank look at that couch, and grin.",
         "She takes the field in dark scale over red, with her hair up in a tail and the ribbons snapping, and a sword that she’s been told to leave alone. Then she stops moving. One hour. Two. A wasp comes and goes. The pink guard who bet against her has gone from pink to white. Three hours, and she hasn’t so much as twitched; she’s got her eyes fixed on him like the wrath to come. “I’ve never seen discipline like it,” whispers somebody.\n\nYou go up close, at dusk, to give her the money. She doesn’t take it. You bend down and listen. Very low, from behind that magnificent stare, there’s a sound like a cat in a drawer. “It’s all in the knees, my lord,” says an old sergeant out of the side of his mouth. “You lock ’em. We’ve been teaching her Tuesdays. We none of us have been awake for a Muster since my father’s time.”",
-        "At three in the afternoon there’s a scream from the palace roof. She’s up on the ridge against the sun, in dark scale over red, her hair whipping out behind her in its ribbons, with a sword in one hand and a great red lotus of fire opening in the other. “I’VE COME FOR THE SILVER!” roars the Demoness of the Crimson Gorge.\n\nForty guards look at her with tears in their eyes. It’s the best hour of their lives. They hold the stair. They lose the stair; they hold the pantry. She’s got as far as the wine cellar when a net comes down, and eleven of them sit on it. “Yield,” says Lieutenant Fang, breathing hard. “NEVER! ...All right. What’s my ransom?” They go into a huddle. The one who’s pushed out in front has lost his helmet. “If it’s all the same, ma’am,” he says, “could we have a bit of shade?”",
+        "At three in the afternoon there’s a scream from the palace roof. She’s up on the ridge against the sun, in dark scale over red, her hair whipping out behind her in its ribbons, with a sword in one hand and a great red lotus of fire opening in the other. “I’VE COME FOR THE SILVER!” roars the Demoness of the Crimson Gorge.\n\nForty guards look at her with tears in their eyes. It’s the best hour of their lives. They hold the stair. They lose the stair; they hold the pantry. She’s got as far as the wine cellar when a net comes down, and nine of them sit on it. “Yield,” says Lieutenant Fang, breathing hard. “NEVER! ...All right. What’s my ransom?” They go into a huddle. The one who’s pushed out in front has lost his helmet. “If it’s all the same, ma’am,” he says, “could we have a bit of shade?”",
       ],
       thanks: [
         {
@@ -435,12 +436,12 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "Undo the buckles. Slowly.",
           tone: "neutral",
-          reply: "“There’s fourteen of those,” she tells you. “I counted. I’d nothing else to do.” You take them in order, from the top. Under the first strap there’s a red mark across her shoulder, and she won’t have it rubbed. She twists round to see. “Look at that,” says Chi Lian. “That’s from standing THERE. They’ve all got one, just there. They showed me.” She’s prouder of it than she is of the rubies. By the ninth buckle she’s stopped talking; and at the eleventh she puts her hand over yours, and moves it back up to the third.",
+          reply: "“There’s fourteen of those,” she tells you. “I counted. I’d nothing else to do.” You take them in order, from the top. Under the first strap there’s a red mark across her shoulder, and she won’t have it rubbed. She twists round to see. “Look at that,” says Chi Lian. “That’s from standing THERE. They’ve all got one, just there. They showed me.” She’s prouder of it than she is of the rubies. By the ninth buckle she’s stopped talking; and at the twelfth she puts her hand over yours, and moves it back up to the third.",
         },
         {
-          label: "“Hang it by the sofa.”",
+          label: "“Hang it by the couch.”",
           tone: "demon",
-          reply: "She won’t. There’s a row of pegs in the guardroom, she says, forty of them, and somebody has hammered in one more. It’s a bit lower than the rest. It’s got a bit of paper stuck over it, with *New One* written on in pencil. “They’ve given me latrines on Friday,” says Chi Lian, and tries to look like a woman who’s been insulted. “I said, ‘Do you know who I AM?’ And that Fang looked in her book.” She hangs up the sword as well; and then stands back a little, and straightens it.",
+          reply: "She won’t. There’s a row of pegs in the guardroom, she says, forty of them, and somebody has hammered in one more. It’s a bit lower than the rest. It’s got a bit of paper stuck over it, with *New One* written on it in charcoal. “They’ve given me latrines on Friday,” says Chi Lian, and tries to look like a woman who’s been insulted. “I said, ‘Do you know who I AM?’ And that Fang looked in her book.” She hangs up the sword as well; and then stands back a little, and straightens it.",
         },
       ],
       look: "battle",
@@ -455,7 +456,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“Make it heavy. You’ll have to mean it.”",
           tone: "righteous",
-          reply: "“I always mean it!” says the curtain. “Then it won’t trouble you.” Her head comes out at the side, with the hair all on end. She’s thinking of a door as thick as her arm: how you’d have to get your shoulder to it, and lean, and keep on being furious the whole way round. “What if I’ve gone off the boil by the time it’s shut?” she says. You don’t say anything. She looks at you with deep suspicion. “That’s a TRICK door,” says Chi Lian. “Go on. I want it.”",
+          reply: "“I always mean it!” says the curtain. “Then it won’t trouble you.” Her head comes out at the side. She’s thinking of a door as thick as her arm: how you’d have to get your shoulder to it, and lean, and keep on being furious the whole way round. “What if I’ve gone off the boil by the time it’s shut?” she says. You don’t say anything. She looks at you with deep suspicion. “That’s a TRICK door,” says Chi Lian. “Go on. I want it.”",
         },
         {
           label: "“And a hatch in it, at head height.”",
@@ -465,7 +466,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“How far off should they hear it?”",
           tone: "demon",
-          reply: "“The arch,” she says. Then she says, “The gate.” You wait. Her eyes have started to glow round the edges. “Could they hear it on the RIM?” It’s a cavern, you point out; it’s one great bell with water in the bottom, and it only wants somebody to hit it. “I wouldn’t even need to go up there,” breathes Chi Lian. “I’d just be a bit cross, after lunch, and they’d all sit up in their beds.” She kisses you, hard, on the bridge of the nose. “Hang it low,” she says. “I want the echo.”",
+          reply: "“The arch,” she says. Then, “The gate.” Her eyes have started to glow round the edges. “Could they hear it on the RIM?” It’s a cavern, you point out; it’s one great bell, and it only wants hitting. “I wouldn’t even need to go up there,” breathes Chi Lian. “I’d just be a bit cross, after lunch, and they’d all sit up in their beds.” She kisses you, hard, on the nose. “Hang it low,” she says. “I want the echo.”",
         },
       ],
       needs: [
@@ -476,7 +477,7 @@ export const VISIT_CHILIAN: VisitWords = {
       made: [
         "It takes six miners to hang it, and it goes to with a groan, like a whale turning over. The Bronze Bell oblige her that same afternoon. “OUT of my sight!” cries the Demoness. “No, stay there! I’LL go!” She gets her shoulder to it. “Forty years,” she says, shoving, “of your... damned... TOLLS...” It moves about a foot. The two envoys watch. One of them, who’s been nicely brought up, comes round and leans on it with her.\n\n“It’s the third bridge that does it,” he pants. “We’d sooner do without the third bridge ourselves.” “Then why d’you KEEP it?” “It was my grandfather’s.” By the time that the door has gone home, with a click that you could hardly hear, there are three of them on the wrong side of it, sitting on the stairs. She sends out for a jug. “It’s useless,” she tells you that evening, patting it. “I’ve had four rages today, and I haven’t finished ONE.”",
         "They’re all invited to see it: the elders, the guard, a man from the Iron Whisk. She picks a quarrel with him over his hat. “And THAT,” says Chi Lian, “is my last WORD!” *BANG.* It’s glorious. The lanterns swing. There’s a long, ringing hush; and shoulders start to come down, all over the hall.\n\nThe hatch slides open. “AND ANOTHER THING!” *Clack.* The man from the Iron Whisk has dropped the hat. They wait. Somebody breathes out. *Clack.* “It makes your EARS stick out!” *Clack.* There’s an elder crying quietly into his beard. It’s silent for so long, this time, that people start to feel for their boots. Then it opens again, only by an inch, and there’s one bright eye at it. It goes along the rows until it gets to you. “Are you coming?” says the hatch. “I’ve finished.”",
-        "She waits three days for a good one. Then a guild-master calls her ‘dear lady’. *BOOM.* It goes through the soles of your feet. The water jumps clean out of the throne-spring and comes down again. You hear it go up the shaft, and round the Gorge, and along the rim from gate to gate, BOOM, Boom, boom; and a good while later, from ever so far off, a dog.\n\nThen the couriers start. The Jade Needle would like to say that it wasn’t them. The Plum Rain have sent a cake. The Willow Knife have surrendered. “To WHAT?” says Chi Lian, reading it, with cake on her chin. “They haven’t DONE anything!” By dusk there are eleven treaties on the step, all signed, and one very small note from the Seven Lantern House, asking if everything’s all right at home. She reads that one twice. She folds it up and puts it down her front.",
+        "She waits three days for a good one. Then a guild-master calls her ‘dear lady’. *BOOM.* It goes through the soles of your feet. The water jumps clean out of the throne-spring and comes down again. You hear it go up the shaft, and round the Gorge, and along the rim from gate to gate, BOOM, Boom, boom; and a good while later, from ever so far off, a dog.\n\nThen the couriers start. The Jade Needle would like to say that it wasn’t them. The Plum Rain have sent a cake. The Willow Knife have surrendered. “To WHAT?” says Chi Lian, reading it, with cake on her chin. “They haven’t DONE anything!” By dusk there are a dozen treaties on the step, all signed, and one very small note from the Seven Lantern House, asking if everything’s all right at home. She reads that one twice. She folds it up and puts it down her front.",
       ],
       thanks: [
         {
@@ -507,7 +508,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“Then give her back her gate.”",
           tone: "righteous",
-          reply: "“She can’t SEE it!” “She can hear it.” Chi Lian looks down at the old bird. The old bird has turned her head towards a guard forty yards away, who’s trying to sit down quietly. “The river gate,” she says after a time. “It’s all shingle. You couldn’t get a cat over that without a crunch.” She rubs her bitten thumb. “A proper box, up on legs, out of the wet. So that she’s ON something. You can’t be on guard on a cushion.” Madam Justice says something that sounds like a drain. “She says yes,” says Chi Lian.",
+          reply: "“She can’t SEE it!” “She can hear it.” The old bird has turned her head towards a guard forty yards off, who’s trying to sit down quietly. “The river gate,” says Chi Lian after a time. “It’s all shingle. You couldn’t get a cat over that without a crunch.” She rubs her bitten thumb. “A proper box, up on legs. So that she’s ON something. You can’t be on guard on a cushion.” Madam Justice says something that sounds like a drain. “She says yes,” says Chi Lian.",
         },
         {
           label: "“She wants a clerk. To read out who’s there.”",
@@ -517,7 +518,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“Put her in uniform. A sash, at least.”",
           tone: "demon",
-          reply: "“With a rank on it.” She sees it all in a flash; she’s holding her hands out, to get the width. “CAPTAIN. No! Hong’s a captain, she’d never stand for it, she trained him. COLONEL!” Forty guards will have to salute that bird on their way in to supper. She’s biting her knuckle with joy. “And a box to stand in, with her name up. And if she misses, boy, if she goes for one of them and misses, they’re to FALL DOWN.” She looks at you fiercely. “With a proper yell. I’ll have it put in the drill.”",
+          reply: "“With a rank on it.” She’s holding her hands out already, to get the width. “CAPTAIN. No! Hong’s a captain, she’d never stand for it, she trained him. COLONEL!” Forty guards will have to salute that bird on their way in to supper. “And a box to stand in, with her name up. And if she misses, boy, if she goes for one of them and misses, they’re to FALL DOWN.” She looks at you fiercely. “With a proper yell. I’ll have it put in the drill.”",
         },
       ],
       needs: [
@@ -535,7 +536,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“She’ll do ten more years.”",
           tone: "righteous",
-          reply: "“She’ll do twenty,” says Chi Lian. “She’ll see us ALL out. She’ll bite the priest.” You’ve sat down together on the bottom step, in the damp, where you can just make out the shape of the box. After a time there’s a slap, slap on the ramp. She’s coming down. She walks over the shingle in a dead straight line, and up to Chi Lian, and feels along her arm with that dreadful beak, as far as the hand. She doesn’t bite it. She only holds on to it for a moment. “Go back to your POST,” says Chi Lian thickly.",
+          reply: "“She’ll do twenty,” says Chi Lian. “She’ll see us ALL out. She’ll bite the priest.” You’ve sat down together on the bottom step, in the damp. After a time there’s a slap, slap on the ramp. She’s coming down. She walks over the shingle in a dead straight line, and up to Chi Lian, and feels along her arm with that dreadful beak, as far as the hand. She doesn’t bite it. She only holds on to it for a moment. “Go back to your POST,” says Chi Lian thickly.",
         },
         {
           label: "Hold out your hand to be sniffed.",
@@ -546,7 +547,7 @@ export const VISIT_CHILIAN: VisitWords = {
         {
           label: "“And who guards you from her?”",
           tone: "demon",
-          reply: "“Nobody!” says Chi Lian proudly. “I’ve got scars that you haven’t even FOUND.” She’d show you one now, she says, only it’s in a place that you couldn’t see on a public step. You say that you could stand in front. She thinks about it; she has got as far as the second hook, and she’s laughing, when something like a wet carpet-beater catches you across the back of the knees. You both sit down in the river. “She’s on DUTY,” gasps Chi Lian, when she comes up. “It’s ‘No Running by the Water’. I expect that it’s the same clause.”",
+          reply: "“Nobody!” says Chi Lian proudly. “I’ve got scars that you haven’t even FOUND.” She’d show you one now, she says, only it’s in a place that you couldn’t see on a public step. You say that you could stand in front. She has got as far as the second hook when something like a wet carpet-beater catches you across the back of the knees. You both sit down in the river. “She’s on DUTY,” gasps Chi Lian, when she comes up. “It’s ‘No Running by the Water’. I expect that it’s the same clause.”",
         },
       ],
     },
@@ -554,7 +555,7 @@ export const VISIT_CHILIAN: VisitWords = {
   enough: [
     "That’s your lot! I’m wrung out like a dishcloth. Take me off somewhere, boy, and let’s get me into fresh trouble.",
     "No more questions. You’ve had everything out of me but my teeth. Now do something with me, or at least do it near me.",
-    "I’m empty. I’ve got one story left, and there’s a bishop in it, and he’s asked me not to. Come on. Up.",
+    "I’m empty. I’ve got one story left, and there’s an abbot in it, and he’s asked me not to. Come on. Up.",
   ],
   bye: [
     "Go on, then. I’m not going to watch. I’m going to watch in that mirror.",

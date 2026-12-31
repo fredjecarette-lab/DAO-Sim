@@ -4,6 +4,11 @@ import { LoreLinked } from "./LoreText";
 /** An action of the player's own: `*You admit you cannot whistle.*`, `*Your hand finds hers.*` */
 const PLAYER_ACTION = /^\*\s*(You|Your)\b/;
 
+/** A word leaned on inside “speech” (`“How did you *know*?”`) is not an action: it stays in the speech, in italics. */
+const STRESS = /\uE000([^\uE001]*)\uE001/g;
+const markStress = (text: string) => (text.includes("*") ? text.replace(/“[^“”]*”/g, (q) => q.replace(/\*([^*\n]+)\*/g, "\uE000$1\uE001")) : text);
+const unmark = (text: string) => text.replace(STRESS, "$1");
+
 /**
  * Story prose in the house style: *actions* in italics, “speech” in full ink and a touch heavier than the
  * narration around it (scene-speech / scene-narr, index.css). The player's own beats
@@ -11,9 +16,9 @@ const PLAYER_ACTION = /^\*\s*(You|Your)\b/;
  * clear when the Sovereign acts or speaks and when she answers (Nov 2026 playtest).
  */
 export function sceneText(text: string, actionClassName = "text-ink-3"): React.ReactNode[] {
-  const parts = text.split(/(\*[^*\n]+\*)/g);
+  const parts = markStress(text).split(/(\*[^*\n]+\*)/g);
   // What the passage said before this part: a name is linked once per passage, plain or in italics.
-  const before = (i: number) => (i ? parts.slice(0, i).join("") : undefined);
+  const before = (i: number) => (i ? unmark(parts.slice(0, i).join("")) : undefined);
   return parts.map((seg, i) => {
     const isAction = seg.length > 2 && seg.startsWith("*") && seg.endsWith("*");
     if (!isAction) {
@@ -28,10 +33,10 @@ export function sceneText(text: string, actionClassName = "text-ink-3"): React.R
         <React.Fragment key={i}>
           {bits.map((b, j) => {
             const prior = lead;
-            lead += b;
+            lead += unmark(b);
             return (
               <span key={j} className={b.startsWith("“") ? "scene-speech" : "scene-narr"}>
-                <LoreLinked text={b} before={prior || undefined} />
+                {b.split(STRESS).map((x, n) => (n % 2 ? <em key={n}>{x}</em> : x ? <LoreLinked key={n} text={x} before={prior || undefined} /> : null))}
               </span>
             );
           })}
@@ -41,13 +46,13 @@ export function sceneText(text: string, actionClassName = "text-ink-3"): React.R
     if (PLAYER_ACTION.test(seg)) {
       return (
         <span key={i} className="my-1 block border-l-2 border-jade/60 pl-2 italic text-jade">
-          <LoreLinked text={seg.slice(1, -1).trim()} before={before(i)} />
+          <LoreLinked text={unmark(seg.slice(1, -1).trim())} before={before(i)} />
         </span>
       );
     }
     return (
       <em key={i} className={actionClassName}>
-        <LoreLinked text={seg.slice(1, -1)} before={before(i)} />
+        <LoreLinked text={unmark(seg.slice(1, -1))} before={before(i)} />
       </em>
     );
   });

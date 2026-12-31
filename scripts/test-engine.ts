@@ -6651,6 +6651,13 @@ test("walk: romance and intimate scenes are told apart, and one mood asks for bo
   const night = walkScenes(s, { ...her, kissCount: 1, completedMilestones: ["m1", "m2", "m3", "m4", "m5"] }).romance;
   assert.equal(night.filter((x) => !x.intimate).length, kissed.length);
   assert.ok(night.some((x) => x.intimate), "her first night opens the others");
+  // Each tender scene shows one of her own outfit paintings (owner, 31 Dec 2026: seals stood where pictures should be).
+  for (const m of WALK_MOMENTS.romance) {
+    const looks = [m.look ?? []].flat();
+    assert.ok(looks.length && looks.at(-1) !== "court", `${m.id} has a painting before she is raised in the court`);
+    for (const c of s.companions.filter((x) => x.gender === "female"))
+      for (const l of looks) assert.ok(existsSync(`src/art/gemini/looks/${c.id}_${l}.webp`), `${c.id}_${l}`);
+  }
 });
 
 test("walk: a mood brings their unseen scenes first; away, they are kept as tales to read", () => {

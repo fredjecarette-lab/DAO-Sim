@@ -40,8 +40,8 @@ export interface WalkCtx {
 }
 export interface Moment {
   id: string;
-  /** A painted outfit of hers that suits the scene (looks/<id>_<outfit>), or a boudoir portrait. */
-  look?: string;
+  /** A painted outfit of hers that suits the scene (looks/<id>_<outfit>; of several, the first she is seen in yet), or a boudoir portrait. */
+  look?: string | readonly string[];
   boudoir?: "hotspring" | "redsilk" | "hisrobe";
   /** Or one of her night paintings with you (nights/<id>_<theme>). */
   night?: "curtain" | "dawn" | "moonbath";
@@ -497,6 +497,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_crooked_hairpin",
+    look: "spring",
     build: (c) => ({
       title: "The Crooked Hairpin",
       text: `${c.name}'s hairpin has worked itself loose on the climb. She lifts her hands to fix it, then stops, and turns her back to you instead. “Well?” she says, over her shoulder. “Your hands are steadier.”`,
@@ -563,6 +564,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_jealous_mile",
+    look: "summer2",
     build: (c) => ({
       title: "The Jealous Mile",
       text: `The innkeeper’s daughter at the ford brings your tea herself, and lingers, and laughs at something you did not say, and touches your sleeve to ask if the Sect Master would care for anything else. ${c.name} watches this with a pleasant smile that does not reach her eyes. For a li after, she says nothing. Then, without breaking stride, she takes your arm, firmly, the way one takes back a thing left on a market stall. “She was very pretty,” she says to the road. “I want you to know that I noticed, and that I minded, and that I am not sorry for minding.”`,
@@ -575,6 +577,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_teahouse",
+    look: "autumn",
     build: (c, x) => ({
       title: "The Teahouse Keeper",
       text: x?.spouse
@@ -589,6 +592,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_wedding_below",
+    look: ["court", "spring2"],
     build: (c, x) => ({
       title: "A Wedding Below",
       text: x?.spouse
@@ -603,6 +607,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_watching_you_fight",
+    look: "battle",
     build: (c) => ({
       title: "Watching You Fight",
       text: `Five highwaymen step out of the pines with drawn blades and a speech prepared. You do not let them finish it. It takes a single breath, and you do not draw your sword; when it is over they are lying in the ferns, alive and very sorry, and you have not stepped off the path. You turn back. ${c.name} has not moved. She is looking at you in a way that makes the back of your neck warm. “Do that again,” she says, low. “No. Don’t. I wouldn’t be able to walk straight.”`,
@@ -615,6 +620,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_road_painter",
+    look: "summer",
     build: (c) => ({
       title: "The Road Painter",
       text: `A wandering painter at the waystation offers to paint the two of you for a copper. ${c.name} insists, and sits very straight, and then forgets to; by the time the painter turns his board round she has been looking at you, not at him, for the whole sitting, and he has painted exactly that. You, gazing at the road. Her, gazing at you. She goes crimson. “Paint it again,” she orders. The painter, wiser than he looks, says the light has gone.`,
@@ -627,6 +633,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_echo_valley",
+    look: "travel",
     build: (c) => ({
       title: "The Echo Valley",
       text: `There is a gorge on the old road where a shout comes back seven times, each fainter than the last. ${c.name} tries her own name first, then yours, then laughs at how small it sounds the seventh time. Then she cups her hands and shouts something else, too fast to catch. The gorge catches it. Seven times it tells you, each one softer, until the last is barely a breath. She does not look at you. “Well,” she says, very red, “the valley’s said it now. I can’t take it back.”`,
@@ -639,6 +646,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_cloak",
+    look: "winter2",
     build: (c) => ({
       title: "Her Cloak",
       text: `The wind on the high pass turns bitter, and before you can reach for your own cloak ${c.name} has swung hers off and round your shoulders. It is far too small. It smells of her. She ties it at your throat with brisk, decided fingers, and stands back to judge. “I know,” she says. “You don’t feel the cold. You could walk through a blizzard in your underrobe.” She tugs the knot straight. “I don’t care. Let somebody look after you for once. It won’t kill you.”`,
@@ -651,6 +659,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_names_in_dust",
+    look: "spring2",
     build: (c) => ({
       title: "Two Names on the Wall",
       text: `At a roadside shrine where lovers leave their names, the walls are written over a hundred times in charcoal and knife. ${c.name} pretends not to read them. Then, while you are watering the horses, you hear a scratching, and when you come round the corner she is standing in front of a patch of wall with her hands behind her back and a guilty, defiant face. Behind her, small and careful, are two names. One is yours. One is hers. “The wall had space,” she says. “That’s all.”`,
@@ -663,6 +672,7 @@ const ROMANCE: Moment[] = [
   },
   {
     id: "her_last_light",
+    look: "autumn2",
     build: (c) => ({
       title: "The Last Light",
       text: `The sun goes down behind the range in long gold bars, and ${c.name} sits on a boulder to watch it, knees drawn up. You sit beside her. When it is almost gone she says, without turning, “I’m afraid of how much. That’s all. I used to be afraid of you, a little, the way everyone is.” She laughs under her breath. “Now I’m only afraid of how much I want to be where you are. All the time. It’s ridiculous.” The last of the light goes out. She leans into you as it does.`,
@@ -992,8 +1002,10 @@ function momentArt(m: Moment, c: Companion): SpiritWalkEncounter["art"] {
   if (m.own && artFor("walkintimate", `${c.id}_${m.own}`)) return { category: "walkintimate", id: `${c.id}_${m.own}` };
   if (m.boudoir) return artFor("boudoir", `${c.id}_${m.boudoir}`) ? { category: "boudoir", id: `${c.id}_${m.boudoir}` } : undefined;
   if (m.night) return artFor("nights", `${c.id}_${m.night}`) ? { category: "nights", id: `${c.id}_${m.night}` } : undefined;
-  if (m.look && artFor("looks", `${c.id}_${m.look}`) && openLooks(c).length > 0) return { category: "looks", id: `${c.id}_${m.look}` };
-  return undefined;
+  // Court dress only once she is raised in your court (openLooks).
+  const open = openLooks(c).map((p) => p.slot);
+  const look = [m.look ?? []].flat().find((l) => open.includes(l));
+  return look ? { category: "looks", id: `${c.id}_${look}` } : undefined;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

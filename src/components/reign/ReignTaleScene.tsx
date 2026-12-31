@@ -85,7 +85,7 @@ export const ReignTaleScene: React.FC<{
       }),
     [t.id] // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const spots = cast.length === 3 ? [0.2, 0.8, 0.5] : cast.length === 2 ? [0.29, 0.72] : [0.5];
+  const spots = cast.length === 3 ? [0.19, 0.81, 0.5] : cast.length === 2 ? [0.29, 0.72] : [0.5];
 
   const answer = (i: number) => {
     setChosen(i);
@@ -115,10 +115,10 @@ export const ReignTaleScene: React.FC<{
         {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover" />}
         <div aria-hidden className={cx("absolute inset-0", title ? "cs-shade cs-shade-deep" : "rt-stage-shade")} />
         {!title && (
-          <div className="rt-stage absolute inset-x-0 z-0" style={{ top: "calc(env(safe-area-inset-top) + 34px)" }}>
+          <div className="rt-stage absolute inset-x-0 top-0 z-0">
             {cast.map(({ c, url, cut }, i) => (
-              <div key={c.id} className={cx("rt-figure absolute inset-0", `rt-in-${i}`)} style={{ zIndex: i === 2 ? 0 : 1 }}>
-                <TableFigure url={url} cut={cut} alt={c.name} at={spots[i]} share={cast.length === 3 ? 0.18 : 0.21} act={gesture?.who === c.id ? gesture : null} className="absolute inset-0" />
+              <div key={c.id} className={cx("rt-figure absolute inset-x-0 bottom-0", `rt-in-${i}`)} style={{ zIndex: i === 2 ? 0 : 1 }}>
+                <TableFigure url={url} cut={cut} alt={c.name} at={spots[i]} share={cast.length === 3 ? 0.18 : 0.21} eyeAt={cast.length < 3 ? undefined : i === 2 ? 0.17 : 0.39} act={gesture?.who === c.id ? gesture : null} className="absolute inset-0" />
               </div>
             ))}
           </div>

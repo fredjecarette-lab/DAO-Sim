@@ -26,8 +26,10 @@ export const TableFigure: React.FC<{
   at?: number;
   /** The face as a share of the box's height: a third, or larger where only their head and shoulders show. */
   share?: number;
+  /** How far down the box the face stands (someone behind two others stands higher). */
+  eyeAt?: number;
   className?: string;
-}> = ({ url, cut, alt, act, at = 0.5, share = 0.32, className }) => {
+}> = ({ url, cut, alt, act, at = 0.5, share = 0.32, eyeAt = 0.34, className }) => {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useLayoutEffect(() => {
@@ -47,7 +49,7 @@ export const TableFigure: React.FC<{
     const [fx, fy, fh, ratio] = face;
     // The face about a third of the box, never blown up past what the picture holds, and the picture always reaching the table.
     const want = Math.min(118, size.h * share, fh * 1200 * 0.62);
-    const eye = Math.max(size.h * 0.34, want * (share > 0.4 ? 1.05 : 1.35));
+    const eye = Math.max(size.h * eyeAt, want * (share > 0.4 ? 1.05 : 1.35));
     const f = Math.max(want, (fh * (size.h - eye)) / (1 - fy));
     const h = f / fh;
     const w = h / ratio;

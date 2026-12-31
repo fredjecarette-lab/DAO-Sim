@@ -280,9 +280,18 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Figures are existing portraits cut out by masks alone (`src/art/cutouts/<file name>.webp`, a few KB, framed by the face in
   `data/cutouts.json`): run `python3 scripts/cutouts.py` for a new or redrawn portrait (without a mask it shows in a soft oval).
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
+  The realm maidens painted for the table (`tablefigures/<id>_<day1|day2|night1|night2>`, oil series; `table/SeatedFigure.tsx`): she leans on the
+  rim, hands, sleeves and hair over it, on the left with her words beside her; the figure lives in the table, moves about its edge, and never
+  sizes what sizes it (a loop). Two sittings of three (`seatAtTable`), a chosen dress always first. Gemini sends them on flat grey: cut with
+  `python3 scripts/table-figures.py <folder> <lbpcascade_animeface.xml>` (writes the pictures and `data/tableFigures.json`), never art-intake.
+  All forty are in (31 Dec 2026). By hand in that script: a face it misses, boxes to clear, the edge, and who is mirrored (`FLIP`: what would lie
+  off the left of the screen). A new maiden: `TABLE_FIGURES_BRIEF.md`, from `npx tsx scripts/table-figures-brief.ts`; the night outfits are the
+  owner's to give Gemini in the chat.
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.
+- How to play (owner, 31 Dec 2026: “If you don’t know shogi? I was also a bit confused with the mahjong”): `data/tables/rules.ts` (a goal, a few things to see, one true tip; `RULES_FIRST` open by themselves once),
+  drawn with the real pieces by `table/games/RulesSheet.tsx` (the **?** in a game's header; `paused` holds the game, and a new game must honour it). A tapped dark tile says why it stays; a chosen shogi piece says how it steps (`SHOGI_HOW`, tested against the rules).
 - Gossip at the maidens' tables (owner, 30 Dec 2026: “it is kinda gossip hour as well … keep things fresh every time with a big library. And it knows about what
   we did in the story”): words `data/tables/gossip/<maiden>.ts` (34 to 44 talks each, news of your deeds, the other tables, and a view of everyone), rules `game/gossip.ts`,
   order in `nextTableTalk`: one piece of news a sitting, then her own days and gossip in turn, nothing twice before all is told. She speaks only of people in your court
@@ -309,7 +318,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   chamber or throne painting: she is already in it).
 - Between them (owner, 31 Dec 2026: “another character is waiting on someone else, like they nudge you to talk to someone so their stuff progresses”): stories that hop between two or three of your people, words `data/ties/`
   (types.ts explains every field), rules `game/ties.ts`, screens `components/ties/` (opened with `openTie(id)`). Two at once, a new one 6 h after the last began, nothing expires. Each leaves a **mark** in a hall.
-  `npx tsx scripts/tie-check.ts tiesA standingA` checks files; the tests check all. Paintings of the marks `ties/<id>` (16:9, "mid"; until painted, the place with its seal): `TIES_BRIEF.md`, from `npx tsx scripts/ties-brief.ts --zip <out>`.
+  `npx tsx scripts/tie-check.ts tiesA standingA` checks files; the tests check all. Paintings of the marks `ties/<id>` (16:9, "mid"; all 28 placed 31 Dec 2026, where each stands for the square tile: `data/ties/artFocus.ts`): `TIES_BRIEF.md`, from `npx tsx scripts/ties-brief.ts --zip <out>`.
 - What stands in the sect (`data/standing/`, `game/standing.ts`, `standing/StandingCard.tsx` on hall pages, the Abode, a maiden's hall): every finished undertaking and tie has a place, its look by your answers, and sights of who is
   at it (changing every 6 h, only people in your court). Each speeds its hall's work 2%, to 10% (`game/standingWork.ts`, read in `hallWorkMult`). A new undertaking needs an entry (a test fails without).
 - No round to make (owner, 31 Dec 2026: “I feel like I have to talk to each every day in fear of missing out”): talks save up (`talkClock`, `TALK_BANK`, game/socialClock.ts: up to three after three days away), so do the game table's paid

@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,28 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2026-12-31b",
+    date: "31 December",
+    title: "At her table",
+    items: [
+      {
+        id: "seated",
+        glyph: "倚",
+        title: "Painted for the table",
+        what: "The realm maidens now lean on the game table itself, their hands, sleeves and hair over its edge: two paintings each by day and two late at night, forty in all.",
+        how: ["Sit down with any of them at the **game table**. The sun and moon in the corner turn day to late night.", "By day, a dress you chose for her still comes first."],
+        needs: "Her realm won",
+      },
+      {
+        id: "rules",
+        glyph: "則",
+        title: "How to play",
+        what: "Every game at the table shows its rules with its own pieces: what a shogi piece’s dots mean, which jade tiles are free, what each pair is worth.",
+        how: ["Tap the **?** in the corner of any game. It waits while you read.", "Shogi and Jade Tiles show theirs the first time you play."],
+      },
+    ],
+  },
   {
     id: "2026-12-31",
     date: "31 December",

@@ -7869,6 +7869,39 @@ test("the table's games follow their rules and always come to an end", async () 
   }
 });
 
+test("every game of the table can tell how it is played, and what it says of the shogi pieces is true", async () => {
+  const { tableRules, SHOGI_HOW, RULES_FIRST } = await import("../src/data/tables/rules");
+  const { TABLE_GAMES } = await import("../src/data/tables");
+  const { SHOGI_MOVES } = await import("../src/game/tableGames/shogi");
+  const L = await import("../src/game/tableGames/tiles");
+  for (const g of TABLE_GAMES)
+    for (const size of ["little", "court"] as const) {
+      const r = tableRules(g.id, size);
+      assert.ok(r.goal && r.tip && r.rules.length >= 2 && r.rules.length <= 6, g.id);
+      assert.equal(new Set(r.rules.map((x) => x.art)).size, r.rules.length, g.id);
+    }
+  assert.ok(RULES_FIRST.includes("shogi") && RULES_FIRST.includes("tiles"));
+  type Kind = keyof typeof SHOGI_MOVES;
+  const diag = ([y, x]: readonly number[]) => y !== 0 && x !== 0;
+  for (const k of Object.keys(SHOGI_MOVES) as Kind[]) {
+    const { step, slide } = SHOGI_MOVES[k];
+    const how = SHOGI_HOW[k];
+    assert.equal(/any distance/.test(how), slide.length > 0, k);
+    assert.equal(/one step/.test(how), step.length > 0, k);
+    const back = step.some((m) => m[0] === 1 && diag(m));
+    if (/not diagonally back/.test(how)) assert.ok(!back && step.length === 6, k);
+    if (slide.length) assert.equal(/^diagonally/.test(how), slide.every(diag), k);
+    if (how === "one step, any way") assert.equal(step.length, 8, k);
+    if (how === "one step ahead") assert.deepEqual(step, [[-1, 0]], k);
+    if (how === "one step, diagonally") assert.ok(step.length === 4 && step.every(diag), k);
+    if (how === "one step, straight") assert.ok(step.length === 4 && !step.some(diag), k);
+  }
+  // A dark tile is either lain on or shut in on both sides, never both free and refused.
+  const all = L.tilesStart(() => 0.37, 0);
+  assert.ok(all.some((t) => L.tileCovered(t, all)));
+  for (const t of all) if (L.tileFree(t, all)) assert.ok(!L.tileCovered(t, all));
+});
+
 test("a realm maiden remarks on the very move, and takes a prize every other time she wins", async () => {
   const { PLAYS } = await import("../src/data/tables/plays");
   const Q = await import("../src/game/tableGames/cues");
@@ -8003,6 +8036,25 @@ test("the game table dresses them from the finest pictures, all cut out, a new o
   }
   assert.ok(seen.size >= 4);
   assert.notEqual(lateDress(state, her, now, 0).url, lateDress(state, her, now, 1).url);
+});
+
+test("the maidens painted for the table: each cut, its edge known, and only maidens", async () => {
+  const INFO = (await import("../src/data/tableFigures.json")).default as Record<string, number[]>;
+  const { maidenRealm, seatAtTable, tableDress, lateDress } = await import("../src/game/gameTable");
+  const dir = "src/art/gemini/tablefigures";
+  const files = readdirSync(dir).map((f) => f.replace(/\.webp$/, ""));
+  assert.deepEqual([...files].sort(), Object.keys(INFO).sort());
+  for (const [key, [ratio, edge, faceX, faceY]] of Object.entries(INFO)) {
+    const m = /^([a-z]+)_(day|night)[12]$/.exec(key);
+    assert.ok(m && maidenRealm(m[1]), key);
+    assert.ok(ratio > 0.5 && ratio < 1.2 && edge > 0.6 && edge <= 1 && faceX > 0.2 && faceX < 0.8 && faceY > 0.05 && faceY < 0.5, `${key}: ${INFO[key]}`);
+  }
+  // Nobody loses a seat: without such a picture (none are loaded here) they sit as before.
+  const state = normalizeState(fresh());
+  const her = { ...state.companions.find((c) => c.id === "yunxi")!, affection: 100, trust: 100 };
+  const now = Date.UTC(2026, 11, 30);
+  assert.equal(seatAtTable(state, her, now, 4, false).url, tableDress(state, her, now, 4).url);
+  assert.equal(seatAtTable(state, her, now, 4, true, true).url, lateDress(state, her, now, 4, true).url);
 });
 
 test("the maidens’ gossip is whole: every line keyed to what is real, and a view of everyone", async () => {

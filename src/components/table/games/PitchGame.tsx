@@ -28,7 +28,7 @@ interface Stuck {
 }
 
 /** Pitch-pot: draw back anywhere, let go, and the arrow flies. The mouth is worth 2, a narrow ear 3; five arrows each. */
-export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, back, onBeat, onEnd }) => {
+export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, back, paused, onBeat, onEnd }) => {
   const field = useRef<HTMLDivElement>(null);
   const arrow = useRef<HTMLDivElement>(null);
   const dots = useRef<(HTMLElement | null)[]>([]);
@@ -130,7 +130,7 @@ export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
 
   // Their throw: the right one, with a hand that shakes less the better they play.
   useEffect(() => {
-    if (turn !== 2 || flying || over) return;
+    if (turn !== 2 || flying || over || paused) return;
     const t = window.setTimeout(() => {
       const aim = Math.random() < 0.12 + skill * 0.3 ? pot + (Math.random() < 0.5 ? EAR : -EAR) : pot;
       const vy = -(1.32 + Math.random() * 0.12);
@@ -139,7 +139,7 @@ export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
       fly((aim - hand.x) / air + shake / air, vy, 2);
     }, 900 + Math.random() * 500);
     return () => window.clearTimeout(t);
-  }, [turn, flying, over]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [turn, flying, over, paused]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const aimOf = (dx: number, dy: number) => {
     // Drawn back and down; the further, the harder.

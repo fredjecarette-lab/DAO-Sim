@@ -1,7 +1,7 @@
 // The roster as portraits (playtest, Nov 2026: “the My Sect list is going to get long… a roster with just the
 // character portraits, 2 or 4 per row, like the views of a folder on your PC”). Anyone with something waiting wears a
 // small vermilion seal on her portrait's corner, like a chop mark on a painting, its character saying what waits
-// (信 messages, 言 a conversation, 心 a heart event, 門 at your gate, 歉 strained); it breathes slowly and sends out an
+// (信 messages, 候 someone waits on them, 心 a heart event, 門 at your gate, 歉 strained); a new talk has no seal, only a small jade dot: it keeps. It breathes slowly and sends out an
 // ink glow now and then, and at 2 a row a soft light passes over the portrait (playtest, Dec 2026: the old gold ring looked
 // basic next to the rest).
 import React from "react";
@@ -11,13 +11,13 @@ import { rosterPortrait } from "../../data/companionIllustrations";
 import { tileFor } from "../../data/artRegistry";
 import { smallArt } from "../../utils/smallArt";
 import { Seal, cx } from "../ui";
-import { companionStatus, sameCard, shortStatus, type RosterEntryProps } from "./CompanionCard";
+import { companionStatus, keeps, sameCard, shortStatus, type RosterEntryProps } from "./CompanionCard";
 
 /** The seal's character for what is waiting (CompanionCard.companionStatus). */
 function statusGlyph(status: string): string {
   if (status.startsWith("Strained")) return "歉";
   if (status.startsWith("New messages")) return "信";
-  if (status.startsWith("New conversation")) return "言";
+  if (status.startsWith("Someone waits")) return "候";
   if (status.startsWith("New heart")) return "心";
   if (status.startsWith("Waiting at your gate")) return "門";
   return "言";
@@ -50,14 +50,16 @@ function tileArt(c: Companion, cols: 2 | 3 | 4): string {
 // the whole grid, and looked up each companion's next talk for its seal.
 const RosterTile = React.memo<RosterGridTile & { cols: 2 | 3 | 4 }>(
   ({ c, gameState, unread, milestoneReady, canTalk, arrived, inCircle, onOpen, cols }) => {
-    const status = companionStatus(c, gameState, { unread, milestoneReady, canTalk, arrived });
+    const said = companionStatus(c, gameState, { unread, milestoneReady, canTalk, arrived });
+    const quiet = keeps(said);
+    const status = quiet ? null : said;
     return (
       <li data-ambient="">
         <button
           type="button"
           onClick={onOpen}
           className="pressable group flex w-full flex-col items-center text-center"
-          aria-label={`${c.name}${status ? `: ${status}` : ""}`}
+          aria-label={`${c.name}${said ? `: ${said}` : ""}`}
         >
           <span className={cx("relative block w-full", cols === 4 ? "rounded-lg" : "rounded-xl")}>
             <span
@@ -80,6 +82,7 @@ const RosterTile = React.memo<RosterGridTile & { cols: 2 | 3 | 4 }>(
                 </span>
               )}
             </span>
+            {quiet && <span aria-hidden="true" className={cx("absolute z-[2] rounded-full bg-[#5fb58d] ring-2 ring-black/35", cols === 4 ? "right-1.5 top-1.5 h-2 w-2" : "right-2 top-2 h-2.5 w-2.5")} />}
             {status && (
               <span aria-hidden="true" className={cx("roster-seal absolute z-[2]", cols === 4 ? "right-1 top-1" : "right-1.5 top-1.5")}>
                 <span className="roster-seal-beat">
@@ -94,7 +97,7 @@ const RosterTile = React.memo<RosterGridTile & { cols: 2 | 3 | 4 }>(
           </span>
           {cols === 2 && (
             <span className={cx("block w-full truncate text-[11.5px] leading-snug", status ? "font-semibold text-jade" : "text-ink-3")}>
-              {status ? shortStatus(status) : c.title}
+              {said ? shortStatus(said) : c.title}
             </span>
           )}
         </button>

@@ -1,6 +1,8 @@
 import { passTonight, tonightDeck, type Tonight } from "./game/tonight";
 import { TonightCard } from "./components/shell/TonightCard";
 import { ReignTaleHost } from "./components/reign/ReignTaleHost";
+import { TieHost } from "./components/ties/TieHost";
+import { openTie } from "./utils/tieOpen";
 import { UndertakingHost } from "./components/undertakings/UndertakingHost";
 import { openUndertaking } from "./utils/undertakingOpen";
 import { VisitHost } from "./components/visit/VisitHost";
@@ -78,7 +80,7 @@ import { SettingsModal } from "./components/SettingsModal";
 import { WhatsNewSheet } from "./components/WhatsNewSheet";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
-import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkedRecently } from "./game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkClockAfter, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce, venturesKnown } from "./game/patronage";
 import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureReturns";
@@ -3211,6 +3213,7 @@ export default function App() {
             [companionId]: {
               lastCompletedEpisodeDay: prev.day,
               lastCompletedAt: Date.now(),
+              restFrom: talkClockAfter(prev, companionId, Date.now()),
               completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
                 ? prevProg.completedEpisodes
                 : [...prevProg.completedEpisodes, episodeMeta.episodeId],
@@ -4140,6 +4143,7 @@ export default function App() {
   const tonight = boot.phase === "done" && featureOpen(game, "companions") ? tonightDeck(game, Date.now()) : [];
   const openTonight = (x: Tonight) => {
     if (x.kind === "tale") return openReignTale(x.tale.tale.id);
+    if (x.kind === "tie") return openTie(x.tie.tie.id);
     if (x.kind === "pastime" || x.kind === "table") return openGameTable(x.companionId);
     if (x.kind === "undertaking") return openUndertaking(x.companionId);
     if (x.kind === "visit") return openVisit(x.companionId);
@@ -5455,6 +5459,7 @@ export default function App() {
       />
       <TableHost game={game} setGame={setGame} />
       <ReignTaleHost game={game} setGame={setGame} />
+      <TieHost game={game} setGame={setGame} />
       <UndertakingHost game={game} setGame={setGame} onJump={handleActionJump} />
       <VisitHost game={game} setGame={setGame} onFreeTalk={setFreeTalkId} />
       <CompanionWordModal

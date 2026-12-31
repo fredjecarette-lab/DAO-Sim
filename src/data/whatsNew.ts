@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -37,6 +37,32 @@ export const WHATS_NEW: NewsUpdate[] = [
     date: "31 December",
     title: "Your people",
     items: [
+      {
+        id: "between",
+        glyph: "間",
+        title: "Between them",
+        what: "Stories that go from one of your people to the next, with you in between. Each waits on another: “Su Tang waits on Ming Yue”. What you answer changes what the next one hears and how it ends.",
+        how: [
+          "Companions › **Roster**: “Waits on you” names who is waited on. Tap to go to them.",
+          "All of them are under Companions › **Stories** › Between them. Two at once at most, and nothing runs out.",
+        ],
+        needs: "Chapter II",
+        go: { label: "To Stories", tab: "companions", sub: "stories" },
+      },
+      {
+        id: "standing",
+        glyph: "留",
+        title: "What stands in your sect",
+        what: "Whatever you finish with someone gets its place: Bai Ruoxi's goose at the gate, for one. Look in and see who is at it today. Each makes the work of its hall 2% faster, 10% at most.",
+        how: ["Finish an undertaking or a story between them, then open the hall it stands in. Tap **what stands there** to see it whole."],
+        needs: "One finished undertaking or story",
+      },
+      {
+        id: "keeps",
+        glyph: "緩",
+        title: "No round to make",
+        what: "Talks save up: whoever you have not seen for three days has up to three for you, one after the other. The red seal on the Roster now marks only those who need you; a small green dot is a talk that keeps.",
+      },
       {
         id: "visits",
         glyph: "訪",

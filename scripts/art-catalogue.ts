@@ -28,6 +28,7 @@ import { UNWRITTEN } from "../src/data/unwritten";
 import { UNWRITTEN_NIGHTS } from "../src/data/unwrittenNights";
 import { HALL_ASCENT } from "../src/data/hallAscent";
 import { UNDERTAKINGS } from "../src/data/undertakings";
+import { TIES } from "../src/data/ties";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { ASCENT_REALMS } from "../src/data/cultivation/ascent";
 import { regaliaArtId } from "../src/data/martial/regalia";
@@ -154,6 +155,8 @@ function catalogueSlots(): Record<string, string[]> {
     realmhall: REALM_HALLS.flatMap((h) => ["hall", "throne", "chamber", "treasury", "market"].map((r) => `${h.realmId}_${r}`)),
     // What you made with each companion (data/undertakings; UNDERTAKINGS_BRIEF.md): 16:9.
     undertakings: UNDERTAKINGS.map((u) => u.id),
+    // What a story between your people leaves standing in the sect (data/ties; TIES_BRIEF.md): 16:9.
+    ties: TIES.map((t) => t.id),
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.

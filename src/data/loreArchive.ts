@@ -485,7 +485,7 @@ export function galleryUniverse(): string[] {
     ...Object.values(COMPANION_LINGERIE).flat(),
     ...artUrls(["looks", "boudoir", "nights", "lantern"]),
     // The Walk's own paintings (kept once tapped, ArtReveal).
-    ...artUrls(["walkintimate", "walkstories", "together", "undertakings", "roads", "steles"]),
+    ...artUrls(["walkintimate", "walkstories", "together", "undertakings", "ties", "roads", "steles"]),
     // Her portraits found in her realm (kept once tapped in her chambers).
     ...artUrls(["realmportraits", "realmnights"]),
     // The Unwritten: their open break with the Script, and the thread turned violet.

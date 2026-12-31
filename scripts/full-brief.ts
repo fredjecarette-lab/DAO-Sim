@@ -198,6 +198,14 @@ const parts: Part[] = [];
   parts.push({ dir: "21_undertakings", title: "Undertakings", brief: "UNDERTAKINGS_BRIEF.md", n: count(log), note: "what each companion and the Sovereign made together, the reward of their long story" });
 }
 
+// 22. What stands in the sect after a story between your people (references: the place, and the undertaking it grew from).
+{
+  const zip = path.join(stage, "ties.zip");
+  const log = tsx("ties-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "22_ties"));
+  parts.push({ dir: "22_ties", title: "Between them", brief: "TIES_BRIEF.md", n: count(log), note: "the thing each story between the companions leaves standing in the sect" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
@@ -234,6 +242,7 @@ const readme = [
   "campaign/<realm id>_<1|2|3>.webp",
   "couples/<idA>_<idB>.webp",
   "undertakings/<companion id>.webp",
+  "ties/<story id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

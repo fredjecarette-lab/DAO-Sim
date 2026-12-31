@@ -1,3 +1,4 @@
+import { StandingCard } from "./standing/StandingCard";
 import { formatNum } from "../utils/formatNum";
 import { STONE_MINUTES, incomeStones } from "../game/incomeStones";
 import { featureOpen, hallOpen } from "../game/storyUnlocks";
@@ -1120,6 +1121,8 @@ const BuildingScreen: React.FC<
           </button>
         )}
       </BuildingHeader>
+
+      <StandingCard game={game} place={buildingId} />
 
       {/* The hall's craft: level, who works beside you, the garb (the Herb Terrace's farming too); then the station. */}
       {stripSkill && (

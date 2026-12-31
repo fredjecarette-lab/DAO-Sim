@@ -2,6 +2,7 @@ import type { GameState } from "../types/game";
 import { ANNALS } from "../data/chronicleBook/annals";
 import { personalize } from "./playerName";
 import { taleEnding } from "./reignTales";
+import { tieEnding } from "./ties";
 import { undertakingEnding } from "./undertakings";
 import { shadowDeeds, shadowKind, shadowText } from "./shadow";
 
@@ -41,6 +42,7 @@ export function reignKeys(state: GameState): string[] {
   for (const id of state.concord?.seen ?? []) if (ANNALS.concord?.[id]) keys.push(`concord:${id}`);
   for (const d of state.reignTales?.done ?? []) keys.push(`tale:${d.id}`);
   for (const [id, p] of Object.entries(state.undertakings ?? {})) if (p.doneAt) keys.push(`made:${id}`);
+  for (const r of state.ties?.done ?? []) keys.push(`tie:${r.id}`);
   return keys;
 }
 
@@ -73,6 +75,7 @@ export function reignSignature(state: GameState): string {
     (state.concord?.seen ?? []).length,
     (state.reignTales?.done ?? []).length,
     Object.values(state.undertakings ?? {}).filter((p) => p.doneAt).length,
+    (state.ties?.done ?? []).length,
   ].join("|");
 }
 
@@ -85,7 +88,7 @@ export interface AnnalEntry {
   text: string;
 }
 
-const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命", shadow: "護", concord: "和", tale: "話", made: "作" };
+const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命", shadow: "護", concord: "和", tale: "話", made: "作", tie: "間" };
 
 /** The annals' words for one recorded event ({who} named), or undefined when none are written. */
 export function annalText(key: string, state: GameState): string | undefined {
@@ -106,6 +109,8 @@ export function annalText(key: string, state: GameState): string | undefined {
     t = ANNALS.concord?.[a];
   } else if (kind === "tale") {
     t = taleEnding(state, a);
+  } else if (kind === "tie") {
+    t = tieEnding(state, a);
   } else if (kind === "made") {
     t = undertakingEnding(state, a);
   } else if (kind === "shadow") {

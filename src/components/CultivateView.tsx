@@ -1,3 +1,4 @@
+import { StandingCard } from "./standing/StandingCard";
 import { formatNum } from "../utils/formatNum";
 import { spillPerHour } from "../game/qi";
 import { scaleReward } from "../game/walkRewards";
@@ -801,6 +802,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               )}
             </Panel>
             )}
+            <StandingCard game={gameState} place="abode" />
           </div>
         )}
 

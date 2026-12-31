@@ -4,6 +4,7 @@ import { formalRankTitle } from "../../data/companionsRoster";
 import React from "react";
 import { REALM_TARGETS } from "../../data/gameData";
 import { talkedRecently } from "../../game/socialClock";
+import { waitedOn } from "../../game/waitingOn";
 import { Crown, Heart, Lock, MessageSquare } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
 import { getCompanionCourtingProfile } from "../../data/gameData";
@@ -17,12 +18,18 @@ import { useSleek } from "../../utils/uiStyle";
 /** Sleek: the status as a two-word pill (companionStatus' sentence stays the accessible label). */
 export function shortStatus(status: string): string {
   if (status.startsWith("Strained")) return "Strained";
+  if (status.startsWith("Someone waits")) return "Waited on";
   if (status.startsWith("New messages")) return "New messages";
   if (status.startsWith("New conversation")) return "New talk";
   if (status.startsWith("New heart")) return "Heart event";
   if (status.startsWith("Waiting at your gate")) return "At your gate";
   return status;
 }
+
+/** A new talk is no summons: it keeps, and more save up behind it (game/socialClock.ts). It is said quietly, without the
+ *  seal, the light and the place at the top that go to those who need you (owner, 31 Dec 2026: “I feel like I have to talk
+ *  to each every day in fear of missing out”). */
+export const keeps = (status: string | null): boolean => Boolean(status?.startsWith("New conversation"));
 
 /** What a roster entry (a card, or a tile of the portrait grid) is drawn from; `sameCard` compares it. */
 export interface RosterEntryProps {
@@ -59,8 +66,8 @@ export function companionStatus(
     ? "Strained: make amends"
     : o.unread
     ? "New messages to read"
-    : talk && !talkedRecently(gameState, c.id)
-    ? `New conversation: ${talk.title}`
+    : waitedOn(gameState, c.id, Date.now())
+    ? "Someone waits on them"
     : o.milestoneReady
     ? "New heart event ready"
     : unwrittenReady(gameState, c) !== null
@@ -69,6 +76,8 @@ export function companionStatus(
     ? "Her Unwritten night waits"
     : !c.recruited && !c.staysInDomain && o.arrived
     ? "Waiting at your gate"
+    : talk && !talkedRecently(gameState, c.id)
+    ? `New conversation: ${talk.title}`
     : null;
 }
 
@@ -120,8 +129,8 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
                   {court.hearts}/10
                 </Tag>
                 {status ? (
-                  <Tag tone={c.strained ? "vermilion" : "jade"} className="shrink-0">
-                    <span aria-hidden="true" className={cx("h-1.5 w-1.5 rounded-full", c.strained ? "bg-vermilion" : "bg-jade")} />
+                  <Tag tone={c.strained ? "vermilion" : keeps(status) ? "ink" : "jade"} className="shrink-0">
+                    {!keeps(status) && <span aria-hidden="true" className={cx("h-1.5 w-1.5 rounded-full", c.strained ? "bg-vermilion" : "bg-jade")} />}
                     <span title={status}>{shortStatus(status)}</span>
                   </Tag>
                 ) : (
@@ -188,7 +197,7 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
             <span className={cx("shrink-0 font-bold tabular-nums", c.gender === "male" ? "text-jade" : "text-vermilion")}>{court.hearts}/10</span>
             <span className="truncate text-ink-3">· {court.dispositionStage}</span>
           </div>}
-          {status && <p className="mt-1 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
+          {status && <p className={cx("mt-1 truncate text-[11.5px]", keeps(status) ? "text-ink-3" : "font-semibold text-vermilion")}>{status}</p>}
           {thought && !stranger && <p className="mt-1 text-[11.5px] italic leading-snug text-ink-3">“{thought}”</p>}
           {showStats && (
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -253,6 +262,7 @@ export const sameCard = (a: RosterEntryProps, b: RosterEntryProps): boolean =>
   a.hasQuest === b.hasQuest &&
   a.gameState.chatHistory?.[a.c.id] === b.gameState.chatHistory?.[b.c.id] &&
   a.gameState.companionStoryProgress === b.gameState.companionStoryProgress &&
+  a.gameState.ties === b.gameState.ties &&
   a.gameState.storyFlags === b.gameState.storyFlags &&
   a.gameState.innerCircle === b.gameState.innerCircle &&
   a.gameState.companionQuests === b.gameState.companionQuests &&

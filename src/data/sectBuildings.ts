@@ -1,6 +1,7 @@
 import { pickFresh, remember } from "../game/freshPick";
 import { heartHallMult } from "./heart";
 import { throneWorksMult } from "../game/throneBonus";
+import { standingWork } from "../game/standingWork";
 // Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
 
@@ -737,10 +738,11 @@ export function getCompanionHallFit(
 }
 
 /** How much faster a hall's own work runs under its master (×speed; 1 with none). */
-export function hallWorkMult(state: Pick<GameState, "buildingMasters" | "companions" | "buildings">, buildingId: string): number {
+export function hallWorkMult(state: Pick<GameState, "buildingMasters" | "companions" | "buildings"> & Partial<Pick<GameState, "undertakings" | "ties">>, buildingId: string): number {
   const slot = state.buildingMasters?.[buildingId];
   const master = slot?.companionId ? state.companions.find((c) => c.id === slot.companionId && c.recruited) : null;
-  return master ? 1 + getCompanionHallFit(master, buildingId, slot!.mode, Math.max(1, state.buildings[buildingId] ?? 0)).workPct / 100 : 1;
+  // What its people have made with you and keep there adds a little (game/standing.ts).
+  return (master ? 1 + getCompanionHallFit(master, buildingId, slot!.mode, Math.max(1, state.buildings[buildingId] ?? 0)).workPct / 100 : 1) + standingWork(state, buildingId);
 }
 
 export function computeAllHallMasterBonuses(state: GameState): {

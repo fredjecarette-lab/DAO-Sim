@@ -1,3 +1,5 @@
+import { STANDING } from "../../data/standing";
+import { placeName } from "../../game/standing";
 import React, { useEffect, useState } from "react";
 import { artFor } from "../../data/artRegistry";
 import { ArtView } from "../ArtView";
@@ -82,6 +84,7 @@ export const UndertakingPage: React.FC<{
             <p className="text-[12.5px] font-semibold text-jade">
               {u.thing.lifts.map((k) => `${SKILL_DEFS[k].name} XP +${Math.round(thingLift(u.id) * 100)}%`).join(" · ")}
             </p>
+            {STANDING[u.id] && <p className="text-[12.5px] text-ink-3">Stands at · {placeName(STANDING[u.id].at)}</p>}
           </>
         ) : p.at === 0 && s.kind === "hear" ? (
           <p className="text-[14px] italic leading-relaxed text-ink-2">{w(u.hook)}</p>

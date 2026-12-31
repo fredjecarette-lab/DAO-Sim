@@ -200,7 +200,7 @@ export default defineConfig(({ command }) => {
       assetsInlineLimit: (file: string) => (file.includes('/cutouts/') ? false : undefined),
       // The undertakings and the talk at work are close to 3 MB of words: a file of their own, read beside the main one
       // (the phone parses both at once), so that the game opens as fast as before.
-      rolldownOptions: {output: {codeSplitting: {groups: [{name: 'undertakings', test: /[\\/]src[\\/]data[\\/](undertakings|workTalk|visits)[\\/]/}]}}},
+      rolldownOptions: {output: {codeSplitting: {groups: [{name: 'undertakings', test: /[\\/]src[\\/]data[\\/](undertakings|workTalk|visits|ties|standing)[\\/]/}]}}},
     },
     plugins: [
       react(),

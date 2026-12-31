@@ -733,6 +733,21 @@ export const HANDBOOK: HandbookChapter[] = [
         ],
       },
       {
+        heading: "Whom to go to, and when",
+        items: [
+          "**There is no round to make.** Talks save up while you are elsewhere: whoever you have not been to for three days has up to three for you, one after the other. The game table's paid rounds keep for two days too. Go to whom you like.",
+          "**Waits on you** (at the head of the Roster) names the few who do need you: the main story, somebody waiting on somebody else, something of yours that is ready. They wear the red seal on the Roster. A small green dot only says there is a new talk, and it keeps.",
+        ],
+      },
+      {
+        heading: "Between them",
+        items: [
+          "**Your people need each other, and you go between.** One asks you for something only another can help with, who waits on a third: “Su Tang waits on Ming Yue”. Go to whoever is waited on (Companions › Stories, the Roster, the Abode). Four or five meetings, two stories at once at most, and nothing runs out.",
+          "What you answer changes what the next one hears, how it ends, and what is **left standing in your sect** afterwards; now and then, where. Some of these stories grow out of what you made or brought someone earlier. Those who had a part speak of it at their table.",
+          "**Made here.** Every finished undertaking, and everything these stories leave, has its place in a hall, at the Abode or in a maiden's own hall. Look in and see who is at it today; tap it to see everything that stands there. Each makes that hall's work 2% faster (10% at most).",
+        ],
+      },
+      {
         heading: "Undertakings",
         items: [
           "**Everyone has one thing they want made and cannot make alone** (Companions › Stories, their page, a maiden's hall, the Abode): a boat for a night shift, a barrow made by a princess. It is a long story of its own: six chapters and an evening with a realm maiden, three chapters with anyone else, some hours apart. Several can run at once.",

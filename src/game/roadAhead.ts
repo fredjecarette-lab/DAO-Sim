@@ -11,6 +11,7 @@ import { CONCORD_SCENES } from "../data/concord";
 import { endingFlag } from "./consequences";
 import { inYourCourt } from "./gossip";
 import { talesLeft } from "./reignTales";
+import { tiesLeft } from "./ties";
 
 export interface RoadAhead {
   chapter: number;
@@ -22,7 +23,7 @@ export interface RoadAhead {
   people: number;
   /** Realms not yet won. */
   realms: number;
-  /** Tales of the Reign, and the Concord's scenes, not yet told. */
+  /** Tales of the Reign and what is carried between them, and the Concord's scenes, not yet told. */
   tales: number;
   /** Undertakings not yet finished, with everyone who has one. */
   makes: number;
@@ -45,7 +46,7 @@ export function roadAhead(state: GameState): RoadAhead {
     ended,
     people: state.companions.filter((c) => (maidens.has(c.id) ? !inYourCourt(state, c.id) : !c.recruited)).length,
     realms: REALM_TARGETS.filter((r) => !(state.conqueredRealms ?? []).includes(r.id)).length,
-    tales: talesLeft(state),
+    tales: talesLeft(state) + tiesLeft(state),
     makes: UNDERTAKINGS.filter((u) => !state.undertakings?.[u.id]?.doneAt).length,
     concord: CONCORD_SCENES.filter((s) => !concordSeen(state, s.id)).length,
     above: last - state.realmIndex,

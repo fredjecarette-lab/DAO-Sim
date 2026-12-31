@@ -1,3 +1,4 @@
+import { StandingCard } from "../standing/StandingCard";
 import { tableProgress } from "../../game/gameTable";
 import { openGameTable } from "../../utils/gameTableOpen";
 import { HallUndertaking } from "../undertakings/TogetherPanel";
@@ -728,6 +729,7 @@ const HallRoom: React.FC<{
         </span>
       </button>
       <HallUndertaking game={game} id={companionId} />
+      <StandingCard game={game} place={realmId} className="mx-3 mt-3" />
       {quarters && (
         <div className="grid-fill-3 mx-3 mt-3 grid grid-cols-3 gap-2">
           {(["market", "outpost", "people"] as Quarter[]).map((q) => (

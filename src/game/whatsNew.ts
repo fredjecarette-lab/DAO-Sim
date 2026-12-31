@@ -15,6 +15,8 @@ import { REIGN_TALE_TUNING, reignTaleState, taleReady } from "./reignTales";
 import { SPECIALITY_CRAFTS, SPECIALITY_RULES, specialityPending } from "./speciality";
 import { skillLevel } from "./skillsEngine";
 import { placeOpen, placeOpensWith } from "./storyUnlocks";
+import { standingPlaces } from "./standingWork";
+import { TIE_TUNING, tieReady } from "./ties";
 import { undertakingList, undertakingOpen } from "./undertakings";
 import { favourList, visitNew, visitOpen } from "./visits";
 import { workDef } from "./workTogether";
@@ -75,6 +77,8 @@ function tried(state: GameState, id: NewsId): boolean | null {
   const tables = Object.entries(state.tables ?? {});
   const played = (p: { won: number; lost: number; drawn: number }) => p.won + p.lost + p.drawn > 0;
   switch (id) {
+    case "between":
+      return Boolean(state.ties?.on.length || state.ties?.done.length);
     case "visits":
       return Object.values(state.visits ?? {}).some((v) => v.n > 0);
     case "favours":
@@ -128,7 +132,11 @@ export function newsStatus(state: GameState, item: NewsItem, now: number): NewsS
   if (item.id === "undertakings") {
     open = state.companions.some((c) => undertakingOpen(state, c.id));
     waits = undertakingList(state, now).filter((x) => x.step.kind !== "done").length;
-  } else if (item.id === "favours") waits = favourList(state).length;
+  } else if (item.id === "between") {
+    open = state.storyChapterIndex + 1 >= TIE_TUNING.fromChapter;
+    waits = tieReady(state, now).length;
+  } else if (item.id === "standing") open = standingPlaces(state).length > 0;
+  else if (item.id === "favours") waits = favourList(state).length;
   else if (item.id === "tales") {
     open = state.storyChapterIndex + 1 >= REIGN_TALE_TUNING.fromChapter;
     waits = taleReady(state, now) ? 1 : 0;

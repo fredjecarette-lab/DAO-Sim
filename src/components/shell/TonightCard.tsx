@@ -16,6 +16,7 @@ import { visitOf } from "../../data/visits";
 import { favourNow, visitScene } from "../../game/visits";
 import { undertakingNow } from "../../game/undertakings";
 import { ChapterBeads, underArt, underStatus } from "../undertakings/undertakingView";
+import { TieBeads, waitsLine } from "../ties/tieView";
 import { CARD_EYE, CARD_FACE, TableFigure } from "../table/TableFigure";
 import { cx } from "../ui";
 
@@ -25,6 +26,12 @@ function view(game: GameState, x: Tonight, now: number) {
   if (x.kind === "tale") {
     const { tale: t, part } = x.tale;
     return { art: placeArt((t.parts[part].place ?? t.place).art, "mid"), title: t.title, sub: part ? castNames(game, t) : t.hook, cast: t.cast, told: part };
+  }
+  if (x.kind === "tie") {
+    const { step, waits, tie, at } = x.tie;
+    const k = game.companions.find((q) => q.id === step.who)!;
+    const d = tableDress(game, k, now, tableSeat(game, k.id));
+    return { art: placeArt(step.place.art, "mid"), title: waitsLine(game, x.tie), sub: waits ? step.wait : tie.hook, faces: waits, tie: { tie, at }, figure: { url: d.url, cut: d.slot ? `${k.id}_${d.slot}` : undefined, name: k.name } };
   }
   if (x.kind === "undertaking" && c) {
     const u = undertakingNow(game, c.id)!;
@@ -73,18 +80,19 @@ export const TonightCard: React.FC<{ game: GameState; deck: Tonight[]; onOpen: (
           {v.figure && <TableFigure url={v.figure.url} cut={v.figure.cut} alt={v.figure.name} at={0.77} share={CARD_FACE} eyeAt={CARD_EYE} className="absolute inset-0" />}
           <span className={cx("relative flex min-h-[156px] flex-col justify-end p-3.5 pt-[62px]", v.figure ? "max-w-[60%]" : "max-w-[82%]")}>
             <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c069]">
-              {x.kind === "undertaking" ? shortName(c?.name ?? "") : x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
+              {x.kind === "undertaking" ? shortName(c?.name ?? "") : x.kind === "tie" ? x.tie.tie.title : x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
             </span>
             <span className="mt-0.5 block font-heading text-[19px] leading-tight text-white">{personalize(v.title)}</span>
             <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-white/85">{personalize(v.sub)}</span>
             {"beads" in v && v.beads && <ChapterBeads x={v.beads} className="mt-2" />}
+            {"tie" in v && v.tie && <TieBeads tie={v.tie.tie} at={v.tie.at} className="mt-2" />}
             {x.kind === "tale" && <PartBeads told={v.told ?? 0} className="mt-2" />}
           </span>
         </span>
       </button>
       {/* The seal and the way to another, along the top: the figure on the right stays uncovered. */}
       <div className="pointer-events-none absolute left-3.5 top-3.5 z-[2] flex items-center gap-2">
-        {v.cast ? <CastFaces game={game} ids={v.cast} size={38} /> : "glyph" in v && v.glyph ? <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
+        {v.cast ? <CastFaces game={game} ids={v.cast} size={38} /> : "faces" in v && v.faces ? <CastFaces game={game} ids={[v.faces]} size={38} /> : "glyph" in v && v.glyph ? <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
         {deck.length > 1 && (
           // A word, not an arrow going round: that read as a refresh (owner, 31 Dec 2026).
           <button type="button" onClick={() => onAnother(x)} className="tn-other pressable pointer-events-auto inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-semibold text-white">

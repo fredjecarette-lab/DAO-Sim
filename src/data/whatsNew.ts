@@ -63,7 +63,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         id: "undertakings",
         glyph: "造",
         title: "Undertakings",
-        what: "Everyone has one thing they want made and cannot make alone. These are long stories: six chapters and an evening with a realm maiden, three chapters with anyone else.",
+        what: "Everyone has one thing they want made and cannot make alone. These are long stories: six chapters and an evening with a realm maiden, three chapters with anyone else. A finished one leaves its own **painting**, and more XP in a craft or two for good.",
         how: [
           "Companions › **Stories** › pick one and hear them out.",
           "Bring what the work needs, work at a craft beside them, then make it together.",

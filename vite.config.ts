@@ -49,7 +49,7 @@ async function writeSmallCopies(dir: string): Promise<void> {
     const src = path.join(dir, f);
     try {
       if (!sharp) throw new Error('no sharp');
-      await sharp(src).resize({width: 256, height: 256, fit: 'outside', withoutEnlargement: true}).webp({quality: 88}).toFile(path.join(out, f));
+      await sharp(src).resize({width: 256, height: 256, fit: 'outside', withoutEnlargement: true}).webp({quality: 88, effort: 5}).toFile(path.join(out, f));
     } catch {
       fs.copyFileSync(src, path.join(out, f));
     }
@@ -94,7 +94,7 @@ function smallArtCopies() {
         const side = m[1] === 'thumb' ? Math.min(meta.width ?? 0, meta.height ?? 0) : Math.max(meta.width ?? 0, meta.height ?? 0);
         if (side > 0 && edge / side >= 0.8) return `export { default } from ${JSON.stringify(file)};`;
         // small and mid cap the long side; thumb sets the short side (a tile is cropped to its own shape).
-        source = await sharp(file).resize({width: edge, height: edge, fit: m[1] === 'thumb' ? 'outside' : 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'small' ? 86 : m[1] === 'mid' ? 82 : 76, alphaQuality: 100}).toBuffer();
+        source = await sharp(file).resize({width: edge, height: edge, fit: m[1] === 'thumb' ? 'outside' : 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'small' ? 86 : m[1] === 'mid' ? 82 : 76, alphaQuality: 100, effort: 5}).toBuffer();
       } catch {
         source = fs.readFileSync(file);
       }
@@ -110,7 +110,8 @@ function smallArtCopies() {
  * too, in the bundle only: the repo keeps the pictures as painted. A picture this shrinks by less than 7% was near
  * q90 already and is left as it is. It freed 35 MiB when the sharper bond scenes and boudoir portraits came in
  * (Dec 2026): the APK must stay under GitHub's 2 GiB limit for a release file. A new batch that lands heavy
- * (`du -sb dist` after a build) adds its folder here. The last eight joined on 30 Dec 2026 for about 7 MiB more.
+ * (`du -sb dist` after a build) adds its folder here. Every copy the build writes is packed at `effort: 5`: the same quality,
+ * 3 to 4% smaller and no slower (31 Dec 2026, for the 41 undertakings). 6 takes twice as long for 2% more: the release has 30 minutes in all. The last eight joined on 30 Dec 2026 for about 7 MiB more.
  */
 const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights|concord|weddings|milestones|walkstories|boudoir|bookpages|sworn|nights)\/[^?]+\.webp$/;
 function evenArtQuality() {
@@ -133,7 +134,7 @@ function evenArtQuality() {
           while (next < heavy.length) {
             const a = heavy[next++];
             try {
-              const out = await sharp(a.source as Uint8Array).webp({quality: 90, alphaQuality: 100}).toBuffer();
+              const out = await sharp(a.source as Uint8Array).webp({quality: 90, alphaQuality: 100, effort: 5}).toBuffer();
               if (out.length < (a.source as Uint8Array).length * 0.93) a.source = out;
             } catch {
               // keep the picture as it is

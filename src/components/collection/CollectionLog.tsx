@@ -2,6 +2,7 @@
 // spirit pets, the skilling garb) with every slot drawn, found or still greyed; your collector's rank on top; the slim
 // row that opens it (Character › Life, World › Hunt); and the small centred card when a creature yields a keepsake,
 // with what the companion beside you says about it.
+import { undertakingArtPosition } from "../../data/undertakings/artFocus";
 import { haptic } from "../../utils/haptics";
 import React, { useEffect, useMemo, useState } from "react";
 import { LogMomentCard } from "./LogMomentCard";
@@ -106,7 +107,7 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
     return (
       <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found log-grand" : "log-empty")} style={{ width: size, height: size }}>
         {src ? (
-          <img src={src} alt="" draggable={false} className={cx("h-full w-full object-cover", !own && "origin-top scale-[1.6] object-top", !found && "opacity-25 grayscale")} />
+          <img src={src} alt="" draggable={false} style={own ? { objectPosition: undertakingArtPosition(slot.ref) } : undefined} className={cx("h-full w-full object-cover", !own && "origin-top scale-[1.6] object-top", !found && "opacity-25 grayscale")} />
         ) : (
           <Seal glyph="作" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
         )}

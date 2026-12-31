@@ -306,7 +306,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   chamber or throne painting: she is already in it).
 - Whoever works beside you talks (`game/workTalk.ts`, words `data/workTalk/<id>.ts`, strip `skills/WorkCompany.tsx`): the undertaking's asides, conversations in parts that go on from day to day, their table's news and gossip,
   remarks on the craft. Each once; with nothing new they work on in silence (owner: “a limited set of dialogue it loops”). A realm maiden's own pastime: `data/tables/pastimes/<id>.ts`.
-- What each of them made with you has a painting `undertakings/<companion id>` (16:9, "mid" in cards; the reward; until painted, the place): `UNDERTAKINGS_BRIEF.md`, from `npx tsx scripts/undertakings-brief.ts --zip <out>`.
+- What each of them made with you has a painting `undertakings/<companion id>` (16:9, "mid" in cards; the reward; until painted, the place): `UNDERTAKINGS_BRIEF.md`, from `npx tsx scripts/undertakings-brief.ts --zip <out>`. All 41 placed 31 Dec 2026; where each one’s subject stands (the log’s square tile, the wide card) is in `data/undertakings/artFocus.ts`.
 - What's new (Settings and the Menu; owner, 31 Dec 2026: “a rundown of all what is new and how to activate … handy to have in game”): `data/whatsNew.ts` (what it is, how to begin,
   what it needs, a button to it, by release, newest first), `game/whatsNew.ts` (open yet? tried? whom to go to), `components/WhatsNewSheet.tsx`. **Every release that adds something adds its lines there.**
 - The Abode's one suggestion (`game/tonight.ts`, `shell/TonightCard.tsx`): a new thing to do joins its deck rather than getting a chip or a card of its own. What still lies ahead is counted, never told

@@ -7,7 +7,8 @@ import React from "react";
 import type { Companion, CropKey } from "../../types/game";
 import { CROPS } from "../../data/gameData";
 import { getCompanionRecruitSteps } from "../../data/companionsRoster";
-import { Button } from "../ui";
+import { lacquerOf } from "./lacquer";
+import { Button, InkIcon } from "../ui";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { DaoImg } from "../DaoImg";
 import { ReqChip, type ReqItem } from "./shared";
@@ -87,9 +88,10 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
             type="button"
             onClick={p.onClose}
             aria-label="Close"
-            className="pressable absolute right-2 top-[calc(var(--hero-top,0px)+8px)] grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
+            className="pressable absolute right-2.5 top-[calc(var(--hero-top,0px)+10px)] grid h-11 w-11 place-items-center rounded-full round-lacquer"
+            style={lacquerOf(c.id)}
           >
-            ✕
+            <InkIcon name="close" size={18} />
           </button>
         </div>
       }

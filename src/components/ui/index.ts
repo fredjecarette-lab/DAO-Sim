@@ -39,6 +39,7 @@ export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
+export { DaoWait } from "./DaoWait";
 export { FoldToggle } from "./FoldToggle";
 export { SmoothCollapse } from "./SmoothCollapse";
 export { ChoicePicker } from "./ChoicePicker";

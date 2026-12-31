@@ -687,8 +687,15 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   border: 1.5px solid #c79a46;
   color: #fdf4dc;
 }
+/* In someone's own place the lacquer takes their colour: --lacquer, from the ink of the window it lies in (.book-ink) or
+   from the whole screen (companions/lacquer.ts, so that what opens over it follows). Red everywhere else. */
 .round-lacquer {
-  background: radial-gradient(circle at 36% 26%, #7c2a20 0%, #4a1711 46%, #240a07 100%);
+  background: radial-gradient(
+    circle at 36% 26%,
+    color-mix(in srgb, var(--lacquer, #7c2a20) 90%, #fff) 0%,
+    color-mix(in srgb, var(--lacquer, #7c2a20) 66%, #0a0605) 46%,
+    color-mix(in srgb, var(--lacquer, #7c2a20) 30%, #0a0605) 100%
+  );
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 220, 170, 0.35);
 }
 .round-jade {
@@ -1926,21 +1933,10 @@ img[data-dao-img="in"] {
     var(--stardust),
     linear-gradient(#1d1e24, #121317);
 }
-.startup-seal {
-  /* public/boot-seal.png: the 56 px seal with its glow, in a 96 px box centred on the same spot. */
-  position: absolute;
-  left: 50%;
-  /* The screen's centre, where Android's own launch splash puts the icon, so nothing jumps on the hand-over. */
-  top: 50%;
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
-  animation: startupBreathe 3.2s ease-in-out infinite;
-}
-@keyframes startupBreathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
+/* Its bar: a gold-rimmed groove, jade in it, the pearl at the jade's head. */
+.startup-groove { height: 7px; width: 224px; max-width: 70vw; border-radius: 99px; background: rgba(0, 0, 0, 0.5); box-shadow: 0 0 0 1px rgba(208, 166, 84, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.6); }
+.startup-fill { transition: transform 500ms ease-out; }
+.startup-pearl { position: absolute; left: -7px; top: -3.5px; width: 14px; height: 14px; max-width: none; filter: drop-shadow(0 0 5px rgba(255, 226, 150, 0.75)); }
 .startup-rise {
   animation: startupRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -1957,7 +1953,7 @@ img[data-dao-img="in"] {
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .startup-seal, .startup-rise { animation: none; }
+  .startup-rise { animation: none; }
 }
 
 /* Main story (components/story): the Cultivate tile, the story scroll, chapter cards, the Chronicle. */
@@ -2045,6 +2041,7 @@ img[data-dao-img="in"] {
    tinted frames for a rift and its mending. */
 .book-ink {
   --book-ink: var(--book-ink-light, var(--vermilion));
+  --lacquer: var(--book-ink-light, #7c2a20);
 }
 :root[data-theme="dark"] .book-ink {
   --book-ink: var(--book-ink-dark, var(--vermilion-2));

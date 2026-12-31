@@ -339,6 +339,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted
   in the scene. Bars: `.bar-groove` with `.bar-jade|gold|cinnabar|violet` (ProgressBar has them); small round buttons: `.round-lacquer` over a painting, `.round-jade` for − and +
   (index.css). A new file in `src/art/play` shows in a running dev server only once playArt.tsx is touched.
+  The round lacquer takes the colour of whose place it is (`--lacquer`: from `.book-ink`, or for the whole screen `useLacquer(id)` in `companions/lacquer.ts`;
+  owner, 31 Dec 2026: “to make it uniform”); red elsewhere. Every ✕ over a painting is `.round-lacquer`; on plain paper it stays ink.
+  Wherever the game waits it shows `DaoWait` (ui; jade ring, 道 seal, running pearl, `scripts/table-art/wait.py` → `public/boot`), never dots or a
+  pulse. Its styles are in index.html, so it turns before the app has loaded.
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty

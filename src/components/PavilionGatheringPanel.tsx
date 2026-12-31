@@ -13,7 +13,7 @@ import {
   GatheringSession,
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
-import { Button, FoldToggle, Panel, ScrollHeader, SmoothCollapse, Stagger, cx } from "./ui";
+import { Button, DaoWait, FoldToggle, Panel, ScrollHeader, SmoothCollapse, Stagger, cx } from "./ui";
 import { BondIcon, InkChoice, Portrait } from "./companions/shared";
 import { aiReady } from "../ai/transport";
 import { useSleek } from "../utils/uiStyle";
@@ -482,7 +482,8 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           ))}
 
           {isHosting && (
-            <p className="motion-safe:animate-pulse px-1 text-[12.5px] italic text-ink-3">
+            <p className="flex items-center gap-2 px-1 text-[12.5px] italic text-ink-3">
+              <DaoWait size={30} />
               Your guests exchange glances beneath the lantern glow…
             </p>
           )}

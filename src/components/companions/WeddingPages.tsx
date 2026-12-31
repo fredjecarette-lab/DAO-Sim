@@ -4,7 +4,7 @@
 import React, { useState } from "react";
 import type { Companion } from "../../types/game";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { Button, Seal } from "../ui";
+import { Button, InkIcon, Seal } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { DaoImg } from "../DaoImg";
 import { weddingArt, type WeddingStage } from "./weddingArt";
@@ -75,9 +75,9 @@ export const WeddingFrame: React.FC<{
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="pressable absolute right-2 top-[calc(var(--hero-top,0px)+8px)] grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
+          className="pressable absolute right-2.5 top-[calc(var(--hero-top,0px)+10px)] grid h-11 w-11 place-items-center rounded-full round-lacquer"
         >
-          ✕
+          <InkIcon name="close" size={18} />
         </button>
       </div>
     }

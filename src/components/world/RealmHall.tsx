@@ -56,6 +56,7 @@ import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, FoldToggle, InkIcon, ItemIcon, Seal, SmoothCollapse, Stagger, cx, useSceneLayer } from "../ui";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { useLacquer } from "../companions/lacquer";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
 import { NIGHT_NUM, NightScene } from "../companions/NightScene";
@@ -133,6 +134,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const court = getDomainCourt(realmId);
   const her = court ? game.companions.find((c) => c.id === court.companionId) : undefined;
   const look = maidenLook(court?.companionId);
+  useLacquer(court?.companionId);
   const [room, setRoom] = useState<Room>("hall");
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [moment, setMoment] = useState<Moment | null>(null);

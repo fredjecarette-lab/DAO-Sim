@@ -19,7 +19,7 @@ import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
 import { useGameNav } from "./shell/navContext";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm, WalkMood } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
+import { Button, DaoWait, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -668,7 +668,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     {aiReady() && (
                       <SmallAction
                         label={isGeneratingFate ? "Weaving…" : "Encounter"}
-                        icon={<Sparkles className={cx("h-3.5 w-3.5 text-[#6d4fa3]", isGeneratingFate && "animate-pulse")} />}
+                        icon={isGeneratingFate ? <DaoWait size={22} /> : <Sparkles className="h-3.5 w-3.5 text-[#6d4fa3]" />}
                         sub="Woven for you"
                         disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
                         onClick={onWeaveDynamicFate}

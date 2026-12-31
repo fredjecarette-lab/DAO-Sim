@@ -10,7 +10,8 @@ import type { CompanionWord } from "../../game/livingTogether";
 import { getCompanionArtByStage } from "../../data/companionIllustrations";
 import { personalize } from "../../game/playerName";
 import { ParchmentDialog } from "./ParchmentDialog";
-import { Button, Panel, ScrollHeader, cx } from "../ui";
+import { lacquerOf } from "../companions/lacquer";
+import { Button, InkIcon, Panel, ScrollHeader, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { sceneText } from "../ui/SceneText";
 
@@ -71,9 +72,10 @@ export const CompanionWordModal: React.FC<{
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="pressable absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
+            className="pressable absolute right-2.5 top-2.5 grid h-11 w-11 place-items-center rounded-full round-lacquer"
+            style={lacquerOf(c.id)}
           >
-            ✕
+            <InkIcon name="close" size={18} />
           </button>
         </div>
       }

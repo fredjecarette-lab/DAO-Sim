@@ -19,7 +19,8 @@ import {
 import { usePref } from "../../game/prefs";
 import { GROUP_MAX, addGroupTalk, buildGroupTalkPrompt, groupKey, requestGroupTalk } from "../../ai/groupTalk";
 import { personalize } from "../../game/playerName";
-import { Button, cx, useSceneLayer } from "../ui";
+import { Button, DaoWait, cx, useSceneLayer } from "../ui";
+import { useLacquer } from "./lacquer";
 import { DaoImg } from "../DaoImg";
 import { ArtView, type ArtViewImage } from "../ArtView";
 
@@ -39,7 +40,7 @@ interface Props {
 
 // Header buttons: the same round dark buttons as the story chat (FullscreenDialogueModal).
 const HEADER_SHELL =
-  "pressable rounded-full border border-gold-2/35 bg-[#18191e]/86 text-[#f1eee6] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-colors";
+  "pressable rounded-full round-lacquer";
 const HEADER_BTN = `${HEADER_SHELL} grid h-11 w-11 place-items-center`;
 const HEADER_PILL = `${HEADER_SHELL} min-h-[40px] px-3.5 text-[12.5px] font-semibold`;
 
@@ -62,6 +63,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   usePref("geminiKey");
   const ready = freeTalkAvailable();
   // The one scene entrance and exit; the page beneath rests while Free talk covers it (ui/useSceneLayer).
+  useLacquer(companion?.id);
   const { sceneClass, leave: closeScene } = useSceneLayer(onClose, { active: Boolean(companion) });
   // Escape, and Android's back button (utils/nativeApp.ts sends it as Escape): close what is on top first
   // (the whole-picture view handles its own), then the screen (the stability pass found it ignored back).
@@ -377,13 +379,9 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
             )
           )}
           {sending && (
-            <div className="mr-6 inline-flex items-center gap-1.5 rounded-xl bg-paper-2/94 px-3 py-2 text-[12.5px] italic text-ink-3 shadow-[0_3px_12px_rgba(40,25,10,0.18)]">
-              {isGroup ? "They're thinking" : `${c.name} is thinking`}
-              <span className="inline-flex gap-0.5">
-                {[0, 1, 2].map((i) => (
-                  <span key={i} className="h-1 w-1 animate-pulse rounded-full bg-ink-3" style={{ animationDelay: `${i * 0.2}s` }} />
-                ))}
-              </span>
+            <div className="mr-6 inline-flex items-center gap-2 rounded-xl bg-paper-2/94 py-1.5 pl-2 pr-3 text-[12.5px] italic text-ink-3 shadow-[0_3px_12px_rgba(40,25,10,0.18)]">
+              <DaoWait size={30} />
+              {isGroup ? "They’re thinking" : `${c.name} is thinking`}
             </div>
           )}
         </div>

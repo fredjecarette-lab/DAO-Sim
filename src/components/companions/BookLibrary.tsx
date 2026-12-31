@@ -9,7 +9,7 @@ import { journalOf } from "../../game/bookJournal";
 import { personalize } from "../../game/playerName";
 import { smallArt } from "../../utils/smallArt";
 import { DaoImg } from "../DaoImg";
-import { cx } from "../ui";
+import { cx, DaoWait } from "../ui";
 import { CompanionBookPage } from "./CompanionBook";
 import { BookMotif } from "./BookMotif";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
@@ -109,7 +109,7 @@ const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boo
       type="button"
       onClick={onOpen}
       aria-busy={waiting || undefined}
-      className={cx("pressable block w-full text-left transition-opacity", waiting && "animate-pulse opacity-70")}
+      className={cx("pressable block w-full text-left transition-opacity", waiting && "opacity-90")}
       aria-label={`${bookTitle(c)}, ${c.name}`}
     >
       <div
@@ -129,6 +129,11 @@ const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boo
           </span>
         )}
         <span className="book-binding" />
+        {waiting && (
+          <span className="absolute inset-0 z-[1] grid place-items-center bg-[#0d0a07]/45">
+            <DaoWait size={56} />
+          </span>
+        )}
         {/* The title slip, pasted near the head of the cover. */}
         <div className="book-slip absolute left-[16px] right-1.5 top-2 rounded-[2px] px-1 py-0.5 text-center" style={{ borderTop: `2px solid ${ink}` }}>
           <span className="line-clamp-3 font-heading text-[9.5px] leading-[1.15]">{bookTitle(c)}</span>

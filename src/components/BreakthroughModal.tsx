@@ -288,7 +288,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             type="button"
             aria-label="Close breakthrough"
             onClick={onClose}
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/40 text-[#f1eee6] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer"
           >
             <InkIcon name="close" size={18} />
           </button>

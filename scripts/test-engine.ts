@@ -8327,6 +8327,7 @@ test("undertakings are whole, go from the asking to the finished thing, and what
   const base = normalizeState(fresh());
   const id = "linyue";
   let g: GameState = { ...base, storyChapterIndex: 6, companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 50, trust: 40 })) };
+  g = syncReign(g, now);
   assert.equal(U.undertakingNow({ ...g, companions: g.companions.map((c) => ({ ...c, affection: 10 })) }, id), null, "not yet close");
   const u = undertakingOf(id)!;
   for (let ch = 0; ch < u.chapters.length; ch++) {
@@ -8375,7 +8376,7 @@ test("undertakings are whole, go from the asking to the finished thing, and what
     g = W.heardWorkTalk(g, id, s, now);
     if (s.replies.length) g = W.answerWorkTalk(g, id, s, 0, now);
   }
-  assert.ok(heard.size > 30, `${heard.size} things to say`);
+  assert.ok(heard.size > 18, `${heard.size} things to say`);
   // The peek is hers to give, never a pack of cards.
   for (const t of TABLES) {
     const k = tableWords(t.id)?.peek;

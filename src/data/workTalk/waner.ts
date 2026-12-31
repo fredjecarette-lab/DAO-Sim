@@ -107,7 +107,7 @@ export const WORK_TALK_WANER: WorkWords = {
     cooking: `I can do one dish and it’s candied hawthorn. I do it so well that nobody’s ever asked about the others.`,
     farming: `These are the good boots, my saint, so whatever’s about to happen with that bucket, let it happen over there.`,
     hunting: `I’ll scream, and it’ll run your way. I’ve three screams. For this one I’d suggest “Maid Finds Hand”~`,
-    scribing: `I can do you eleven signatures, and four of them are dead. What? It’s a perfectly good hand. It’s just other people’s.`,
+    scribing: `I can do you nine signatures, and four of them are dead. What? It’s a perfectly good hand. It’s just other people’s.`,
   },
   find: [
     `Darling. *Darling.* Don’t look at it like that, it’ll put its price up. Slide it over here, and talk about the weather~`,

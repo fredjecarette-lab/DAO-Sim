@@ -9,7 +9,7 @@ export const WORK_TALK_QINGXUE: WorkWords = {
       title: "The joke",
       parts: [
         {
-          line: `One: I have been invited to dine by the garrison. Two: at the end of the meal each guest tells a joke. Three: I do not know a joke. I have eleven days. I should be obliged if you would treat this as a military matter.`,
+          line: `One: I have been invited to dine by the garrison. Two: at the end of the meal each guest tells a joke. Three: I do not know a joke. I have twelve days. I should be obliged if you would treat this as a military matter.`,
           replies: [
             { say: "Tell them about the goose.", back: `The goose is history. I was present. *She strikes the iron as though it had suggested it.* A joke is about something that did not happen, to persons who do not exist, and one is thanked for it. I have looked it up.` },
             { say: "Start with a short one.", back: `How short? I was told one of nine words by Han Feng. I understood all nine. I have been over the ground repeatedly, and I still cannot find what it was that killed everybody at the table.` },
@@ -21,7 +21,7 @@ export const WORK_TALK_QINGXUE: WorkWords = {
           replies: [
             { say: "Tell me the horse.", back: `“A very small horse goes into an inn.” *She stops, and takes a breath as one does before a duel.* “The innkeeper says...” No. I shall need to be facing the other way. I had not realised that you would be *looking* at me.` },
             { say: "What is the farmer’s one?", back: `There are twelve, and they are all the same farmer. I have grown concerned for him. He has lost a great many cows. *She thinks about it, and turns the iron over.* I do not think that his wife is entirely well, either.` },
-            { say: "You’re trying too hard.", back: `I have only the one way of trying. *It is said without heat.* You do it by standing there. I watched you on Tuesday. You said, “After you,” to a goat, and eleven people had to sit down. I wrote it out afterwards. There is nothing *in* it.` },
+            { say: "You’re trying too hard.", back: `I have only the one way of trying. *It is said without heat.* You do it by standing there. I watched you on Tuesday. You said, “After you,” to a goat, and six people had to sit down. I wrote it out afterwards. There is nothing *in* it.` },
           ],
         },
         {

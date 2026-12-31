@@ -39,10 +39,10 @@ export const WORK_TALK_RUOXI: WorkWords = {
           ],
         },
         {
-          line: `I fought Wen. He got there. He stopped. He said, “Your left, Commander.” I looked. He was right! It’s been out by an inch, for *years*! I was so pleased that I dropped my guard to shake his hand. And he put me on my back. I do not think that he meant to.`,
+          line: `I fought Wen. He got there. He stopped. He said, “Your left, Commander.” I looked. He was right! It has been out by an inch, for *years*! I was so pleased that I dropped my guard to shake his hand. And he put me on my back. I do not think that he meant to.`,
           replies: [
             { say: "He won!", back: `He was *sick*! He sat down next to me and put his head between his knees. I said, “One.” He said, “Sorry, Commander?” I said, “That is *one*.” *She holds the finger up, still, hours after, wet and red with cold.* The whole yard went mad. They carried him about. He was asking them to mind the buns.` },
-            { say: "You let him.", back: `I did not. *She meets your eye, and holds it, and there’s not a flicker there.* I will fight anyone who says so. I looked at my left. A Bai does not look at her left in a fight. I was happy. It’s a hole in my defence. You put it there. I am leaving it.` },
+            { say: "You let him.", back: `I did not. *She meets your eye, and holds it, and there’s not a flicker there.* I will fight anyone who says so. I looked at my left. A Bai does not look at her left in a fight. I was happy. It is a hole in my defence. You put it there. I am leaving it.` },
           ],
         },
       ],
@@ -54,7 +54,7 @@ export const WORK_TALK_RUOXI: WorkWords = {
         {
           line: `Qin Shuang has sent me a flowerpot. It has dirt in it, and one green thing, this high. There was a note. “You cannot kill everything. Prove it.” I have put a guard on it. Two men. Day and night. It has lost a leaf.`,
           replies: [
-            { say: "What are you giving it?", back: `Water. On the hour. *She counts it off.* Broth, on rest days. I took it out for air. I took it on a march. It did eleven li, in my pack, and it did not complain, and then it went yellow. I am doing *everything*.` },
+            { say: "What are you giving it?", back: `Water. On the hour. *She counts it off.* Broth, on rest days. I took it out for air. I took it on a march. It did thirty li, in my pack, and it did not complain, and then it went yellow. I am doing *everything*.` },
             { say: "What sort of plant is it?", back: `Green. *She waits, and sees that this won’t do.* I have asked it. I looked it up. It might be a peony. It might be a sort of oak. If it is an oak, I will need a bigger room.` },
             { say: "Ask Lin Yue.", back: `And say what? “I am losing to a *pot*”? *She casts as if there was someone out there she didn’t like.* Qin Shuang would hear of it. That woman can hear me fail through a mountain. I will do it by myself. It lost another one while I was saying that.` },
           ],
@@ -62,15 +62,15 @@ export const WORK_TALK_RUOXI: WorkWords = {
         {
           line: `It has two leaves left. I have tried shouting. I have tried standing over it. Last night I dismissed the guards and sat down on the floor with it. I did not do anything. I had not got anything left to do. I told it about the pass.`,
           replies: [
-            { say: "Perhaps that’s what it wanted.", back: `To hear about the *pass*? It’s not a good story. Everyone dies. *She works a knot loose with her teeth.* It did not lose one, though. In the night. I counted, this morning. Two. I counted again. Still two.` },
-            { say: "You may be drowning it.", back: `*Water?* It is *water*. It’s good for... *You can see the order of the day going past behind her eyes: on the hour, day and night.* Oh. *The fish have all left, she says it so loudly.* I have been DROWNING it. With *love*. ...I am going to go and apologise.` },
+            { say: "Perhaps that’s what it wanted.", back: `To hear about the *pass*? It is not a good story. Everyone dies. *She works a knot loose with her teeth.* It did not lose one, though. In the night. I counted, this morning. Two. I counted again. Still two.` },
+            { say: "You may be drowning it.", back: `*Water?* It is *water*. It is good for... *You can see the order of the day going past behind her eyes: on the hour, day and night.* Oh. *The fish have all left, she says it so loudly.* I have been DROWNING it. With *love*. ...I am going to go and apologise.` },
           ],
         },
         {
-          line: `I do nothing now. It is the hardest thing I have ever done. I walk past. I do not look. I say, “Good morning,” to the wall. And there’s a *bud*, {name}. It’s as big as a rice grain. I have not told anyone. I told the night watch. And the cook. And a man with a cart.`,
+          line: `I do nothing now. It is the hardest thing I have ever done. I walk past. I do not look. I say, “Good morning,” to the wall. And there is a *bud*, {name}. It is as big as a rice grain. I have not told anyone. I told the night watch. And the cook. And a man with a cart.`,
           replies: [
-            { say: "What colour will it be?", back: `I do not know. *She lets a bite go by without so much as noticing.* That is the thing about it. I do not know, and I can’t *make* it. I lie there and I think, red. Then I think, no, do not push it. It may be anything that it likes.` },
-            { say: "Then you’ve won.", back: `Not until it opens. *She’s said it from habit; she rubs at her nose with a wet wrist.* I forgot that it was a contest. I forgot for the whole of Tuesday. Do not tell her that. I’d sooner that she thought I was suffering.` },
+            { say: "What colour will it be?", back: `I do not know. *She lets a bite go by without so much as noticing.* That is the thing about it. I do not know, and I cannot *make* it. I lie there and I think, red. Then I think, no, do not push it. It may be anything that it likes.` },
+            { say: "Then you’ve won.", back: `Not until it opens. *She’s said it from habit; she rubs at her nose with a wet wrist.* I forgot that it was a contest. I forgot for the whole of Tuesday. Do not tell her that. I would sooner that she thought I was suffering.` },
           ],
         },
         {
@@ -78,7 +78,7 @@ export const WORK_TALK_RUOXI: WorkWords = {
           replies: [
             { say: "What did you do to Qin Shuang?", back: `I wrote to her. “It flowered.” Two words. She came. In person, two days’ ride. She stood looking at it with her mouth open, and she said, “I pulled up another, for me. To see. It died in a *week*.” *Her whole face is alight.* She asked me how it is DONE.` },
             { say: "Are you going to pull it up?", back: `*She looks at you as if you’d spoken of pulling up a disciple.* It was thrown out in a road, and it was moved about by fools, and shouted at, and it did *that*. *Gruffly.* I have put it by the window. I have promoted it. It’s got seniority over you.` },
-            { say: "It’s a very good yellow.", back: `It is. *She nods several times.* It’s the best yellow there is. I went out, and I looked, and they are all over the place. They are in every road that I have ever walked down. I never once saw them. I was *marching*.` },
+            { say: "It’s a very good yellow.", back: `It is. *She nods several times.* It is the best yellow there is. I went out, and I looked, and they are all over the place. They are in every road that I have ever walked down. I never once saw them. I was *marching*.` },
           ],
         },
       ],

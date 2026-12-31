@@ -82,13 +82,13 @@ export const UNDERTAKING_QINGXUE: Undertaking = {
       title: "Item 412",
       open: {
         pages: [
-          `“One: I have written to Azure Peak for the ledger. Two: that was an error.” Qingxue puts a sheet of white paper in front of you. There are two lines on it, in a hand like a row of icicles.\n\n*Practice sword, Item 412. The property of the sect. It was not signed out. I shall collect it on the ninth. Pei.*\n\n“She is coming *herself*,” says Qingxue. “She has not left the Peak in eleven years. She did not come down for the war.”`,
+          `“One: I have written to Azure Peak for the ledger. Two: that was an error.” Qingxue puts a sheet of white paper in front of you. There are two lines on it, in a hand like a row of icicles.\n\n*Practice sword, Item 412. The property of the sect. It was not signed out. I shall collect it on the ninth. Pei.*\n\n“She is coming *herself*,” says Qingxue. “She has not left the Peak in fourteen years. She did not come down for the war.”`,
           {
             by: "1c",
             say: [
               `She has slept with the pieces under her mattress, she tells you, and looks at that one small scratch each night to see if any more of it has occurred to her. “I stole from a sect, and I robbed a grave. There is a single stroke on Item 412 that was not there when it was issued. She will see it at once. She will see it from the *road*.”`,
               `The letters have gone off to all the others, ten of them, each in a fair copy. Two answers are in. Lin Suyin has an inn now, with nine kinds of dumpling. “She writes that she thinks of that sword whenever she locks up the larder. I have read it a number of times. I had meant to show it to somebody.” She hands it to you. It’s gone soft at the folds.`,
-              `She has thought about your question, she tells you, on and off, for eight days. She has a list, and it’s blank. “I had supposed that everyone was the same. Then I asked Shu, in passing, what was the matter with *her*. I was given eleven things before breakfast. One of them was a tooth.”`,
+              `She has thought about your question, she tells you, on and off, for eight days. She has a list, and it’s blank. “I had supposed that everyone was the same. Then I asked Shu, in passing, what was the matter with *her*. I was given seven things before breakfast. One of them was a tooth.”`,
             ],
           },
           `“She had the training of me from the time I was six, and she never once raised her voice,” Qingxue says. “I should like to be fair. She burned a red sash of mine once, in front of the yard, and then she told me to stand up straight.” She stands up straight. “Now I am to give her tea. And I know that she wants a *cake*. It is unbearable. It is like knowing where someone is ticklish.”`,
@@ -252,7 +252,7 @@ export const UNDERTAKING_QINGXUE: Undertaking = {
       who: "qingxue",
       talk: {
         id: "qingxue_ul_portions",
-        line: `I have now cut eleven cakes. I have a system of angles. Yesterday Deng asked for “a big one”, and I simply gave him a big one, with no system at all. I have been wondering since who that was.`,
+        line: `I have now cut nine cakes. I have a system of angles. Yesterday Deng asked for “a big one”, and I simply gave him a big one, with no system at all. I have been wondering since who that was.`,
         replies: [
           { say: "I like her.", back: `Do you? *She aligns the spoon with the saucer, and then, after thought, puts it out of line again.* She is not very orderly. She had icing on her sleeve all through the evening forms. I am told that I hummed.` },
           { say: "Was everyone else’s smaller?", back: `By four degrees. I had to take it out of mine. *She considers her hands.* I found that I did not mind. That is what I have been wondering at, chiefly. I like the plums.` },

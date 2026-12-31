@@ -34,7 +34,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2047.6 on 31 Dec, so about 6 MiB are left: make room before the next art batch; 2053.4 late on 31 Dec with the undertakings and visits: text packs to a third, so the APK is reckoned at 2043 MiB; build into `dist` itself, another --outDir leaves out the 108 MiB of `src/assets`). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, and eight more since 30 Dec) at q90 in the bundle only;
-  the other originals are phone-sized and near WebP q90, so more room means a real choice.
+  the other originals are phone-sized and near WebP q90, so more room means a real choice. Since 31 Dec
+  2026 the bundle carries the icon folders (`ICON_ART`: items, gear, trophies, keepsakes, cubs, seals…) at 640 px, never drawn over 162 px
+  tall: a view that shows one larger must take its folder off that list. That made room for the undertakings (sizes in the release notes above
+  are from before it). The release has 30 minutes in all and the picture step takes about 14 of them: keep an eye on both.
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
 ## Art

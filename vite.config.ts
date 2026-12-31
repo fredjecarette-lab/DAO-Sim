@@ -114,6 +114,13 @@ function smallArtCopies() {
  * 3 to 4% smaller and no slower (31 Dec 2026, for the 41 undertakings). 6 takes twice as long for 2% more: the release has 30 minutes in all. The last eight joined on 30 Dec 2026 for about 7 MiB more.
  */
 const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights|concord|weddings|milestones|walkstories|boudoir|bookpages|sworn|nights)\/[^?]+\.webp$/;
+/**
+ * Icon art, painted at 1024 px and never drawn taller than 162 px (the picture on an item's sheet, `ArtHero`; under 570
+ * device pixels on the sharpest phone): the bundle carries it at 640 px, the repo as painted (31 Dec 2026, to make room for
+ * the undertakings' paintings). A category shown larger than that anywhere must leave this list.
+ */
+const ICON_ART = /\/src\/art\/gemini\/(items|gear|trophies|keepsakes|outfits|cubs|roadgifts|techniques|seals|spots|dao|pastimes|roots|blessings|refine|trails|encounters|tribulations)\/[^?]+\.webp$/;
+const ICON_EDGE = 640;
 function evenArtQuality() {
   return {
     name: 'even-art-quality',
@@ -125,16 +132,17 @@ function evenArtQuality() {
       } catch {
         return;
       }
-      const heavy = Object.values(bundle).filter(
-        (a) => a.type === 'asset' && typeof a.source !== 'string' && a.source && (a.originalFileNames ?? []).some((f) => HEAVY_ART.test('/' + f.split(path.sep).join('/'))),
-      );
+      const from = (a: {originalFileNames?: string[]}, re: RegExp) => (a.originalFileNames ?? []).some((f) => re.test('/' + f.split(path.sep).join('/')));
+      const heavy = Object.values(bundle).filter((a) => a.type === 'asset' && typeof a.source !== 'string' && a.source && (from(a, HEAVY_ART) || from(a, ICON_ART)));
       let next = 0;
       await Promise.all(
         Array.from({length: 4}, async () => {
           while (next < heavy.length) {
             const a = heavy[next++];
             try {
-              const out = await sharp(a.source as Uint8Array).webp({quality: 90, alphaQuality: 100, effort: 5}).toBuffer();
+              const img = sharp(a.source as Uint8Array);
+              if (from(a, ICON_ART)) img.resize({width: ICON_EDGE, height: ICON_EDGE, fit: 'inside', withoutEnlargement: true});
+              const out = await img.webp({quality: 90, alphaQuality: 100, effort: 5}).toBuffer();
               if (out.length < (a.source as Uint8Array).length * 0.93) a.source = out;
             } catch {
               // keep the picture as it is

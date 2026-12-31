@@ -8,6 +8,18 @@ import { NeedChip } from "../sect/SectParts";
 import { needIcon, needName } from "../undertakings/undertakingView";
 import { Button, Panel, ScrollHeader, cx } from "../ui";
 
+/** What it wants: the main material picked out by you, the rest from the store. */
+export const FavourNeeds: React.FC<{ x: FavourNow }> = ({ x }) => (
+  <>
+    {x.needs.map(({ need, have, qty, choice }) => (
+      <span key={need.key} className="inline-flex items-center gap-1">
+        {choice && <span className="text-[11px] font-semibold text-ink-3">Choice</span>}
+        <NeedChip kind={needIcon(need)} itemKey={need.key} label={needName(need)} have={have} need={qty} />
+      </span>
+    ))}
+  </>
+);
+
 /** The small thing they asked for: what it still wants, and the way to them once you have it. */
 export const FavourRow: React.FC<{ game: GameState; id: string; x: FavourNow; /** On their own page their face is already there. */ faceless?: boolean; className?: string }> = ({ game, id, x, faceless, className }) => {
   const c = game.companions.find((k) => k.id === id);
@@ -18,10 +30,8 @@ export const FavourRow: React.FC<{ game: GameState; id: string; x: FavourNow; /*
       <div className="min-w-0 flex-1">
         <p className="line-clamp-2 font-heading text-[15.5px] leading-tight text-ink">{x.f.title}</p>
         {!faceless && <p className="mt-0.5 text-[12px] leading-tight text-ink-3">{shortName(c.name)}</p>}
-        <div className="mt-1.5 flex flex-wrap gap-1.5">
-          {x.needs.map(({ need, have, qty }) => (
-            <NeedChip key={need.key} kind={needIcon(need)} itemKey={need.key} label={needName(need)} have={have} need={qty} />
-          ))}
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <FavourNeeds x={x} />
         </div>
       </div>
       <Button variant={x.ready ? "primary" : "ghost"} size="sm" className="shrink-0" onClick={() => openVisit(id)}>

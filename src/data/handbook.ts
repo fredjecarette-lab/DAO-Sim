@@ -729,7 +729,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Going to them",
         items: [
           "**Talk** opens the next part of their own story when one is ready. The rest of the time it takes you to where they are: often you walk in on something, and then you choose what to bring up. What they say opens the next question, some of it only because of what you answered, and they remember it when you next come. Nothing is said twice; after five things talked over they would sooner do something, and a few hours later there is more to say.",
-          "**Something small.** Now and then it comes out that they want something: silk for a dress, a whistle for a kettle. You have a say in how it should be, bring the goods when you have them (Companions › Stories, or their page), and it is made in front of you. Some of them end in a new outfit, which they wear when you next sit down together.",
+          "**Something small.** Now and then it comes out that they want something: silk for a dress, a whistle for a kettle. You have a say in how it should be. The main material they want picked out by you: while you gather it yourself, one good enough turns up now and then (a few minutes' work; tap it to see where). The rest comes from your stores. Bring it (Companions › Stories, or their page), and it is made in front of you. Some of them end in a new outfit, which they wear when you next sit down together.",
         ],
       },
       {

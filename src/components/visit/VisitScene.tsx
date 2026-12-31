@@ -23,9 +23,8 @@ import { MaidenProse } from "../companions/MaidenScene";
 import { CONCORD_STYLE } from "../concord/ConcordScene";
 import { TONE_SEAL } from "../concord/concordView";
 import { placeArt } from "../reign/reignView";
-import { NeedChip } from "../sect/SectParts";
+import { FavourNeeds } from "./FavourCard";
 import { TableFigure, type FigureAct } from "../table/TableFigure";
-import { needIcon, needName } from "../undertakings/undertakingView";
 import { Button, InkIcon, cx, useSceneLayer } from "../ui";
 import { LoreScope } from "../ui/LoreText";
 import { sceneText } from "../ui/SceneText";
@@ -267,10 +266,8 @@ const Hand: React.FC<{ x: FavourNow; onBring: () => void; className?: string }> 
       <span aria-hidden className="font-heading text-[16px] leading-none text-[color:var(--book-ink)]">{x.f.glyph}</span>
       {x.f.title}
     </p>
-    <div className="mt-2 flex flex-wrap gap-1.5">
-      {x.needs.map(({ need, have, qty }) => (
-        <NeedChip key={need.key} kind={needIcon(need)} itemKey={need.key} label={needName(need)} have={have} need={qty} />
-      ))}
+    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      <FavourNeeds x={x} />
     </div>
     {x.ready && (
       <Button variant="primary" block className="mt-3" data-haptic="none" onClick={onBring}>

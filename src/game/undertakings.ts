@@ -72,11 +72,14 @@ export function undertakingOpen(state: GameState, id: string): boolean {
 const nodeOf = (key: string) => GATHERING_NODES.find((n) => n.primaryDrop.key === key);
 /** How many: exactly as written, or a gathering of so many minutes at the spot that yields it. */
 export function needQty(n: UNeed): number {
-  if (n.qty) return n.qty;
-  const node = nodeOf(n.key);
+  return n.qty ?? gatherQty(n.key, T.effortMin[n.effort ?? 1]);
+}
+/** What so many minutes at the spot that yields it bring in. */
+export function gatherQty(key: string, minutes: number): number {
+  const node = nodeOf(key);
   if (!node) return 10;
   const each = node.durationMs / T.quicker / ((node.primaryDrop.min + node.primaryDrop.max) / 2 || 1);
-  return Math.max(5, Math.round((T.effortMin[n.effort ?? 1] * 60_000) / each / 5) * 5);
+  return Math.max(5, Math.round((minutes * 60_000) / each / 5) * 5);
 }
 export const needHave = (state: GameState, n: UNeed): number => Math.floor(ownedCount(state, n.kind, n.key));
 

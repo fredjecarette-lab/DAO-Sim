@@ -12,7 +12,9 @@ import { withBond, type BondDelta } from "./bond";
 import { answerTalk, heardTalk, isLate, lateTable, maidenRealm, nextTableTalk, tableOpen, tableProgress } from "./gameTable";
 import { gossipReady } from "./gossip";
 import { withFavour } from "./realmHall";
-import { ownedCount, removeItems } from "./skillsEngine";
+import { GATHERING_NODES } from "../data/skills/nodes";
+import { ownedCount, removeItems, skillLevel } from "./skillsEngine";
+import { gatherQty } from "./undertakings";
 
 export interface VisitProgress {
   /** Scenes lived and topics talked of, with the answer you gave. */
@@ -26,8 +28,8 @@ export interface VisitProgress {
   sceneAt?: number;
   /** Topics since `from`. */
   talked?: { from: number; n: number };
-  /** The favour in hand: how you said it should be. */
-  favour?: { id: string; answer: number };
+  /** The favour in hand: how you said it should be, and how much you have gathered for it yourself since. */
+  favour?: { id: string; answer: number; picked?: number };
   /** Favours done, with what you said at the end. */
   done?: Record<string, { made: number; said: number; at: number }>;
   /** The last one done. */
@@ -42,6 +44,10 @@ export const VISIT_TUNING = {
   sceneRestMs: 7 * 3_600_000,
   /** Between two favours, and how many times you have come before the first. */
   favourRestMs: 16 * 3_600_000,
+  /** How long the choosing of the main material takes at the spot's own pace (a late save gathers three times as fast). */
+  pickMin: 10,
+  /** They ask for nothing that lies more than this many levels past your craft. */
+  reachLevels: 4,
   soonMs: 40 * 60_000,
   sceneBond: { affection: 2, trust: 1 } as BondDelta,
   topicBond: { affection: 1 } as BondDelta,
@@ -148,22 +154,49 @@ export function answerVisit(state: GameState, id: string, ref: string, reply: nu
 export interface FavourNow {
   f: VisitFavour;
   answer: number;
-  needs: { need: UNeed; have: number; qty: number }[];
+  /** `choice`: the main material, picked out by you since they asked (a full store does not answer it). */
+  needs: { need: UNeed; have: number; qty: number; choice?: boolean }[];
   ready: boolean;
+}
+const nodeOf = (key: string) => GATHERING_NODES.find((n) => n.primaryDrop.key === key);
+/** The one you go out for: the first of the goods that a spot yields. */
+const choiceOf = (f: VisitFavour): UNeed | undefined => f.needs.find((n) => n.kind === "resource" && nodeOf(n.key));
+/** So many gathered for each one good enough. */
+const perChoice = (n: UNeed): number => Math.max(1, Math.round(gatherQty(n.key, T.pickMin) / (n.qty ?? 1)));
+/** You gathered these yourself (skillsEngine performGatherActions): those they are waiting for count. */
+export function pickedForFavours(state: GameState, got: Partial<Record<string, number>>): GameState {
+  let next = state;
+  for (const [id, p] of Object.entries(state.visits ?? {})) {
+    const f = p.favour && visitOf(id)?.favours.find((x) => x.id === p.favour!.id);
+    const c = f && choiceOf(f);
+    const n = c ? got[c.key] : 0;
+    if (!c || !n) continue;
+    const most = perChoice(c) * (c.qty ?? 1);
+    if ((p.favour!.picked ?? 0) < most) next = put(next, id, { favour: { ...p.favour!, picked: Math.min(most, (p.favour!.picked ?? 0) + n) } });
+  }
+  return next;
 }
 /** The one in hand. */
 export function favourNow(state: GameState, id: string): FavourNow | null {
   const a = visitProgress(state, id).favour;
   const f = a && visitOf(id)?.favours.find((x) => x.id === a.id);
   if (!a || !f) return null;
-  const needs = f.needs.map((need) => ({ need, qty: need.qty ?? 1, have: Math.floor(ownedCount(state, need.kind, need.key)) }));
+  const c = choiceOf(f);
+  const needs = f.needs.map((need) => {
+    const own = Math.floor(ownedCount(state, need.kind, need.key));
+    return need === c ? { need, qty: need.qty ?? 1, have: Math.min(own, Math.floor((a.picked ?? 0) / perChoice(need))), choice: true } : { need, qty: need.qty ?? 1, have: own };
+  });
   return { f, answer: a.answer, needs, ready: needs.every((n) => n.have >= n.qty) };
 }
 /** One they have not told you of: one at a time, and a day or so between. */
 export function nextFavour(state: GameState, id: string, now: number): VisitFavour | undefined {
   const p = visitProgress(state, id);
   if (p.favour || now - (p.favourAt ?? 0) < T.favourRestMs) return undefined;
-  return visitOf(id)?.favours.find((f) => !p.done?.[f.id]);
+  const within = (n: UNeed) => {
+    const spot = n.kind === "resource" ? nodeOf(n.key) : undefined;
+    return !spot || spot.reqLevel <= skillLevel(state, spot.skill) + T.reachLevels;
+  };
+  return visitOf(id)?.favours.find((f) => !p.done?.[f.id] && f.needs.every(within));
 }
 export const takeFavour = (state: GameState, id: string, favourId: string, answer: number): GameState =>
   visitProgress(state, id).favour || !visitOf(id)?.favours.some((f) => f.id === favourId) ? state : put(state, id, { favour: { id: favourId, answer } });

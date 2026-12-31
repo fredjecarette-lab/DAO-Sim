@@ -8228,7 +8228,8 @@ test("going to someone: everything they say is new, one thing leads to another, 
   const { checkVisits } = await import("./visit-check");
   const V = await import("../src/game/visits");
   const { tableProgress } = await import("../src/game/gameTable");
-  const { removeItems, ownedCount } = await import("../src/game/skillsEngine");
+  const { removeItems, ownedCount, performGatherActions } = await import("../src/game/skillsEngine");
+  const { GATHERING_NODES } = await import("../src/data/skills/nodes");
   const maidens = new Set<string>(Object.values(DOMAIN_COURTS).map((d) => d.companionId));
   assert.deepEqual(VISITS.flatMap((v) => checkVisits(v, maidens.has(v.id))), []);
   const ids = VISITS.flatMap((v) => [...v.scenes, ...v.topics, ...v.favours].map((x) => x.id));
@@ -8238,6 +8239,8 @@ test("going to someone: everything they say is new, one thing leads to another, 
   let now = new Date(2026, 11, 31, 12).getTime();
   const base = normalizeState(fresh());
   let g: GameState = { ...base, storyChapterIndex: 6, companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 50, trust: 40 })) };
+  for (const n of V.nextFavour(g, id, now)?.needs ?? []) assert.ok((GATHERING_NODES.find((x) => x.primaryDrop.key === n.key)?.reqLevel ?? 1) <= 1 + V.VISIT_TUNING.reachLevels, "nothing far past your craft");
+  g = { ...g, skillXp: Object.fromEntries(["foraging", "logging", "mining", "fishing", "hunting"].map((k) => [k, 5_000_000])) as GameState["skillXp"] };
   // You walk in on something, and it happens once.
   const first = V.visitScene(g, id, now)!;
   assert.ok(first && first.hour !== "night");
@@ -8282,6 +8285,16 @@ test("going to someone: everything they say is new, one thing leads to another, 
     assert.equal(V.nextFavour(g, id, now), undefined, "one at a time");
     assert.equal(V.doneFavour(g, id, 0, now), g, "nothing to make it of yet");
     for (const n of V.favourNow(g, id)!.needs) g = removeItems(g, n.need.kind, n.need.key, -n.qty);
+    // The main material is picked out by you after they asked: a full store does not answer it.
+    const choice = V.favourNow(g, id)!.needs.find((n) => n.choice);
+    if (choice) {
+      assert.ok(!V.favourNow(g, id)!.ready);
+      assert.equal(V.doneFavour(g, id, 0, now), g, "not picked yet");
+      const spot = GATHERING_NODES.find((n) => n.primaryDrop.key === choice.need.key)!;
+      const foreman = performGatherActions(g, spot, 4000, { player: false }, now).state;
+      assert.equal(V.favourNow(foreman, id)!.ready, false, "a foreman's sacks are not your choice");
+      g = performGatherActions(g, spot, 4000, { player: true }, now).state;
+    }
     assert.equal(V.visitNew(g, id, now), "favour");
     assert.equal(V.favourList(g)[0].id, id);
     const fond = g.companions.find((c) => c.id === id)!.affection;

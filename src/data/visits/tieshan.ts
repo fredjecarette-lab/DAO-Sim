@@ -264,8 +264,8 @@ export const VISIT_TIESHAN: VisitWords = {
     },
     {
       id: "tieshan_vf_knocker",
-      title: "Something to knock with",
-      glyph: "叩",
+      title: "A hand on the gate",
+      glyph: "手",
       ask: "What are you looking at in the snow?",
       asked: "He’s down on one knee outside the gate, with the lantern. He doesn’t get up. He moves his hand, so that you’ll keep to the side.\n\nThere’s a line of prints coming up the road. They’re small, and one boot has a hole in it. They come right to the oak. They’ve stood there; the snow’s all trodden. Then they go away again. “There’s two or three a month,” says Tie Shan. “I find them mornings. They’ve come all this way, and got to there.” He puts his palm on the gate where a hand might. It’s twenty feet high and it’s studded with iron. “I had a go, Sect Master. I stood here and I thought, now, knock. And I thought, on *that*?” He rubs his knuckles. “It’s a good gate. It’s got nothing on it that says you could.”",
       answers: [

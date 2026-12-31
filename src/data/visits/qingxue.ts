@@ -116,7 +116,7 @@ export const VISIT_QINGXUE: VisitWords = {
         {
           label: "“Tell Azure Peak what you never told them.”",
           tone: "demon",
-          reply: "“There is a list,” she says. “Don’t READ it, lovey,” says Madam Kang. So Qingxue turns to the north, where the Peak is, nine days off, behind the clouds. You see the breath go in, and down, and down. “I WAS COLD!” It hits the wood like a door. “I WAS COLD, AND THE PORRIDGE WAS SALT!” There’s a silence, with bark falling in it. She stands with her fists shut, waiting. Nothing comes down out of the sky. “There were eleven more,” says Su Qingxue presently, in a hoarse, surprised little voice. “I believe that that was all of them.”",
+          reply: "“There is a list,” she says. “Don’t READ it, lovey,” says Madam Kang. And Qingxue turns to the north, where the Peak is, nine days off, behind the clouds. You see the breath go in, and down, and down. “I WAS COLD!” It hits the wood like a door. “I WAS COLD, AND THE PORRIDGE WAS SALT!” There’s a silence, with bark falling in it. She stands with her fists shut, waiting. Nothing comes down out of the sky. “There were eleven more,” says Su Qingxue presently, in a hoarse, surprised little voice. “I believe that that was all of them.”",
         },
       ],
     },

@@ -7,11 +7,12 @@ import { formatDuration } from "../../data/timedActions";
 import type { Undertaking } from "../../data/undertakings";
 import type { UNeed } from "../../data/undertakings/types";
 import { tableDress, tableSeat } from "../../game/gameTable";
-import { undertakingWaits, type UnderNow } from "../../game/undertakings";
+import { undertakingProgress, undertakingWaits, type UnderNow } from "../../game/undertakings";
 import type { GameState } from "../../types/game";
 import { placeArt } from "../reign/reignView";
 import { roman } from "../story/storyShared";
 import { CARD_EYE, CARD_FACE, TableFigure } from "../table/TableFigure";
+import { undertakingArtPosition } from "../../data/undertakings/artFocus";
 import { cx } from "../ui";
 
 export const needName = (n: UNeed): string =>
@@ -59,12 +60,13 @@ export const UndertakingCard: React.FC<{ game: GameState; x: UnderNow; now: numb
   if (!c) return null;
   const art = underArt(x);
   const d = tableDress(game, c, now, tableSeat(game, c.id));
-  const waits = undertakingWaits(game, c.id, now);
+  // Somebody who has something to ask but whom you have not heard out yet is in no hurry: no mark.
+  const waits = undertakingWaits(game, c.id, now) && Boolean(undertakingProgress(game, c.id));
   const painted = x.p.doneAt && artFor("undertakings", x.u.id, "mid");
   return (
     <button type="button" onClick={onOpen} className={cx("ut-card cs-dark pressable relative block w-full overflow-hidden text-left", className)}>
       <span aria-hidden className="absolute inset-0 overflow-hidden bg-[#1a1310]">
-        {art && <img src={art} alt="" decoding="async" loading="lazy" className="h-full w-full object-cover" />}
+        {art && <img src={art} alt="" decoding="async" loading="lazy" className="h-full w-full object-cover" style={painted ? { objectPosition: undertakingArtPosition(x.u.id) } : undefined} />}
         <span className="tn-shade absolute inset-0" />
       </span>
       {!painted && <TableFigure url={d.url} cut={d.slot ? `${c.id}_${d.slot}` : undefined} alt={c.name} at={0.79} share={CARD_FACE} eyeAt={CARD_EYE} className="absolute inset-0" />}

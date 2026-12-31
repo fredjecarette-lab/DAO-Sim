@@ -3,6 +3,7 @@ import { haptic } from "../../utils/haptics";
 import { InkIcon, InkIconName, Sheet } from "../ui";
 import { setPref, usePref } from "../../game/prefs";
 import { skipWhileClosed } from "../../utils/closedSheet";
+import { NewsDot } from "../WhatsNewSheet";
 
 interface MenuSheetProps {
   open: boolean;
@@ -11,6 +12,7 @@ interface MenuSheetProps {
   onToggleSound: () => void;
   onOpenGuide: () => void;
   onOpenSettings: () => void;
+  onOpenNews: () => void;
   onOpenWardrobe: () => void;
   /** Unset while the tale hasn't shown the wheel yet (a story-led game). */
   onOpenSamsara?: () => void;
@@ -61,6 +63,7 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
   onToggleSound,
   onOpenGuide,
   onOpenSettings,
+  onOpenNews,
   onOpenWardrobe,
   onOpenSamsara,
   onOpenCodex,
@@ -72,6 +75,18 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
   return (
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
+    <Row
+      icon="lantern"
+      label="What’s new"
+      sub="Each addition and how to begin it"
+      onClick={onOpenNews}
+      trailing={
+        <span className="flex shrink-0 items-center gap-2">
+          <NewsDot />
+          <InkIcon name="chevronRight" size={16} className="text-ink-3" />
+        </span>
+      }
+    />
     <Row icon="search" label="Find an item" sub="Where each thing is made or found" onClick={onOpenFinder} />
     <Row icon="journal" label="Names & lore" sub="People and places you have met" onClick={onOpenNames} />
     <Row

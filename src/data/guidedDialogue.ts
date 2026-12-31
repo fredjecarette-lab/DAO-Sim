@@ -24,7 +24,7 @@ import { friendBeatNotes, isFriendBeat } from "./companions/friendBeats";
 import { absentCostars, missingCostars } from "./companions/costars";
 import { introOf } from "./storyIntro";
 import { textFlags, variedText } from "../game/stepVariants";
-import { nextTalkIn, talkedRecently } from "../game/socialClock";
+import { nextTalkIn, talkClock, talkedRecently, talkJustEnded } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionMoment, CompanionTalk, ReachOutNote } from "../types/companionStory";
@@ -2853,7 +2853,7 @@ export function getDynamicConversationBeat(
 
   // One conversation a day. Right after it, show how it ended; later, say so plainly
   // (and never preview the next one).
-  if (talkedRecently(state, companion.id)) {
+  if (talkedRecently(state, companion.id) || (beatStep > 0 && talkJustEnded(state, companion.id))) {
     const lastId = progress?.completedEpisodes?.[(progress?.completedEpisodes?.length ?? 0) - 1];
     const talk = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === lastId);
     const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId) ?? (lastId ? dreamBeatById(state, companion.id, lastId) ?? undefined : undefined);
@@ -3157,7 +3157,7 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   if (u.minMilestones && milestonesDone(c, state) < u.minMilestones)
     return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
   if (u.restHours) {
-    const last = state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0;
+    const last = talkClock(state, c.id);
     const left = last + talkRestMs(u.restHours) - Date.now();
     if (last && left > 0) return `in about ${Math.ceil(left / 3_600_000)}h`;
   }
@@ -3350,7 +3350,7 @@ export function isTalkUnlocked(
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
   if (u.restHours) {
-    const last = state.companionStoryProgress?.[companion.id]?.lastCompletedAt ?? 0;
+    const last = talkClock(state, companion.id);
     if (last && Date.now() - last < talkRestMs(u.restHours)) return false;
   }
   if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;

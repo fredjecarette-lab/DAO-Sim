@@ -3,10 +3,11 @@ import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import React, { useRef, useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
-import { Button, FoldToggle, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
+import { Button, FoldToggle, InkIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
 import { Toggle } from "./ui/Toggle";
 import { haptic } from "../utils/haptics";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { NewsDot } from "./WhatsNewSheet";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
 import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
@@ -25,6 +26,7 @@ interface SettingsModalProps {
   onClose: () => void;
   onImportSave: (rawJson: string) => { ok: boolean; error?: string };
   onResetSave: () => void;
+  onOpenNews: () => void;
   /** Sound effects (the same switch as in the Menu). */
   muted?: boolean;
   onToggleSound?: () => void;
@@ -48,6 +50,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
   onClose,
   onImportSave,
   onResetSave,
+  onOpenNews,
   muted,
   onToggleSound,
 }) => {
@@ -178,6 +181,23 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
       leading={<Seal glyph="設" tone="ink" size={30} />}
       closeLabel="Close settings"
     >
+      <button
+        type="button"
+        onClick={() => {
+          close();
+          onOpenNews();
+        }}
+        className="pressable mb-4 flex min-h-[48px] w-full items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2 text-left"
+      >
+        <Seal glyph="新" tone="vermilion" size={30} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14px] font-semibold text-ink">What’s new</span>
+          <span className="block text-[12px] text-ink-3">Each addition and how to begin it</span>
+        </span>
+        <NewsDot />
+        <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
+      </button>
+
       <section>
         <ScrollHeader title="Theme" level={4} />
         <div role="radiogroup" aria-label="Theme" className="mb-4 mt-2 grid grid-cols-3 gap-1.5">

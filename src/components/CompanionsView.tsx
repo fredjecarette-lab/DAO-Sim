@@ -27,7 +27,7 @@ import {
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
 import { Button, Chip, EmptyState, FadeSwitch, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
-import { CompanionCard, companionStatus, sameCard, type RosterEntryProps } from "./companions/CompanionCard";
+import { CompanionCard, companionStatus, keeps, sameCard, type RosterEntryProps } from "./companions/CompanionCard";
 import { RosterGrid, type RosterView } from "./companions/RosterGrid";
 
 const ROSTER_VIEW_KEY = "dao:roster-view";
@@ -42,6 +42,8 @@ import { ReignTalesPanel } from "./reign/ReignTalesPanel";
 import { FavoursPanel } from "./visit/FavourCard";
 import { UndertakingsPanel } from "./undertakings/UndertakingsPanel";
 import { storiesWaiting } from "../game/stories";
+import { WaitsOnYou } from "./companions/WaitsOnYou";
+import { TiesPanel } from "./ties/TiesPanel";
 import { isMilestoneMet } from "./companions/shared";
 
 export type CompSubTab = "roster" | "stories" | "pavilion" | "pulse";
@@ -449,7 +451,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const showCourt = recruitedLadies.length > 1 || Boolean(favoriteComp) || unreadIds.length > 0;
   const householdPanel = household ? <HouseholdPanel game={gameState} embedded={showCourt} {...household} /> : null;
 
-  // Someone waiting (a new talk, a heart event, her thread, at the gate) comes first, then the Inner Circle.
+  // Someone who needs you (someone waits on them, a heart event, her thread, at the gate) comes first, then the Inner
+  // Circle. A new talk is no reason to move up: it keeps.
   const waitingIds = new Set(
     filteredCompanions
       .filter((c) => {
@@ -457,7 +460,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         const entry: RosterEntryProps = { c, gameState, unread: unreadIds.includes(c.id), ...cardInfo(c), onOpen: () => {} };
         const last = waitingSeen.current.get(c.id);
         if (last && sameCard(last.entry, entry)) return last.waiting;
-        const waiting = companionStatus(c, gameState, entry) !== null;
+        const status = companionStatus(c, gameState, entry);
+        const waiting = status !== null && !keeps(status);
         waitingSeen.current.set(c.id, { entry, waiting });
         return waiting;
       })
@@ -468,6 +472,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const rosterList = (
     <div className="space-y-4">
+      <WaitsOnYou game={gameState} onPerson={setOpenId} />
       {showCourt ? (
         <InnerCourtPanel
           ladiesCount={recruitedLadies.length}
@@ -761,6 +766,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
         {subTab === "stories" && (
           <div className="space-y-4">
+            <TiesPanel game={gameState} />
             <UndertakingsPanel game={gameState} />
             <FavoursPanel game={gameState} />
             <ReignTalesPanel game={gameState} />

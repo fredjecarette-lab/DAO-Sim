@@ -62,9 +62,11 @@ export const StoryStage: React.FC<{
   keptAfter?: (i: number) => { title: string; text: string } | undefined;
   /** The button that closes it after an answer, and after the last page of a story told again. */
   closing: string;
+  /** After an answer: straight on to where it leads, beside the button that leaves it for later. */
+  goOn?: { label: string; run: () => void };
   grand?: boolean;
   onClose: () => void;
-}> = ({ game, cast: ids, label, card, steps: given, onAnswer, gains, keptAfter, closing, grand, onClose }) => {
+}> = ({ game, cast: ids, label, card, steps: given, onAnswer, gains, keptAfter, closing, goOn, grand, onClose }) => {
   const [title, setTitle] = useState(true);
   const [at, setAt] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -76,7 +78,11 @@ export const StoryStage: React.FC<{
   const [won] = useState(() => steps.at(-1)?.answers?.map((_, i) => gains?.(i) ?? []) ?? []);
   const step = steps[at];
   const paint = placeArt(step.place.art);
-  const { sceneClass, leave } = useSceneLayer(onClose);
+  const onward = useRef(false);
+  const { sceneClass, leave } = useSceneLayer(() => {
+    onClose();
+    if (onward.current) goOn?.run();
+  });
   useEffect(() => claimEscape(60, leave, true), [leave]);
   useEffect(() => {
     if (!title) return;
@@ -192,9 +198,27 @@ export const StoryStage: React.FC<{
                             ))}
                           </p>
                         )}
-                        <Button variant="primary" block onClick={leave}>
-                          {closing}
-                        </Button>
+                        {goOn ? (
+                          <div className="flex gap-2">
+                            <Button variant="ghost" className="shrink-0" onClick={leave}>
+                              {closing}
+                            </Button>
+                            <Button
+                              variant="primary"
+                              className="flex-1"
+                              onClick={() => {
+                                onward.current = true;
+                                leave();
+                              }}
+                            >
+                              {goOn.label}
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button variant="primary" block onClick={leave}>
+                            {closing}
+                          </Button>
+                        )}
                       </>
                     ) : at >= steps.length - 1 ? (
                       <Button variant="primary" block onClick={leave}>

@@ -8311,6 +8311,99 @@ test("going to someone: everything they say is new, one thing leads to another, 
   assert.deepEqual(TABLES.map((t) => t.id).filter((id) => !visitOf(id)), [], "everyone can be gone to");
 });
 
+test("the stories between your people are whole, go from one to the next, and leave something standing", async () => {
+  const { TIES, tieOf } = await import("../src/data/ties");
+  const { STANDING } = await import("../src/data/standing");
+  const { UNDERTAKINGS } = await import("../src/data/undertakings");
+  const { VISITS } = await import("../src/data/visits");
+  const { checkTie, checkStanding } = await import("./tie-check");
+  const Ti = await import("../src/game/ties");
+  const S = await import("../src/game/standing");
+  const { standingWork } = await import("../src/game/standingWork");
+  const { waitsOnYou, waitedOn } = await import("../src/game/waitingOn");
+  const { hallWorkMult } = await import("../src/data/sectBuildings");
+  const { syncReign, annalEntries } = await import("../src/game/reign");
+  const base = normalizeState(fresh());
+  const ids = new Set(base.companions.map((c) => c.id));
+  assert.ok(TIES.length >= 28);
+  assert.equal(new Set(TIES.map((t) => t.id)).size, TIES.length);
+  assert.deepEqual(TIES.flatMap((t) => checkTie(t, ids)), []);
+  const talkIds = TIES.flatMap((t) => t.later.map((l) => l.talk.id));
+  assert.equal(new Set(talkIds).size, talkIds.length);
+  for (const t of TIES) {
+    if (t.from?.made) assert.ok(UNDERTAKINGS.some((u) => u.id === t.from!.made), t.id);
+    if (t.from?.favour) assert.ok(VISITS.some((v) => v.favours.some((f) => f.id === t.from!.favour)), `${t.id}: ${t.from.favour}`);
+  }
+  // Everything finished has its place, its look and somebody at it.
+  assert.deepEqual(UNDERTAKINGS.filter((u) => !STANDING[u.id]).map((u) => u.id), []);
+  assert.deepEqual(UNDERTAKINGS.flatMap((u) => checkStanding(u.id, STANDING[u.id], u, ids)), []);
+  let now = Date.UTC(2026, 11, 31, 9);
+  assert.deepEqual(Ti.tieList(base, now), [], "nobody has come yet");
+  let g: GameState = { ...base, storyChapterIndex: 5, realmStatus: Object.fromEntries(REALM_TARGETS.map((r) => [r.id, "dominated" as const])), companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 20, trust: 20 })) };
+  const offered = Ti.tieList(g, now);
+  assert.ok(offered.length === 1 && offered[0].at === 0 && !offered[0].tie.from);
+  const t = offered[0].tie;
+  g = Ti.answerTie(g, t.id, 1, now);
+  assert.equal(Ti.tieList(g, now).length, 1, "the next one does not come up at once");
+  assert.equal(Ti.tieList(g, now + Ti.TIE_TUNING.gapMs).length, 2);
+  // The first waits on the second, and that is what the roster says.
+  const next = Ti.tieNow(g, t.id, now)!;
+  assert.equal(next.waits, t.steps[0].who);
+  g = syncReign(g, now); // the Chronicle is open before it ends
+  now += (t.steps[1].rest ?? 0) * 3_600_000;
+  assert.ok(waitedOn(g, t.steps[1].who, now));
+  assert.ok(waitsOnYou(g, now).some((w) => w.tie === t.id && w.from === t.steps[0].who && w.who === t.steps[1].who));
+  for (let i = 1; i < t.steps.length; i++) {
+    now += (t.steps[i].rest ?? 0) * 3_600_000;
+    g = Ti.answerTie(g, t.id, 2, now);
+  }
+  assert.ok(tieOf(t.id) && Ti.tieRun(g, t.id) && !Ti.tieNow(g, t.id, now));
+  assert.equal(Ti.tieEnding(g, t.id), t.ends[2]);
+  assert.ok(g.stones > base.stones);
+  const at = Array.isArray(t.mark.at) ? t.mark.at[2] : t.mark.at;
+  const thing = S.standingAt(g, at)[0];
+  assert.ok(thing.name === t.mark.name && S.seenNow(thing, now) && thing.look.length > 30);
+  assert.equal(standingWork(g, at), 0.02);
+  assert.ok(Math.abs(hallWorkMult(g, at) - hallWorkMult({ ...g, ties: undefined }, at) - 0.02) < 1e-9);
+  assert.ok(Ti.tieTalks(g, t.cast[0]).length > 0);
+  g = syncReign(g, now);
+  assert.ok(annalEntries(g).some((e) => e.key === `tie:${t.id}` && e.text.length > 20));
+  assert.deepEqual(normalizeState(JSON.parse(JSON.stringify(g))).ties, g.ties);
+  // Every last one can be brought home, whatever is answered.
+  g = { ...g, undertakings: Object.fromEntries(UNDERTAKINGS.map((u) => [u.id, { at: u.chapters.length, phase: "open", answers: {}, readyAt: 0, doneAt: now } as never])), visits: Object.fromEntries([...ids].map((id) => [id, { n: 1, done: Object.fromEntries(TIES.flatMap((x) => (x.from?.favour?.startsWith(`${id}_`) ? [[x.from.favour, { made: 0, said: 0, at: now }]] : []))) } as never])) };
+  for (let k = 0; k < 400 && Ti.tiesLeft(g); k++) {
+    now += 6 * 3_600_000;
+    for (const x of Ti.tieReady(g, now)) g = Ti.answerTie(g, x.tie.id, k % 3, now);
+  }
+  assert.equal(Ti.tiesLeft(g), 0);
+  for (const place of ["grand_gate", "abode", "alchemy_hall"]) for (const x of S.standingAt(g, place)) assert.ok(x.look && !/undefined|\{nick\}/.test(x.look + x.seen.join()), x.key);
+});
+
+test("nobody has to be gone to every day: talks and the table's rounds save up", async () => {
+  const { talkClockAfter, TALK_BANK } = await import("../src/game/socialClock");
+  const { roundPays, finishRound } = await import("../src/game/gameTable");
+  const t0 = Date.UTC(2026, 11, 20, 12);
+  let s = normalizeState(fresh());
+  const talk = (now: number) => (s = { ...s, companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, completedEpisodes: [], lastCompletedAt: now, restFrom: talkClockAfter(s, "linyue", now) } } });
+  talk(t0);
+  assert.ok(talkedRecently(s, "linyue", t0 + 3600_000));
+  const back = t0 + 5 * 86_400_000;
+  let had = 0;
+  while (!talkedRecently(s, "linyue", back) && had < 9) (talk(back), had++);
+  assert.equal(had, TALK_BANK.keep + 1);
+  let g: GameState = { ...s, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
+  let paid = 0;
+  const play = (now: number) => {
+    while (roundPays(g, "linyue", "won", now) && paid < 99) (g = finishRound(g, "linyue", "tiles" as never, "won", now), paid++);
+    const n = paid;
+    paid = 0;
+    return n;
+  };
+  assert.equal(play(t0), 5);
+  assert.equal(play(t0 + 86_400_000), 5);
+  assert.equal(play(t0 + 9 * 86_400_000), 15);
+});
+
 test("undertakings are whole, go from the asking to the finished thing, and what you answered stays", async () => {
   const { UNDERTAKINGS, undertakingOf } = await import("../src/data/undertakings");
   const { WORK_TALK } = await import("../src/data/workTalk");
@@ -8539,4 +8632,22 @@ test("the Forge clears its racks by itself, and never a worn, kept, finer or fus
   const few = { ...g, autoSmelt: "Spirit" as const, inventoryGear: gear.slice(0, 50) };
   assert.equal(stepAutoSmelt(few), few, "the racks have room");
   assert.ok(Array.isArray(fusePlans(out)));
+});
+
+test("What's new: a fresh game is told what opens each thing, and a full court can go to all of it", async () => {
+  const { WHATS_NEW } = await import("../src/data/whatsNew");
+  const { newsStatus, NEWS_LATEST } = await import("../src/game/whatsNew");
+  const items = WHATS_NEW.flatMap((u) => u.items);
+  assert.equal(new Set(items.map((x) => x.id)).size, items.length, "ids are unique");
+  assert.equal(NEWS_LATEST, [...WHATS_NEW.map((u) => u.id)].sort().at(-1), "newest first");
+  const now = Date.now();
+  const f = fresh();
+  for (const x of items) {
+    const st = newsStatus({ ...f, storyLed: true }, x, now);
+    assert.ok(!st.tried, `${x.id}: not tried in a fresh game`);
+    if (!st.open) assert.ok(!st.go, `${x.id}: no button to a shut door`);
+  }
+  const full = { ...f, storyLed: false, storyChapterIndex: 11, companions: f.companions.map((c) => ({ ...c, recruited: true, affection: 100, trust: 100 })) };
+  for (const x of items.filter((k) => k.go && k.id !== "beyond" && k.id !== "speciality")) assert.ok(newsStatus(full, x, now).go, `${x.id}: leads somewhere`);
+  for (const id of ["visits", "beside", "pastimes"] as const) assert.ok(newsStatus(full, items.find((x) => x.id === id)!, now).go, `${id}: someone to go to`);
 });

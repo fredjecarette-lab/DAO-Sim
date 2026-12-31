@@ -80,7 +80,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
               : nextOpen
               ? <>Ready: <b className="text-ink">{next.title}</b></>
               : <>Next talk {lockHint(next, c, gameState, done)}</>}
-            <span className="mt-0.5 block text-[11px] text-ink-3">A new talk every ~10 h</span>
+            <span className="mt-0.5 block text-[11px] text-ink-3">A new talk every ~10 h · up to three save up</span>
           </InfoRow>
         )}
         {court && (

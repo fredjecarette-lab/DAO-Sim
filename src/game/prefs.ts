@@ -20,6 +20,8 @@ export interface Prefs {
   loreLinks?: boolean;
   /** The last story scene whose “ready” slip was shown, so it is said once, not again at every launch. */
   storyFlashFor?: string;
+  /** The newest update read in What's new (data/whatsNew.ts), so its dot shows once an update. */
+  newsSeen?: string;
 }
 
 const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "", muted: false, storyFlashFor: "", loreLinks: true };

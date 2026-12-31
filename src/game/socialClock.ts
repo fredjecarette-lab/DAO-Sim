@@ -77,15 +77,36 @@ export function countSocial(state: GameState, kind: "whisper" | "observed" | "me
   return { ...state, socialDay: next };
 }
 
+/**
+ * What they saved up: a talk not had is not a talk lost. Their clock stands where the last talk left it, and moves on
+ * one day's worth with each: whoever you have not been to for three days has up to three talks for you, one after the
+ * other (owner, 31 Dec 2026: “I feel like I have to talk to each every day in fear of missing out”).
+ */
+export const TALK_BANK = { dayMs: 20 * 3600 * 1000, keep: 2 };
+export const talkClock = (state: Pick<GameState, "companionStoryProgress">, companionId: string): number => {
+  const p = state.companionStoryProgress?.[companionId];
+  return p?.restFrom ?? p?.lastCompletedAt ?? 0;
+};
+/** Their clock after a talk that ends now. */
+export function talkClockAfter(state: Pick<GameState, "companionStoryProgress">, companionId: string, now: number): number {
+  const was = talkClock(state, companionId);
+  return was ? Math.min(now, Math.max(was + TALK_BANK.dayMs, now - TALK_BANK.keep * TALK_BANK.dayMs)) : now;
+}
+/** A talk has only just ended and its last words are still on the page. */
+export const talkJustEnded = (state: Pick<GameState, "companionStoryProgress">, companionId: string, now = Date.now()): boolean => {
+  const p = state.companionStoryProgress?.[companionId];
+  return Boolean(p?.lastCompletedAt && !p.inEpisode && now - p.lastCompletedAt < 30 * 60_000);
+};
+
 /** Has the player already had this companion's conversation for now? (real time) */
 export function talkedRecently(state: GameState, companionId: string, now = Date.now()): boolean {
-  const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt;
+  const at = talkClock(state, companionId);
   return Boolean(at && now - at < talkEveryMs(state));
 }
 
 /** When their next conversation is ready, in plain words ("in about 5 hours"). */
 export function nextTalkIn(state: GameState, companionId: string, now = Date.now()): string {
-  const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt ?? 0;
+  const at = talkClock(state, companionId);
   const left = at + talkEveryMs(state) - now;
   if (left <= 0) return "now";
   const h = Math.ceil(left / 3600_000);
@@ -96,7 +117,7 @@ export function nextTalkIn(state: GameState, companionId: string, now = Date.now
  * The real rest a talk asks after the previous one (its authored `restHours`), paced for one session a day:
  * "a day" is 20 hours (so playing at the same time tomorrow, a little earlier, still finds it), and no rest is
  * longer than 36 hours (a 72-hour wait read as the story stalling). The rest only starts when you finish a talk,
- * so leaving her alone pauses her story; nothing queues up.
+ * so leaving her alone pauses her story; what you did not come for is kept, two days of it (`TALK_BANK`).
  */
 export function talkRestMs(restHours: number): number {
   const h = restHours <= 24 ? Math.min(restHours, 20) : Math.min(36, restHours * 0.6);

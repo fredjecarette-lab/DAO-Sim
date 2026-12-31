@@ -34,7 +34,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2047.6 on 31 Dec, so about 6 MiB are left: make room before the next art batch; 2053.4 late on 31 Dec with the undertakings and visits: text packs to a third, so the APK is reckoned at 2043 MiB; build into `dist` itself, another --outDir leaves out the 108 MiB of `src/assets`). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, and eight more since 30 Dec) at q90 in the bundle only;
-  the other originals are phone-sized and near WebP q90, so more room means a real choice.
+  the other originals are phone-sized and near WebP q90, so more room means a real choice. Since 31 Dec
+  2026 the bundle carries the icon folders (`ICON_ART`: items, gear, trophies, keepsakes, cubs, seals…) at 640 px, never drawn over 162 px
+  tall: a view that shows one larger must take its folder off that list. That made room for the undertakings (sizes in the release notes above
+  are from before it). The release has 30 minutes in all and the picture step takes about 14 of them: keep an eye on both.
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
 ## Art
@@ -304,9 +307,18 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   sized in minutes of work), minutes at a craft with them beside you, a minigame together, and what comes of it. Answers are kept and turn later pages (`by`), the thing's look, the Chronicle's line and talk at tables (`later`).
   A poor making is part of the story, never a failure. A new companion needs all three files below (a test fails without). `npx tsx scripts/story-check.ts <id>` checks a file: lengths, keys, levels, places (never a
   chamber or throne painting: she is already in it).
+- Between them (owner, 31 Dec 2026: “another character is waiting on someone else, like they nudge you to talk to someone so their stuff progresses”): stories that hop between two or three of your people, words `data/ties/`
+  (types.ts explains every field), rules `game/ties.ts`, screens `components/ties/` (opened with `openTie(id)`). Two at once, a new one 6 h after the last began, nothing expires. Each leaves a **mark** in a hall.
+  `npx tsx scripts/tie-check.ts tiesA standingA` checks files; the tests check all. Paintings of the marks `ties/<id>` (16:9, "mid"; until painted, the place with its seal): `TIES_BRIEF.md`, from `npx tsx scripts/ties-brief.ts --zip <out>`.
+- What stands in the sect (`data/standing/`, `game/standing.ts`, `standing/StandingCard.tsx` on hall pages, the Abode, a maiden's hall): every finished undertaking and tie has a place, its look by your answers, and sights of who is
+  at it (changing every 6 h, only people in your court). Each speeds its hall's work 2%, to 10% (`game/standingWork.ts`, read in `hallWorkMult`). A new undertaking needs an entry (a test fails without).
+- No round to make (owner, 31 Dec 2026: “I feel like I have to talk to each every day in fear of missing out”): talks save up (`talkClock`, `TALK_BANK`, game/socialClock.ts: up to three after three days away), so do the game table's paid
+  rounds (two days, `paidToday`). The roster's red seal and top places are only for those who need you (`companionStatus`; a new talk `keeps`: a green dot); `game/waitingOn.ts` + `companions/WaitsOnYou.tsx` name them. Never bring back a badge for a mere new talk.
 - Whoever works beside you talks (`game/workTalk.ts`, words `data/workTalk/<id>.ts`, strip `skills/WorkCompany.tsx`): the undertaking's asides, conversations in parts that go on from day to day, their table's news and gossip,
   remarks on the craft. Each once; with nothing new they work on in silence (owner: “a limited set of dialogue it loops”). A realm maiden's own pastime: `data/tables/pastimes/<id>.ts`.
-- What each of them made with you has a painting `undertakings/<companion id>` (16:9, "mid" in cards; the reward; until painted, the place): `UNDERTAKINGS_BRIEF.md`, from `npx tsx scripts/undertakings-brief.ts --zip <out>`.
+- What each of them made with you has a painting `undertakings/<companion id>` (16:9, "mid" in cards; the reward; until painted, the place): `UNDERTAKINGS_BRIEF.md`, from `npx tsx scripts/undertakings-brief.ts --zip <out>`. All 41 placed 31 Dec 2026; where each one’s subject stands (the log’s square tile, the wide card) is in `data/undertakings/artFocus.ts`.
+- What's new (Settings and the Menu; owner, 31 Dec 2026: “a rundown of all what is new and how to activate … handy to have in game”): `data/whatsNew.ts` (what it is, how to begin,
+  what it needs, a button to it, by release, newest first), `game/whatsNew.ts` (open yet? tried? whom to go to), `components/WhatsNewSheet.tsx`. **Every release that adds something adds its lines there.**
 - The Abode's one suggestion (`game/tonight.ts`, `shell/TonightCard.tsx`): a new thing to do joins its deck rather than getting a chip or a card of its own. What still lies ahead is counted, never told
   (`game/roadAhead.ts`, on the Path and before a breakthrough): owner, 31 Dec 2026, “worried I am getting close to the end”.
 - She plays, too (owner, 30 Dec 2026: “react to the gameplay and tease or strategise”): each game names the move it just saw (`game/tableGames/cues.ts`, `onBeat`'s third argument) and a maiden has

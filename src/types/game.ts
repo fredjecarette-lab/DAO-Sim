@@ -1609,6 +1609,8 @@ export interface GameState {
     {
       lastCompletedEpisodeDay: number;
       lastCompletedAt?: number;
+      /** Their talks' own clock, which runs behind when you have been away: what they saved up (game/socialClock.ts). */
+      restFrom?: number;
       completedEpisodes: string[];
       /** A talk left half-way: which one, how many of its parts are answered, and the replies used. */
       inEpisode?: { id: string; step: number; used: string[] };
@@ -1709,6 +1711,8 @@ export interface GameState {
   undertakings?: Record<string, import("../game/undertakings").UndertakingProgress>;
   /** What you have talked of when you went to each companion, and the small thing they asked (game/visits.ts). */
   visits?: Record<string, import("../game/visits").VisitProgress>;
+  /** What you carry between your people (game/ties.ts). */
+  ties?: import("../game/ties").TiesState;
   /** What was said while they worked beside you (game/workTalk.ts), by companion id. */
   workTalk?: Record<string, import("../game/workTalk").WorkTalkProgress>;
   /** What the Abode suggested today and you have done or put by (game/tonight.ts). */

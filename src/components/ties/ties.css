@@ -1,0 +1,6 @@
+/* Between them (ties/, companions/WaitsOnYou.tsx) and what stands in the sect (standing/StandingCard.tsx). */
+.tie-thread { display: inline-flex; gap: 3px; }
+.tie-thread i { width: 4px; height: 4px; border-radius: 50%; background: #c9973f; }
+.tie-thread i:nth-child(1) { opacity: 0.45; }
+.tie-thread i:nth-child(2) { opacity: 0.7; }
+.st-slip { box-shadow: 0 0 0 1px rgb(176 132 56 / 0.4), 0 4px 12px -9px rgb(15 11 8 / 0.5); }

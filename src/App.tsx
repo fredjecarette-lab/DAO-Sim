@@ -1,6 +1,8 @@
 import { passTonight, tonightDeck, type Tonight } from "./game/tonight";
 import { TonightCard } from "./components/shell/TonightCard";
 import { ReignTaleHost } from "./components/reign/ReignTaleHost";
+import { TieHost } from "./components/ties/TieHost";
+import { openTie } from "./utils/tieOpen";
 import { UndertakingHost } from "./components/undertakings/UndertakingHost";
 import { openUndertaking } from "./utils/undertakingOpen";
 import { VisitHost } from "./components/visit/VisitHost";
@@ -75,9 +77,10 @@ import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from 
 import { PavilionGatheringPanel } from "./components/PavilionGatheringPanel";
 import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
+import { WhatsNewSheet } from "./components/WhatsNewSheet";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
-import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkedRecently } from "./game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkClockAfter, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce, venturesKnown } from "./game/patronage";
 import { collectAllParcels, collectParcel, stepVentures } from "./game/ventureReturns";
@@ -754,6 +757,7 @@ export default function App() {
   const [realmPageId, setRealmPageId] = useState<string | null>(null);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [newsOpen, setNewsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
   // The epilogue scene: opens after the ending's outcome scene closes, and from the story scroll / Chronicle.
   const [epilogueOpen, setEpilogueOpen] = useState(false);
@@ -3209,6 +3213,7 @@ export default function App() {
             [companionId]: {
               lastCompletedEpisodeDay: prev.day,
               lastCompletedAt: Date.now(),
+              restFrom: talkClockAfter(prev, companionId, Date.now()),
               completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
                 ? prevProg.completedEpisodes
                 : [...prevProg.completedEpisodes, episodeMeta.episodeId],
@@ -3968,7 +3973,7 @@ export default function App() {
   // Counted with every other open scene (utils/windowNav.ts), so closing one never lifts another's cover.
   useEffect(() => (sceneCover ? holdSceneCover() : undefined), [sceneCover]);
   const somethingOpen =
-    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || newsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
     storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId) ||
@@ -3986,7 +3991,7 @@ export default function App() {
   // A gathering moment or a masterwork (game.pendingMoment) shows once nothing bigger is open; it may sit over
   // a skill page, since that is where you gather and forge.
   const momentBlocked =
-    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || newsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
     Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
     // Scenes of the court (a venture's trouble, a seal rite, an audience) are never interrupted either.
@@ -4138,6 +4143,7 @@ export default function App() {
   const tonight = boot.phase === "done" && featureOpen(game, "companions") ? tonightDeck(game, Date.now()) : [];
   const openTonight = (x: Tonight) => {
     if (x.kind === "tale") return openReignTale(x.tale.tale.id);
+    if (x.kind === "tie") return openTie(x.tie.tie.id);
     if (x.kind === "pastime" || x.kind === "table") return openGameTable(x.companionId);
     if (x.kind === "undertaking") return openUndertaking(x.companionId);
     if (x.kind === "visit") return openVisit(x.companionId);
@@ -5004,6 +5010,10 @@ export default function App() {
           setMenuOpen(false);
           setSettingsOpen(true);
         }}
+        onOpenNews={() => {
+          setMenuOpen(false);
+          setNewsOpen(true);
+        }}
         onOpenWardrobe={() => {
           setMenuOpen(false);
           setCreatorTab("wardrobe");
@@ -5301,9 +5311,11 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         onImportSave={handleImportSave}
         onResetSave={handleResetSave}
+        onOpenNews={() => setNewsOpen(true)}
         muted={muted}
         onToggleSound={toggleSound}
       />
+      <WhatsNewSheet open={newsOpen} game={game} onClose={() => setNewsOpen(false)} />
 
       {creatorMounted && (
         <CharacterCreatorModal
@@ -5447,6 +5459,7 @@ export default function App() {
       />
       <TableHost game={game} setGame={setGame} />
       <ReignTaleHost game={game} setGame={setGame} />
+      <TieHost game={game} setGame={setGame} />
       <UndertakingHost game={game} setGame={setGame} onJump={handleActionJump} />
       <VisitHost game={game} setGame={setGame} onFreeTalk={setFreeTalkId} />
       <CompanionWordModal

@@ -1,12 +1,13 @@
 // One thing for today, on the Abode (components/shell/TonightCard.tsx). The game holds far more than a player finds by
 // themselves (owner's save, 31 Dec 2026: one Concord scene of 39 seen, seven petitions of 49 heard), so each day it
-// opens one door: what you are making with someone, a Tale of the Reign that can go on, else something not yet seen or someone not sat with lately.
+// opens one door: whom somebody waits on, what you are making with someone, a Tale of the Reign that can go on, else something not yet seen or someone not sat with lately.
 // Another is a tap away; nothing is ever missed by leaving it.
 import { friendOf } from "../data/tables/friends";
 import type { GameState } from "../types/game";
 import { concordReady } from "./concord";
 import { maidenRealm, tableOpen, tableProgress } from "./gameTable";
 import { taleReady, type TaleNow } from "./reignTales";
+import { tieReady, type TieNow } from "./ties";
 import { audiencesWaiting } from "./throne";
 import { featureOpen } from "./storyUnlocks";
 import { favourList, visitNew, visitProgress } from "./visits";
@@ -20,6 +21,7 @@ export interface TonightState {
 
 export type Tonight =
   | { kind: "tale"; key: string; tale: TaleNow }
+  | { kind: "tie"; key: string; tie: TieNow }
   | { kind: "undertaking"; key: string; companionId: string }
   | { kind: "visit"; key: string; companionId: string }
   | { kind: "pastime"; key: string; companionId: string }
@@ -69,7 +71,9 @@ export function tonightDeck(state: GameState, now: number): Tonight[] {
   const turned = out.map((_, i) => out[(i + day) % out.length]);
   // You have what they asked for: that comes before all else.
   const bring = favourList(state).find((f) => f.x.ready);
-  const lead: Tonight[] = [...(bring ? [{ kind: "visit", key: `visit:${bring.id}:${bring.x.f.id}`, companionId: bring.id } as Tonight] : []), ...(under ? [{ kind: "undertaking", key: `undertaking:${under.u.id}:${under.p.at}${under.p.phase}`, companionId: under.u.id } as Tonight] : [])];
+  // Somebody waits on somebody else, and on you to go between them.
+  const ties = tieReady(state, now).map((x): Tonight => ({ kind: "tie", key: `tie:${x.tie.id}:${x.at}`, tie: x }));
+  const lead: Tonight[] = [...(bring ? [{ kind: "visit", key: `visit:${bring.id}:${bring.x.f.id}`, companionId: bring.id } as Tonight] : []), ...ties, ...(under ? [{ kind: "undertaking", key: `undertaking:${under.u.id}:${under.p.at}${under.p.phase}`, companionId: under.u.id } as Tonight] : [])];
   return [...lead, ...(tale ? [{ kind: "tale", key: `tale:${tale.tale.id}:${tale.part}`, tale } as Tonight] : []), ...turned].filter((x) => !gone.includes(x.key) && !gone.includes(x.kind));
 }
 

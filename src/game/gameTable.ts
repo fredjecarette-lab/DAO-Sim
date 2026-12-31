@@ -18,6 +18,7 @@ import { withFavour } from "./realmHall";
 import { gossipOf } from "../data/tables/gossip";
 import { pastimeOf } from "../data/tables/pastimes";
 import { taleTalks } from "./reignTales";
+import { tieTalks } from "./ties";
 import { undertakingTalks } from "./undertakings";
 import type { PastimeEnd } from "./pastimes";
 
@@ -65,6 +66,8 @@ export interface TableProgress {
 export const TABLE_TUNING = {
   /** Rounds a day that give something, with each companion. You may play on for as long as you like. */
   paidADay: 5,
+  /** Days' measures kept while you are elsewhere: nobody has to be sat with every day (owner, 31 Dec 2026). */
+  savedDays: 2,
   favour: { won: 6, lost: 3, drawn: 4 },
   bond: { won: { affection: 1, trust: 1 }, lost: { affection: 1 }, drawn: { affection: 1 } } as Record<"won" | "lost" | "drawn", BondDelta>,
   /** They ask how you are again after this long. */
@@ -186,6 +189,9 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
   // What you made with someone (game/undertakings.ts): she speaks of it, and so do the others.
   const thing = undertakingTalks(state, id).find((t) => !told.includes(t.id) && !skip.includes(t.id));
   if (thing && !skip.some((x) => /_ul_/.test(x))) return thing;
+  // Something you carried between them and another (game/ties.ts).
+  const tie = tieTalks(state, id).find((t) => !told.includes(t.id) && !skip.includes(t.id));
+  if (tie && !skip.some((x) => /_ti_/.test(x))) return tie;
   const own = words.talks.filter((t) => (late || !t.night) && !skip.includes(t.id));
   // The late table opens with what is said only there.
   const freshOwn = own.filter((t) => !told.includes(t.id));
@@ -201,7 +207,7 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
 }
 /** A talk by its id: her own, gossip, or one made from a deed of yours. */
 const talkById = (state: GameState, words: TableWords, talkId: string): TableTalk | undefined =>
-  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? []), ...(pastimeOf(words.id)?.talks ?? []), ...taleTalks(state, words.id), ...undertakingTalks(state, words.id)].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
+  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? []), ...(pastimeOf(words.id)?.talks ?? []), ...taleTalks(state, words.id), ...undertakingTalks(state, words.id), ...tieTalks(state, words.id)].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
 /** They said it, whether or not you answer: it is not told again until everything else has been. */
 export function heardTalk(state: GameState, id: string, talkId: string, now: number): GameState {
   const told = tableProgress(state, id).told ?? [];
@@ -298,10 +304,17 @@ export const wishGives = (c: Companion): string => [maidenRealm(c.id) ? `+${T.wi
 // ---------- A round ----------
 
 export type RoundEnd = "won" | "lost" | "drawn";
+/** Rounds paid of today's measure. Days you did not come are kept for you, two of them: then it starts below nought. */
+function paidToday(p: TableProgress, now: number): number {
+  if (!p.day) return 0;
+  if (p.day === dayKey(now)) return p.paid ?? 0;
+  const away = Math.round((new Date(dayKey(now)).getTime() - new Date(p.day).getTime()) / 86_400_000) - 1;
+  return -T.paidADay * Math.max(0, Math.min(T.savedDays, away));
+}
 /** What a round gives now (null: today's are taken; the game is its own reward). */
 export function roundPays(state: GameState, id: string, end: RoundEnd, now: number): { favour: number; bond: BondDelta } | null {
   const p = tableProgress(state, id);
-  if (p.day === dayKey(now) && (p.paid ?? 0) >= T.paidADay) return null;
+  if (paidToday(p, now) >= T.paidADay) return null;
   return { favour: maidenRealm(id) ? T.favour[end] : 0, bond: T.bond[end] };
 }
 export function roundLine(state: GameState, id: string, end: RoundEnd, now: number): string {
@@ -321,7 +334,6 @@ export function finishRound(state: GameState, id: string, game: TableGame, end: 
   }
   const [w, l] = p.games?.[game] ?? [0, 0];
   const run = p.run?.[game] ?? 0;
-  const same = p.day === dayKey(now);
   return put(next, id, {
     won: p.won + (end === "won" ? 1 : 0),
     lost: p.lost + (end === "lost" ? 1 : 0),
@@ -333,7 +345,7 @@ export function finishRound(state: GameState, id: string, game: TableGame, end: 
     last: { game, end, at: now },
     after: end === "won" ? "won" : end === "lost" ? "lost" : null,
     day: dayKey(now),
-    paid: (same ? p.paid ?? 0 : 0) + (pay ? 1 : 0),
+    paid: paidToday(p, now) + (pay ? 1 : 0),
   });
 }
 
@@ -342,7 +354,7 @@ export function finishRound(state: GameState, id: string, game: TableGame, end: 
 export const PASTIME_BOND: Record<PastimeEnd, BondDelta> = { splendid: { affection: 2, trust: 1 }, fair: { affection: 1, trust: 1 }, poor: { affection: 1 } };
 const pastimePays = (state: GameState, id: string, now: number): boolean => {
   const p = tableProgress(state, id);
-  return p.day !== dayKey(now) || (p.paid ?? 0) < T.paidADay;
+  return paidToday(p, now) < T.paidADay;
 };
 export function pastimeLine(state: GameState, id: string, end: PastimeEnd, now: number): string {
   const c = state.companions.find((x) => x.id === id);
@@ -356,7 +368,7 @@ export function finishPastime(state: GameState, id: string, end: PastimeEnd, qua
     pastime: { n: (p.pastime?.n ?? 0) + 1, best: Math.max(quality, p.pastime?.best ?? 0) },
     lastAt: now,
     day: dayKey(now),
-    paid: (p.day === dayKey(now) ? p.paid ?? 0 : 0) + (pays ? 1 : 0),
+    paid: paidToday(p, now) + (pays ? 1 : 0),
   });
 }
 /** What they tell you while you put things away: something of this pastime's own first, else whatever is next at the table. */

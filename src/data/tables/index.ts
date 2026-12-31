@@ -14,6 +14,7 @@ import { LIGHT_A } from "./lightA";
 import { LIGHT_B } from "./lightB";
 import { LIGHT_C } from "./lightC";
 import { LIGHT_D } from "./lightD";
+import { friendOf } from "./friends";
 
 export type { TableAsk, TableGame, TableMood, TableReply, TableTalk, TableWish, TableWords } from "./types";
 
@@ -28,10 +29,11 @@ export const TABLES: TableWords[] = [
   TABLE_HUAQING,
   TABLE_XINGLAN,
   TABLE_CHIYUE,
-  ...LIGHT_A,
-  ...LIGHT_B,
-  ...LIGHT_C,
-  ...LIGHT_D,
+  // Everyone else's light table, with the second game of theirs (friends/<id>.ts).
+  ...[...LIGHT_A, ...LIGHT_B, ...LIGHT_C, ...LIGHT_D].map((t) => {
+    const f = friendOf(t.id);
+    return f ? { ...t, pick: { ...t.pick, [f.game]: f.pick } } : t;
+  }),
 ];
 
 const BY_ID = new Map(TABLES.map((t) => [t.id, t]));

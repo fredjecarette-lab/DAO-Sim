@@ -9,10 +9,15 @@ def f(a,b,size,**k):
     global tot;n=finish(f'out/{a}.png',D+b+'.webp',size,**k);tot+=n;return n
 for w in W:
     for k,s in (('man',160),('king',160),('face',148)):f(lift(f'{k}_{w}') if k=='face' else f'{k}_{w}',f'{k}_{w}',s,crop=True,q=86)
+# companions with stones of their own: men and faces, and crowned ones for those who play draughts
+FOUR='waner luchen huaqian xiuyin qinshuang yanming'.split();DRAUGHTS='shenlian ruoxi hanfeng baizhan duguxue tieshan moqing'.split()
+for w in FOUR+DRAUGHTS:
+    for k,s in (('man',160),('face',148))+((('king',160),) if w in DRAUGHTS else ()):f(lift(f'{k}_{w}') if k=='face' else f'{k}_{w}',f'{k}_{w}',s,crop=True,q=86)
 print('discs',tot)
 for s in (1,2):
     for k in 'K G S B R P E J pS pB pR pP'.split():f(f'k{s}_{k}',f'koma{s}_{k}',190,crop=True,q=84)
 print('koma',tot)
+f('qin','qin',940,ink=0,q=80)  # the guqin of the duet (qin.py)
 f('four','four',940,ink=.6,q=82);f('draughts','draughts',940,ink=0,q=82);f('shogi3','shogi_little',760,ink=0,q=82);f('shogi5','shogi_court',900,ink=0,q=82);print('boards',tot)
 f('table','table',620,ink=0,q=78,sharp=0);f('edge','edge',400,ink=0,q=86);f('frame','frame',660,ink=0,q=82);f('floor','floor',900,ink=0,q=82);print('table',tot)
 f('pagoda','pagoda',252,ow=1.6,q=84);f('lanterns','lanterns',200,ow=1.4,q=84)

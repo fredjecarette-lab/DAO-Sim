@@ -331,3 +331,41 @@
 @media (prefers-reduced-motion: reduce) {
   .tb-scene *, .tb-scene *::before, .tb-scene *::after { animation: none !important; }
 }
+
+/* ---- The duet (DuetGame.tsx): five strings over a carved guqin ---- */
+.dt-qin { aspect-ratio: 9.4 / 7.6; max-width: min(440px, 52vh); filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.55)); }
+.dt-strings { left: 4.4%; right: 7.3%; top: 15%; bottom: 7%; display: grid; grid-template-rows: repeat(5, 1fr); }
+.dt-string { touch-action: manipulation; }
+.dt-line { left: 0; right: 0; top: 50%; border-radius: 9px; background: linear-gradient(#fff8df, #d9c08a 55%, #8d6f35); box-shadow: 0 3px 3px rgb(0 0 0 / 0.55); opacity: 0.82; }
+.dt-qin-yours .dt-line { opacity: 1; }
+.dt-line-on { animation: dt-hum 0.75s cubic-bezier(0.2, 0.6, 0.3, 1); }
+.dt-lit { left: 0; right: 0; top: 50%; height: 14px; margin-top: -7px; border-radius: 99px; background: radial-gradient(closest-side, rgb(var(--c) / 0.85), transparent); --c: 127 219 180; animation: dt-lit 0.9s ease-out both; }
+.dt-lit-theirs { --c: 255 205 120; }
+@keyframes dt-lit { 12% { opacity: 1; } from, to { opacity: 0; } }
+.dt-line-bad { animation: dt-bad 0.4s ease-out; background: #e07a5c; }
+@keyframes dt-hum {
+  0% { transform: translate3d(0, 3.4px, 0) scaleY(1.5); }
+  12% { transform: translate3d(0, -3px, 0) scaleY(1.5); }
+  26% { transform: translate3d(0, 2.2px, 0) scaleY(1.35); }
+  42% { transform: translate3d(0, -1.5px, 0); }
+  60% { transform: translate3d(0, 0.9px, 0); }
+  80% { transform: translate3d(0, -0.4px, 0); }
+}
+@keyframes dt-bad { 20%, 60% { transform: translate3d(-3px, 1px, 0); } 40%, 80% { transform: translate3d(3px, -1px, 0); } }
+.dt-mark { right: -6.4%; top: 50%; transform: translateY(-50%); font-size: 13px; line-height: 1; color: #f0d494; opacity: 0.6; text-shadow: 0 1px 2px #000; }
+.dt-ripple { top: 50%; width: 0; height: 0; pointer-events: none; --c: 127 219 180; }
+.dt-ripple-theirs { --c: 255 205 120; }
+.dt-ripple-bad { --c: 232 110 84; }
+.dt-ripple i { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 99px; background: radial-gradient(circle, rgb(var(--c) / 0.75) 0, rgb(var(--c) / 0.2) 42%, transparent 70%); animation: dt-ripple 0.8s ease-out both; }
+.dt-ripple i + i { background: none; border: 1.5px solid rgb(var(--c) / 0.8); animation: dt-ring 0.8s ease-out both; }
+.dt-ripple b { position: absolute; left: -8px; top: -30px; font-size: 27px; font-weight: 400; line-height: 1; color: rgb(var(--c)); text-shadow: 0 1px 4px #000; animation: dt-rise 1.1s ease-out both; }
+@keyframes dt-ripple { from { transform: scale(0.35); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+@keyframes dt-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes dt-rise { from { transform: translate3d(0, 6px, 0) scale(0.6); opacity: 0; } 25% { opacity: 1; } to { transform: translate3d(8px, -26px, 0) rotate(12deg); opacity: 0; } }
+.dt-bead { width: 9px; height: 9px; border-radius: 99px; background: rgb(255 255 255 / 0.16); box-shadow: 0 0 0 1px rgb(214 172 92 / 0.55); }
+.dt-bead-lit { background: radial-gradient(circle at 36% 28%, #dff8ea, #4fbf92 45%, #1d6a4c); }
+.dt-bead-yours { width: 11px; height: 11px; background: radial-gradient(circle at 36% 28%, #fff2c9, #e0b050 50%, #8a5f16); }
+
+/* The tile of what the two of you do together. */
+.tb-pastime { grid-column: 1 / -1; min-height: 78px; flex-direction: row; align-items: center; gap: 12px; padding: 8px 14px; text-align: left; }
+.tb-pastime-seal { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 99px; font-size: 24px; line-height: 1; color: #fff4d6; border: 1.5px solid #c79a46; background: radial-gradient(circle at 36% 24%, #8fdcb8 0, #379b75 38%, #1d6a4c 100%); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4), inset 0 1px 1px rgb(255 255 255 / 0.5); }

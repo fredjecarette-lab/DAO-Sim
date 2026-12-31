@@ -271,7 +271,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (`game/heartPath.ts`, `GameState.heartPath`), shown in `companions/HeartPanel.tsx`. In the UI say Light and Shadow, never Corruption.
 - The game table (owner, Dec 2026: “make them feel like humans, like checking in with your girl”): `game/gameTable.ts` (rounds,
   check-ins, what they remember, asks, wishes, dress, peeks; `GameState.tables`), rules and opponents `game/tableGames/`, words
-  `data/tables/` (a file per maiden; `lightA..D` for the others: pitch-pot only), scene `components/table/` (opened with
+  `data/tables/` (a file per maiden; `lightA..D` for the others), scene `components/table/` (opened with
   `openGameTable(id)`, utils/gameTableOpen.ts). Nothing is lost by losing, play is unlimited, five rounds a day pay. The peek is an
   option after a win at the late-night table, never a slow uncovering (owner). A new companion needs a file or entry in `data/tables`.
   Figures are existing portraits cut out by masks alone (`src/art/cutouts/<file name>.webp`, a few KB, framed by the face in
@@ -285,6 +285,15 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   order in `nextTableTalk`: one piece of news a sitting, then her own days and gossip in turn, nothing twice before all is told. She speaks only of people in your court
   (`about` lists everyone a talk names: a test checks it) and only of what this save has lived (`when`: beat, flag, summit, arc, night, office…). A new companion needs a
   view in all ten files (a test fails without); a new kind of deed in the annals that they should talk of, a pool in `news`.
+- Everyone who is not a realm maiden (owner, 31 Dec 2026: the oldest favourites had run dry): a file each in `data/tables/friends/<id>.ts` (`FriendWords`: a second board game, remarks on the
+  move, prizes, gossip and news, and a **pastime** you do side by side), merged into the same lookups as the maidens' (`gossipOf`, `playLines`, `claimsOf`, `tableWords().pick`). Pastimes:
+  `game/pastimes.ts` maps each kind to a minigame, opened by the table through `MinigameHost` with `company` (them beside you, what they say), or to the duet (`games/DuetGame.tsx`, rules
+  `tableGames/duet.ts`). Paid within the table's five rounds a day.
+- The Tales of the Reign (`data/reignTales/`, `game/reignTales.ts`, `components/reign/`): forty small stories of two or three of your people, three parts 8 h apart, one at a time, from Chapter III
+  and past the ending (`after: "ending"`). Your answers turn the later parts (`TalePage.by`), the last picks the Chronicle's line (`ends`), and the cast speak of it at their tables (`later`). They use
+  the places' paintings and the portraits' cut-outs: no art of their own. On the Abode's card and Companions › Living Pulse.
+- The Abode's one suggestion (`game/tonight.ts`, `shell/TonightCard.tsx`): a new thing to do joins its deck rather than getting a chip or a card of its own. What still lies ahead is counted, never told
+  (`game/roadAhead.ts`, on the Path and before a breakthrough): owner, 31 Dec 2026, “worried I am getting close to the end”.
 - She plays, too (owner, 30 Dec 2026: “react to the gameplay and tease or strategise”): each game names the move it just saw (`game/tableGames/cues.ts`, `onBeat`'s third argument) and a maiden has
   lines for it in `data/tables/plays/<maiden>.ts` (each line once a round; `LOUD_CUES` cut in, `plan` is said when you think for 13 s and must be true advice for our rules). Prizes go both ways:
   any late win offers the peek; every other loss she takes a `claim` (a forfeit by day; late, she turns up one of her own cards). In Jade Tiles her face pairs with yours (`tilesMatch`). Day or night is the sun/moon button in the table's corner.

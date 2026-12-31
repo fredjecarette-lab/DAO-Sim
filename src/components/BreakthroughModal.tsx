@@ -1,3 +1,4 @@
+import { RoadAheadLine } from "./cultivation/RoadAhead";
 import React, { useEffect, useMemo, useState } from "react";
 import { formatNum } from "../utils/formatNum";
 import { createPortal } from "react-dom";
@@ -307,6 +308,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 {check.isMaxRealm ? "Peak Realm" : gains.realm.name}
               </h2>
             </div>
+            <RoadAheadLine game={game} />
 
             <DarkPanel>
               <DarkHeader title="Offerings" meta={`${reqRows.filter((r) => r.ok).length} / ${reqRows.length} ready`} />

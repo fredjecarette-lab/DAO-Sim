@@ -8,7 +8,7 @@ import { shortName, domainStage, stageAtLeast } from "../data/domains";
 import { REALM_TARGETS, REALMS } from "../data/gameData";
 import { PAIR_ARCS } from "../data/companions";
 import { arcDone } from "../data/pairArcs";
-import { gossipOf, type GossipLine, type GossipTalk, type GossipWhen, type TableGossip } from "../data/tables/gossip";
+import { gossipOf, type GossipLine, type GossipTalk, type GossipWhen, type AnyGossip } from "../data/tables/gossip";
 import { TABLE_GAMES, type TableAsk, type TableTalk } from "../data/tables";
 import { DOMAIN_COURTS } from "../data/domains";
 import { concordScene } from "./concord";
@@ -83,7 +83,7 @@ function made(id: string, pool: readonly GossipLine[] | undefined, vars: Record<
 const nameOf = (state: GameState, id: string) => shortName(state.companions.find((c) => c.id === id)?.name ?? "");
 
 /** The talk made from one deed of the annals, in her words; undefined when it isn't hers to tell. */
-function newsOf(state: GameState, g: TableGossip, key: string): TableTalk | undefined {
+function newsOf(state: GameState, g: AnyGossip, key: string): TableTalk | undefined {
   const [kind, a, b] = key.split(":");
   const id = `${g.id}_news_${key}`;
   const mine = realmOf(g.id);

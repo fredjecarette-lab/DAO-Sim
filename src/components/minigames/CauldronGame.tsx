@@ -143,7 +143,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       quality,
       detail: success
         ? finalMistakes === 0
-          ? "Flawless order. The cauldron sings."
+          ? params?.vessel ? "Flawless order" : "Flawless order. The cauldron sings."
           : "Correct order, with a wobble."
         : finalMistakes >= MAX_MISTAKES
         ? "Wrong ingredients spoiled the mix."
@@ -267,7 +267,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       >
         <div ref={contentRef} className="flex w-full flex-col items-center gap-3.5">
           <p className="mg-prompt">
-            Drag or tap the ingredients into the cauldron <span className="mg-em">in this order</span>:
+            Drag or tap the ingredients into {params?.vessel ?? "the cauldron"} <span className="mg-em">in this order</span>:
           </p>
           <ol className="cg-recipe" aria-label="Order">
             {sequence.map((ing, i) => {
@@ -342,7 +342,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 Next: <span className="mg-em">{nextIng.name}</span>
               </>
             ) : (
-              "The brew is set."
+              params?.vessel ? "All in." : "The brew is set."
             )}
           </p>
         </div>

@@ -1,4 +1,5 @@
 import type { TableGossip } from "./types";
+import { FRIENDS } from "../friends";
 import { GOSSIP_YUNXI } from "./yunxi";
 import { GOSSIP_CHILIAN } from "./chilian";
 import { GOSSIP_FENGZHI } from "./fengzhi";
@@ -24,5 +25,7 @@ export const GOSSIP: TableGossip[] = [
   GOSSIP_XINGLAN,
   GOSSIP_CHIYUE,
 ];
-const BY_ID = new Map(GOSSIP.map((g) => [g.id, g]));
-export const gossipOf = (id: string): TableGossip | undefined => BY_ID.get(id);
+/** Everyone else's (data/tables/friends): fewer talks, news of your greater deeds, a view of those they know best. */
+export type AnyGossip = Omit<TableGossip, "news"> & { news: Partial<TableGossip["news"]> };
+const BY_ID = new Map<string, AnyGossip>([...GOSSIP, ...FRIENDS.map((f) => ({ id: f.id, ...f.gossip }))].map((g) => [g.id, g]));
+export const gossipOf = (id: string): AnyGossip | undefined => BY_ID.get(id);

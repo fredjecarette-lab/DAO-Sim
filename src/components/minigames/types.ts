@@ -42,6 +42,8 @@ export interface CraftIngredient {
 export interface MinigameParams {
   /** Craft: the correct order of ingredients. */
   sequence?: CraftIngredient[];
+  /** Craft: what they go into, when it is not the cauldron (“the pot”). */
+  vessel?: string;
   /** Craft: wrong ingredients mixed in. */
   decoys?: CraftIngredient[];
   /** Difficulty 0..1 scales speed / window sizes. */

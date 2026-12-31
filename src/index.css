@@ -672,6 +672,15 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .bar-cinnabar { background: linear-gradient(#ffc6b0 0%, #da5a44 30%, #9c2a1e 74%, #741810 100%); }
 .bar-violet { background: linear-gradient(#e2d2fa 0%, #9c7ad2 30%, #5f4193 74%, #462d72 100%); }
 
+/* The story's chapters as beads on a thread (cultivation/RoadAhead.tsx): lived, here, to come. */
+.road-beads { width: 100%; }
+.road-thread { flex: 1; height: 1.5px; background: rgba(150, 116, 60, 0.35); }
+.road-thread-lit { background: #b98d3c; }
+.road-bead { width: 9px; height: 9px; flex-shrink: 0; border-radius: 99px; background: rgba(150, 116, 60, 0.16); box-shadow: inset 0 0 0 1px rgba(150, 116, 60, 0.6); }
+.road-bead-lived { background: radial-gradient(circle at 36% 28%, #b9efd3, #379b75 50%, #1d6a4c); box-shadow: none; }
+.road-bead-here { width: 14px; height: 14px; background: radial-gradient(circle at 36% 28%, #ffefc0, #e0b050 45%, #8a5f16); box-shadow: 0 0 0 2px rgba(224, 176, 80, 0.3); }
+.road-line { color: #e3dfd4; }
+
 .round-lacquer,
 .round-jade {
   border: 1.5px solid #c79a46;
@@ -3196,7 +3205,11 @@ em .scene-narr, em .scene-speech { color: inherit; }
   --say-top: color-mix(in srgb, var(--book-ink, #b98a35) 5%, #fffef9);
   --say-low: color-mix(in srgb, var(--book-ink, #b98a35) 17%, #f8f1e0);
 }
-:root[data-theme="dark"] :is(.book-ink, .maiden-talk, .cs-window) .answer {
+:root[data-theme="dark"] :is(.book-ink, .maiden-talk, .cs-window) .answer,
+:root:is([data-theme], :not([data-theme])) :is(.book-ink, .maiden-talk, .cs-window) .answer.answer-night {
+  --say: var(--book-ink-dark, var(--book-ink, #d9b366));
+  --say-lip: rgba(0, 0, 0, 0.6);
+  --say-lit: rgba(255, 236, 196, 0.2);
   --say-top: color-mix(in srgb, var(--book-ink, #b98a35) 24%, #2b2625);
   --say-low: color-mix(in srgb, var(--book-ink, #b98a35) 10%, #1c1918);
 }

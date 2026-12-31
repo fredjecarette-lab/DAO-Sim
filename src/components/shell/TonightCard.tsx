@@ -71,8 +71,7 @@ export const TonightCard: React.FC<{ game: GameState; deck: Tonight[]; onOpen: (
             <span className="tn-shade absolute inset-0" />
           </span>
           {v.figure && <TableFigure url={v.figure.url} cut={v.figure.cut} alt={v.figure.name} at={0.77} share={CARD_FACE} eyeAt={CARD_EYE} className="absolute inset-0" />}
-          <span className={cx("relative flex min-h-[156px] flex-col justify-end p-3.5", v.figure ? "max-w-[60%]" : "max-w-[82%]")}>
-            {v.cast ? <CastFaces game={game} ids={v.cast} size={38} className="mb-2" /> : "glyph" in v && v.glyph ? <span aria-hidden className="mb-2 grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
+          <span className={cx("relative flex min-h-[156px] flex-col justify-end p-3.5 pt-[62px]", v.figure ? "max-w-[60%]" : "max-w-[82%]")}>
             <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c069]">
               {x.kind === "undertaking" ? shortName(c?.name ?? "") : x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
             </span>
@@ -83,12 +82,16 @@ export const TonightCard: React.FC<{ game: GameState; deck: Tonight[]; onOpen: (
           </span>
         </span>
       </button>
-      {deck.length > 1 && (
-        // A word, not an arrow going round: that read as a refresh (owner, 31 Dec 2026).
-        <button type="button" onClick={() => onAnother(x)} className="tn-other pressable absolute bottom-2 right-2 z-[2] inline-flex min-h-[36px] items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold text-white">
-          Something else
-        </button>
-      )}
+      {/* The seal and the way to another, along the top: the figure on the right stays uncovered. */}
+      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[2] flex items-center gap-2">
+        {v.cast ? <CastFaces game={game} ids={v.cast} size={38} /> : "glyph" in v && v.glyph ? <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
+        {deck.length > 1 && (
+          // A word, not an arrow going round: that read as a refresh (owner, 31 Dec 2026).
+          <button type="button" onClick={() => onAnother(x)} className="tn-other pressable pointer-events-auto inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-semibold text-white">
+            Something else
+          </button>
+        )}
+      </div>
     </section>
   );
 };

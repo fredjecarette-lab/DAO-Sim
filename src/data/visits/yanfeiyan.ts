@@ -25,7 +25,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
       "Who goes... oh. I was going to be very good at that.",
     ],
   },
-  back: ["Forgotten your hat? No. Then I’ll not ask. I’ll move along the bench.", "Twice in a day. There’ll be talk. *He looks delighted.* There’ll be a sweepstake."],
+  back: ["Forgotten your hat? No. Then I’ll not ask. I’ll move along the bench.", "Twice in a day. There’ll be talk. *He looks delighted.* They’ll be laying bets."],
   scenes: [
     {
       id: "yanfeiyan_vs_tooth",
@@ -73,7 +73,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
         {
           label: "“Not on foot. Take my horse.”",
           tone: "demon",
-          reply: "“YOUR horse?” says Tong. “If you’re going to disgrace me,” you say, “do it properly.” He’s put up on it before he can think of an objection, eleven hands above the only life he has ever known. He holds the reins as if they might be hot. They can hear him going down the road, apologising to it. “He’ll have to bring that back,” Yan Feiyan observes. “He couldn’t live with himself.” He scuffs out the map with his boot. “You’re a wicked man, My Lord. I’d only given him bread.”",
+          reply: "“YOUR horse?” says Tong. “If you’re going to disgrace me,” you say, “do it properly.” He’s put up on it before he can think of an objection, sixteen hands above the only life he has ever known. He holds the reins as if they might be hot. They can hear him going down the road, apologising to it. “He’ll have to bring that back,” Yan Feiyan observes. “He couldn’t live with himself.” He scuffs out the map with his boot. “You’re a wicked man, My Lord. I’d only given him bread.”",
           later: "Tong rode in at sunrise with your horse. He’s had it shod. He’s plaited its tail. He says that he went to his sister’s wedding and nobody looked at the bride.",
         },
       ],
@@ -97,7 +97,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
         {
           label: "Post a complaint of your own in it.",
           tone: "demon",
-          reply: "You write it leaning on his back. He tries to see over his shoulder. *The Marshal,* you put, *has a face like a wet boot whenever anybody thanks him, and it’s bad for discipline. M.* You post it. He gets it out with a hairpin, and he reads it, and his whole face goes like a wet boot. “That’s... it’s unsigned, that is, near enough. I can’t act on it.” It gives him the nerve for the other. That turns out to be about mice. “I can do mice,” says Yan Feiyan, and his shoulders come down about a foot.",
+          reply: "You write it leaning on his back. He tries to see over his shoulder. *The Marshal,* you put, *has a face like a wet boot whenever anybody thanks him, and it’s bad for discipline. A friend.* You post it. He gets it out with a hairpin, and he reads it, and his whole face goes like a wet boot. “That’s... that’s unsigned, that is. I can’t act on it.” It gives him the nerve for the other. That turns out to be about mice. “I can do mice,” says Yan Feiyan, and his shoulders come down about a foot.",
           later: "I’ve looked at that complaint of yours, My Lord. I tried it in a mirror. The lads thanked me for the raisins and I did this. *He shows you his teeth.* Two of them went to the surgeon.",
         },
       ],
@@ -209,9 +209,9 @@ export const VISIT_YANFEIYAN: VisitWords = {
     {
       id: "yanfeiyan_v_laugh",
       ask: "What made you laugh last?",
-      line: "Sergeant Pei sneezed. *It’s started already, at one corner.* On parade, and he sneezes on a rising note, does Pei. Hup-HAA. And four hundred men turned smartly to the left, and marched into the duck pond.",
+      line: "Sergeant Mu sneezed. *It’s started already, at one corner.* On parade, and he sneezes on a rising note, does Mu. Hup-HAA. And four hundred men turned smartly to the left, and marched into the duck pond.",
       replies: [
-        { say: "Didn’t anybody say halt?", back: "I couldn’t speak! I’d my fist in my mouth. And the front rank’s up to the waist, eyes front, not a man looking down, and I thought, they’d go right across the bottom for me, the idiots, and I’d better pull myself together. *He wipes his eyes.* So I sneezed. Other way. They came out again.", later: "Pei’s got a cold. I’ve confined everybody to barracks. We’ve got them roped." },
+        { say: "Didn’t anybody say halt?", back: "I couldn’t speak! I’d my fist in my mouth. And the front rank’s up to the waist, eyes front, not a man looking down, and I thought, they’d go right across the bottom for me, the idiots, and I’d better pull myself together. *He wipes his eyes.* So I sneezed. Other way. They came out again.", later: "Mu’s got a cold. I’ve confined everybody to barracks. We’ve got them roped." },
         { say: "And what did the ducks do?", back: "Fell in. *He can hardly get it out.* On the end! Nine of them. Out of the pond, up the bank, and round by the armoury, in step. I’ve had it put in the day-book: “Reinforcements.” There’s a duck that still turns up Mondays." },
       ],
     },
@@ -220,7 +220,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
       ask: "Was there ever anybody, Marshal?",
       line: "*He goes on folding a blanket until it won’t fold.* There was a rope-maker’s girl, in Shuangqiao. I was twenty-two. I was posted, and I sent her a note. “Expect to be delayed.” I thought that was a love letter, My Lord. I’d left out all the bits I’d put in the first one.",
       replies: [
-        { say: "What was in the first one?", back: "That she’d a smell of tar. That I’d walked four miles round by her yard, every day for a month, for a sixpenny rope. I’d thirty-one ropes. *He coughs.* I burnt that and sent the other. She waited six years. She married a cooper. I’m told that he’s home by five.", later: "I found one of those ropes, My Lord. Bottom of my chest. It’s as good as new. She always did make a good rope." },
+        { say: "What was in the first one?", back: "That she’d a smell of tar. That I’d walked four miles round by her yard, every day for a month, for a two-copper rope. I’d thirty-one ropes. *He coughs.* I burnt that and sent the other. She waited six years. She married a cooper. I’m told that he’s home by five.", later: "I found one of those ropes, My Lord. Bottom of my chest. It’s as good as new. She always did make a good rope." },
         { say: "Were you a coward, for once?", back: "*He thinks that over fairly, from both ends.* Yes. That’s the word. I’ve wondered what it was. I’d go up a ladder with people pouring things on me, and I couldn’t send a girl a page with ‘tar’ in it. *He puts down the blanket.* If one of my lads ever asks me to look over a letter, I make him put it all back in." },
       ],
     },
@@ -260,7 +260,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
       title: "A map with no forts",
       glyph: "圖",
       ask: "Why have you drawn a pear on that map?",
-      asked: "“Where? Oh.” He puts his elbow over it. It’s the big campaign map, the one with the red pins, and next to Hill 40 somebody has drawn a small, careful pear.\n\n“There was a tree there,” says Yan Feiyan. “On Hill 40. It took us three days and I lost some good men. It’s in all the books. And the whole time there was this pear tree, My Lord, with pears on it.” He takes his elbow away. “I’ve walked over every foot of the north. I can tell you where you’d put a catapult. I was asked last week by a lad from there if it was pretty, his village. I didn’t know. I’d only got it down as ‘Poor cover’.” He licks his thumb and has a go at rubbing out the pear. It doesn’t come off. “There ought to be another map,” he says. “Somebody ought to do it. With the other things on.”",
+      asked: "“Where? Oh.” He puts his elbow over it. It’s the big campaign map, the one with the red pins, and next to Hill Forty somebody has drawn a small, careful pear.\n\n“There was a tree there,” says Yan Feiyan. “On Hill Forty. It took us three days and I lost some good men. It’s in all the books. And the whole time there was this pear tree, My Lord, with pears on it.” He takes his elbow away. “I’ve walked over every foot of the north. I can tell you where you’d put a catapult. I was asked last week by a lad from there if it was pretty, his village. I didn’t know. I’d only got it down as ‘Poor cover’.” He rubs at the pear with his thumb. “There ought to be another map,” he says. “Somebody ought to do it. With the other things on.”",
       answers: [
         { label: "“Start with where you were happy.”", tone: "righteous", reply: "“That’d be a very small map,” he begins. Then he stops, and screws up his eyes. “There was a barn at Lower Fen. It rained and rained, and we couldn’t march. Somebody taught the whole company to do handstands.” He gropes for the charcoal. “And there’s that stream. And the widow with the dumplings, but that’s three places, she moved.” He’s got to find another sheet to put on the end." },
         { label: "“Only what’s good to eat.”", tone: "neutral", reply: "He gives you a look of pure joy. “By season,” he says. “You’d want a colour for each. There’s a bank of wild garlic at Crow Pass you could smell from the enemy’s side. They had plums. We used to do swaps, at night, I never knew a thing about it, officially.” He has already put the plums in, on the far side of the line; and then he takes some thought, and leaves out the line." },
@@ -274,7 +274,7 @@ export const VISIT_YANFEIYAN: VisitWords = {
       bring: "Unroll the clean hide",
       made: [
         "It takes nine nights, and every night there are more people. It was going to be only where HE’D been happy. But Deng looked over his shoulder and said that he’d once been kissed at Three Wells; so that went in; and then there was a queue.\n\nIt’s on the mess-hall wall. It’s got one barn, very large, with little men upside down. It’s got forty-one swimming places, in blue. Somebody’s dog is on it. There’s a hill where nothing at all took place except that it was morning, and the whole second company swears to it. He’s written the title himself in his flour-sack hand: *The North. Good Cover.* You see him bring in the lad from the village. The Marshal’s finger goes along a river, and stops. “Here,” he tells him. “I went back and asked. It’s got a bridge with geese.”",
-        "It takes nine nights, and everyone in the barracks gets fat. He won’t put in anything he can’t vouch for, and so there are runners sent out: they come back with a cheese, or a crock of something, and he sits there with his eyes shut and his brush in the air. “Yes,” he’ll say. “That’s Upper Fen. That’s the red pot.”\n\nIt’s on the mess-hall wall. There’s no scale to it: it’s measured in hungry, very hungry, and worth it. There’s garlic, and plums, and a widow, three times, with arrows. Hill 40’s a pear. When Fatty Gou’s cousin comes down from the border and sees it he takes off his hat, and stands there reading for an hour, and says that the Marshal has missed out the eels. The Marshal’s already got his boots on.",
+        "It takes nine nights, and everyone in the barracks gets fat. He won’t put in anything he can’t vouch for, and so there are runners sent out: they come back with a cheese, or a crock of something, and he sits there with his eyes shut and his brush in the air. “Yes,” he’ll say. “That’s Upper Fen. That’s the red pot.”\n\nIt’s on the mess-hall wall. There’s no scale to it: it’s measured in hungry, very hungry, and worth it. There’s garlic, and plums, and a widow, three times, with arrows. Hill Forty’s a pear. When Fatty Gou’s cousin comes down from the border and sees it he takes off his hat, and stands there reading for an hour, and says that the Marshal has missed out the eels. The Marshal’s already got his boots on.",
         "It takes nine nights. All of the roads still go there, he couldn’t bring himself to change the roads. So they come in from the eight corners of the north, ruled dead straight, with their milestones, and they arrive all together at the edge of a pond.\n\nIt’s a nice pond. It’s in blue. It’s got reeds, and nine ducks, and a bench with somebody asleep on it. There’s not one ministry. “I tried a turnip field,” Yan Feiyan tells you, “but I was enjoying it too much.” The legion files by on its way to supper. It’s eight hundred men who were left to starve by the people who used to live just there. Nobody says anything. But one by one, as they go past, each of them puts out a finger and touches a duck.",
       ],
       thanks: [

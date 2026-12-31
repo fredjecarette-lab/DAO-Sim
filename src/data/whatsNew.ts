@@ -1,0 +1,295 @@
+// What's new (Settings › What's new, and the Menu): each update's additions, newest first, with how to begin each and a
+// button to it (owner, 31 Dec 2026: “a rundown of all what is new and how to activate … handy to have in game”).
+// A new system gets a line here with the release it comes in; whether it is open and tried is read in game/whatsNew.ts.
+// `**bold**` inside any string, as in the handbook.
+import type { JumpTarget } from "../types/game";
+
+export type NewsId =
+  | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
+  | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
+
+export interface NewsItem {
+  id: NewsId;
+  glyph: string;
+  title: string;
+  /** What it is, in a sentence or two. */
+  what: string;
+  /** How to begin, step by step. None: it works by itself. */
+  how?: string[];
+  /** What it asks before it opens. */
+  needs?: string;
+  /** Where its button leads, unless game/whatsNew.ts knows someone in particular to go to. */
+  go?: { label: string; tab: JumpTarget; sub?: string };
+}
+
+export interface NewsUpdate {
+  /** Newest first; the first one's id is what the “new” dot remembers. */
+  id: string;
+  date: string;
+  title: string;
+  items: NewsItem[];
+}
+
+export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2026-12-31",
+    date: "31 December",
+    title: "Your people",
+    items: [
+      {
+        id: "visits",
+        glyph: "訪",
+        title: "Going to see them",
+        what: "Go to anyone and you find them in the middle of something. You choose what to bring up; what they say opens the next question, and nothing is said twice.",
+        how: [
+          "Companions › tap someone › **Talk**. If part of their own story is ready, that comes first.",
+          "Answer, or pick a topic. After five they would sooner do something; a few hours later there is more.",
+        ],
+      },
+      {
+        id: "favours",
+        glyph: "託",
+        title: "Small requests",
+        what: "While you talk it may come out that they want something: silk for a dress, a whistle for a kettle. You have a say in how it turns out, and some become an outfit they wear.",
+        how: [
+          "**Talk** with people until one of them asks.",
+          "Gather the main material yourself: a good enough piece turns up now and then while you work.",
+          "Bring it from Companions › Stories, or from their page.",
+        ],
+        go: { label: "To Stories", tab: "companions", sub: "stories" },
+      },
+      {
+        id: "undertakings",
+        glyph: "造",
+        title: "Undertakings",
+        what: "Everyone has one thing they want made and cannot make alone. These are long stories: six chapters and an evening with a realm maiden, three chapters with anyone else.",
+        how: [
+          "Companions › **Stories** › pick one and hear them out.",
+          "Bring what the work needs, work at a craft beside them, then make it together.",
+          "Chapters are some hours apart, so several can run at once.",
+        ],
+        needs: "40 Affection or Brotherhood · a realm maiden once she is sworn to you",
+        go: { label: "To Stories", tab: "companions", sub: "stories" },
+      },
+      {
+        id: "beside",
+        glyph: "伴",
+        title: "They talk while you work",
+        what: "Whoever works beside you has conversations that go on from day to day, thoughts on the craft, and gossip.",
+        how: [
+          "On their page, tap **Work together** and pick a craft. Or tap **Beside** on a craft’s own page.",
+          "A slip under the work shows what they say. Tap it to hear it whole and to answer.",
+        ],
+      },
+      {
+        id: "tales",
+        glyph: "話",
+        title: "Tales of the Reign",
+        what: "Forty small stories of two or three of your people, in three parts. Your answers turn the next part, and the last one decides how it ends.",
+        how: ["Companions › **Stories** › Tales of the Reign. Parts are eight hours apart, one tale at a time."],
+        needs: "Chapter III",
+        go: { label: "To Stories", tab: "companions", sub: "stories" },
+      },
+      {
+        id: "pastimes",
+        glyph: "樂",
+        title: "Time together",
+        what: "Everyone has a pastime you share (brewing with Lin Yue, sparring with Lu Chen, a duet with Ming Yue) and a board game of their own.",
+        how: ["On their page, tap **Time together**. Their pastime is the first tile."],
+      },
+      {
+        id: "today",
+        glyph: "今",
+        title: "One thing for today",
+        what: "The painted card on the Abode picks one thing worth doing now: a story that can go on, or someone you have not sat with lately.",
+        how: ["Tap the card to go there, or **Something else** for another."],
+        go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
+      },
+      {
+        id: "ahead",
+        glyph: "途",
+        title: "What still lies ahead",
+        what: "How much of the game you have yet to see, counted and never told. A breakthrough brings you no nearer to running out.",
+        how: ["Cultivate › **Path** › Still to come. The breakthrough shows it too."],
+        go: { label: "To the Path", tab: "cultivate", sub: "path" },
+      },
+      {
+        id: "glide",
+        glyph: "滑",
+        title: "Smoother windows",
+        what: "Folds, windows and page changes open and close in one movement, without the flicker.",
+      },
+    ],
+  },
+  {
+    id: "2026-12-30",
+    date: "30 December",
+    title: "The game table",
+    items: [
+      {
+        id: "table",
+        glyph: "棋",
+        title: "The game table",
+        what: "Six games with each realm maiden: Jade Tiles, Four in a Row, Draughts, Shogi, Crane Flight and Pitch-Pot. She asks how you are, remembers it, and gossips about your court and your deeds.",
+        how: [
+          "**Game table** in her hall, or on her page.",
+          "Play as long as you like. The first five rounds a day with each bring you closer, and nothing is lost by losing.",
+          "After 2, 6 and 12 wins a **wish** of hers slips out.",
+        ],
+        needs: "Her realm won",
+      },
+      {
+        id: "plays",
+        glyph: "評",
+        title: "She plays, too",
+        what: "She teases you about the move you just made, and thinks aloud when you take your time. Some of it is good advice.",
+        how: ["Win, and you may ask her something. Lose, and she asks you."],
+      },
+      {
+        id: "late",
+        glyph: "夜",
+        title: "The late-night table",
+        what: "Other talk, another dress and other prizes. Win, and she offers to show you something or put something on for you, and you say which. When she wins, she decides.",
+        how: ["Tap the **sun and moon** in the corner of the table to turn day into night, at any hour."],
+        needs: "A first night with her",
+      },
+      {
+        id: "racks",
+        glyph: "熔",
+        title: "The Forge clears itself",
+        what: "Once the racks pass 60 pieces, the Forge smelts your spares by itself, away too. Never anything worn, kept or ready to fuse.",
+        how: ["Forge › Refine › **Clear the racks**. Pick the highest grade to melt, then turn on **By itself**."],
+        go: { label: "To the Refinery", tab: "sect", sub: "forge:refine" },
+      },
+      {
+        id: "shrine",
+        glyph: "香",
+        title: "The Shrine feeds itself",
+        what: "Whenever Devotion runs low, the Shrine takes from your surplus, so your blessings stay lit.",
+        how: ["At the Shrine by the Mountain Gate, choose how many of each material to keep under **Surplus**, then turn on **Standing offering**."],
+        go: { label: "To the Shrine", tab: "sect", sub: "gate:offer" },
+      },
+      {
+        id: "reserve",
+        glyph: "溢",
+        title: "Nothing spills over",
+        what: "Qi past a full reserve hardens into Spirit Stones, so you can wait with a breakthrough as long as you like.",
+      },
+      {
+        id: "pieces",
+        glyph: "玉",
+        title: "Jade, lacquer and gold",
+        what: "Carved pieces in every minigame, brushed strikes in the hunt, and one clear tablet for every answer you can give.",
+      },
+    ],
+  },
+  {
+    id: "2026-12-28",
+    date: "28 and 29 December",
+    title: "Sect, Walk and path",
+    items: [
+      {
+        id: "walk",
+        glyph: "行",
+        title: "The Walk is yours to steer",
+        what: "Lean toward the scenes you have not seen yet, and choose at a fork in the road. What comes while you are away is kept to read later.",
+        how: [
+          "Cultivate › **Walk**: pick someone under Walking with, then Stories, Memories or Romance.",
+          "**Scenes with** them shows how many you have found. What was kept waits in **Tales of the road**.",
+        ],
+        go: { label: "To the Walk", tab: "cultivate", sub: "walk" },
+      },
+      {
+        id: "heart",
+        glyph: "心",
+        title: "Light and Shadow",
+        what: "This was Corruption. A heart in Light makes the hall they keep give more; in Shadow, they bring more Power to your party. Each day’s guidance also gives them a level.",
+        how: ["Their page › Together › **Heart**. Choose Light, Shadow or Rest once; it goes on by itself."],
+        go: { label: "To Companions", tab: "companions", sub: "roster" },
+      },
+      {
+        id: "fuse",
+        glyph: "合",
+        title: "Fusing at a glance",
+        what: "Every set of three that is ready, with the piece it makes, what it keeps and what melts away.",
+        how: ["Forge › Refine › **Fuse**. **Fuse all** makes exactly what the list shows."],
+        go: { label: "To the Refinery", tab: "sect", sub: "forge:refine" },
+      },
+      {
+        id: "orders",
+        glyph: "常",
+        title: "Standing orders",
+        what: "A station makes one recipe by itself whenever its hands are free, away too, until you hold what you asked for.",
+        how: [
+          "At the cauldron, anvil, desk, stove or tempering chamber, turn on **Standing order**.",
+          "Pick the recipe and the stock to stop at. It takes up again when you use some.",
+        ],
+        go: { label: "To the Alchemy Hall", tab: "sect", sub: "alchemy" },
+      },
+      {
+        id: "crews",
+        glyph: "匠",
+        title: "More builders",
+        what: "A second and a third crew, hired once and for good. Each raises a hall of its own.",
+        how: ["On the Sect map, **Hire** shows under the building work once you hold half the price (300K, then 1.5M)."],
+        go: { label: "To the Sect", tab: "sect", sub: "city" },
+      },
+      {
+        id: "masters",
+        glyph: "主",
+        title: "Hall Masters speed their hall",
+        what: "Each makes the work of their own hall quicker, up to 45%, beside the Qi they bring.",
+        how: ["Open a hall and choose its **Hall Master**. The list puts whoever does the most there first."],
+        go: { label: "To the Sect", tab: "sect", sub: "city" },
+      },
+      {
+        id: "speciality",
+        glyph: "專",
+        title: "A speciality in each craft",
+        what: "Alchemy, forging, scribing and cooking each take one of two ways at Lv.25, and again at Lv.60. The first pick is free.",
+        how: ["Character › Life › the craft › **Speciality**. A gold dot on its card marks a choice that waits."],
+        needs: "Lv.25 in the craft",
+        go: { label: "To Life", tab: "character", sub: "life" },
+      },
+      {
+        id: "focus",
+        glyph: "的",
+        title: "What a hunt is for",
+        what: "Set each hunting ground to spoils, training or trophies. Each gives up some of the rest.",
+        how: ["World › Hunt › open a ground and choose its focus."],
+        go: { label: "To the Hunt", tab: "expeditions", sub: "groves" },
+      },
+      {
+        id: "week",
+        glyph: "週",
+        title: "The week’s hunt",
+        what: "Each open ground asks for 300 kills made a certain way. They count by themselves, away too, and the reward goes straight to your stores.",
+        how: ["World › Hunt: the ground’s card says what it asks. It changes every Monday."],
+        go: { label: "To the Hunt", tab: "expeditions", sub: "groves" },
+      },
+      {
+        id: "beyond",
+        glyph: "越",
+        title: "Four realms past the Script",
+        what: "Unbound Heaven, World Bearer, Primordial Origin and Nameless Dao, each with a Heart Demon, a method and a **law** of your own to write.",
+        how: ["Break through past Eternal Dao Monarch, then choose the realm’s law on Cultivate › **Path**."],
+        needs: "The main story’s ending",
+        go: { label: "To the Path", tab: "cultivate", sub: "path" },
+      },
+      {
+        id: "odds",
+        glyph: "備",
+        title: "Later breakthroughs ask more",
+        what: "Past Half-Step Immortal the chance falls with each realm, so pills and strikes matter again. The breakthrough lists every part of the chance.",
+        go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
+      },
+      {
+        id: "look",
+        glyph: "貌",
+        title: "Su Tang and Yao Ling",
+        what: "Both have a new look, right across their paintings.",
+      },
+    ],
+  },
+];

@@ -75,6 +75,7 @@ import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from 
 import { PavilionGatheringPanel } from "./components/PavilionGatheringPanel";
 import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
+import { WhatsNewSheet } from "./components/WhatsNewSheet";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, socialToday, talkedRecently } from "./game/socialClock";
@@ -754,6 +755,7 @@ export default function App() {
   const [realmPageId, setRealmPageId] = useState<string | null>(null);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [newsOpen, setNewsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
   // The epilogue scene: opens after the ending's outcome scene closes, and from the story scroll / Chronicle.
   const [epilogueOpen, setEpilogueOpen] = useState(false);
@@ -3968,7 +3970,7 @@ export default function App() {
   // Counted with every other open scene (utils/windowNav.ts), so closing one never lifts another's cover.
   useEffect(() => (sceneCover ? holdSceneCover() : undefined), [sceneCover]);
   const somethingOpen =
-    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || newsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
     storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId) ||
@@ -3986,7 +3988,7 @@ export default function App() {
   // A gathering moment or a masterwork (game.pendingMoment) shows once nothing bigger is open; it may sit over
   // a skill page, since that is where you gather and forge.
   const momentBlocked =
-    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || newsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
     Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
     // Scenes of the court (a venture's trouble, a seal rite, an audience) are never interrupted either.
@@ -5004,6 +5006,10 @@ export default function App() {
           setMenuOpen(false);
           setSettingsOpen(true);
         }}
+        onOpenNews={() => {
+          setMenuOpen(false);
+          setNewsOpen(true);
+        }}
         onOpenWardrobe={() => {
           setMenuOpen(false);
           setCreatorTab("wardrobe");
@@ -5301,9 +5307,11 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         onImportSave={handleImportSave}
         onResetSave={handleResetSave}
+        onOpenNews={() => setNewsOpen(true)}
         muted={muted}
         onToggleSound={toggleSound}
       />
+      <WhatsNewSheet open={newsOpen} game={game} onClose={() => setNewsOpen(false)} />
 
       {creatorMounted && (
         <CharacterCreatorModal

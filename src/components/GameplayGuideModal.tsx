@@ -100,7 +100,7 @@ const FLOW_STEPS = [
 type GuideTab = "overview" | "handbook";
 
 /** `**bold**` inside handbook text. */
-function rich(text: string): React.ReactNode {
+export function rich(text: string): React.ReactNode {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") ? (
       <strong key={i} className="font-bold text-ink">

@@ -8540,3 +8540,21 @@ test("the Forge clears its racks by itself, and never a worn, kept, finer or fus
   assert.equal(stepAutoSmelt(few), few, "the racks have room");
   assert.ok(Array.isArray(fusePlans(out)));
 });
+
+test("What's new: a fresh game is told what opens each thing, and a full court can go to all of it", async () => {
+  const { WHATS_NEW } = await import("../src/data/whatsNew");
+  const { newsStatus, NEWS_LATEST } = await import("../src/game/whatsNew");
+  const items = WHATS_NEW.flatMap((u) => u.items);
+  assert.equal(new Set(items.map((x) => x.id)).size, items.length, "ids are unique");
+  assert.equal(NEWS_LATEST, [...WHATS_NEW.map((u) => u.id)].sort().at(-1), "newest first");
+  const now = Date.now();
+  const f = fresh();
+  for (const x of items) {
+    const st = newsStatus({ ...f, storyLed: true }, x, now);
+    assert.ok(!st.tried, `${x.id}: not tried in a fresh game`);
+    if (!st.open) assert.ok(!st.go, `${x.id}: no button to a shut door`);
+  }
+  const full = { ...f, storyLed: false, storyChapterIndex: 11, companions: f.companions.map((c) => ({ ...c, recruited: true, affection: 100, trust: 100 })) };
+  for (const x of items.filter((k) => k.go && k.id !== "beyond" && k.id !== "speciality")) assert.ok(newsStatus(full, x, now).go, `${x.id}: leads somewhere`);
+  for (const id of ["visits", "beside", "pastimes"] as const) assert.ok(newsStatus(full, items.find((x) => x.id === id)!, now).go, `${id}: someone to go to`);
+});

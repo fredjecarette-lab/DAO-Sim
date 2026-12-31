@@ -226,6 +226,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   lets you pick the next scene by a hint, and moments that come away (or behind the one in view on Auto) go to `walkTales`,
   read when you like; the queue holds only a road's stages and the li together. A new kind of scene joins `walkScenes`.
   The list shows Romance and Intimate apart (`WalkScene.intimate`): sorted by the story, not the clothes; one mood asks for both.
+  Each Romance scene shows one of her outfit paintings (`look` in walkMoments.ts, a test asks for it; owner, 31 Dec 2026): a new shared scene names one, or a seal stands in the list.
 - Training Grounds drills (`game/training.ts`): an order of rounds (amount picker, up to 12 h), for one companion or the
   whole sect (each round to the lowest), giving battle experience on the hunt's levels (`combatXp`, to Lv.99); it runs
   while away and a stop gives back the rounds not run. Never a flat level. Venture troubles (`game/patronage.ts`

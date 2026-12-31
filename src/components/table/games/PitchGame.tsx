@@ -88,7 +88,7 @@ export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
       setThrown(th);
       setFlying(false);
       setTurn(side === 1 ? 2 : 1);
-      cb.current.onBeat(pts ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((sc[0] - sc[1]) / 2)), pitchCue(pts, side));
+      cb.current.onBeat(pts ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((sc[0] - sc[1]) / 2)), th[0] >= ARROWS && th[1] >= ARROWS ? "end" : pitchCue(pts, side));
       if (th[0] >= ARROWS && th[1] >= ARROWS) {
         if (sc[0] !== sc[1]) haptic[sc[0] > sc[1] ? "success" : "fail"]();
         timers.current.push(window.setTimeout(() => cb.current.onEnd({ end: sc[0] > sc[1] ? "won" : sc[0] < sc[1] ? "lost" : "drawn", good: sc[0] >= 7 || sc[0] - sc[1] >= 4, score: sc[0], line: `${sc[0]} to ${sc[1]}` }), 1300));

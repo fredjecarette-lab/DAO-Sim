@@ -112,7 +112,7 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
       haptic.strike();
       setPhase("down");
       const lastOne = flight >= FLIGHTS || topRef.current >= mark + 6;
-      cb.current.onBeat(got > mark ? "yours" : got < 2 ? "hers" : "move", Math.sign(topRef.current - mark), craneCue(got, mark));
+      cb.current.onBeat(got > mark ? "yours" : got < 2 ? "hers" : "move", Math.sign(topRef.current - mark), lastOne ? "end" : craneCue(got, mark));
       window.setTimeout(() => {
         if (lastOne) {
           setPhase("over");

@@ -26,13 +26,13 @@ export const PLAYS_HUAQING: MaidenPlays = {
       checkHers: ["Check, villain. I have waited three thousand years to say it to somebody who minded.", "Your king is requested to account for himself."],
       take: ["He was a good officer. He will write you very long reports.", "Then he is yours. I shall want him back. I always want them back."],
       takeHers: ["Clause nine. He keeps his rank, changes his coat, and starts at once.", "Welcome to the service. Breakfast is at five. I am sorry about that."],
-      plan: ["Reserves win wars. What I hold in my hand frightens me more than what I have on the board, and it is mine.", "I shall not strike yet. I shall simply arrange matters so that you cannot.", "A pawn that reaches my far rank turns to gold. I have never seen it happen in a ministry."],
+      plan: ["Reserves win wars. What one takes frightens me more than what one began with.", "I shall not strike yet. I shall simply arrange matters so that you cannot.", "A pawn that reaches my far rank turns to gold. I have never seen it happen in a ministry."],
     },
     tiles: {
       rare: ["You have won my portrait, and yours. The Long Gallery has been after that pair for years.", "Three points. I should have hidden us better."],
       rareHers: ["There we are, villain, side by side. Nobody arranged it. I looked for it myself.", "Three. I knew that profile at once. Yours, I mean."],
       stir: ["Nothing corresponds to anything. It is the Ministry of Rites in a box. Stir it.", "Dissolve the assembly and seat them again."],
-      plan: ["Sort first, and then lift. I should like to be reckless, but the tiles are so very sortable.", "You are taking herbs while the treasures lie open. I have said nothing. I am saying nothing."],
+      plan: ["Sort first, and then lift. I should like to be reckless, but the tiles are so very sortable.", "A herb is worth one, and a treasure two. I have said nothing. I am saying nothing."],
     },
     crane: {
       past: ["Past my mark, and nobody held the wind back for you! I should have noticed. I notice everything now.", "Well flown. *She is on her feet, and sits down again as if she had not been.*"],

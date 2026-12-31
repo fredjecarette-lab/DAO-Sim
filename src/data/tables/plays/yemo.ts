@@ -26,13 +26,13 @@ export const PLAYS_YEMO: MaidenPlays = {
       checkHers: [`Your king’s looking pale, darling. Has he eaten anything of mine?`, `Check. I do like to knock first.`],
       take: [`He’ll tell you all my secrets. Three of them are even true.`, `Take him. I was only keeping him for his cheekbones.`],
       takeHers: [`He’s seen reason. It was on the end of something sharp.`, `Mine now. They weep for a day, and then they want to know about the wine.`],
-      plan: [`What’s in my hand can appear behind you at any moment. I never have been good at staying where I’m put.`, `One doesn’t kill the king. One dismisses everybody who’d have helped him.`, `I’m going to sacrifice something lovely in a moment. Do gasp.`],
+      plan: [`Whatever I take can reappear behind you at any moment. I never have been good at staying where I’m put.`, `One doesn’t kill the king. One dismisses everybody who’d have helped him.`, `I’m going to sacrifice something lovely in a moment. Do gasp.`],
     },
     tiles: {
       rare: [`You’ve stolen my face, villain. People have been buried for that. Three points, and I forgive you.`, `That was the only pair here worth seducing.`],
       rareHers: [`Us, darling. Three points, and I didn’t have to forge a thing.`, `I’ve found you under a peach. I must say that you wear it well.`],
       stir: [`Nothing suits anything. It’s my own wedding all over again. Stir.`, `Deadlock! How refreshing. Turn everybody out.`],
-      plan: [`Pick the pair that hides nothing. I shall take the pair that hides everything. We’ll compare diaries.`, `You’ve just uncovered something I wanted. I shan’t say what. Look at my eyebrow. No, the other one.`],
+      plan: [`Pick the pair that hides nothing. I shall take the pair that hides everything. We’ll compare diaries.`, `You’re about to uncover something I want. I shan’t say what. Look at my eyebrow. No, the other one.`],
     },
     crane: {
       past: [`It’s still up! I conceded for you five gates ago! How perfectly outrageous!`, `Past me. I didn’t see that ending coming. Do you know how rare that is?`],

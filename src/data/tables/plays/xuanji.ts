@@ -10,7 +10,7 @@ export const PLAYS_XUANJI: MaidenPlays = {
       block: [`There, he found it. The six-year-old found it faster, but he found it.`, `Mm. Good. I’d have been disappointed.`],
       blockHers: [`No, dear. Not through my garden.`, `I’ll just put this one here, where you were looking.`],
       slip: [`You’d won, my dear. Just then. Drink your tea and don’t think about it.`, `I left a gate open and you admired the hinges.`],
-      plan: [`Plant in the middle. Everything leans on the middle in the end.`, `Don’t ask where you want your stone. Ask what it lets me stand on.`, `One threat’s a nuisance. Two’s a harvest. I’ve been growing mine since the third move.`],
+      plan: [`Plant in the middle. Everything leans on the middle in the end.`, `Don’t ask where you want your stone. Ask what it lets me stand on.`, `One threat’s a nuisance. Two’s a harvest. Mind what I’m growing.`],
     },
     draughts: {
       take: [`Take it, dear. I put it out for you.`, `That’s right. Eat up. There’s usually a bill.`],
@@ -26,7 +26,7 @@ export const PLAYS_XUANJI: MaidenPlays = {
       checkHers: [`I’d see to your king, dear. There’s a draught in there.`, `Check. Don’t get up.`],
       take: [`He’ll be no trouble. He’s house-trained.`, `Off he goes with you. They all want to see the world at that age.`],
       takeHers: [`I’ll find him an apron. Nobody stays a prisoner here for long, there’s too much washing up.`, `Come in, love. Wipe your feet. You’re on our side now.`],
-      plan: [`Look at what I’ve got put by. It’s never what’s on the table, it’s what’s in the cupboard.`, `A king with nowhere to sit is already beaten. I only take away the chairs.`, `Give a little one, get a big one. I’ve run three famines on that.`],
+      plan: [`Watch what I put by. It’s never what’s on the table, it’s what’s in the cupboard.`, `A king with nowhere to sit is already beaten. I only take away the chairs.`, `Give a little one, get a big one. I’ve run three famines on that.`],
     },
     tiles: {
       rare: [`Oh, the pair of us. You’ve picked the flowers and left the vegetables. Three for you.`, `That was my favourite. You knew that. Good.`],

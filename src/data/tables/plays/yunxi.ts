@@ -26,7 +26,7 @@ export const PLAYS_YUNXI: MaidenPlays = {
       checkHers: [`Your king, Sect Master. I would stand up, if I were he.`, `Check. I said it as softly as I could.`],
       take: [`Go with him, then, and be useful. And write to me.`, `You have adopted one of mine. Feed it well. It is about to be thrown at me.`],
       takeHers: [`This one works for me now. The hours are better, and there is soup.`, `Come here, little general. Nobody is cross with you.`],
-      plan: [`What I hold in my hand, I may set down anywhere. Count it. I am counting yours.`, `Do not chase my king. Take away the places he can sit down.`, `A pawn dropped at the right door is worth more than a general out walking.`],
+      plan: [`What I catch, I may set down again anywhere. Keep count. I am keeping count of yours.`, `Do not chase my king. Take away the places he can sit down.`, `A pawn dropped at the right door is worth more than a general out walking.`],
     },
     tiles: {
       rare: [`You took the pair with our faces on. I was going to be sentimental about those, and rich.`, `Three points, and it was us. I cannot even be cross.`],

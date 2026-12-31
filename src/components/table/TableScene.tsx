@@ -207,12 +207,14 @@ export const TableScene: React.FC<{
     const b = beats.current;
     b.moves++;
     const now = Date.now();
+    window.clearTimeout(muse.current);
+    if (cue === "end") return;
     ponderAloud(which!);
     if (beat === "yours") setMood({ glyph: "！", n: now });
     if (beat === "hers") setMood({ glyph: "♪", n: now });
     if (live.current.talk) {
       // They have waited long enough for an answer; the game goes on.
-      if (b.moves - b.quip > 12) setTalk(null);
+      if (b.moves - b.quip > 7) setTalk(null);
       else return;
     }
     // A great move cuts in once her last words have been up a moment; a common one waits its turn.

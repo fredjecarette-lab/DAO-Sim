@@ -26,7 +26,7 @@ export const PLAYS_XINGLAN: MaidenPlays = {
       checkHers: ["Check! Did I say it right? Mo Qing always whispered it.", "Your king’s star is wobbling. I’m not reading it. I’m just pushing it."],
       take: ["Oh, be nice to him. He’s never been away from home.", "He’s changed sides! He looks happier. I know the feeling."],
       takeHers: ["You’re free now. You can go anywhere on the board. It’s a bit frightening at first, and then you find the noodles.", "Come to me, little one. We don’t do destiny here."],
-      plan: ["The ones in your hand could land anywhere. That’s not a threat, that’s the best thing about the whole game.", "I’m going to take away his squares one by one, like putting out lamps.", "There’s a clever move here. I can smell it. Don’t tell me!"],
+      plan: ["The ones you catch can land anywhere. That’s not a threat, that’s the best thing about the whole game.", "I’m going to take away his squares one by one, like putting out lamps.", "There’s a clever move here. I can smell it. Don’t tell me!"],
     },
     tiles: {
       rare: ["You found us before I did! I’d been saving us! Three points, you thief.", "That was you and me. I hope that you’re putting us somewhere nice."],

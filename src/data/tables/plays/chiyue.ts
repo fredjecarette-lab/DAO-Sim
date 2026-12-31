@@ -10,7 +10,7 @@ export const PLAYS_CHIYUE: MaidenPlays = {
       block: ["Get your elbow out of my victory!", "Ha! You bite back. Good. I don’t like them limp."],
       blockHers: ["Squash. Next.", "I’ve sat on mountains to stop them. You thought that I’d not sit on that?"],
       slip: ["You had me by the throat, boy, and you let go to scratch your nose!", "Look at the board. No, look properly. There. That’s where you won. Now eat your pear and cry."],
-      plan: ["Get in the middle and be fat there. It’s how I hold a doorway.", "I’m threatening you twice. Once on the board, and once under the table.", "You’re stacking me a nice little stair, boy. Up I go."],
+      plan: ["Get in the middle and be fat there. It’s how I hold a doorway.", "I’m threatening you twice. Once on the board, and once under the table.", "Stack them high, boy. Every one of yours is a nice little stair for one of mine."],
     },
     draughts: {
       take: ["Spit him out!", "You ate one! That’s my trick! I invented eating people!"],
@@ -19,14 +19,14 @@ export const PLAYS_CHIYUE: MaidenPlays = {
       chainHers: ["Starter. Main. Is there a pudding?", "That’s me, all the way through your army, with my mouth full."],
       crown: ["He’s got a crown. I ate the last fellow who came to me with one of those.", "Look at that! He’s up on his hind legs! Somebody fetch him a chair."],
       crownHers: ["There’s my girl! Horns on her and everything!", "Crowned! I’ve been thrown out of better places than your back row."],
-      plan: ["You’ve got to eat what I put down. It’s the only game with proper table manners.", "I’ll feed you one, and one more, and then I’ll eat your whole family.", "You’ve left the back door open, boy. I can smell the kitchen."],
+      plan: ["You’ve got to eat what I put down. It’s the only game with proper table manners.", "I’ll feed you one, and one more, and then I’ll eat your whole family.", "Leave your back door open, boy, and I’ll be in the kitchen before you’ve turned round."],
     },
     shogi: {
       check: ["Oi! He’s in his bath!", "Check, is it? Hold him still and let him have a look at you. There. Now he’s run away."],
       checkHers: ["Come out, little king. Granny’s got a biscuit.", "Check, boy. I can hear his little knees."],
       take: ["Go on, take him. He bites. I taught him.", "You’ve nicked my boy! He’ll be back. They miss my cooking."],
       takeHers: ["You’re mine now. Sit down, eat something, and then we’ll go and frighten your old boss.", "Another mouth to feed! Good! Plenty of room on the bench!"],
-      plan: ["There’s one in my fist, and it can come down anywhere. I used to do that with moons.", "Don’t swing at the king. Eat his chairs, and then his friends, and then he’ll come to you for company.", "I’ll give you something big in a minute. Ask yourself why. Then take it anyway, I love that bit."],
+      plan: ["Whatever I catch goes in my fist, and comes down anywhere I like. I used to do that with moons.", "Don’t swing at the king. Eat his chairs, and then his friends, and then he’ll come to you for company.", "I’ll give you something big in a minute. Ask yourself why. Then take it anyway, I love that bit."],
     },
     tiles: {
       rare: ["You found the two of us and you sold us! That’s my boy.", "Three! For my face! Heaven only ever offered two hundred thousand spears for it."],

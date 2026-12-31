@@ -54,7 +54,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
       const next: [number, number] = side === 1 ? [score[0] + worth, score[1]] : [score[0], score[1] + worth];
       setScore(next);
       setTurn(side === 1 ? 2 : 1);
-      cb.current.onBeat(worth === 3 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((next[0] - next[1]) / 3)), worth === 3 ? (side === 1 ? "rare" : "rareHers") : undefined);
+      cb.current.onBeat(worth === 3 ? (side === 1 ? "yours" : "hers") : "move", Math.sign(Math.trunc((next[0] - next[1]) / 3)), tiles.length <= 2 ? "end" : worth === 3 ? (side === 1 ? "rare" : "rareHers") : undefined);
     }, (side === 2 ? 420 : 60) + TAKE_MS);
   };
 

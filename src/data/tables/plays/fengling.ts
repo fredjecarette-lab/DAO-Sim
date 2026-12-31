@@ -26,7 +26,7 @@ export const PLAYS_FENGLING: MaidenPlays = {
       checkHers: [`Come out, little king! We only want to talk! With lances!`, `Check! Now you run left, and I’ve got a lad on the left.`],
       take: [`Turncoat! I bought him boots!`, `He’s yours now. He can’t sing. Don’t let him tell you he can sing.`],
       takeHers: [`Sign here, lad. Wine on feast days, and we don’t salute much.`, `That’s how you do it! He was shooting at me a minute ago, and now he’s family.`],
-      plan: [`I’ve got two in the bag. Reinforcements. They fall out of the sky on your head in this one, it’s brilliant.`, `Don’t chase him, cut the roads. Chasing kings is how I lost a boot in the Karst.`, `I’d swap my best lad for a good shove right now. I shan’t. I’m thinking about it.`],
+      plan: [`Anyone I catch is reinforcements. They fall out of the sky on your head in this one, it’s brilliant.`, `Don’t chase him, cut the roads. Chasing kings is how I lost a boot in the Karst.`, `I’d swap my best lad for a good shove right now. I shan’t. I’m thinking about it.`],
     },
     tiles: {
       rare: [`That was you and me! You can’t just pocket us! Three? Fine. We’re worth four.`, `You took the good ones. I had my eye on that. I thought it was a duck.`],

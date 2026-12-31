@@ -26,13 +26,13 @@ export const PLAYS_LENGSHUANG: MaidenPlays = {
       checkHers: [`Check. Stand, or kneel. There is no third move. There may be a third move.`, `Your king is cold, Sovereign. It is Us at the door.`],
       take: [`He is yours. See that he is given boots.`, `You take Our man, and he serves you at once. We shall not look at him.`],
       takeHers: [`He may keep his sword. It now points the other way.`, `Captured, fed, enlisted. Frostveil has always done it so.`],
-      plan: [`Count what We hold in reserve. It arrives without a sound. So does snow.`, `Do not pursue the king. Occupy the ground he needs.`, `A piece defended twice is a wall. A piece defended once is a wish.`],
+      plan: [`Count what We take. It returns without a sound. So does snow.`, `Do not pursue the king. Occupy the ground he needs.`, `A piece defended twice is a wall. A piece defended once is a wish.`],
     },
     tiles: {
       rare: [`That pair was Us. We had not realised that We could be won for three points.`, `You took the two faces. We were keeping them for last. No reason.`],
       rareHers: [`You, and Us. Three points. *She sets the tiles down side by side, exactly parallel.*`, `Found. They were under the frost lotus. They have been moved somewhere warm.`],
       stir: [`Disorder. Very well. Stir. We shall look away.`, `Nothing answers to anything. We know councils like this.`],
-      plan: [`Remember what you uncover. We remember all of it. It is a curse, and it is worth points.`, `Take first the pair that opens nothing for Us. You did not. Thank you.`],
+      plan: [`Remember what you uncover. We remember all of it. It is a curse, and it is worth points.`, `Take first the pair that opens nothing for Us. Few ever do. We are grateful to them.`],
     },
     crane: {
       past: [`Beyond Our mark. We... *The window behind her has frosted over in feathers.* That was well flown.`, `It passed. We shall need a new mark. And a new crane.`],

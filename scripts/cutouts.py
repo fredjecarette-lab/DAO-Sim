@@ -10,6 +10,10 @@ A companion sits across the board as a cut-out of a portrait the game already sh
 
 The face finder is https://github.com/nagadomi/lbpcascade_animeface. Faces it misses are printed; give those by hand in
 FACES below (centre x, centre y, height, as fractions of the picture).
+
+Look at the result on a dark page. Seven were mended by hand from the older masks, where the model dropped a crown, a balcony
+or a lantern: lengshuang_court, xinglan_flirty_alt2, fengzhi_festival, huaqing_festival, yemo_bashful, yemo_flirty_alt2,
+chiyue_sovereign_alt5 (it kept the painted moon behind her). Cut those again only with that in mind.
 """
 import json, os, sys
 import cv2

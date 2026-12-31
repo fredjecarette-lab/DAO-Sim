@@ -26,7 +26,7 @@ export const PLAYS_CHILIAN: MaidenPlays = {
       checkHers: [`Knock, knock, little king. It’s the landlady.`, `Check! Run him round the board a bit. I like the exercise.`],
       take: [`Traitor! I saw him wave! He went happily!`, `You’ve nicked my lad. He snores, by the way. Enjoy.`],
       takeHers: [`He’s mine now. Bigger wages, hotter baths. Everybody comes over in the end.`, `Welcome aboard, sweetheart. Now go and bite your old boss.`],
-      plan: [`See what I’m holding? I can drop that anywhere. Anywhere. Think about where you’re ticklish.`, `Don’t run at the king, boy. Corner him. Like I did to you.`, `Swap a big one for the right little one, and you’re not losing. You’re shopping.`],
+      plan: [`Whatever I catch, I can drop anywhere. Anywhere, boy. Think about where you’re ticklish.`, `Don’t run at the king, boy. Corner him. Like I did to you.`, `Swap a big one for the right little one, and you’re not losing. You’re shopping.`],
     },
     tiles: {
       rare: [`That was us! You sold us for three points! I’d have held out for five.`, `You took the pretty pair. Good taste. I’ll bite you for it later.`],

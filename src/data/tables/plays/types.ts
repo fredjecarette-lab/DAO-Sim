@@ -3,7 +3,7 @@
 // (components/table/games/*: onBeat's third argument), falling back on her general remarks (quips).
 //
 // Here, unlike the quips, the game IS named: the column, the crown, the check. 4 to 22 words. `plan` lines give real advice
-// or real scheming about that game, true to its rules as played here.
+// or real scheming about that game, true to its rules as played here, and true before the first move as well (she says them while you think).
 
 export interface TablePlays {
   four: {

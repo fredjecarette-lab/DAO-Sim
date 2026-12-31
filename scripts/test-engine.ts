@@ -7897,7 +7897,7 @@ test("a realm maiden remarks on the very move, and takes a prize every other tim
   assert.deepEqual(Q.fourWins(b, 1).sort(), [0, 4]);
   assert.equal(Q.fourCue(b, 4, 2), "blockHers");
   assert.equal(Q.fourCue(b, 6, 1), "slip");
-  assert.equal(Q.fourCue(b, 4, 1), undefined, "a win says itself");
+  assert.equal(Q.fourCue(b, 4, 1), "end", "a win says itself");
   // Every cue a game can send has its words.
   const words = PLAYS.yunxi.plays as unknown as Record<string, Record<string, string[]>>;
   for (let i = 0; i < 12; i++) {
@@ -7906,7 +7906,7 @@ test("a realm maiden remarks on the very move, and takes a prize every other tim
       const m = S.shogiPick(st, 0.5, Math.random);
       if (!m) break;
       const cue = Q.shogiCue(st, m);
-      if (cue) assert.ok(words.shogi[cue], cue);
+      if (cue && cue !== "end") assert.ok(words.shogi[cue], cue);
       st = S.shogiApply(st, m);
     }
   }

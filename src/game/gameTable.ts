@@ -345,7 +345,7 @@ export function dressChoices(state: GameState, c: Companion): TableDress[] {
 export const chooseDress = (state: GameState, id: string, slot: string): GameState => put(state, id, { wear: slot || undefined });
 
 /** Plain, scowling or too close a picture for the table (every cut-out was looked over, Dec 2026). */
-const NOT_AT_TABLE = new Set(["xuanji:1", "huaqing:autumn2", "fengzhi:spring2", "chiyue:spring", "chiyue:winter2"]);
+const NOT_AT_TABLE = new Set(["luchen:2", "xuanji:1", "huaqing:autumn2", "fengzhi:spring2", "chiyue:spring", "chiyue:winter2"]);
 /** The portraits of COMPANION_ART_SETS they sit down in, the finest: base, second, playful, sovereign. */
 const DAY_PORTRAITS = [2, 0, 5, 1];
 /** Her late-night portraits: playful and bared-shoulder ones, where hers is one (else the bashful one takes its turn). */

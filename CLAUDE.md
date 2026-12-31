@@ -280,6 +280,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Figures are existing portraits cut out by masks alone (`src/art/cutouts/<file name>.webp`, a few KB, framed by the face in
   `data/cutouts.json`): run `python3 scripts/cutouts.py` for a new or redrawn portrait (without a mask it shows in a soft oval).
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
+  The realm maidens' own seated figures (`tablefigures/<id>_<day1|day2|night1|night2>`, oil series, on flat grey, hands and sleeves over the
+  table's edge at 76% of the height; asked for 31 Dec 2026, not wired yet: Yun Xi's four are tried first): `TABLE_FIGURES_BRIEF.md`, from
+  `npx tsx scripts/table-figures-brief.ts`. The night outfits are the owner's to give Gemini in the chat.
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.

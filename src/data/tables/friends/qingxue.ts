@@ -76,14 +76,14 @@ export const FRIEND_QINGXUE: FriendWords = {
     ],
     night: [
       {
-        line: "I won. I had prepared a sentence for this, {name}, and I have now forgotten it. There is a card. It is of me. *She sets it down, squares its edge to the table, and then, with one finger, turns it face up.* That was the sentence.",
+        line: "I won. I had prepared a sentence for this, {name}, and I have now forgotten it. *She stands up. She undoes the high white collar, one hook at a time, and folds the outer robe, and sets it on the chair.* That was the sentence.",
         pay: ["It was a good sentence", "Is there a second one?"],
         back: "There is. It has no words in it either. *She has gone pink to the ears, and for once she does not turn her head to hide them.* You may look for as long as you like. I have decided to find out how long that is.",
       },
       {
-        line: "It is the custom that the winner chooses. I choose to be looked at. *She hears herself, and lifts her chin a further inch.* I have spent my life in front of people who saw a sword. Turn the lamp up, {name}. I shall turn the card.",
+        line: "It is the custom that the winner chooses. I choose to be looked at. *She hears herself, and lifts her chin a further inch.* People have only ever seen a sword. Turn the lamp up, {name}. I shall see to the robe.",
         pay: ["I see no sword at all", "Take your time"],
-        back: "No. I left it in the rack, and I have not thought about it for an hour. *The card is over, and her hand comes to rest on yours, cool, and quite sure of itself.* Say what you do see. I shall not number it.",
+        back: "No. I left it in the rack, and I have not thought about it for an hour. *Her hand comes to rest on yours, cool, and quite sure of itself.* Say what you do see. I shall not number it.",
       },
     ],
   },

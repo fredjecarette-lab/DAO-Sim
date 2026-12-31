@@ -155,7 +155,7 @@ export const DISCOVERIES: Discovery[] = [
     tone: "jade",
     title: "Their own story",
     quote: "“Not every thread runs through you. Some only cross you.”",
-    body: "Some companions share a story of their own: rivals, sisters, lovers. When both are in your sect, their arc appears in Companions › Living Pulse, and your choices there decide how it ends.",
+    body: "Some companions share a story of their own: rivals, sisters, lovers. When both are in your sect, their arc appears in Companions › Pulse, and your choices there decide how it ends.",
     when: (g) => {
       const ids = new Set(recruited(g).map((c) => c.id));
       return PAIR_ARCS.some((a) => ids.has(a.a) && ids.has(a.b));

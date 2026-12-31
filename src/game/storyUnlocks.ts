@@ -124,7 +124,7 @@ export function tabOpen(state: StoryPlace, tab: TabId): boolean {
 const SUB_FEATURES: Record<string, Record<string, StoryFeature[]>> = {
   cultivate: { path: ["path"], root: ["path"], meridians: ["meridians"], walk: ["walk"] },
   character: { hero: ["forge"], bag: ["forge"], life: ["gather"], pets: ["hunt"], skills: ["dao"], arts: ["archive"] },
-  companions: { roster: ["companions"], pavilion: ["gatherings"], pulse: ["pulse"] },
+  companions: { roster: ["companions"], stories: ["companions"], pavilion: ["gatherings"], pulse: ["pulse"] },
   expeditions: { world: ["travel", "campaigns", "realms"], groves: ["hunt"], training: ["realms"] },
 };
 export function subTabOpen(state: StoryPlace, tab: string, sub: string): boolean {

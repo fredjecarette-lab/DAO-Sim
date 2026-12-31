@@ -11,6 +11,7 @@ v/bin/python $A/discs.py you,yunxi,...                   # the stones: man, crow
 v/bin/python $A/boards.py four|draughts|shogi3|shogi5|table
 v/bin/python $A/qin.py                                   # the guqin of the duet (its strings are drawn by the scene)
 v/bin/python $A/pieces.py koma|tile|vase|arrow|floor|frame|pagoda|lanterns
+v/bin/python $A/crane.py ; v/bin/python $A/crane.py to=<repo>/src/art/table   # the paper crane, nine poses of its wings
 v/bin/python $A/export.py                                # all of it into src/art/table
 ```
 

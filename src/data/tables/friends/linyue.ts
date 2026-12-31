@@ -81,12 +81,12 @@ export const FRIEND_LINYUE: FriendWords = {
     ],
     night: [
       {
-        line: "I won... and it’s late, so I’m going to say this quickly. There’s a picture of me in this box that I always slide to the bottom when you come. *She turns it up beside the lamp.* I’ve stopped sliding it.",
+        line: "I won... and it’s late, so I’m going to say this quickly. There’s something I put on under my robe, every time you come, and I always lose my nerve. *She moves the lamp nearer, not further.* I haven’t lost it tonight.",
         pay: ["Why did you hide it?", "Leave the lamp there"],
-        back: "Because I like how I look in it, {name}. That seemed such a bold thing to tell somebody. *She’s pink all the way down, and she doesn’t turn it over.* I’ve told you now. Your turn to be shy.",
+        back: "Because I like how I look in it, {name}. That seemed such a bold thing to tell somebody. *She’s pink all the way down, and she doesn’t reach for her shawl.* I’ve told you now. Your turn to be shy.",
       },
       {
-        line: "My prize is that you hold still, please. No, this isn’t an examination. I want to turn over one card, and I want to see your face when I do. *Her fingers aren’t quite steady on the corner.* Ready, {name}?",
+        line: "My prize is that you hold still, please. No, this isn’t an examination. I want to show you what I bought, and I want to see your face when I do. *Her fingers aren’t quite steady on the ties of her robe.* Ready, {name}?",
         pay: ["Ready", "What does my face say?"],
         back: "It says... *She reads you the way she reads a pulse, with all her attention, and starts to smile.* Oh. Nobody could put that in a bottle. May I sit on your side of the table now?",
       },

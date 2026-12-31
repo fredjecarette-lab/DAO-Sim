@@ -36,12 +36,12 @@ export const FRIEND_SHENYI: FriendWords = {
     ],
     night: [
       {
-        line: "By the Pavilion’s rites a victor asks for nothing. This one has looked into it, and those rites stop at the gate. *She turns up a painting of herself, and then addresses the window.* You are to look at that. Please.",
+        line: "By the Pavilion’s rites a victor asks for nothing. This one has looked into it, and those rites stop at the gate. *She has put aside the outer robe of her office, and is addressing the window.* You are to look. Please.",
         pay: ["Look at me, not the window", "I’m looking"],
-        back: "*She turns round, scarlet, and holds it like a guard position.* I practised this. I had a sentence. It was going to be about the brushwork. You are not looking at the brushwork at all, are you?",
+        back: "*She turns round, scarlet, and holds it like a guard position.* I practised this. I had a sentence. It was going to be about the embroidery. You are not looking at the embroidery at all, are you?",
       },
       {
-        line: "This one was told that winners are bold, and she has allowed a quarter of an hour for it. *She lays a painted card before you, square to the table’s edge.* The painter asked what she was thinking of. She said, drill.",
+        line: "This one was told that winners are bold, and she has allowed a quarter of an hour for it. *She folds her uniform on the chair, square to the edge, and turns round.* The mirror asked what she was thinking of. She said, drill.",
         pay: ["Was it drill?", "Only a quarter-hour?"],
         back: "It was you, coming in out of the rain. *Very low.* I should like that struck from nothing. And she has miscounted the time, Sovereign. She finds there is a good deal more of it.",
       },

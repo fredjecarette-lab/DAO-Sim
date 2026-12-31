@@ -1705,6 +1705,12 @@ export interface GameState {
   domainCourts?: Record<string, DomainCourtProgress>;
   /** The Tales of the Reign (game/reignTales.ts). */
   reignTales?: import("../game/reignTales").ReignTaleState;
+  /** What you are making with each companion (game/undertakings.ts), by companion id. */
+  undertakings?: Record<string, import("../game/undertakings").UndertakingProgress>;
+  /** What you have talked of when you went to each companion, and the small thing they asked (game/visits.ts). */
+  visits?: Record<string, import("../game/visits").VisitProgress>;
+  /** What was said while they worked beside you (game/workTalk.ts), by companion id. */
+  workTalk?: Record<string, import("../game/workTalk").WorkTalkProgress>;
   /** What the Abode suggested today and you have done or put by (game/tonight.ts). */
   tonight?: import("../game/tonight").TonightState;
   /** The game table with each companion (game/gameTable.ts). */

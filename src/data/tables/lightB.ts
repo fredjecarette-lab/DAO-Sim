@@ -251,13 +251,14 @@ export const LIGHT_B: TableWords[] = [
     ],
     peek: {
       offer: [
-        "An encore, for the winner. *Three cards, dealt face down like the opening of a song.* I posed for these between one tune and the next, {name}. Choose with your ear. One of them’s humming.",
-        "I’ve sung for a hundred rooms that wanted this, darling, and they got a ballad about the moon. *She walks her fingers over three cards.* You get to turn one over. Take your time. I like the suspense.",
+        "An encore, for the winner. I’ve three things to change into, {name}, and each of them’s in a different key. Listen. *Behind the screen something slides, and something chimes.* Which would you like to see?",
+        "I’ve sung for a hundred rooms that wanted this, darling, and they got a ballad about the moon. *She trails her fingers along the top of the screen.* You get to say what I come out in. Take your time. I like the suspense.",
       ],
       after: [
-        "Oh, {name}. That breath you just lost, I’d have paid a whole orchestra for it. *She lays the card on its face again.* The other two are in a lower key.",
-        "I wore the chain because of the sound it makes. You can’t hear it from a picture, darling. That’s why the picture’s only the prelude.",
+        "Oh, {name}. That breath you just lost, I’d have paid a whole orchestra for it. *She holds quite still, to hear if there’s another.* There. The others are in a lower key.",
+        "You’re listening to it as well as looking. I knew you would. There’s a sound that it makes when I walk. *She walks.* That’s only the prelude, darling.",
       ],
+      hints: ["Something in a lower key", "What I wear for the last song", "The quiet one", "The one that rustles", "What I hum in the bath in", "Close your eyes and listen first"],
     },
   },
 
@@ -387,13 +388,14 @@ export const LIGHT_B: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won. Prize. *Three cards appear on the table. You didn’t see her hand move.* Me. Three ways. No mask in any of them. Pick, {name}.",
-        "Hid these well. Under your own floor. *She fans three cards, face down.* One look. I’ll be watching you look. That’s the part I want.",
+        "You won. Prize. *She’s gone from the chair. Her voice comes from behind the screen; you didn’t see her get there.* Going to put something on. No mask. Say what, {name}.",
+        "Kept some things hidden. Under your own floor. *She’s got a board up already, and her back to you.* Choose one. I’ll wear it. I’ll be watching you look. That’s the part I want.",
       ],
       after: [
         "Pulse jumped. Saw it. In your neck. *She leans in to the spot.* Attempt nine. Finally got you.",
-        "Painter kept talking. Pretty this, lovely that. *She takes the card back.* You said nothing. Better. Said it with your whole face.",
+        "Tailor kept talking. Pretty this, lovely that. *She turns round once, without a sound.* You said nothing. Better. Said it with your whole face.",
       ],
+      hints: ["Nowhere to hide a knife", "What’s under the black", "From under your floor", "Not for work", "Something you won’t hear coming", "Look behind you"],
     },
   },
 
@@ -645,13 +647,14 @@ export const LIGHT_B: TableWords[] = [
     ],
     peek: {
       offer: [
-        "Private sale. One bidder. *Three cards, face down, tapped into line with one gold nail.* The lots are all me, {name}, and they’re all as seen. You may inspect one. I’ve never been so nervous at an auction.",
-        "A dividend, for a loyal investor. *She fans the three with a snap that is pure auction house, and spoils it by going pink.* Pick. No reserve. Oh, heavens, no reserve at all.",
+        "Private viewing. One bidder. *She taps the dressing-room door with one gold nail.* There are three lots, {name}, they’re all to be shown on me, and they’re all as seen. Which first? I’ve never been so nervous at an auction.",
+        "A dividend, for a loyal investor. I’m going to go and put something on. *It’s pure auction house, and she spoils it by going pink.* Say what. No reserve. Oh, heavens, no reserve at all.",
       ],
       after: [
         "Well? I’m told I’m a sound long-term holding. *She peers at your face, and the honk escapes.* Oh! You’ve gone quite blank! I’ve bankrupted you!",
-        "The painter wanted to charge extra for the pearls. I said, take away everything else, then. *She slides the card into her sleeve.* I do like a bargain, {name}. So do you, by the look of you.",
+        "They charge by weight for this sort of thing, did you know? It was shockingly good value. *She turns, to show you the rest of the saving.* I do like a bargain, {name}. So do you, by the look of you.",
       ],
+      hints: ["Lot one. Handle with care", "The one I outbid a duchess for", "Very little, very well made", "Withdrawn from public sale", "What I wear to count money", "A sealed bid, dear. Trust me"],
     },
   },
 
@@ -781,13 +784,14 @@ export const LIGHT_B: TableWords[] = [
     ],
     peek: {
       offer: [
-        "I’ve sold a great many glimpses, my dear. These were never on the list. *Three cards, placed one by one, faces to the wood.* I sat for them because I felt like it. Take one. Shall we say it’s a gift?",
-        "A good winner deserves something he can’t bid for. *She fans three before her face, so that only her eyes show.* Choose slowly, patron. I’d like to be looked forward to.",
+        "I’ve sold a great many glimpses, my dear. This was never on the list. *She’s undone one earring, and is considering the other.* I’m going to change for you, because I feel like it. Into what? Shall we say it’s a gift?",
+        "A good winner deserves something he can’t bid for. *She looks at you over the edge of the folding screen, so that only her eyes show.* Tell me what I’m wearing, patron, and don’t hurry. I’d like to be looked forward to.",
       ],
       after: [
-        "Mm. You looked at the face first. *She takes the card back, holding your eye.* They never look at the face first. Come here, my dear, and see the rest of it move.",
-        "Three things to notice, {name}: the lace, the lamp, and who I was looking at. *A low hum.* The painter thought it was him, poor man. I was looking at the door you’d come in by.",
+        "Mm. You looked at the face first. *She comes no nearer, holding your eye.* They never look at the face first. Come here, my dear, and I’ll let you see to the rest.",
+        "Three things to notice, {name}: the lamp, the way I’m standing, and who it’s for. *A low hum.* I’ve practised the first two for years. I had to make up the third.",
       ],
+      hints: ["What the house never sold", "The one I bought with my own money", "Something for after closing", "What I look like off duty", "Slow to put on. Slower to take off", "Never mind what. Watch"],
     },
   },
 
@@ -1039,13 +1043,14 @@ export const LIGHT_B: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You’ve earned something that only opens for one person. *Three cards on the table, each with a leaf laid across it.* I sat for these, {name}. Well, I lay down. Lift a leaf. Just one. I want to watch you choose.",
-        "In three hundred years I’ve been picked at, pressed and sketched for herbals. *Her smile is slow, and entirely grown.* These three I had painted for you, {name}, and nobody will find them in a herbal. Take one.",
+        "You’ve earned something that only opens for one person. *She lifts her hair off her neck with both hands, thinking.* I’ll put something on for you, {name}. Something that the garden hasn’t seen. Say which. I want to watch you choose.",
+        "In three hundred years I’ve been picked at, pressed and sketched for herbals. *Her smile is slow, and entirely grown.* I have a few things that nobody will find in a herbal. What would you like to see me in, {name}?",
       ],
       after: [
         "There. *She watches the colour climb your neck with great botanical interest.* You’ve gone the exact red of a late camellia, {name}. I did that. I’m going to do it again.",
-        "The painter kept asking me to look demure. I don’t know that plant. *She turns the card face down and keeps her hand on yours.* Did you find where the vine goes? You did. I saw you follow it.",
+        "I was told once that I ought to look demure. I don’t know that plant. *She takes your hand, and keeps it.* Did you find where the vine goes? You did. I saw you follow it.",
       ],
+      hints: ["What opens after dark", "Something with very shallow roots", "The one for the hothouse", "What I wear when it rains", "Something that wants a little warmth", "A late bloomer. Wait and see"],
     },
   },
 ];

@@ -605,16 +605,17 @@ export const TABLE_XINGLAN: TableWords = {
   ],
   peek: {
     offer: [
-      "I had three pictures painted, and I mixed them up behind my back. I don’t know which is which either. *She fans them, face down.* Go on, {name}. Surprise us both.",
-      "You won, so you get a glimpse of the future. *Three cards, face down, and a flush climbing out of her collar.* I may have posed for the future.",
-      "One card. Only one. I haven’t peeked, and it’s killing me, because I know what I was wearing in all three.",
-      "Heaven had me drawn four thousand times, and never asked. These ones I asked for. Pick with your left hand. It’s luckier. I’ve just made that up.",
+      "I’ve brought three things to put on for you, and I don’t know which you’ll say! I could know. I’m not going to. *She claps both hands over her eyes.* Go on, {name}. Surprise us both.",
+      "You won, so you get to say what I’m wearing in a minute. It’s a glimpse of the future! *There’s a flush climbing out of her collar.* I may have done some rehearsing for the future.",
+      "There’s a screen, and there’s me, and in a moment I’ll be behind it. What do you want to see come out? Don’t say “you”. Well, you can say “you”. But in WHAT?",
+      "For five hundred years somebody else laid out my clothes. These I went and bought, with money, in a shop! I want to show you. Which first? I mean, which? There may not be a second. There may be.",
     ],
     after: [
-      "Which was it? Show me. Oh, that one! I’d hoped. I’d hoped for all of them, to be honest, but I’d hoped for that one first.",
+      "I’d hoped you’d ask for this one! I’d hoped for all of them, to be honest. But I’d hoped for this one first.",
       "You’ve gone quiet. I can’t tell if it’s good quiet. Your ears are red. It’s good quiet.",
-      "The painter asked me to look mysterious. I was trying not to sneeze. Look at the left knee. That’s a woman about to sneeze.",
-      "Give it back. No, keep looking. No, give it back, I want to see what you saw. *She turns it to the lamp.* She looks happy, doesn’t she?",
+      "I was going to come out and be mysterious, and then I sneezed. You heard me. Look at me anyway. *She turns all the way round, to be thorough.* I’ve got one sock on. That’s deliberate.",
+      "Shall I go and take it off? I mean change! I mean go and change! *She has put her whole face in her hands, and one eye comes out between the fingers.* You’re still looking. Good. Go on.",
     ],
+    hints: ["The one from the shop with no sign", "Something nobody foretold", "What I wear to read in bed", "I don’t know yet! Isn’t it lovely?", "The one Rou said was a mistake", "Something the charts left out"],
   },
 };

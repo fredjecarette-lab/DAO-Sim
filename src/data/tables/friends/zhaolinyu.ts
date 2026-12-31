@@ -42,12 +42,12 @@ export const FRIEND_ZHAOLINYU: FriendWords = {
     ],
     night: [
       {
-        line: `Winner takes the lot. The lot’s you, so there’s no hurry. *She walks one gold nail down three cards and turns up the last.* This one never went in the catalogue. I want to watch the first viewing.`,
+        line: `Winner takes the lot. The lot’s you, so there’s no hurry. *She walks one gold nail down her own fastenings, and stops at the last.* This one never went in the catalogue. I want to watch the first viewing.`,
         pay: ["Is there a second viewing?", "I’ll take it as seen"],
-        back: `*She has forgotten to have a price ready.* You looked up from it. At me. Nobody looks up from the goods, {name}. That’s... come here. The shop’s shut.`,
+        back: `*She has forgotten to have a price ready.* You looked up. At my face. Nobody looks up from the goods, {name}. That’s... come here. The shop’s shut.`,
       },
       {
-        line: `Let’s talk about interest. I have some. *She takes your lap like a reserved chair, and holds a card to her collarbone, painted side out.* Do tell me when you’ve finished reading. I can wait. I can’t, actually.`,
+        line: `Let’s talk about interest. I have some. *She takes your lap like a reserved chair, and lets the ledger-robe slide off one shoulder.* Do tell me when you’ve finished reading. I can wait. I can’t, actually.`,
         pay: ["So much small print", "I’m a slow reader"],
         back: `Slower than that? *It’s half a honk and half a sigh, somewhere under your ear.* I shall have to charge you by the hour. I shall have to abolish hours.`,
       },

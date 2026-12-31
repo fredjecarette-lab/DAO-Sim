@@ -1,3 +1,4 @@
+import { undertakingOf } from "./undertakings";
 import { hasMetCompanion as metById } from "./companions/costars";
 import { playKeys, THEN_FACE } from "../game/realmHall";
 import { CONCORD_SCENES } from "./concord";
@@ -408,11 +409,12 @@ export function chroniclePlates(): StoryPlate[] {
   return CHRONICLE_PLATES.map((p) => ({ url: artFor("books", chroniclePlateId(p)) ?? "", label: p.title })).filter((p) => p.url);
 }
 
-/** Their paintings from the Spirit Walk: their road stories, the two of you on the road, and (after her first night) the Walk's intimate moments. */
+/** Their paintings from the Spirit Walk: their road stories, the two of you on the road, and what you made together, and (after her first night) the Walk's intimate moments. */
 export function walkPlates(comp: GameState["companions"][number]): StoryPlate[] {
   return [
     ...(WALK_TIDBITS[comp.id] ?? []).map((t) => ({ url: artFor("walkstories", t.id) ?? "", label: t.title })),
     { url: artFor("together", comp.id) ?? "", label: "On the road together" },
+    { url: artFor("undertakings", comp.id) ?? "", label: undertakingOf(comp.id)?.title ?? "" },
     ...(lingerieUnlocked(comp) ? walkIntimatePaintings(comp) : []),
   ].filter((p) => p.url);
 }
@@ -483,7 +485,7 @@ export function galleryUniverse(): string[] {
     ...Object.values(COMPANION_LINGERIE).flat(),
     ...artUrls(["looks", "boudoir", "nights", "lantern"]),
     // The Walk's own paintings (kept once tapped, ArtReveal).
-    ...artUrls(["walkintimate", "walkstories", "together", "roads", "steles"]),
+    ...artUrls(["walkintimate", "walkstories", "together", "undertakings", "roads", "steles"]),
     // Her portraits found in her realm (kept once tapped in her chambers).
     ...artUrls(["realmportraits", "realmnights"]),
     // The Unwritten: their open break with the Script, and the thread turned violet.

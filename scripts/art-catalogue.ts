@@ -27,6 +27,7 @@ import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { UNWRITTEN } from "../src/data/unwritten";
 import { UNWRITTEN_NIGHTS } from "../src/data/unwrittenNights";
 import { HALL_ASCENT } from "../src/data/hallAscent";
+import { UNDERTAKINGS } from "../src/data/undertakings";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { ASCENT_REALMS } from "../src/data/cultivation/ascent";
 import { regaliaArtId } from "../src/data/martial/regalia";
@@ -151,6 +152,8 @@ function catalogueSlots(): Record<string, string[]> {
     // A realm maiden's hall (world/RealmHall.tsx; REALM_HALLS_BRIEF.md): its rooms, full-screen 9:16 backdrops, and
     // the five places of her realm, 16:9.
     realmhall: REALM_HALLS.flatMap((h) => ["hall", "throne", "chamber", "treasury", "market"].map((r) => `${h.realmId}_${r}`)),
+    // What you made with each companion (data/undertakings; UNDERTAKINGS_BRIEF.md): 16:9.
+    undertakings: UNDERTAKINGS.map((u) => u.id),
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.

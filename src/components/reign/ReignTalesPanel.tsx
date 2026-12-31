@@ -7,7 +7,7 @@ import { openReignTale } from "../../utils/reignTaleOpen";
 import { Button, FoldToggle, Panel, ScrollHeader, SmoothCollapse } from "../ui";
 import { CastFaces, castNames, PartBeads, placeArt } from "./reignView";
 
-/** The Tales of the Reign on the court's own page: the one being told, and those told, to read again. */
+/** The Tales of the Reign on Companions › Stories: the one being told, and those told, to read again. */
 export const ReignTalesPanel: React.FC<{ game: GameState }> = ({ game }) => {
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState(Date.now);

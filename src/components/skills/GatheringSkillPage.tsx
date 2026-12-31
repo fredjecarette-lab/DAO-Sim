@@ -1,5 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
+import { WorkCompany } from "./WorkCompany";
 import { mateCraft, workmate } from "../../game/workTogether";
 import { mateWorkPoses } from "../../data/workPoses";
 import { rosterPortrait } from "../../data/companionIllustrations";
@@ -511,7 +512,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
       ) : null}
     </>
   );
-  if (part === "top") return <div className="space-y-4" data-work-top="">{top}</div>;
+  if (part === "top")
+    return (
+      <div className="space-y-4" data-work-top="">
+        {top}
+        <WorkCompany game={game} skill={skill} act={actions.talkAtWork} />
+      </div>
+    );
 
   return (
     <div className="space-y-4">

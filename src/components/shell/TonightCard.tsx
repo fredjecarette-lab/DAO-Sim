@@ -12,7 +12,11 @@ import type { Tonight } from "../../game/tonight";
 import type { GameState } from "../../types/game";
 import { sceneArt } from "../concord/concordView";
 import { CastFaces, castNames, PartBeads, placeArt } from "../reign/reignView";
-import { TableFigure } from "../table/TableFigure";
+import { visitOf } from "../../data/visits";
+import { favourNow, visitScene } from "../../game/visits";
+import { undertakingNow } from "../../game/undertakings";
+import { ChapterBeads, underArt, underStatus } from "../undertakings/undertakingView";
+import { CARD_EYE, CARD_FACE, TableFigure } from "../table/TableFigure";
 import { cx } from "../ui";
 
 /** What a suggestion shows: its painting, whose it is, and in a word or two what waits there. */
@@ -22,6 +26,11 @@ function view(game: GameState, x: Tonight, now: number) {
     const { tale: t, part } = x.tale;
     return { art: placeArt((t.parts[part].place ?? t.place).art, "mid"), title: t.title, sub: part ? castNames(game, t) : t.hook, cast: t.cast, told: part };
   }
+  if (x.kind === "undertaking" && c) {
+    const u = undertakingNow(game, c.id)!;
+    const d = tableDress(game, c, now, tableSeat(game, c.id));
+    return { art: underArt(u), title: u.u.title, sub: underStatus(u, now), glyph: u.u.thing.glyph, figure: { url: d.url, cut: d.slot ? `${c.id}_${d.slot}` : undefined, name: c.name }, beads: u };
+  }
   if (x.kind === "concord") {
     const s = CONCORD_SCENES.find((k) => k.id === x.sceneId)!;
     return { art: sceneArt(s.id, true) ?? artFor("throne", "hall", "mid"), title: s.title, sub: s.place, cast: s.members.slice(0, 3) };
@@ -29,6 +38,11 @@ function view(game: GameState, x: Tonight, now: number) {
   if (x.kind === "petition") return { art: artFor("throne", "hall", "mid"), title: "An audience", sub: nextPetition(game)?.title ?? "They wait in the hall" };
   const d = c && tableDress(game, c, now, tableSeat(game, c.id));
   const figure = c && d ? { url: d.url, cut: d.slot ? `${c.id}_${d.slot}` : undefined, name: c.name } : undefined;
+  if (x.kind === "visit" && c) {
+    const f = favourNow(game, c.id);
+    const w = visitOf(c.id)!;
+    return { art: placeArt((visitScene(game, c.id, now)?.place ?? w.home).art, "mid"), title: f?.ready ? f.f.title : `Look in on ${shortName(c.name)}`, sub: f?.ready ? f.f.bring : w.home.name, glyph: f?.ready ? f.f.glyph : "訪", figure };
+  }
   const p = x.kind === "pastime" ? friendOf(x.companionId)?.pastime : undefined;
   const realm = c && maidenRealm(c.id);
   return {
@@ -46,32 +60,33 @@ export const TonightCard: React.FC<{ game: GameState; deck: Tonight[]; onOpen: (
   if (!x) return null;
   const now = Date.now();
   const v = view(game, x, now);
+  const c = "companionId" in x ? game.companions.find((k) => k.id === x.companionId) : undefined;
   const hour = new Date(now).getHours();
   return (
     <section aria-label="For today" className="tn-card relative mb-4 overflow-hidden">
       <button type="button" onClick={() => onOpen(x)} className="pressable relative block w-full text-left">
-        <span key={x.key} className="tn-in relative block min-h-[132px]">
+        <span key={x.key} className="tn-in relative block min-h-[156px]">
           <span aria-hidden className="absolute inset-0 overflow-hidden bg-[#1a1310]">
             {v.art && <img src={v.art} alt="" decoding="async" className="tn-paint h-full w-full object-cover" />}
             <span className="tn-shade absolute inset-0" />
           </span>
-          {v.figure && <TableFigure url={v.figure.url} cut={v.figure.cut} alt={v.figure.name} at={0.76} share={0.44} className="absolute inset-0" />}
-          <span className={cx("relative flex min-h-[132px] flex-col justify-end p-3.5", v.figure ? "max-w-[64%]" : "max-w-[82%]")}>
+          {v.figure && <TableFigure url={v.figure.url} cut={v.figure.cut} alt={v.figure.name} at={0.77} share={CARD_FACE} eyeAt={CARD_EYE} className="absolute inset-0" />}
+          <span className={cx("relative flex min-h-[156px] flex-col justify-end p-3.5", v.figure ? "max-w-[60%]" : "max-w-[82%]")}>
             {v.cast ? <CastFaces game={game} ids={v.cast} size={38} className="mb-2" /> : "glyph" in v && v.glyph ? <span aria-hidden className="mb-2 grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
             <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c069]">
-              {x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
+              {x.kind === "undertaking" ? shortName(c?.name ?? "") : x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
             </span>
             <span className="mt-0.5 block font-heading text-[19px] leading-tight text-white">{personalize(v.title)}</span>
             <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-white/85">{personalize(v.sub)}</span>
+            {"beads" in v && v.beads && <ChapterBeads x={v.beads} className="mt-2" />}
             {x.kind === "tale" && <PartBeads told={v.told ?? 0} className="mt-2" />}
           </span>
         </span>
       </button>
       {deck.length > 1 && (
-        <button type="button" aria-label="Something else" onClick={() => onAnother(x)} className="pressable round-lacquer absolute bottom-2.5 right-2.5 z-[2] grid h-9 w-9 place-items-center rounded-full">
-          <svg aria-hidden viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.8 3.6v4h-4" />
-          </svg>
+        // A word, not an arrow going round: that read as a refresh (owner, 31 Dec 2026).
+        <button type="button" onClick={() => onAnother(x)} className="tn-other pressable absolute bottom-2 right-2 z-[2] inline-flex min-h-[36px] items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold text-white">
+          Something else
         </button>
       )}
     </section>

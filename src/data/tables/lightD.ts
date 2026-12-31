@@ -135,13 +135,14 @@ export const LIGHT_D: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won, you wretch, so I pay. *Three cards fan out, face down.* All me. No smoke, no borrowed curves, and not a great deal of silk. Choose one. I’ll watch your face. That’s MY prize.",
-        "Three little cards, darling liar. I had them painted by a very discreet man. He’s given up painting. Pick, before I swap them. I’ve already swapped them.",
+        "You won, you wretch, so I pay. I’ll put something on for you. No smoke, no borrowed curves, and not a great deal of silk. You say what. I’ll watch your face. That’s MY prize.",
+        "I could be wearing anything by the time you’ve blinked, darling liar. That’s cheating. Tonight I’ll go behind the screen and do it with buttons, like a person. So? Which?",
       ],
       after: [
-        "There. Everything you see there is real. Do you know what that costs a fox? *She taps the card.* Stop looking at the edges. There’s no trick. Look at the middle.",
-        "Oh, that one! I was thinking about you. The painter kept asking what was so funny. *She plucks it from your fingers.* I’ll have it back now. You may keep the pulse.",
+        "There. Everything you can see is real. Do you know what that costs a fox? *She holds out her wrist, to be pinched.* Stop looking for the edges. There’s no trick. Look at the middle.",
+        "Oh, I hoped you’d say that one! I was laughing at you, the whole time I was doing it up. I’ll go and change now. *She doesn’t.* You may keep the pulse.",
       ],
+      hints: ["What’s left when the smoke clears", "Something I didn’t conjure", "The truth, more or less", "One tail’s worth of silk", "What I told you I’d burned", "Guess. You’ll be wrong"],
     },
   },
 
@@ -278,13 +279,14 @@ export const LIGHT_D: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You’ve won handsomely, Sovereign. In this one’s day a lady dropped a handkerchief. *Three cards, face down, perfectly aligned.* She was in rather less than a handkerchief. If it please you, choose.",
-        "This one sat for these herself. The painter believed he’d dreamed it. Three, Sovereign. Turn over whichever is nearest your heart. She’ll wait. She’s famous for it.",
+        "You’ve won handsomely, Sovereign. In this one’s day a lady dropped a handkerchief. She has been considering what else a lady might wear. If it please you, say, and she will go and put it on.",
+        "This one kept a few of her things. *She is a little brighter at the edges than she was.* They are two hundred years out of fashion, Sovereign, and there is very little of them. Which would you see? She’ll wait. She’s famous for it.",
       ],
       after: [
-        "Mm. That was the good lamp. *She studies you, not the card.* This one has been a rumour, and a draught, and a cold spot on the stair. She has never before been looked at like that.",
-        "You may close your mouth, Sovereign. The dead talk. …This one is lying. She intends to tell them everything.",
+        "Mm. This is the good lamp. *She has chosen just where to stand in it.* This one has been a rumour, and a draught, and a cold spot on the stair. She has never before been looked at like that.",
+        "You may close your mouth, Sovereign. The dead talk. ...This one is lying. She intends to tell them everything.",
       ],
+      hints: ["Something a little sheer. Forgive her", "What she was never buried in", "The one from her own day", "Something for a very late caller", "What the mourners never knew about", "She will drift in. Wait"],
     },
   },
 
@@ -550,13 +552,14 @@ export const LIGHT_D: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You’ve won with distinction. This one has therefore prepared an award. *Three cards, squared to the table’s edge.* They’re of her. She wasn’t in uniform. You may turn over one. She’ll be under this cushion.",
-        "Three, Sovereign, face down. The painter asked what this one was thinking of. She said, “The rites.” She has never told such a lie in her life. Choose.",
+        "You’ve won with distinction. This one has therefore prepared an award. *She has risen, and bowed, to the wrong wall.* She is to go and get changed. It isn’t a uniform. You are to say into what.",
+        "This one was asked what she kept in the locked drawer. She said, “The rites.” She has never told such a lie in her life. *She puts the little key down by your hand.* Which would you like her to wear?",
       ],
       after: [
-        "Oh, not THAT… no. No, it’s good. *She comes out from behind her sleeve and looks at it properly.* That’s me. I look as if I know something. I do, don’t I? I do.",
+        "Oh, this isn’t... no. No, it’s good. *She comes out from behind her sleeve, and catches sight of herself in the window.* That’s me. I look as if I know something. I do, don’t I? I do.",
         "You’re staring. This one was taught to lower her eyes when stared at. *She doesn’t.* It’s much better like this. One can see what one has done.",
       ],
+      hints: ["Out of uniform", "What’s in the locked drawer", "The one not in the regulations", "Something this one chose herself", "The opposite of the rites", "This one will decide. She can"],
     },
   },
 
@@ -693,13 +696,14 @@ export const LIGHT_D: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You’ve earned access to a restricted collection. *Three cards, face down.* Three plates. The subject is the author. She was persuaded to leave off her footnotes, among other things. You may consult one.",
-        "Strictly speaking, these ought to be burned. I catalogued them instead. One, two, three. Turn over whichever you like, Sect Master, and kindly don’t bend the corner.",
+        "You’ve earned access to a restricted collection. It is hanging behind my dressing-room door. I am prepared to demonstrate one item, without footnotes. Tell me which you’d like to consult.",
+        "Strictly speaking, I ought to have sent these back. I catalogued them instead. Choose, Sect Master, and I’ll go and put it on, and you will kindly not make notes.",
       ],
       after: [
-        "A primary source. *Her voice is quite steady; her ears are not.* You’ll observe the light on the left. You’re not observing the light. No. I didn’t suppose that you would.",
-        "That took four hours, and I composed two essays to keep my face still. Then I thought of you, and that’s the one he painted. I’ve never been so accurately recorded.",
+        "I had meant to observe your reaction. *Her voice is quite steady; her ears are not.* I find that I can’t look at it for very long at a time. I shall have to do it in instalments.",
+        "It took me a quarter of an hour, and I composed two essays to keep my face still. Then I thought of you, and there went the essays. I don’t believe that I’ve ever been so closely read.",
       ],
+      hints: ["The restricted item", "What I filed under “Miscellaneous”", "Without footnotes", "A first edition. Uncut", "Something I ought to have sent back", "Consult the author"],
     },
   },
 

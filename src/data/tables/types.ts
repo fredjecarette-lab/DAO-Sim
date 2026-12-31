@@ -109,6 +109,6 @@ export interface TableWords {
   wishes?: TableWish[];
   /** You won, and choose what they wear next time (8–25 words). */
   dress?: string[];
-  /** Women, late night, after a good win: they offer you a peek at one of three face-down cards, each a boudoir picture of theirs. */
-  peek?: { offer: string[]; after: string[] };
+  /** Women, late night, after a win: she offers to show you something or put something on, and you pick by one of three hints (each a picture of hers). */
+  peek?: { offer: string[]; hints?: string[]; after: string[] };
 }

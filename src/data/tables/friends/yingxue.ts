@@ -36,14 +36,14 @@ export const FRIEND_YINGXUE: FriendWords = {
     ],
     night: [
       {
-        line: `Won. Not in a hurry about it. *A card slides across the table under one finger, face down, and stops just short of your hand.* You turn it. No. Slower. I want to watch you do it.`,
+        line: `Won. Not in a hurry about it. *She comes round the table and stops just short of your hand, and puts the end of her belt in it.* You undo it. No. Slower. I want to watch you do it.`,
         pay: ["Like this?", "You’re enjoying this"],
-        back: `Mm. *She looks at your face, not at the card, the whole time it takes.* That. That’s my prize. The picture’s just what I baited it with.`,
+        back: `Mm. *She looks at your face, not at your hands, the whole time it takes.* That. That’s my prize. The rest is just what I baited it with.`,
       },
       {
-        line: `Cold out. Fire’s low. I won. *She turns up the card, sets it against the lamp, and drops her own fur round your shoulders before you can say a word.* Look as long as you like. Got you surrounded.`,
+        line: `Cold out. Fire’s low. I won. *She takes off her own fur, and drops it round your shoulders before you can say a word, and she isn’t wearing much else.* Look as long as you like. Got you surrounded.`,
         pay: ["I surrender, then", "Room for two in here"],
-        back: `Good. Don’t wriggle. *She’s under the edge of the fur, with her chin on your shoulder, looking at it with you.* Painter got the ears wrong. Tell me what he got right.`,
+        back: `Good. Don’t wriggle. *She’s under the edge of the fur, with her chin on your shoulder and one ear against your cheek.* Ear’s cold. The rest’s not. Tell me which bit you like.`,
       },
     ],
   },

@@ -37,13 +37,13 @@ export const FRIEND_SHUYAO: FriendWords = {
     ],
     night: [
       {
-        line: "This one has won, and nobody is awake but the lamps. She has thought about her prize, and it is to be looked at. *One painted card goes over, slowly.* This one, if it please you.",
+        line: "This one has won, and nobody is awake but the lamps. She has thought about her prize, and it is to be looked at. *Her pale sleeves drift a little from her shoulders.* Like this, if it please you.",
         pay: ["I am looking", "Come nearer the lamp"],
-        back: "The painter told her to keep still. She said that she had had practice. She had had none at all in being seen. Do not look away yet. The lamps can see to themselves.",
+        back: "When she was laid out they told her to keep still, and she has kept still ever since. She has had no practice at all in being seen. Do not look away yet. The lamps can see to themselves.",
       },
       {
-        line: "The stakes changed at dusk, Sovereign. You did not ask. *She lays a picture of herself on your open palm.* You must say one true thing about it. She will know if it is not.",
-        pay: ["You’re beautiful in it", "May I say two?"],
+        line: "The stakes changed at dusk, Sovereign. You did not ask. *She has let the lamp shine on her, and for once not through her.* You must say one true thing about what you see. She will know if it is not.",
+        pay: ["You’re beautiful", "May I say two?"],
         back: "*The whole room has gone rose-coloured.* That was true. This one had a modest answer prepared, and it seems to have left through the wall. Say it once more, closer. The hall is draughty.",
       },
     ],

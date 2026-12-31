@@ -589,16 +589,17 @@ export const TABLE_CHILIAN: TableWords = {
   ],
   peek: {
     offer: [
-      `All right. You robbed me fairly. *She fans three cards, face down, and licks her thumb.* Pick one, boy. They’re all me, and none of them’s dressed for council.`,
-      `I don’t pay you in silver. Three cards, one look. Snatch, and the price goes up.`,
-      `Left, middle or right? I’ll give you a hint, darling. In one of them, I’m wearing earrings.`,
-      `You played well, and I’m a generous loser. That’s a lie. I just want to watch your face when you turn it over.`,
+      `All right. You robbed me fairly. *She’s up, and halfway behind the screen, and only her face is looking round it.* What’ll I come back in, boy? None of it’s fit for council.`,
+      `I don’t pay you in silver. I’ll put something on for you, and you get to say what. Dither, and I’ll come back in Hong’s apron.`,
+      `I’ve got a whole cupboard that the ambassadors don’t know about. Tell me what you’re in the mood for, darling, and shut your eyes till I say.`,
+      `You played well, and I’m a generous loser. That’s a lie. I just want to see your face when I come round that screen. So what’s it to be?`,
     ],
     after: [
       `Ha! There it is! That face! I’d lose ten games in a row for that face.`,
-      `Breathe, darling. It’s only paint. The rest of me’s sitting right here, getting bored.`,
-      `The painter had to stop twice for air. *She plucks the card back and tucks it down her front.* You did better. Barely.`,
-      `The other two? Worse. Much worse. You’ll have to beat me again to find out, boy, and next time I’ll be trying.`,
+      `Breathe, darling. In, and then out. Now do I turn round, or have you seen enough? ...I thought not.`,
+      `I had a line all ready, for when I came out. I’ve forgotten it. *She looks down at herself, and up at you, and she’s delighted.* You’re not supposed to do it to ME.`,
+      `The others? Worse. Much worse. You’ll have to beat me again to find out, boy, and next time I’ll be trying.`,
     ],
+    hints: [`What I had on underneath`, `The one that started a war`, `Something I can’t sit down in`, `What I’d never let Hong iron`, `Surprise me? No, darling. I’ll surprise you`, `Something that won’t last the night`],
   },
 };

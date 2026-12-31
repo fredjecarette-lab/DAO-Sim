@@ -44,6 +44,7 @@ export function logCount(state: GameState, slot: LogSlot): number {
     return (state.lifeSkills?.outfits?.[skill] ?? []).includes(piece) ? 1 : 0;
   }
   if (slot.kind === "lantern") return (state.seasons?.festivals ?? []).filter((f) => f.id === slot.ref).length;
+  if (slot.kind === "undertaking") return state.undertakings?.[slot.ref]?.doneAt ? 1 : 0;
   return getCollection(state).got[slot.id] ?? 0;
 }
 
@@ -74,18 +75,19 @@ export function pageProgress(state: GameState, page: LogPage): { got: number; to
 }
 
 // The bonuses are read many times a second (every rate calculation): count only when the log, pets or garb change.
-let rankMemo: { c: unknown; pets: unknown; outfits: unknown; effects: BuffEffects[] } | null = null;
+let rankMemo: { c: unknown; pets: unknown; outfits: unknown; made: number; effects: BuffEffects[] } | null = null;
 
 /** The lasting bonus of every collector's rank reached (collectLifeBonuses). */
 export function collectionRankEffects(state: GameState): BuffEffects[] {
   const c = state.collection;
   const pets = state.lifeSkills?.pets;
   const outfits = state.lifeSkills?.outfits;
-  if (rankMemo && rankMemo.c === c && rankMemo.pets === pets && rankMemo.outfits === outfits) return rankMemo.effects;
+  const made = Object.values(state.undertakings ?? {}).filter((p) => p.doneAt).length + (state.seasons?.festivals ?? []).length;
+  if (rankMemo && rankMemo.made === made && rankMemo.c === c && rankMemo.pets === pets && rankMemo.outfits === outfits) return rankMemo.effects;
   let got = 0;
   for (const s of LOG_SLOTS) if (logCount(state, s) > 0) got += 1;
   const effects = LOG_RANKS.filter((r) => got >= r.at).map((r) => r.effects);
-  rankMemo = { c, pets, outfits, effects };
+  rankMemo = { c, pets, outfits, made, effects };
   return effects;
 }
 

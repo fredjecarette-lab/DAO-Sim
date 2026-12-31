@@ -11,6 +11,7 @@ import type { BuffEffects } from "../../types/skills";
 import type { TrophyDef } from "./types";
 import { TROPHIES_A } from "./trophiesA";
 import { TROPHIES_B } from "./trophiesB";
+import { UNDERTAKINGS } from "../undertakings";
 import { ZONES } from "../martial/zones";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "../martial/gearLines";
 import { SPIRIT_PETS } from "../skills/milestones";
@@ -33,7 +34,7 @@ export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guar
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
 export const TROPHY_DUPLICATE_KILLS = 60;
 
-export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint" | "treasure" | "lantern";
+export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint" | "treasure" | "lantern" | "undertaking";
 
 export interface LogSlot {
   /** "trophy:<monsterId>", "cub:<zoneId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
@@ -57,7 +58,7 @@ export interface LogPage {
   slots: LogSlot[];
 }
 
-export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:", treasure: "treasure:", lantern: "lantern:" };
+export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:", treasure: "treasure:", lantern: "lantern:", undertaking: "undertaking:" };
 
 function buildPages(): LogPage[] {
   const pages: LogPage[] = ZONES.map((zone, zi) => {
@@ -142,6 +143,13 @@ function buildPages(): LogPage[] {
       from: "Lantern Festival · {companion}",
       ref: w.id,
     })),
+  });
+  // What each of them could not make alone, finished with you (game/undertakings.ts).
+  pages.push({
+    id: "undertakings",
+    title: "Undertakings",
+    group: "crafts",
+    slots: UNDERTAKINGS.map((u): LogSlot => ({ id: `undertaking:${u.id}`, kind: "undertaking", name: u.thing.name, from: "Undertaking · {companion}", ref: u.id })),
   });
   return pages;
 }

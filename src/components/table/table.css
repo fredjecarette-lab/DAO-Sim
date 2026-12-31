@@ -136,21 +136,18 @@
 .tb-dress-name { background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.85)); }
 
 /* Three cards, face down. */
-.tb-fan { perspective: 900px; gap: 6px; padding: 8px 0 16px; }
-.tb-card { width: 27%; max-width: 118px; aspect-ratio: 3 / 4; transform: translate3d(0, var(--y), 0) rotate(var(--r)); transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.4s; }
-.tb-card-in { transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.2, 1); }
-.tb-card-back, .tb-card-front { backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid #d9ab62; }
-.tb-card-back { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--her) 48%, #2a0d1c), #180710 80%); box-shadow: inset 0 0 0 4px rgb(0 0 0 / 0.35), inset 0 0 0 5px rgb(217 171 98 / 0.55); font-size: 38px; color: #ffd9a0; }
-.tb-card-front { transform: rotateY(180deg); background: #180710; }
-.tb-card-open { z-index: 2; transform: translate3d(0, -8px, 0) scale(1.12); }
-.tb-card-open .tb-card-in { transform: rotateY(180deg); }
-/* Her own card, turned up for you when she has won. */
-.tb-claim { position: relative; width: 31%; max-width: 128px; aspect-ratio: 3 / 4; perspective: 900px; transform: rotate(-4deg); }
-.tb-claim .tb-card-in { animation: tb-turn-up 0.8s cubic-bezier(0.4, 0.1, 0.2, 1) 0.9s both; }
-@keyframes tb-turn-up { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+/* She goes behind the screen, and its two leaves slide apart. */
+.tb-behind { aspect-ratio: 3 / 4; border: 2px solid #d9ab62; background: #180710; box-shadow: 0 10px 24px rgb(0 0 0 / 0.45); animation: tb-rise-sky 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.tb-leaf { background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 14% 86%, rgb(0 0 0 / 0.35)), radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--her) 52%, #2a0d1c), #1c0a14 85%); box-shadow: inset 0 0 0 3px rgb(217 171 98 / 0.6); }
+.tb-leaf-l { animation: tb-leaf-l 0.95s cubic-bezier(0.5, 0, 0.2, 1) 0.45s both; }
+.tb-leaf-r { animation: tb-leaf-r 0.95s cubic-bezier(0.5, 0, 0.2, 1) 0.45s both; }
+@keyframes tb-leaf-l { to { transform: translate3d(-101%, 0, 0); } }
+@keyframes tb-leaf-r { to { transform: translate3d(101%, 0, 0); } }
+/* The hour, named for a moment beside the sun or the moon. */
+.tb-hour { position: absolute; left: 0; top: calc(100% + 8px); height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid rgb(217 171 98 / 0.6); background: rgb(24 14 12 / 0.92); font-size: 12px; font-weight: 700; line-height: 24px; white-space: nowrap; color: #ffe3ac; pointer-events: none; animation: tb-hour 2s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes tb-hour { 0% { opacity: 0; transform: translate3d(0, -8px, 0); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .tb-daynight { color: #ffd98f; animation: tb-rise-sky 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes tb-rise-sky { from { opacity: 0; transform: translate3d(0, 12px, 0) rotate(-70deg) scale(0.6); } to { opacity: 1; transform: none; } }
-.tb-card-away { opacity: 0.25; transform: translate3d(0, 22px, 0) rotate(var(--r)) scale(0.92); }
 
 /* ---- Stones, men and boards (pictures: src/art/table, rendered by scripts/table-art) ---- */
 .tb-turns { color: rgb(255 255 255 / 0.9); }
@@ -291,9 +288,6 @@
 .tb-gate-b img { position: absolute; top: -6px; left: -45px; width: 90px; max-width: none; }
 .tb-lantern-glow { position: absolute; bottom: 0; left: -70px; height: 150px; width: 140px; background: radial-gradient(closest-side, rgb(255 190 90 / 0.5), transparent); }
 .tb-late .tb-lantern-glow { background: radial-gradient(closest-side, rgb(255 170 80 / 0.75), transparent); }
-.tb-crane { filter: brightness(1.12) drop-shadow(0 0 1px #5a3a10) drop-shadow(0 0 7px rgb(255 238 180 / 0.95)); }
-.tb-crane-fly { animation: tb-flap 0.32s ease-in-out infinite alternate; }
-@keyframes tb-flap { to { transform: scaleY(0.84); } }
 .tb-trail { height: 9px; width: 9px; margin: -4.5px; border-radius: 9px; background: radial-gradient(closest-side, #fff6d0, rgb(255 206 110 / 0.65) 55%, transparent); will-change: transform; }
 .tb-sky-score { text-shadow: 0 2px 4px rgb(0 0 0 / 0.75), 0 0 14px rgb(0 0 0 / 0.6); }
 .tb-sky-pop { animation: tb-score 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }

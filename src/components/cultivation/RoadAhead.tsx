@@ -28,6 +28,7 @@ export const RoadAheadPanel: React.FC<{ game: GameState }> = ({ game }) => {
     r.people > 0 && { label: "People", n: r.people },
     r.realms > 0 && { label: "Realms to win", n: r.realms },
     r.tales > 0 && { label: "Reign tales", n: r.tales },
+    r.makes > 0 && { label: "Undertakings", n: r.makes },
     r.concord > 0 && { label: "Concord", n: r.concord },
     r.above > 0 && { label: "Breakthroughs", n: r.above },
   ].filter((x): x is { label: string; n: number } => Boolean(x));

@@ -1,6 +1,12 @@
 import { passTonight, tonightDeck, type Tonight } from "./game/tonight";
 import { TonightCard } from "./components/shell/TonightCard";
 import { ReignTaleHost } from "./components/reign/ReignTaleHost";
+import { UndertakingHost } from "./components/undertakings/UndertakingHost";
+import { openUndertaking } from "./utils/undertakingOpen";
+import { VisitHost } from "./components/visit/VisitHost";
+import { talkWaits } from "./components/companions/talkWaits";
+import { visitOpen } from "./game/visits";
+import { openVisit } from "./utils/visitOpen";
 import { openReignTale } from "./utils/reignTaleOpen";
 import { setConcordHall } from "./utils/concordOpen";
 import { openGameTable } from "./utils/gameTableOpen";
@@ -307,7 +313,7 @@ function catchUpTimeAway(
 /** Sub-tab orders, for the first open one in a story-led game (game/storyUnlocks.ts openSub). */
 const CHARACTER_ORDER = ["hero", "bag", "life", "pets", "skills", "arts"] as const satisfies readonly CharacterSubView[];
 const EXP_ORDER = ["world", "raids", "groves"] as const satisfies readonly ExpSubView[];
-const COMP_ORDER = ["roster", "pavilion", "pulse"] as const satisfies readonly CompSubTab[];
+const COMP_ORDER = ["roster", "stories", "pavilion", "pulse"] as const satisfies readonly CompSubTab[];
 const MAIN_TABS: TabId[] = ["cultivate", "sect", "expeditions", "sovereigns", "companions", "character"];
 
 export default function App() {
@@ -1393,7 +1399,7 @@ export default function App() {
         setCompSubTab("roster");
         setCompanionPageTabReq("quests");
         setCompanionPageId(sub.slice(6));
-      } else if (sub === "pavilion" || sub === "pulse") {
+      } else if (sub === "pavilion" || sub === "pulse" || sub === "stories") {
         setCompSubTab(sub);
       } else {
         setCompSubTab("roster");
@@ -4057,6 +4063,12 @@ export default function App() {
     setJournalOpen(false);
     // A sovereign is talked with in her hall.
     if (game.companions.find((c) => c.id === cid)?.staysInDomain) return handleVisitDomain(cid);
+    talkTo(cid);
+  };
+  /** Face to face: a talk of their own story if one is ready, else you go to them and choose what to bring up (game/visits.ts). */
+  const talkTo = (cid: string) => {
+    const c = game.companions.find((x) => x.id === cid);
+    if (c && visitOpen(game, cid) && !talkWaits(game, c, alignment)) return openVisit(cid);
     setChatError(null);
     // The talk is a scene over the page: closing it returns you where you opened it (the Abode's “Answer ›” used to
     // land on the roster).
@@ -4127,6 +4139,8 @@ export default function App() {
   const openTonight = (x: Tonight) => {
     if (x.kind === "tale") return openReignTale(x.tale.tale.id);
     if (x.kind === "pastime" || x.kind === "table") return openGameTable(x.companionId);
+    if (x.kind === "undertaking") return openUndertaking(x.companionId);
+    if (x.kind === "visit") return openVisit(x.companionId);
     if (x.kind === "petition") return handleActionJump("sect", "throne");
     handleActionJump("sovereigns");
     setConcordHall(true);
@@ -4805,10 +4819,7 @@ export default function App() {
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
-            onTalkHere={(id) => {
-              setChatError(null);
-              setActiveChatId(id);
-            }}
+            onTalkHere={talkTo}
             domainActions={domainActions}
             openCourt={courtReq}
             onCourtOpened={() => setCourtReq(null)}
@@ -4873,10 +4884,7 @@ export default function App() {
               if (comp && done) showCourtTaleScene(comp, done.stepIndex, done.keepsake);
             }}
             onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
-            onOpenChat={(id) => {
-              setChatError(null);
-              setActiveChatId(id);
-            }}
+            onOpenChat={talkTo}
             onOpenFreeTalk={(id) => setFreeTalkId(id)}
             onToggleAiFreshProse={handleToggleGatheringAiProse}
             onStartGathering={handleStartGathering}
@@ -5439,6 +5447,8 @@ export default function App() {
       />
       <TableHost game={game} setGame={setGame} />
       <ReignTaleHost game={game} setGame={setGame} />
+      <UndertakingHost game={game} setGame={setGame} onJump={handleActionJump} />
+      <VisitHost game={game} setGame={setGame} onFreeTalk={setFreeTalkId} />
       <CompanionWordModal
         open={wordShown}
         word={game.companionWord ?? null}

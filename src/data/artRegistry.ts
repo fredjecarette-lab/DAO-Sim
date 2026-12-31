@@ -56,7 +56,7 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
 // scene, a banner, a tile. Full-screen paintings keep the original.
 let MID_FILES: Record<string, string> = {};
 try {
-  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights,unwrittennights,concord,couples,ascent,seasons,lantern}/**/*.{webp,png,jpg}", {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights,unwrittennights,concord,couples,ascent,seasons,lantern,undertakings}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?mid",
     import: "default",
@@ -74,7 +74,7 @@ for (const [path, url] of Object.entries(MID_FILES)) {
 // tiles and other small previews of them: `thumbFor(url)`. The lightbox and the books keep the originals.
 let THUMB_FILES: Record<string, string> = {};
 try {
-  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten,hero,figures}/**/*.{webp,png,jpg}", {
+  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks,unwritten,hero,figures,undertakings}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?thumb",
     import: "default",

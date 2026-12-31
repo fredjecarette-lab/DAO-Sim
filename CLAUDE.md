@@ -278,7 +278,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `data/cutouts.json`): run `python3 scripts/cutouts.py` for a new or redrawn portrait (without a mask it shows in a soft oval).
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
-  `src/art/table/*.webp` (1.2 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
+  `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.
 - Gossip at the maidens' tables (owner, 30 Dec 2026: “it is kinda gossip hour as well … keep things fresh every time with a big library. And it knows about what
   we did in the story”): words `data/tables/gossip/<maiden>.ts` (34 to 44 talks each, news of your deeds, the other tables, and a view of everyone), rules `game/gossip.ts`,
@@ -291,12 +291,26 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `tableGames/duet.ts`). Paid within the table's five rounds a day.
 - The Tales of the Reign (`data/reignTales/`, `game/reignTales.ts`, `components/reign/`): forty small stories of two or three of your people, three parts 8 h apart, one at a time, from Chapter III
   and past the ending (`after: "ending"`). Your answers turn the later parts (`TalePage.by`), the last picks the Chronicle's line (`ends`), and the cast speak of it at their tables (`later`). They use
-  the places' paintings and the portraits' cut-outs: no art of their own. On the Abode's card and Companions › Living Pulse.
+  the places' paintings and the portraits' cut-outs: no art of their own. On the Abode's card and Companions › Stories.
+- Visits (owner, 31 Dec 2026: “it is more when I seek them out … see something new rather than a list of preset responses”; “small requests like she wants to make a dress”): Talk opens a talk of their story if one waits
+  (`companions/talkWaits.ts`), else `components/visit/VisitScene.tsx` (rules `game/visits.ts`, words `data/visits/<id>.ts`, opened with `openVisit(id)`): a scene you walk in on, then topics you choose, each once ever, some opened
+  by another's answer (`after`, `by`), what is on their mind (the table's store of talk), and favours: your answer says how it should be, you bring the goods, it is made and may end in an outfit painting (`look`). Five topics a sitting.
+  A new companion needs a file (a test fails without); `npx tsx scripts/visit-check.ts <id>` checks one. Never fall back to repeating lines: with nothing new they would sooner do something.
+- A figure on a card stands at `CARD_FACE`/`CARD_EYE` (table/TableFigure.tsx): whole head and crown, and the shoulders (owner: “not half cut off”). An icon button that is not plain gets a word instead (a round arrow read as “refresh”).
+- Undertakings (owner, 31 Dec 2026: “not … radiant quests but actually stories that are substantially large and last for a while”; “go to companions and just do things for them and chat while also levelling up”): the one
+  thing each companion wants made and cannot make alone. Words `data/undertakings/<id>.ts` (a maiden's six chapters and an evening, anyone else's three; types.ts explains every field), rules `game/undertakings.ts`,
+  screens `components/undertakings/` (opened with `openUndertaking(id)`, utils/undertakingOpen.ts), home Companions › Stories. A chapter: a scene with a question, goods to bring (`needs`: strange resources from the crafts,
+  sized in minutes of work), minutes at a craft with them beside you, a minigame together, and what comes of it. Answers are kept and turn later pages (`by`), the thing's look, the Chronicle's line and talk at tables (`later`).
+  A poor making is part of the story, never a failure. A new companion needs all three files below (a test fails without). `npx tsx scripts/story-check.ts <id>` checks a file: lengths, keys, levels, places (never a
+  chamber or throne painting: she is already in it).
+- Whoever works beside you talks (`game/workTalk.ts`, words `data/workTalk/<id>.ts`, strip `skills/WorkCompany.tsx`): the undertaking's asides, conversations in parts that go on from day to day, their table's news and gossip,
+  remarks on the craft. Each once; with nothing new they work on in silence (owner: “a limited set of dialogue it loops”). A realm maiden's own pastime: `data/tables/pastimes/<id>.ts`.
+- What each of them made with you has a painting `undertakings/<companion id>` (16:9, "mid" in cards; the reward; until painted, the place): `UNDERTAKINGS_BRIEF.md`, from `npx tsx scripts/undertakings-brief.ts --zip <out>`.
 - The Abode's one suggestion (`game/tonight.ts`, `shell/TonightCard.tsx`): a new thing to do joins its deck rather than getting a chip or a card of its own. What still lies ahead is counted, never told
   (`game/roadAhead.ts`, on the Path and before a breakthrough): owner, 31 Dec 2026, “worried I am getting close to the end”.
 - She plays, too (owner, 30 Dec 2026: “react to the gameplay and tease or strategise”): each game names the move it just saw (`game/tableGames/cues.ts`, `onBeat`'s third argument) and a maiden has
   lines for it in `data/tables/plays/<maiden>.ts` (each line once a round; `LOUD_CUES` cut in, `plan` is said when you think for 13 s and must be true advice for our rules). Prizes go both ways:
-  any late win offers the peek; every other loss she takes a `claim` (a forfeit by day; late, she turns up one of her own cards). In Jade Tiles her face pairs with yours (`tilesMatch`). Day or night is the sun/moon button in the table's corner.
+  any late win offers the peek (she steps behind the screen and you say which of three `hints`: never cards or a deck in the words, owner, 31 Dec 2026: “it makes it feel gamey”); every other loss she takes a `claim` (a forfeit by day; late, she shows you what she likes). In Jade Tiles her face pairs with yours (`tilesMatch`). Day or night is the sun/moon button in the table's corner.
 - One finish for what you touch (owner, 30 Dec 2026: “style cohesion”): carved jade, lacquer and gold for pieces, bars and round buttons; people and places stay
   painted. Minigames: `minigames/playArt.tsx` (`Piece`, `Prop`, `Ground`, `GoldBurst`), pieces in `src/art/play` rendered by `scripts/table-art/play.py` (and `seated.py`:
   the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted

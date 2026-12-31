@@ -56,9 +56,9 @@ export const PLAYS_LENGSHUANG: MaidenPlays = {
       { line: `Your forfeit is to warm Our hands. The gauntlets are off. It is a practical matter. Winter is long, and We have won.`, pay: ["Both of them", "They’re ice"], back: `They were. *Several breaths pass.* They are no longer. You have not been dismissed.` },
     ],
     night: [
-      { line: `I have won, and the prize is mine to name. I have practised saying it. *A card, turned over, set down very straight.* Look at me as you look at that. That is the prize.`, pay: ["I already do", "Come here and see"], back: `Oh. *The frost on the window has quite gone.* I had a second sentence. I do not appear to need it.` },
-      { line: `The defeated will remove one item of armour. You are not wearing armour? How careless. Then something else must serve. I shall look at the ceiling. Here is a picture, for courage.`, pay: ["You’re not looking up", "Whose courage?"], back: `I looked at the ceiling once. It was dull. I have a very good memory, and I intend to use all of it.` },
-      { line: `By law, the loser may be held until morning. I wrote the law just now, on the back of this. *She turns the card so that you see the front.* Read whichever side you please.`, pay: ["I plead guilty", "Held how?"], back: `Tightly. That is the legal term. You may appeal at dawn. I do not expect that you will.` },
+      { line: `I have won, and the prize is mine to name. I have practised saying it. *She puts off the white fur, and folds it very straight.* Look at me as if I were not a queen. That is the prize.`, pay: ["I already do", "Come here and see"], back: `Oh. *The frost on the window has quite gone.* I had a second sentence. I do not appear to need it.` },
+      { line: `The defeated will remove one item of armour. You are not wearing armour? How careless. Then something else must serve. I shall look at the ceiling. I shall remove one, too, for courage.`, pay: ["You’re not looking up", "Whose courage?"], back: `I looked at the ceiling once. It was dull. I have a very good memory, and I intend to use all of it.` },
+      { line: `By law, the loser may be held until morning. I wrote the law just now, on the inside of my sleeve. *She turns back the sleeve so that you may see, and does not stop at the wrist.* Read as far as you please.`, pay: ["I plead guilty", "Held how?"], back: `Tightly. That is the legal term. You may appeal at dawn. I do not expect that you will.` },
     ],
   },
 };

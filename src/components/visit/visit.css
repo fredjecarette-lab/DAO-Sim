@@ -1,0 +1,11 @@
+/* Going to someone (VisitScene.tsx): new words rise in on the paper that is already there. */
+.vs-say { animation: vs-say 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.vs-foot { animation: vs-say 0.45s cubic-bezier(0.32, 0.72, 0, 1) 0.12s both; }
+@keyframes vs-say { from { opacity: 0; transform: translate3d(0, 7px, 0); } }
+/* From dusk on, the painting dims to lamplight. */
+.vs-dusk { background: radial-gradient(60% 42% at 50% 40%, rgb(255 190 110 / 0.16), transparent 72%), linear-gradient(to bottom, rgb(12 14 34 / 0.62), rgb(14 14 30 / 0.42) 45%, rgb(8 7 14 / 0.66)); }
+.vs-do { background: color-mix(in srgb, var(--book-ink) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--book-ink) 26%, transparent); }
+.campaign-scene .cs-foot.vs-foot { padding-left: 22px; padding-right: 22px; }
+@media (prefers-reduced-motion: reduce) { .vs-say, .vs-foot { animation: none; } }
+.vs-made { animation: vs-made 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes vs-made { from { opacity: 0; transform: scale(1.05); } }

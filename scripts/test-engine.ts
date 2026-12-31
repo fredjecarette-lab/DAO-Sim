@@ -281,7 +281,9 @@ let passed = 0;
 const failures: string[] = [];
 /** Async tests are awaited before the report (an unawaited one could fail unseen). */
 const pending: Promise<void>[] = [];
+/** `ONLY=<words> npm test` runs the tests with those words in their names. */
 function test(name: string, fn: () => void | Promise<void>) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
   const fail = (e: unknown): void => void failures.push(`✗ ${name}\n    ${(e as Error).message.split("\n").join("\n    ")}`);
   try {
     const r = fn();
@@ -8217,6 +8219,171 @@ test("the tales of the reign are whole, begin with those you have, go on after a
   }
   assert.equal(g.reignTales!.done.length + (R.taleNow(g) ? 1 : 0) >= REIGN_TALES.length - 12, true);
   assert.equal(normalizeState(JSON.parse(JSON.stringify(g))).reignTales!.done.length, g.reignTales!.done.length);
+});
+
+test("going to someone: everything they say is new, one thing leads to another, and the small thing they asked for is made", async () => {
+  const { VISITS, visitOf } = await import("../src/data/visits");
+  const { TABLES } = await import("../src/data/tables");
+  const { DOMAIN_COURTS } = await import("../src/data/domains");
+  const { checkVisits } = await import("./visit-check");
+  const V = await import("../src/game/visits");
+  const { tableProgress } = await import("../src/game/gameTable");
+  const { removeItems, ownedCount } = await import("../src/game/skillsEngine");
+  const maidens = new Set<string>(Object.values(DOMAIN_COURTS).map((d) => d.companionId));
+  assert.deepEqual(VISITS.flatMap((v) => checkVisits(v, maidens.has(v.id))), []);
+  const ids = VISITS.flatMap((v) => [...v.scenes, ...v.topics, ...v.favours].map((x) => x.id));
+  assert.equal(new Set(ids).size, ids.length);
+  const id = "linyue";
+  const w = visitOf(id)!;
+  let now = new Date(2026, 11, 31, 12).getTime();
+  const base = normalizeState(fresh());
+  let g: GameState = { ...base, storyChapterIndex: 6, companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 50, trust: 40 })) };
+  // You walk in on something, and it happens once.
+  const first = V.visitScene(g, id, now)!;
+  assert.ok(first && first.hour !== "night");
+  g = V.answerVisit(V.came(g, id, now), id, first.id, 0, now);
+  assert.equal(V.visitScene(g, id, now), undefined, "not one after another");
+  assert.equal(V.answerVisit(g, id, first.id, 1, now), g, "once");
+  assert.equal(V.visitHello(g, id, now + 9e7), first.answers[0].later, "their first words next time");
+  g = V.came(g, id, now);
+  assert.notEqual(V.visitHello(g, id, now + 9e7), first.answers[0].later, "said once");
+  // What was just said opens the next question; some only for the one who gave that answer.
+  const chained = w.topics.find((t) => t.after && t.by !== undefined)!;
+  const other = chained.by === 0 ? 1 : 0;
+  const open = (s: GameState) => V.visitTopics(s, id).map((t) => t.id);
+  assert.ok(!open(g).includes(chained.id));
+  assert.equal(open(V.answerVisit(g, id, chained.after!, chained.by!, now))[0], chained.id, "it comes first");
+  assert.ok(!open(V.answerVisit(g, id, chained.after!, other, now)).includes(chained.id));
+  // Five at a sitting, and then again after a rest; nothing is ever offered twice.
+  const heard = new Set<string>();
+  let sitting = 0;
+  for (let i = 0; i < 60; i++) {
+    const t = V.visitTopics(g, id)[0];
+    if (!t) break;
+    if (V.visitSpent(g, id, now)) {
+      assert.equal(sitting, V.VISIT_TUNING.topics);
+      sitting = 0;
+      now += V.VISIT_TUNING.topicsRestMs;
+    }
+    assert.ok(!heard.has(t.id));
+    heard.add(t.id);
+    g = V.answerVisit(g, id, t.id, i % t.replies.length, now);
+    sitting++;
+  }
+  assert.ok(heard.size >= w.topics.length - w.topics.filter((t) => t.by !== undefined || t.when || t.night).length);
+  // What is on their own mind comes from the table's store and is not told again there.
+  const tell = V.visitTelling(g, id, now)!;
+  g = V.answerTelling(g, id, tell.id, 0, now);
+  assert.notEqual(V.visitTelling(g, id, now)?.id, tell.id);
+  // The small things: one at a time, the goods go into it, and the dress is worn.
+  for (const _ of w.favours) {
+    const f = V.nextFavour(g, id, now)!;
+    g = V.takeFavour(g, id, f.id, 1);
+    assert.equal(V.nextFavour(g, id, now), undefined, "one at a time");
+    assert.equal(V.doneFavour(g, id, 0, now), g, "nothing to make it of yet");
+    for (const n of V.favourNow(g, id)!.needs) g = removeItems(g, n.need.kind, n.need.key, -n.qty);
+    assert.equal(V.visitNew(g, id, now), "favour");
+    assert.equal(V.favourList(g)[0].id, id);
+    const fond = g.companions.find((c) => c.id === id)!.affection;
+    const had = ownedCount(g, f.needs[0].kind, f.needs[0].key);
+    g = V.doneFavour(g, id, 2, now);
+    assert.equal(ownedCount(g, f.needs[0].kind, f.needs[0].key), had - f.needs[0].qty!);
+    assert.ok(g.companions.find((c) => c.id === id)!.affection > fond);
+    if (f.look) assert.equal(tableProgress(g, id).wear, f.look);
+    assert.equal(V.nextFavour(g, id, now), undefined, "not the same day");
+    now += V.VISIT_TUNING.favourRestMs;
+  }
+  assert.equal(V.nextFavour(g, id, now), undefined);
+  assert.equal(V.favoursDone(normalizeState(JSON.parse(JSON.stringify(g))), id).length, w.favours.length);
+  assert.deepEqual(TABLES.map((t) => t.id).filter((id) => !visitOf(id)), [], "everyone can be gone to");
+});
+
+test("undertakings are whole, go from the asking to the finished thing, and what you answered stays", async () => {
+  const { UNDERTAKINGS, undertakingOf } = await import("../src/data/undertakings");
+  const { WORK_TALK } = await import("../src/data/workTalk");
+  const { MAIDEN_PASTIMES, pastimeOf } = await import("../src/data/tables/pastimes");
+  const { TABLES, tableWords } = await import("../src/data/tables");
+  const { DOMAIN_COURTS } = await import("../src/data/domains");
+  const { checkUndertaking, checkWorkTalk, checkPastime } = await import("./story-check");
+  const U = await import("../src/game/undertakings");
+  const T = await import("../src/game/gameTable");
+  const { syncReign, annalEntries } = await import("../src/game/reign");
+  const { setWorkmate } = await import("../src/game/workTogether");
+  const { removeItems } = await import("../src/game/skillsEngine");
+  const maidens = new Set<string>(Object.values(DOMAIN_COURTS).map((d) => d.companionId));
+  const ids = new Set(TABLES.map((t) => t.id));
+  // Everyone has one, everyone talks while you work, and everyone has something of their own to do at the table.
+  assert.deepEqual([...ids].filter((id) => !undertakingOf(id)), []);
+  assert.deepEqual([...ids].filter((id) => !WORK_TALK.some((w) => w.id === id)), []);
+  assert.deepEqual([...ids].filter((id) => !pastimeOf(id)), []);
+  assert.deepEqual(UNDERTAKINGS.flatMap((u) => checkUndertaking(u, maidens.has(u.id), ids)), []);
+  assert.deepEqual(WORK_TALK.flatMap((w) => checkWorkTalk(w, maidens.has(w.id))), []);
+  assert.deepEqual(Object.entries(MAIDEN_PASTIMES).flatMap(([id, p]) => checkPastime(id, p)), []);
+  const talkIds = [...UNDERTAKINGS.flatMap((u) => [...u.chapters.flatMap((c) => c.asides), ...u.later.map((l) => l.talk)]), ...Object.values(MAIDEN_PASTIMES).flatMap((p) => p.talks)].map((t) => t.id);
+  assert.equal(new Set(talkIds).size, talkIds.length, "talk ids are unique");
+  assert.equal(new Set(UNDERTAKINGS.map((u) => u.title)).size, UNDERTAKINGS.length);
+  // A friend's three chapters, from the asking to the end.
+  let now = new Date(2026, 11, 31, 12).getTime();
+  const base = normalizeState(fresh());
+  const id = "linyue";
+  let g: GameState = { ...base, storyChapterIndex: 6, companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 50, trust: 40 })) };
+  assert.equal(U.undertakingNow({ ...g, companions: g.companions.map((c) => ({ ...c, affection: 10 })) }, id), null, "not yet close");
+  const u = undertakingOf(id)!;
+  for (let ch = 0; ch < u.chapters.length; ch++) {
+    now += U.UNDERTAKING_TUNING.restMs;
+    if (ch > 0) assert.equal(U.answerUndertaking(g, id, 0, now - 60_000), g, "a night between two chapters");
+    g = U.answerUndertaking(g, id, ch % 3, now);
+    let x = U.undertakingNow(g, id)!;
+    assert.equal(x.step.kind, "work");
+    assert.equal(U.makeUndertaking(g, id, 1, now), g, "nothing to make it of yet");
+    if (x.step.kind !== "work") return;
+    for (const n of x.step.needs) {
+      assert.ok(n.qty >= 1 && n.qty <= 400, `${n.need.key} ${n.qty}`);
+      g = removeItems(g, n.need.kind, n.need.key, -n.qty);
+    }
+    g = { ...g, undertakings: { ...g.undertakings, [id]: { ...g.undertakings![id], besideMs: x.step.besideOf } } };
+    const skill = x.chapter!.beside.skill;
+    const xp = g.skillXp?.[skill] ?? 0;
+    g = U.makeUndertaking(g, id, 0.1, now);
+    assert.ok((g.skillXp?.[skill] ?? 0) > xp, "a poor making still teaches");
+    x = U.undertakingNow(g, id)!;
+    assert.equal(x.step.kind, "close");
+    g = U.answerUndertaking(g, id, 1, now);
+  }
+  assert.ok(U.undertakingDone(g, id));
+  assert.ok(g.companions.find((c) => c.id === id)!.affection > 50);
+  assert.equal(U.undertakingEnding(g, id), u.ends[1]);
+  assert.ok(U.thingLook(u, g.undertakings![id]).length > 40);
+  assert.equal(U.scenesRead(u, g.undertakings![id]).length, u.chapters.length * 2);
+  assert.ok(U.undertakingXpBonus(g, u.thing.lifts[0]) > 0);
+  g = syncReign(g, now);
+  assert.ok(annalEntries(g).some((e) => e.key === `made:${id}` && e.text.length > 20), "in the Chronicle");
+  const who = u.later[0].who;
+  assert.equal(U.undertakingTalks(g, who)[0].id, u.later[0].talk.id);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(g))).undertakings![id].doneAt, g.undertakings![id].doneAt);
+  // At work beside you nobody says a thing twice, and a conversation waits for your answer.
+  const W = await import("../src/game/workTalk");
+  g = setWorkmate(g, "logging", id);
+  const heard = new Set<string>();
+  for (let i = 0; i < 400; i++) {
+    now += 26 * 60_000;
+    const s = W.nextWorkTalk(g, id, "logging", now);
+    if (!s) continue;
+    assert.ok(!heard.has(s.key), `${s.key} again`);
+    assert.ok(s.line.length > 5 && !s.line.includes("{nick}"));
+    heard.add(s.key);
+    g = W.heardWorkTalk(g, id, s, now);
+    if (s.replies.length) g = W.answerWorkTalk(g, id, s, 0, now);
+  }
+  assert.ok(heard.size > 30, `${heard.size} things to say`);
+  // The peek is hers to give, never a pack of cards.
+  for (const t of TABLES) {
+    const k = tableWords(t.id)?.peek;
+    if (!k) continue;
+    assert.ok((k.hints?.length ?? 0) >= 6, `${t.id}: hints`);
+    assert.equal(new Set(T.peekHints(tableWords(t.id)!, 4)).size, 3);
+    for (const l of [...k.offer, ...k.hints!, ...k.after]) assert.doesNotMatch(l, /\bcards?\b|face.down|\bdeck\b/i, `${t.id}: ${l}`);
+  }
 });
 
 test("the Abode suggests one thing a day, another at a tap, and says how much lies ahead", async () => {

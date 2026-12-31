@@ -595,16 +595,17 @@ export const TABLE_HUAQING: TableWords = {
   ],
   peek: {
     offer: [
-      "The court painter believes that these were burned. I told him so myself. *She fans three cards, face down.* You won honestly, villain. Choose one, honestly.",
-      "Three portraits that will never hang in the Long Gallery. The eleven emperors would go to war for the backs of them. You may turn one over.",
-      "I had them done for no reason of state whatever. My hand is not shaking. Pick, before I remember who I am.",
-      "A victor is owed tribute, and I have run out of jade. One card. You may look for as long as you can keep a straight face.",
+      "There is a press in my dressing-room that the wardrobe master believes to be locked for repairs. You won honestly, villain. Say what you would see me in. Choose honestly.",
+      "Eleven emperors have asked to see me out of court dress. You did not ask, so I am offering. *She has already taken out the first pin.* What would you like?",
+      "I intend to change my gown, for no reason of state whatever. My hand is not shaking. You may tell me into what, before I remember who I am.",
+      "A victor is owed tribute, and I have run out of jade. I shall put something on for you. You may look for as long as you can keep a straight face.",
     ],
     after: [
-      "Well? No, do not tell me. I can read it off your ears. That is a far better review than the painter gave.",
-      "I chose that pose myself. The painter dropped his brush twice. You are doing slightly worse than he did, and I am delighted.",
-      "There. Now it is a state secret, and you are a state. The other two stay face down. I should like you to win again.",
+      "Well? No, do not tell me. I can read it off your ears. That is a far better review than the court ever gave me.",
+      "I had intended to say something gracious as I came in. You have put it entirely out of my head. You are doing even worse than I am, and I am delighted.",
+      "There. Now it is a state secret, and you are a state. I have other secrets of the kind. I should like you to win again.",
       "Do not flatter me, villain. *She waits.* A little. You may flatter me a little.",
     ],
+    hints: ["What the Long Gallery will never hang", "The one no emperor asked about", "Something without a single jewel", "What I put on to be nobody", "The one my ladies whisper about", "Whatever you would be hanged for seeing"],
   },
 };

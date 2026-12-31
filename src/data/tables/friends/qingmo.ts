@@ -38,13 +38,13 @@ export const FRIEND_QINGMO: FriendWords = {
     ],
     night: [
       {
-        line: "I win. The usual authorities recommend modesty. I have disagreed with them on other points. *She turns up a painting of herself, and lays her brush across the corner of it, like a bookmark.* Your comments, Sect Master. In full.",
-        pay: ["It omits your freckle", "Speechless"],
-        back: "Then the source is defective, and you had better go back to the original. *She moves the lamp a hand’s breadth, for scholarship.* Take notes. No, not on paper. I have had enough of paper.",
+        line: "I win. The usual authorities recommend modesty. I have disagreed with them on other points. *She takes off her spectacles, and then the grey over-robe, and folds it, and sits down again.* Your comments, Sect Master. In full.",
+        pay: ["The authorities are fools", "Speechless"],
+        back: "Then I shall put you down as a supporting source. *She moves the lamp a hand’s breadth, for scholarship.* Take notes. No, not on paper. I have had enough of paper.",
       },
       {
-        line: "My prize is a private entry. There will be one copy, and you will be holding it. *It is her own likeness, with the hair coming down.* The date is tonight’s. The rest of the page is blank, deliberately.",
-        pay: ["Who took your hair down?", "What goes on the page?"],
+        line: "My prize is a private entry. There will be one copy, and you will be looking at it. *She has begun to let her hair down.* The date is tonight’s. The rest of the page is blank, deliberately.",
+        pay: ["May I take the last pin?", "What goes on the page?"],
         back: "I had supposed that you might. It is a matter of one pin, and I have looked it up, and there is no precedent whatever. Proceed. I shall try not to correct your technique.",
       },
     ],

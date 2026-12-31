@@ -188,11 +188,11 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
               <div className={`mg-mark ${result.success ? "ok" : ""}`}>
                 <span aria-hidden="true" className="mg-mark-halo" />
                 <Seal
-                  glyph={result.success ? "成" : "失"}
+                  glyph={result.success ? "成" : company ? "粗" : "失"}
                   tone={result.success ? "vermilion" : "muted"}
                   size={64}
                   stamp="moment"
-                  label={result.success ? "Success" : "No bonus"}
+                  label={result.success ? "Success" : company ? "A rough one" : "No bonus"}
                 />
               </div>
               <p
@@ -200,7 +200,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
                   result.success ? "text-[#f3dc9c]" : "text-[#e9c3bd]"
                 }`}
               >
-                {result.success ? "Well done" : "Not this time"}
+                {result.success ? "Well done" : company ? "A rough one" : "Not this time"}
               </p>
               <p className="mg-prompt max-w-[280px]">{result.detail}</p>
               {(company ? Boolean(ended?.pays) : result.success) && (

@@ -29,8 +29,8 @@ export const FRIEND_SUTANG: FriendWords = {
       { line: `I want a compliment, and it’s got to be about something I’ve done this week. Not the ribbon, not my eyes. I’ve been busy. I want to know if anybody noticed.`, pay: ["The new hooks by the door", "You fixed the night lamp"], back: `*For a breath she says nothing at all.* Nobody was meant to see that. That was just so the old ones wouldn’t trip. ...Say it again, though. Slower. And louder.` },
     ],
     night: [
-      { line: `I won, so you’re the customer and I’m the house. Sit back. No, further. *She deals one card on your chest, face up, and keeps a finger on it.* That’s the special. There’s only one left.`, pay: ["I’ll have the special", "What comes with it?"], back: `Me. I come with it. It’s all one dish, {name}, you can’t send half of it back. *She’s laughing, but her finger has begun to wander off the card.*` },
-      { line: `My prize is that you don’t get to say anything clever. You look at this one, nice and slow, and I watch your ears. *A card turns up under her thumb.* They go first, your ears.`, pay: ["They do not", "Say nothing, slowly"], back: `There they go! Both of them! I could warm my hands. Don’t cover them, I won those.` },
+      { line: `I won, so you’re the customer and I’m the house. Sit back. No, further. *She unpins one shoulder of her robe, and keeps a finger on the pin.* That’s the special. There’s only one left.`, pay: ["I’ll have the special", "What comes with it?"], back: `Me. I come with it. It’s all one dish, {name}, you can’t send half of it back. *She’s laughing, but she has put the pin down somewhere, and isn’t looking for it.*` },
+      { line: `My prize is that you don’t get to say anything clever. I turn round, nice and slow, and you look, and I watch your ears. *She’s got a hand on her hip already.* They go first, your ears.`, pay: ["They do not", "Say nothing, slowly"], back: `There they go! Both of them! I could warm my hands. Don’t cover them, I won those.` },
     ],
   },
   gossip: {

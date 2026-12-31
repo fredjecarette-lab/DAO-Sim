@@ -96,14 +96,14 @@ export const FRIEND_SHENLIAN: FriendWords = {
     ],
     night: [
       {
-        line: "I win, {name}. So here’s my fee. *She slides out a card with one finger and turns it up, unhurried, between the lamp and the plum wine.* Painted from life, and I didn’t let him flatter me. I told him to put in everything I’d earned.",
-        pay: ["He was an honest man", "I’d like a second opinion"],
-        back: "He needed to lie down after. *She watches you look, with her chin on her fist.* You know what I like about you? The young ones look at that and think ‘still’. You’ve never once thought ‘still’. You just think ‘yes’.",
+        line: "I win, {name}. So here’s my fee: you look. *She lets the physician’s robe slip off her shoulders, unhurried, between the lamp and the plum wine.* I bought this for myself, and I told them to leave in everything I’d earned.",
+        pay: ["They were honest people", "I’d like a second opinion"],
+        back: "The shop girl needed to sit down after. *She watches you look, with her chin on her fist.* You know what I like about you? The young ones look at that and think ‘still’. You’ve never once thought ‘still’. You just think ‘yes’.",
       },
       {
-        line: "House rules: the loser gets the lamp, and the winner gets undivided attention. I’ve had professors who couldn’t manage it. *Her hand is flat on a card, and it doesn’t move yet.* Pulse first. Oh, that’s quick. I’ve not even turned it over, {name}.",
-        pay: ["Then turn it over", "Your hand’s doing that"],
-        back: "*She turns it, and there’s the picture, and there’s the woman, wearing the same slow look.* A hundred and forty years I’ve been telling people not to exceed the dose. Move that lamp closer. I’m about to be a very poor example.",
+        line: "House rules: the loser gets the lamp, and the winner gets undivided attention. I’ve had professors who couldn’t manage it. *One hand’s on the tie of her robe, and it doesn’t move yet.* Pulse first. Oh, that’s quick. I’ve not even undone it, {name}.",
+        pay: ["Then undo it", "Your hand’s doing that"],
+        back: "*She does, with the same slow look that she’s been wearing since supper.* A hundred and forty years I’ve been telling people not to exceed the dose. Move that lamp closer. I’m about to be a very poor example.",
       },
     ],
   },

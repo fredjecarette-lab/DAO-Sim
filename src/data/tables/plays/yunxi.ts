@@ -56,9 +56,9 @@ export const PLAYS_YUNXI: MaidenPlays = {
       { line: `You lost, so you must pay me one compliment. A true one. I shall know. The mist hums when people flatter.`, pay: ["You cheat beautifully", "I lost watching you"], back: `Oh. *The mist does not hum at all.* I had something clever ready, and it has quite gone.` },
     ],
     night: [
-      { line: `I win, so I choose the prize, and I choose to be looked at. *She draws one card from the fan and holds it to her chest.* Hands on the table, Sect Master. Eyes here.`, pay: ["Eyes there", "And my hands?"], back: `Your hands have been very good. They may stop being good in a moment. I want to enjoy this a little longer.` },
-      { line: `The loser puts out the second lamp and then holds perfectly still. That is the whole forfeit. I shall do the rest. *A card turns over between her fingers.*`, pay: ["Perfectly still", "I can’t promise that"], back: `You moved. I saw you. I shall have to win again, and be a great deal stricter.` },
-      { line: `I had this painted for the evening I beat you properly. You are to look at it for ten breaths, and I am to sit on your knee and count them.`, pay: ["Count slowly", "Only ten?"], back: `Seven, eight... I have lost my place. How careless. We shall have to begin again from one.` },
+      { line: `I win, so I choose the prize, and I choose to be looked at. *She lets the outer mist of her sleeves fall to the elbow, and folds her hands.* Yours on the table, Sect Master. Eyes here.`, pay: ["Eyes there", "And my hands?"], back: `Your hands have been very good. They may stop being good in a moment. I want to enjoy this a little longer.` },
+      { line: `The loser puts out the second lamp and then holds perfectly still. That is the whole forfeit. I shall do the rest. *She draws the pin from her hair without looking away from you.*`, pay: ["Perfectly still", "I can’t promise that"], back: `You moved. I saw you. I shall have to win again, and be a great deal stricter.` },
+      { line: `I have worn this under my robes for three evenings, waiting to beat you properly. You are to look at it for ten breaths, and I am to sit on your knee and count them.`, pay: ["Count slowly", "Only ten?"], back: `Seven, eight... I have lost my place. How careless. We shall have to begin again from one.` },
     ],
   },
 };

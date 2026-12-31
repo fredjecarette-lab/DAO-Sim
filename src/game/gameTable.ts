@@ -16,8 +16,9 @@ import { bondLine, withBond, type BondDelta } from "./bond";
 import { incomeStones } from "./incomeStones";
 import { withFavour } from "./realmHall";
 import { gossipOf } from "../data/tables/gossip";
-import { friendOf } from "../data/tables/friends";
+import { pastimeOf } from "../data/tables/pastimes";
 import { taleTalks } from "./reignTales";
+import { undertakingTalks } from "./undertakings";
 import type { PastimeEnd } from "./pastimes";
 
 export interface TableProgress {
@@ -182,6 +183,9 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
   // A Tale of the Reign they were in: they have thought about it since.
   const tale = taleTalks(state, id).find((t) => !told.includes(t.id) && !skip.includes(t.id));
   if (tale && !skip.some((x) => /_rt_/.test(x))) return tale;
+  // What you made with someone (game/undertakings.ts): she speaks of it, and so do the others.
+  const thing = undertakingTalks(state, id).find((t) => !told.includes(t.id) && !skip.includes(t.id));
+  if (thing && !skip.some((x) => /_ul_/.test(x))) return thing;
   const own = words.talks.filter((t) => (late || !t.night) && !skip.includes(t.id));
   // The late table opens with what is said only there.
   const freshOwn = own.filter((t) => !told.includes(t.id));
@@ -197,7 +201,7 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
 }
 /** A talk by its id: her own, gossip, or one made from a deed of yours. */
 const talkById = (state: GameState, words: TableWords, talkId: string): TableTalk | undefined =>
-  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? []), ...(friendOf(words.id)?.pastime.talks ?? []), ...taleTalks(state, words.id)].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
+  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? []), ...(pastimeOf(words.id)?.talks ?? []), ...taleTalks(state, words.id), ...undertakingTalks(state, words.id)].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
 /** They said it, whether or not you answer: it is not told again until everything else has been. */
 export function heardTalk(state: GameState, id: string, talkId: string, now: number): GameState {
   const told = tableProgress(state, id).told ?? [];
@@ -358,7 +362,7 @@ export function finishPastime(state: GameState, id: string, end: PastimeEnd, qua
 /** What they tell you while you put things away: something of this pastime's own first, else whatever is next at the table. */
 export function pastimeTalk(state: GameState, words: TableWords, late: boolean, now: number): TableTalk | undefined {
   const told = tableProgress(state, words.id).told ?? [];
-  return friendOf(words.id)?.pastime.talks.find((t) => (late || !t.night) && !told.includes(t.id)) ?? nextTableTalk(state, words, late, [], now);
+  return pastimeOf(words.id)?.talks.find((t) => (late || !t.night) && !told.includes(t.id)) ?? nextTableTalk(state, words, late, [], now);
 }
 
 // ---------- What she wears, and what she shows ----------
@@ -422,7 +426,7 @@ export function tableDress(state: GameState, c: Companion, now: number, seat: nu
 }
 
 const PEEK_KEY = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.\w+$/, "");
-/** Three of her boudoir pictures, face down: ones you have not seen first (at the table, then anywhere). */
+/** Three of her boudoir pictures to choose between: ones you have not seen first (at the table, then anywhere). */
 export function peekCards(state: GameState, c: Companion): { key: string; url: string }[] {
   if (!lateTable(c)) return [];
   const p = tableProgress(state, c.id);
@@ -431,6 +435,11 @@ export function peekCards(state: GameState, c: Companion): { key: string; url: s
   const rank = (x: { key: string; url: string }) => (hasSeenArt(x.url) ? 2 : 0) + (peeked.includes(x.key) ? 1 : 0);
   const spread = (x: { key: string }) => [...`${x.key}${p.won}`].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
   return all.sort((a, b) => rank(a) - rank(b) || spread(a) - spread(b)).slice(0, 3);
+}
+/** How she names the three: her own hints, the next ones each time. */
+export function peekHints(words: TableWords, turn: number): string[] {
+  const list = words.peek?.hints?.length ? words.peek.hints : ["Something new", "The one you like", "Let me surprise you"];
+  return [0, 1, 2].map((i) => list[(turn * 3 + i) % list.length]);
 }
 export function tookPeek(state: GameState, id: string, key: string): GameState {
   const peeks = tableProgress(state, id).peeks ?? [];

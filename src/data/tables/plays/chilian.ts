@@ -56,9 +56,9 @@ export const PLAYS_CHILIAN: MaidenPlays = {
       { line: `I’ll have your belt. Don’t look at me like that, boy, I want it for the wall. I’ve got a whole wall. You’re going next to a duke.`, pay: ["Above the duke", "My trousers, Chi Lian"], back: `Hold them up with your dignity. Oh, that’s right. I won that as well.` },
     ],
     night: [
-      { line: `My win, my prize, and I want your face. So. *One card flips in her fingers, quick as a knife.* You look at this, and I look at you. Nobody blinks.`, pay: ["I blinked", "Move the lamp closer"], back: `There it is! That’s the look! I’d have thrown the whole game for it, and I didn’t even have to.` },
-      { line: `You lost, so I collect. That’s your collar, for a start. *She has it undone before the sentence ends, and slaps a card down on your chest.* Now read that.`, pay: ["It’s very well written", "I need more light"], back: `You’re holding it upside down, sweetheart. Never mind. Neither of us is going to finish the page.` },
-      { line: `House rules after midnight. If I win, you sit back, you shut up, and you get spoiled rotten till I’m bored. *She licks her thumb and turns a card.* I don’t get bored.`, pay: ["Yes, boss", "Harsh rules"], back: `Harsh! Listen to him, purring. Drink your wine. I’m not nearly done collecting.` },
+      { line: `My win, my prize, and I want your face. So. *The red robe comes off one shoulder, quick as a knife.* You look at this, and I look at you. Nobody blinks.`, pay: ["I blinked", "Move the lamp closer"], back: `There it is! That’s the look! I’d have thrown the whole game for it, and I didn’t even have to.` },
+      { line: `You lost, so I collect. That’s your collar, for a start. *She has it undone before the sentence ends, and then she undoes her own.* Now read that.`, pay: ["It’s very well written", "I need more light"], back: `You’ve read that line twice, sweetheart. Never mind. Neither of us is going to finish the page.` },
+      { line: `House rules after midnight. If I win, you sit back, you shut up, and you get spoiled rotten till I’m bored. *She licks her thumb and starts on her hairpins.* I don’t get bored.`, pay: ["Yes, boss", "Harsh rules"], back: `Harsh! Listen to him, purring. Drink your wine. I’m not nearly done collecting.` },
     ],
   },
 };

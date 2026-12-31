@@ -187,7 +187,12 @@ export default defineConfig(({ command }) => {
       __APP_VERSION__: JSON.stringify(process.env.APP_VERSION_NAME ?? 'dev'),
     },
     // The game table's cut-out masks (src/art/cutouts, 3 KB each) stay files: inlined they would weigh on every start.
-    build: {assetsInlineLimit: (file: string) => (file.includes('/cutouts/') ? false : undefined)},
+    build: {
+      assetsInlineLimit: (file: string) => (file.includes('/cutouts/') ? false : undefined),
+      // The undertakings and the talk at work are close to 3 MB of words: a file of their own, read beside the main one
+      // (the phone parses both at once), so that the game opens as fast as before.
+      rolldownOptions: {output: {codeSplitting: {groups: [{name: 'undertakings', test: /[\\/]src[\\/]data[\\/](undertakings|workTalk|visits)[\\/]/}]}}},
+    },
     plugins: [
       react(),
       tailwindcss(),

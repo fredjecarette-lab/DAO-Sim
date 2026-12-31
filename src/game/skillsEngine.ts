@@ -67,6 +67,7 @@ import {
 import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
 import { mateCraft, stepWorkTogether } from "./workTogether";
+import { stepUndertakings } from "./undertakings";
 import { rollPlenty, specialityFailMult, specialityThrift, specialityTimeMult, specialityXp } from "./speciality";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
@@ -537,6 +538,7 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
 
   // 2b) The companion working beside you: hours together, bond and their scenes (game/workTogether.ts).
   state = stepWorkTogether(state, elapsedMs, now);
+  state = stepUndertakings(state, elapsedMs, now);
   // A treasure trail: time at the riddle's place finds the next one (game/trails.ts).
   state = stepTrail(state, elapsedMs, now);
 

@@ -137,13 +137,14 @@ export const LIGHT_C: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won properly. So… mm. Three cards. They’re all of me. I drew the borders myself; the middles were harder to sit still for. Choose one. I’ll look at the ceiling.",
-        "I’ve calculated your odds. One in three, and all three are good. That’s not vanity. I checked with the mirror. Turn one over before I get sensible.",
+        "You won properly. So... mm. I’ve something to put on. I’ve three, and I tested the hooks on all of them. Tell me which. I’ll go in there, and you’re to look at the ceiling until I say.",
+        "I’ve calculated your odds. One in three, and all three are good. That’s not vanity. I checked with the mirror. Say which I’m to wear, before I get sensible.",
       ],
       after: [
         "You’ve gone very quiet. I know what kinds of quiet there are, {name}. I like that one. Keep it a little longer.",
-        "That’s the one I hoped you’d pick. I may have put it nearest your hand. For balance. *Her ears are scarlet.* Purely for balance.",
+        "That’s the one I hoped you’d ask for. I may have put it on top of the pile. For balance. *Her ears are scarlet.* Purely for balance.",
       ],
+      hints: ["The one I tested most", "Least material, by area", "What the drafting robe is hiding", "An experiment", "The one I can’t find a flaw in", "Unknown variable. Please wait"],
     },
   },
 
@@ -411,13 +412,14 @@ export const LIGHT_C: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won. Don’t make a thing of it! There’s three cards, they’re face down, they’re ME. No armour. Pick! Quick! Before I throw them out of the window!",
-        "Right! Winner’s prize! Three of me, and I’m not telling you which one I nearly didn’t bring! Go on! I dare you! Your hand’s SLOWER than usual!",
+        "You won. Don’t make a thing of it! I’ve got some... I’ve got CLOTHES. They’re not armour. I’ll put some on! Say which! Quick! Before I throw them all out of the window!",
+        "Right! Winner’s prize! I go in there, and I come out, and you don’t LAUGH! I’m not telling you which one I nearly didn’t bring! Go on, say it! You’re SLOWER than usual!",
       ],
       after: [
-        "Well? Say something! No, don’t! …Your mouth’s open. *She grins like a wolf.* That’s one to me. That’s about TEN to me.",
-        "I held that pose for an HOUR. My foot went dead! Worth it. Look at your face. Now put it down and look at the real one.",
+        "Well? Say something! No, don’t! ...Your mouth’s open. *She grins like a wolf.* That’s one to me. That’s about TEN to me.",
+        "Do you know how many HOOKS there are on this? I’ve got in and out of siege plate faster! Worth it. Look at your face. Now stop looking and come here!",
       ],
+      hints: ["The one with all the HOOKS", "Not armour! That’s all I’m saying!", "What I won off the sergeant", "I dare you to say this one", "The one I nearly didn’t bring", "Just shut your EYES!"],
     },
   },
 
@@ -555,13 +557,14 @@ export const LIGHT_C: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You hunted well. Hunters eat. *Three cards, face down, on the table.* All me. Less fur than usual. Pick one. No sniffing them first.",
-        "Good win. Follow the trail, Big Cat. Three tracks. All go to the same den. Turn one over and see how much of the fox is showing.",
+        "You hunted well. Hunters eat. *She’s off her cushion and stretching, all the way up.* Going to change my coat. Less fur than usual. Say which. No sniffing round the screen.",
+        "Good win. Got three things in my den, Big Cat. None of them’s warm. Say one, and I’ll come out in it, and you see how much of the fox is showing.",
       ],
       after: [
         "You stopped breathing. Heard it. *Smug.* Never had anything freeze like that without an arrow in it.",
-        "Hm. That one was cold work. Snow in places. You can warm them up. I’ll show you which places.",
+        "Hm. Cold, this. Didn’t plan for cold. You’re warm. I’ll show you which places need it.",
       ],
+      hints: ["My summer coat", "Hardly any fur", "What I dragged home from market", "Good for lying by a fire", "Easy to shed", "Stay. Wait. Good"],
     },
   },
 
@@ -828,13 +831,14 @@ export const LIGHT_C: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You beat me. Properly. So you get spoils. *She slaps three cards down like a hand of knives.* All me. Pick one. Don’t dither. I can’t stand a ditherer.",
-        "Three cards, Sovereign. No armour in any of them. Not much of anything. One’s yours. I’d take the middle. Or I’m lying. Ha.",
+        "You beat me. Properly. So you get spoils. *She unbuckles a shoulder plate and drops it on the table.* I’ll wear what you say. Once. Don’t dither. I can’t stand a ditherer.",
+        "I own three things that aren’t armour, Sovereign. They’re not much of anything. Tell me which. I know which I’d say. I’m not going to help you. Ha.",
       ],
       after: [
-        "There. *She leans over to look as well.* By the Tomb. That’s me? Shoulders are good. You’ve gone red. I’m counting that as a hit.",
-        "Look as long as you like. I’m not shy. I’m impatient. When you’re done with the paper one, the real one’s right here.",
+        "There. *She looks herself over, as she would a new recruit.* By the Tomb. That’s me? Shoulders are good. You’ve gone red. I’m counting that as a hit.",
+        "Look as long as you like. I’m not shy. I’m impatient. When you’ve done looking, I’m right here.",
       ],
+      hints: ["Off with the plate", "The least I own", "What I’d be buried in. Ha", "Spoils of war", "The one that shows the scars", "Give me an order. Go on"],
     },
   },
 
@@ -970,13 +974,14 @@ export const LIGHT_C: TableWords[] = [
     ],
     peek: {
       offer: [
-        "Prize! You’ve earned it. Three cards, all me, and there’s not an apron in the lot. Well. There’s ONE apron. It’s only an apron. Pick!",
-        "Right, close your mouth, you’ve won something. Three. Face down, like me after a feast. Go on, turn one over. I’m braver than I look in at least two of them.",
+        "Prize! You’ve earned it. I’m going to go and put something on for you, and there’s not an apron in the lot. Well. There’s ONE apron. It’s only an apron. What’ll it be?",
+        "Right, close your mouth, you’ve won something. I’ve been to the market, and I wasn’t buying fish. Tell me which, and I’ll go and see if I can do it up. I’m braver than I look in at least two of them.",
       ],
       after: [
-        "Ha! Well? Say something, I’m going to burst! That’s my good side. That’s my good everything. …You like it. Look at you, you’re cherry-red.",
-        "I nearly laughed all through that one. He kept saying, “Look wistful, mistress.” I was thinking about your arms. Turned out all right, didn’t it?",
+        "Ha! Well? Say something, I’m going to burst! That’s my good side. That’s my good everything. ...You like it. Look at you, you’re cherry-red.",
+        "I was going to look wistful. I practised it, on a ham. Then I saw your face, and I got the giggles. *She does one slow turn, wiping her eyes.* Turned out all right, didn’t it?",
       ],
+      hints: ["Only the apron", "What I bought instead of fish", "Something that might not do up", "Second helpings", "What I wear to bed, near enough", "Never you mind. Budge up"],
     },
   },
 

@@ -590,16 +590,17 @@ export const TABLE_FENGZHI: TableWords = {
   ],
   peek: {
     offer: [
-      `A debt is a debt. *She lays out three cards, face down, squared to the table’s edge.* One look, {name}. The artist has been sworn to silence, and is terribly afraid of me.`,
-      `We reward competence. These are in no catalogue, and if Linyu ever heard of them she would open the bidding. Choose.`,
-      `I have ranked them. I shall not tell you the order. I shall only watch which one your hand goes to, and draw conclusions.`,
-      `Choose as you would read a treaty, {name}. Slowly, and with an eye to what has been left out.`,
+      `A debt is a debt. *She has risen, and one hand is already on the dressing-room door.* I shall change. You will say into what, {name}, and you will never repeat it, not even to me.`,
+      `We reward competence. There are things in my wardrobe that are in no inventory, and if Linyu ever heard of them she would open the bidding. Choose.`,
+      `I have ranked them. I shall not tell you the order. I shall only wear whichever you ask for, and draw conclusions.`,
+      `Consider it as you would a treaty, {name}. Slowly, and with an eye to what may be left out. Then tell me what I am to put on.`,
     ],
     after: [
-      `Observe the balance of the composition. ...You have stopped listening. Good. That is what it is for.`,
-      `Put it down, Sovereign. You are creasing a state secret.`,
-      `I had to lie like that until the candle burned down. I thought about harbour dues at first. Then I thought about you. I am told one can see where it changed.`,
-      `Now compare it with the original, {name}. I am a great believer in accuracy.`,
+      `Observe the line of the shoulder. ...You have stopped listening. Good. That is what it is for.`,
+      `You may approach, Sovereign. This is the only throne in the empire that is presently cold.`,
+      `I dismissed four maids so that nobody should help me with it. It took some time. I thought about harbour dues at first. Then I thought about you.`,
+      `You have not blinked. I shall have that entered in the record. *A pause.* No. I believe that I shall keep that one to myself.`,
     ],
+    hints: [`Nothing with a train`, `What the maids never see`, `The one I would deny owning`, `Whatever is under the robes of state`, `Something not in the inventory`, `As I am when the doors are shut`],
   },
 };

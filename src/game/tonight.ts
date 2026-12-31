@@ -1,6 +1,6 @@
 // One thing for today, on the Abode (components/shell/TonightCard.tsx). The game holds far more than a player finds by
 // themselves (owner's save, 31 Dec 2026: one Concord scene of 39 seen, seven petitions of 49 heard), so each day it
-// opens one door: a Tale of the Reign that can go on, else something not yet seen or someone not sat with lately.
+// opens one door: what you are making with someone, a Tale of the Reign that can go on, else something not yet seen or someone not sat with lately.
 // Another is a tap away; nothing is ever missed by leaving it.
 import { friendOf } from "../data/tables/friends";
 import type { GameState } from "../types/game";
@@ -9,6 +9,8 @@ import { maidenRealm, tableOpen, tableProgress } from "./gameTable";
 import { taleReady, type TaleNow } from "./reignTales";
 import { audiencesWaiting } from "./throne";
 import { featureOpen } from "./storyUnlocks";
+import { favourList, visitNew, visitProgress } from "./visits";
+import { undertakingList, undertakingProgress, undertakingWaits } from "./undertakings";
 
 export interface TonightState {
   day: string;
@@ -18,6 +20,8 @@ export interface TonightState {
 
 export type Tonight =
   | { kind: "tale"; key: string; tale: TaleNow }
+  | { kind: "undertaking"; key: string; companionId: string }
+  | { kind: "visit"; key: string; companionId: string }
   | { kind: "pastime"; key: string; companionId: string }
   | { kind: "table"; key: string; companionId: string }
   | { kind: "concord"; key: string; sceneId: string }
@@ -27,7 +31,7 @@ const dayKey = (now: number) => new Date(now).toDateString();
 const past = (state: Pick<GameState, "tonight">, now: number): string[] => (state.tonight?.day === dayKey(now) ? state.tonight.past : []);
 
 /** Days since you last sat with them; never is longest. */
-const idle = (state: GameState, id: string, now: number) => (now - (tableProgress(state, id).lastAt ?? 0)) / 86_400_000;
+const idle = (state: GameState, id: string, now: number) => (now - Math.max(tableProgress(state, id).lastAt ?? 0, visitProgress(state, id).lastAt ?? 0)) / 86_400_000;
 
 /** Whoever has waited longest, a different one each day among those who have never been asked. */
 function longest(state: GameState, ids: string[], now: number): string | undefined {
@@ -45,8 +49,16 @@ export function tonightDeck(state: GameState, now: number): Tonight[] {
   const out: Tonight[] = [];
   const tale = taleReady(state, now);
   const mine = state.companions.filter((c) => tableOpen(state, c.id)).map((c) => c.id);
+  // Something the two of you are making, and it waits on you; or somebody who has never yet asked.
+  const all = undertakingList(state, now);
+  const made = all.find((x) => undertakingProgress(state, x.u.id) && undertakingWaits(state, x.u.id, now));
+  const ask = all.some((x) => undertakingProgress(state, x.u.id) && !x.p.doneAt) ? undefined : all.find((x) => !undertakingProgress(state, x.u.id));
+  const under = made ?? ask;
   const friend = longest(state, mine.filter((id) => friendOf(id)), now);
   const maiden = longest(state, mine.filter((id) => maidenRealm(id)), now);
+  // Someone to go and see who is at something, or has something small on their mind.
+  const see = longest(state, mine.filter((id) => id !== friend && id !== maiden && visitNew(state, id, now)), now);
+  if (see) out.push({ kind: "visit", key: `visit:${see}`, companionId: see });
   if (friend) out.push({ kind: "pastime", key: `pastime:${friend}`, companionId: friend });
   const scene = concordReady(state, now)[0];
   if (scene) out.push({ kind: "concord", key: `concord:${scene.id}`, sceneId: scene.id });
@@ -55,7 +67,10 @@ export function tonightDeck(state: GameState, now: number): Tonight[] {
   // A different kind leads each day; a tale that can go on always comes first.
   const day = Math.floor(now / 86_400_000);
   const turned = out.map((_, i) => out[(i + day) % out.length]);
-  return [...(tale ? [{ kind: "tale", key: `tale:${tale.tale.id}:${tale.part}`, tale } as Tonight] : []), ...turned].filter((x) => !gone.includes(x.key) && !gone.includes(x.kind));
+  // You have what they asked for: that comes before all else.
+  const bring = favourList(state).find((f) => f.x.ready);
+  const lead: Tonight[] = [...(bring ? [{ kind: "visit", key: `visit:${bring.id}:${bring.x.f.id}`, companionId: bring.id } as Tonight] : []), ...(under ? [{ kind: "undertaking", key: `undertaking:${under.u.id}:${under.p.at}${under.p.phase}`, companionId: under.u.id } as Tonight] : [])];
+  return [...lead, ...(tale ? [{ kind: "tale", key: `tale:${tale.tale.id}:${tale.part}`, tale } as Tonight] : []), ...turned].filter((x) => !gone.includes(x.key) && !gone.includes(x.kind));
 }
 
 /** Done with, or put by for today. */

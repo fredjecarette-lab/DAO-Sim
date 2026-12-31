@@ -32,10 +32,11 @@ const FALSE_ONES: CraftIngredient[] = [
 ];
 
 /** A pastime is easy company: gentler than the same game at work. */
-export function pastimeParams(kind: PastimeKind, roll: () => number = Math.random): MinigameParams {
+export function pastimeParams(kind: PastimeKind, roll: () => number = Math.random, with_: CraftIngredient[] = []): MinigameParams {
   if (kind !== "brew" && kind !== "cook" && kind !== "forge") return { difficulty: 0.2 };
-  const pot = [...POTS[kind]];
-  const sequence: CraftIngredient[] = [];
+  const pot = POTS[kind].filter((x) => !with_.some((w) => w.id === x.id));
+  // What you brought for it goes in first (game/undertakings.ts), then what always does.
+  const sequence: CraftIngredient[] = with_.slice(0, 3);
   while (sequence.length < 4) sequence.push(...pot.splice(Math.floor(roll() * pot.length), 1));
   return { sequence, decoys: [FALSE_ONES[Math.floor(roll() * FALSE_ONES.length)]], difficulty: 0.2, vessel: kind === "cook" ? "the pot" : kind === "forge" ? "the furnace" : undefined };
 }

@@ -1,3 +1,4 @@
+import { RoadAheadPanel } from "./RoadAhead";
 import React, { useEffect, useState } from "react";
 import { NeedChip } from "../sect/SectParts";
 import type { GameState, ResourceKey } from "../../types/game";
@@ -338,6 +339,8 @@ export const PathView: React.FC<PathViewProps> = ({
           )}
         </Panel>
       )}
+
+      <RoadAheadPanel game={game} />
 
       <Panel animate>
         <ScrollHeader title="Milestones" />

@@ -52,6 +52,26 @@ class SoundEngine {
     [523.25, 659.25, 880].forEach((f, i) => this.tone(f, 0.28, "triangle", 0.035, i * 0.09));
   }
 
+  /** One note of the duet (components/table/games/DuetGame.tsx): a guqin's string, a flute, or a row of spirit bells. */
+  note(freq: number, voice: "qin" | "flute" | "bells" = "qin", soft = false) {
+    const g = soft ? 0.55 : 1;
+    if (voice === "flute") {
+      this.tone(freq * 2, 0.7, "sine", 0.05 * g);
+      this.tone(freq * 4, 0.45, "sine", 0.008 * g, 0.02);
+      return;
+    }
+    if (voice === "bells") {
+      [[2, 1.6, 0.04], [5.4, 0.8, 0.014], [8.9, 0.4, 0.006]].forEach(([m, d, v]) => this.tone(freq * m, d, "sine", v * g));
+      return;
+    }
+    [[1, 1.7, 0.075], [2, 1.0, 0.03], [3, 0.6, 0.014], [5, 0.25, 0.006]].forEach(([m, d, v]) => this.tone(freq * m, d, m === 1 ? "triangle" : "sine", v * g));
+  }
+
+  /** The wrong string, touched. */
+  dull() {
+    this.tone(98, 0.16, "triangle", 0.05);
+  }
+
   meditate() {
     this.tone(440, 0.14, "sine", 0.03);
     this.tone(660, 0.18, "triangle", 0.025, 0.05);

@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { artFor, faceFor, thumbFor } from "../../data/artRegistry";
 import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
 import { shortName } from "../../data/domains";
+import { friendOf } from "../../data/tables/friends";
 import { tableWords, type TableAsk, type TableGame, type TableReply, type TableTalk, type TableWish } from "../../data/tables";
 import { markArtSeen } from "../../game/artSeen";
 import {
@@ -14,6 +15,7 @@ import {
   checkInMoods,
   chooseDress,
   dressChoices,
+  finishPastime,
   finishRound,
   grantWish,
   hearWish,
@@ -27,6 +29,8 @@ import {
   nextTheirQuestion,
   nextWish,
   openWish,
+  pastimeLine,
+  pastimeTalk,
   peekCards,
   roundLine,
   satDown,
@@ -43,6 +47,7 @@ import {
   type RoundEnd,
   type TableDress,
 } from "../../game/gameTable";
+import { PASTIME, pastimeEnd, pastimeParams } from "../../game/pastimes";
 import { personalize } from "../../game/playerName";
 import type { Companion, GameState } from "../../types/game";
 import { seasonNow } from "../../game/seasons";
@@ -52,12 +57,15 @@ import { claimEscape } from "../../utils/windowNav";
 import { ArtView } from "../ArtView";
 import { nightLook } from "../companions/maidenLook";
 import { haptic } from "../minigames/haptics";
+import { MinigameHost } from "../minigames/MinigameHost";
+import type { MinigameParams, MinigameResult } from "../minigames/types";
 import { InkIcon, cx, useSceneLayer } from "../ui";
 import { LOUD_CUES } from "../../game/tableGames/cues";
 import { playLines, type TableClaim } from "../../data/tables/plays";
 import { TableFigure, type FigureAct } from "./TableFigure";
 import { Stone, tableArt } from "./games/art";
 import { CraneGame } from "./games/CraneGame";
+import { DuetGame, type DuetVoice } from "./games/DuetGame";
 import { DraughtsGame } from "./games/DraughtsGame";
 import { FourGame } from "./games/FourGame";
 import { PitchGame } from "./games/PitchGame";
@@ -77,12 +85,17 @@ const GAMES: Record<TableGame, React.FC<TableGameProps & { faces: [string, strin
 
 type Phase = "seat" | "play" | "after";
 interface Round {
-  end: RoundEnd;
+  /** Something done side by side has no winner. */
+  end: RoundEnd | "together";
+  title?: string;
   line: string;
   pays: string;
 }
 /** What the panel under them shows once a round is over. */
 type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "claim"; claim: TableClaim; card: { key: string; url: string } | null; paid?: boolean } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
+
+/** What each of the musicians plays beside your guqin. */
+const VOICES: Record<string, DuetVoice> = { liuqing: "flute", shuyao: "bells" };
 
 /** How long a remark stays before another may take its place. */
 const readMs = (text: string) => 1600 + text.split(/\s+/).length * 230;
@@ -106,7 +119,9 @@ export const TableScene: React.FC<{
 }> = ({ game, companion: c, act, onClose }) => {
   const words = tableWords(c.id)!;
   const { sceneClass, leave } = useSceneLayer(onClose);
-  useEffect(() => claimEscape(60, leave, true), [leave]);
+  // A minigame of theirs over the table takes Escape first (its own ✕ does the same).
+  const cancel = useRef<(() => void) | null>(null);
+  useEffect(() => claimEscape(60, () => (cancel.current ?? leave)(), true), [leave]);
   const realm = maidenRealm(c.id);
   const look = useMemo(() => nightLook(c.id), [c.id]);
   const name = shortName(c.name);
@@ -115,6 +130,11 @@ export const TableScene: React.FC<{
   const [late, setLate] = useState(() => canLate && isLate(Date.now()));
   const [phase, setPhase] = useState<Phase>("seat");
   const [which, setWhich] = useState<TableGame | null>(null);
+  /** Their own pastime, going on: a duet at this table, or one of the minigames with them beside you. */
+  const pastime = friendOf(c.id)?.pastime;
+  const [doing, setDoing] = useState<{ n: number; start: string; mid: string[]; params: MinigameParams } | null>(null);
+  const duet = Boolean(doing && pastime && PASTIME[pastime.kind].game === "duet");
+  const playing = phase === "play" || duet;
   const [n, setN] = useState(0);
   const [round, setRound] = useState<Round | null>(null);
   const [after, setAfter] = useState<After>({ kind: "rest" });
@@ -181,6 +201,48 @@ export const TableScene: React.FC<{
     ponderAloud(id);
     speak(words.pick[id] ?? "", words.love?.includes(id) ? "proud" : words.poor === id ? "sulk" : "nod");
   };
+
+  /** What you do together instead of a game against each other. */
+  const together = () => {
+    if (!pastime) return;
+    const start = line("p/start", pastime.start) ?? "";
+    const turn = Math.floor(Math.random() * pastime.mid.length);
+    setTalk(null);
+    setWhich(null);
+    setRound(null);
+    setDoing({ n: (doing?.n ?? 0) + 1, start, mid: pastime.mid.map((_, i) => pastime.mid[(i + turn) % pastime.mid.length]), params: pastimeParams(pastime.kind) });
+    speak(start, "lean");
+  };
+  const pastimeWords = (r: { success: boolean; quality: number }) => {
+    const end = pastimeEnd(r.success, r.quality);
+    return { end, line: line(`p/${end}`, pastime![end]) ?? "", pays: pastimeLine(live.current.game, c.id, end, Date.now()) };
+  };
+  const pastimeDone = (r: { success: boolean; quality: number }, said: string, pays: string, detail: string) => {
+    const now = Date.now();
+    const end = pastimeEnd(r.success, r.quality);
+    act((prev) => finishPastime(prev, c.id, end, r.quality, now));
+    setDoing(null);
+    setRound({ end: "together", title: end === "splendid" ? "Splendid" : end === "fair" ? "Well enough" : "Next time", line: detail, pays });
+    setPhase("after");
+    speak(said, end === "splendid" ? "laugh" : end === "fair" ? "nod" : "sulk", end === "poor" ? "…" : "♥");
+    // Something they tell you while things are put away, once you have read how it went.
+    const t = pastimeTalk(live.current.game, words, live.current.late, now);
+    if (!t) return setAfter({ kind: "rest" });
+    act((prev) => heardTalk(prev, c.id, t.id, now));
+    setAfter({ kind: "question", talk: t });
+  };
+  /** The minigame was closed: finished, or left halfway. */
+  const minigameDone = (r: MinigameResult) => {
+    const w = ended.current;
+    ended.current = null;
+    if (!w) {
+      setDoing(null);
+      speak(line("think", words.quips.think) ?? "", "nod");
+      return;
+    }
+    pastimeDone(r, w.line, w.pays, r.detail);
+  };
+  const ended = useRef<{ line: string; pays: string; r: MinigameResult } | null>(null);
 
   /** What she says about something in this game, each line once a round. */
   const remark = (id: TableGame, cue: string): string | undefined => {
@@ -271,6 +333,7 @@ export const TableScene: React.FC<{
     beats.current.quip = beats.current.moves;
     speak(r.back, i === 1 ? "laugh" : "nod", i === 1 ? "♪" : "♥");
   };
+  const again = () => (round?.end === "together" ? together() : play(which!));
 
   /** Her prize, paid. Late at night she also hands you what she turned up. */
   const pay = (a: Extract<After, { kind: "claim" }>) => {
@@ -361,7 +424,10 @@ export const TableScene: React.FC<{
     );
   };
 
+  const mini = doing && pastime && !duet ? PASTIME[pastime.kind].game : null;
+  cancel.current = mini ? () => minigameDone(ended.current?.r ?? { success: false, quality: 0, detail: "" }) : null;
   return createPortal(
+    <>
     <div role="dialog" aria-modal="true" aria-label={`The game table with ${c.name}`} className={cx("tb-scene book-ink cs-dark fixed inset-0 z-[56] flex flex-col overflow-clip", late && "tb-late", sceneClass)} style={look.style}>
       <div aria-hidden className="tb-backdrop absolute inset-x-0 top-0">
         {back && <img key={back} src={back} alt="" decoding="async" className="h-full w-full object-cover" />}
@@ -376,20 +442,22 @@ export const TableScene: React.FC<{
       )}
 
       <header className="relative z-[4] flex items-center gap-2 px-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
-        {phase === "seat" && canLate && words.greet.night ? (
+        {phase === "seat" && !duet && canLate && words.greet.night ? (
           <button type="button" data-haptic="none" aria-label={late ? "By day" : "Late night"} onClick={() => sitLate(!late)} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
             <DayNight key={String(late)} night={late} />
           </button>
-        ) : phase === "seat" ? (
+        ) : phase === "seat" && !duet ? (
           <span className="h-10 w-10 shrink-0" />
         ) : (
-          <button type="button" aria-label="Back to the table" onClick={() => { window.clearTimeout(muse.current); setPhase("seat"); setTalk(null); setWhich(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
+          <button type="button" aria-label="Back to the table" onClick={() => { window.clearTimeout(muse.current); setDoing(null); setPhase("seat"); setTalk(null); setWhich(null); setRound(null); }} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
             <InkIcon name="back" size={17} />
           </button>
         )}
         <div className="min-w-0 flex-1 text-center">
-          <h1 className="truncate font-heading text-[18px] leading-tight text-white">{phase === "seat" ? name : games.find((g) => g.id === which)?.name}</h1>
-          {p.won + p.lost > 0 && (
+          <h1 className="truncate font-heading text-[18px] leading-tight text-white">{duet || round?.end === "together" ? pastime?.title : phase === "seat" ? name : games.find((g) => g.id === which)?.name}</h1>
+          {duet || round?.end === "together" ? (
+            <p className="truncate text-[11.5px] font-semibold text-white/75">{pastime?.place}</p>
+          ) : p.won + p.lost > 0 && (
             <p className="text-[11.5px] font-semibold tabular-nums text-white/75">
               You {p.won} · {name} {p.lost}
             </p>
@@ -401,16 +469,16 @@ export const TableScene: React.FC<{
       </header>
 
       {/* Across the table: them, and what they say. */}
-      <div className={cx("tb-across relative min-h-0 flex-1", phase === "play" && "tb-across-play")}>
-        <TableFigure key={phase === "play" ? "play" : "seat"} url={dress.url} cut={cut} alt={c.name} act={gesture} at={phase === "play" ? 0.23 : 0.5} className="tb-in absolute inset-0" />
+      <div className={cx("tb-across relative min-h-0 flex-1", playing && "tb-across-play")}>
+        <TableFigure key={playing ? "play" : "seat"} url={dress.url} cut={cut} alt={c.name} act={gesture} at={playing ? 0.23 : 0.5} className="tb-in absolute inset-0" />
         {mood && (
-          <span key={mood.n} aria-hidden className="tb-emote absolute font-heading" style={{ left: phase === "play" ? "38%" : "66%", top: phase === "play" ? "7%" : "10%" }}>
+          <span key={mood.n} aria-hidden className="tb-emote absolute font-heading" style={{ left: playing ? "38%" : "66%", top: playing ? "7%" : "10%" }}>
             {mood.glyph}
           </span>
         )}
-        <div className={cx("tb-words absolute z-[2] flex flex-col gap-1.5", phase === "play" ? "tb-words-side" : "tb-words-foot", phase === "play" && (say.text?.length ?? 0) > 140 && "tb-words-long")}>
+        <div className={cx("tb-words absolute z-[2] flex flex-col gap-1.5", playing ? "tb-words-side" : "tb-words-foot", playing && (say.text?.length ?? 0) > 140 && "tb-words-long")}>
           {say.text && (
-            <div key={say.n} ref={bubble} className={cx("tb-bubble", phase === "play" && "tb-bubble-side")} aria-live="polite">
+            <div key={say.n} ref={bubble} className={cx("tb-bubble", playing && "tb-bubble-side")} aria-live="polite">
               <Said text={say.text} />
             </div>
           )}
@@ -432,14 +500,34 @@ export const TableScene: React.FC<{
       </div>
 
       {/* The table. */}
-      <div className={cx("tb-table relative z-[3] shrink-0", phase === "play" && "tb-table-play", phase === "play" && which === "shogi" && "tb-table-shogi")}>
+      <div className={cx("tb-table relative z-[3] shrink-0", playing && "tb-table-play", phase === "play" && which === "shogi" && "tb-table-shogi")}>
         <span aria-hidden className="tb-edge absolute inset-x-0 top-0" />
         <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5">
           {phase === "play" && Game && (
             <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} onBeat={onBeat} onEnd={onEnd} />
           )}
 
-          {phase === "seat" && (
+          {duet && doing && pastime && (
+            <DuetGame
+              key={doing.n}
+              name={name}
+              voice={VOICES[c.id] ?? "qin"}
+              tune={(p.pastime?.n ?? 0) + doing.n - 1}
+              onBeat={(what, k) => {
+                const now = Date.now();
+                if (what === "slip") setGesture({ kind: "laugh", n: now });
+                else setMood({ glyph: "♪", n: now });
+                // A line between phrases, once they have had time to be read.
+                if (what !== "yours" && now > holdUntil.current && doing.mid.length) speak(doing.mid[(k + beats.current.moves++) % doing.mid.length], what === "slip" ? "laugh" : "nod");
+              }}
+              onDone={(quality, detail) => {
+                const w = pastimeWords({ success: quality > 0.36, quality });
+                pastimeDone({ success: quality > 0.36, quality }, w.line, w.pays, detail);
+              }}
+            />
+          )}
+
+          {phase === "seat" && !duet && (
             <div className="tb-in space-y-3">
               {due && (
                 <div>
@@ -465,7 +553,17 @@ export const TableScene: React.FC<{
                 </div>
               )}
               {wish && wishRow(wish)}
-              <div className={cx("grid gap-2", games.length > 1 ? "grid-cols-3" : "grid-cols-1")}>
+              <div className={cx("grid gap-2", games.length > 2 ? "grid-cols-3" : games.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
+                {pastime && (
+                  <button type="button" onClick={together} className="tb-game tb-pastime pressable">
+                    <span aria-hidden className="tb-pastime-seal font-heading">{PASTIME[pastime.kind].glyph}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-heading text-[16px] leading-tight text-white">{pastime.title}</span>
+                      <span className="mt-0.5 block truncate text-[11.5px] font-semibold text-white/75">{pastime.place}</span>
+                    </span>
+                    {p.pastime ? <Pips best={p.pastime.best} /> : <span className="shrink-0 text-[11px] font-bold text-[#f2c152]">New</span>}
+                  </button>
+                )}
                 {games.map((g) => {
                   const rec = p.games?.[g.id];
                   return (
@@ -480,10 +578,10 @@ export const TableScene: React.FC<{
             </div>
           )}
 
-          {phase === "after" && round && (
+          {phase === "after" && round && !duet && (
             <div className="tb-in space-y-3">
               <div className="text-center">
-                <p className="font-heading text-[21px] leading-tight text-white">{round.end === "won" ? "You win" : round.end === "lost" ? `${name} wins` : "Even"}</p>
+                <p className="font-heading text-[21px] leading-tight text-white">{round.title ? round.title : round.end === "won" ? "You win" : round.end === "lost" ? `${name} wins` : "Even"}</p>
                 <p className="mt-0.5 text-[12px] font-semibold tabular-nums text-white/75">{[round.line, round.pays].filter(Boolean).join(" · ")}</p>
               </div>
 
@@ -622,11 +720,11 @@ export const TableScene: React.FC<{
 
               {(after.kind === "rest" || after.kind === "wish") && (
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => (waits ? settle() : play(which!))} className="tb-go pressable flex-[2]">
+                  <button type="button" onClick={() => (waits ? settle() : again())} className="tb-go pressable flex-[2]">
                     {waits ? "Go on" : "Again"}
                   </button>
-                  <button type="button" onClick={() => { setPhase("seat"); setWhich(null); }} className="tb-go tb-go-quiet pressable flex-1">
-                    {games.length > 1 ? "Other games" : "Rest"}
+                  <button type="button" onClick={() => { setPhase("seat"); setWhich(null); setRound(null); }} className="tb-go tb-go-quiet pressable flex-1">
+                    {games.length > 1 || pastime ? "Other games" : "Rest"}
                   </button>
                 </div>
               )}
@@ -649,7 +747,19 @@ export const TableScene: React.FC<{
           }}
         />
       )}
-    </div>,
+    </div>
+    {mini && mini !== "duet" && doing && pastime && (
+      <MinigameHost
+        key={doing.n}
+        id={mini}
+        title={pastime.title}
+        bonusLabel={pastime.place}
+        params={doing.params}
+        company={{ name, glyph: PASTIME[pastime.kind].glyph, url: dress.url, cut, start: doing.start, mid: doing.mid, end: (r) => (ended.current = { ...pastimeWords(r), r }) }}
+        onFinish={minigameDone}
+      />
+    )}
+    </>,
     document.body
   );
 };
@@ -662,6 +772,15 @@ const Said: React.FC<{ text: string }> = ({ text }) => (
       .filter(Boolean)
       .map((b, i) => (b.startsWith("*") ? <em key={i} className="tb-act-text">{b.slice(1, -1)}</em> : <React.Fragment key={i}>{b}</React.Fragment>))}
   </>
+);
+
+/** The best it has gone: one, two or three jade pips. */
+const Pips: React.FC<{ best: number }> = ({ best }) => (
+  <span className="flex shrink-0 gap-1" aria-label={best >= 0.72 ? "Splendid" : best >= 0.4 ? "Well enough" : "Tried"}>
+    {[0, 0.4, 0.72].map((min) => (
+      <i key={min} className={cx("dt-bead", best >= min && "dt-bead-lit")} />
+    ))}
+  </span>
 );
 
 /** The sun by day, the moon late at night (a phone's own sign for it), rising into place. */

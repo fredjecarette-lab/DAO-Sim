@@ -7916,7 +7916,7 @@ test("a realm maiden remarks on the very move, and takes a prize every other tim
   assert.equal(T.nextClaim(at(1), "yunxi", false), PLAYS.yunxi.claims.day[0]);
   assert.equal(T.nextClaim(at(2), "yunxi", true), undefined);
   assert.equal(T.nextClaim(at(3), "yunxi", true), PLAYS.yunxi.claims.night[1]);
-  assert.equal(T.nextClaim(at(1), "qingxue", true), undefined, "the others ask");
+  assert.equal(T.nextClaim({ ...fresh(), tables: { luchen: { won: 0, lost: 1, drawn: 0 } } } as unknown as ReturnType<typeof fresh>, "luchen", true), undefined, "no late table, no late prize");
 });
 
 test("in jade tiles her face pairs with yours", async () => {
@@ -8049,6 +8049,203 @@ test("the maidens’ gossip is whole: every line keyed to what is real, and a vi
   }
 });
 
+test("everyone else’s table is whole: gossip, remarks, prizes, a second game and a pastime of their own", async () => {
+  // A flag of the story's choices, or one a life talk of theirs sets.
+  const lifeFlags = new Set(readdirSync("src/data/companions").filter((f) => /^(life|talks)\w*\.ts$/.test(f)).flatMap((f) => [...readFileSync(`src/data/companions/${f}`, "utf8").matchAll(/setFlag: "(\w+)"/g)].map((m) => m[1])));
+  const { FRIENDS } = await import("../src/data/tables/friends");
+  const { GOSSIP, gossipOf } = await import("../src/data/tables/gossip");
+  const { PLAYS, playLines, claimsOf } = await import("../src/data/tables/plays");
+  const { tableWords } = await import("../src/data/tables");
+  const { PASTIME, pastimeParams, pastimeEnd } = await import("../src/game/pastimes");
+  const { CHOICE_CONSEQUENCES } = await import("../src/data/consequences/choices");
+  const { PAIR_ARCS, JOINT_SCENES } = await import("../src/data/companions");
+  const T = await import("../src/game/gameTable");
+  const all = normalizeState(fresh()).companions;
+  const ids = all.map((c) => c.id);
+  const beats = new Set(MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.map((b) => b.id)));
+  assert.deepEqual([...FRIENDS.map((f) => f.id), ...GOSSIP.map((g) => g.id)].sort(), [...ids].sort(), "everyone has one");
+  const cues = PLAYS.yunxi.plays as unknown as Record<string, Record<string, string[]>>;
+  const talks = new Set<string>();
+  const said = new Set<string>();
+  const vars = (x: unknown, ok: string[], at: string) => {
+    for (const v of JSON.stringify(x).match(/\{\w+\}/g) ?? []) assert.ok(["{name}", "{surname}", "{fullName}", ...ok].includes(v), `${at}: ${v}`);
+  };
+  for (const f of FRIENDS) {
+    const c = all.find((x) => x.id === f.id)!;
+    assert.ok(tableWords(f.id)!.pick[f.game], `${f.id}: ${f.game}`);
+    assert.ok(f.plays[f.game] && f.plays.pitch, `${f.id} remarks on both games`);
+    for (const [game, xs] of Object.entries(f.plays))
+      for (const [cue, lines] of Object.entries(xs as Record<string, string[]>)) {
+        assert.ok(cues[game][cue], `${f.id} ${game}: no such move ${cue}`);
+        assert.ok(lines.length >= 2 && playLines(f.id, game, cue) === lines, `${f.id} ${game} ${cue}`);
+        for (const l of lines) {
+          assert.ok(!said.has(l), `said twice: ${l}`);
+          said.add(l);
+          assert.ok(l.split(/\s+/).length <= 40, `too long for a game going on: ${l}`);
+        }
+      }
+    assert.ok(claimsOf(f.id, false)!.length >= 2, f.id);
+    assert.equal(Boolean(f.claims.night?.length), c.gender === "female", `${f.id}: a late prize`);
+    for (const x of [...f.claims.day, ...(f.claims.night ?? [])]) for (const s of x.pay) assert.ok(s.length <= 30, `${f.id}: ${s}`);
+    const g = gossipOf(f.id)!;
+    assert.ok(g.talks.length >= 5, `${f.id}: ${g.talks.length} talks`);
+    for (const t of [...g.talks, ...f.pastime.talks]) {
+      assert.ok(t.id.startsWith(`${f.id}_`) && !talks.has(t.id), t.id);
+      talks.add(t.id);
+      assert.ok(t.replies.length >= 2 && t.replies.length <= 3, t.id);
+      vars(t, [], t.id);
+    }
+    for (const t of g.talks) {
+      assert.ok(t.about.length && t.about.every((x) => ids.includes(x) && x !== f.id), `${t.id}: about`);
+      const text = JSON.stringify([t.line, t.replies]);
+      for (const o of all) {
+        const short = o.name.replace(/^(Fairy|Demoness|Princess|Matron|Queen|War-Queen|Empress|Saintess|Matriarch) /, "");
+        if (o.id !== f.id && text.includes(short)) assert.ok(t.about.includes(o.id), `${t.id} names ${short}`);
+      }
+      const w = t.when ?? {};
+      if (w.beat) assert.ok(beats.has(w.beat), `${t.id}: ${w.beat}`);
+      for (const x of w.flag ?? []) assert.ok(CHOICE_CONSEQUENCES.some((k) => k.flag === x) || lifeFlags.has(x), `${t.id}: ${x}`);
+      if (w.arc) assert.ok(PAIR_ARCS.some((s) => s.id === w.arc), `${t.id}: ${w.arc}`);
+      if (w.joint) assert.ok(JOINT_SCENES.some((s) => s.id === w.joint), `${t.id}: ${w.joint}`);
+    }
+    for (const [k, xs] of Object.entries(g.news)) vars(xs, k === "conquest" || k === "realm" ? ["{realm}"] : k === "shadow" || k === "ruling" ? [] : ["{who}"], `${f.id} news.${k}`);
+    vars(g.tables, ["{who}", "{game}"], `${f.id} tables`);
+    for (const id of Object.keys(g.views)) assert.ok(ids.includes(id) && id !== f.id, `${f.id} views ${id}`);
+    const p = f.pastime;
+    assert.ok(PASTIME[p.kind], `${f.id}: ${p.kind}`);
+    assert.ok(p.title.length <= 28 && p.place.length <= 44, `${f.id}: ${p.title}, ${p.place}`);
+    assert.ok(p.start.length >= 2 && p.mid.length >= 3 && p.splendid.length >= 2 && p.fair.length >= 2 && p.poor.length >= 1 && p.talks.length >= 2, `${f.id}: pastime`);
+  }
+  const pot = pastimeParams("brew");
+  assert.equal(new Set(pot.sequence!.map((x) => x.id)).size, 4, "four different things in the pot");
+  assert.deepEqual([pastimeEnd(true, 0.9), pastimeEnd(true, 0.5), pastimeEnd(false, 0.9)], ["splendid", "fair", "poor"]);
+  // Done side by side: paid with the day's rounds, five in all, and the best kept.
+  const now = new Date(2026, 11, 31, 20).getTime();
+  const base = fresh();
+  let g: GameState = { ...base, companions: base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 30, trust: 30 } : c)) };
+  for (let i = 0; i < 7; i++) g = T.finishPastime(g, "linyue", i ? "fair" : "splendid", i ? 0.5 : 0.9, now);
+  const her = g.companions.find((c) => c.id === "linyue")!;
+  assert.deepEqual([her.affection, her.trust], [30 + 2 + 4, 30 + 1 + 4]);
+  assert.deepEqual(T.tableProgress(g, "linyue").pastime, { n: 7, best: 0.9 });
+  assert.equal(T.pastimeLine(g, "linyue", "fair", now), "");
+  assert.equal(T.pastimeTalk(g, tableWords("linyue")!, false, now)?.id.startsWith("linyue_"), true);
+});
+
+test("the duet’s tunes hold together", async () => {
+  const D = await import("../src/game/tableGames/duet");
+  for (let n = 0; n < 12; n++) {
+    const t = D.duetTune(n);
+    assert.equal(t.length, 8);
+    assert.ok(t.every((x) => x >= 0 && x < D.STRINGS.length));
+  }
+  for (let s = 0; s < 5; s++) assert.ok(D.harmony(s) !== s && D.harmony(s) >= 0 && D.harmony(s) < 5);
+  assert.ok(D.duetQuality(0) === 1 && D.duetQuality(9) > 0);
+});
+
+test("the tales of the reign are whole, begin with those you have, go on after a rest and are remembered", async () => {
+  const { REIGN_TALES } = await import("../src/data/reignTales");
+  const R = await import("../src/game/reignTales");
+  const T = await import("../src/game/gameTable");
+  const { syncReign, annalEntries } = await import("../src/game/reign");
+  const { tableWords } = await import("../src/data/tables");
+  const all = normalizeState(fresh()).companions;
+  const ids = all.map((c) => c.id);
+  assert.ok(REIGN_TALES.length >= 40);
+  assert.equal(new Set(REIGN_TALES.map((t) => t.id)).size, REIGN_TALES.length);
+  const talkIds = new Set<string>();
+  const starring = new Map<string, number>();
+  for (const t of REIGN_TALES) {
+    assert.ok(/^rt_\w+$/.test(t.id) && t.cast.length >= 2 && t.cast.length <= 3 && t.cast.every((x) => ids.includes(x)) && new Set(t.cast).size === t.cast.length, t.id);
+    t.cast.forEach((x) => starring.set(x, (starring.get(x) ?? 0) + 1));
+    for (const p of [t.place, ...t.parts.flatMap((x) => (x.place ? [x.place] : []))]) assert.ok(existsSync(`src/art/gemini/${p.art}.webp`) || existsSync(`src/art/gemini/${p.art}.png`), `${t.id}: ${p.art}`);
+    assert.ok(t.hook.split(/\s+/).length <= 14, `${t.id}: ${t.hook}`);
+    t.parts.forEach((p, i) => {
+      assert.ok(p.pages.length >= 2, `${t.id} part ${i + 1}`);
+      assert.equal(p.answers.length, 3);
+      for (const x of p.pages) if (typeof x !== "string") assert.ok(x.by < i && x.say.length === 3, `${t.id} part ${i + 1}: by an answer already given`);
+      for (const a of p.answers) assert.ok(a.label.split(/\s+/).length <= 12 && (!a.warms || t.cast.includes(a.warms)), `${t.id}: ${a.label}`);
+    });
+    assert.ok(t.ends.length === 3 && t.later.length >= t.cast.length, t.id);
+    for (const l of t.later) {
+      assert.ok(t.cast.includes(l.who) && l.talk.id.startsWith(`${l.who}_rt_`) && !talkIds.has(l.talk.id), `${t.id}: ${l.talk.id}`);
+      talkIds.add(l.talk.id);
+    }
+    for (const v of JSON.stringify(t).match(/\{\w+\}/g) ?? []) assert.ok(["{name}", "{surname}", "{fullName}"].includes(v), `${t.id}: ${v}`);
+  }
+  for (const id of ids) assert.ok((starring.get(id) ?? 0) >= 1, `${id} is in no tale`);
+  // Nothing without its cast; with everyone, one at a time, its parts a rest apart.
+  let now = Date.UTC(2026, 11, 31);
+  const base = normalizeState(fresh());
+  assert.equal(R.taleNow({ ...base, companions: base.companions.map((c) => ({ ...c, recruited: false })) }), null);
+  let g: GameState = { ...base, storyChapterIndex: 11, realmStatus: Object.fromEntries(REALM_TARGETS.map((r) => [r.id, "dominated" as const])), companions: base.companions.map((c) => ({ ...c, recruited: true, affection: 20, trust: 20 })) };
+  g = syncReign(g, now);
+  const first = R.taleReady(g, now)!;
+  assert.equal(first.part, 0);
+  assert.equal(R.answerTale(g, "rt_nothing", 0, now), g);
+  g = R.answerTale(g, first.tale.id, 2, now);
+  assert.equal(R.taleReady(g, now + 60_000), null, "it rests");
+  assert.equal(R.answerTale(g, first.tale.id, 0, now + 60_000), g);
+  for (const i of [1, 0]) {
+    now += R.REIGN_TALE_TUNING.partRestMs;
+    g = R.answerTale(g, first.tale.id, i, now);
+  }
+  assert.deepEqual(g.reignTales!.done.map((d) => d.answers), [[2, 1, 0]]);
+  assert.ok(g.stones > base.stones);
+  assert.ok(first.tale.cast.every((id) => g.companions.find((c) => c.id === id)!.trust === 20 + 3 * 2));
+  assert.equal(R.taleEnding(g, first.tale.id), first.tale.ends[0]);
+  g = syncReign(g, now);
+  assert.ok(annalEntries(g).some((e) => e.key === `tale:${first.tale.id}` && e.text.length > 20), "in the Chronicle");
+  const who = first.tale.later[0].who;
+  assert.equal(R.taleTalks(g, who)[0].id, first.tale.later[0].talk.id);
+  const told = new Set<string>();
+  for (let i = 0; i < 4; i++) {
+    const t = T.nextTableTalk(g, tableWords(who)!, false, [], now)!;
+    told.add(t.id);
+    g = T.heardTalk(g, who, t.id, now);
+  }
+  assert.ok(told.has(first.tale.later[0].talk.id), "they speak of it");
+  // The whole shelf can be told, those kept for the time after the ending only then.
+  const open = REIGN_TALES.filter((t) => R.taleTellable(g, t)).length;
+  assert.equal(open, REIGN_TALES.filter((t) => !t.after && !t.flag).length);
+  let k = 0;
+  g = { ...g, storyFlags: [...g.storyFlags, "ending_pen_broken", ...REIGN_TALES.flatMap((t) => t.flag ?? [])] };
+  for (; k < 200; k++) {
+    now += R.REIGN_TALE_TUNING.taleRestMs;
+    const x = R.taleReady(g, now);
+    if (!x) break;
+    g = R.answerTale(g, x.tale.id, k % 3, now);
+  }
+  assert.equal(g.reignTales!.done.length + (R.taleNow(g) ? 1 : 0) >= REIGN_TALES.length - 12, true);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(g))).reignTales!.done.length, g.reignTales!.done.length);
+});
+
+test("the Abode suggests one thing a day, another at a tap, and says how much lies ahead", async () => {
+  const D = await import("../src/game/tonight");
+  const R = await import("../src/game/roadAhead");
+  const T = await import("../src/game/gameTable");
+  const now = new Date(2026, 11, 31, 20).getTime();
+  const base = normalizeState(fresh());
+  let g: GameState = { ...base, storyChapterIndex: 5, companions: base.companions.map((c) => ({ ...c, recruited: ["linyue", "luchen", "waner", "sutang"].includes(c.id), affection: 60, trust: 60 })) };
+  const deck = D.tonightDeck(g, now);
+  assert.ok(deck.length >= 1);
+  assert.deepEqual(D.tonightDeck(g, now + 60_000).map((x) => x.key), deck.map((x) => x.key), "it stands all day");
+  const pastime = deck.find((x) => x.kind === "pastime")!;
+  assert.ok(pastime.kind === "pastime");
+  const next = D.passTonight(g, pastime, now);
+  const other = D.tonightDeck(next, now).find((x) => x.kind === "pastime");
+  assert.equal(other, undefined, "put by for today");
+  assert.ok(D.tonightDeck(next, now + 86_400_000).some((x) => x.kind === "pastime"), "back tomorrow");
+  // Someone you have just sat with is not the one who has waited longest.
+  if (pastime.kind === "pastime") g = T.finishPastime(g, pastime.companionId, "fair", 0.5, now);
+  const after = D.tonightDeck(g, now + 1000).find((x) => x.kind === "pastime");
+  assert.ok(after && after.kind === "pastime" && pastime.kind === "pastime" && after.companionId !== pastime.companionId);
+  const r = R.roadAhead(g);
+  assert.equal(r.chapter, 6);
+  assert.ok(r.scenes > 0 && r.scenes < MAIN_STORY_CHAPTERS.reduce((n, c) => n + c.beats.length, 0));
+  assert.equal(r.people, g.companions.length - 4);
+  assert.equal(R.roadAhead({ ...g, storyFlags: [...g.storyFlags, "ending_pen_broken"] }).scenes, 0);
+});
+
 test("gossip knows your court and your deeds, comes in turn, and is not told twice", async () => {
   const T = await import("../src/game/gameTable");
   const G = await import("../src/game/gossip");
@@ -8100,8 +8297,8 @@ test("gossip knows your court and your deeds, comes in turn, and is not told twi
   const trust = (s: GameState) => s.companions.find((c) => c.id === "yunxi")!.trust;
   const after = T.askAtTable(g, "yunxi", ask.id);
   assert.ok(trust(after) > trust(g) && trust(T.askAtTable(after, "yunxi", ask.id)) === trust(after));
-  // Those who are not maidens keep their own small talk, and an old save has none of the new fields.
-  assert.equal(G.viewAsks(g, "linyue").length, 0);
+  // Everyone else has a view of those they know best, and an old save has none of the new fields.
+  assert.ok(G.viewAsks(g, "linyue").length > 0);
   assert.ok(T.nextTableTalk({ ...g, tables: undefined, reign: undefined }, words, false, [], now));
 });
 

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Button, InkIcon, Seal } from "../ui";
 import "./minigames.css";
+import { TableFigure } from "../table/TableFigure";
+import { personalize } from "../../game/playerName";
 import { MinigameId, MinigameParams, MinigameProps, MinigameResult } from "./types";
 import { artFor } from "../../data/artRegistry";
 import inkMountains from "../../art/ink-mountains.webp";
@@ -47,9 +49,47 @@ interface MinigameHostProps {
   params?: MinigameParams;
   /** Called once when the player closes the result card (or cancels: success=false). */
   onFinish: (result: MinigameResult) => void;
+  /** Someone beside you while you play (a companion's own pastime, game/pastimes.ts). */
+  company?: Company;
   /** Close the result card automatically after this many ms (for quick repeat actions). */
   autoCloseMs?: number;
 }
+
+export interface Company {
+  name: string;
+  /** The pastime's own seal. */
+  glyph?: string;
+  url: string;
+  cut?: string;
+  /** Said as it begins, then now and then while it goes on. */
+  start: string;
+  mid: string[];
+  /** What they say of how it went, and what it gave. */
+  end: (r: MinigameResult) => { line: string; pays: string };
+}
+/** Between two things they say. */
+const COMPANY_EVERY_MS = 8500;
+
+/** Them at your shoulder, and what they say, between the title and the game. */
+const CompanyBand: React.FC<{ company: Company; ended: string | null }> = ({ company: c, ended }) => {
+  const [n, setN] = useState(-1);
+  useEffect(() => {
+    if (ended || n + 1 >= c.mid.length) return;
+    const t = window.setTimeout(() => setN((x) => x + 1), COMPANY_EVERY_MS);
+    return () => window.clearTimeout(t);
+  }, [n, ended, c.mid.length]);
+  const text = ended ?? (n < 0 ? c.start : c.mid[n]);
+  return (
+    <div data-done={ended ? "" : undefined} className="mg-company relative mt-1 flex shrink-0 items-end gap-2">
+      <TableFigure url={c.url} cut={c.cut} alt={c.name} share={0.5} className="mg-company-figure relative w-[104px] shrink-0 self-stretch overflow-hidden" />
+      <p key={text} data-long={text.length > 125 ? "" : undefined} className="mg-company-say min-w-0 flex-1" aria-live="polite">
+        {personalize(text)
+          .split("*")
+          .map((part, i) => (i % 2 ? <i key={i} className="text-white/70">{part}</i> : part))}
+      </p>
+    </div>
+  );
+};
 
 export const MinigameHost: React.FC<MinigameHostProps> = ({
   id,
@@ -57,9 +97,15 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
   bonusLabel,
   params,
   onFinish,
+  company,
   autoCloseMs,
 }) => {
   const [result, setResult] = useState<MinigameResult | null>(null);
+  const [ended, setEnded] = useState<{ line: string; pays: string } | null>(null);
+  const done = (r: MinigameResult) => {
+    if (company) setEnded(company.end(r));
+    setResult(r);
+  };
   const backdrop = artFor("minigames", id);
   const Game = MINIGAMES[id];
 
@@ -85,7 +131,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
   }, [result, closeMs]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={title} className="mg-root fixed inset-0 z-[70] overflow-hidden bg-[#0d0d10]">
+    <div role="dialog" aria-modal="true" aria-label={title} className={`mg-root ${company ? "mg-with" : ""} fixed inset-0 z-[70] overflow-hidden bg-[#0d0d10]`}>
       {/* The painted scene fills the screen; the game's pieces sit on it. Without a painting: lacquer and ink mountains. */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
         {backdrop ? (
@@ -112,10 +158,10 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
         style={{ paddingTop: "calc(var(--safe-top) + 10px)", paddingBottom: "calc(var(--safe-bottom) + 16px)" }}
       >
         <header className="mg-body flex shrink-0 items-center gap-3">
-          <Seal glyph={GLYPH[id] ?? "功"} tone="vermilion" size={32} />
+          <Seal glyph={company?.glyph ?? GLYPH[id] ?? "功"} tone="vermilion" size={32} />
           <div className="min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
             <h3 className="mg-title line-clamp-2 font-heading text-[19px] leading-snug text-[#fbf6e8]">{title}</h3>
-            <p className="mg-bonus truncate text-[11.5px] font-semibold text-[#e2c27a]">Done well: {bonusLabel}</p>
+            <p className="mg-bonus truncate text-[11.5px] font-semibold text-[#e2c27a]">{company ? bonusLabel : `Done well: ${bonusLabel}`}</p>
           </div>
           {!result && (
             <button
@@ -128,11 +174,12 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
             </button>
           )}
         </header>
+        {company && <CompanyBand company={company} ended={ended?.line ?? null} />}
 
-        <div className="relative flex min-h-0 flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden py-4">
+        <div className="relative flex min-h-0 flex-1 flex-col [justify-content:safe_center] overflow-y-auto overflow-x-hidden py-4">
           {!result ? (
             <div className="mg-body">
-              <Game params={params} onComplete={setResult} />
+              <Game params={params} onComplete={done} />
             </div>
           ) : (
             <div className="mg-result flex flex-col items-center gap-2.5 text-center">
@@ -156,9 +203,9 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
                 {result.success ? "Well done" : "Not this time"}
               </p>
               <p className="mg-prompt max-w-[280px]">{result.detail}</p>
-              {result.success && (
+              {(company ? Boolean(ended?.pays) : result.success) && (
                 <p className="rounded-full bg-[#14151a]/70 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#9fdcc0] shadow-[inset_0_0_0_1px_rgba(111,196,160,0.5)]">
-                  {bonusLabel}
+                  {company ? ended?.pays : bonusLabel}
                 </p>
               )}
               <Button

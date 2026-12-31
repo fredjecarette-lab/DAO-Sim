@@ -25,6 +25,7 @@ import { WorldTravelView } from "./WorldTravelView";
 import { SovereignCards } from "./world/SovereignCards";
 import { ConcordCard, ConcordHall } from "./concord/ConcordHall";
 import { concordOpen } from "../game/concord";
+import { setConcordHall, useConcordHall } from "../utils/concordOpen";
 import { CampaignPrepCard } from "./CampaignRunnerPanel";
 import { CampaignScene } from "./world/CampaignScene";
 import { domainArt, FRONTIER_ART } from "./world/art";
@@ -256,7 +257,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   /** The realm whose campaign scene you stepped out of (✕); it waits on the Campaigns tab. */
   const [steppedOut, setSteppedOut] = useState<string | null>(null);
   // The Concord of Thrones' hall (Realms tab), over everything while open.
-  const [concordHall, setConcordHall] = useState(false);
+  const concordHall = useConcordHall();
   const prevSubViewRef = useRef(subView);
 
   useLayoutEffect(() => {

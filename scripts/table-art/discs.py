@@ -2,7 +2,10 @@ import sys
 from lib2 import *
 N=1024;yy,xx=np.mgrid[0:N,0:N]/(N-1)*2-1;R=np.hypot(xx,yy);T=np.arctan2(yy,xx)
 #      character, deep, mid, pale
-WHO={'you':('墨','#0b6b41','#2ba36c','#a6e6c1'),'yunxi':('霧','#3d8ea6','#a5d8e0','#f1fbf8'),'chilian':('蓮','#8f1512','#cf3a26','#ffb48a'),'fengzhi':('鳳','#b06a12','#e2a63a','#ffe9ae'),'xuanji':('玄','#7d5bb0','#b196da','#efe4ff'),'lengshuang':('霜','#4f7dbd','#b3cdee','#fbfdff'),'fengling':('風','#8a3a1c','#c4703f','#f6cfa4'),'yemo':('夜','#1c1530','#453566','#a994d2'),'huaqing':('花','#b8487a','#ec9fb9','#fff0f2'),'xinglan':('星','#1d3f8c','#4773c8','#b9d2ff'),'chiyue':('月','#6e1035','#a83a60','#f3abbd')}
+WHO={'you':('墨','#0b6b41','#2ba36c','#a6e6c1'),'yunxi':('霧','#3d8ea6','#a5d8e0','#f1fbf8'),'chilian':('蓮','#8f1512','#cf3a26','#ffb48a'),'fengzhi':('鳳','#b06a12','#e2a63a','#ffe9ae'),'xuanji':('玄','#7d5bb0','#b196da','#efe4ff'),'lengshuang':('霜','#4f7dbd','#b3cdee','#fbfdff'),'fengling':('風','#8a3a1c','#c4703f','#f6cfa4'),'yemo':('夜','#1c1530','#453566','#a994d2'),'huaqing':('花','#b8487a','#ec9fb9','#fff0f2'),'xinglan':('星','#1d3f8c','#4773c8','#b9d2ff'),'chiyue':('月','#6e1035','#a83a60','#f3abbd'),
+ # companions who play four or draughts (data/tables/friends): their own jade
+ 'waner':('影','#3a1f5c','#7a4fae','#d3b4f2'),'luchen':('劍','#2b5fa8','#6fa3dc','#dcecff'),'huaqian':('梅','#5b1730','#b03a5c','#f5c2cb'),'xiuyin':('陣','#1f6b5c','#4fae98','#c9f2e4'),'qinshuang':('雷','#3b3fa0','#7a80e0','#d9dcff'),'yanming':('火','#9c3b0c','#e07a2c','#ffd79a'),
+ 'shenlian':('丹','#7a2417','#c65b3c','#f6c3a0'),'ruoxi':('刃','#51606e','#9fb0bf','#f0f6fa'),'hanfeng':('鐵','#4a3a2c','#8d745a','#dcc7a6'),'baizhan':('路','#5b6a2c','#9caf56','#e6efb8'),'duguxue':('戰','#7d0f1d','#c9303c','#ffb0a8'),'tieshan':('山','#3f5a45','#7fa07f','#d8e8cf'),'moqing':('天','#22335c','#5570a8','#c3d4f2')}
 def rel(ch,king):
     gm=glyph(ch,N,.66);g=bevel(gm,20);k=np.pi/6;a=(T%k)/k-.5;t=np.clip((R-.66)/.2,0,1)
     # a band of clouds: petals overlapping like the rim of a carved bi

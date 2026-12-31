@@ -4,6 +4,7 @@ import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../.
 import { Button, EmptyState, FoldToggle, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, PulseEventView, RomanceLadder, TapClamp } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
+import { ReignTalesPanel } from "../reign/ReignTalesPanel";
 import { PairArcsPanel } from "./PairArcsPanel";
 import { SOCIAL_PACING } from "../../game/socialClock";
 import { arcProgress, arcRestRemaining, stepGaps, visibleArcs } from "../../data/pairArcs";
@@ -107,6 +108,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
   };
   return (
     <div className="space-y-4">
+      <ReignTalesPanel game={gameState} />
       <Panel animate>
         <ScrollHeader
           title="Living Pulse"

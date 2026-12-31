@@ -1,0 +1,79 @@
+import React from "react";
+import { artFor } from "../../data/artRegistry";
+import { shortName } from "../../data/domains";
+import { CONCORD_SCENES } from "../../data/concord";
+import { friendOf } from "../../data/tables/friends";
+import { maidenRealm, tableDress, tableSeat } from "../../game/gameTable";
+import { PASTIME } from "../../game/pastimes";
+import { personalize } from "../../game/playerName";
+import { seasonNow } from "../../game/seasons";
+import { nextPetition } from "../../game/throne";
+import type { Tonight } from "../../game/tonight";
+import type { GameState } from "../../types/game";
+import { sceneArt } from "../concord/concordView";
+import { CastFaces, castNames, PartBeads, placeArt } from "../reign/reignView";
+import { TableFigure } from "../table/TableFigure";
+import { cx } from "../ui";
+
+/** What a suggestion shows: its painting, whose it is, and in a word or two what waits there. */
+function view(game: GameState, x: Tonight, now: number) {
+  const c = "companionId" in x ? game.companions.find((k) => k.id === x.companionId) : undefined;
+  if (x.kind === "tale") {
+    const { tale: t, part } = x.tale;
+    return { art: placeArt((t.parts[part].place ?? t.place).art, "mid"), title: t.title, sub: part ? castNames(game, t) : t.hook, cast: t.cast, told: part };
+  }
+  if (x.kind === "concord") {
+    const s = CONCORD_SCENES.find((k) => k.id === x.sceneId)!;
+    return { art: sceneArt(s.id, true) ?? artFor("throne", "hall", "mid"), title: s.title, sub: s.place, cast: s.members.slice(0, 3) };
+  }
+  if (x.kind === "petition") return { art: artFor("throne", "hall", "mid"), title: "An audience", sub: nextPetition(game)?.title ?? "They wait in the hall" };
+  const d = c && tableDress(game, c, now, tableSeat(game, c.id));
+  const figure = c && d ? { url: d.url, cut: d.slot ? `${c.id}_${d.slot}` : undefined, name: c.name } : undefined;
+  const p = x.kind === "pastime" ? friendOf(x.companionId)?.pastime : undefined;
+  const realm = c && maidenRealm(c.id);
+  return {
+    art: realm ? artFor("realmhall", `${realm}_hall`, "mid") : artFor("seasons", seasonNow().season, "mid"),
+    title: p ? p.title : `A game with ${shortName(c?.name ?? "")}`,
+    sub: p ? `${shortName(c?.name ?? "")} · ${p.place}` : "She has kept the table laid",
+    glyph: p ? PASTIME[p.kind].glyph : "棋",
+    figure,
+  };
+}
+
+/** One thing for today on the Abode (game/tonight.ts): tap it, or turn it over for another. */
+export const TonightCard: React.FC<{ game: GameState; deck: Tonight[]; onOpen: (x: Tonight) => void; onAnother: (x: Tonight) => void }> = ({ game, deck, onOpen, onAnother }) => {
+  const x = deck[0];
+  if (!x) return null;
+  const now = Date.now();
+  const v = view(game, x, now);
+  const hour = new Date(now).getHours();
+  return (
+    <section aria-label="For today" className="tn-card relative mb-4 overflow-hidden">
+      <button type="button" onClick={() => onOpen(x)} className="pressable relative block w-full text-left">
+        <span key={x.key} className="tn-in relative block min-h-[132px]">
+          <span aria-hidden className="absolute inset-0 overflow-hidden bg-[#1a1310]">
+            {v.art && <img src={v.art} alt="" decoding="async" className="tn-paint h-full w-full object-cover" />}
+            <span className="tn-shade absolute inset-0" />
+          </span>
+          {v.figure && <TableFigure url={v.figure.url} cut={v.figure.cut} alt={v.figure.name} at={0.76} share={0.44} className="absolute inset-0" />}
+          <span className={cx("relative flex min-h-[132px] flex-col justify-end p-3.5", v.figure ? "max-w-[64%]" : "max-w-[82%]")}>
+            {v.cast ? <CastFaces game={game} ids={v.cast} size={38} className="mb-2" /> : "glyph" in v && v.glyph ? <span aria-hidden className="mb-2 grid h-9 w-9 place-items-center rounded-full round-jade font-heading text-[18px] leading-none">{v.glyph}</span> : null}
+            <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c069]">
+              {x.kind === "tale" ? (v.told ? "The tale goes on" : "A tale begins") : hour >= 17 || hour < 5 ? "Tonight" : "Today"}
+            </span>
+            <span className="mt-0.5 block font-heading text-[19px] leading-tight text-white">{personalize(v.title)}</span>
+            <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-white/85">{personalize(v.sub)}</span>
+            {x.kind === "tale" && <PartBeads told={v.told ?? 0} className="mt-2" />}
+          </span>
+        </span>
+      </button>
+      {deck.length > 1 && (
+        <button type="button" aria-label="Something else" onClick={() => onAnother(x)} className="pressable round-lacquer absolute bottom-2.5 right-2.5 z-[2] grid h-9 w-9 place-items-center rounded-full">
+          <svg aria-hidden viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.8 3.6v4h-4" />
+          </svg>
+        </button>
+      )}
+    </section>
+  );
+};

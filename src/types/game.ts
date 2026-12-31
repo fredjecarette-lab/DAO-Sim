@@ -1703,9 +1703,12 @@ export interface GameState {
   collection?: import("../game/collectionLog").CollectionState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
-  /** The game table with each companion (game/gameTable.ts), and the day its invitation was answered. */
+  /** The Tales of the Reign (game/reignTales.ts). */
+  reignTales?: import("../game/reignTales").ReignTaleState;
+  /** What the Abode suggested today and you have done or put by (game/tonight.ts). */
+  tonight?: import("../game/tonight").TonightState;
+  /** The game table with each companion (game/gameTable.ts). */
   tables?: Record<string, import("../game/gameTable").TableProgress>;
-  tableAskedDay?: string;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */
   gateArrivals?: Record<string, number>;
   /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */

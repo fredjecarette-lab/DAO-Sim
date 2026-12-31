@@ -4,7 +4,7 @@
 // wishes to grant and, after her first night, a late-night table; everyone else has a round of pitch-pot. There is no limit on playing and
 // nothing is lost by losing: a win lets you ask, a loss lets them ask.
 // Everything lives in GameState.tables (optional: saves keep loading).
-import { PLAYS, type TableClaim } from "../data/tables/plays";
+import { claimsOf, type TableClaim } from "../data/tables/plays";
 import type { Companion, GameState } from "../types/game";
 import { COMPANION_ART_SETS, lingeriePortraits, lingerieUnlocked, looksNow, nightPaintings, openLooks, walkIntimatePaintings } from "../data/companionIllustrations";
 import { DOMAIN_COURTS, domainStage } from "../data/domains";
@@ -16,6 +16,9 @@ import { bondLine, withBond, type BondDelta } from "./bond";
 import { incomeStones } from "./incomeStones";
 import { withFavour } from "./realmHall";
 import { gossipOf } from "../data/tables/gossip";
+import { friendOf } from "../data/tables/friends";
+import { taleTalks } from "./reignTales";
+import type { PastimeEnd } from "./pastimes";
 
 export interface TableProgress {
   /** Rounds played, and how they went. */
@@ -50,6 +53,8 @@ export interface TableProgress {
   /** Rounds paid today. */
   day?: string;
   paid?: number;
+  /** Their own pastime with you: times, and the best it went (0..1). */
+  pastime?: { n: number; best: number };
   /** Times you have sat down here: the dress changes with each. */
   sat?: number;
   /** Greetings and remarks used, so the same one does not come twice running. */
@@ -73,7 +78,6 @@ export const TABLE_TUNING = {
   wishFavour: 40,
   wishBond: { affection: 5, trust: 5 } as BondDelta,
   /** One invitation a day waits on the Abode. */
-  inviteAfterMs: 18 * 3_600_000,
 };
 const T = TABLE_TUNING;
 
@@ -175,6 +179,9 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
     const news = tablesTalk(state, id, now) ?? newsTalks(state, id, now)[0];
     if (news) return news;
   }
+  // A Tale of the Reign they were in: they have thought about it since.
+  const tale = taleTalks(state, id).find((t) => !told.includes(t.id) && !skip.includes(t.id));
+  if (tale && !skip.some((x) => /_rt_/.test(x))) return tale;
   const own = words.talks.filter((t) => (late || !t.night) && !skip.includes(t.id));
   // The late table opens with what is said only there.
   const freshOwn = own.filter((t) => !told.includes(t.id));
@@ -190,7 +197,7 @@ export function nextTableTalk(state: GameState, words: TableWords, late: boolean
 }
 /** A talk by its id: her own, gossip, or one made from a deed of yours. */
 const talkById = (state: GameState, words: TableWords, talkId: string): TableTalk | undefined =>
-  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? [])].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
+  [...words.talks, ...words.hers, ...(gossipOf(words.id)?.talks ?? []), ...(friendOf(words.id)?.pastime.talks ?? []), ...taleTalks(state, words.id)].find((x) => x.id === talkId) ?? madeTalk(state, words.id, talkId);
 /** They said it, whether or not you answer: it is not told again until everything else has been. */
 export function heardTalk(state: GameState, id: string, talkId: string, now: number): GameState {
   const told = tableProgress(state, id).told ?? [];
@@ -201,9 +208,9 @@ export function nextTheirQuestion(state: GameState, words: TableWords, late: boo
   const open = words.hers.filter((t) => late || !t.night);
   return open.find((t) => answers[t.id] === undefined) ?? nth(open, tableProgress(state, words.id).lost);
 }
-/** A realm maiden won: every other time she takes a prize rather than ask (read after the round is counted). */
+/** They won: every other time they take a prize rather than ask (read after the round is counted). */
 export function nextClaim(state: GameState, id: string, late: boolean): TableClaim | undefined {
-  const list = PLAYS[id]?.claims[late ? "night" : "day"];
+  const list = claimsOf(id, late);
   const lost = tableProgress(state, id).lost;
   return list?.length && lost % 2 === 1 ? list[((lost - 1) / 2) % list.length] : undefined;
 }
@@ -326,6 +333,34 @@ export function finishRound(state: GameState, id: string, game: TableGame, end: 
   });
 }
 
+// ---------- Their own pastime ----------
+
+export const PASTIME_BOND: Record<PastimeEnd, BondDelta> = { splendid: { affection: 2, trust: 1 }, fair: { affection: 1, trust: 1 }, poor: { affection: 1 } };
+const pastimePays = (state: GameState, id: string, now: number): boolean => {
+  const p = tableProgress(state, id);
+  return p.day !== dayKey(now) || (p.paid ?? 0) < T.paidADay;
+};
+export function pastimeLine(state: GameState, id: string, end: PastimeEnd, now: number): string {
+  const c = state.companions.find((x) => x.id === id);
+  return c && pastimePays(state, id, now) ? bondLine(c, PASTIME_BOND[end]) : "";
+}
+/** Something done side by side: counted with the day's rounds. */
+export function finishPastime(state: GameState, id: string, end: PastimeEnd, quality: number, now: number): GameState {
+  const p = tableProgress(state, id);
+  const pays = pastimePays(state, id, now);
+  return put(pays ? bond(state, id, PASTIME_BOND[end]) : state, id, {
+    pastime: { n: (p.pastime?.n ?? 0) + 1, best: Math.max(quality, p.pastime?.best ?? 0) },
+    lastAt: now,
+    day: dayKey(now),
+    paid: (p.day === dayKey(now) ? p.paid ?? 0 : 0) + (pays ? 1 : 0),
+  });
+}
+/** What they tell you while you put things away: something of this pastime's own first, else whatever is next at the table. */
+export function pastimeTalk(state: GameState, words: TableWords, late: boolean, now: number): TableTalk | undefined {
+  const told = tableProgress(state, words.id).told ?? [];
+  return friendOf(words.id)?.pastime.talks.find((t) => (late || !t.night) && !told.includes(t.id)) ?? nextTableTalk(state, words, late, [], now);
+}
+
 // ---------- What she wears, and what she shows ----------
 
 export interface TableDress {
@@ -400,20 +435,4 @@ export function peekCards(state: GameState, c: Companion): { key: string; url: s
 export function tookPeek(state: GameState, id: string, key: string): GameState {
   const peeks = tableProgress(state, id).peeks ?? [];
   return peeks.includes(key) ? state : put(state, id, { peeks: [...peeks, key] });
-}
-
-// ---------- An invitation ----------
-
-/** Who would like a game today (one a day, waiting quietly on the Abode): someone you have not played with lately, a
- *  different one each day, a maiden every other day. None once you have sat at any table today. */
-export function tableInvite(state: GameState, now: number): Companion | null {
-  const today = dayKey(now);
-  const all = Object.values(state.tables ?? {});
-  if (state.tableAskedDay === today || all.some((p) => p.day === today)) return null;
-  const idle = state.companions.filter((c) => tableOpen(state, c.id) && now - (tableProgress(state, c.id).lastAt ?? 0) >= T.inviteAfterMs);
-  const day = Math.floor(now / 86_400_000);
-  const maidens = idle.filter((c) => maidenRealm(c.id));
-  const others = idle.filter((c) => !maidenRealm(c.id));
-  const pool = (day % 2 === 0 ? maidens : others).length ? (day % 2 === 0 ? maidens : others) : idle;
-  return pool.length ? pool[(day >> 1) % pool.length] : null;
 }

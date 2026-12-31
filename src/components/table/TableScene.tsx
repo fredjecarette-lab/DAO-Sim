@@ -62,6 +62,7 @@ import { MinigameHost } from "../minigames/MinigameHost";
 import type { MinigameParams, MinigameResult } from "../minigames/types";
 import { InkIcon, cx, useSceneLayer } from "../ui";
 import { LOUD_CUES } from "../../game/tableGames/cues";
+import { RULES_FIRST } from "../../data/tables/rules";
 import { playLines, type TableClaim } from "../../data/tables/plays";
 import { LEAST_PAD, SeatedFigure, TABLE_GLIDE } from "./SeatedFigure";
 import { TableFigure, type FigureAct } from "./TableFigure";
@@ -70,6 +71,7 @@ import { CraneGame } from "./games/CraneGame";
 import { DuetGame, type DuetVoice } from "./games/DuetGame";
 import { DraughtsGame } from "./games/DraughtsGame";
 import { FourGame } from "./games/FourGame";
+import { RulesSheet } from "./games/RulesSheet";
 import { PitchGame } from "./games/PitchGame";
 import { ShogiGame } from "./games/ShogiGame";
 import { TilesGame } from "./games/TilesGame";
@@ -86,6 +88,16 @@ const GAMES: Record<TableGame, React.FC<TableGameProps & { faces: [string, strin
 };
 
 const glideTable = (el: HTMLElement, from: number) => el.animate([{ transform: `translate3d(0, ${from}px, 0)` }, { transform: "none" }], TABLE_GLIDE);
+
+/** The games whose rules you have had open (on this phone). */
+const RULES_KEY = "dao:table-rules";
+const rulesRead = (): string[] => {
+  try {
+    return (localStorage.getItem(RULES_KEY) ?? "").split(",").filter(Boolean);
+  } catch {
+    return [];
+  }
+};
 
 type Phase = "seat" | "play" | "after";
 interface Round {
@@ -196,6 +208,18 @@ export const TableScene: React.FC<{
     if (l) speak(l, "lean", v ? "♥" : undefined);
   };
 
+  /** How to play, open over the game: it waits, and so does whoever sits across. */
+  const [rules, setRules] = useState<TableGame | null>(null);
+  const openRules = (id: TableGame) => {
+    window.clearTimeout(muse.current);
+    try {
+      localStorage.setItem(RULES_KEY, [...new Set([...rulesRead(), id])].join(","));
+    } catch {
+      /* they open again next time */
+    }
+    setRules(id);
+  };
+
   const play = (id: TableGame) => {
     setWhich(id);
     setRound(null);
@@ -205,7 +229,8 @@ export const TableScene: React.FC<{
     // A dress you chose, or simply a new sitting's: never changed in the middle of a round.
     setDress(seatAtTable(game, c, Date.now(), seat, late));
     beats.current = { moves: 0, quip: 0, told: beats.current.told, cues: {} };
-    ponderAloud(id);
+    if (RULES_FIRST.includes(id) && !rulesRead().includes(id)) openRules(id);
+    else ponderAloud(id);
     speak(words.pick[id] ?? "", words.love?.includes(id) ? "proud" : words.poor === id ? "sulk" : "nod");
   };
 
@@ -483,6 +508,7 @@ export const TableScene: React.FC<{
             <InkIcon name="back" size={17} />
           </button>
         )}
+        {phase === "play" && <span className="h-10 w-10 shrink-0" />}
         <div className="min-w-0 flex-1 text-center">
           <h1 className="truncate font-heading text-[18px] leading-tight text-white">{duet || round?.end === "together" ? pastime?.title : phase === "seat" ? name : games.find((g) => g.id === which)?.name}</h1>
           {duet || round?.end === "together" ? (
@@ -493,6 +519,11 @@ export const TableScene: React.FC<{
             </p>
           )}
         </div>
+        {phase === "play" && which && (
+          <button type="button" data-haptic="none" onClick={() => openRules(which)} aria-label="How to play" className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full font-heading text-[20px] leading-none round-lacquer">
+            ?
+          </button>
+        )}
         <button type="button" onClick={leave} aria-label="Leave the table" className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
           <InkIcon name="close" size={17} />
         </button>
@@ -535,7 +566,7 @@ export const TableScene: React.FC<{
         {dress.seated && <SeatedFigure key={dress.seated} id={dress.seated} url={dress.url} alt={c.name} act={gesture} room={across} pad={playing ? 0 : hang} onPad={setHang} />}
         <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5" style={dress.seated && !playing ? { paddingTop: hang } : undefined}>
           {phase === "play" && Game && (
-            <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} onBeat={onBeat} onEnd={onEnd} />
+            <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} paused={rules !== null} onBeat={onBeat} onEnd={onEnd} />
           )}
 
           {duet && doing && pastime && (
@@ -768,6 +799,19 @@ export const TableScene: React.FC<{
             setFull(null);
             speak(after.kind === "claim" ? after.claim.back : line("peeked", words.peek?.after) ?? "", "lean", "♥");
             setAfter({ kind: "rest" });
+          }}
+        />
+      )}
+      {rules && (
+        <RulesSheet
+          game={rules}
+          title={games.find((g) => g.id === rules)?.name ?? ""}
+          name={name}
+          companionId={c.id}
+          faces={faces}
+          onClose={() => {
+            setRules(null);
+            ponderAloud(rules);
           }}
         />
       )}

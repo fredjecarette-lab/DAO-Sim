@@ -20,7 +20,7 @@ const HOP_MS = 240;
 const QUIET = 24;
 
 /** Draughts on a six by six board: tap a man, tap where it goes. A jump must be taken. */
-export const DraughtsGame: React.FC<TableGameProps> = ({ skill, name, companionId, onBeat, onEnd }) => {
+export const DraughtsGame: React.FC<TableGameProps> = ({ skill, name, companionId, paused, onBeat, onEnd }) => {
   const [board, setBoard] = useState<DrBoard>(drStart);
   const [men, setMen] = useState<Man[]>(() => drStart().flatMap((p, sq) => (p ? [{ id: sq, sq, p }] : [])));
   const [turn, setTurn] = useState<Side>(1);
@@ -58,13 +58,13 @@ export const DraughtsGame: React.FC<TableGameProps> = ({ skill, name, companionI
   };
 
   useEffect(() => {
-    if (over || moving || turn !== 2) return;
+    if (over || moving || turn !== 2 || paused) return;
     const t = window.setTimeout(() => {
       const m = drPick(board, 2, skill, Math.random);
       if (m) play(m, 2);
     }, ponder());
     return () => window.clearTimeout(t);
-  }, [turn, moving, board]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [turn, moving, board, paused]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!over) return;
     const drawn = quiet >= QUIET && moves.length > 0;

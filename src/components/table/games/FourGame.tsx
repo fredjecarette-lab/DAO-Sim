@@ -8,7 +8,7 @@ import { Burst, Stone, TurnLine, tableArt } from "./art";
 import { ponder, type TableGameProps } from "./types";
 
 /** Four in a row: jade stones against theirs, dropped into a lacquer lattice. */
-export const FourGame: React.FC<TableGameProps> = ({ skill, name, companionId, back, onBeat, onEnd }) => {
+export const FourGame: React.FC<TableGameProps> = ({ skill, name, companionId, back, paused, onBeat, onEnd }) => {
   const [board, setBoard] = useState<FourBoard>(fourStart);
   const [turn, setTurn] = useState<Side>(1);
   const [last, setLast] = useState(-1);
@@ -31,10 +31,10 @@ export const FourGame: React.FC<TableGameProps> = ({ skill, name, companionId, b
   };
 
   useEffect(() => {
-    if (over || turn !== 2) return;
+    if (over || turn !== 2 || paused) return;
     const t = window.setTimeout(() => drop(fourPick(board, 2, skill, Math.random), 2), ponder());
     return () => window.clearTimeout(t);
-  }, [turn, board]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [turn, board, paused]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!over) return;
     const who = line ? board[line[0]] : 0;

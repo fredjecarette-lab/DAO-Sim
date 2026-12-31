@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { shogiCue } from "../../../game/tableGames/cues";
 import { SHOGI_MOVES, shogiApply, shogiInCheck, shogiKey, shogiMoves, shogiPick, shogiScore, shogiStart, shogiWinner, type ShogiKind, type ShogiMove, type ShogiSize, type ShogiState } from "../../../game/tableGames/shogi";
+import { SHOGI_HOW } from "../../../data/tables/rules";
 import type { Side } from "../../../game/tableGames/types";
 import { haptic } from "../../minigames/haptics";
 import { cx } from "../../ui";
 import { Burst, TurnLine, tableArt } from "./art";
 import { ponder, type TableGameProps } from "./types";
 
-const FACE: Record<ShogiKind, { name: string }> = {
+export const FACE: Record<ShogiKind, { name: string }> = {
   K: { name: "King" },
   G: { name: "Gold" },
   S: { name: "Silver" },
@@ -29,7 +30,7 @@ interface Koma {
   sq: number;
 }
 const SIZE_KEY = "dao:shogi-size";
-const readSize = (): ShogiSize => {
+export const readSize = (): ShogiSize => {
   try {
     return localStorage.getItem(SIZE_KEY) === "court" ? "court" : "little";
   } catch {
@@ -39,7 +40,7 @@ const readSize = (): ShogiSize => {
 const lay = (st: ShogiState): Koma[] => st.board.flatMap((p, sq) => (p ? [{ id: sq, k: p.k, s: p.s, sq }] : []));
 
 /** Shogi, small: 3 x 4 or 5 x 5. Every piece wears dots where it may step, and lights the squares it can reach. */
-export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, onBeat, onEnd }) => {
+export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, paused, onBeat, onEnd }) => {
   const [size, setSize] = useState<ShogiSize>(readSize);
   const [st, setSt] = useState<ShogiState>(() => shogiStart(readSize()));
   const [koma, setKoma] = useState<Koma[]>(() => lay(shogiStart(readSize())));
@@ -97,13 +98,13 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
   };
 
   useEffect(() => {
-    if (over || st.turn !== 2) return;
+    if (over || st.turn !== 2 || paused) return;
     const t = window.setTimeout(() => {
       const m = shogiPick(st, skill, Math.random);
       if (m) play(m);
     }, ponder());
     return () => window.clearTimeout(t);
-  }, [st, over]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [st, over, paused]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!over) return;
     if (winner) haptic[winner === 1 ? "success" : "fail"]();
@@ -183,7 +184,7 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
             ))}
           </span>
         ) : chosen ? (
-          `${FACE[chosen].name}${"drop" in picked! ? " · any lit square" : ""}`
+          `${FACE[chosen].name} · ${"drop" in picked! ? "any lit square" : SHOGI_HOW[chosen]}`
         ) : check ? (
           <span className="text-[#ff9d8a]">{st.turn === 1 ? "Your king is threatened" : "Their king is threatened"}</span>
         ) : size === "little" ? (
@@ -197,7 +198,7 @@ export const ShogiGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
 };
 
 /** A piece: a five-sided tablet pointing at the other side, its name, and dots (lines, for a long reach) where it may go. */
-const KomaFace: React.FC<{ k: ShogiKind; s: Side }> = ({ k, s }) => {
+export const KomaFace: React.FC<{ k: ShogiKind; s: Side }> = ({ k, s }) => {
   const m = SHOGI_MOVES[k];
   const f = s === 1 ? 1 : -1;
   const at = (dr: number, dc: number): React.CSSProperties => ({ left: `${50 + dc * 41}%`, top: `${50 + dr * f * 47}%` });

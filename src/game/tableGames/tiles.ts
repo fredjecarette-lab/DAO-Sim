@@ -31,6 +31,8 @@ const SHAPES: { id: string; spots: Spot[] }[] = [
 export const TILE_SHAPES = SHAPES.map((s) => ({ id: s.id, n: s.spots.length }));
 
 const overlaps = (a: number, b: number) => Math.abs(a - b) < 1.9;
+/** Something lies on it (even a corner). */
+export const tileCovered = (t: Tile, all: readonly Tile[]): boolean => all.some((o) => o.z > t.z && overlaps(o.x, t.x) && overlaps(o.y, t.y));
 export function tileFree(t: Tile, all: readonly Tile[]): boolean {
   let left = false;
   let right = false;

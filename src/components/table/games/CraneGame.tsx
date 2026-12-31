@@ -56,7 +56,7 @@ interface Gate {
 }
 
 /** Tap to beat the paper crane's wings; three flights to pass their mark. Everything moves by transforms in one loop. */
-export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, best, onBeat, onEnd }) => {
+export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, best, paused, onBeat, onEnd }) => {
   const [mark] = useState(() => Math.max(3, Math.min(30, Math.round(3 + skill * 10 + (best ?? 0) * 0.25))));
   const [flight, setFlight] = useState(1);
   const [score, setScore] = useState(0);
@@ -74,6 +74,8 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
   const run = useRef({ y: 0.45, v: 0, dist: 0, gates: [] as Gate[], score: 0, tilt: 0, beat: 9 });
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
   const topRef = useRef(0);
   const cb = useRef({ onBeat, onEnd });
   cb.current = { onBeat, onEnd };
@@ -153,6 +155,7 @@ export const CraneGame: React.FC<TableGameProps> = ({ skill, companionId, name, 
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.034, (now - prev) / 1000);
       prev = now;
+      if (pausedRef.current) return;
       const { w, h } = size.current;
       const r = run.current;
       const p = phaseRef.current;

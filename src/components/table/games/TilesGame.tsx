@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { artFor, faceFor } from "../../../data/artRegistry";
-import { TILE_WORTH, tileFree, tilePairs, tilesMatch, tilesPick, tilesShuffle, tilesStart, type Tile } from "../../../game/tableGames/tiles";
+import { TILE_WORTH, tileCovered, tileFree, tilePairs, tilesMatch, tilesPick, tilesShuffle, tilesStart, type Tile } from "../../../game/tableGames/tiles";
 import type { Side } from "../../../game/tableGames/types";
 import { smallArt } from "../../../utils/smallArt";
 import { haptic } from "../../minigames/haptics";
@@ -19,16 +19,28 @@ const PICS: [string, string][] = [
   ["treasures", "tt_errand_crane"],
   ["treasures", "tt_moon_mirror"],
 ];
+/** Every tile's picture, by kind; the last two are her face and yours. */
+export const tilePics = (faces: [you: string, her: string]): (string | undefined)[] => [...PICS.map(([c, id]) => artFor(c, id, true)), smallArt(faces[1]) ?? faceFor(faces[1]), faces[0]];
+/** A tile's stone, picture and dots, filling its box. */
+export const TileFace: React.FC<{ kind: number; pic?: string }> = ({ kind, pic }) => (
+  <>
+    <img src={tableArt(TILE_WORTH[kind] === 3 ? "tiledear" : "tile")} alt="" draggable={false} className="tb-tile-body" />
+    {pic && <img src={pic} alt="" draggable={false} className={cx("tb-tile-pic", kind > 7 && "tb-tile-face")} />}
+    <span aria-hidden className="tb-tile-worth">{"•".repeat(TILE_WORTH[kind])}</span>
+  </>
+);
 const TAKE_MS = 460;
 
 /** Jade tiles: take a pair in turn from one stack; the rarer the picture, the more it is worth. */
-export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: string] }> = ({ skill, name, companionId, faces, onBeat, onEnd }) => {
+export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: string] }> = ({ skill, name, companionId, faces, paused, onBeat, onEnd }) => {
   const [tiles, setTiles] = useState<Tile[]>(() => tilesStart(Math.random));
   const [turn, setTurn] = useState<Side>(1);
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [picked, setPicked] = useState<number | null>(null);
   const [taking, setTaking] = useState<{ ids: number[]; side: Side; off?: boolean } | null>(null);
   const [no, setNo] = useState<number | null>(null);
+  /** Why the tile you tapped stays where it is. */
+  const [why, setWhy] = useState<{ text: string; n: number } | null>(null);
   const [stir, setStir] = useState(0);
   const [won, setWon] = useState<{ x: number; y: number; worth: number; n: number }[]>([]);
   const cb = useRef({ onBeat, onEnd });
@@ -37,7 +49,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
   const later = (f: () => void, ms: number) => timers.current.push(window.setTimeout(f, ms));
   const free = useMemo(() => new Set(tiles.filter((t) => tileFree(t, tiles)).map((t) => t.id)), [tiles]);
-  const pics = useMemo(() => [...PICS.map(([c, id]) => artFor(c, id, true)), smallArt(faces[1]) ?? faceFor(faces[1]), faces[0]], [faces[0], faces[1]]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pics = useMemo(() => tilePics(faces), [faces[0], faces[1]]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const take = (a: Tile, b: Tile, side: Side) => {
     const worth = TILE_WORTH[a.kind];
@@ -72,13 +84,13 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
     return () => window.clearTimeout(t);
   }, [stuck, tiles]);
   useEffect(() => {
-    if (done || stuck || taking || turn !== 2) return;
+    if (done || stuck || taking || turn !== 2 || paused) return;
     const t = window.setTimeout(() => {
       const p = tilesPick(tiles, skill, Math.random);
       if (p) take(p[0], p[1], 2);
     }, ponder());
     return () => window.clearTimeout(t);
-  }, [turn, tiles, stuck, taking, done]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [turn, tiles, stuck, taking, done, paused]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!done) return;
     const [a, b] = score;
@@ -92,6 +104,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
     if (!free.has(t.id)) {
       haptic.tick();
       setNo(t.id);
+      setWhy({ text: tileCovered(t, tiles) ? "Another tile lies on it" : "Shut in on both sides", n: Date.now() });
       later(() => setNo(null), 320);
       return;
     }
@@ -131,9 +144,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
                 )}
                 style={{ left: `calc(var(--tw) * ${t.x / 2} - ${t.z * 3}px)`, top: `calc(var(--th) * ${t.y / 2} - ${t.z * 5}px)`, zIndex: t.z * 20 + t.y }}
               >
-                <img src={tableArt(TILE_WORTH[t.kind] === 3 ? "tiledear" : "tile")} alt="" draggable={false} className="tb-tile-body" />
-                {pics[t.kind] && <img src={pics[t.kind]} alt="" draggable={false} className={cx("tb-tile-pic", t.kind > 7 && "tb-tile-face")} />}
-                <span aria-hidden className="tb-tile-worth">{"•".repeat(TILE_WORTH[t.kind])}</span>
+                <TileFace kind={t.kind} pic={pics[t.kind]} />
               </button>
             );
           })}
@@ -142,6 +153,7 @@ export const TilesGame: React.FC<TableGameProps & { faces: [you: string, her: st
             <Burst gold={w.worth > 1} x={`calc(var(--tw) * ${w.x / 2 + 0.5})`} y={`calc(var(--th) * ${w.y / 2 + 0.5})`} />
           </React.Fragment>
         ))}
+        {why && !stuck && <p key={why.n} role="status" className="tb-why pointer-events-none absolute left-1/2 top-full z-[90] whitespace-nowrap">{why.text}</p>}
         {stuck && <p className="absolute inset-0 z-[90] grid place-items-center font-heading text-[18px] text-white">No pairs left · they are shuffled</p>}
       </div>
       </div>

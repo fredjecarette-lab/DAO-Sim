@@ -84,8 +84,8 @@ const AlbumCard: React.FC<{ c: Companion; album: Album; onOpen: () => void }> = 
           </span>
         )}
       </span>
-      <span className="mt-1 block h-[3px] overflow-hidden rounded-full bg-ink-2/15">
-        <span className="album-card-fill block h-full w-full origin-left rounded-full" style={{ transform: `scaleX(${album.total ? album.seen / album.total : 0})` }} />
+      <span className="mt-1 block h-[3px] bar-groove overflow-hidden rounded-full">
+        <span className={cx("block h-full w-full origin-left rounded-full", full ? "bar-gold" : "bar-jade")} style={{ transform: `scaleX(${album.total ? album.seen / album.total : 0})` }} />
       </span>
     </button>
   );

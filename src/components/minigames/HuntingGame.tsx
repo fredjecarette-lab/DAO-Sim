@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { BeastDash, DiamondPip, GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, PawPrint, VERMILION } from "./gatherPieces";
+import { BeastDash, DiamondPip, GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, PawPrint } from "./gatherPieces";
+import { Ground, Piece } from "./playArt";
 
 const PRINTS = 3;
 const LEAD_MS = 350;
@@ -215,11 +216,12 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
       />
 
       <div
-        className="mg-stage h-56 w-full"
+        className="mg-stage h-64 w-full"
         style={{ touchAction: "none" }}
         onPointerDown={onFieldDown}
         onContextMenu={(e) => e.preventDefault()}
       >
+        <Ground id="hunt" at="50% 88%" zoom={165} light={1.2} />
         {/* The forest floor: a faint trail and ink grass at the edges */}
         <svg
           aria-hidden="true"
@@ -283,11 +285,11 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                 )}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none block h-11 w-11 ${live ? "gp-pop" : ""}`}
-                  style={{ opacity: live ? 1 : 0.4, transition: "opacity 260ms ease-out" }}
+                  className={`pointer-events-none block h-14 w-14 ${live ? "gp-pop" : ""}`}
+                  style={{ opacity: live ? 1 : 0.6, transition: "opacity 260ms ease-out" }}
                 >
                   <span className="block h-full w-full" style={{ transform: `rotate(${p.rot}deg)` }}>
-                    <PawPrint tint={past ? (printHits[i] ? GOLD : VERMILION) : undefined} />
+                    <PawPrint tone={past ? (printHits[i] ? "found" : "lost") : undefined} />
                   </span>
                 </span>
               </button>
@@ -312,7 +314,6 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
             style={{
               left: `${ringX}%`,
               width: `${ringW}%`,
-              boxShadow: `inset 0 0 0 1.5px ${GOLD_HI}, inset 0 0 0 5px rgba(8,8,11,.3), inset 0 0 0 6px rgba(236,198,110,.35)`,
             }}
           >
             <span
@@ -324,11 +325,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                 transition: "opacity 90ms ease-out",
               }}
             />
-            <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-              <g stroke={GOLD_HI} strokeWidth="2.2" strokeLinecap="round" opacity=".85">
-                <path d="M50 -8 V6 M50 94 V108 M-8 50 H6 M94 50 H108" />
-              </g>
-            </svg>
+            <Piece id="sight" className="absolute left-1/2 top-1/2 h-[134%] w-[134%] -translate-x-1/2 -translate-y-1/2" style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.6))" }} />
           </span>
         )}
         {phase === "ready" && (

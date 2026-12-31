@@ -1,3 +1,6 @@
+import { tableInvite } from "./game/gameTable";
+import { openGameTable } from "./utils/gameTableOpen";
+import { TableHost } from "./components/table/TableHost";
 import { scaleReward, walkMessage, walkRewardLine } from "./game/walkRewards";
 import { aLevelMore } from "./game/training";
 import { withBond } from "./game/bond";
@@ -1561,7 +1564,7 @@ export default function App() {
 
       return {
         ...prev,
-        ...qiGainFields(prev, qiGain),
+        ...qiGainFields(prev, qiGain, true),
         stones: prev.stones + foundStones,
         pendingDispatches: nextPending,
         ...(rumorCounted ? { socialDay: countSocial(prev, "rumor").socialDay } : {}),
@@ -4112,6 +4115,17 @@ export default function App() {
   const festivalHost = sNow.festival && !festivalTaken(game) ? lanternHost(game) : null;
   if (festivalHost) waitingItems.push({ kind: "festival", c: festivalHost, label: "Lanterns", onTap: () => setFestivalWith({ id: festivalHost.id, replay: false }) });
   if (sNow.eve && !eveTaken(game) && eveCompanions(game).length) waitingItems.push({ kind: "eve", glyph: "夜", label: "The Eve", onTap: () => setSeasonOpen(true) });
+  const tableHost = boot.phase === "done" ? tableInvite(game, Date.now()) : null;
+  if (tableHost)
+    waitingItems.push({
+      kind: "table",
+      c: tableHost,
+      label: "A game?",
+      onTap: () => {
+        setGame((prev) => ({ ...prev, tableAskedDay: new Date().toDateString() }));
+        openGameTable(tableHost.id);
+      },
+    });
   if (wordFresh) waitingItems.push({ kind: "word", glyph: "聞", label: `Word · ${wordFresh >= 20 ? "20+" : wordFresh}`, onTap: () => setWordSheetOpen(true) });
   // Venture parcels: one chip for all of them, collected in one tap (owner, Dec 2026: the list had grown huge).
   const parcelsWaiting = (game.inbox ?? []).some((m) => m.kind === "parcel" && !m.claimed);
@@ -5417,6 +5431,7 @@ export default function App() {
           setSettingsOpen(true);
         }}
       />
+      <TableHost game={game} setGame={setGame} />
       <CompanionWordModal
         open={wordShown}
         word={game.companionWord ?? null}

@@ -157,7 +157,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   useShake(arenaRef, missed, reduce);
   const half = arenaW / 2;
   const at = (angle: number, rPct: number) => [Math.cos(angle) * (rPct / 100) * arenaW, Math.sin(angle) * (rPct / 100) * arenaW];
-  const coreSize = arenaW * (CORE * 2.6) / 100;
+  const coreSize = arenaW * (CORE * 3.4) / 100;
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
@@ -183,7 +183,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
       <div
         ref={arenaRef}
-        className="mg-stage aspect-square"
+        className="mg-stage mg-round aspect-square"
         style={{ width: ARENA_W, borderRadius: 9999, touchAction: "manipulation" }}
         onContextMenu={(e) => e.preventDefault()}
       >

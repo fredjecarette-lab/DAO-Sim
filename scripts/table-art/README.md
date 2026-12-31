@@ -1,0 +1,24 @@
+# The game table's pieces and boards
+
+Modelled and rendered here (Blender as a Python module, Cycles on the CPU), then shrunk with a thin ink outline into
+`src/art/table/*.webp`. Work in a folder outside the repo: the scripts write `f/` (the brush font) and `out/` there.
+
+```
+python3 -m venv v && v/bin/pip install bpy numpy scipy pillow fonttools brotli
+A=<repo>/scripts/table-art
+v/bin/python $A/font.py                                  # the brush font, from node_modules
+v/bin/python $A/discs.py you,yunxi,...                   # the stones: man, crowned, straight on
+v/bin/python $A/boards.py four|draughts|shogi3|shogi5|table
+v/bin/python $A/pieces.py koma|tile|vase|arrow|floor|frame|pagoda|lanterns
+v/bin/python $A/export.py                                # all of it into src/art/table
+```
+
+The stones and tiles are `jade` (`lib2.py`): light goes in and comes out, three tones of cloud, pale threads; gold only on a
+crowned stone (asked for as “more like jade”).
+
+A new maiden: her character and jade in `discs.py`, her name in `W` and her feathers in `C` (`export.py`).
+The boards' frames are counted in squares, and the games' CSS and code hold the same numbers (`table.css`, `ShogiGame.tsx` `edge`),
+as do the vase (`pieces.py` `vase`, `PitchGame.tsx`) and its ears.
+
+`play.py` makes the minigames' pieces (`src/art/play`): `python play.py orb dial …` renders, `python play.py to=<repo>/src/art/play`
+writes the WebPs. The seated Sovereign (`seated.webp`) is the snow robe's portrait cut out with isnet-anime (`seated.py`).

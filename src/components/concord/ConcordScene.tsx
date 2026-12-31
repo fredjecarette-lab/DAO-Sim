@@ -153,7 +153,7 @@ export const ConcordScene: React.FC<{
           onClick={closeScene}
           aria-label="Close"
           data-haptic="none"
-          className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
+          className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full round-lacquer"
         >
           <InkIcon name="close" size={18} />
         </button>
@@ -224,7 +224,7 @@ export const ConcordScene: React.FC<{
                               type="button"
                               onClick={() => choose(i)}
                               data-haptic="none"
-                              className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
+                              className="answer pressable"
                             >
                               <span aria-hidden className={cx("font-seal grid h-7 w-7 shrink-0 place-items-center rounded-[4px] text-[17px] leading-none shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]", tone.seal)}>
                                 {tone.glyph}

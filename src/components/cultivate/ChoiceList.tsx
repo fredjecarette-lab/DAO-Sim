@@ -1,5 +1,5 @@
 import React from "react";
-import { InkIcon, Stagger, cx } from "../ui";
+import { Stagger, cx } from "../ui";
 
 export type ChoiceTone = "right" | "neutral" | "demon";
 
@@ -33,7 +33,7 @@ export const ChoiceList: React.FC<ChoiceListProps> = ({ choices, onChoose, promp
     {prompt && (
       <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-3">{prompt}</p>
     )}
-    <Stagger as="ul" className="divide-y divide-[color:var(--hairline)] border-y border-[color:var(--hairline)]">
+    <Stagger as="ul" className="space-y-2">
       {choices.map((ch, idx) => {
         const t = TONE[ch.tone] ?? TONE.neutral;
         return (
@@ -42,7 +42,7 @@ export const ChoiceList: React.FC<ChoiceListProps> = ({ choices, onChoose, promp
               type="button"
               onClick={() => onChoose(idx)}
               {...(rowAttr ? { [rowAttr]: idx } : {})}
-              className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
+              className="answer pressable"
             >
               <span
                 aria-hidden="true"
@@ -59,7 +59,6 @@ export const ChoiceList: React.FC<ChoiceListProps> = ({ choices, onChoose, promp
                   {ch.label.replace(/^\s*\[[^\]]+\]\s*/, "")}
                 </span>
               </span>
-              <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
             </button>
           </li>
         );

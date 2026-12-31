@@ -160,7 +160,7 @@ export const ConcordHall: React.FC<{
           <p className="cc-gold truncate text-[10.5px] font-bold uppercase tracking-[0.3em]">Ten Thrones</p>
           <h1 className="truncate font-heading text-[19px] leading-tight text-white">The Concord</h1>
         </div>
-        <button type="button" onClick={closeScene} aria-label="Close" data-haptic="none" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+        <button type="button" onClick={closeScene} aria-label="Close" data-haptic="none" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer">
           <InkIcon name="close" size={18} />
         </button>
       </header>

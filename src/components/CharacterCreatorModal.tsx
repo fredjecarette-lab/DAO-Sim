@@ -311,8 +311,8 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                             </p>
                           )}
                           {progress && progress.need > 1 && (
-                            <div className="mt-1 h-1 w-full max-w-[160px] overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
-                              <div className="h-full rounded-full bg-gold" style={{ width: `${Math.min(100, (progress.have / progress.need) * 100)}%` }} />
+                            <div className="mt-1 h-1 w-full max-w-[160px] bar-groove overflow-hidden rounded-full" aria-hidden="true">
+                              <div className="h-full rounded-full bar-gold" style={{ width: `${Math.min(100, (progress.have / progress.need) * 100)}%` }} />
                             </div>
                           )}
                           <div className="mt-1.5">

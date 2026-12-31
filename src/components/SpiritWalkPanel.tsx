@@ -525,7 +525,7 @@ const EncounterChoices: React.FC<{ ev: SpiritWalkEncounter; rowAttr: string; onC
           type="button"
           {...{ [rowAttr]: i }}
           onClick={() => onChoose(i)}
-          className="pressable flex min-h-[112px] flex-col items-center justify-center gap-1.5 rounded-md bg-paper-3 px-3 py-3 text-center shadow-[0_0_0_1px_var(--thread)]"
+          className="answer answer-fork pressable min-h-[112px] flex-col justify-center !gap-1.5 !text-center"
         >
           <Seal glyph={i === 0 ? "左" : "右"} size={28} tone="gold" />
           <span className="font-heading text-[14px] font-bold leading-tight text-ink">{c.label}</span>

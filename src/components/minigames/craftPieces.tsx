@@ -6,6 +6,7 @@
 import React, { useState } from "react";
 import { resolveItemArt } from "../ui";
 import type { CraftIngredient } from "./types";
+import { Piece } from "./playArt";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
@@ -343,7 +344,7 @@ export const IngredientArt: React.FC<{ ing: CraftIngredient; size: number }> = (
 
 export const GARDEN_CSS = `
 .gd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
-.gd-plot { aspect-ratio: 1 / 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; }
+.gd-plot { aspect-ratio: 1 / 1.22; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; }
 .gd-plot::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
   transition: opacity 320ms ease;
@@ -352,10 +353,10 @@ export const GARDEN_CSS = `
 .gd-plot[data-need="ripe"]::before { opacity: 1; background: radial-gradient(80% 70% at 50% 55%, rgba(236,198,110,.26), rgba(236,198,110,0) 70%); }
 .gd-plot[data-need="done"]::before { opacity: 1; background: radial-gradient(80% 60% at 50% 80%, rgba(79,165,132,.16), rgba(79,165,132,0) 70%); }
 .gd-plot[data-need="done"] { box-shadow: inset 0 0 0 1px rgba(111,196,160,.28), 0 3px 10px rgba(0,0,0,.35); }
-.gd-bed { position: absolute; left: 8%; right: 8%; bottom: 20%; height: 26%; pointer-events: none; }
-.gd-scene { position: relative; display: grid; place-items: center; width: 68%; aspect-ratio: 1 / 1; margin-bottom: 2px; pointer-events: none; }
-.gd-sprite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)); }
-.gd-sprite[data-need="weed"], .gd-sprite[data-need="ripe"] { filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)) brightness(.86); }
+.gd-bed { position: absolute; left: 10%; width: 80%; bottom: 17px; height: auto; pointer-events: none; }
+.gd-scene { position: relative; display: grid; place-items: center; width: 70%; aspect-ratio: 1 / 1; margin-bottom: 27%; pointer-events: none; }
+.gd-sprite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) brightness(1.5) saturate(1.15); }
+.gd-sprite[data-need="weed"], .gd-sprite[data-need="ripe"] { filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) brightness(1.18) saturate(1.2); }
 .gd-in { animation: gdIn 460ms ${EASE} both; }
 .gd-hint { position: relative; min-height: 13px; font-size: 10.5px; line-height: 13px; color: #d9d2bf; text-shadow: 0 1px 2px rgba(0,0,0,.95); pointer-events: none; }
 .gd-plot[data-need="ripe"] .gd-hint { color: #f3dc9c; }
@@ -447,31 +448,5 @@ export const Sparkle: React.FC<{ className?: string; style?: React.CSSProperties
 
 /** A raised bed of dark earth with an ink edge, for one garden plot. Dry soil is paler and cracked. */
 export const SoilBed: React.FC<{ dry?: boolean }> = ({ dry }) => (
-  <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" className="gd-bed">
-    <defs>
-      <radialGradient id="gdEarth" cx=".45" cy=".35" r=".75">
-        <stop offset="0" stopColor="#3a3226" />
-        <stop offset=".7" stopColor="#1f1b16" />
-        <stop offset="1" stopColor="#141210" />
-      </radialGradient>
-      <radialGradient id="gdEarthDry" cx=".45" cy=".35" r=".75">
-        <stop offset="0" stopColor="#4d3c29" />
-        <stop offset=".7" stopColor="#2e241a" />
-        <stop offset="1" stopColor="#1a1510" />
-      </radialGradient>
-    </defs>
-    {/* the stone edging */}
-    <ellipse cx="50" cy="17" rx="48" ry="12" fill="#111115" opacity=".6" />
-    <ellipse cx="50" cy="15" rx="47" ry="11" fill={dry ? "url(#gdEarthDry)" : "url(#gdEarth)"} stroke="#0d0c0a" strokeWidth="1.4" />
-    <path d="M6 13 C24 6 76 6 94 13" fill="none" stroke="#e2b85c" strokeOpacity=".32" strokeWidth=".8" />
-    {dry ? (
-      <path d="M22 16 L32 13 L38 18 L50 12 L60 17 L72 13 L80 16 M38 18 L36 23 M60 17 L63 22" fill="none" stroke="#151210" strokeWidth="1" strokeLinecap="round" />
-    ) : (
-      <g fill="#0f0d0b" opacity=".55">
-        <ellipse cx="28" cy="17" rx="2.2" ry="1" />
-        <ellipse cx="70" cy="14" rx="1.8" ry=".9" />
-        <ellipse cx="58" cy="20" rx="2.4" ry="1" />
-      </g>
-    )}
-  </svg>
+  <Piece id="planter" className="gd-bed" style={dry ? { filter: "sepia(.35) brightness(1.12) saturate(.75)" } : undefined} />
 );

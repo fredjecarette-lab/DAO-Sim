@@ -4,6 +4,7 @@
 
 import React, { useState } from "react";
 import { artFor } from "../../data/artRegistry";
+import { GoldBurst, Piece, Prop } from "./playArt";
 
 export const INK = "#111115";
 export const INK_SOFT = "#2a2620";
@@ -21,11 +22,6 @@ const CSS = `
 .gp-ring { animation: gpRing 640ms ${EASE} both; transform-box: fill-box; transform-origin: center; }
 .gp-ring.b { animation-delay: 90ms; }
 @keyframes gpRing { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.55); } }
-.gp-speck { animation: gpSpeck 620ms ${EASE} both; }
-@keyframes gpSpeck {
-  0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) scale(1); }
-  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.35); }
-}
 .gp-flash { animation: gpFlash 420ms ease-out both; }
 @keyframes gpFlash { 0% { opacity: 0; } 18% { opacity: .95; } 100% { opacity: 0; } }
 .gp-shake { animation: gpShake 340ms cubic-bezier(.36,.07,.19,.97) both; }
@@ -92,7 +88,7 @@ const CSS = `
 @keyframes gpRise { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
 .gp-word { font-family: var(--font-heading, serif); text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.6); }
 @media (prefers-reduced-motion: reduce) {
-  .gp-ring, .gp-speck, .gp-chip, .gp-arc, .gp-splash, .gp-glint { animation: none; opacity: 0; }
+  .gp-ring, .gp-chip, .gp-arc, .gp-splash, .gp-glint { animation: none; opacity: 0; }
   .gp-shake, .gp-pop, .gp-fade-in, .gp-countdown, .gp-pulse, .gp-bob, .gp-ripple, .gp-gallop,
   .gp-bound, .gp-bound-shadow, .gp-dust, .gp-streak,
   .gp-leg-f, .gp-leg-h, .gp-rise, .gp-flash { animation: none; }
@@ -113,65 +109,19 @@ export const GatherStyle: React.FC = () => (
           <stop offset=".45" stopColor={GOLD_HI} />
           <stop offset="1" stopColor="#a87a2c" />
         </linearGradient>
-        <linearGradient id="gp-stone" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3d372e" />
-          <stop offset="1" stopColor="#17150f" />
-        </linearGradient>
-        <radialGradient id="gp-halo">
-          <stop offset="0" stopColor="#ffe9a8" stopOpacity=".75" />
-          <stop offset=".45" stopColor={GOLD} stopOpacity=".3" />
-          <stop offset="1" stopColor={GOLD} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="gp-bark" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#0f0f12" />
-          <stop offset=".35" stopColor="#2a2620" />
-          <stop offset=".7" stopColor="#3a342b" />
-          <stop offset="1" stopColor="#141317" />
-        </linearGradient>
-        <linearGradient id="gp-wood" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#b68f55" />
-          <stop offset="1" stopColor="#f3e2bb" />
-        </linearGradient>
-        <radialGradient id="gp-print" cx=".5" cy=".4" r=".7">
-          <stop offset="0" stopColor="#f6f0e0" />
-          <stop offset="1" stopColor="#c9bd9f" />
-        </radialGradient>
       </defs>
     </svg>
   </>
 );
 
-/** An ore vein in the rock: dark crystal shards that blaze gold when `lit`. */
-export const OreVein: React.FC<{ lit: boolean; variant: number }> = ({ lit, variant }) => {
-  const shards = (
-    <>
-      <path d="M30 45 L24 30 L30 12 L37 28 Z" />
-      <path d="M24 46 L15 37 L17 25 L26 35 Z" />
-      <path d="M37 46 L45 35 L47 23 L38 32 Z" />
-    </>
-  );
-  return (
-    <svg viewBox="0 0 60 60" className="h-full w-full overflow-visible" style={{ transform: `rotate(${(variant % 3) * 14 - 14}deg)` }}>
-      <circle cx="30" cy="32" r="30" fill="url(#gp-halo)" style={{ opacity: lit ? 1 : 0, transition: "opacity 140ms ease-out" }} />
-      <path
-        d="M9 44 L15 30 L27 22 L41 23 L52 34 L49 47 L35 53 L18 51 Z"
-        fill="url(#gp-stone)"
-        opacity=".8"
-        stroke={PAPER}
-        strokeOpacity=".18"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-      <g fill="#2b2720" stroke={GOLD} strokeOpacity=".5" strokeWidth="1.1" strokeLinejoin="round">
-        {shards}
-      </g>
-      <g fill="url(#gp-gold)" stroke="#fff4d2" strokeWidth="1.1" strokeLinejoin="round" style={{ opacity: lit ? 1 : 0, transition: "opacity 140ms ease-out" }}>
-        {shards}
-      </g>
-      <path d="M30 14 L30 44 M17 27 L24 44 M46 25 L38 44" stroke={lit ? "#8a6223" : PAPER} strokeOpacity={lit ? 0.6 : 0.16} strokeWidth=".8" fill="none" />
-    </svg>
-  );
-};
+/** A painted ore rock; the live one blazes from within. */
+export const OreVein: React.FC<{ lit: boolean; ore: string }> = ({ lit, ore }) => (
+  <span className="absolute inset-0 block">
+    <span className="absolute inset-[-22%] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(255,238,180,.95), rgba(255,196,84,.5) 45%, transparent)", opacity: lit ? 1 : 0, transition: "opacity 140ms ease-out" }} />
+    <Prop id={ore} className="absolute inset-0 h-full w-full" style={{ opacity: lit ? 0 : 1, filter: "brightness(.62) drop-shadow(0 5px 4px rgba(0,0,0,.6))" }} />
+    <Prop id={ore} className="absolute inset-0 h-full w-full" style={{ opacity: lit ? 1 : 0, transition: "opacity 120ms ease-out", filter: "brightness(1.28) saturate(1.3) drop-shadow(0 0 7px rgba(255,214,120,.95))" }} />
+  </span>
+);
 
 export type PipState = "done" | "miss" | "now" | undefined;
 
@@ -233,27 +183,7 @@ export const InkBurst: React.FC<{ x: number | string; y: number | string; tone: 
       className="pointer-events-none absolute"
       style={{ left, top, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }}
     >
-      <span
-        className="gp-flash absolute inset-0 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(255,241,196,.75) 0%, rgba(232,185,84,.35) 35%, transparent 68%)" }}
-      />
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-        <circle className="gp-ring" cx="50" cy="50" r="28" fill="none" stroke={GOLD_HI} strokeWidth="3" />
-        <circle className="gp-ring b" cx="50" cy="50" r="28" fill="none" stroke={GOLD} strokeWidth="1.2" opacity=".7" />
-      </svg>
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => (
-        <span
-          key={a}
-          className="gp-speck absolute left-1/2 top-1/2 -ml-[3px] -mt-[3px] block h-[6px] w-[6px] rounded-full"
-          style={
-            {
-              background: i % 2 ? GOLD : "#fff1c4",
-              "--a": `${a + 12}deg`,
-              "--d": `${size * (i % 2 ? 0.42 : 0.55)}px`,
-            } as React.CSSProperties
-          }
-        />
-      ))}
+      <GoldBurst size={size} />
     </span>
   );
 };
@@ -287,93 +217,30 @@ export const FracMeter: React.FC<{ frac: number; tone?: "jade" | "fire" }> = ({ 
   </div>
 );
 
-/** One fern frond (stem + paired leaflets) as two path strings: the ink body and its pale edge. */
-const frond = (bx: number, by: number, angleDeg: number, len: number, bend: number): string => {
-  const a = (angleDeg * Math.PI) / 180;
-  const tip = { x: bx + Math.sin(a) * len, y: by - Math.cos(a) * len };
-  // Control point pushed sideways so the frond arches outward.
-  const ctrl = { x: bx + Math.sin(a) * len * 0.5 + Math.cos(a) * bend, y: by - Math.cos(a) * len * 0.5 + Math.sin(a) * bend };
-  const at = (t: number) => ({
-    x: (1 - t) * (1 - t) * bx + 2 * (1 - t) * t * ctrl.x + t * t * tip.x,
-    y: (1 - t) * (1 - t) * by + 2 * (1 - t) * t * ctrl.y + t * t * tip.y,
-  });
-  const tan = (t: number) => {
-    const dx = 2 * (1 - t) * (ctrl.x - bx) + 2 * t * (tip.x - ctrl.x);
-    const dy = 2 * (1 - t) * (ctrl.y - by) + 2 * t * (tip.y - ctrl.y);
-    const m = Math.hypot(dx, dy) || 1;
-    return { x: dx / m, y: dy / m };
-  };
-  const f = (n: number) => n.toFixed(1);
-  let d = `M${f(bx)} ${f(by)} Q${f(ctrl.x)} ${f(ctrl.y)} ${f(tip.x)} ${f(tip.y)}`;
-  for (let t = 0.22; t < 0.96; t += 0.085) {
-    const p = at(t);
-    const tg = tan(t);
-    const l = 2 + (1 - t) * 9;
-    for (const side of [-1, 1]) {
-      const nx = -tg.y * side;
-      const ny = tg.x * side;
-      d += ` M${f(p.x)} ${f(p.y)} L${f(p.x + nx * l + tg.x * l * 0.45)} ${f(p.y + ny * l + tg.y * l * 0.45)}`;
-    }
-  }
-  return d;
-};
-
-const FERN_SETS: string[][] = [0, 1, 2, 3].map((v) => {
-  const spread = [-58, -30, -6, 20, 46];
-  return spread.map((ang, i) => frond(40 + (i - 2) * 2.5, 76, ang + v * 5 - 8, 44 + ((i * 7 + v * 5) % 14), (i < 2 ? -1 : 1) * (6 + v)));
-});
-
-/** A clump of ink ferns: dark brush body with a pale moonlit edge. */
-export const FernClump: React.FC<{ variant: number; dim?: boolean }> = ({ variant, dim }) => {
-  const set = FERN_SETS[variant % FERN_SETS.length];
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      className="h-full w-full overflow-visible"
-      style={{ opacity: dim ? 0.4 : 1, transition: "opacity 220ms ease-out", transform: variant % 2 ? "scaleX(-1)" : undefined }}
-    >
-      <ellipse cx="40" cy="76" rx="22" ry="4" fill="#000" opacity=".35" />
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {set.map((d, i) => (
-          <path key={`b${i}`} d={d} stroke="#0d0f0e" strokeWidth="3.2" opacity=".9" />
-        ))}
-        {set.map((d, i) => (
-          <path key={`e${i}`} d={d} stroke="#9fc2ae" strokeWidth="1" opacity={0.32 + (i % 2) * 0.12} />
-        ))}
-      </g>
-    </svg>
-  );
-};
-
-/** The spirit herb hidden in the ferns: pale petals, a gold heart, a halo. */
-export const SpiritHerb: React.FC = () => (
-  <svg viewBox="0 0 40 40" className="h-full w-full overflow-visible">
-    <circle cx="20" cy="18" r="17" fill="url(#gp-halo)" />
-    <path d="M20 36 C20 30 19 26 20 22" stroke={JADE} strokeWidth="1.4" fill="none" />
-    <path d="M20 31 C14 31 11 28 10 24 C15 24 18 27 20 31 Z M20 29 C25 28 28 25 29 21 C24 22 21 25 20 29 Z" fill="#2f6e58" stroke={JADE} strokeWidth=".8" />
-    <g fill={PAPER} stroke="#c9bd9f" strokeWidth=".6">
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={a} cx="20" cy="12" rx="3.2" ry="6" transform={`rotate(${a} 20 18)`} />
-      ))}
-    </g>
-    <circle cx="20" cy="18" r="3.4" fill="url(#gp-gold)" stroke="#fff4d2" strokeWidth=".6" />
-  </svg>
+/** A clump of forest plants the herb hides under. */
+export const FernClump: React.FC<{ plant: string; flip?: boolean; dim?: boolean }> = ({ plant, flip, dim }) => (
+  <span className="block h-full w-full" style={{ opacity: dim ? 0.35 : 1, transition: "opacity 220ms ease-out", transform: flip ? "scaleX(-1)" : undefined }}>
+    <Prop id={plant} className="h-full w-full" style={{ filter: "brightness(.74) saturate(.9) drop-shadow(0 4px 3px rgba(0,0,0,.6))" }} />
+  </span>
 );
 
-/** A beast's paw print pressed into the earth (moonlit paper tone). */
-export const PawPrint: React.FC<{ tint?: string }> = ({ tint }) => (
-  <svg viewBox="3 1.5 18 21" className="h-full w-full overflow-visible">
-    <g fill={tint ?? "url(#gp-print)"} stroke={INK} strokeOpacity=".55" strokeWidth=".6">
-      <path d="M12 22 C7.4 22 5.8 19.2 6.8 16.6 C7.8 14.1 10 13.4 12 13.4 C14 13.4 16.2 14.1 17.2 16.6 C18.2 19.2 16.6 22 12 22 Z" />
-      <ellipse cx="6.3" cy="10.6" rx="1.9" ry="2.6" transform="rotate(-28 6.3 10.6)" />
-      <ellipse cx="9.9" cy="7.2" rx="2" ry="2.8" transform="rotate(-8 9.9 7.2)" />
-      <ellipse cx="14.1" cy="7.2" rx="2" ry="2.8" transform="rotate(8 14.1 7.2)" />
-      <ellipse cx="17.7" cy="10.6" rx="1.9" ry="2.6" transform="rotate(28 17.7 10.6)" />
-    </g>
-    <g stroke={tint ?? PAPER} strokeWidth=".9" strokeLinecap="round" opacity=".7">
-      <path d="M5.2 7.6 L4.6 6.2 M9.6 3.9 L9.4 2.4 M14.4 3.9 L14.6 2.4 M18.8 7.6 L19.4 6.2" />
-    </g>
-  </svg>
+/** The spirit herb found under it, in its own light. */
+export const SpiritHerb: React.FC<{ herb: string }> = ({ herb }) => (
+  <span className="absolute inset-0 block">
+    <span className="absolute inset-[-10%] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(255,244,200,.9), rgba(120,236,180,.4) 50%, transparent)" }} />
+    <Prop id={herb} className="absolute inset-0 h-full w-full" style={{ filter: "brightness(1.12) drop-shadow(0 0 5px rgba(255,236,170,.9))" }} />
+  </span>
+);
+
+/** A beast's paw print pressed into the earth; `tone` once it was found or lost. */
+export const PawPrint: React.FC<{ tone?: "found" | "lost" }> = ({ tone }) => (
+  <span className="relative block h-full w-full">
+    <span
+      className="absolute inset-[-24%] rounded-full"
+      style={{ background: `radial-gradient(closest-side, ${tone === "found" ? "rgba(255,206,104,.75)" : tone === "lost" ? "rgba(214,84,66,.65)" : "rgba(214,190,150,.7)"}, transparent)` }}
+    />
+    <Piece id="paw" className="absolute inset-0 h-full w-full" style={{ filter: "contrast(1.1)" }} />
+  </span>
 );
 
 /** A running spirit wolf in ink, rimmed in gold; legs gallop unless motion is reduced. */

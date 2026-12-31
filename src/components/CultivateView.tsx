@@ -1,3 +1,5 @@
+import { formatNum } from "../utils/formatNum";
+import { spillPerHour } from "../game/qi";
 import { scaleReward } from "../game/walkRewards";
 import { subTabOpen } from "../game/storyUnlocks";
 import { currentSeason } from "../game/seasons";
@@ -397,7 +399,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-bold text-ink">{unreadComp.name} is waiting</span>
                   <span className="line-clamp-2 text-[11.5px] italic leading-snug text-ink-3">
-                    {unreadMsg?.text ?? "A private word outside your lantern screen…"}
+                    {unreadMsg?.text.replace(/\*/g, "") ?? "A private word outside your lantern screen…"}
                   </span>
                 </span>
                 <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Answer ›</span>
@@ -518,7 +520,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     </p>
                     <p className="truncate text-[12px] text-ink-3 tabular-nums">
                       {lp.peakFull
-                        ? `Reserve ${formatQi(c.reserve)}`
+                        ? spillPerHour(gameState) > 0
+                          ? `Brims over · +${formatNum(spillPerHour(gameState))}◆/h`
+                          : `Reserve ${formatQi(c.reserve)}`
                         : qiPerSec > 0
                         ? `Next layer in ${formatDuration(nextLayerMs)}`
                         : `${Math.round(lp.frac * 100)}%`}

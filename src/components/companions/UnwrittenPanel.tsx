@@ -314,18 +314,17 @@ export const UnwrittenScene: React.FC<{
       ) : (
         <div className="mt-4 grid gap-2">
           {content.options.map((o, i) => (
-            <Button
+            <button
               key={o.label}
-              variant="ghost"
-              block
-              className="!h-auto !justify-start py-2.5 text-left !whitespace-normal"
+              type="button"
+              className="answer pressable text-[13.5px] font-semibold leading-snug text-ink"
               onClick={() => {
                 setPick(i);
                 if (!replay) onChoose(i);
               }}
             >
               {personalize(o.label)}
-            </Button>
+            </button>
           ))}
         </div>
       )}

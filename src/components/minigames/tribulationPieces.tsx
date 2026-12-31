@@ -4,6 +4,7 @@
 // transform/opacity only; under prefers-reduced-motion the effects only fade.
 
 import React, { useEffect, useRef } from "react";
+import { Piece } from "./playArt";
 
 export const GOLD = "#e2b85c";
 export const GOLD_2 = "#ecc66e";
@@ -123,52 +124,20 @@ export function useShake(ref: React.RefObject<HTMLElement | null>, count: number
   }, [count]);
 }
 
-/** The cultivator seated in meditation, ink with gold lines. `glow` lights the dantian; `tone` tints it. */
-const CultivatorInner: React.FC<{ size: number; tone?: "calm" | "good" | "bad"; className?: string; style?: React.CSSProperties }> = ({
-  size,
-  tone = "calm",
-  className,
-  style,
-}) => {
-  const line = tone === "bad" ? VERMILION : GOLD;
-  const core = tone === "bad" ? VERMILION : tone === "good" ? "#fff1c8" : GOLD_2;
-  return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className={className} style={{ overflow: "visible", ...style }}>
-      <defs>
-        <radialGradient id="tribHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={GOLD_2} stopOpacity=".32" />
-          <stop offset="60%" stopColor={GOLD} stopOpacity=".1" />
-          <stop offset="100%" stopColor={GOLD} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="tribRobe" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2a2620" />
-          <stop offset="100%" stopColor="#111115" />
-        </linearGradient>
-      </defs>
-      <circle cx="32" cy="34" r="30" fill="url(#tribHalo)" />
-      <circle cx="32" cy="18.5" r="11.5" fill="none" stroke={GOLD} strokeOpacity=".28" strokeWidth=".8" />
-      {/* knees and crossed legs */}
-      <path d="M10 51 C14 43.5 25 43 32 46.5 C39 43 50 43.5 54 51 C46 55.5 18 55.5 10 51 Z" fill="url(#tribRobe)" stroke={line} strokeWidth="1.1" strokeLinejoin="round" />
-      {/* robe */}
-      <path d="M32 24 C26 24.3 22.2 27.2 21 33 L18.8 45.5 C25 48.5 39 48.5 45.2 45.5 L43 33 C41.8 27.2 38 24.3 32 24 Z" fill="url(#tribRobe)" stroke={line} strokeWidth="1.1" strokeLinejoin="round" />
-      {/* collar and sleeves */}
-      <path d="M27.8 25.2 L32 33.5 L36.2 25.2" fill="none" stroke={line} strokeOpacity=".75" strokeWidth=".9" strokeLinecap="round" />
-      <path d="M22.4 31 C23.5 36 25.5 40 29 42.2 M41.6 31 C40.5 36 38.5 40 35 42.2" fill="none" stroke={line} strokeOpacity=".55" strokeWidth=".8" strokeLinecap="round" />
-      {/* hands in the lap */}
-      <ellipse cx="32" cy="42.6" rx="4.6" ry="2.1" fill="#1d1b18" stroke={line} strokeOpacity=".8" strokeWidth=".8" />
-      {/* head, topknot and pin */}
-      <circle cx="32" cy="18.5" r="5.4" fill="#1a1916" stroke={line} strokeWidth="1.1" />
-      <ellipse cx="32" cy="12.4" rx="2.3" ry="1.8" fill="#1a1916" stroke={line} strokeWidth=".9" />
-      <path d="M28.6 12 L35.6 12.8" stroke={GOLD_2} strokeWidth=".8" strokeLinecap="round" />
-      {/* dantian */}
-      <circle cx="32" cy="38.6" r="3.4" fill={core} opacity=".22" />
-      <circle cx="32" cy="38.6" r="1.5" fill={core} />
-      {/* the rock beneath */}
-      <path d="M6 55.5 C16 58.6 48 58.6 58 55.5" fill="none" stroke={GOLD} strokeOpacity=".45" strokeWidth="1" strokeLinecap="round" />
-      <path d="M14 58.6 C24 60.4 40 60.4 50 58.6" fill="none" stroke={GOLD} strokeOpacity=".22" strokeWidth=".8" strokeLinecap="round" />
-    </svg>
-  );
+const AURA = {
+  calm: "rgba(190,225,255,.5), rgba(130,180,230,.18)",
+  good: "rgba(255,232,160,.95), rgba(255,200,90,.35)",
+  bad: "rgba(255,120,90,.9), rgba(200,50,40,.35)",
 };
+/** The Sovereign seated in meditation on a drift of cloud, in an aura that answers what happens. */
+const CultivatorInner: React.FC<{ size: number; tone?: "calm" | "good" | "bad"; className?: string }> = ({ size, tone = "calm", className }) => (
+  <span aria-hidden="true" className={`relative block ${className ?? ""}`} style={{ width: size, height: size }}>
+    {(["calm", "good", "bad"] as const).map((t) => (
+      <span key={t} className="absolute inset-[-16%] rounded-full" style={{ background: `radial-gradient(closest-side, ${AURA[t]} 55%, transparent)`, opacity: t === tone ? 1 : 0, transition: "opacity 200ms ease-out" }} />
+    ))}
+    <Piece id="seated" className="absolute bottom-0 left-1/2 h-[108%] w-auto -translate-x-1/2" />
+  </span>
+);
 /** Drawn again only when its props change: the minigames re-render every frame (breakthrough stutter, Dec 2026). */
 export const Cultivator = React.memo(CultivatorInner);
 

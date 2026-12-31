@@ -128,9 +128,9 @@ const WALK_AT = 650;
 const ENTER_MS = 720;
 const DEFAULT_RESPAWN = 2500;
 
-const STYLE_COLOR: Record<CombatStyle, string> = { blade: "#17181d", flyingsword: "#2b8a8a", spellcraft: "#2f9d7c" };
+const STYLE_COLOR: Record<CombatStyle, string> = { blade: "#a9e3cc", flyingsword: "#5fd0c4", spellcraft: "#2fae86" };
 const CRIT_COLOR = "#d9a53c";
-const ALLY_COLOR = "#2f7d62";
+const ALLY_COLOR = "#5cc79c";
 
 /** A tileable strip of ink grass and pebbles for the near ground (160 × 26). */
 const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(
@@ -449,6 +449,27 @@ function impact(rig: Rig, live: Live, rolled: boolean, stop: number, finisher: b
     reduced ? [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }] : [{ opacity: 0, transform: "scale(0.3) rotate(0deg)" }, { opacity: 1, transform: "scale(1.25) rotate(20deg)", offset: 0.3 }, { opacity: 0, transform: "scale(0.8) rotate(45deg)" }],
     { duration: crit ? 260 : 200, easing: "ease-out" }
   );
+  // Sparks thrown off the blow: short streaks that fly out along their own line.
+  if (!reduced) {
+    const at = boxIn(rig.foeSlot, rig.world);
+    const n = crit ? 8 : 4;
+    for (let i = 0; i < n; i++) {
+      const a = -100 + ((i + Math.random()) / n) * 200;
+      const d = (crit ? 46 : 30) + Math.random() * 26;
+      spawnBit(
+        rig,
+        crit ? "hs-spark hs-spark-gold" : "hs-spark",
+        at.x + at.w * 0.42,
+        at.y + at.h * 0.46,
+        [
+          { opacity: 1, transform: `rotate(${a}deg) translateX(8px) scaleX(0.5)` },
+          { opacity: 1, transform: `rotate(${a}deg) translateX(${d * 0.7}px) scaleX(1.2)`, offset: 0.45 },
+          { opacity: 0, transform: `rotate(${a}deg) translateX(${d}px) scaleX(0.2)` },
+        ],
+        { duration: 300 + Math.random() * 120, easing: "cubic-bezier(0.15, 0.8, 0.4, 1)" }
+      );
+    }
+  }
   // Flash white for the hit-stop, then a red pulse as it reels.
   play(rig.foeWhite, [{ opacity: 0.78 }, { opacity: 0.78, offset: 0.3 }, { opacity: 0 }], { duration: stop + 140 });
   play(rig.foeRed, [{ opacity: 0 }, { opacity: 0.5, offset: 0.3 }, { opacity: 0 }], { duration: 300, delay: stop });
@@ -1093,7 +1114,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
               </div>
             </>
           )}
-          <div ref={(el) => void (rig.spark = el)} className="hs-at" style={{ left: "42%", top: "46%" }} dangerouslySetInnerHTML={{ __html: GLINT_SVG("#fffaf0", 30) }} />
+          <div ref={(el) => void (rig.spark = el)} className="hs-at" style={{ left: "42%", top: "46%" }} ><div className="hs-flare" /></div>
           {perk === "strike" && (
             <div ref={(el) => void (rig.allyStrike = el)} className="hs-at" style={{ left: "58%", top: "40%" }}>
               <StrikeFx style="blade" color={ALLY_COLOR} size={56} />

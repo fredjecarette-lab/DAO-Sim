@@ -4,6 +4,8 @@
 // the racks cleared at once. Rules: game/refinery.ts, reforge.ts, gearSmelt.ts. Art: `refinery/bench` (the anvil's
 // painting, 16:9) and `refine/<art>` icons (REFINE_BRIEF.md); until painted, a drawn forge glow and seals.
 
+import { Toggle } from "../ui/Toggle";
+import { ORDERS_TUNING, autoSmeltPieces } from "../../game/standingOrders";
 import { gearArtKey } from "../../game/gearArt";
 import { rarityKey } from "../character/gear";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -127,7 +129,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
   const [passFrom, setPassFrom] = useState<string | null>(null);
   const [rack, setRack] = useState<Rack>("all");
   const [rackAll, setRackAll] = useState(false);
-  const [upTo, setUpTo] = useState<GearRarity>(() => [...SMELT_GRADES].find((r) => spareGear(game, r).length > 0) ?? "Common");
+  const [upTo, setUpTo] = useState<GearRarity>(() => game.autoSmelt ?? [...SMELT_GRADES].find((r) => spareGear(game, r).length > 0) ?? "Common");
   const [strike, setStrike] = useState<{ n: number; text: string; color?: string } | null>(null);
   const anvilRef = useRef<HTMLDivElement>(null);
   const artsRef = useRef<HTMLDivElement>(null);
@@ -236,6 +238,9 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
     spareList.forEach((x) => (Object.entries(breakdownYield(x, forgeLv)) as [ResourceKey, number][]).forEach(([k, n]) => (out[k] = (out[k] ?? 0) + n)));
     return out;
   }, [spareList, forgeLv]);
+  // The Forge's standing order: turning it on names what melts right now, and asks once more.
+  const autoNow = useMemo(() => autoSmeltPieces(game, upTo).length, [game, upTo]);
+  const [autoAsk, setAutoAsk] = useState(false);
   const [bulkConfirm, setBulkConfirm] = useState<"smelt" | "breakdown" | null>(null);
 
   const rarityColor = g ? ON_ANVIL[g.rarity] : undefined;
@@ -427,8 +432,26 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
           onChange={(r) => {
             setUpTo(r);
             setBulkConfirm(null);
+            setAutoAsk(false);
           }}
           options={SMELT_GRADES.map((r) => ({ id: r, label: `Up to ${r}`, count: spares[r]?.length ?? 0 }))}
+        />
+        <Toggle
+          className="mb-3 w-full"
+          on={game.autoSmelt === upTo}
+          onChange={(on) => {
+            if (on && autoNow > 0 && !autoAsk) return setAutoAsk(true);
+            setAutoAsk(false);
+            care.setAutoSmelt(on ? upTo : null);
+          }}
+          label="By itself"
+          sub={
+            autoAsk
+              ? `Melts ${autoNow} now · tap again`
+              : game.autoSmelt && game.autoSmelt !== upTo
+              ? `Set to ${game.autoSmelt}`
+              : `Smelts up to ${upTo} past ${ORDERS_TUNING.racksFull} pieces · fusable stay`
+          }
         />
         {spareList.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">No spares · your best of each slot stays</p>

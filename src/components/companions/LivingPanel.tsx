@@ -179,12 +179,14 @@ export const LivingPanel: React.FC<{
                     key={o.label}
                     type="button"
                     onClick={() => setPicked(i)}
-                    className="pressable block w-full rounded-lg border border-ink/15 bg-paper-4/80 px-3.5 py-3 text-left hover:border-gold"
+                    className="answer pressable"
                   >
+                   <span className="min-w-0">
                     <span className="block text-[13.5px] font-semibold leading-snug text-ink">{o.label}</span>
                     <span className="mt-1 block text-[12px] italic leading-relaxed text-ink-3">
                       {promptText(o.prompt)}
                     </span>
+                   </span>
                   </button>
                 ))}
               </div>

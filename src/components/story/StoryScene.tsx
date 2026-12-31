@@ -178,7 +178,7 @@ export const StoryScene: React.FC<{
                 key={idx}
                 type="button"
                 onClick={() => onClaim(idx)}
-                className="pressable flex min-h-[48px] w-full items-center gap-2.5 rounded-lg border border-gold/50 bg-paper-4 px-3 py-2 text-left text-[13.5px] font-semibold text-ink hover:border-vermilion"
+                className="answer pressable text-[13.5px] font-semibold text-ink"
               >
                 <Seal
                   glyph={ch.type === "right" ? "仙" : ch.type === "demon" ? "魔" : "衡"}
@@ -191,7 +191,6 @@ export const StoryScene: React.FC<{
                     {ch.type === "right" ? "Immortal" : ch.type === "demon" ? "Heavenly Demon" : "Fated Villain"}
                   </span>
                 </span>
-                <span className="text-vermilion">›</span>
               </button>
             ))}
           </div>

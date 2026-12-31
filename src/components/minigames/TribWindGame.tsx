@@ -266,8 +266,8 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           )}
         </svg>
 
-        <span ref={figRef} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -ml-[38px] -mt-[42px]">
-          <Cultivator size={76} tone={flash === "hit" ? "bad" : flash === "braced" ? "good" : "calm"} />
+        <span ref={figRef} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -ml-[48px] -mt-[52px]">
+          <Cultivator size={96} tone={flash === "hit" ? "bad" : flash === "braced" ? "good" : "calm"} />
         </span>
         {lastOk !== null && lastDir && <GustSwirl key={results.length} ok={lastOk} fromDeg={ROT[lastDir]} />}
       </div>

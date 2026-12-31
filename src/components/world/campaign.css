@@ -180,14 +180,6 @@
   background: color-mix(in srgb, var(--paper-4) 78%, transparent);
   transition: border-color 0.15s ease-out;
 }
-.cs-choice:not(:disabled):hover {
-  border-color: var(--book-ink);
-}
-.cs-choice-mark {
-  border: 1px solid color-mix(in srgb, var(--book-ink) 55%, transparent);
-  background: color-mix(in srgb, var(--book-ink) 9%, transparent);
-  color: var(--book-ink);
-}
 
 /* ---- A realm maiden's talk (FullscreenDialogueModal): her notes edged and named in her ink, her answer bar ---- */
 .maiden-talk .talk-her {
@@ -197,18 +189,11 @@
   color: var(--book-ink);
 }
 .maiden-talk .talk-answer {
-  background: var(--book-ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--book-ink) 84%, #fff), var(--book-ink));
   color: var(--paper-4);
 }
-/* By night too: the house rule for .talk-answer (index.css) laid its brown bar under these dark letters. */
-:root[data-theme="dark"] .maiden-talk .talk-answer {
-  background: var(--book-ink);
-  color: #1b1712;
-  box-shadow: none;
-}
-.maiden-talk .talk-answer svg {
-  color: inherit;
-}
+/* By night her ink is lifted: dark letters on it. */
+:root[data-theme="dark"] .maiden-talk .talk-answer { color: #1b1712; }
 
 @media (prefers-reduced-motion: reduce) {
   .cv-speech {

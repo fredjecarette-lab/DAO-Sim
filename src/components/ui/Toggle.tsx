@@ -28,10 +28,10 @@ export const Toggle: React.FC<{
       <span className="block text-[13px] font-semibold leading-snug text-ink">{label}</span>
       {sub != null && <span className="block text-[11.5px] leading-snug text-ink-3">{sub}</span>}
     </span>
-    <span aria-hidden="true" className={cx("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-jade" : "bg-ink/25")}>
+    <span aria-hidden="true" className={cx("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "toggle-on" : "toggle-off")}>
       <span
         className={cx(
-          "absolute top-0.5 h-5 w-5 rounded-full bg-paper-2 shadow transition-transform",
+          "absolute top-0.5 h-5 w-5 toggle-bead rounded-full transition-transform",
           on ? "translate-x-[22px]" : "translate-x-0.5"
         )}
       />

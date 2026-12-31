@@ -1169,7 +1169,7 @@ test("move on when mastered goes on to the guardian, and past it to the next gro
   assert.equal(task?.zoneId, ZONES[1].id, "the hunt did not move on to the next ground");
 });
 
-test("the breakthrough slip says when Qi goes to waste and what to do about a missing herb", () => {
+test("the breakthrough slip says when Qi brims over and what to do about a missing herb", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const now = 2_000_000_000_000;
   const full = { ...base, realmIndex: 2, qi: CULTIVATION_TUNING.realmQi[2], pills: { ...base.pills, qiPill: 3 }, herbs: { ...base.herbs, lotus: 0 }, seeds: { ...base.seeds, lotus: 2 } } as GameState;
@@ -1178,7 +1178,7 @@ test("the breakthrough slip says when Qi goes to waste and what to do about a mi
   assert.equal(calm?.title, "Prepare for breakthrough");
   assert.match(calm!.sub, /Jade Lotus · plant one · 18 min/);
   const waste = getNextSteps({ ...full, cultivation: { ...full.cultivation!, reserve: 1e12 } }, now).find((x) => x.id === "breakthrough");
-  assert.equal(waste?.title, "Qi going to waste");
+  assert.equal(waste?.title, "Qi brims over");
   const ready = getNextSteps({ ...full, plots: [{ crop: "lotus", watered: false, endTime: now - 1, level: 0 }] } as GameState, now).find((x) => x.id === "breakthrough");
   assert.match(ready!.sub, /harvest it/);
 });
@@ -4001,7 +4001,8 @@ test("Open in turn: when an acupoint finishes, the next ready one starts and is 
   assert.ok(on.stones < s.stones, "and pays for it");
   const after = stepCultivation(on, 6 * 3600_000, now + 6 * 3600_000);
   assert.ok(after.cultivation.acupoints.length >= 3, `the queue keeps opening (${after.cultivation.acupoints.length})`);
-  assert.ok(after.stones < on.stones, "each one paid as a tap on Open would");
+  // (Qi past the full reserve hardens into a few stones meanwhile: the same for both.)
+  assert.ok(after.stones - on.stones < plain.stones - one.stones, "each one paid as a tap on Open would");
   const r = normalizeState(JSON.parse(JSON.stringify(after)));
   assert.equal(r.cultivation.openInTurn, true, "the choice survives a reload");
   const off = setOpenInTurn(after, false, now);
@@ -7792,4 +7793,372 @@ test("the realms past Half-Step Immortal ask for preparation, and a prepared att
   const p = o({ ...strong, breakBonus: 16, breakPity: 6 }, last);
   const cult = calculateEconomyRates(strong).cultivation.breakBonus;
   assert.ok(Math.abs(BREAKTHROUGH_TUNING.baseChance + p.standing + cult + p.items + p.pity - p.difficulty - p.base) <= 1);
+});
+
+test("every companion has words for the table, each line its own, and no portrait's cut-out is lost", async () => {
+  const { TABLES } = await import("../src/data/tables");
+  const { companionsData } = { companionsData: fresh().companions };
+  const { readdirSync, readFileSync } = await import("node:fs");
+  assert.deepEqual(TABLES.map((t) => t.id).sort(), companionsData.map((c) => c.id).sort());
+  const ids = TABLES.flatMap((t) => [...t.talks, ...t.asks, ...t.hers, ...(t.wishes ?? [])].map((x) => x.id));
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  for (const t of TABLES) {
+    assert.ok(t.pick.pitch, `${t.id} plays pitch-pot`);
+    for (const list of [t.greet.day, t.greet.soon, t.greet.missed, t.greet.afterWin, t.greet.afterLoss, t.checkIn.ask, t.quips.yours, t.quips.hers, t.quips.think, t.quips.ahead, t.quips.behind, t.lost, t.won, t.draw, t.talks, t.asks, t.hers])
+      assert.ok(list.length > 0, `${t.id} has every kind of line`);
+    for (const x of [...t.talks, ...t.hers]) assert.ok(x.replies.length >= 2, x.id);
+  }
+  const masks = readdirSync("src/art/cutouts").map((f) => f.replace(".webp", ""));
+  const faces = Object.keys(JSON.parse(readFileSync("src/data/cutouts.json", "utf8")));
+  assert.deepEqual(faces.filter((f) => !masks.includes(f)), []);
+});
+
+test("the table's games follow their rules and always come to an end", async () => {
+  const F = await import("../src/game/tableGames/four");
+  const D = await import("../src/game/tableGames/draughts");
+  const S = await import("../src/game/tableGames/shogi");
+  const L = await import("../src/game/tableGames/tiles");
+  let seed = 7;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  // Four: a full column takes no stone, and a row of four is seen.
+  let b = F.fourStart();
+  for (let i = 0; i < F.FOUR_H; i++) b = F.fourDrop(b, 0, i % 2 ? 1 : 2)!;
+  assert.equal(F.fourDrop(b, 0, 1), null);
+  b = F.fourStart();
+  for (let c = 0; c < 3; c++) b = F.fourDrop(b, c, 1)!;
+  assert.equal(F.fourPick(b, 2, 1, rng), 3, "a good player blocks three in a row");
+  b = F.fourDrop(b, 3, 1)!;
+  assert.equal(F.fourLine(b)?.length, 4);
+  // Draughts: a capture must be taken.
+  let d = D.drStart();
+  let side: 1 | 2 = 1;
+  let moves = 0;
+  while (moves < 300) {
+    const m = D.drPick(d, side, 0.4, rng);
+    if (!m) break;
+    d = D.drApply(d, m);
+    side = side === 1 ? 2 : 1;
+    moves++;
+  }
+  assert.ok(moves > 4);
+  // Shogi: never a move that leaves your own king taken.
+  for (const size of ["little", "court"] as const) {
+    let st = S.shogiStart(size);
+    for (let n = 0; n < 40 && !S.shogiWinner(st); n++) {
+      const m = S.shogiPick(st, 0.3, rng);
+      if (!m) break;
+      const mover = st.turn;
+      st = S.shogiApply(st, m);
+      assert.equal(st.turn, mover === 1 ? 2 : 1);
+      if (size === "court") assert.ok(!S.shogiInCheck(st, mover));
+    }
+  }
+  // Tiles: every wall can be cleared or shuffled until it is.
+  for (let i = 0; i < 6; i++) {
+    let all = L.tilesStart(rng);
+    let guard = 0;
+    while (all.some((t) => !(t as { gone?: boolean }).gone) && all.length && guard++ < 400) {
+      const p = L.tilesPick(all, 1, rng);
+      if (!p) { all = L.tilesShuffle(all, rng); continue; }
+      const gone = new Set(p);
+      all = all.filter((t) => !gone.has(t));
+    }
+    assert.equal(all.length, 0, "the wall comes down");
+  }
+});
+
+test("a realm maiden remarks on the very move, and takes a prize every other time she wins", async () => {
+  const { PLAYS } = await import("../src/data/tables/plays");
+  const Q = await import("../src/game/tableGames/cues");
+  const F = await import("../src/game/tableGames/four");
+  const S = await import("../src/game/tableGames/shogi");
+  const T = await import("../src/game/gameTable");
+  const maidens = ["yunxi", "chilian", "fengzhi", "xuanji", "lengshuang", "fengling", "yemo", "huaqing", "xinglan", "chiyue"];
+  assert.deepEqual(Object.keys(PLAYS).sort(), maidens.sort());
+  const seen = new Set<string>();
+  for (const p of Object.values(PLAYS)) {
+    for (const [game, cues] of Object.entries(p.plays))
+      for (const [cue, lines] of Object.entries(cues as Record<string, string[]>)) {
+        assert.ok(lines.length >= 2, `${p.id} ${game} ${cue}: at least two`);
+        for (const l of lines) {
+          assert.ok(!seen.has(l), `said twice: ${l}`);
+          seen.add(l);
+          assert.ok(l.split(/\s+/).length <= 40, `too long for a game going on: ${l}`);
+        }
+      }
+    assert.ok(p.claims.day.length >= 3 && p.claims.night.length >= 3);
+    for (const c of [...p.claims.day, ...p.claims.night]) for (const s of c.pay) assert.ok(s.length <= 28, s);
+  }
+  // Four: three with the fourth open, the block, and the win walked past.
+  let b = F.fourStart();
+  for (const [c, s] of [[1, 1], [1, 2], [2, 1], [2, 2]] as const) b = F.fourDrop(b, c, s)!;
+  assert.equal(Q.fourCue(b, 3, 1), "three");
+  b = F.fourDrop(b, 3, 1)!;
+  assert.deepEqual(Q.fourWins(b, 1).sort(), [0, 4]);
+  assert.equal(Q.fourCue(b, 4, 2), "blockHers");
+  assert.equal(Q.fourCue(b, 6, 1), "slip");
+  assert.equal(Q.fourCue(b, 4, 1), "end", "a win says itself");
+  // Every cue a game can send has its words.
+  const words = PLAYS.yunxi.plays as unknown as Record<string, Record<string, string[]>>;
+  for (let i = 0; i < 12; i++) {
+    let st = S.shogiStart(i % 2 ? "court" : "little");
+    for (let n = 0; n < 40 && !S.shogiWinner(st); n++) {
+      const m = S.shogiPick(st, 0.5, Math.random);
+      if (!m) break;
+      const cue = Q.shogiCue(st, m);
+      if (cue && cue !== "end") assert.ok(words.shogi[cue], cue);
+      st = S.shogiApply(st, m);
+    }
+  }
+  for (const side of [1, 2] as const) for (const pts of [0, 2, 3]) assert.ok(words.pitch[Q.pitchCue(pts, side)]);
+  // Her prize and her question take turns.
+  const at = (lost: number) => ({ ...fresh(), tables: { yunxi: { won: 0, lost, drawn: 0 } } }) as unknown as ReturnType<typeof fresh>;
+  assert.equal(T.nextClaim(at(1), "yunxi", false), PLAYS.yunxi.claims.day[0]);
+  assert.equal(T.nextClaim(at(2), "yunxi", true), undefined);
+  assert.equal(T.nextClaim(at(3), "yunxi", true), PLAYS.yunxi.claims.night[1]);
+  assert.equal(T.nextClaim(at(1), "qingxue", true), undefined, "the others ask");
+});
+
+test("in jade tiles her face pairs with yours", async () => {
+  const L = await import("../src/game/tableGames/tiles");
+  assert.ok(L.tilesMatch(8, 9) && L.tilesMatch(9, 8) && L.tilesMatch(3, 3));
+  assert.ok(!L.tilesMatch(8, 8) && !L.tilesMatch(9, 9) && !L.tilesMatch(7, 8));
+  for (let i = 0; i < 12; i++) {
+    let all = L.tilesStart(Math.random, i % L.TILE_SHAPES.length);
+    const count = (k: number) => all.filter((t) => t.kind === k).length;
+    assert.equal(count(8), count(9));
+    const p = L.tilesPick(all, 1, Math.random)!;
+    all = L.tilesShuffle(all.filter((t) => !p.includes(t)), Math.random);
+    assert.equal(count(8), count(9), "still two by two after a stir");
+    for (let k = 0; k < 8; k++) assert.equal(count(k) % 2, 0);
+  }
+});
+
+test("the table pays five rounds a day, remembers what you said and grants a wish once", async () => {
+  const T = await import("../src/game/gameTable");
+  const { tableWords } = await import("../src/data/tables");
+  const now = new Date(2026, 11, 30, 21).getTime();
+  const f = fresh();
+  const words = tableWords("yunxi")!;
+  assert.ok(!T.tableOpen(f, "yunxi"), "her realm first");
+  let g: typeof f = { ...f, stones: 1e12, companions: f.companions.map((c) => (c.id === "yunxi" ? { ...c, recruited: true, affection: 40, trust: 40 } : c)) };
+  const her = () => g.companions.find((c) => c.id === "yunxi")!;
+  assert.equal(T.tableGreeting(g, words, false, now).line, words.greet.first);
+  assert.ok(T.checkInDue(g, "yunxi", now));
+  g = T.answerCheckIn(g, "yunxi", "tired", now);
+  assert.ok(!T.checkInDue(g, "yunxi", now + 3_600_000));
+  assert.deepEqual(T.tableGreeting(g, words, false, now), { line: words.checkIn.moods.tired!.later, remembers: true });
+  g = T.satDown(g, "yunxi");
+  assert.ok(!T.tableGreeting(g, words, false, now).remembers, "said once");
+  const before = her().affection;
+  for (let i = 0; i < 8; i++) g = T.finishRound(g, "yunxi", "four", "won", now);
+  assert.equal(her().affection, before + T.TABLE_TUNING.paidADay * 1);
+  assert.equal(T.tableProgress(g, "yunxi").won, 8);
+  assert.ok(T.roundPays(g, "yunxi", "won", now + 86_400_000), "paid again tomorrow");
+  assert.ok(T.tableSkill(g, words, "four") > T.tableSkill(f, words, "four"));
+  // Her first wish slips out, and is granted once, for stones.
+  const w = T.nextWish(g, words)!;
+  assert.equal(T.grantWish(g, "yunxi", w.id), null, "not before you know it");
+  g = T.hearWish(g, "yunxi", w.id);
+  assert.equal(T.nextWish(g, words), undefined, "one at a time");
+  const stones = g.stones;
+  const cost = T.wishCost(g, words, w.id);
+  g = T.grantWish(g, "yunxi", w.id)!;
+  assert.equal(g.stones, stones - cost);
+  assert.equal(T.grantWish(g, "yunxi", w.id), null);
+  assert.equal(T.nextWish(g, words)?.id, words.wishes![1].id);
+  // Kept by a save, and a man never has a late table.
+  assert.equal(T.tableProgress(normalizeState(JSON.parse(JSON.stringify(g))), "yunxi").won, 8);
+  assert.ok(g.companions.filter((c) => c.gender === "male").every((c) => !T.lateTable(c) && T.peekCards(g, c).length === 0));
+});
+
+test("the game table dresses them from the finest pictures, all cut out, a new one each sitting", async () => {
+  const { dayPool, latePool, tableDress, lateDress, tableSeat, satDown } = await import("../src/game/gameTable");
+  const CUT = (await import("../src/data/cutouts.json")).default as Record<string, number[]>;
+  const REALM_MAIDENS = ["yunxi", "chilian", "fengzhi", "xuanji", "lengshuang", "fengling", "yemo", "huaqing", "xinglan", "chiyue"];
+  let state = normalizeState(fresh());
+  const keyOf = (c: string, d: { url: string; slot?: string }) => (d.slot ? `${c}_${d.slot}` : d.url.split("/").pop()!.replace(/\.\w+$/, "").replace(/-[\w-]{8}$/, ""));
+  for (const c0 of state.companions) {
+    const c = { ...c0, affection: 100, trust: 100 };
+    for (let week = 0; week < 4; week++) {
+      const now = Date.UTC(2026, 11, 30) + week * 7 * 86_400_000;
+      const pool = dayPool(c, now);
+      if (REALM_MAIDENS.includes(c.id)) assert.ok(pool.length >= 3, `${c.id} has only ${pool.length} pictures for the table`);
+      for (const d of pool) assert.ok(CUT[keyOf(c.id, d)] || !REALM_MAIDENS.includes(c.id), `${keyOf(c.id, d)} has no cut-out`);
+    }
+    for (const d of REALM_MAIDENS.includes(c.id) ? latePool(c) : []) assert.ok(CUT[keyOf(c.id, d)], `${d.url} has no cut-out`);
+  }
+  const her = { ...state.companions.find((c) => c.id === "yunxi")!, affection: 100, trust: 100 };
+  const now = Date.UTC(2026, 11, 30);
+  const seen = new Set<string>();
+  let last = "";
+  for (let i = 0; i < 6; i++) {
+    const d = tableDress(state, her, now, tableSeat(state, her.id));
+    assert.notEqual(d.url, last, "the same dress twice running");
+    last = d.url;
+    seen.add(d.url);
+    state = satDown(state, her.id);
+  }
+  assert.ok(seen.size >= 4);
+  assert.notEqual(lateDress(state, her, now, 0).url, lateDress(state, her, now, 1).url);
+});
+
+test("the maidens’ gossip is whole: every line keyed to what is real, and a view of everyone", async () => {
+  const { GOSSIP } = await import("../src/data/tables/gossip");
+  const { CHOICE_CONSEQUENCES } = await import("../src/data/consequences/choices");
+  const { CONCORD_SCENES } = await import("../src/data/concord");
+  const { PAIR_ARCS, JOINT_SCENES } = await import("../src/data/companions");
+  const all = normalizeState(fresh()).companions;
+  const ids = all.map((c) => c.id);
+  const beats = new Set(MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.map((b) => b.id)));
+  const seen = new Set<string>();
+  const vars = (x: unknown, ok: string[], at: string) => {
+    for (const v of JSON.stringify(x).match(/\{\w+\}/g) ?? []) assert.ok(["{name}", "{surname}", "{fullName}", ...ok].includes(v), `${at}: ${v}`);
+  };
+  assert.equal(GOSSIP.length, 10);
+  for (const g of GOSSIP) {
+    assert.ok(g.talks.length >= 30, `${g.id}: a big library`);
+    for (const t of g.talks) {
+      assert.ok(t.id.startsWith(`${g.id}_g_`) && !seen.has(t.id), t.id);
+      seen.add(t.id);
+      assert.ok(t.replies.length >= 2 && t.replies.length <= 3, t.id);
+      assert.ok(t.about.length && t.about.every((x) => ids.includes(x) && x !== g.id), `${t.id}: about`);
+      // Whoever is named must be yours before she speaks of them.
+      const text = JSON.stringify([t.line, t.replies]);
+      for (const c of all) {
+        const short = c.name.replace(/^(Fairy|Demoness|Princess|Matron|Queen|War-Queen|Empress|Saintess|Matriarch) /, "");
+        if (c.id !== g.id && text.includes(short)) assert.ok(t.about.includes(c.id), `${t.id} names ${short}`);
+      }
+      vars(t, [], t.id);
+      const w = t.when ?? {};
+      if (w.beat) assert.ok(beats.has(w.beat), `${t.id}: ${w.beat}`);
+      for (const f of w.flag ?? []) assert.ok(CHOICE_CONSEQUENCES.some((c) => c.flag === f), `${t.id}: ${f}`);
+      if (w.concord) assert.ok(CONCORD_SCENES.some((s) => s.id === w.concord), `${t.id}: ${w.concord}`);
+      if (w.arc) assert.ok(PAIR_ARCS.some((s) => s.id === w.arc), `${t.id}: ${w.arc}`);
+      if (w.joint) assert.ok(JOINT_SCENES.some((s) => s.id === w.joint), `${t.id}: ${w.joint}`);
+    }
+    for (const [k, xs] of Object.entries(g.news)) {
+      assert.ok(xs.length >= 2, `${g.id} news.${k}`);
+      vars(xs, k === "conquest" || k === "realm" ? ["{realm}"] : k === "shadow" || k === "ruling" ? [] : ["{who}"], `${g.id} news.${k}`);
+    }
+    for (const xs of [g.tables.lost, g.tables.won]) {
+      assert.ok(xs.length >= 3);
+      vars(xs, ["{who}", "{game}"], `${g.id} tables`);
+    }
+    for (const id of ids) if (id !== g.id) assert.ok(g.views[id], `${g.id} has no view of ${id}`);
+  }
+});
+
+test("gossip knows your court and your deeds, comes in turn, and is not told twice", async () => {
+  const T = await import("../src/game/gameTable");
+  const G = await import("../src/game/gossip");
+  const { gossipOf } = await import("../src/data/tables/gossip");
+  const { tableWords } = await import("../src/data/tables");
+  const now = new Date(2026, 11, 30, 21).getTime();
+  const words = tableWords("yunxi")!;
+  const alone = normalizeState(fresh());
+  assert.equal(G.gossipTalks({ ...alone, companions: alone.companions.map((c) => ({ ...c, recruited: false })) }, "yunxi", true).length, 0, "nobody to talk about yet");
+  let g: GameState = {
+    ...alone,
+    realmStatus: Object.fromEntries(REALM_TARGETS.map((r) => [r.id, "dominated" as const])),
+    companions: alone.companions.map((c) => ({ ...c, recruited: true })),
+  };
+  const open = G.gossipTalks(g, "yunxi", true);
+  assert.ok(open.length > 0);
+  const byId = new Map(gossipOf("yunxi")!.talks.map((t) => [t.id, t]));
+  assert.ok(open.every((t) => !t.when?.beat && !t.when?.flag && !t.when?.concord), "what has not happened is not told");
+  const gated = gossipOf("yunxi")!.talks.find((t) => t.when?.flag && t.about.every((x) => G.inYourCourt(g, x)))!;
+  assert.ok(G.gossipReady({ ...g, storyFlags: [...g.storyFlags, gated.when!.flag![0]] }, "yunxi", gated), "your choice opens it");
+  // Her own days and gossip take turns, never the same talk twice before all are told.
+  const heard: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    const t = T.nextTableTalk(g, words, false, [], now)!;
+    assert.ok(!heard.includes(t.id), t.id);
+    heard.push(t.id);
+    g = T.heardTalk(g, "yunxi", t.id, now);
+  }
+  assert.ok(heard.filter((x) => byId.has(x)).length >= 4, "gossip among them");
+  // A deed is news once; another table is talked about once; both filled in, neither twice in a sitting.
+  g = { ...g, reign: { known: [], events: [{ key: "arrival:linyue", at: now - 3_600_000 }] } };
+  const news = T.nextTableTalk(g, words, false, [], now)!;
+  assert.equal(news.id, "yunxi_news_arrival:linyue");
+  assert.ok(!/\{(who|realm|game)\}/.test(JSON.stringify(news)));
+  assert.ok(!T.nextTableTalk(g, words, false, [news.id], now)!.id.includes("_news_"), "one a sitting");
+  g = T.answerTalk(g, "yunxi", news.id, 0);
+  g = T.heardTalk(g, "yunxi", news.id, now);
+  assert.ok(!T.nextTableTalk(g, words, false, [], now)!.id.includes("_news_"), "told once");
+  assert.equal(G.newsTalks({ ...g, tables: {} }, "yunxi", now + 8 * 86_400_000).length, 0, "old news");
+  g = T.finishRound(g, "chilian", "four", "lost", now);
+  const told = T.nextTableTalk(g, words, false, [], now + 60_000)!;
+  assert.ok(told.id.startsWith("yunxi_tables_chilian_lost_four"));
+  assert.ok(/Chi Lian/.test(JSON.stringify(told)) && !/\{(who|realm|game)\}/.test(JSON.stringify(told)));
+  g = T.heardTalk(g, "yunxi", told.id, now + 60_000);
+  assert.ok(!T.nextTableTalk(g, words, false, [], now + 120_000)!.id.includes("_tables_"));
+  // What she thinks of someone is one of the questions a win opens, and is paid once.
+  const ask = T.tableAsks(g, words, false).find((a) => a.id.includes("_view_"))!;
+  assert.ok(ask.title.startsWith("About "));
+  const trust = (s: GameState) => s.companions.find((c) => c.id === "yunxi")!.trust;
+  const after = T.askAtTable(g, "yunxi", ask.id);
+  assert.ok(trust(after) > trust(g) && trust(T.askAtTable(after, "yunxi", ask.id)) === trust(after));
+  // Those who are not maidens keep their own small talk, and an old save has none of the new fields.
+  assert.equal(G.viewAsks(g, "linyue").length, 0);
+  assert.ok(T.nextTableTalk({ ...g, tables: undefined, reign: undefined }, words, false, [], now));
+});
+
+test("Qi past a full reserve hardens into stones, for Qi you earn, never for Qi you buy", async () => {
+  const { gainQi, qiGainFields, spillPerHour, SPILL_SHARE } = await import("../src/game/qi");
+  const f = fresh();
+  const max = REALMS[f.realmIndex].maxQi;
+  const cap = calculateEconomyRates({ ...f, qi: max }).cultivation.reserveCap;
+  const full: GameState = { ...f, qi: max, buildings: { ...f.buildings, spirit_vein: 5 }, cultivation: { ...f.cultivation!, reserve: cap * 3 } };
+  const r = calculateEconomyRates(full);
+  assert.ok(r.stonesPerSec > 0 && r.qiPerSec > 0);
+  const hour = r.qiPerSec * 3600;
+  const due = r.stonesPerSec * 3600 * SPILL_SHARE;
+  // A reserve above its cap (the cap shrank) never turns into stones itself.
+  assert.ok(Math.abs(gainQi(full, hour, true).stones - full.stones - due) <= 1);
+  assert.equal(gainQi(full, hour).stones, full.stones, "a pill never turns into stones");
+  assert.equal(gainQi(f, 1, true).stones, f.stones, "nothing while there is room");
+  assert.equal(spillPerHour(f), 0);
+  assert.equal(spillPerHour(full), Math.round(due));
+  // A stride keeps the caller's own stones: what hardened comes with the next gain.
+  const day = hour * 24;
+  const gift = { ...full, stones: full.stones + 50, ...qiGainFields(full, day, true) };
+  assert.equal(gift.stones, full.stones + 50);
+  assert.ok(gainQi(gift, 1, true).stones >= gift.stones + due * 24 - 2);
+  let small = full;
+  for (let i = 0; i < 100; i++) small = gainQi(small, day / 100, true);
+  assert.ok(Math.abs(small.stones - gainQi(full, day, true).stones) <= 1, "many small gains are worth one large one");
+});
+
+test("a standing offering keeps the shrine lit for days, and takes nothing you keep", async () => {
+  const { setStandingOffer } = await import("../src/game/standingOrders");
+  const { stepLifeSkills, devotionCap } = await import("../src/game/skillsEngine");
+  const f = fresh();
+  const rich = { ...f, resources: { ...f.resources, beast_hide: 20_000 }, lifeSkills: { ...f.lifeSkills, devotion: 0, activeBlessings: [] as string[] } };
+  const on = setStandingOffer(rich, 1000);
+  assert.ok(on.lifeSkills.activeBlessings.length > 0, "a blessing is lit");
+  assert.ok(on.lifeSkills.devotion > devotionCap(on) * 0.5);
+  const later = stepLifeSkills(on, 3 * 86_400_000, 1);
+  assert.ok(later.lifeSkills.devotion > 0, "still lit");
+  assert.ok((later.resources.beast_hide ?? 0) < 20_000 && (later.resources.beast_hide ?? 0) >= 1000);
+  assert.equal(setStandingOffer(later, null).lifeSkills.standingOffer, undefined);
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(on))).lifeSkills.standingOffer, 1000);
+});
+
+test("the Forge clears its racks by itself, and never a worn, kept, finer or fusable piece", async () => {
+  const { stepAutoSmelt, ORDERS_TUNING } = await import("../src/game/standingOrders");
+  const { fusePlans } = await import("../src/game/gearSmelt");
+  const f = fresh();
+  const piece = (i: number, rarity: string, more = {}) =>
+    ({ uid: `x${i}`, recipeId: `made_${i}`, name: `Blade ${i}`, slot: "weapon", rarity, level: 1, temperLevel: 0, stats: { power: 10 + i }, ...more }) as unknown as (typeof f.inventoryGear)[number];
+  const gear = Array.from({ length: 90 }, (_, i) => piece(i, i < 70 ? "Common" : "Heaven", i === 3 ? { locked: true } : {}));
+  const g = { ...f, inventoryGear: gear, protagonistGear: { ...f.protagonistGear, weapon: "x5" } };
+  assert.equal(stepAutoSmelt(g), g, "off unless set");
+  const out = stepAutoSmelt({ ...g, autoSmelt: "Spirit" as const });
+  assert.equal(out.inventoryGear.length, ORDERS_TUNING.racksAfter);
+  for (const uid of ["x3", "x5", ...gear.filter((x) => x.rarity === "Heaven").map((x) => x.uid)]) assert.ok(out.inventoryGear.some((x) => x.uid === uid), uid);
+  const few = { ...g, autoSmelt: "Spirit" as const, inventoryGear: gear.slice(0, 50) };
+  assert.equal(stepAutoSmelt(few), few, "the racks have room");
+  assert.ok(Array.isArray(fusePlans(out)));
 });

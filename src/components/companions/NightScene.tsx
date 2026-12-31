@@ -75,9 +75,9 @@ export const NightScene: React.FC<{
                   onDone(i);
                   next();
                 }}
-                className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
+                className="answer pressable"
               >
-                <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                <span aria-hidden className="answer-mark font-heading text-[13px]">
                   {NIGHT_NUM[i]}
                 </span>
                 <span className="text-[13.5px] font-semibold leading-snug text-ink">{personalize(a.label)}</span>

@@ -115,10 +115,10 @@ const TravelBar: React.FC<{ pct: number; label: string }> = ({ pct, label }) => 
     aria-valuemin={0}
     aria-valuemax={100}
     aria-valuenow={Math.round(pct)}
-    className="h-2 w-full overflow-hidden rounded-full bg-ink-2/15"
+    className="h-2 w-full bar-groove overflow-hidden rounded-full"
   >
     <div
-      className="h-full rounded-full bg-[linear-gradient(90deg,var(--gold),var(--gold-2))] w-full transition-transform duration-1000 ease-linear"
+      className="h-full rounded-full bar-gold w-full transition-transform duration-1000 ease-linear"
       style={{ transform: `translateX(${pct - 100}%)` }}
     />
   </div>

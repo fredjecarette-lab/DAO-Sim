@@ -240,11 +240,11 @@ export const InkChoice: React.FC<{
     disabled={disabled}
     onClick={onClick}
     className={cx(
-      "pressable group flex min-h-[48px] w-full items-start gap-2.5 rounded-lg border border-ink/20 bg-paper-4/80 px-3 py-2.5 text-left transition-colors hover:border-gold hover:bg-paper-4 disabled:cursor-not-allowed disabled:opacity-75",
+      "answer pressable",
       className
     )}
   >
-    <span className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-bold tabular-nums text-paper-2 transition-colors group-hover:bg-vermilion">
+    <span className="answer-mark text-[12px] font-bold tabular-nums">
       {index}
     </span>
     <span className="min-w-0 flex-1">

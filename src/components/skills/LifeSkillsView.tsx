@@ -140,8 +140,8 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
                   {got.length > 0 && <div className="truncate font-semibold text-gold">{got[got.length - 1].title}</div>}
                   {next && (
                     <div className="mt-1 flex items-center gap-1.5" aria-label={`Next title at ${next.at}`}>
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10">
-                        <span className="block h-full rounded-full bg-gold/80" style={{ width: `${Math.min(100, (total / next.at) * 100)}%` }} />
+                      <span className="h-1.5 flex-1 bar-groove overflow-hidden rounded-full">
+                        <span className="block h-full rounded-full bar-gold" style={{ width: `${Math.min(100, (total / next.at) * 100)}%` }} />
                       </span>
                       <span className="shrink-0 text-[10.5px] tabular-nums text-ink-3">{next.at}</span>
                     </div>

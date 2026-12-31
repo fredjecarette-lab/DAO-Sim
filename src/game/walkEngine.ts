@@ -655,7 +655,7 @@ export function walkStride(
   const settle = Boolean(opts.idle || opts.auto);
   let state: GameState = {
     ...prev,
-    ...qiGainFields(prev, qi),
+    ...qiGainFields(prev, qi, true),
     stones: prev.stones + stones,
     spiritWalkSteps: steps,
     dailyQuests: advanceQuestProgress(prev.dailyQuests ?? [], "walk", 1),
@@ -821,7 +821,7 @@ export function settleWalkChoice(
   const msg = walkMessage(personalize(ch.msg));
   let s: GameState = {
     ...prev,
-    ...qiGainFields(prev, ch.qi ?? 0),
+    ...qiGainFields(prev, ch.qi ?? 0, true),
     stones: prev.stones + (ch.stones ?? 0),
     righteous: prev.righteous + (ch.r ?? 0),
     demon: prev.demon + (ch.d ?? 0),

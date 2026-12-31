@@ -215,7 +215,7 @@ const PivotalSceneBody: React.FC<{
             type="button"
             onClick={onClose}
             aria-label="Close pivotal scene illustration"
-            className="pressable absolute right-1.5 top-[calc(var(--hero-top,0px)+6px)] grid h-10 w-10 place-items-center rounded-full bg-[#14151a]/55 text-[#f1eee6] backdrop-blur-[2px] hover:bg-[#14151a]/80"
+            className="pressable absolute right-1.5 top-[calc(var(--hero-top,0px)+6px)] grid h-10 w-10 place-items-center rounded-full round-lacquer hover:bg-[#14151a]/80"
           >
             <InkIcon name="close" size={16} />
           </button>

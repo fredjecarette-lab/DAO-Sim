@@ -1,6 +1,7 @@
 // Phase 7: player actions for Life Skills & Inner Arts. Each handler is a thin wrapper
 // around the pure functions in game/skillsEngine.ts.
 
+import { setStandingOffer } from "../game/standingOrders";
 import type { Dispatch, SetStateAction } from "react";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../types/game";
 import type { OverseerQueueEntry } from "../types/skills";
@@ -62,6 +63,8 @@ export interface LifeSkillActions {
   offer: (kind: OfferKind, key: string, qty: number) => void;
   /** Offer every material above `keep` of it at the Shrine (game/surplus.ts). */
   offerSurplus: (keep: number) => void;
+  /** The standing offering: what to keep of each material (null ends it). */
+  setStandingOffer: (keep: number | null) => void;
   sell: (kind: OfferKind, key: string, qty: number) => void;
   chooseSpot: (spotId: string) => void;
   toggleBlessing: (id: string) => void;
@@ -140,6 +143,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
     setKeepUp: (source, itemId) => run((g) => setKeepUp(g, source, itemId)),
     offer: (kind, key, qty) => run((g) => offerItems(g, kind, key, qty), () => sound.meditate()),
+    setStandingOffer: (keep) => run((g) => setStandingOffer(g, keep), () => sound.meditate()),
     offerSurplus: (keep) => run((g) => offerSurplus(g, keep), () => sound.meditate()),
     sell: (kind, key, qty) =>
       run(

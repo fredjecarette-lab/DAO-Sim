@@ -1,3 +1,4 @@
+import { ORDERS_TUNING, feedShrine } from "./standingOrders";
 import { regionIndexOf } from "../data/regions";
 import { stepWalkTask } from "./walkEngine";
 import { masteryTotals } from "../data/skills/mastery";
@@ -562,7 +563,21 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
 
   // 4) Dao Rites blessings use Devotion over time. Out of Devotion they go dormant: the chosen ones are kept and
   //    burn again as soon as an offering brings Devotion back (they used to be removed, to be invoked again one by one).
-  if (state.lifeSkills.activeBlessings.length > 0 && state.lifeSkills.devotion > 0) {
+  //    A standing offering (game/standingOrders.ts) feeds the shrine from the surplus as it runs low, away too.
+  if (state.lifeSkills.standingOffer !== undefined && state.lifeSkills.activeBlessings.length > 0) {
+    let owed = (blessingDrain(state) * elapsedMs) / 60000;
+    const low = devotionCap(state) * ORDERS_TUNING.devotionLow;
+    for (let i = 0; i < 40; i++) {
+      const pay = Math.min(owed, state.lifeSkills.devotion);
+      owed -= pay;
+      state = { ...state, lifeSkills: { ...state.lifeSkills, devotion: state.lifeSkills.devotion - pay } };
+      if (state.lifeSkills.devotion >= low) break;
+      const fed = feedShrine(state);
+      if (fed === state) break;
+      state = fed;
+      if (owed <= 0) break;
+    }
+  } else if (state.lifeSkills.activeBlessings.length > 0 && state.lifeSkills.devotion > 0) {
     const cost = (blessingDrain(state) * elapsedMs) / 60000;
     const devotion = state.lifeSkills.devotion - cost;
     state =

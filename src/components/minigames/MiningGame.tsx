@@ -2,11 +2,24 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, OreVein, PAPER } from "./gatherPieces";
+import { GOLD_HI, GatherHud, GatherStyle, InkBurst, OreVein } from "./gatherPieces";
+import { Ground, paintedProps, shuffled } from "./playArt";
 
 const ROUNDS = 7;
 const LEAD_MS = 400;
 const GAP_MS = 220;
+
+/** The ores in the wall, six at random each time. */
+const ORES = ["copper_ore", "cinnabar_ore", "spirit_crystal", "cold_iron", "starsteel", "galena", "heaven_jade", "fire_agate", "origin_stone"];
+
+const CHIPS = [
+  [-46, 18, 200, 9],
+  [-30, 44, -160, 7],
+  [12, 50, 240, 8],
+  [40, 30, -220, 10],
+  [50, -6, 180, 6],
+  [-52, -12, -140, 6],
+];
 
 /** Vein spots on the rock face, in % of the face (centre points). */
 const SPOTS: { x: number; y: number }[] = [
@@ -27,6 +40,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   // ~800ms at 0.2, 500ms at 1. Worst case total: 400 + 7 * (880 + 220) ≈ 8.1s.
   const windowMs = Math.round(880 - difficulty * 380);
   const reduce = useReducedMotion();
+  const [ores] = useState(() => shuffled(paintedProps(ORES)));
 
   const [active, setActive] = useState<number | null>(null);
   const [round, setRound] = useState(0);
@@ -147,30 +161,20 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         )}
       />
 
-      <div className="mg-stage h-[15.5rem] w-full" style={{ touchAction: "manipulation" }}>
-        {/* The seam: faint ink cracks with a thread of gold running between the veins */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-        >
-          <g fill="none" stroke={PAPER} strokeOpacity="0.13" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="0,50 12,46 26,53 40,47 56,51 70,45 86,52 100,48" vectorEffect="non-scaling-stroke" />
-            <polyline points="34,0 36,12 31,27 38,47" vectorEffect="non-scaling-stroke" />
-            <polyline points="66,100 63,86 69,68 65,51" vectorEffect="non-scaling-stroke" />
-            <polyline points="90,0 85,11 90,22" vectorEffect="non-scaling-stroke" />
-            <polyline points="8,100 12,90 7,80" vectorEffect="non-scaling-stroke" />
-          </g>
-          <path
-            d="M0 51 C14 45 24 56 40 48 S64 52 76 46 S94 53 100 49"
-            fill="none"
-            stroke={GOLD}
-            strokeOpacity="0.28"
-            strokeWidth="1.6"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
+      <div className="mg-stage h-[17rem] w-full" style={{ touchAction: "manipulation" }}>
+        <Ground id="mine" at="50% 70%" light={1.7} />
+        {/* Stone chips fall where a vein was struck */}
+        {fx?.hit && !reduce && (
+          <span key={`c-${fx.n}`} aria-hidden="true" className="pointer-events-none absolute z-[2]" style={{ left: `${SPOTS[fx.spot].x}%`, top: `${SPOTS[fx.spot].y}%` }}>
+            {CHIPS.map(([dx, dy, rot, s], k) => (
+              <span
+                key={k}
+                className="gp-chip absolute block rounded-[2px]"
+                style={{ width: s, height: s * 0.7, background: "linear-gradient(140deg,#b9ab95,#4d443a)", "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg` } as React.CSSProperties}
+              />
+            ))}
+          </span>
+        )}
 
         {SPOTS.map((s, i) => {
           const isActive = active === i;
@@ -186,7 +190,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
                 tap(i);
               }}
               onContextMenu={(e) => e.preventDefault()}
-              className="absolute grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+              className="absolute grid h-[86px] w-[86px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
               style={{ left: `${s.x}%`, top: `${s.y}%`, WebkitTapHighlightColor: "transparent" }}
             >
               {isActive && (
@@ -203,12 +207,12 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
               <span
                 key={mine && !mine.hit ? `v-${mine.n}` : "v"}
                 aria-hidden="true"
-                className={`pointer-events-none relative block h-14 w-14 ${mine && !mine.hit ? "gp-shake" : ""}`}
+                className={`pointer-events-none absolute -inset-[15px] block ${mine && !mine.hit ? "gp-shake" : ""}`}
               >
-                <OreVein lit={isActive || !!f?.hit} variant={i} />
+                <OreVein lit={isActive || !!f?.hit} ore={ores[i % ores.length]} />
               </span>
               {mine && !reduce && (
-                <InkBurst key={`fx-${mine.n}`} x={50} y={50} tone={mine.hit ? "gold" : "miss"} size={mine.hit ? 96 : 76} />
+                <InkBurst key={`fx-${mine.n}`} x={50} y={50} tone={mine.hit ? "gold" : "miss"} size={mine.hit ? 130 : 90} />
               )}
             </button>
           );

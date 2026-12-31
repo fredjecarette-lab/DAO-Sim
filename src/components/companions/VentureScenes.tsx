@@ -156,7 +156,7 @@ export const TroubleScene: React.FC<{
                   onAnswer(c.id, o.kind);
                 }}
                 className={cx(
-                  "pressable flex w-full items-center gap-3 rounded-xl border border-[color:var(--hairline)] bg-paper-4 p-3 text-left",
+                  "answer pressable",
                   !ready.ok && "opacity-75"
                 )}
               >

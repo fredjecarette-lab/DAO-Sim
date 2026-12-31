@@ -476,7 +476,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                         else if (outcome === "fall") haptic.fail();
                         setHeart({ outcome, choice: i });
                       }}
-                      className="pressable flex min-h-[52px] w-full items-center justify-between gap-2 rounded-lg border border-gold-2/45 bg-white/[0.03] px-3 py-2 text-left hover:bg-white/5"
+                      className="answer answer-night pressable"
                     >
                       <span className="min-w-0">
                         <span className="block text-[13.5px] font-semibold text-[#f1eee6]">{c.label}</span>

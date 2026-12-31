@@ -389,14 +389,14 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
 
   const slashColor =
     combat.lastActionKind === "palm"
-      ? "#a46a10"
+      ? "#e0a53a"
       : combat.lastActionKind === "combo"
-      ? "#9e2433"
+      ? "#e0604f"
       : combat.lastActionKind === "dodge"
-      ? "#245a8a"
+      ? "#7ab6e2"
       : combat.wasCrit
-      ? "#a46a10"
-      : "#1b7a58";
+      ? "#f0b848"
+      : "#a9e3cc";
 
   const floatNum = "anim-float-num inline-block font-extrabold tabular-nums [text-shadow:0_1px_0_rgba(255,250,240,0.9)]";
 

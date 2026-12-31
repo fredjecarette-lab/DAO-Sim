@@ -657,6 +657,44 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     0 -6px 18px -8px rgba(15, 11, 8, 0.48);
 }
 
+/* One finish for every bar and small round button (owner, 30 Dec 2026: cohesion with the game table): a groove with a
+   gold rim, polished jade, gold or cinnabar in it; round buttons are lacquer or jade in a gold ring. */
+.bar-groove {
+  background: rgba(70, 52, 30, 0.2);
+  box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.5);
+}
+:root[data-theme="dark"] .bar-groove {
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(208, 166, 84, 0.42);
+}
+.bar-jade { background: linear-gradient(#b9efd3 0%, #4fbf92 30%, #22805d 74%, #1a6348 100%); }
+.bar-gold { background: linear-gradient(#ffefc0 0%, #e0b050 30%, #a97a24 74%, #835a16 100%); }
+.bar-cinnabar { background: linear-gradient(#ffc6b0 0%, #da5a44 30%, #9c2a1e 74%, #741810 100%); }
+.bar-violet { background: linear-gradient(#e2d2fa 0%, #9c7ad2 30%, #5f4193 74%, #462d72 100%); }
+
+.round-lacquer,
+.round-jade {
+  border: 1.5px solid #c79a46;
+  color: #fdf4dc;
+}
+.round-lacquer {
+  background: radial-gradient(circle at 36% 26%, #7c2a20 0%, #4a1711 46%, #240a07 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 220, 170, 0.35);
+}
+.round-jade {
+  background: radial-gradient(circle at 36% 24%, #8fdcb8 0%, #379b75 38%, #1d6a4c 100%);
+  box-shadow: 0 1px 4px rgba(40, 26, 10, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.toggle-on,
+.toggle-off { box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.35); }
+.toggle-on { background: linear-gradient(#1f7354, #3fa67e); }
+.toggle-off { background: rgba(84, 70, 50, 0.38); }
+.toggle-bead {
+  background: radial-gradient(circle at 36% 28%, #ffffff 0%, #f3ead4 42%, #cdb98f 100%);
+  box-shadow: 0 0 0 1px rgba(150, 108, 38, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
 .dao-progress-track {
   background: rgba(168, 150, 118, 0.36);
   border: 1px solid rgba(124, 96, 60, 0.3);
@@ -2934,8 +2972,6 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   background: linear-gradient(transparent, rgb(14 12 10 / 0.82));
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
-.album-card-fill { background: var(--jade); }
-.album-card-foil .album-card-fill, .album-card-gold .album-card-fill { background: var(--gold); }
 .album-back {
   color: var(--ink-3);
   border: 1px solid color-mix(in srgb, var(--ink-2) 22%, transparent);
@@ -3123,9 +3159,92 @@ em .scene-narr, em .scene-speech { color: inherit; }
    work and stayed behind once back in view. */
 .anim-off .timed-fill, .anim-off .cycle-fill { animation-play-state: running !important; }
 
-/* The talk's Answer bar: a dark lacquer bar in both themes (bg-ink turned it pale cream in dark mode). */
-:root[data-theme="dark"] .talk-answer {
-  background-color: #3a3122;
-  color: #f1eee6;
-  box-shadow: inset 0 0 0 1px rgba(208, 171, 92, 0.45);
+/* ---- An answer you can give (owner, Dec 2026: “not sure if the dialogue options look clear that you can select them”) ----
+   One tablet for every choice in the game: raised, rimmed in gold (or the maiden's ink, --say), an arrow at its end, sinking
+   under the finger. Spoken lines and story text never wear it. In a scene that is dark in both themes add .answer-night. */
+.answer {
+  --say: var(--gold);
+  --say-top: #fffdf6;
+  --say-low: #f3e7cb;
+  --say-lip: rgba(122, 90, 38, 0.32);
+  --say-lit: rgba(255, 255, 255, 0.95);
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  gap: 11px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--say) 62%, transparent);
+  background: linear-gradient(180deg, var(--say-top), var(--say-low));
+  box-shadow: inset 0 1px 0 var(--say-lit), inset 0 0 0 2px color-mix(in srgb, var(--say) 9%, transparent), 0 2px 0 var(--say-lip), 0 5px 12px -5px rgba(0, 0, 0, 0.35);
+  padding: 8px 12px;
+  text-align: left;
+  white-space: normal;
 }
+:root[data-theme="dark"] .answer,
+.answer.answer-night {
+  --say: #d9b366;
+  --say-top: #44352a;
+  --say-low: #2a201b;
+  --say-lip: rgba(0, 0, 0, 0.6);
+  --say-lit: rgba(255, 236, 196, 0.2);
+}
+/* In a maiden's own scene the tablets take her ink. */
+:root:is([data-theme], :not([data-theme])) :is(.book-ink, .maiden-talk, .cs-window) .answer {
+  --say: var(--book-ink, #b98a35);
+  --say-top: color-mix(in srgb, var(--book-ink, #b98a35) 5%, #fffef9);
+  --say-low: color-mix(in srgb, var(--book-ink, #b98a35) 17%, #f8f1e0);
+}
+:root[data-theme="dark"] :is(.book-ink, .maiden-talk, .cs-window) .answer {
+  --say-top: color-mix(in srgb, var(--book-ink, #b98a35) 24%, #2b2625);
+  --say-low: color-mix(in srgb, var(--book-ink, #b98a35) 10%, #1c1918);
+}
+.answer > * { position: relative; }
+/* The arrow, and a sheen that crosses once as the answers arrive. */
+.answer::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 3px 0 auto;
+  border: solid var(--say);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 240, 205, 0.3) 50%, transparent 62%);
+  clip-path: inset(0 round 10px);
+  opacity: 0;
+  pointer-events: none;
+  animation: answer-in 1.1s 0.35s ease-out;
+}
+@keyframes answer-in { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+.answer:not(:disabled):active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28); border-color: var(--say); }
+.answer:disabled { cursor: not-allowed; opacity: 0.75; border-style: dashed; box-shadow: none; }
+.answer:disabled::before { animation: none; }
+.answer:disabled::after { visibility: hidden; }
+.answer-fork::after { display: none; }
+.answer-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--say) 60%, transparent);
+  background: color-mix(in srgb, var(--say) 16%, transparent);
+  color: var(--say);
+}
+
+/* The talk's Answer bar opens them: the one filled bar on her note. */
+.talk-answer {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fill-gold) 86%, #fff), var(--fill-gold));
+  color: #fffaf0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.28), 0 5px 12px -5px rgba(0, 0, 0, 0.4);
+}
+.talk-answer svg { color: inherit; }

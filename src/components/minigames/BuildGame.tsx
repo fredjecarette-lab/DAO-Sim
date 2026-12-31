@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { Piece } from "./playArt";
 import { CultivationStyles, InkBurst, ScaleMeter } from "./cultivationPieces";
 
 const TIME_LIMIT_MS = 10000;
@@ -151,15 +152,12 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         <ScaleMeter className="mt-2" value={timePct / 100} tone={timePct < 30 ? "fire" : undefined} />
       </div>
 
-      <div className="mg-stage bd-stage aspect-[16/10] w-full max-w-[360px]">
-        {/* Posts, brackets and stone plinths */}
-        <svg aria-hidden="true" viewBox="0 0 320 200" className="absolute inset-0 h-full w-full">
-          <TimberDefs />
-          <path d="M6 196 Q80 192.5 160 195 T314 195.5 L314 198.5 Q160 199.5 6 198.5 Z" fill="#111115" opacity=".75" />
-          {[52, 268].map((cx) => (
-            <Post key={cx} cx={cx} />
-          ))}
-        </svg>
+      <div className="mg-stage bd-stage w-full max-w-[360px]">
+       <div className="relative aspect-[16/10] w-full overflow-hidden">
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[16%]" style={{ background: "linear-gradient(0deg, rgba(10,8,6,.8), transparent)" }} />
+        {[52, 268].map((cx) => (
+          <Piece key={cx} id="post" className="absolute" style={{ left: pc(cx - 22), width: pc(44), top: `${(77.6 / 200) * 100}%`, height: `${(119.4 / 200) * 100}%`, filter: "drop-shadow(0 4px 5px rgba(0,0,0,.5))" }} />
+        ))}
 
         {/* The beam: drawn in place, slid down while it waits (transform only) */}
         <div className="bd-beam-layer" style={{ transform: `translateY(${(1 - lift) * 58}%)` }}>
@@ -173,49 +171,31 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
                   </g>
                 ))}
               </g>
-              <Beam />
-              {/* Bronze joint caps, set when the beam lands */}
-              <g className="bd-fade" style={{ opacity: placed ? 1 : 0 }}>
-                {[52, 268].map((cx) => (
-                  <g key={cx}>
-                    <rect x={cx - 9} y="60.5" width="18" height="19" rx="1.5" fill="url(#bd-bronze)" stroke="#111115" strokeWidth="1" />
-                    <path d={`M${cx - 6} 65 h12 M${cx - 6} 75 h12`} stroke="#ecc66e" strokeWidth=".9" strokeOpacity=".8" />
-                    <circle cx={cx} cy="70" r="1.6" fill="#ecc66e" />
-                  </g>
-                ))}
-              </g>
+            </svg>
+            <Piece id="beam" className="absolute" style={{ left: pc(20.3), width: pc(279.5), top: `${(60.4 / 200) * 100}%`, height: `${(19.3 / 200) * 100}%`, filter: "drop-shadow(0 5px 4px rgba(0,0,0,.5))" }} />
+            <svg aria-hidden="true" viewBox="0 0 320 200" className="absolute inset-0 h-full w-full overflow-visible">
               {/* The jade chalk mark where the pegs go */}
               <g className="bd-fade" style={{ opacity: placed ? 1 : 0 }}>
-                <rect x={40 + zone.start * 2.4} y="63" width={(zone.end - zone.start) * 2.4} height="14" fill="rgba(111,196,160,.2)" />
+                <rect x={40 + zone.start * 2.4} y="63" width={(zone.end - zone.start) * 2.4} height="14" rx="1.5" fill="rgba(92,235,175,.55)" />
                 <path
                   d={`M${40 + zone.start * 2.4} 60 v20 M${40 + zone.end * 2.4} 60 v20`}
-                  stroke="#6fc4a0"
-                  strokeWidth="1.3"
+                  stroke="#d6ffe9"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
                 />
                 <path d="M40 53 H280" stroke="#d9b465" strokeOpacity=".35" strokeWidth=".9" strokeDasharray="1.5 4" strokeLinecap="round" />
               </g>
-              {/* Pegs driven home (gold) and bruises from missed strikes (vermilion) */}
-              {marks.map((m, k) =>
-                m.hit ? (
-                  <g key={k} transform={`translate(${40 + m.x * 2.4} 70)`}>
-                    <g className="bd-peg">
-                      <circle r="4.2" fill="#2a2016" stroke="#ecc66e" strokeWidth="1.4" />
-                      <circle r="1.6" fill="#ecc66e" />
-                    </g>
-                  </g>
-                ) : (
-                  <path
-                    key={k}
-                    className="bd-peg"
-                    d={`M${40 + m.x * 2.4 - 4} 66 l8 8 M${40 + m.x * 2.4 + 4} 66 l-8 8`}
-                    stroke="#d66054"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                )
-              )}
             </svg>
+            {/* Jade-headed pegs driven home, and bruises from missed strikes */}
+            {marks.map((m, k) => (
+              <span key={k} className="absolute block" style={{ left: pc(40 + m.x * 2.4), top: "35%" }}>
+                {m.hit ? (
+                  <Piece id="peg" className="bd-peg absolute -left-[9px] -top-[9px] h-[18px] w-[18px]" />
+                ) : (
+                  <span className="bd-peg absolute -left-[8px] -top-[8px] h-4 w-4 rounded-full" style={{ background: "radial-gradient(closest-side, #1a0503, rgba(26,5,3,.7) 55%, transparent)" }} />
+                )}
+              </span>
+            ))}
           </div>
         </div>
 
@@ -224,14 +204,14 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           <div aria-hidden="true" className="bd-track">
             <div className="bd-runner" style={{ transform: `translateX(${marker}%)` }}>
               <span key={hits.length} className={`bd-mallet ${hits.length ? "bd-knock" : ""}`}>
-                <Mallet />
+                <Piece id="mallet" className="h-[62px] w-auto" />
               </span>
             </div>
           </div>
         )}
 
-        {placed && <InkBurst key="l" x="16.25%" y="35%" size={50} drops={6} />}
-        {placed && <InkBurst key="r" x="83.75%" y="35%" size={50} drops={6} />}
+        {placed && <InkBurst key="l" x="16.25%" y="35%" size={50} />}
+        {placed && <InkBurst key="r" x="83.75%" y="35%" size={50} />}
         {last && (
           <InkBurst
             key={`h${marks.length}`}
@@ -241,6 +221,7 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
             size={last.hit ? 54 : 40}
           />
         )}
+       </div>
       </div>
 
       <button
@@ -258,99 +239,8 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   );
 };
 
-/** Gradients for the timber, bronze and stone. */
-const TimberDefs: React.FC = () => (
-  <defs>
-    <linearGradient id="bd-post" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stopColor="#1f1810" />
-      <stop offset=".35" stopColor="#5a4630" />
-      <stop offset=".6" stopColor="#3f3020" />
-      <stop offset="1" stopColor="#18120c" />
-    </linearGradient>
-    <linearGradient id="bd-beam" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stopColor="#6e5537" />
-      <stop offset=".45" stopColor="#4c3b28" />
-      <stop offset="1" stopColor="#2a2016" />
-    </linearGradient>
-    <linearGradient id="bd-bronze" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stopColor="#7a6234" />
-      <stop offset=".5" stopColor="#3d3220" />
-      <stop offset="1" stopColor="#2a2620" />
-    </linearGradient>
-    <linearGradient id="bd-stone" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stopColor="#55545a" />
-      <stop offset="1" stopColor="#24242a" />
-    </linearGradient>
-  </defs>
-);
-
-/** A round timber post on a stone drum, crowned with a carved bracket (dou-gong). */
-const Post: React.FC<{ cx: number }> = ({ cx }) => (
-  <g>
-    {/* bracket arm (gong) and block (dou) */}
-    <path
-      d={`M${cx - 22} 78 H${cx + 22} V80.5 Q${cx + 20} 85 ${cx + 15} 85 H${cx - 15} Q${cx - 20} 85 ${cx - 22} 80.5 Z`}
-      fill="url(#bd-beam)"
-      stroke="#111115"
-      strokeWidth="1.2"
-    />
-    <path d={`M${cx - 13} 85 H${cx + 13} L${cx + 10} 92 H${cx - 10} Z`} fill="url(#bd-post)" stroke="#111115" strokeWidth="1.2" />
-    <path d={`M${cx - 18} 81 q3 2 6 0 M${cx + 12} 81 q3 2 6 0`} stroke="#d9b465" strokeOpacity=".45" strokeWidth=".8" fill="none" />
-    {/* shaft */}
-    <rect x={cx - 7.5} y="92" width="15" height="95" fill="url(#bd-post)" stroke="#111115" strokeWidth="1.3" />
-    <path d={`M${cx - 3} 96 C${cx - 1} 120 ${cx - 4} 150 ${cx - 2} 184 M${cx + 3} 98 C${cx + 4} 130 ${cx + 1} 160 ${cx + 3} 184`} stroke="#140f0a" strokeOpacity=".7" strokeWidth=".7" fill="none" />
-    <ellipse cx={cx + 1} cy="140" rx="1.6" ry="3" fill="none" stroke="#140f0a" strokeOpacity=".7" strokeWidth=".7" />
-    {/* carved collar */}
-    <path d={`M${cx - 7.5} 98 h15 M${cx - 7.5} 101 h15`} stroke="#d9b465" strokeOpacity=".5" strokeWidth=".8" />
-    <path d={`M${cx - 4} 99.5 l2 -1 l2 1 l2 -1 l2 1`} stroke="#d9b465" strokeOpacity=".4" strokeWidth=".5" fill="none" />
-    {/* stone drum */}
-    <path
-      d={`M${cx - 11} 186 H${cx + 11} Q${cx + 15} 186 ${cx + 15} 190 V193.5 Q${cx + 15} 196.5 ${cx + 11} 196.5 H${cx - 11} Q${cx - 15} 196.5 ${cx - 15} 193.5 V190 Q${cx - 15} 186 ${cx - 11} 186 Z`}
-      fill="url(#bd-stone)"
-      stroke="#111115"
-      strokeWidth="1.2"
-    />
-    <path d={`M${cx - 12} 189.5 H${cx + 12}`} stroke="#ece6d6" strokeOpacity=".18" strokeWidth=".8" />
-  </g>
-);
-
-/** The cross beam, in its final place (y 62 to 78), with carved cloud-scroll ends. */
-const Beam: React.FC = () => (
-  <g>
-    <path d="M24 62 H296 Q299 62 299 65 V75 Q299 78 296 78 H24 Q21 78 21 75 V65 Q21 62 24 62 Z" fill="url(#bd-beam)" stroke="#111115" strokeWidth="1.4" />
-    <path d="M25 63.6 H295" stroke="#ecc66e" strokeOpacity=".3" strokeWidth=".8" />
-    {/* grain */}
-    <g fill="none" stroke="#1a140d" strokeOpacity=".6" strokeWidth=".7">
-      <path d="M40 67 C90 65.5 120 69 170 67 S250 65.8 288 67.6" />
-      <path d="M34 72.5 C80 74 140 71 190 73 S260 74 292 72" />
-      <path d="M110 69.8 C130 68.5 150 71.5 176 70" strokeOpacity=".4" />
-      <ellipse cx="206" cy="70" rx="4.5" ry="1.8" />
-    </g>
-    {/* cloud-scroll carving at both ends */}
-    <g fill="none" stroke="#d9b465" strokeOpacity=".6" strokeWidth=".9" strokeLinecap="round">
-      <path d="M38 70 c0 -4 -6 -5.5 -8.5 -2.5 c-2 2.6 .4 5.6 3.4 4.8 c2 -.6 2 -3 .3 -3.3" />
-      <path d="M282 70 c0 -4 6 -5.5 8.5 -2.5 c2 2.6 -.4 5.6 -3.4 4.8 c-2 -.6 -2 -3 -.3 -3.3" />
-    </g>
-    <path d="M24 62.5 V77.5 M296 62.5 V77.5" stroke="#140f0a" strokeOpacity=".6" strokeWidth="1.2" />
-  </g>
-);
-
-/** A carpenter's wooden mallet, head down. */
-const Mallet: React.FC = () => (
-  <svg viewBox="0 0 30 40" width="38" height="50" className="overflow-visible">
-    <rect x="13" y="0" width="4" height="24" rx="1.5" fill="#5a4630" stroke="#111115" strokeWidth="1" />
-    <rect x="3" y="22" width="24" height="13" rx="2.5" fill="url(#bd-mallet)" stroke="#111115" strokeWidth="1.2" />
-    <path d="M7 22.5 V34.5 M23 22.5 V34.5" stroke="#ecc66e" strokeWidth="1.2" strokeOpacity=".85" />
-    <path d="M4.5 25 H25.5" stroke="#f3e6c4" strokeOpacity=".25" strokeWidth=".8" />
-    <path d="M15 37 V40" stroke="#ecc66e" strokeWidth="1.4" strokeLinecap="round" strokeOpacity=".9" />
-    <defs>
-      <linearGradient id="bd-mallet" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#7a5e3c" />
-        <stop offset="1" stopColor="#3a2c1e" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+/** A width or place across the 320-wide scene, in %. */
+const pc = (x: number) => `${(x / 320) * 100}%`;
 
 const BUILD_CSS = `
 .bd-stage { background: radial-gradient(120% 100% at 50% 20%, rgba(10,11,14,.02) 0%, rgba(10,11,14,.32) 100%); }
@@ -360,9 +250,9 @@ const BUILD_CSS = `
 @keyframes bdPeg { 0% { opacity: 0; transform: scale(1.8); } 100% { opacity: 1; transform: scale(1); } }
 .bd-track { position: absolute; left: 12.5%; width: 75%; top: 0; height: 29%; pointer-events: none; }
 .bd-runner { position: absolute; inset: 0; will-change: transform; }
-.bd-mallet { position: absolute; left: -19px; bottom: 0; display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+.bd-mallet { position: absolute; left: 0; bottom: 0; display: block; translate: -50% 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
 .bd-knock { animation: bdKnock 260ms cubic-bezier(.16,1,.3,1) both; }
-@keyframes bdKnock { 0% { transform: translateY(0); } 35% { transform: translateY(7px); } 100% { transform: translateY(0); } }
+@keyframes bdKnock { 0% { transform: translateY(-12px); } 30% { transform: translateY(5px); } 100% { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   .bd-peg, .bd-knock { animation: none; }
   .bd-fade { transition: none; }

@@ -116,7 +116,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
         type="button"
         onClick={closeScene}
         aria-label="Close"
-        className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
+        className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full round-lacquer"
       >
         <InkIcon name="close" size={18} />
       </button>
@@ -213,9 +213,9 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                               type="button"
                               disabled={!check.ok}
                               onClick={() => onResolveChoice(idx)}
-                              className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-75"
+                              className="answer pressable"
                             >
-                              <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                              <span aria-hidden className="answer-mark font-heading text-[13px]">
                                 {["壹", "貳", "參", "肆"][idx] ?? "·"}
                               </span>
                               <span className="min-w-0 flex-1">
@@ -223,9 +223,6 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                                 <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
                                   {check.ok ? ch.hint : <><span className="font-semibold text-vermilion">{check.reason}</span> · {ch.hint}</>}
                                 </span>
-                              </span>
-                              <span className="shrink-0 text-[color:var(--book-ink)]">
-                                <InkIcon name="chevronRight" size={18} />
                               </span>
                             </button>
                           );
@@ -380,16 +377,16 @@ const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct:
               {before}% → {after}%
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-white/20">
+          <div className="h-2 bar-groove overflow-hidden rounded-full">
             <div className="h-full" style={{ width: `${(before / full) * 100}%` }}>
-              <div className="cs-bar h-full rounded-full bg-jade" style={{ ["--cs-to" as string]: ours }} />
+              <div className="cs-bar h-full rounded-full bar-jade" style={{ ["--cs-to" as string]: ours }} />
             </div>
           </div>
         </div>
         <div>
           <div className="mb-0.5 text-[11px] font-semibold text-white/90">{target.enemyName}’s line</div>
-          <div className="h-2 overflow-hidden rounded-full bg-white/20">
-            <div className="cs-bar h-full rounded-full bg-vermilion" style={{ ["--cs-to" as string]: 0 }} />
+          <div className="h-2 bar-groove overflow-hidden rounded-full">
+            <div className="cs-bar h-full rounded-full bar-cinnabar" style={{ ["--cs-to" as string]: 0 }} />
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ import type { GameState, JumpTarget } from "../types/game";
 import { LAWS, lawWritten } from "../data/cultivation/laws";
 import { endingFlag } from "./consequences";
 import { crews } from "./buildQueue";
-import { lateTable, maidenRealm, tableOpen } from "./gameTable";
+import { lateTable, maidenRealm, paintedForTable, tableOpen } from "./gameTable";
 import { innerCircle } from "./innerCircle";
 import { REIGN_TALE_TUNING, reignTaleState, taleReady } from "./reignTales";
 import { SPECIALITY_CRAFTS, SPECIALITY_RULES, specialityPending } from "./speciality";
@@ -58,6 +58,8 @@ function person(state: GameState, id: NewsId, now: number): { open: boolean; go?
       return to("work", someone(state, (c) => Boolean(workDef(c)) && Boolean(state.companions.find((x) => x.id === c)?.recruited)), (n) => `Work with ${n}`);
     case "pastimes":
       return to("table", someone(state, (c) => tableOpen(state, c) && !maidenRealm(c) && Boolean(friendOf(c))), (n) => `Time with ${n}`);
+    case "seated":
+      return to("table", someone(state, (c) => tableOpen(state, c) && paintedForTable(c)), (n) => `Sit down with ${n}`);
     case "table":
     case "plays":
       return to("table", someone(state, (c) => tableOpen(state, c) && Boolean(maidenRealm(c))), (n) => `Sit down with ${n}`);

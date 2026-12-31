@@ -8005,6 +8005,25 @@ test("the game table dresses them from the finest pictures, all cut out, a new o
   assert.notEqual(lateDress(state, her, now, 0).url, lateDress(state, her, now, 1).url);
 });
 
+test("the maidens painted for the table: each cut, its edge known, and only maidens", async () => {
+  const INFO = (await import("../src/data/tableFigures.json")).default as Record<string, number[]>;
+  const { maidenRealm, seatAtTable, tableDress, lateDress } = await import("../src/game/gameTable");
+  const dir = "src/art/gemini/tablefigures";
+  const files = readdirSync(dir).map((f) => f.replace(/\.webp$/, ""));
+  assert.deepEqual([...files].sort(), Object.keys(INFO).sort());
+  for (const [key, [ratio, edge, faceX, faceY]] of Object.entries(INFO)) {
+    const m = /^([a-z]+)_(day|night)[12]$/.exec(key);
+    assert.ok(m && maidenRealm(m[1]), key);
+    assert.ok(ratio > 0.5 && ratio < 1.2 && edge > 0.74 && edge < 0.97 && faceX > 0.2 && faceX < 0.8 && faceY > 0.05 && faceY < 0.5, `${key}: ${INFO[key]}`);
+  }
+  // Nobody loses a seat: without such a picture (none are loaded here) they sit as before.
+  const state = normalizeState(fresh());
+  const her = { ...state.companions.find((c) => c.id === "yunxi")!, affection: 100, trust: 100 };
+  const now = Date.UTC(2026, 11, 30);
+  assert.equal(seatAtTable(state, her, now, 4, false).url, tableDress(state, her, now, 4).url);
+  assert.equal(seatAtTable(state, her, now, 4, true, true).url, lateDress(state, her, now, 4, true).url);
+});
+
 test("the maidens’ gossip is whole: every line keyed to what is real, and a view of everyone", async () => {
   const { GOSSIP } = await import("../src/data/tables/gossip");
   const { CHOICE_CONSEQUENCES } = await import("../src/data/consequences/choices");

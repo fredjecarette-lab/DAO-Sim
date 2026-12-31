@@ -48,6 +48,26 @@
   100% { opacity: 0; transform: translate3d(6px, -16px, 0); }
 }
 
+/* A maiden painted for this table (SeatedFigure): she moves about the table's edge, so her arms stay on it. Her shadow falls on the wood. */
+.tb-sit { filter: drop-shadow(0 7px 5px rgb(0 0 0 / 0.5)); animation: tb-sit 5.4s ease-in-out infinite alternate; will-change: transform; }
+@keyframes tb-sit { to { transform: scale(1.004, 1.009); } }
+.tb-sit-nod { animation: tb-sit-nod 0.7s ease-in-out; }
+.tb-sit-laugh { animation: tb-sit-laugh 0.8s ease-in-out; }
+.tb-sit-sulk { animation: tb-sit-sulk 0.95s ease-in-out; }
+.tb-sit-lean { animation: tb-sit-lean 1.3s ease-in-out; }
+.tb-sit-proud { animation: tb-sit-proud 0.9s ease-in-out; }
+@keyframes tb-sit-nod { 40% { transform: scale(1.004, 0.985); } }
+@keyframes tb-sit-laugh { 20%, 60% { transform: scale(1, 1.014) skewX(0.5deg); } 40%, 80% { transform: skewX(-0.5deg); } }
+@keyframes tb-sit-sulk { 30%, 70% { transform: scale(1, 0.984) skewX(1deg); } }
+@keyframes tb-sit-lean { 40%, 75% { transform: scale(1.035); } }
+@keyframes tb-sit-proud { 40%, 70% { transform: scale(1.006, 1.018); } }
+/* Behind an oil painting the room falls out of focus and takes her light. */
+.tb-oil .tb-backdrop img { filter: blur(5px) saturate(0.75) brightness(0.86); transform: scale(1.09); animation: tb-room 16s ease-in-out infinite alternate; will-change: transform; }
+@keyframes tb-room { from { transform: scale(1.09) translate3d(-1.6%, 0, 0); } to { transform: scale(1.09) translate3d(1.6%, 0, 0); } }
+
+/* On a short phone her question comes first, and the games once you have answered it. */
+@media (max-height: 719px) { .tb-oil .tb-games-wait { display: none; } }
+
 /* ---- What they say ---- */
 .tb-words-foot { left: 12px; right: 12px; bottom: 12px; max-width: 460px; margin: 0 auto; }
 .tb-words-side { left: 42%; right: 10px; top: 8px; bottom: 6px; justify-content: center; }
@@ -87,7 +107,7 @@
 .answer.tb-answer { min-height: 38px; border-radius: 9px; padding: 5px 10px 5px 12px; font-size: 13px; font-weight: 600; line-height: 1.25; color: #fff6e3; animation: tb-in 0.35s ease-out both; }
 
 /* ---- The table ---- */
-.tb-table { background: url("../../art/table/table.webp") 50% 0 / cover #140a09; box-shadow: 0 -14px 30px rgb(0 0 0 / 0.55); }
+.tb-table { background: url("../../art/table/table.webp") 50% 0 / cover #140a09; box-shadow: 0 -14px 30px rgb(0 0 0 / 0.55), 0 320px 0 #0d0605; }
 /* Lamplight on the lacquer; at night it is the only light. */
 .tb-table::before {
   content: "";

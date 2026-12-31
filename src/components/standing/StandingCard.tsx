@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { artFor } from "../../data/artRegistry";
 import { HALL_WORK } from "../../data/sectBuildings";
-import { undertakingArtPosition } from "../../data/undertakings/artFocus";
 import { tieOf } from "../../data/ties";
+import { tieArtPosition } from "../../data/ties/artFocus";
+import { undertakingArtPosition } from "../../data/undertakings/artFocus";
 import { personalize } from "../../game/playerName";
 import { placeName, seenNow, standingAt, standingFirst, type StandingThing } from "../../game/standing";
 import { standingWork } from "../../game/standingWork";
@@ -25,7 +26,7 @@ const Line: React.FC<{ text: string; italic?: boolean }> = ({ text, italic }) =>
 /** Its painting, or (a tie's, until it is painted) the place its story ended. */
 const paintingOf = (x: StandingThing, size: "mid" | true): { url?: string; own: boolean; pos?: string } => {
   const own = artFor(x.art[0], x.art[1], size);
-  if (own) return { url: own, own: true, pos: "undertaking" in x.from ? undertakingArtPosition(x.from.undertaking) : undefined };
+  if (own) return { url: own, own: true, pos: "undertaking" in x.from ? undertakingArtPosition(x.from.undertaking) : tieArtPosition(x.from.tie) };
   const t = "tie" in x.from ? tieOf(x.from.tie) : undefined;
   return { url: t && placeArt(t.steps.at(-1)!.place.art, size === true ? true : "mid"), own: false };
 };

@@ -136,7 +136,7 @@ The player sits down to board games with the ten sovereigns of the realms, one a
 table from him**, cut out and set into the scene, with her hands and sleeves resting **on the table's edge and hanging a little over it**,
 so that she really sits there. Two by day and two by night for each.
 
-**Please begin with Yun Xi's four and wait for word:** we try them in the game first. The other nine follow once they fit.
+${has("yunxi_day1") ? "**Yun Xi's four came out just right** and are in the game: build, light and finish every other picture exactly as you did hers." : "**Please begin with Yun Xi's four and wait for word:** we try them in the game first. The other nine follow once they fit."}
 
 ## They are grown women, every one
 This is the thing that has gone wrong most often. **These are rulers in their prime, from 27 to 30,000 years old**, and each must read as

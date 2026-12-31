@@ -4,6 +4,7 @@
 // wishes to grant and, after her first night, a late-night table; everyone else has a round of pitch-pot. There is no limit on playing and
 // nothing is lost by losing: a win lets you ask, a loss lets them ask.
 // Everything lives in GameState.tables (optional: saves keep loading).
+import { artFor } from "../data/artRegistry";
 import { claimsOf, type TableClaim } from "../data/tables/plays";
 import type { Companion, GameState } from "../types/game";
 import { COMPANION_ART_SETS, lingeriePortraits, lingerieUnlocked, looksNow, nightPaintings, openLooks, walkIntimatePaintings } from "../data/companionIllustrations";
@@ -435,6 +436,34 @@ export function tableDress(state: GameState, c: Companion, now: number, seat: nu
   const chosen = wear && openLooks(c, "mid").find((l) => l.slot === wear);
   if (chosen) return { url: chosen.url, slot: chosen.slot };
   return turn(dayPool(c, now), c, seat) ?? { url: c.portraitUrl };
+}
+
+/** A picture painted for the table itself (`tablefigures/<id>_<day1|day2|night1|night2>`): she leans on it, her hands over the edge. */
+export interface TableSeat {
+  url: string;
+  slot?: string;
+  /** Its key in data/tableFigures.json, when it is one of those. */
+  seated?: string;
+}
+const seatedPool = (id: string, late: boolean): TableSeat[] =>
+  [1, 2].flatMap((n) => {
+    const key = `${id}_${late ? "night" : "day"}${n}`;
+    const url = artFor("tablefigures", key);
+    return url ? [{ url, seated: key }] : [];
+  });
+/** Has she been painted for the table? */
+export const paintedForTable = (id: string): boolean => seatedPool(id, false).length > 0;
+/**
+ * What she sits down in at the game table: the pictures painted for it two sittings of three, one of her others (an outfit of the
+ * season, a portrait) the third; an outfit you chose for her always. Who has none sits in the others alone.
+ */
+export function seatAtTable(state: GameState, c: Companion, now: number, seat: number, late: boolean, beaten = false): TableSeat {
+  const pool = seatedPool(c.id, late);
+  const other = (s: number): TableSeat => (late ? lateDress(state, c, now, s, beaten) : tableDress(state, c, now, s));
+  if (!pool.length || (!late && tableProgress(state, c.id).wear)) return other(seat);
+  const k = seat % 3;
+  // Beaten late at night, she shifts in her seat: her other picture.
+  return k === 2 ? other(Math.floor(seat / 3)) : pool[(k + (beaten ? 1 : 0)) % pool.length];
 }
 
 const PEEK_KEY = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.\w+$/, "");

@@ -157,6 +157,8 @@ function catalogueSlots(): Record<string, string[]> {
     undertakings: UNDERTAKINGS.map((u) => u.id),
     // What a story between your people leaves standing in the sect (data/ties; TIES_BRIEF.md): 16:9.
     ties: TIES.map((t) => t.id),
+    // The realm maidens seated at the game table (table/SeatedFigure.tsx; TABLE_FIGURES_BRIEF.md): cut out.
+    tablefigures: REALM_HALLS.flatMap((h) => ["day1", "day2", "night1", "night2"].map((s) => `${h.companionId}_${s}`)),
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.

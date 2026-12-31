@@ -1,4 +1,4 @@
-# Gemini brief: the realm maidens at the game table (40 pictures)
+# Gemini brief: the realm maidens at the game table (36 pictures)
 
 Hello Gemini! This is a standalone brief. Please send your work back as a zip with the folder layout under “What to deliver”.
 
@@ -8,7 +8,7 @@ The player sits down to board games with the ten sovereigns of the realms, one a
 table from him**, cut out and set into the scene, with her hands and sleeves resting **on the table's edge and hanging a little over it**,
 so that she really sits there. Two by day and two by night for each.
 
-**Please begin with Yun Xi's four and wait for word:** we try them in the game first. The other nine follow once they fit.
+**Yun Xi's four came out just right** and are in the game: build, light and finish every other picture exactly as you did hers.
 
 ## They are grown women, every one
 This is the thing that has gone wrong most often. **These are rulers in their prime, from 27 to 30,000 years old**, and each must read as
@@ -50,15 +50,6 @@ night the light named in each line. Her face, hair and colours as on her referen
 - The two day pictures of one woman differ in outfit *and* pose, and so do the two night ones.
 
 ## The pictures
-
-### Fairy Yun Xi · 120 years old, looks 26
-
-Long straight black hair, half pinned with silver and pearl; pale skin, gentle grey-blue eyes; calm, a little shy. Mist blue, white, silver. (`references/yunxi.jpg`)
-
-- `tablefigures/yunxi_day1` · **Day.** A slim, close-fitting gown of mist-blue silk with a high collar of silver lace, long narrow sleeves opening wide at the wrist. *Pose:* Forearms folded on the table, leaning in, head tilted, listening. One wide cuff and the end of a gauze scarf fall over the edge.
-- `tablefigures/yunxi_day2` · **Day.** A sleek white wrap dress crossed at the waist, a silver sash, a sheer pale blue mantle set at the shoulders. *Pose:* Chin on the back of one hand, the other hand lying open on the table toward you, fingertips over the edge. A small smile.
-- `tablefigures/yunxi_night1` · **Night.** *Dress:* outfit 1, given in the chat. *Pose and light:* Cheek resting on her folded arms, looking up, hair poured across the table and over the edge. Moonlight, silver blue.
-- `tablefigures/yunxi_night2` · **Night.** *Dress:* outfit 2, given in the chat. *Pose and light:* Sitting upright, one hand at a lock of hair, the other flat on the table, fingers curled over the edge. Moonlight with one warm lamp from the right.
 
 ### Demoness Chi Lian · 300 years old, looks 25 to 30
 

@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "seated" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,21 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2026-12-31b",
+    date: "31 December",
+    title: "At her table",
+    items: [
+      {
+        id: "seated",
+        glyph: "倚",
+        title: "Painted for the table",
+        what: "Yun Xi now leans on the game table itself, her sleeves and her hair over its edge: two paintings by day and two late at night. The other maidens will follow.",
+        how: ["Sit down with her at the **game table**. The sun and moon in the corner turn day to late night.", "A dress you chose for her still comes first."],
+        needs: "Azure Mist sworn to you",
+      },
+    ],
+  },
   {
     id: "2026-12-31",
     date: "31 December",

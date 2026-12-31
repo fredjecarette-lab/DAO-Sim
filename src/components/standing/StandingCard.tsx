@@ -61,18 +61,20 @@ export const StandingCard: React.FC<{ game: GameState; place: string; className?
   const work = HALL_WORK[place] ? Math.round(standingWork(game, place) * 100) : 0;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={cx("st-slip pressable flex w-full items-center gap-3 rounded-lg bg-paper-2 p-2.5 text-left", className)}>
-        <span className="relative block h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-[#1a1310]">
-          <Shown x={x} size="mid" seal={38} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-2">
-            <span className="min-w-0 truncate font-heading text-[15px] leading-tight text-ink">{personalize(x.name)}</span>
-            {list.length > 1 && <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">+{list.length - 1}</span>}
+      <div className={className}>
+        <button type="button" onClick={() => setOpen(true)} className="st-slip pressable flex w-full items-center gap-3 rounded-lg bg-paper-2 p-2.5 text-left">
+          <span className="relative block h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-[#1a1310]">
+            <Shown x={x} size="mid" seal={38} />
           </span>
-          <span className="mt-1 line-clamp-3 text-[12.5px] italic leading-snug text-ink-2"><Line italic text={seenNow(x, now) ?? x.look} /></span>
-        </span>
-      </button>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className="min-w-0 truncate font-heading text-[15px] leading-tight text-ink">{personalize(x.name)}</span>
+              {list.length > 1 && <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">+{list.length - 1}</span>}
+            </span>
+            <span className="mt-1 line-clamp-3 text-[12.5px] italic leading-snug text-ink-2"><Line italic text={seenNow(x, now) ?? x.look} /></span>
+          </span>
+        </button>
+      </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="Made here" subtitle={[placeName(place), work ? `+${work}% ${HALL_WORK[place]}` : ""].filter(Boolean).join(" · ")}>
         <div className="space-y-5 pb-2">
           {list.map((k) => {

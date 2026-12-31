@@ -164,8 +164,8 @@
 @keyframes tb-leaf-l { to { transform: translate3d(-101%, 0, 0); } }
 @keyframes tb-leaf-r { to { transform: translate3d(101%, 0, 0); } }
 /* The hour, named for a moment beside the sun or the moon. */
-.tb-hour { position: absolute; left: 0; top: calc(100% + 8px); height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid rgb(217 171 98 / 0.6); background: rgb(24 14 12 / 0.92); font-size: 12px; font-weight: 700; line-height: 24px; white-space: nowrap; color: #ffe3ac; pointer-events: none; animation: tb-hour 2s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
-@keyframes tb-hour { 0% { opacity: 0; transform: translate3d(0, -8px, 0); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.tb-hour { position: absolute; left: calc(100% + 6px); top: 7px; height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid rgb(217 171 98 / 0.6); background: rgb(24 14 12 / 0.92); font-size: 12px; font-weight: 700; line-height: 24px; white-space: nowrap; color: #ffe3ac; pointer-events: none; animation: tb-hour 2s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes tb-hour { 0% { opacity: 0; transform: translate3d(-8px, 0, 0); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .tb-daynight { color: #ffd98f; animation: tb-rise-sky 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes tb-rise-sky { from { opacity: 0; transform: translate3d(0, 12px, 0) rotate(-70deg) scale(0.6); } to { opacity: 1; transform: none; } }
 

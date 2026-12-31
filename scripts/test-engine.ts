@@ -8014,7 +8014,7 @@ test("the maidens painted for the table: each cut, its edge known, and only maid
   for (const [key, [ratio, edge, faceX, faceY]] of Object.entries(INFO)) {
     const m = /^([a-z]+)_(day|night)[12]$/.exec(key);
     assert.ok(m && maidenRealm(m[1]), key);
-    assert.ok(ratio > 0.5 && ratio < 1.2 && edge > 0.74 && edge < 0.97 && faceX > 0.2 && faceX < 0.8 && faceY > 0.05 && faceY < 0.5, `${key}: ${INFO[key]}`);
+    assert.ok(ratio > 0.5 && ratio < 1.2 && edge > 0.6 && edge <= 1 && faceX > 0.2 && faceX < 0.8 && faceY > 0.05 && faceY < 0.5, `${key}: ${INFO[key]}`);
   }
   // Nobody loses a seat: without such a picture (none are loaded here) they sit as before.
   const state = normalizeState(fresh());

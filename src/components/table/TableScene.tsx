@@ -63,7 +63,7 @@ import type { MinigameParams, MinigameResult } from "../minigames/types";
 import { InkIcon, cx, useSceneLayer } from "../ui";
 import { LOUD_CUES } from "../../game/tableGames/cues";
 import { playLines, type TableClaim } from "../../data/tables/plays";
-import { SeatedFigure, TABLE_GLIDE } from "./SeatedFigure";
+import { LEAST_PAD, SeatedFigure, TABLE_GLIDE } from "./SeatedFigure";
 import { TableFigure, type FigureAct } from "./TableFigure";
 import { Stone, tableArt } from "./games/art";
 import { CraneGame } from "./games/CraneGame";
@@ -329,7 +329,7 @@ export const TableScene: React.FC<{
   const across = useRef<HTMLDivElement>(null);
   const table = useRef<HTMLDivElement>(null);
   /** How far a seated maiden's hands hang onto the wood: what lies on it starts below them. */
-  const [hang, setHang] = useState(0);
+  const [hang, setHang] = useState(LEAST_PAD);
   // The table grows and shrinks with what lies on it: its edge, and she with it, glide there; the things on it stay put.
   const tall = useRef(0);
   useLayoutEffect(() => {
@@ -532,8 +532,8 @@ export const TableScene: React.FC<{
       {/* The table. */}
       <div ref={table} className={cx("tb-table relative z-[3] shrink-0", playing && "tb-table-play", phase === "play" && which === "shogi" && "tb-table-shogi")}>
         <span aria-hidden className="tb-edge absolute inset-x-0 top-0" />
-        {dress.seated && <SeatedFigure key={dress.seated} id={dress.seated} url={dress.url} alt={c.name} act={gesture} room={across} onHang={setHang} />}
-        <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5" style={dress.seated && !playing ? { paddingTop: Math.max(20, hang + 4) } : undefined}>
+        {dress.seated && <SeatedFigure key={dress.seated} id={dress.seated} url={dress.url} alt={c.name} act={gesture} room={across} pad={playing ? 0 : hang} onPad={setHang} />}
+        <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5" style={dress.seated && !playing ? { paddingTop: hang } : undefined}>
           {phase === "play" && Game && (
             <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} onBeat={onBeat} onEnd={onEnd} />
           )}

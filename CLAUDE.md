@@ -284,8 +284,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   rim, hands, sleeves and hair over it, on the left with her words beside her; the figure lives in the table, moves about its edge, and never
   sizes what sizes it (a loop). Two sittings of three (`seatAtTable`), a chosen dress always first. Gemini sends them on flat grey: cut with
   `python3 scripts/table-figures.py <folder> <lbpcascade_animeface.xml>` (writes the pictures and `data/tableFigures.json`), never art-intake.
-  Yun Xi's four are in (31 Dec 2026); the rest: `TABLE_FIGURES_BRIEF.md`, from `npx tsx scripts/table-figures-brief.ts`. The night outfits are the
-  owner's to give Gemini in the chat. When more land, update the What's new line.
+  All forty are in (31 Dec 2026). By hand in that script: a face it misses, boxes to clear, the edge, and who is mirrored (`FLIP`: what would lie
+  off the left of the screen). A new maiden: `TABLE_FIGURES_BRIEF.md`, from `npx tsx scripts/table-figures-brief.ts`; the night outfits are the
+  owner's to give Gemini in the chat.
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.

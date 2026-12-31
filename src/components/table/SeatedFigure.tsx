@@ -10,6 +10,7 @@ const RIM = -4;
 /** Where her face stands across the scene. */
 const AT = 0.24;
 const WIDE = 0.8;
+export const LEAST_PAD = 20;
 /** How the table's edge moves when what lies on it changes, and she with it. */
 export const TABLE_GLIDE: KeyframeAnimationOptions = { duration: 460, easing: "cubic-bezier(0.33, 0, 0.2, 1)" };
 
@@ -24,13 +25,19 @@ export const SeatedFigure: React.FC<{
   alt: string;
   act?: { kind: FigureAct; n: number } | null;
   room: React.RefObject<HTMLElement | null>;
-  /** How far her hands hang below the table's top. */
-  onHang?: (px: number) => void;
-}> = ({ id, url, alt, act, room, onHang }) => {
+  /** The wood kept free under her hands, in px; 0 while a game lies there. */
+  pad: number;
+  onPad: (px: number) => void;
+}> = ({ id, url, alt, act, room, pad, onPad }) => {
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const kept = useRef(pad);
+  kept.current = pad;
+  // The room above the table and the wood kept free under her hands, as one: the two share it between them, whatever she takes.
   const read = useCallback(() => {
     const el = room.current;
-    if (el) setSize((s) => (s && s.w === el.clientWidth && s.h === el.clientHeight ? s : { w: el.clientWidth, h: el.clientHeight }));
+    if (!el) return;
+    const [w, h] = [el.clientWidth, el.clientHeight + kept.current];
+    setSize((s) => (s && s.w === w && s.h === h ? s : { w, h }));
   }, [room]);
   useLayoutEffect(() => {
     if (!room.current) return;
@@ -43,12 +50,14 @@ export const SeatedFigure: React.FC<{
   const [ratio, edge, faceX] = INFO[id] ?? [0.8, 0.85, 0.5, 0.15];
   // As tall as the room above the table, but never past WIDE of the scene: her words stand beside her.
   const most = size ? (Math.min(size.w, 520) * WIDE) / ratio : 0;
-  const high = size ? Math.min((size.h * 0.98) / edge, most) : 0;
+  const above = edge / 0.98;
+  const high = !size ? 0 : pad ? Math.min(most, size.h / (above + 1 - edge), (size.h - LEAST_PAD) / above) : Math.min(most, size.h / above);
   const wide = high * ratio;
   useLayoutEffect(() => {
-    // Reckoned at her largest: from her size now, the room it leaves her would change her size again, round and round.
-    if (most) onHang?.(Math.round(most * (1 - edge)) + RIM);
-  }, [most, edge, onHang]);
+    if (high && pad) onPad(Math.max(LEAST_PAD, Math.round(high * (1 - edge))));
+  }, [high, edge, pad, onPad]);
+  // She comes in once her picture is there.
+  const [shown, setShown] = useState("");
   // A new size grows out of the old one, about her face and the table's edge.
   const body = useRef<HTMLDivElement>(null);
   const was = useRef(0);
@@ -61,10 +70,10 @@ export const SeatedFigure: React.FC<{
   const left = size!.w * AT - faceX * wide;
   return (
     <div className="tb-seated pointer-events-none absolute inset-x-0" style={{ top: RIM }}>
-      <div className="tb-in absolute" style={{ left, top: -high * edge, width: wide, height: high }}>
+      <div className={cx("absolute", shown === url ? "tb-in" : "opacity-0")} style={{ left, top: -high * edge, width: wide, height: high }}>
         <div ref={body} className="h-full w-full" style={{ transformOrigin: `${faceX * 100}% ${edge * 100}%` }}>
           <div key={act?.n ?? 0} className={cx("h-full w-full", act && `tb-sit-${act.kind}`)} style={{ transformOrigin: `50% ${edge * 100}%` }}>
-            <img src={url} alt={alt} draggable={false} decoding="async" className="tb-sit h-full w-full max-w-none" data-ambient="" style={{ transformOrigin: `50% ${edge * 100}%` }} />
+            <img src={url} ref={(el) => void (el?.complete && el.naturalWidth && setShown(url))} onLoad={() => setShown(url)} alt={alt} draggable={false} decoding="async" className="tb-sit h-full w-full max-w-none" data-ambient="" style={{ transformOrigin: `50% ${edge * 100}%` }} />
           </div>
         </div>
       </div>

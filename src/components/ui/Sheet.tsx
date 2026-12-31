@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
-import { EASE_INK } from "./Motion";
+import { EASE_GLIDE, GLIDE_IN, GLIDE_OUT } from "./Motion";
 import { useWindowReady } from "./useWindowReady";
 import { backdropCarriesOver, claimEscape, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
@@ -188,8 +188,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         onClick={onClose}
         initial={{ opacity: carry ? 1 : 0 }}
         animate={{ opacity: ready || carry ? 1 : 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.26, ease: EASE_INK }}
+        exit={{ opacity: 0, transition: { duration: GLIDE_OUT, ease: EASE_GLIDE } }}
+        transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       />
       </div>
       <div ref={wrapRef} className="relative flex w-full max-w-[520px] justify-center" style={{ willChange: "transform" }}>
@@ -217,8 +217,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         // frame from JavaScript and drop frames then: the sheet jumped in half-way up).
         initial={{ transform: "translateY(100%)" }}
         animate={{ transform: ready ? "translateY(0%)" : "translateY(100%)" }}
-        exit={{ transform: "translateY(100%)" }}
-        transition={{ duration: 0.26, ease: EASE_INK }}
+        exit={{ transform: "translateY(100%)", transition: { duration: GLIDE_OUT, ease: EASE_GLIDE } }}
+        transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       >
         {/* The handle and the header are the grip: pull down to close. */}
         <div {...grab} className="shrink-0 cursor-grab select-none active:cursor-grabbing">
@@ -317,11 +317,11 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       initial={{ opacity: 0, transform: "translateY(28px)" }}
       animate={
         ready
-          ? { opacity: 1, transform: "translateY(0px)", pointerEvents: "auto", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
+          ? { opacity: 1, transform: "translateY(0px)", pointerEvents: "auto", transition: { duration: GLIDE_IN, ease: EASE_GLIDE, opacity: { duration: 0 } } }
           : { opacity: 0, transform: "translateY(28px)", pointerEvents: "auto" }
       }
-      exit={{ opacity: 0, transform: "translateY(16px)", pointerEvents: "none" }}
-      transition={{ duration: 0.26, ease: EASE_INK }}
+      exit={{ opacity: 0, transform: "translateY(20px)", pointerEvents: "none", transition: { duration: 0.3, ease: EASE_GLIDE } }}
+      transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       style={{
         top: "var(--topbar-bottom, 0px)",
         backgroundColor: "var(--paper)",

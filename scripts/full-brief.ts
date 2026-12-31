@@ -190,6 +190,14 @@ const parts: Part[] = [];
   parts.push({ dir: "20_couples", title: "Pairs", brief: "COUPLES_BRIEF.md", n: count(log), note: "an oil painting of each pair of companions whose stories entwine or who share a night" });
 }
 
+// 21. What you made together: one painting for each finished undertaking (references: figure, portrait, place).
+{
+  const zip = path.join(stage, "undertakings.zip");
+  const log = tsx("undertakings-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "21_undertakings"));
+  parts.push({ dir: "21_undertakings", title: "Undertakings", brief: "UNDERTAKINGS_BRIEF.md", n: count(log), note: "what each companion and the Sovereign made together, the reward of their long story" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
@@ -225,6 +233,7 @@ const readme = [
   "sworn/<companion id>.webp",
   "campaign/<realm id>_<1|2|3>.webp",
   "couples/<idA>_<idB>.webp",
+  "undertakings/<companion id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { artFor, faceFor, thumbFor } from "../../data/artRegistry";
 import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
 import { shortName } from "../../data/domains";
-import { friendOf } from "../../data/tables/friends";
+import { pastimeOf } from "../../data/tables/pastimes";
 import { tableWords, type TableAsk, type TableGame, type TableReply, type TableTalk, type TableWish } from "../../data/tables";
 import { markArtSeen } from "../../game/artSeen";
 import {
@@ -32,6 +32,7 @@ import {
   pastimeLine,
   pastimeTalk,
   peekCards,
+  peekHints,
   roundLine,
   satDown,
   tableAsks,
@@ -92,7 +93,7 @@ interface Round {
   pays: string;
 }
 /** What the panel under them shows once a round is over. */
-type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "claim"; claim: TableClaim; card: { key: string; url: string } | null; paid?: boolean } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
+type After = { kind: "prize" } | { kind: "asks" } | { kind: "dress"; list: TableDress[] } | { kind: "peek"; cards: { key: string; url: string }[]; hints: string[]; open: number | null } | { kind: "question"; talk: TableTalk } | { kind: "claim"; claim: TableClaim; card: { key: string; url: string } | null; paid?: boolean } | { kind: "wish"; wish: TableWish } | { kind: "rest" };
 
 /** What each of the musicians plays beside your guqin. */
 const VOICES: Record<string, DuetVoice> = { liuqing: "flute", shuyao: "bells" };
@@ -131,7 +132,7 @@ export const TableScene: React.FC<{
   const [phase, setPhase] = useState<Phase>("seat");
   const [which, setWhich] = useState<TableGame | null>(null);
   /** Their own pastime, going on: a duet at this table, or one of the minigames with them beside you. */
-  const pastime = friendOf(c.id)?.pastime;
+  const pastime = pastimeOf(c.id);
   const [doing, setDoing] = useState<{ n: number; start: string; mid: string[]; params: MinigameParams } | null>(null);
   const duet = Boolean(doing && pastime && PASTIME[pastime.kind].game === "duet");
   const playing = phase === "play" || duet;
@@ -180,10 +181,13 @@ export const TableScene: React.FC<{
     return list[at % list.length];
   };
 
+  /** The hour named beside the sun or the moon for a moment, each time it is changed. */
+  const [hour, setHour] = useState(0);
   const sitLate = (v: boolean) => {
     if (v === late) return;
     haptic.turn();
     setLate(v);
+    setHour((n) => n + 1);
     setDress((v ? lateDress : tableDress)(game, c, Date.now(), seat));
     const l = line(v ? "night" : "day", v ? words.greet.night : words.greet.day);
     if (l) speak(l, "lean", v ? "♥" : undefined);
@@ -443,8 +447,13 @@ export const TableScene: React.FC<{
 
       <header className="relative z-[4] flex items-center gap-2 px-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}>
         {phase === "seat" && !duet && canLate && words.greet.night ? (
-          <button type="button" data-haptic="none" aria-label={late ? "By day" : "Late night"} onClick={() => sitLate(!late)} className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
+          <button type="button" data-haptic="none" aria-label={late ? "By day" : "Late night"} onClick={() => sitLate(!late)} className="pressable relative grid h-10 w-10 shrink-0 place-items-center rounded-full round-lacquer">
             <DayNight key={String(late)} night={late} />
+            {hour > 0 && (
+              <span key={hour} aria-hidden className="tb-hour">
+                {late ? "Late night" : "By day"}
+              </span>
+            )}
           </button>
         ) : phase === "seat" && !duet ? (
           <span className="h-10 w-10 shrink-0" />
@@ -558,7 +567,8 @@ export const TableScene: React.FC<{
                   <button type="button" onClick={together} className="tb-game tb-pastime pressable">
                     <span aria-hidden className="tb-pastime-seal font-heading">{PASTIME[pastime.kind].glyph}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-heading text-[16px] leading-tight text-white">{pastime.title}</span>
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#f2c152]">Together</span>
+                      <span className="mt-0.5 block font-heading text-[16px] leading-tight text-white">{pastime.title}</span>
                       <span className="mt-0.5 block truncate text-[11.5px] font-semibold text-white/75">{pastime.place}</span>
                     </span>
                     {p.pastime ? <Pips best={p.pastime.best} /> : <span className="shrink-0 text-[11px] font-bold text-[#f2c152]">New</span>}
@@ -595,7 +605,7 @@ export const TableScene: React.FC<{
                       title="A peek"
                       warm
                       onTap={() => {
-                        setAfter({ kind: "peek", cards, open: null });
+                        setAfter({ kind: "peek", cards, hints: peekHints(words, p.peeks?.length ?? 0), open: null });
                         speak(line("offer", words.peek!.offer)!, "lean", "♥");
                       }}
                     />
@@ -641,34 +651,33 @@ export const TableScene: React.FC<{
               )}
 
               {after.kind === "peek" && (
-                <div className="tb-fan flex justify-center">
-                  {after.cards.map((x, i) => (
-                    <button
-                      key={x.key}
-                      type="button"
-                      data-haptic="none"
-                      aria-label={`Card ${i + 1}`}
-                      disabled={after.open !== null}
-                      onClick={() => {
-                        haptic.turn();
-                        setAfter({ ...after, open: i });
-                        act((prev) => tookPeek(prev, c.id, x.key));
-                        window.setTimeout(() => {
-                          markArtSeen(x.url);
-                          haptic.rare();
-                          setFull(x.url);
-                        }, 900);
-                      }}
-                      className={cx("tb-card relative", after.open === i && "tb-card-open", after.open !== null && after.open !== i && "tb-card-away")}
-                      style={{ "--r": `${(i - 1) * 7}deg`, "--y": `${Math.abs(i - 1) * 8}px` } as React.CSSProperties}
-                    >
-                      <span className="tb-card-in absolute inset-0">
-                        <span className="tb-card-back absolute inset-0 grid place-items-center rounded-lg font-heading">{look.glyph ?? "夜"}</span>
-                        <span className="tb-card-front absolute inset-0 overflow-hidden rounded-lg">{after.open === i && <img src={thumbFor(x.url)} alt="" className="h-full w-full object-cover object-top" />}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                after.open === null ? (
+                  // Three things she might show you, in her own words; you say which.
+                  <div className="space-y-2">
+                    {after.cards.map((x, i) => (
+                      <button
+                        key={x.key}
+                        type="button"
+                        data-haptic="none"
+                        onClick={() => {
+                          haptic.turn();
+                          setAfter({ ...after, open: i });
+                          act((prev) => tookPeek(prev, c.id, x.key));
+                          window.setTimeout(() => {
+                            markArtSeen(x.url);
+                            haptic.rare();
+                            setFull(x.url);
+                          }, 1500);
+                        }}
+                        className="answer answer-night tb-answer pressable w-full"
+                      >
+                        {personalize(after.hints[i])}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <Behind url={after.cards[after.open].url} className="mx-auto w-[38%] max-w-[148px]" />
+                )
               )}
 
               {after.kind === "question" && (
@@ -694,14 +703,7 @@ export const TableScene: React.FC<{
               {after.kind === "claim" && (
                 <div className="tb-in flex items-center gap-3">
                   {after.card && (
-                    <div aria-hidden className="tb-claim shrink-0">
-                      <span className="tb-card-in absolute inset-0">
-                        <span className="tb-card-back absolute inset-0 grid place-items-center rounded-lg font-heading">{look.glyph ?? "夜"}</span>
-                        <span className="tb-card-front absolute inset-0 overflow-hidden rounded-lg">
-                          <img src={thumbFor(after.card.url)} alt="" className="h-full w-full object-cover object-top" />
-                        </span>
-                      </span>
-                    </div>
+                    <Behind url={after.card.url} className="w-[31%] max-w-[128px] shrink-0" />
                   )}
                   <div className="min-w-0 flex-1 space-y-2">
                     <p className="px-1 text-[14px] italic leading-relaxed text-white"><Said text={after.claim.line} /></p>
@@ -781,6 +783,15 @@ const Pips: React.FC<{ best: number }> = ({ best }) => (
       <i key={min} className={cx("dt-bead", best >= min && "dt-bead-lit")} />
     ))}
   </span>
+);
+
+/** A lacquer screen in two leaves, and her behind it: the leaves slide apart. */
+const Behind: React.FC<{ url: string; className?: string }> = ({ url, className }) => (
+  <div aria-hidden className={cx("tb-behind relative overflow-hidden rounded-lg", className)}>
+    <img src={thumbFor(url)} alt="" decoding="async" className="h-full w-full object-cover object-top" />
+    <span className="tb-leaf tb-leaf-l absolute inset-y-0 left-0 w-1/2" />
+    <span className="tb-leaf tb-leaf-r absolute inset-y-0 right-0 w-1/2" />
+  </div>
 );
 
 /** The sun by day, the moon late at night (a phone's own sign for it), rising into place. */

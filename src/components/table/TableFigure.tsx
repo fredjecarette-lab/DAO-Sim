@@ -12,6 +12,10 @@ const MASK_BY_KEY = new Map(Object.entries(MASKS).map(([p, url]) => [p.split("/"
 /** Where the face is, as fractions of the picture (centre x, centre y, height), and the picture's height over its width. */
 const FACES = CUTOUTS as unknown as Record<string, [cx: number, cy: number, h: number, ratio: number]>;
 
+/** On a card: the whole head with its crown, and the shoulders, never cut at the hair (owner, 31 Dec 2026: “not half cut off”). */
+export const CARD_FACE = 0.34;
+export const CARD_EYE = 0.45;
+
 const keyOf = (url: string) => url.split("/").pop()!.replace(/\.\w+$/, "");
 
 export type FigureAct = "nod" | "laugh" | "sulk" | "lean" | "proud";
@@ -49,8 +53,11 @@ export const TableFigure: React.FC<{
     const [fx, fy, fh, ratio] = face;
     // The face about a third of the box, never blown up past what the picture holds, and the picture always reaching the table.
     const want = Math.min(118, size.h * share, fh * 1200 * 0.62);
-    const eye = Math.max(size.h * eyeAt, want * (share > 0.4 ? 1.05 : 1.35));
-    const f = Math.max(want, (fh * (size.h - eye)) / (1 - fy));
+    let eye = Math.max(size.h * eyeAt, want * (share > 0.4 ? 1.05 : 1.35));
+    const reach = (e: number) => Math.max(want, (fh * (size.h - e)) / (1 - fy));
+    // On a card, a close portrait comes down until its crown is in the picture.
+    if (share === CARD_FACE) eye = Math.max(eye, Math.min(size.h * 0.6, reach(eye) * 1.42));
+    const f = reach(eye);
     const h = f / fh;
     const w = h / ratio;
     const m = `url("${mask}")`;

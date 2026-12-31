@@ -38,9 +38,13 @@ import { getArrivalScene } from "../data/guidedDialogue";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
 import { HouseholdPanel, householdSummary } from "./companions/HouseholdPanel";
 import { PulseTab, type CourtPair } from "./companions/PulseTab";
+import { ReignTalesPanel } from "./reign/ReignTalesPanel";
+import { FavoursPanel } from "./visit/FavourCard";
+import { UndertakingsPanel } from "./undertakings/UndertakingsPanel";
+import { storiesWaiting } from "../game/stories";
 import { isMilestoneMet } from "./companions/shared";
 
-export type CompSubTab = "roster" | "pavilion" | "pulse";
+export type CompSubTab = "roster" | "stories" | "pavilion" | "pulse";
 export type RosterFilter = "visitors" | "active" | "upcoming" | "domains";
 export type { CompanionPageTab };
 
@@ -123,7 +127,7 @@ interface CompanionsViewProps {
   onRequestedPageTabUsed?: () => void;
 }
 
-const SUB_TABS: CompSubTab[] = ["roster", "pavilion", "pulse"];
+const SUB_TABS: CompSubTab[] = ["roster", "stories", "pavilion", "pulse"];
 
 export const CompanionsView: React.FC<CompanionsViewProps> = ({
   gameState,
@@ -738,8 +742,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       <RibbonTabs<CompSubTab>
         tabs={[
           { id: "roster", label: "Roster", badge: unreadIds.length },
+          { id: "stories", label: "Stories", badge: storiesWaiting(gameState, Date.now()) },
           { id: "pavilion", label: "Gatherings" },
-          { id: "pulse", label: "Living Pulse", badge: unresolvedPulses },
+          { id: "pulse", label: "Pulse", badge: unresolvedPulses },
         ].filter((t) => subTabOpen(gameState, "companions", t.id)) as { id: CompSubTab; label: string; badge?: number }[]}
         value={subTab}
         onChange={setSubTab}
@@ -752,6 +757,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           <FadeSwitch switchKey={openCompanion ? `page_${openCompanion.id}` : "list"} index={openCompanion ? 1 : 0}>
             {rosterBody}
           </FadeSwitch>
+        )}
+
+        {subTab === "stories" && (
+          <div className="space-y-4">
+            <UndertakingsPanel game={gameState} />
+            <FavoursPanel game={gameState} />
+            <ReignTalesPanel game={gameState} />
+          </div>
         )}
 
         {subTab === "pavilion" && (

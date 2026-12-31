@@ -546,16 +546,17 @@ export const TABLE_YEMO: TableWords = {
   ],
   peek: {
     offer: [
-      `You’ve earned a vice, villain. *Three cards, face down, fanned on her palm.* I’m on the other side of all three. Turn one. Don’t rush; I dislike being rushed.`,
-      `The painter was blindfolded. That’s a lie, she saw everything, and she’s now very rich. One of these is yours to look at. Which?`,
-      `I don’t know which is which either. I had Shu Yao shuffle them, and she’s still blushing, and she’s a ghost. Choose, darling.`,
-      `A prize for a man who made me stay to the end. They’re quite disgraceful. I supervised. Pick one, and let me watch your face.`,
+      `You’ve earned a vice, villain. *She rises, and it takes her a long and lovely time.* I’m going behind that curtain. Tell me what I’m to come out in. Don’t rush; I dislike being rushed.`,
+      `I’ve a room full of things that were given to me by people who hoped to see them on. Nobody ever has. One of them’s yours to look at. Which?`,
+      `Shu Yao helped me choose what to bring tonight, and she’s still blushing, and she’s a ghost. What shall it be, darling? You decide. I’ll deny nothing.`,
+      `A prize for a man who made me stay to the end. I’ve something quite disgraceful in mind. I’ve several. Choose one, and let me watch your face when I’m in it.`,
     ],
     after: [
-      `There! That’s the look. I’ve sat for four hundred portraits, darling, and that’s the first one that did what I wanted.`,
+      `There! That’s the look. Four hundred men have written poems about that look, darling, and yours is the first that I ever wanted to earn.`,
       `You’re thinking that’s a trick of the light. It isn’t. You may come and check. Bring the lamp.`,
-      `Mm, that one. I was laughing just after it. She’d dropped the brush, and I’d a cramp in my foot. Doesn’t it look regal?`,
-      `Give it here. No? *She counts your heartbeats, two fingers at your wrist.* Oh, villain. I ought to have done this instead of wars.`,
+      `Mm. Stay just as you are. I caught my heel in the curtain as I came out, and you never noticed. It’s the most flattering thing that anyone’s ever done.`,
+      `Shall I go and change back? No? *She counts your heartbeats, two fingers at your wrist.* Oh, villain. I ought to have done this instead of wars.`,
     ],
+    hints: [`Whatever I’d wear for nobody`, `The disgraceful one`, `Something an empire was promised`, `What I sleep in, when I sleep`, `Something you’ll have to lean closer for`, `My choice, darling. Trust me`],
   },
 };

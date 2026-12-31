@@ -40,14 +40,14 @@ export const FRIEND_HUAQIAN: FriendWords = {
     ],
     night: [
       {
-        line: `Guild took a hand from whoever lost. I’ll take yours. *She lays it flat, palm up, and slides one painted card on to it.* Turn that. Slowly. I want to feel it in your wrist.`,
+        line: `Guild took a hand from whoever lost. I’ll take yours. *She lays it flat, palm up, and puts the end of her sash in it.* Pull. Slowly. I want to feel it in your wrist.`,
         pay: ["Slowly, then", "My wrist gives me away"],
-        back: `There. *Two fingers, just where the vein is.* Like a rabbit. Over a bit of paint. I’m sitting right here, you know. Warmer than paint.`,
+        back: `There. *Two fingers, just where the vein is.* Like a rabbit. Over a bit of silk. I’m right here, you know. Warmer than silk.`,
       },
       {
-        line: `Took off a knife for each round you lost. None left. *She’s frowning at an empty belt.* Didn’t plan for that. So. This instead. It was under the last sheath. Look at it before I change my mind.`,
-        pay: ["Don’t change your mind", "You kept it there?"],
-        back: `Kept it where nobody lives to look. *Her ears have gone pink to the tips.* You lived. You’ve looked. Now come round this side of the table and be quiet.`,
+        line: `Took off a knife for each round you lost. None left. *She’s frowning at an empty belt.* Didn’t plan for that. So. The belt, then. And you get to see what I wear under it. Look, before I change my mind.`,
+        pay: ["Don’t change your mind", "You wore that all evening?"],
+        back: `All evening. Where nobody lives to look. *Her ears have gone pink to the tips.* You lived. You’ve looked. Now come round this side of the table and be quiet.`,
       },
     ],
   },

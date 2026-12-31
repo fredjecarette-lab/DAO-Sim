@@ -546,16 +546,17 @@ export const TABLE_LENGSHUANG: TableWords = {
   ],
   peek: {
     offer: [
-      `I sat for a painter. She is ninety, and has sworn on the lake. *Three cards, face down, exactly parallel.* You played well. You may turn over one. One.`,
-      `These are not for the archive. I could not think where to put them. You have earned a look. Choose, quickly, before I am a queen again.`,
-      `Three cards. I am in all of them. I am cold in none of them. Turn one, Sovereign. I shall be looking at the ceiling.`,
-      `This is your prize for the last game. I shuffled them so that I would not know either. My heart is behaving absurdly. Choose.`,
+      `You played well. I have a chest that my maids believe to be full of winter curtains. It is not. *She is looking slightly over your head.* Say what you would like, and I shall put it on. Once.`,
+      `I had some things made. They are not for the court. I could not think whom they were for, and then I could. Choose, quickly, before I am a queen again.`,
+      `I should like to show you something. I am in it. I am not cold in it. You may decide which, Sovereign, and I shall be behind the screen with my heart behaving absurdly.`,
+      `This is your prize for the last game. I have rehearsed coming round that screen. I fell over the lamp. Nevertheless. What would you have me wear?`,
     ],
     after: [
-      `You have stopped blinking. I shall take that as a verdict. *She squares the cards, not quite steadily.* I was thinking of you. She told me to think of something warm.`,
+      `You have stopped blinking. I shall take that as a verdict. *She does not know what to do with her hands, and lets you see it.* I was thinking of you while I dressed. It did not make it quicker.`,
       `Well? No. Do not say anything. Your ears have said it. I am going to be impossible about this for days.`,
-      `I looked at that one for a long time. I did not know that I had a back like that. I thought that someone ought to be told.`,
-      `That is all. *It is not; she has not put the other two away.* They are improved by being won, I think. Do it again some time. Soon.`,
+      `I looked in the glass for a long time. I did not know that I had a back like that. I thought that someone ought to be told.`,
+      `That is all. *It is not; she has not gone back behind the screen.* It is improved by being looked at, I think. The frost on the window has melted. That was not the lamp.`,
     ],
+    hints: [`Something from the winter chest`, `What I had made in secret`, `The one I have never dared`, `Something that is not at all warm`, `What a queen may not wear`, `I shall surprise you. I have practised`],
   },
 };

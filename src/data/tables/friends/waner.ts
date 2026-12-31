@@ -91,14 +91,14 @@ export const FRIEND_WANER: FriendWords = {
     ],
     night: [
       {
-        line: "I won, and I’ve sent the audience home. Now, there’s a portrait here that I’ve never let the box office have. *A card turns over between her two fingers, slowly, like the end of a scene.* One performance, {name}. One seat.",
+        line: "I won, and I’ve sent the audience home. Now, there’s a costume here that I’ve never let the box office see. *Her robe comes off her shoulder, slowly, like the end of a scene.* One performance, {name}. One seat.",
         pay: ["I’ll take the seat", "Is there an interval?"],
         back: "No interval~ *Then the purr goes out of her voice, and what’s left is quieter and rather better.* I used to think that the trick was to be looked at. It isn’t. It’s wanting the person to look. Hold the lamp nearer.",
       },
       {
-        line: "You’ve lost, darling, so you must guess. One of these cards is the woman I play, and the other’s only me, with my hair in a state. *She turns up one, and watches you, not the card.* Well? Which have you got?",
+        line: "You’ve lost, darling, so you must guess. *She lets down her hair, and wipes the red from her mouth with her thumb, and leans into the lamplight.* Is this the woman I play, or is it only me, in a state? Well? Which have you got?",
         pay: ["This is only you", "The better one"],
-        back: "Oh, that’s not fair, you’re not supposed to be right. *She puts her cold little feet on top of yours beneath the table.* Everyone picks the other. Everyone. Keep that where I can see you looking at it, {name}.",
+        back: "Oh, that’s not fair, you’re not supposed to be right. *She puts her cold little feet on top of yours beneath the table.* Everyone picks the other. Everyone. Stay where I can see you looking, {name}.",
       },
     ],
   },

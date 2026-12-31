@@ -98,7 +98,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The story leads",
         paras: [
-          "In a new game the tale opens the game: the Sect, the World, the halls and the other tabs appear as the main story reaches them. Each scene that brings something new says so (**Opened**), gives you one thing to do there, and its **Go** takes you to it. The tab it opened glows until you have done it. Until a hall stands, nothing asks for what it makes: campaigns, tales and mandates leave out dishes, pills or talismans until the Kitchen, Alchemy Hall or Talisman Workshop is open. Everything is open by **Chapter V** (the Samsara Wheel, rebirth, in Chapter VIII); tapping something still shut says which chapter opens it. The Living Pulse (your court's whispers) opens with your first companion.",
+          "In a new game the tale opens the game: the Sect, the World, the halls and the other tabs appear as the main story reaches them. Each scene that brings something new says so (**Opened**), gives you one thing to do there, and its **Go** takes you to it. The tab it opened glows until you have done it. Until a hall stands, nothing asks for what it makes: campaigns, tales and mandates leave out dishes, pills or talismans until the Kitchen, Alchemy Hall or Talisman Workshop is open. Everything is open by **Chapter V** (the Samsara Wheel, rebirth, in Chapter VIII); tapping something still shut says which chapter opens it. The Pulse (your court's whispers) opens with your first companion.",
           "Scenes that teach something never wait; the others rest a while after the last (20 minutes in Chapters II and III, an hour after).",
         ],
       },
@@ -108,7 +108,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Collect and restart work.** Finished brews, forges and builds wait for you; queue the next ones so the stations never sit idle.",
           "**Keep your one activity running.** You can gather or hunt one thing at a time, live and offline. Never leave it empty. While it runs, its picture sits in the top bar (the resource you gather, or the creature you hunt) and pops a “+1” with each yield; tap it to go there.",
           "**Spend stones.** Stones sitting in the counter do nothing. The Spirit Vein (more stones and Qi) and the halls your next goal needs come first.",
-          "**Talk to your companions.** Each can have one new conversation every 10 hours, and two gifts per sect day.",
+          "**Talk to your companions.** Each has a new part of their own story every 10 hours, and between them you can always go and see what they are up to; two gifts per sect day.",
           "**Claim the daily Mandates** in the Dao Journal (scroll button, top bar). Four a day, stones that grow with your income, plus Qi and Renown.",
           "**Hand in Sect Bounties** (Sect screen, below the map) and **welcome your expedition home** (World › Expeditions) when they are ready.",
           "**Break through** when the Qi bar is full and you have the items.",
@@ -708,7 +708,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Her five bond scenes are the five **rungs** (her page › Bond, where you share and replay them; her page opens on Story, with a “Next up” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
-          "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Living Pulse. Her page › Bond lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Archive Pavilion › Codex › Gallery.",
+          "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Pulse. Her page › Bond lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Archive Pavilion › Codex › Gallery.",
           "**Her story** (his, for a sworn brother): the book at the top of her page › Story. Everything you have lived with her, read back like a novel: each talk, bond scene, tale chapter, dream, wedding and shared night as a chapter under its painting, with your own replies; the days you spent together, the first kiss and the nights after; her scenes with the rest of the court and the gatherings she came to, each first scene with someone opening on what that person is to her. Between the chapters, in her book's own prose: how she took each story choice of yours (one that hurt her opens a rift, and the book tells how you made it right), the gifts she loved, and the notes and messages she left you. Each chapter is dated in the world’s seasons with a line carrying you across the days between, and her letters, visits, gift tags and keepsakes are pasted in among the printed plates. Each part opens on a portrait of her in another outfit; every book has its own ink, ornament and seal, and a realm maiden's opens on her realm and is printed on pages of her own (mist and clouds, lotus and flame, frost, stars…), with a night version in the dark theme. Every book also holds full-page paintings of its own, found nowhere else: one opens the book, others stand right after the moment they show (a tale chapter, a bond scene, her first kiss, each of your first nights, the wedding) or close their part; tap one (a new one has a faint gold edge) to see it whole and keep it in the Gallery. It grows as you go; once her tale is complete it closes with an ending. Every book is also on the shelves of Archive Pavilion › Books. A realm maiden keeps her colours outside her book too: her talks are on her paper with her ink and seal, a new talk of hers opens on a title card, and her tale, bond scenes, court, pact and wedding play full screen, one window at a time over the painting.",
           "**Names in the story**: in the main story, the Chronicle, the books, tales, bond scenes and talks, a name in the accent colour opens a card on it: a companion you have met, a realm, a Son of Destiny, a city, a region, a faction or an item (items open their usual sheet, with where to find them). Cards only tell what you have already learned, and grow as the story goes on. Every name met so far is listed in Menu › Names & lore, to look one up again. Turn the taps off in Settings › Tap names for lore.",
         ],
@@ -717,18 +717,40 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "The game table",
         items: [
           "**Sit down with them**: a realm maiden at her court's **Game table** (once her realm is yours) or from her page, everyone else from theirs: **Pitch-pot**, a second board game of their own, and something you do together. Play as long as you like: nothing is lost by losing.",
-          "**Side by side**: brewing with Lin Yue, sparring with Lu Chen, a guqin duet with Ming Yue. Each companion's own pastime is the first tile at their table, with them at your shoulder; it is paid with the day's five rounds, and afterwards they tell you something.",
+          "**Together**: brewing with Lin Yue, sparring with Lu Chen, a guqin duet with Ming Yue. Everyone's own pastime, the realm maidens' too, is the first tile at their table, with them at your shoulder; it is paid with the day's five rounds, and afterwards they tell you something.",
           "**The games**: Jade Tiles (take free pairs, the better tiles count for more; her face pairs with yours, and is worth the most), Four in a Row, Draughts (6 × 6, a capture must be taken), Shogi (a small board to learn on, or the court board), Crane Flight (tap to rise through the gates) and Pitch-Pot (draw back and let go). Each of them has a game they love and one they are hopeless at, and they ease off a little after you lose.",
           "**They talk while you play**: answer or let it pass. They ask how you are, and remember what you said the next time you sit down. A realm maiden also has something to say about the move you just made, and thinks aloud when you take your time: some of it is good advice. **Win, and you may ask** something; lose, and they ask you.",
           "**The table is gossip hour**, a maiden's most of all: they talk about the others in your court (what they did together, what they make of them), about the choices you made in the story, about your latest deeds, and about how you fared at someone else's table. They speak only of people you have met, so there is more to hear as your court grows. After a win you may ask her what she thinks of someone.",
           "The first five rounds a day with each give bond, and favour with a realm maiden. After 2, 6 and 12 wins a **wish** of hers slips out: grant it with Spirit Stones for +40 favour, Affection and Trust.",
-          "**Win against a maiden** and you may also choose what she wears next time. **When she wins**, every other time she takes a prize of her own. After her first night there is a **late-night table** (the sun and moon in the corner): win there, and you may turn up one of three face-down pictures; lose, and she shows you the one she picked.",
+          "**Win against a maiden** and you may also choose what she wears next time. **When she wins**, every other time she takes a prize of her own. After her first night there is a **late-night table** (the sun and moon in the corner turn day to night: other talk, another dress, and other prizes). Win there, and she offers to show you something, or to put something on for you: you say which. When she wins, she decides.",
+        ],
+      },
+      {
+        heading: "Going to them",
+        items: [
+          "**Talk** opens the next part of their own story when one is ready. The rest of the time it takes you to where they are: often you walk in on something, and then you choose what to bring up. What they say opens the next question, some of it only because of what you answered, and they remember it when you next come. Nothing is said twice; after five things talked over they would sooner do something, and a few hours later there is more to say.",
+          "**Something small.** Now and then it comes out that they want something: silk for a dress, a whistle for a kettle. You have a say in how it should be. The main material they want picked out by you: while you gather it yourself, one good enough turns up now and then (a few minutes' work; tap it to see where). The rest comes from your stores. Bring it (Companions › Stories, or their page), and it is made in front of you. Some of them end in a new outfit, which they wear when you next sit down together.",
+        ],
+      },
+      {
+        heading: "Undertakings",
+        items: [
+          "**Everyone has one thing they want made and cannot make alone** (Companions › Stories, their page, a maiden's hall, the Abode): a boat for a night shift, a barrow made by a princess. It is a long story of its own: six chapters and an evening with a realm maiden, three chapters with anyone else, some hours apart. Several can run at once.",
+          "**A chapter**: hear them out, gather what the work needs, work at a craft with them beside you for a while, then make it together. How well it goes is remembered, but nothing can be spoilt. What you answer comes back later, in the story and at their table.",
+          "Finished, it is yours to keep: it lifts one or two crafts for good, has a line in the Chronicle, and can be read again from beginning to end. A chapter gives Affection and Trust, favour with a realm maiden, and craft XP.",
+        ],
+      },
+      {
+        heading: "Working together",
+        items: [
+          "**Work together** (on their page) takes the two of you to any craft; or tap **Beside** on a craft's page. They bring up to +10% XP at their own craft, +3% at others.",
+          "**They talk while you work.** A slip under the work shows what they say: tap it to hear it whole and to answer. They have conversations that go on from day to day, things to say about the craft, news and gossip. Nothing is said twice; when they have nothing new, they simply work on.",
         ],
       },
       {
         heading: "Tales of the Reign",
         items: [
-          "**Small stories of your own court** (from Chapter III; on the Abode, and in Companions › Living Pulse): two or three of your people and some trouble of theirs, told in three parts with eight hours between them. What you answer turns the next part, and your last answer decides how it ends.",
+          "**Small stories of your own court** (from Chapter III; on the Abode, and in Companions › Stories): two or three of your people and some trouble of theirs, told in three parts with eight hours between them. What you answer turns the next part, and your last answer decides how it ends.",
           "They bring Affection, Trust and Spirit Stones, a line in the Chronicle, and something to talk about: those who were in one speak of it at their table. New ones begin as more people come to you, some only after the main story has ended. A told tale can be read again under **Told**.",
         ],
       },

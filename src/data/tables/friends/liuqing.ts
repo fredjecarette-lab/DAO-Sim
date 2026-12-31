@@ -42,14 +42,14 @@ export const FRIEND_LIUQING: FriendWords = {
     ],
     night: [
       {
-        line: `The winner undresses something, my dear. That’s the rule on the river. *She takes her time about it: one card, by one corner, turned over with a fingertip.* There. Did you think I meant you? I’m getting to you.`,
+        line: `The winner undresses something, my dear. That’s the rule on the river. *She takes her time about it: one glove, one finger after another, laid across your knee.* There. Did you think I meant you? I’m getting to you.`,
         pay: ["I can wait. Badly", "Take your time with me too"],
-        back: `*A hum, very close, that doesn’t have a tune in it.* You looked at that as if somebody might take it away. Nobody will. It’s yours, she’s yours, and the lamp’s got an hour left.`,
+        back: `*A hum, very close, that doesn’t have a tune in it.* You looked at that as if somebody might take it away. Nobody will. There’s another glove, and the lamp’s got an hour left.`,
       },
       {
-        line: `Shall I tell you what I was thinking, when I sat for this? *She turns the card up and lays it over your heart, and keeps her palm on top.* Read it with your eyes shut, {name}. I’ll give you a hint. It was your name.`,
+        line: `Shall I tell you what I was thinking, when I dressed for this? *She turns the lamp up, and lets you see, and lays her palm over your heart.* Guess with your eyes shut, {name}. I’ll give you a hint. It was your name.`,
         pay: ["Say it as you thought it", "Let me look, then"],
-        back: `*She says it. Then, against the corner of your mouth, says it again, more slowly.* I had to hold still for two hours like that. The painter complained that I kept breathing.`,
+        back: `*She says it. Then, against the corner of your mouth, says it again, more slowly.* It took me two hours to choose. My maid complained that I kept smiling at the wall.`,
       },
     ],
   },

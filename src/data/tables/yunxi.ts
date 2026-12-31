@@ -591,16 +591,17 @@ export const TABLE_YUNXI: TableWords = {
   ],
   peek: {
     offer: [
-      `You have earned a prize, {name}, and I have had these painted. *She fans three cards, face down.* One only. I am generous, not reckless.`,
-      `Three of me, all behaving badly. Choose one. I shall look at the teapot while you do, so as not to give anything away.`,
-      `In the valley a good win is rewarded with lotus seeds. *She lays down three cards instead.* I thought that you might prefer these.`,
-      `Take your time. I know what is on every one of them, and I am enjoying your face very much.`,
+      `You have earned a prize, {name}, and I have been wondering which. There are three things folded behind that screen. *She does not look at the screen.* Say which, and I shall go and be very quick.`,
+      `I own a few things that the valley has never seen. I should put one on for you, I think. You choose. I shall look at the teapot while you do.`,
+      `In the valley a good win is rewarded with lotus seeds. *She moves the dish of them out of reach.* I thought that you might rather see what I bought in the city. Which shall it be?`,
+      `Take your time. I know how I look in every one of them, and I am enjoying your face very much.`,
     ],
     after: [
       `Well? Say something. No, do not; I can see your ears, {name}, and they have said it all.`,
-      `I held still for an hour for that, with a draught down my back and a perfectly straight face.`,
-      `Now give it back. ...Give it back, {name}. *She does not, you notice, hold out her hand.*`,
-      `The mist was supposed to cover rather more of me. We had words about it afterwards. I let it win.`,
+      `There is a draught just here, and I have not moved out of it. I should like that to be noticed. *It is noticed.* Good.`,
+      `You may tell me to go and change back. *She waits, hands folded, with the greatest politeness.* No? I did not think that I heard you.`,
+      `The mist was supposed to cover rather more of me. We had words about it behind the screen. I let it win.`,
     ],
+    hints: [`What the mist was hiding`, `Something I sent away for`, `The one I blushed to buy`, `What I wear when nobody calls`, `A little less than usual`, `Whichever makes you put down your tea`],
   },
 };

@@ -36,14 +36,14 @@ export const FRIEND_YAOLING: FriendWords = {
     ],
     night: [
       {
-        line: `I’ve won, and I’m taking my winnings slowly. *She draws a card from under the vine at her shoulder and turns it to the lamp.* This one’s warm. It’s been next to me all evening.`,
+        line: `I’ve won, and I’m taking my winnings slowly. *The vine at her shoulder lets go of her robe, one tendril at a time, and she turns to the lamp.* I’ve been keeping this one warm for you. All evening.`,
         pay: ["May I keep it warm?", "I’m looking very slowly"],
         back: `Good. Look the way you’d look at rain after a dry month. *A vine has got as far as your wrist, and she doesn’t call it back.* I can wait, {name}. I’ve waited out droughts.`,
       },
       {
-        line: `The winner chooses what opens tonight. *One finger rests on a card, and she makes you wait a breath longer than is kind.* I choose this. The painter went and stood in my rain barrel.`,
-        pay: ["Poor man. I see why", "For how long?"],
-        back: `*Her laugh is low, and not in the least sorry.* He asked where he should look. I told him that I was three hundred years old and had stopped worrying about it.`,
+        line: `The winner chooses what opens tonight. *One finger rests on the tie of her robe, and she makes you wait a breath longer than is kind.* I choose this. The girl who sewed it for me had to go and stand in my rain barrel.`,
+        pay: ["Poor girl. I see why", "For how long?"],
+        back: `*Her laugh is low, and not in the least sorry.* She asked where I meant to wear such a thing. I told her that I was three hundred years old, and that I meant to wear it here.`,
       },
     ],
   },

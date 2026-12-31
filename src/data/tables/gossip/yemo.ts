@@ -406,7 +406,7 @@ export const GOSSIP_YEMO: TableGossip = {
       id: "yemo_g_umbrellas",
       about: ["zhaolinyu", "yunxi"],
       when: { concord: "couple_yunxi_yemo_1" },
-      line: `Two years ago Zhao Linyu tried to sell the Abyss four hundred umbrellas. Us! It rains down one hole, once a decade. I had her man laughed out of the hall. Then Yun Xi came to visit. Guess what I couldn’t get for love or money.`,
+      line: `Two years ago Zhao Linyu tried to sell the Abyss four hundred umbrellas. Us! It rains down one hole, once a century. I had her man laughed out of the hall. Then Yun Xi came to visit. Guess what I couldn’t get for love or money.`,
       replies: [
         {
           say: "What did she charge you?",

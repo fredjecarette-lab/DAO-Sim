@@ -8,6 +8,7 @@ import { LogMomentCard } from "./LogMomentCard";
 import type { GameState } from "../../types/game";
 import type { OutfitPiece } from "../../data/skills/outfits";
 import { OUTFIT_BY_SKILL } from "../../data/skills/outfits";
+import { undertakingOf } from "../../data/undertakings";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { artFor } from "../../data/artRegistry";
 import { LOG_PAGES, LOG_RANKS, LOG_SLOT_BY_ID, TROPHIES, type LogPage, type LogSlot } from "../../data/collection";
@@ -38,6 +39,7 @@ function slotLine(slot: LogSlot): string | undefined {
   if (slot.kind === "outfit") return OUTFIT_BY_SKILL.get(slot.ref.split(":")[0] as never)?.flavour;
   if (slot.kind === "joint") return WORK_TOGETHER[slot.ref]?.keepsake.line;
   if (slot.kind === "treasure") return TREASURE_BY_ID.get(slot.ref)?.line;
+  if (slot.kind === "undertaking") return undertakingOf(slot.ref)?.hook;
   if (slot.kind === "lantern") { const d = seasonWriting(slot.ref)?.festival.keepsake.desc; return d ? personalize(d) : undefined; }
   return RECIPES.get(slot.ref)?.desc;
 }
@@ -93,6 +95,20 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
           <img src={art} alt="" draggable={false} className={cx("h-full w-full object-contain p-1", !found && "opacity-25 grayscale")} />
         ) : (
           <Seal glyph="燈" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
+        )}
+      </span>
+    );
+  }
+  if (slot.kind === "undertaking") {
+    // Finished together: its painting (undertakings/<companionId>), else the companion's face.
+    const src = artFor("undertakings", slot.ref, small) ?? artFor("figures/companions", slot.ref, small);
+    const own = Boolean(artFor("undertakings", slot.ref, small));
+    return (
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found log-grand" : "log-empty")} style={{ width: size, height: size }}>
+        {src ? (
+          <img src={src} alt="" draggable={false} className={cx("h-full w-full object-cover", !own && "origin-top scale-[1.6] object-top", !found && "opacity-25 grayscale")} />
+        ) : (
+          <Seal glyph="作" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
         )}
       </span>
     );

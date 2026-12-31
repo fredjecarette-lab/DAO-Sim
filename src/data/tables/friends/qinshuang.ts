@@ -46,12 +46,12 @@ export const FRIEND_QINSHUANG: FriendWords = {
     ],
     night: [
       {
-        line: `I won! So I pick, and I’ve picked, and I picked it at BREAKFAST. *A card smacks down face up, and her hand stays flat on top of it.* I’m going to lift my hand. In a minute. Don’t rush me.`,
+        line: `I won! So I pick, and I’ve picked, and I picked it at BREAKFAST. I’ve had it on ALL DAY. *She’s got hold of her own collar in one fist.* I’m going to let go. In a minute. Don’t rush me.`,
         pay: ["Take your time", "You’re blushing already"],
-        back: `*She lifts it one finger at a time.* There. That’s me. I look like I’m about to win something. *Then, right down in a whisper.* I was thinking about you. That’s why.`,
+        back: `*She lets go, one finger at a time.* There. That’s me. I look like I’m about to win something. *Then, right down in a whisper.* I was thinking about you. That’s why.`,
       },
       {
-        line: `My prize is that you’ve got to say what you see. Out LOUD. In words. *She turns the card up against her own chest, chin high, scarlet to the collarbones.* Go on. I can take it. I’ve taken LIGHTNING.`,
+        line: `My prize is that you’ve got to say what you see. Out LOUD. In words. *She throws her coat at the door, and stands there, chin high, scarlet to the collarbones.* Go on. I can take it. I’ve taken LIGHTNING.`,
         pay: ["I see trouble", "Come closer. I’ll whisper"],
         back: `*She listens to the whole of it with her eyes screwed shut.* Say the bit about the shoulder again. I wasn’t ready. I’m ready now. I’m NOT ready. Say it anyway.`,
       },

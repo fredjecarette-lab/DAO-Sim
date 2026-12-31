@@ -1,47 +1,57 @@
-// Folds that open and shut by sliding, not by growing (owner, Dec 2026: “all occasions of menus popping up,
-// expanding etc. should run fully smooth”). Animating a fold's height made the browser lay the page out and
-// repaint everything below it on every frame (measured: 6-9 dropped frames per fold on a slowed CPU, up to
-// 150 ms, worse over the dark marble whose texture is sized to each panel). Here the layout changes once, and
-// then only transforms and opacity move: the opened part slides out from under what you tapped while
-// everything below glides down by the same amount (FLIP: First, Last, Invert, Play). The phone's compositor
-// runs it, so it holds 60-120 fps even while the page is busy.
+// Folds that open and shut by gliding, never by growing (owner, Dec 2026: “all occasions of menus popping up, expanding
+// etc. should run fully smooth”, then “I prefer smooth over snappy”). Animating a fold's height made the browser lay the
+// page out on every frame. Here the page is laid out once, with the fold open, and only looks shut: what lies below is
+// moved up over it, its own block and the panels around it are cut off at the same line, and that line travels.
+//
+// One clock moves every part (what lies below, the cut edges, the scroll, a sheet that grows with its contents). They
+// used to be separate animations, some run by the phone's compositor and some by the page: the panel's edge fell out of
+// step with what was under it, and a fold shut near the foot of a page jumped the page as it ended. The clock never
+// skips: after a busy frame it carries on from where it was instead of leaping ahead. A tap in the middle turns the
+// glide round from where it stands.
 
-import { revealSpan } from "./reveal";
+import { holdHeavyWork } from "./motionBusy";
+import { revealBy, scrollRoot } from "./reveal";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export const FOLD_MS = 320;
-export const FOLD_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+/** Time of a glide: a taller fold takes a little longer, so a long block doesn't rush past. */
+const foldMs = (dist: number) => Math.round(Math.min(560, 340 + Math.abs(dist) * 0.24));
 
-/** A taller fold takes a little longer, so an 800 px block doesn't rush past (owner, Dec 2026: "janky"). */
-const foldMs = (dist: number) => Math.round(Math.min(460, Math.max(FOLD_MS - 40, 240 + Math.abs(dist) * 0.2)));
+/** The longest step of the clock in one frame (ms): a slow frame is a slight pause, never a leap. */
+const MAX_STEP = 26;
+
+/** Slow start, soft landing: cubic-bezier(0.42, 0, 0.16, 1). */
+export function foldEase(x: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const at = (a: number, b: number, t: number) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 18; i++) {
+    const mid = (lo + hi) / 2;
+    if (at(0.42, 0.16, mid) < x) lo = mid;
+    else hi = mid;
+  }
+  return at(0, 1, (lo + hi) / 2);
+}
 
 /** Ancestors (up to the scroller) whose own box shows: a panel's paper, frame or shadow. */
 function framedAncestors(el: HTMLElement, root: HTMLElement): HTMLElement[] {
   const out: HTMLElement[] = [];
-  const tall = window.innerHeight * 2.5;
+  const tall = window.innerHeight * 8;
   for (let a = el.parentElement; a && a !== root && a !== document.body && out.length < 3; a = a.parentElement) {
     // Never the page itself (a shell that holds the bars, or anything taller than a panel would be).
     if (a.tagName === "MAIN" || a.id === "root" || a.offsetHeight > tall) break;
     const cs = getComputedStyle(a);
     const paper = cs.backgroundImage !== "none" || !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
     const edge = cs.boxShadow !== "none" || parseFloat(cs.borderBottomWidth) > 0;
-    if ((paper || edge) && cs.clipPath === "none" && cs.position !== "fixed") out.push(a);
+    if ((paper || edge) && (cs.clipPath === "none" || clips.has(a)) && cs.position !== "fixed") out.push(a);
   }
   return out;
 }
 
-function scrollRoot(el: HTMLElement): HTMLElement {
-  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-    const oy = getComputedStyle(p).overflowY;
-    if (oy === "auto" || oy === "scroll") return p;
-  }
-  return document.body;
-}
-
 /** What may move when `el` changes height: its later siblings, and those of each ancestor up to the scroller. */
-function followers(el: HTMLElement): HTMLElement[] {
-  const root = scrollRoot(el);
+function followers(el: HTMLElement, root: HTMLElement): HTMLElement[] {
   const out: HTMLElement[] = [];
   for (let a: HTMLElement | null = el; a && a !== root && a !== document.body; a = a.parentElement) {
     for (let s = a.nextElementSibling; s && out.length < 80; s = s.nextElementSibling) {
@@ -51,190 +61,397 @@ function followers(el: HTMLElement): HTMLElement[] {
   return out;
 }
 
-const tops = (els: HTMLElement[]) => els.map((e) => e.getBoundingClientRect().top);
+const pageScroll = (root: HTMLElement) => root === document.body;
+const readScroll = (root: HTMLElement) => (pageScroll(root) ? window.scrollY : root.scrollTop);
+const writeScroll = (root: HTMLElement, y: number) => {
+  if (pageScroll(root)) window.scrollTo({ top: y, behavior: "instant" });
+  else root.scrollTop = y;
+};
 
-/** Elements that can take a transform for a moment without breaking (not fixed, not already transformed). */
-function movable(el: HTMLElement): boolean {
+/** Which style can move `el` without undoing a move of its own (null: leave it where it is). */
+function mover(el: HTMLElement): "translate" | "transform" | null {
   const cs = getComputedStyle(el);
-  return cs.position !== "fixed" && cs.display !== "contents" && (cs.transform === "none" || cs.transform === "");
+  if (cs.position === "fixed" || cs.display === "contents" || cs.display === "none") return null;
+  if (!cs.translate || cs.translate === "none") return "translate";
+  return cs.transform === "none" ? "transform" : null;
 }
 
+/** One style of one element, shared by every glide that touches it at once (their amounts add up). */
+class Shared {
+  private by = new Map<object, number>();
+  constructor(
+    private show: (sum: number) => void,
+    private clear: () => void
+  ) {}
+  put(key: object, v: number) {
+    this.by.set(key, v);
+    this.draw();
+  }
+  drop(key: object) {
+    if (!this.by.delete(key)) return;
+    if (this.by.size) this.draw();
+    else this.clear();
+  }
+  private draw() {
+    let sum = 0;
+    for (const v of this.by.values()) sum += v;
+    this.show(sum);
+  }
+}
+
+const moves = new Map<HTMLElement, Shared>();
+const clips = new Map<HTMLElement, Shared>();
+
+/** `el` moved down by so many px. */
+function moveOf(el: HTMLElement): Shared | null {
+  const had = moves.get(el);
+  if (had) return had;
+  const by = mover(el);
+  if (!by) return null;
+  const was = el.style[by];
+  const will = el.style.willChange;
+  el.style.willChange = will || "transform";
+  const m = new Shared(
+    (y) => (el.style[by] = by === "translate" ? `0px ${y}px` : `translate3d(0,${y}px,0)`),
+    () => {
+      el.style[by] = was;
+      el.style.willChange = will;
+      moves.delete(el);
+    }
+  );
+  moves.set(el, m);
+  return m;
+}
+
+/** `el` cut off by so many px at its foot. `frame`: a panel, which keeps its rounded lower corners. */
+function clipOf(el: HTMLElement, frame: boolean): Shared {
+  const had = clips.get(el);
+  if (had) return had;
+  const was = el.style.clipPath;
+  const r = frame ? parseFloat(getComputedStyle(el).borderBottomLeftRadius) || 0 : 0;
+  const c = new Shared(
+    (h) => (el.style.clipPath = frame ? (h < 0.5 ? "inset(-40px)" : `inset(-1px -1px ${h}px -1px round ${r}px)`) : `inset(0px 0px ${Math.max(0, h)}px 0px)`),
+    () => {
+      el.style.clipPath = was;
+      clips.delete(el);
+    }
+  );
+  clips.set(el, c);
+  return c;
+}
+
+interface Live {
+  root: HTMLElement;
+  anchor: HTMLElement;
+  letGo: () => void;
+  toOpen: () => boolean;
+  /** How much of it still shows (px). */
+  left: () => number;
+}
+const live = new Set<Live>();
+
 export interface FoldRun {
-  /** Jump to the end state at once (a new toggle came before this one finished). */
+  /** Jump to the end state at once. */
   finish: () => void;
+  /** Go the other way from where it stands (a second tap before it ended). */
+  turn: (open: boolean, done?: () => void) => void;
+}
+
+interface Layout {
+  tops: number[];
+  frames: number[];
+  height: number;
+  /** The block's lower edge, inside the scroller. */
+  foot: number;
+  scroll: number;
+  panelTop: number;
+  panelHeight: number;
 }
 
 /**
- * Change the layout with `apply`, then glide the elements that moved from where they were to where they now
- * are. `content` (optional) slides in from above (`from: -h`) or out upwards, clipped by its fold.
- * Returns a handle; `done` runs when it settles.
+ * Glide a block between its shut and its open layout. `lay(open)` sets either one; `end(open)` tidies up when the glide
+ * has arrived there.
  */
 function glide(opts: {
   anchor: HTMLElement;
-  measureAfter: () => void;
-  restore?: () => void;
-  settle?: () => void;
-  /** Read after the layout change (so it can use the measured height). */
-  content?: () => { el: HTMLElement; from: string; to: string; fadeIn: boolean };
-  /** More animations to run with it (cancelled when it settles). */
-  extra?: (ms: number) => Animation[];
+  opening: boolean;
+  lay: (open: boolean) => void;
+  end?: (open: boolean) => void;
+  /** What fades with the opening (the fold's contents). */
+  fade?: () => HTMLElement[];
+  /** Scroll the opened part into view as it opens: the control that opened it. */
+  reveal?: HTMLElement | null;
   ms?: number;
   done?: () => void;
 }): FoldRun {
-  const { anchor, measureAfter, restore, settle, done } = opts;
-  const els = followers(anchor);
-  const before = tops(els);
-  const h0 = anchor.getBoundingClientRect().height;
-  measureAfter();
-  const after = tops(els);
-  // How far the page below moves: the fold's change in height.
-  const dist = anchor.getBoundingClientRect().height - h0;
-  const ms = opts.ms ?? foldMs(dist);
-  const frames0 = Math.abs(dist) >= 1 ? framedAncestors(anchor, scrollRoot(anchor)) : [];
-  // Closing measures the shut layout, then puts the open one back until the glide ends.
-  restore?.();
+  const { anchor, lay, end } = opts;
+  const root = scrollRoot(anchor);
+  const els = followers(anchor, root);
+  const frames = framedAncestors(anchor, root);
+  // A sheet or card that grows with its contents: its panel, and what sits under its scrolling body (the footer).
+  const panel = pageScroll(root) ? null : root.closest<HTMLElement>('[role="dialog"]');
+  const measure = (): Layout => {
+    // Places are counted inside the scroller, so a scroll or a growing sheet does not count as a move of its own.
+    const zero = (pageScroll(root) ? 0 : root.getBoundingClientRect().top) - readScroll(root);
+    const box = panel?.getBoundingClientRect();
+    return {
+      tops: els.map((e) => e.getBoundingClientRect().top - zero),
+      frames: frames.map((f) => f.offsetHeight),
+      height: anchor.getBoundingClientRect().height,
+      foot: anchor.getBoundingClientRect().bottom - zero,
+      scroll: readScroll(root),
+      panelTop: box?.top ?? 0,
+      panelHeight: box?.height ?? 0,
+    };
+  };
+
+  const y0 = readScroll(root);
+  const before = measure();
+  lay(opts.opening);
+  const after = measure();
+  const open = opts.opening ? after : before;
+  const shut = opts.opening ? before : after;
+  // The glide itself always runs in the open layout.
+  if (!opts.opening) lay(true);
+  // Measuring the shut layout may have cut the scroll short (a fold at the foot of a page): back to where it was.
+  if (Math.abs(readScroll(root) - y0) > 0.5) writeScroll(root, y0);
+
+  const key = {};
+  const cut = open.height - shut.height;
+  // Another fold of the same page still on its way (one item opens as the other shuts): what it will take away above
+  // this one counts for where this one ends, and only the newest steers the scroll.
+  let above = 0;
+  for (const r of live) {
+    if (r.root !== root) continue;
+    r.letGo();
+    if (!r.toOpen() && r.anchor.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING) above += r.left();
+  }
+  const scroll = {
+    open: opts.opening && opts.reveal ? y0 + revealBy(opts.reveal, anchor, root, above) : y0,
+    shut: opts.opening ? y0 : shut.scroll,
+  };
+
+  // A list longer than the screen: its lower edge travels only what can be seen, else it spent the whole glide below
+  // the screen and rushed past at the end.
   const vh = window.innerHeight;
-  const anims: Animation[] = [];
-  const closing = Boolean(restore);
-  els.forEach((el, i) => {
-    const d = closing ? after[i] - before[i] : before[i] - after[i];
+  const bodyTop = pageScroll(root) ? 0 : root.getBoundingClientRect().top;
+  const unseen = cut > 0 ? Math.min(0.95, Math.max(0, (open.foot - scroll.open + bodyTop - vh - 60) / cut)) : 0;
+  const seen = (k: number) => (k <= 0 ? 0 : unseen + (1 - unseen) * k);
+
+  /** Each draws one part at `k`: 0 looks open, 1 looks shut. */
+  const parts: ((k: number) => void)[] = [];
+  const undo: (() => void)[] = [];
+  const move = (el: HTMLElement, d: number, at = seen) => {
     if (Math.abs(d) < 0.5) return;
-    // Only what is on screen at some point of the glide.
-    const top = Math.min(before[i], after[i]);
-    if (top > vh + 40 || !movable(el)) return;
-    const frames = closing
-      ? [{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(0,${d}px,0)` }]
-      : [{ transform: `translate3d(0,${d}px,0)` }, { transform: "translate3d(0,0,0)" }];
-    anims.push(el.animate(frames, { duration: ms, easing: FOLD_EASE, fill: "forwards" }));
+    const m = moveOf(el);
+    if (!m) return;
+    parts.push((k) => m.put(key, d * at(k)));
+    undo.push(() => m.drop(key));
+  };
+  const clip = (el: HTMLElement, h: number, frame: boolean, at = seen) => {
+    if (Math.abs(h) < 1) return;
+    const c = clipOf(el, frame);
+    parts.push((k) => c.put(key, h * at(k)));
+    undo.push(() => c.drop(key));
+  };
+  els.forEach((el, i) => {
+    // Only what is on the screen at some point of the glide.
+    const highest = Math.min(open.tops[i], shut.tops[i]) - Math.max(scroll.open, scroll.shut);
+    if (highest <= vh + 60) move(el, shut.tops[i] - open.tops[i]);
   });
-  // A panel around the fold grows (or shrinks) at once; its lower edge is revealed (or hidden) with the glide, so
-  // its frame moves with what is inside instead of jumping ahead (or lingering, then snapping shut).
-  const grow = Math.abs(dist);
-  const OUT = "-40px";
-  for (const f of frames0) {
-    const shut = `inset(${OUT} ${OUT} ${grow}px ${OUT})`;
-    const full = `inset(${OUT} ${OUT} ${OUT} ${OUT})`;
-    anims.push(f.animate(closing ? [{ clipPath: full }, { clipPath: shut }] : [{ clipPath: shut }, { clipPath: full }], { duration: ms, easing: FOLD_EASE, fill: "forwards" }));
+  // The block itself is uncovered (or covered) in place, never stretched and never under what lies below it; the panels
+  // around it keep their rounded lower corners while their edge travels.
+  clip(anchor, cut, false);
+  frames.forEach((f, i) => clip(f, open.frames[i] - shut.frames[i], true));
+  if (panel) {
+    const plain = (k: number) => k;
+    const grow = open.panelHeight - shut.panelHeight;
+    const rise = shut.panelTop - open.panelTop;
+    if (Math.abs(grow) >= 1 && panel.parentElement) {
+      move(panel.parentElement, rise, plain);
+      clip(root, grow, false, plain);
+      for (let a: HTMLElement | null = root; a && a !== panel; a = a.parentElement)
+        for (let n = a.nextElementSibling; n; n = n.nextElementSibling) if (n instanceof HTMLElement) move(n, -grow, plain);
+      // A centred card has its lower edge in view.
+      if (Math.abs(rise - grow) > 1) clip(panel, grow, true, plain);
+    }
   }
-  const content = opts.content?.();
-  if (opts.extra) anims.push(...opts.extra(ms));
-  if (content) {
-    const fade = content.fadeIn
-      ? [{ opacity: 0, offset: 0 }, { opacity: 1, offset: 0.65 }, { opacity: 1, offset: 1 }]
-      : [{ opacity: 1, offset: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 0, offset: 1 }];
-    anims.push(
-      content.el.animate(
-        [
-          { transform: content.from, opacity: fade[0].opacity, offset: 0 },
-          { opacity: fade[1].opacity, offset: fade[1].offset },
-          { transform: content.to, opacity: fade[2].opacity, offset: 1 },
-        ],
-        { duration: ms, easing: FOLD_EASE, fill: "forwards" }
-      )
-    );
+  for (const el of opts.fade?.() ?? []) {
+    const was = el.style.opacity;
+    undo.push(() => (el.style.opacity = was));
+    // Solid through most of the way: contents that were gone before their panel shut left an empty box.
+    parts.push((k) => (el.style.opacity = String(Math.min(1, (1 - k) / 0.45))));
+    move(el, -Math.min(18, cut * 0.12), (k) => k);
   }
+  let steer = Math.abs(scroll.open - scroll.shut) > 0.5;
+  // A finger on the page has the scroll at once.
+  const letGo = () => {
+    steer = false;
+  };
+  if (steer) {
+    parts.push((k) => {
+      if (steer) writeScroll(root, scroll.open + (scroll.shut - scroll.open) * k);
+    });
+    window.addEventListener("touchstart", letGo, { passive: true });
+    window.addEventListener("wheel", letGo, { passive: true });
+  }
+
+  const ms = opts.ms ?? foldMs(cut * (1 - unseen));
+  let toOpen = opts.opening;
+  let done = opts.done;
+  let from = opts.opening ? 1 : 0;
+  let k = from;
+  let t = 0;
   let over = false;
-  const end = () => {
+  let last = -1;
+  let hold = 2;
+  const draw = () => parts.forEach((p) => p(k));
+  const self = { root, anchor, letGo, toOpen: () => toOpen, left: () => cut * (1 - k) };
+  live.add(self);
+  const settle = () => {
     if (over) return;
     over = true;
-    // The final layout and the end of every glide land in the same frame: nothing jumps.
-    settle?.();
-    for (const a of anims) a.cancel();
+    live.delete(self);
+    window.removeEventListener("touchstart", letGo);
+    window.removeEventListener("wheel", letGo);
+    // The final layout and the end of every move land in the same frame: nothing jumps.
+    undo.forEach((u) => u());
+    if (!toOpen) lay(false);
+    end?.(toOpen);
     done?.();
   };
-  if (anims.length === 0) end();
+  const step = (now: number) => {
+    if (over) return;
+    // The first frames after a new layout are the slow ones: the parts wait in place until it has been painted.
+    if (hold > 0) {
+      hold -= 1;
+      last = now;
+    } else {
+      t += Math.min(MAX_STEP, Math.max(0, now - last));
+      last = now;
+    }
+    const to = toOpen ? 0 : 1;
+    const span = Math.max(1, ms * Math.max(0.35, Math.abs(to - from)));
+    if (t >= span) {
+      settle();
+      return;
+    }
+    k = from + (to - from) * foldEase(t / span);
+    draw();
+    holdHeavyWork(120);
+    requestAnimationFrame(step);
+  };
+  if (parts.length === 0) settle();
   else {
-    // Hold every glide at its first frame until the new layout has been painted, then start them together: the
-    // first frame after a layout change is the slow one, and a running clock would skip ahead through it (the
-    // fold seemed to jump, then slide).
-    for (const a of anims) a.pause();
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (over) return;
-        for (const a of anims) a.play();
-      })
-    );
-    Promise.all(anims.map((a) => a.finished)).then(end, () => undefined);
+    draw();
+    holdHeavyWork(ms + 150);
+    requestAnimationFrame(step);
   }
-  return { finish: end };
+  return {
+    finish: settle,
+    turn: (o, d) => {
+      done = d;
+      if (over || o === toOpen) return;
+      toOpen = o;
+      from = k;
+      t = 0;
+    },
+  };
 }
 
 /**
- * Open a fold: `box` is shut (height 0, overflow hidden) with `inner` already built inside it. The box takes
- * its full height at once; `inner` slides down out from under the top edge and the rest of the page follows.
+ * Open or shut a fold: `box` holds `inner`, already built. The box takes its full height at once and is uncovered from
+ * the top while the page below makes room; shutting runs the same way back. `head`: what was tapped (kept in view).
  */
-export function foldOpen(box: HTMLElement, inner: HTMLElement, done?: () => void, ms?: number): FoldRun {
-  if (reduced()) {
-    box.style.height = "";
-    box.style.overflow = "";
-    done?.();
-    return { finish: () => undefined };
-  }
-  let h = 0;
-  box.style.overflow = "hidden";
-  return glide({
-    anchor: box,
-    measureAfter: () => {
-      box.style.height = "";
-      h = box.offsetHeight;
-    },
-    content: () => ({ el: inner, from: `translate3d(0,${-h}px,0)`, to: "translate3d(0,0,0)", fadeIn: true }),
-    settle: () => {
-      box.style.overflow = "";
-    },
-    ms,
-    done,
-  });
-}
-
-/** Shut a fold: `inner` slides up under the top edge while the page below rises with it; then the box is 0 high. */
-export function foldClose(box: HTMLElement, inner: HTMLElement, done?: () => void, ms?: number): FoldRun {
-  const shut = () => {
-    box.style.height = "0px";
+export function foldTo(box: HTMLElement, inner: HTMLElement, open: boolean, head?: HTMLElement | null, done?: () => void, ms?: number): FoldRun {
+  const lay = (o: boolean) => {
+    box.style.height = o ? "" : "0px";
     box.style.overflow = "hidden";
   };
+  const end = (o: boolean) => {
+    box.style.overflow = o ? "" : "hidden";
+  };
   if (reduced()) {
-    shut();
+    lay(open);
+    end(open);
     done?.();
-    return { finish: () => undefined };
+    return { finish: () => undefined, turn: (o, d) => (lay(o), end(o), d?.()) };
   }
-  const h = box.offsetHeight;
-  box.style.overflow = "hidden";
-  return glide({
-    anchor: box,
-    measureAfter: () => {
-      box.style.height = "0px";
-    },
-    restore: () => {
-      box.style.height = `${h}px`;
-    },
-    content: () => ({ el: inner, from: "translate3d(0,0,0)", to: `translate3d(0,${-h}px,0)`, fadeIn: false }),
-    settle: shut,
-    ms,
-    done,
-  });
+  return glide({ anchor: box, opening: open, lay, end, fade: () => [inner], reveal: open ? head ?? box : null, ms, done });
 }
 
+/** Glides a tap can turn round (clamped passages and `<details>`), by the block that opens. */
+const tapped = new WeakMap<HTMLElement, { run: FoldRun; open: boolean }>();
+
 /**
- * A clamped passage (two lines and "tap for more") opening to its full length or folding back: `apply` changes
- * the layout (drops or sets the clamp), `undo` reverses it. The text changes at once; what lies below glides.
+ * A clamped passage (two lines and "tap for more") opening to its full length or folding back: `apply` changes the
+ * layout (drops or sets the clamp), `undo` reverses it. The rest of the text is uncovered as what lies below makes room.
  */
 export function clampGlide(el: HTMLElement, apply: () => void, undo: () => void, closing: boolean): FoldRun {
   if (reduced()) {
     apply();
-    return { finish: () => undefined };
+    return { finish: () => undefined, turn: () => undefined };
   }
-  return closing
-    ? glide({ anchor: el, measureAfter: apply, restore: undo, settle: apply, ms: 260 })
-    : glide({ anchor: el, measureAfter: apply, ms: 260 });
+  // Tapped again before it ended: it turns round.
+  const going = tapped.get(el);
+  if (going) {
+    going.open = !going.open;
+    going.run.turn(going.open, () => tapped.delete(el));
+    return going.run;
+  }
+  let now = closing;
+  const lay = (open: boolean) => {
+    if (open === now) return;
+    now = open;
+    if (open !== closing) apply();
+    else undo();
+  };
+  let ended = false;
+  const run = glide({
+    anchor: el,
+    opening: !closing,
+    lay,
+    done: () => {
+      ended = true;
+      tapped.delete(el);
+    },
+  });
+  if (!ended) tapped.set(el, { run, open: !closing });
+  return run;
 }
 
 /**
- * Every `<details>` opens and shuts the same way: a tap on its summary is taken over, the layout changes once,
- * the content fades in where it lands and what lies below glides. Call once.
+ * A block that changes for another kind of itself (cards for rows): the new one shows at once, softly, and what lies
+ * below glides to its new place.
+ */
+export function swapGlide(el: HTMLElement, apply: () => void) {
+  if (reduced()) {
+    apply();
+    return;
+  }
+  const root = scrollRoot(el);
+  const els = followers(el, root);
+  const was = els.map((e) => e.getBoundingClientRect().top);
+  const h0 = el.offsetHeight;
+  apply();
+  const h1 = el.offsetHeight;
+  const ms = foldMs(h1 - h0);
+  const easing = "cubic-bezier(0.42, 0, 0.16, 1)";
+  holdHeavyWork(ms + 150);
+  els.forEach((e, i) => {
+    const d = was[i] - e.getBoundingClientRect().top;
+    if (Math.abs(d) < 0.5 || mover(e) !== "translate") return;
+    e.animate([{ translate: `0px ${d}px` }, { translate: "0px 0px" }], { duration: ms, easing });
+  });
+  el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
+  if (h1 > h0) el.animate([{ clipPath: `inset(0 0 ${h1 - h0}px 0)` }, { clipPath: "inset(0 0 0px 0)" }], { duration: ms, easing });
+}
+
+/**
+ * Every `<details>` opens and shuts the same way: a tap on its summary is taken over, the layout changes once, the
+ * content is uncovered where it lies and what is below glides. Call once.
  */
 export function installDetailsMotion() {
-  const running = new WeakMap<HTMLDetailsElement, FoldRun>();
   document.addEventListener(
     "click",
     (e) => {
@@ -243,42 +460,30 @@ export function installDetailsMotion() {
       const d = summary?.parentElement;
       if (!(d instanceof HTMLDetailsElement) || summary !== d.querySelector(":scope > summary")) return;
       e.preventDefault();
-      running.get(d)?.finish();
+      const going = tapped.get(d);
+      let ended = false;
+      const done = () => {
+        ended = true;
+        tapped.delete(d);
+      };
+      if (going) {
+        going.open = !going.open;
+        going.run.turn(going.open, done);
+        return;
+      }
       const opening = !d.open;
-      const body = Array.from(d.children).filter((c): c is HTMLElement => c !== summary && c instanceof HTMLElement);
+      const body = () => Array.from(d.children).filter((c): c is HTMLElement => c !== summary && c instanceof HTMLElement);
       const run = glide({
         anchor: d,
-        measureAfter: () => {
-          d.open = opening;
+        opening,
+        lay: (o) => {
+          d.open = o;
         },
-        restore: opening
-          ? undefined
-          : () => {
-              d.open = true;
-            },
-        settle: opening
-          ? undefined
-          : () => {
-              d.open = false;
-            },
-        // The content itself fades where it lands (in after a beat, out quickly before what is below covers it).
-        extra: (ms) =>
-          body.map((b) =>
-            b.animate(
-              opening
-                ? [{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.15 }, { opacity: 1, offset: 0.75 }, { opacity: 1, offset: 1 }]
-                : [{ opacity: 1, offset: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 0, offset: 1 }],
-              { duration: ms, easing: "linear", fill: "forwards" }
-            )
-          ),
-        done: () => running.delete(d),
+        fade: body,
+        reveal: opening ? (summary as HTMLElement) : null,
+        done,
       });
-      running.set(d, run);
-      if (opening && summary) {
-        let bottom = 0;
-        for (const b of body) bottom = Math.max(bottom, b.getBoundingClientRect().bottom);
-        if (bottom) revealSpan(d, summary.getBoundingClientRect().top, bottom);
-      }
+      if (!ended) tapped.set(d, { run, open: opening });
     },
     true
   );

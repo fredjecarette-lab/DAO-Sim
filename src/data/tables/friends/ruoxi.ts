@@ -96,12 +96,12 @@ export const FRIEND_RUOXI: FriendWords = {
     ],
     night: [
       {
-        line: "I won. I am taking a prize, and it is not sandbags. *She turns up a card like a woman kicking in a door.* There. Look at that. It is me. I am not going to stand in front of it.",
+        line: "I won. I am taking a prize, and it is not sandbags. *She takes off her coat like a woman kicking in a door.* There. Look at that. It is me. I am not going to stand behind anything.",
         pay: ["Don’t. I’m looking", "You look unbeaten"],
         back: "Good. Look properly. *Her jaw is set, and the red is coming up fast from her collar.* I have stood in front of a charge and been calmer than this, {name}. It is a fine feeling. I want it to go on.",
       },
       {
-        line: "Rule. The winner says where the loser puts his eyes. I say here. *She turns up a card, sets it against the lamp, and folds her arms. Then she thinks again, and unfolds them.* No guard tonight, {name}. I am trying it out.",
+        line: "Rule. The winner says where the loser puts his eyes. I say here. *She moves the lamp, so that it falls on her, and folds her arms. Then she thinks again, and unfolds them.* No guard tonight, {name}. I am trying it out.",
         pay: ["How does it feel?", "I’ll hold the line for you"],
         back: "Cold on one side. Warm on the side that you are on. *She has shifted her stool until there is no gap left between them.* I have worked it out. I need you on both sides. Do not laugh. Come round here and do something about it.",
       },

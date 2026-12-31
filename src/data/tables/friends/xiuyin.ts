@@ -43,12 +43,12 @@ export const FRIEND_XIUYIN: FriendWords = {
     ],
     night: [
       {
-        line: `I’ve won, and I’ve decided not to be sensible. *She squares the card to the table’s edge, then deliberately sets it crooked, and turns it up.* There. You may look for as long as it takes to straighten it.`,
+        line: `I’ve won, and I’ve decided not to be sensible. *She undoes one hook at her collar, considers the line of it, and deliberately leaves it crooked.* There. You may look for as long as it takes to straighten it.`,
         pay: ["Then it stays crooked", "I’ve forgotten how"],
         back: `*Her breath catches on a laugh.* I hoped you’d say that. It’s dreadful, how crooked it is. Look at it. No. Look at me now, please, {name}.`,
       },
       {
-        line: `The winner may be quiet, and the loser has to guess. *She lifts a card, considers it, and lays it on your open palm, face up, with her fingertips still on it.* Guess what I’m not saying.`,
+        line: `The winner may be quiet, and the loser has to guess. *She takes off her drafting robe and hangs it over the lamp, and stands there in the gold of it, in rather less.* Guess what I’m not saying.`,
         pay: ["Closer", "Stay where you are?"],
         back: `Nearly. It had fewer words. *She moves the lamp to the floor, where it’s lower and kinder, and comes round to your side of the table.* It didn’t have any.`,
       },

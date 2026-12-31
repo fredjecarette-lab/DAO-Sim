@@ -1,6 +1,8 @@
 // One crafting station: running job + queue (with cancel), batch size, and its recipe list.
 // Used by the Sect building screens AND the Life Skills screens, so both always match.
 
+import { STATION_SKILL } from "../../game/skillsEngine";
+import { WorkCompany } from "./WorkCompany";
 import { dishHeal } from "../../game/combatMath";
 import { ZONES } from "../../data/martial/zones";
 import { formatNum } from "../../utils/formatNum";
@@ -109,7 +111,15 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       />
     </div>
   ) : null;
-  if (props.part === "top") return jobCard;
+  if (props.part === "top") {
+    const craftSkill = STATION_SKILL[station];
+    return (
+      <>
+        {jobCard}
+        {craftSkill && <WorkCompany game={game} skill={craftSkill} act={actions.talkAtWork} />}
+      </>
+    );
+  }
 
   const noun = STATION_NOUN[station] ?? "Station";
   const status = (

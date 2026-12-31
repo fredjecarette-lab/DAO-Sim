@@ -56,6 +56,8 @@ export interface LifeSkillActions {
   setOverseerQueue: (skill: GatheringSkillId, queue: OverseerQueueEntry[]) => void;
   /** Ask a companion to work beside you (null: alone) (game/workTogether.ts). */
   setWorkmate: (skill: IdleSkillId, companionId: string | null) => void;
+  /** Talk with whoever works beside you (game/workTalk.ts). */
+  talkAtWork: (fn: (g: GameState) => GameState) => void;
   eatDish: (dishId: string) => void;
   setProvision: (dishId: string | null) => void;
   /** Keep a kind of buff up with this item, or stop (null) (game/consumables.ts). */
@@ -139,6 +141,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
     setOverseerNode: (skill, nodeId) => run((g) => setOverseerNode(g, skill, nodeId)),
     setOverseerQueue: (skill, queue) => run((g) => setOverseerQueue(g, skill, queue)),
     setWorkmate: (skill, companionId) => run((g) => setWorkmate(g, skill, companionId), () => sound.harvest()),
+    talkAtWork: (fn) => run(fn),
     eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
     setKeepUp: (source, itemId) => run((g) => setKeepUp(g, source, itemId)),

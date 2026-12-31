@@ -55,7 +55,7 @@ export const ChoicePicker: React.FC<{
         </span>
       </button>
       {/* Unrolls in place (and scrolls itself into view, SmoothCollapse). */}
-      <SmoothCollapse open={open} ms={260}>
+      <SmoothCollapse open={open}>
       {open && (
         <ul ref={list} role="listbox" aria-label={label} className="relative mt-1 max-h-[280px] overflow-y-auto rounded-lg border border-[color:var(--hairline)] bg-paper-3 p-1">
           {options.map((o) => {

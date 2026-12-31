@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { DaoImg } from "../DaoImg";
 import { ZoomPane } from "../ZoomPane";
-import { AnimatePresence, EASE_INK, InkIcon, motion } from "../ui";
+import { AnimatePresence, EASE_GLIDE, InkIcon, motion } from "../ui";
 import { claimEscape, holdSceneCover, registerWindowLayer } from "../../utils/windowNav";
 
 export interface LightboxPlate {
@@ -69,8 +69,8 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
           // Opened again while leaving, it must show and take touches again (see ParchmentDialog).
           initial={{ opacity: 1, transform: "translateY(26px)" }}
           animate={{ opacity: 1, transform: "translateY(0px)", pointerEvents: "auto" }}
-          exit={{ opacity: 0, transform: "translateY(12px)", pointerEvents: "none", transition: { duration: 0.2, ease: EASE_INK } }}
-          transition={{ duration: 0.26, ease: EASE_INK }}
+          exit={{ opacity: 0, transform: "translateY(12px)", pointerEvents: "none", transition: { duration: 0.3, ease: EASE_GLIDE } }}
+          transition={{ duration: 0.42, ease: EASE_GLIDE }}
           onClick={onClose}
         >
           <div
@@ -126,7 +126,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                 initial={{ opacity: 0, x: dir.current * 60, scale: 0.98 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: dir.current * -60 }}
-                transition={{ duration: 0.26, ease: EASE_INK }}
+                transition={{ duration: 0.42, ease: EASE_GLIDE }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <DaoImg

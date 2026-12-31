@@ -600,16 +600,17 @@ export const TABLE_CHIYUE: TableWords = {
   ],
   peek: {
     offer: [
-      "I always pay my debts, boy. *Three cards hit the table, face down.* That’s me, that’s me, and that’s me with less on. Or is it the other way about?",
-      "A demon god offered me a moon for one of these. You only had to beat me at a game. Turn one over. Lick your finger first.",
-      "You may look, you may whistle, and you may not faint. The last painter fainted. Pick, before I shuffle them down my front.",
-      "I marked the best one, boy. Of course I did. There’s a little wine stain on the corner. Or I’ve stained all three. Choose.",
+      "I always pay my debts, boy. *She’s on her feet, unfastening something at her wrist with her teeth.* I’m going in there, and I’m coming out in something else. Less, or worse? You say.",
+      "A demon god offered me a moon to see me in one of these. You only had to beat me at a game. Say which, and lick your lips first.",
+      "You may look, you may whistle, and you may not faint. The last one fainted. What shall I put on, before I change my mind and put on nothing?",
+      "I’ve a chest under the bed, boy, with a curse on the lock. The good ones are in there. What are you brave enough for?",
     ],
     after: [
-      "Ha! Look at him. Breathe, boy, in and then out. I looked like that all day, you know. I had soup in it.",
-      "That’s my good side. They’re all my good side. I had the painter do it twice, because I made him laugh.",
-      "You’re holding it by the edges. *She hadn’t expected that; it comes out gruff.* As if it was worth something. Well. Give it back, before I give you the other two.",
-      "Seen enough? Neither have I. I like your face better than the picture, boy. Win again. I’ll do one with the horns on.",
+      "Ha! Look at him. Breathe, boy, in and then out. I nearly wore it to dinner, you know. I’d have got soup on it.",
+      "That’s my good side. They’re all my good side. I’ll go round again, shall I? Slower? You’ve only got to nod.",
+      "You’re looking at me as if I was worth something. *She hadn’t expected that; it comes out gruff.* Well. Stop it. No, don’t. Shift over, I’m cold.",
+      "Seen enough? Neither have I. I like your face like that, boy. Win again. I’ll do one with the horns on.",
     ],
+    hints: ["The one with the curse on", "What the demon god offered a moon for", "Something I stole", "What’s left when the armour’s off", "The worst idea I ever paid for", "You pick, boy? No. I pick"],
   },
 };

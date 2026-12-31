@@ -1,6 +1,7 @@
 // How much of the game still lies ahead, in counts and without a word of what it is (owner, 31 Dec 2026: “the reason I
 // have not done my next breakthrough is that I am worried I am getting close to the end already”). Shown on the Path and
 // before a breakthrough (components/cultivation/RoadAhead.tsx).
+import { UNDERTAKINGS } from "../data/undertakings";
 import { REALM_TARGETS, REALMS } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import type { GameState } from "../types/game";
@@ -23,6 +24,8 @@ export interface RoadAhead {
   realms: number;
   /** Tales of the Reign, and the Concord's scenes, not yet told. */
   tales: number;
+  /** Undertakings not yet finished, with everyone who has one. */
+  makes: number;
   concord: number;
   /** Cultivation realms above yours, and how many of those lie past the story's last. */
   above: number;
@@ -43,6 +46,7 @@ export function roadAhead(state: GameState): RoadAhead {
     people: state.companions.filter((c) => (maidens.has(c.id) ? !inYourCourt(state, c.id) : !c.recruited)).length,
     realms: REALM_TARGETS.filter((r) => !(state.conqueredRealms ?? []).includes(r.id)).length,
     tales: talesLeft(state),
+    makes: UNDERTAKINGS.filter((u) => !state.undertakings?.[u.id]?.doneAt).length,
     concord: CONCORD_SCENES.filter((s) => !concordSeen(state, s.id)).length,
     above: last - state.realmIndex,
     beyond: Math.min(last - STORY_LAST_REALM, last - state.realmIndex),

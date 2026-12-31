@@ -67,6 +67,8 @@ import {
 import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
 import { mateCraft, stepWorkTogether } from "./workTogether";
+import { stepUndertakings } from "./undertakings";
+import { pickedForFavours } from "./visits";
 import { rollPlenty, specialityFailMult, specialityThrift, specialityTimeMult, specialityXp } from "./speciality";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
@@ -378,6 +380,7 @@ export function performGatherActions(
   }
 
   if (opts.player) {
+    next = pickedForFavours(next, gains.resources);
     const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b)) * paceXpMult(node.skill, skillLevel(state, node.skill));
     // The fraction is carried to the next completion: at ~1.5 s an action, the 1 s tick completes one at a time, and
     // rounding each one alone gave 1 XP for 1.29 (a quarter less than the same time away) or 2 for 1.54.
@@ -537,6 +540,7 @@ function stepLifeSkillsOnce(prev: GameState, elapsedMs: number, now: number): Ga
 
   // 2b) The companion working beside you: hours together, bond and their scenes (game/workTogether.ts).
   state = stepWorkTogether(state, elapsedMs, now);
+  state = stepUndertakings(state, elapsedMs, now);
   // A treasure trail: time at the riddle's place finds the next one (game/trails.ts).
   state = stepTrail(state, elapsedMs, now);
 

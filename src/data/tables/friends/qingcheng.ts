@@ -30,8 +30,8 @@ export const FRIEND_QINGCHENG: FriendWords = {
       { line: `I claim one hour of being bored by you. No news, no plots. You’ll tell me about something with no value whatever. Soup, or fences. I am told that people do it for pleasure.`, pay: ["Fences. Let me begin", "You’ll last ten minutes"], back: `*She lasts the hour, chin on her hand.* And the gate at the bottom still sticks? My lord, that was exquisite. I couldn’t have sold a word of it.` },
     ],
     night: [
-      { line: `The court is adjourned, {name}, and I have won my costs. You’ll sit there with your hands quite still, and look at what I show you. *One card turns, slowly, under a single red nail.*`, pay: ["My hands are still", "They’re not very still"], back: `Look at the picture, please, and not at me. ...No. I find I prefer it when you can’t decide.` },
-      { line: `I had this painted by a man who thought it was for a shrine. *She slides one card face up beneath your fingertips.* You lost, so I name the penalty. You must tell me the first thing you looked at.`, pay: ["Your eyes, naturally", "I’d rather show you"], back: `That is perjury, {name}. I watched where you looked. *She has gone faintly pink, and does not withdraw the evidence.*` },
+      { line: `The court is adjourned, {name}, and I have won my costs. You’ll sit there with your hands quite still, and look at what I show you. *One clasp of the court robe opens, slowly, under a single red nail.*`, pay: ["My hands are still", "They’re not very still"], back: `Look at the clasp, please, and not at me. ...No. I find I prefer it when you can’t decide.` },
+      { line: `I had this made by a tailor who thought it was for a shrine. *The court robe is over the chair, and she is not in uniform.* You lost, so I name the penalty. You must tell me the first thing you looked at.`, pay: ["Your eyes, naturally", "I’d rather show you"], back: `That is perjury, {name}. I watched where you looked. *She has gone faintly pink, and does not withdraw the evidence.*` },
     ],
   },
   gossip: {

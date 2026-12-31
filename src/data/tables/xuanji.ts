@@ -558,16 +558,17 @@ export const TABLE_XUANJI: TableWords = {
   ],
   peek: {
     offer: [
-      `Mm. Shen Lian knows a painter who doesn’t gossip. Three pictures, face down, and every one of them is me. You may turn one, my dear. Slowly.`,
-      `You’ve earned a prize, and I’m quite out of plaques. Will these do? Pick one. I shan’t tell you which made the painter drop his brush.`,
-      `Three cards. In one I’m wearing rather a lot. It’s the shoes. Go on, choose, before I remember that I’m respectable.`,
-      `I’ve been sitting on these all evening. Truly, they’re quite warm. One for a good game, young man. Which?`,
+      `Mm. Shen Lian took me shopping, my dear, and she wouldn’t let me buy anything sensible. Would you like to see? Tell me which, and give an old woman a minute.`,
+      `You’ve earned a prize, and I’m quite out of plaques. Suppose I put something on for you? You say what. I shan’t tell you which one made Shen Lian whistle.`,
+      `I’ve three in mind, and in one of them I’m wearing rather a lot. It’s the shoes. Go on, choose, before I remember that I’m respectable.`,
+      `I’ve been thinking about this all evening. Truly, I lost a turn over it. What would you like to see me in, young man?`,
     ],
     after: [
-      `Mm. You’ve gone very quiet. Two hundred and thirty years, and I can still stop a man mid-breath. Put it back now. Eventually.`,
-      `I held that pose for an hour, my dear, thinking about soup. You’re welcome to believe otherwise.`,
-      `Good? I thought so too. I kept looking at it and thinking, who’s that shameless creature, and is she free this evening? She is.`,
-      `No, you may not keep it. You may win again. I’ve found it does wonders for a man’s concentration.`,
+      `Mm. You’ve gone very quiet. Two hundred and thirty years, and I can still stop a man mid-breath. Come back now. Eventually.`,
+      `I meant to stand just so, in the doorway, my dear, and be mysterious. Then I got a cramp. You’re welcome to believe that this is the pose.`,
+      `Good? I thought so too. I passed the mirror on my way out, and I thought, who’s that shameless creature, and is she free this evening? She is.`,
+      `No, I’m not going to fetch a shawl. I’m perfectly warm. You’re the one who’s shivering, my dear, and I’ve never been so flattered.`,
     ],
+    hints: [`The one Shen Lian dared me to buy`, `Something quite unsuitable for a matron`, `What I kept for best`, `The thing with hardly any buttons`, `Something that needs a warm room`, `You’ll see, my dear`],
   },
 };

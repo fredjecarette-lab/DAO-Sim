@@ -130,13 +130,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won so nicely, and I... I had three likenesses painted, {name}. Of me. I’ve put them face down because I can’t look at them. You may turn over one. Only one, or I’ll faint.",
-        "*Three cards, set down in a very straight row by a very unsteady hand.* It’s good for the patient’s circulation. That’s what I’ll say if anyone asks. Choose, before I’m sensible.",
+        "You won so nicely, and I... I’ve bought something, {name}. I’ve bought more than one. I keep them under the winter blankets. If I went behind the screen, which would you... would you like to say? Quickly, or I’ll faint.",
+        "*She’s standing with her back against the linen cupboard, as if it might open.* It’s good for the patient’s circulation. That’s what I’ll say if anyone asks. What shall I put on for you? Choose, before I’m sensible.",
       ],
       after: [
         "You went quiet. Is that a good quiet? *She peeks between her fingers.* Oh. I’ve seen that look on you. That’s a very good quiet.",
-        "I chose the lace myself, {name}. The shopkeeper asked if it was a gift. I said yes. I didn’t say who was the wrapping.",
+        "I chose it myself, {name}. The shopkeeper asked if it was a gift. I said yes. I didn’t say who was the wrapping.",
       ],
+      hints: ["The one under the winter blankets", "Something I can’t hang out to dry", "What I nearly took back to the shop", "Something soft, for a hard week", "The one that isn’t like me at all", "Oh... you’d better let me choose"],
     },
   },
 
@@ -267,13 +268,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "A good win deserves a private showing~ *Three cards fan out between her fingers, face down.* I sat for every one of them, {name}, and I behaved in none. One look. Choose with your heart. Or lower, darling.",
-        "Three scenes the censors never saw. *She taps each with a gold nail.* You may have one, for tonight’s performance. I’ll watch your face. That’s my fee~",
+        "A good win deserves a private showing~ I’ve a costume trunk that the theatre never sees, {name}, and I behave in none of them. Name your piece. Choose with your heart. Or lower, darling.",
+        "There’s a third act that the censors never passed. *She draws the curtain across, and only one bare hand stays on this side of it.* What am I wearing in it? I’ll watch your face. That’s my fee~",
       ],
       after: [
-        "There. That look, hold it~ I’ve played to emperors and never had a house go so quiet. *She takes the card back, very slowly.* The others are worse. Win again.",
-        "The lace was a rental, but I bit the painter for staring, so they let me keep it~ Shall I tell you where it is now, {name}?",
+        "There. That look, hold it~ I’ve played to emperors and never had a house go so quiet. *She takes her bow, very slowly.* The other acts are worse. Win again.",
+        "I had a whole entrance planned, with a song in it, and one look at you and I dropped the song~ Shall we skip to the encore, {name}?",
       ],
+      hints: ["The costume with no play", "What the censor kept for himself", "My entrance in the last act~", "Something for an audience of one", "What’s under the stage paint", "Let me improvise, darling"],
     },
   },
 
@@ -403,13 +405,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "One: you have won well. Two: a victory should be marked. Three... *Three cards, face down, perfectly aligned.* I sat for these. Of my own will. Choose, {name}, and do not make me number the rest.",
-        "I am told that a prize should be something not freely given to others. *She slides three cards forward, eyes level, ears burning.* Nobody else has seen them. Nobody else will. Pick.",
+        "One: you have won well. Two: a victory should be marked. Three... *She has stood up, and is addressing the door frame.* I shall change into something. Of my own will. Say what, {name}, and do not make me number the rest.",
+        "I am told that a prize should be something not freely given to others. *Her eyes are level, and her ears are burning.* I have clothes that nobody has seen. Nobody else will. Tell me which.",
       ],
       after: [
-        "You have stopped speaking. I once silenced a full council of elders and it was not nearly so gratifying. *She turns the card back over.* That will do, {name}. For now.",
-        "The painter said, ‘Think of something warm, Saintess.’ So I did. You have just seen what I was thinking of.",
+        "You have stopped speaking. I once silenced a full council of elders and it was not nearly so gratifying. *She straightens her back, which does not help you in the least.* You may continue to look, {name}. For now.",
+        "I stood behind that screen and told myself to think of something calm. I thought of you. It was not calm. You are seeing the result.",
       ],
+      hints: ["The one without a sash", "What the elders would forbid", "Something I did not number", "The one I returned twice, and kept", "Whatever is least like a sword", "Do not ask. Wait there"],
     },
   },
 
@@ -539,13 +542,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "A dose of something strong for the victor. *Three cards on the table, face down, one finger on each.* I sat for the painter with a cup of wine and a clear conscience. One only, {name}. It’s habit-forming.",
-        "The elders burned my notes for less than this, you know. *She fans three cards and blows across them as if to cool them.* Choose, little Sovereign, and do sit down first.",
+        "A dose of something strong for the victor. I’ve three remedies laid out in the next room, and I look very well in all of them. One only, {name}. What will you take? It’s habit-forming.",
+        "The elders burned my notes for less than this, you know. *She loosens one hairpin and sets it down by your cup.* Tell me what I’m to come back in, little Sovereign, and do sit down first.",
       ],
       after: [
-        "Look at that. Flushed, pupils wide, short of breath. *She plucks the card back and tucks it away, slowly.* My diagnosis: you’ll live, {name}. My prescription: come round this side of the table.",
+        "Look at that. Flushed, pupils wide, short of breath. *She takes your pulse, and takes her time.* My diagnosis: you’ll live, {name}. My prescription: come round this side of the table.",
         "A hundred and forty, and I can still make a man forget his own surname. Say it. Go on. See? Gone.",
       ],
+      hints: ["A small dose, to begin with", "What the doctor wears off duty", "Something quite bad for you", "The strong stuff", "What Xuan Ji wouldn’t buy", "Doctor’s choice"],
     },
   },
 
@@ -675,13 +679,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "You won clean. A clean win gets spoils. *She lays down three cards like a hand on a hilt, face down.* I sat for these. It was harder than any duel. One. Choose fast, before I retreat.",
-        "Three cards. Me on all of them. No armour. *Her ears are scarlet and her stare does not move an inch.* Pick one, {name}. I will not look away if you do not.",
+        "You won clean. A clean win gets spoils. *She has one hand on the buckle of her sword belt.* I have clothes that are not for fighting in. I shall put one on. Say which. Fast, before I retreat.",
+        "No armour. That is the prize. *Her ears are scarlet and her stare does not move an inch.* I will go in there, and come out, and stand in front of you. Tell me in what, {name}. I will not look away if you do not.",
       ],
       after: [
         "Well. *She waits, arms folded very tight.* Your mouth is open. I will count that as a hit. Critical. That is one to me tonight.",
-        "I told the painter to make the scars true. He did. You looked at those first. I saw where you looked. Good. Come here.",
+        "There are scars. I did not cover them. You looked at those first. I saw where you looked. Good. Come here.",
       ],
+      hints: ["No buckles", "What I wear under the mail", "The one I cannot draw a sword in", "Something I lost a duel to buy", "Hands off the hilt. Just me", "Wait. Do not turn round yet"],
     },
   },
 
@@ -811,13 +816,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "Sealed documents, {name}. *Three cards, face down, squared beneath her palm.* Commissioned privately; the painter has since retired on it. You may open one. The other two remain an incentive.",
-        "I’ve been called priceless by men who then named a sum. *She fans three cards before her mouth.* You named none, so you may look. Choose, my lord. No refunds.",
+        "There’s an item that I never entered in the books, {name}. Several, in fact, and they’re hanging in the next room. I’ll model one for you. The others remain an incentive.",
+        "I’ve been called priceless by men who then named a sum. *She closes the ledger, with some care.* You named none, so you may say what I put on. Choose, my lord. No refunds.",
       ],
       after: [
-        "Forty breaths and you haven’t blinked. *She draws the card from your fingers.* I’d a figure in mind for that look, {name}. I am going to need a larger abacus.",
-        "There is only the one copy, and one man cleared to see it. *Her knee finds yours.* Do keep it to yourself. I’d hate to have to silence you. I would be so thorough about it.",
+        "Forty breaths and you haven’t blinked. *She turns, once, as she would for a tailor.* I’d a figure in mind for that look, {name}. I am going to need a larger abacus.",
+        "Only one man is cleared to see me in this. *Her knee finds yours.* Do keep it to yourself. I’d hate to have to silence you. I would be so thorough about it.",
       ],
+      hints: ["The unlisted item", "Something I expensed as “sundries”", "What the auditors missed", "Imported. Very lightly", "The one with no price on it", "Leave it to my judgement, my lord"],
     },
   },
 
@@ -947,13 +953,14 @@ export const LIGHT_A: TableWords[] = [
     ],
     peek: {
       offer: [
-        "Right. Not a rumour, this. *Three cards out of her sleeve, slapped face down, then patted straight.* I had them done by a proper painter, {name}. You get one. One! And if you laugh, I’ll put pepper in everything you ever eat.",
-        "This isn’t on the menu. *She walks three cards across the table under her fingertips.* Nobody’s seen them, nobody’s heard of them, and I’m the one who decides who does. Pick, Sect Master. Go on.",
+        "Right. Not a rumour, this. I’ve been shopping, {name}, and I’m not telling you where. I’ll put one on for you. One! Say which. And if you laugh, I’ll put pepper in everything you ever eat.",
+        "This isn’t on the menu. *She unties her apron, and hangs it over your shoulder as she goes by.* Nobody’s seen it, nobody’s heard of it, and I’m the one who decides who does. What’ll you have, Sect Master?",
       ],
       after: [
         "Well? Say something! No, hang on. *She leans in, reading your face like a page of good gossip.* Oh. Oh, that’s better than anything you could’ve said. I’m going to live off that for a month.",
-        "Everyone looks at the ribbon, usually. You didn’t get as far as the ribbon, did you, {name}? *She tucks the card away, extremely smug.* Didn’t think so.",
+        "I’d a whole saucy remark ready, and I needn’t have bothered, need I, {name}? *She walks past you a second time, a good deal slower, extremely smug.* Didn’t think so.",
       ],
+      hints: ["The special. Not on the board", "What I wear when the kitchen’s shut", "Something hot", "The one I’d deny under oath", "Whatever’s under the apron", "Chef’s choice. Sit down"],
     },
   },
 

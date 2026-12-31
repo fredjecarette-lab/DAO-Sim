@@ -56,9 +56,9 @@ export const PLAYS_FENGLING: MaidenPlays = {
       { line: `I’ll take a trophy. Ribbon, off your sleeve. I tie one on my lance for everybody I’ve properly beaten. Yours is going at the top.`, pay: ["How many are up there?", "Tie it tight"], back: `Two. The other one’s from my old captain. *She ties it with great care, tongue between her teeth.* Don’t make a fuss about it.` },
     ],
     night: [
-      { line: `I won! You know what a camp does with prisoners? It keeps them warm. *She slaps down a card, face up, and sits herself across your knees.* Look at that, and don’t wriggle.`, pay: ["I surrender", "You’re the one wriggling"], back: `I’m not wriggling, I’m holding ground. *She is wriggling.* Look at your ears! I’ve set fire to siege towers that glowed less!` },
-      { line: `Loser’s shirt! Hand it over. I’m cold. I’m not cold, it’s boiling in here. Hand it over. You can have this to look at while I put it on.`, pay: ["You’re swapping?", "It’ll drown you"], back: `Smells like you. I’m keeping it. You can fight me for it, villain, and I warn you, I’m planning to lose.` },
-      { line: `Spoils of war, and I’m pillaging properly tonight. First, a look. *A card, flicked over with one thumb.* Then a kiss for every gate, stone or tile you lost by.`, pay: ["I lost by dozens", "Are you counting?"], back: `One. Two. I’ve lost count. I only know up to twelve in tiles anyway. We’ll just keep going till reveille.` },
+      { line: `I won! You know what a camp does with prisoners? It keeps them warm. *She throws her cloak at the tent pole, misses, and sits herself across your knees.* Look at me, and don’t wriggle.`, pay: ["I surrender", "You’re the one wriggling"], back: `I’m not wriggling, I’m holding ground. *She is wriggling.* Look at your ears! I’ve set fire to siege towers that glowed less!` },
+      { line: `Loser’s shirt! Hand it over. I’m cold. I’m not cold, it’s boiling in here. Hand it over. You can have me to look at while I put it on.`, pay: ["You’re swapping?", "It’ll drown you"], back: `Smells like you. I’m keeping it. You can fight me for it, villain, and I warn you, I’m planning to lose.` },
+      { line: `Spoils of war, and I’m pillaging properly tonight. First, a look. *One tug, and the cloak’s on the floor.* Then a kiss for every gate, stone or tile you lost by.`, pay: ["I lost by dozens", "Are you counting?"], back: `One. Two. I’ve lost count. I only know up to twelve in tiles anyway. We’ll just keep going till reveille.` },
     ],
   },
 };

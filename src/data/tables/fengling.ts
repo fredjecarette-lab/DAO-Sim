@@ -542,16 +542,17 @@ export const TABLE_FENGLING: TableWords = {
   ],
   peek: {
     offer: [
-      `Winner’s loot! *She slaps three cards down on their faces.* Me, me, and me. Had them painted for a dare, then I liked them. Pick one before I lose my nerve.`,
-      `Right, that was a proper beating you gave me. So. Three pictures, and I’m not wearing my armour in any of them. Choose, pretty one. Don’t snatch.`,
-      `Here’s a wager you can’t lose. Turn one over. If you go red, I win. If you don’t, turn it the right way up.`,
-      `I bribed a painter with a ham for these. You get one look for one good win. Camp law. I made it up just now.`,
+      `Winner’s loot! *She’s up so fast that the stool goes over.* I’ve got some things that aren’t armour. Bought them for a dare, then I liked them. Tell me which, before I lose my nerve.`,
+      `Right, that was a proper beating you gave me. So. I’m going to go in there and come out in something, and you’re going to say what. Choose, pretty one.`,
+      `Here’s a wager you can’t lose. I’ll put something on. If you go red, I win. If you don’t, I’ll go back in and take something off.`,
+      `Camp law: whoever wins gets to say what the captain wears to the fire. I made it up just now. It’s binding. What’ll it be?`,
     ],
     after: [
-      `HA! Look at your face! *She is crimson herself, right down to the shirt.* Good, though, isn’t it? That’s me, that is. I kept my boots on.`,
-      `The painter said ‘look mysterious’. That’s mysterious. I was trying to remember if I’d fed the horse.`,
-      `You’ve gone all quiet. I’ve taken cities that went less quiet than that. Come round here, villain, and I’ll show you the original.`,
-      `All right, give it back. Give it… You’ve got a grip on you! Win again, then, and there’s two more where she came from.`,
+      `HA! Look at your face! *She is crimson herself, all the way down.* Good, though, isn’t it? That’s me, that is. I nearly kept my boots on.`,
+      `Was that a mysterious walk? I was trying to be mysterious. I was mostly trying to remember if I’d fed the horse.`,
+      `You’ve gone all quiet. I’ve taken cities that went less quiet than that. Well, don’t just sit there, villain. Come and parley.`,
+      `All right, I’ll go and change. I’ll go... You’ve got hold of my hand. You’ve got a GRIP on you! Fine. I’m stopping like this. I’ve been colder on sentry duty.`,
     ],
+    hints: [`Anything but the armour`, `What I lost a bet over`, `The one I hid from my own troops`, `What’s under the breastplate`, `Something that wouldn’t stop an arrow`, `Shut your eyes. You’ll find out`],
   },
 };

@@ -56,9 +56,9 @@ export const PLAYS_XUANJI: MaidenPlays = {
       { line: `My winnings: you’ll sit there and eat a second bowl, and I’ll watch you do it. You’ve been skipping supper. Don’t argue with the champion.`, pay: ["Who told you?", "Yes, ma’am"], back: `Nobody told me. Your belt did. Eat. *She has her chin in her hand, and looks thoroughly content.*` },
     ],
     night: [
-      { line: `Mm. I’ve won. So put that lamp where I can reach it, sit back, and let an old woman take her time. *She turns up a card, looks at it, looks at you.* This one, I think.`, pay: ["Take all night", "What old woman?"], back: `Good answer. You may have a kiss for that, and another for the look on your face. I keep very fair accounts.` },
-      { line: `The winner’s allowed to ask for anything, isn’t she? I’d like you to look at this, my dear. Slowly. And then I’d like to hear, in detail, what you’re thinking.`, pay: ["In detail?", "I’ve lost my words"], back: `You’ve gone hoarse. Two sentences, and you’ve gone hoarse. Oh, I shall sleep well tonight. Eventually.` },
-      { line: `Loser keeps his hands in his lap. *Three cards; she turns the last, and leans over to straighten it, and stays leaning.* I’m only straightening it.`, pay: ["It’s very crooked", "My hands object"], back: `They’ve been so patient, poor things. Give them here, then. I’ll warm them. I know just the place.` },
+      { line: `Mm. I’ve won. So put that lamp where I can reach it, sit back, and let an old woman take her time. *She loosens her shawl, looks at herself, looks at you.* Yes. I think so.`, pay: ["Take all night", "What old woman?"], back: `Good answer. You may have a kiss for that, and another for the look on your face. I keep very fair accounts.` },
+      { line: `The winner’s allowed to ask for anything, isn’t she? I’d like you to look at me, my dear. Slowly. And then I’d like to hear, in detail, what you’re thinking.`, pay: ["In detail?", "I’ve lost my words"], back: `You’ve gone hoarse. Two sentences, and you’ve gone hoarse. Oh, I shall sleep well tonight. Eventually.` },
+      { line: `Loser keeps his hands in his lap. *Her shawl has slid, and she leans over you to straighten it, and stays leaning.* I’m only straightening it.`, pay: ["It’s very crooked", "My hands object"], back: `They’ve been so patient, poor things. Give them here, then. I’ll warm them. I know just the place.` },
     ],
   },
 };

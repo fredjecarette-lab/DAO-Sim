@@ -69,9 +69,10 @@ export const bookTakenFrom = (el: HTMLElement | null | undefined) => {
   from = el ? { el, rect: el.getBoundingClientRect(), at: performance.now() } : null;
 };
 
-/** The page is asked for once the book lies still; the leaf turns into it after this. */
-const PAGE_AT = 560;
-const LEAF_FULL = 1480;
+/** The page is built while the book lies still (the one heavy moment), and only then does the cover turn. */
+const PAGE_AT = 600;
+/** From the cover's first turn until the leaf fills the page. */
+const LEAF_FULL = 980;
 const FADE = 380;
 
 const still = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -91,11 +92,9 @@ export function useBookOpening(open: boolean, page: () => Element | null | undef
   }, [open]);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    if (state !== "lifting") return setShown(state === "open");
-    const t = window.setTimeout(() => setShown(true), PAGE_AT);
-    return () => window.clearTimeout(t);
+    if (state !== "lifting") setShown(state === "open");
   }, [state]);
-  const layer = state === "lifting" ? <Opening key="opening" start={start.current} page={page} {...book} onDone={() => setState("open")} /> : null;
+  const layer = state === "lifting" ? <Opening key="opening" start={start.current} page={page} {...book} built={shown} onStill={() => setShown(true)} onDone={() => setState("open")} /> : null;
   return { shown: open && shown, layer };
 }
 
@@ -105,14 +104,17 @@ const Opening: React.FC<{
   cover: BookCoverProps;
   leafClass: string;
   leafStyle?: React.CSSProperties;
+  built: boolean;
+  onStill: () => void;
   onDone: () => void;
-}> = ({ start, page, cover, leafClass, leafStyle, onDone }) => {
+}> = ({ start, page, cover, leafClass, leafStyle, built, onStill, onDone }) => {
   const root = useRef<HTMLDivElement>(null);
   const [going, setGoing] = useState(false);
+  const [turning, setTurning] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const hurry = useRef(false);
-  const cb = useRef({ page, onDone });
-  cb.current = { page, onDone };
+  const cb = useRef({ page, onStill, onDone });
+  cb.current = { page, onStill, onDone };
   // Where it lies on the screen, and where it came from.
   useLayoutEffect(() => {
     const el = root.current;
@@ -143,7 +145,19 @@ const Opening: React.FC<{
   }, [start]);
   useEffect(() => {
     if (!going) return;
-    holdHeavyWork(1000);
+    holdHeavyWork(PAGE_AT);
+    const t = window.setTimeout(() => cb.current.onStill(), PAGE_AT);
+    return () => window.clearTimeout(t);
+  }, [going]);
+  // Two frames after the page is in place, it has been laid out and drawn.
+  useEffect(() => {
+    if (!going || !built) return;
+    let raf = requestAnimationFrame(() => (raf = requestAnimationFrame(() => setTurning(true))));
+    return () => cancelAnimationFrame(raf);
+  }, [going, built]);
+  useEffect(() => {
+    if (!turning) return;
+    holdHeavyWork(LEAF_FULL);
     const t0 = performance.now();
     let raf = 0;
     const look = () => {
@@ -155,7 +169,7 @@ const Opening: React.FC<{
     };
     raf = requestAnimationFrame(look);
     return () => cancelAnimationFrame(raf);
-  }, [going]);
+  }, [turning]);
   useEffect(() => {
     if (!leaving) return;
     holdHeavyWork(FADE);
@@ -163,7 +177,7 @@ const Opening: React.FC<{
     return () => window.clearTimeout(t);
   }, [leaving]);
   return createPortal(
-    <div ref={root} aria-hidden data-haptic="none" onClick={() => (hurry.current = true)} className={cx("bo", going && "bo-go", leaving && "bo-leave", !start && "bo-rise")} style={{ "--bc-ink": cover.ink } as React.CSSProperties}>
+    <div ref={root} aria-hidden data-haptic="none" onClick={() => (hurry.current = true)} className={cx("bo", going && "bo-go", turning && "bo-open", leaving && "bo-leave", !start && "bo-rise")} style={{ "--bc-ink": cover.ink } as React.CSSProperties}>
       <span className="bo-dim" />
       <span className="bo-fly">
         <span className="bo-grow">

@@ -88,12 +88,12 @@
 .bo-go .bo-dim { opacity: 1; transition: opacity 0.5s ease; }
 .bo-go .bo-fly { opacity: 1; animation: boFly 0.58s var(--ease) both; }
 @keyframes boFly { to { transform: none; } }
-.bo-go .bo-cover { animation: boTurn 0.86s cubic-bezier(0.5, 0.03, 0.25, 1) 0.5s both; }
-.bo-go .bo-turn-2 { animation: boTurn 0.84s cubic-bezier(0.5, 0.03, 0.25, 1) 0.6s both; }
-.bo-go .bo-turn-3 { animation: boTurn 0.82s cubic-bezier(0.5, 0.03, 0.25, 1) 0.68s both; }
+.bo-open .bo-cover { animation: boTurn 0.86s cubic-bezier(0.5, 0.03, 0.25, 1) both; }
+.bo-open .bo-turn-2 { animation: boTurn 0.84s cubic-bezier(0.5, 0.03, 0.25, 1) 0.1s both; }
+.bo-open .bo-turn-3 { animation: boTurn 0.82s cubic-bezier(0.5, 0.03, 0.25, 1) 0.18s both; }
 @keyframes boTurn { from { transform: none; } to { transform: rotateY(-168deg); } }
-.bo-go .bo-grow { animation: boGrow 0.72s var(--ease) 0.78s both; }
+.bo-open .bo-grow { animation: boGrow 0.72s var(--ease) 0.28s both; }
 @keyframes boGrow { from { transform: none; } to { transform: scale(var(--grow, 2)); } }
-.bo-go .bo-leaf-words { animation: boWords 0.4s ease 0.95s both; }
+.bo-open .bo-leaf-words { animation: boWords 0.4s ease 0.45s both; }
 @keyframes boWords { to { opacity: 0; } }
 .bo-leave { opacity: 0; transition: opacity 0.38s ease; pointer-events: none; }

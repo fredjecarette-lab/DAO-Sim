@@ -6,7 +6,7 @@ DRAFT=.5 SPP=24 for a quick look. The places go in src/components/ui/Brew.tsx.""
 import sys
 from lib import *;from lib2 import finish,jade
 import cauldron as Q
-from cauldron import tube,smooth,kit,embers
+from cauldron import tube,smooth,kit,embers,worn,grain
 D=float(os.environ.get('DRAFT','1'));SPP=int(float(os.environ.get('SPP','110')));AL=np.linspace(0,2*np.pi,241)
 class V:pass
 def view(w,h,scale,tilt,tg):
@@ -36,9 +36,9 @@ def mouthed(prof,m,c,z0,z1,w,K,coals=True,frame=.022):
     rr=R((z0+z1)/2)*.93;lathe([(rr,z0-.02),(.001,z0-.02)],K['inside'],120).location=(c[0],c[1],0);lathe([(rr*.96,z1+.1),(.001,z1+.1)],K['inside'],120).location=(c[0],c[1],0)
     if coals:embers(rr*.93,z0+.03,260,5,c,(.035,.07),2.6);point((c[0],c[1]-rr*.35,z0+.3),9);point((c[0],c[1]-rr*1.35,z0+.1),2.2)
 def kitchen():
-    view(900,820,2.72,62,(0,0,.56));K=kit()
+    view(900,820,2.72,62,(0,0,.56));K=kit();clay=worn(mat('clay',srgb('#4a2c1f'),.8,0,noise=(srgb('#7a4f38'),2.6,(1,1,1),1.5),bump=.5),(.66,.88),srgb('#a87c5c'),srgb('#1d120d'),.25,.5,.6,stains=[(0,-.98,.80,.30,srgb('#0c0807')),(-.12,-.98,.93,.2,srgb('#0c0807'))])
     B=smooth([(.001,0),(.9,0),(1.0,.015),(1.03,.05),(1.0,.1),(.945,.15),(.955,.3),(.985,.55),(1.0,.76),(1.02,.84),(1.06,.9),(1.06,.95),(1.0,.97),(.95,.965)],10)
-    mouthed(B,K['lacquer'],(0,0),.2,.68,.36,K)
+    mouthed(B,clay,(0,0),.2,.68,.36,K)
     for r,z,w in((1.033,.05,.010),(.951,.165,.007),(1.006,.80,.007),(1.064,.925,.012)):circle(r,z,w,K['gold'])
     # clouds of gold wire either side of the door
     for s in(-1,1):
@@ -47,7 +47,7 @@ def kitchen():
             for t in np.linspace(0,1,40):
                 u=t*3.1*math.pi;q=.115*k*(1-t*.82);pts.append((a0+(q*math.cos(u)-.06)*1.0,z0+q*math.sin(u)))
             pts=[(a0+.28*k,z0-.02),(a0+.18*k,z0-.01)]+pts;tube([(.992*math.cos(-math.pi/2+s*a),.992*math.sin(-math.pi/2+s*a),z) for a,z in pts],.009,K['gold'],4)
-    W=smooth([(.5,.86),(.78,.95),(.95,1.06),(1.05,1.17),(1.075,1.19),(1.07,1.205),(1.05,1.205),(1.03,1.19),(.95,1.10),(.8,1.0),(.5,.9),(.001,.86)],10);turned(W,mat('wok',srgb('#121315'),.62,.7,noise=(srgb('#23252a'),2.2,(1,1,1),1),bump=.1));circle(1.068,1.207,.010,K['gold'])
+    W=smooth([(.5,.86),(.78,.95),(.95,1.06),(1.05,1.17),(1.075,1.19),(1.07,1.205),(1.05,1.205),(1.03,1.19),(.95,1.10),(.8,1.0),(.5,.9),(.001,.86)],10);turned(W,worn(mat('wok',srgb('#121315'),.62,.7,noise=(srgb('#2a2c31'),2.2,(1,1,1),1),bump=.2),(.55,.8),srgb('#484b51'),srgb('#1a120d'),.35,.3,hammer=.3));circle(1.068,1.207,.010,K['gold'])
     for s in(-1,1):
         tube([(s*(1.05+.15*math.sin(t)),-.16*math.cos(t),1.17+.10*math.sin(t)) for t in np.linspace(0,math.pi,30)],.028,K['iron']);tube([(s*(1.05+.178*math.sin(t)),-.16*math.cos(t),1.178+.118*math.sin(t)) for t in np.linspace(.3,math.pi-.3,30)],.006,K['gold'],4)
     light((0,0,.6));mouth('kitchen',.985,1.145);place('kitchen fire',(-.33,-.97,.2),(.33,-.97,.68));render('out/kitchen.png')
@@ -75,7 +75,7 @@ def box(loc,size,m,bev=.012,rot=0):
     bpy.ops.mesh.primitive_cube_add(size=1,location=loc,scale=size,rotation=(0,0,rot));o=bpy.context.object;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=4;o.data.materials.append(m);return o
 def rect(x0,y0,x1,y1,z,w,m):return tube([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z),(x0,y0,z)],w,m,4)
 def scribe():
-    view(1000,820,3.1,52,(0,-.06,.44));K=kit();Z=.70;G=K['gold'];J=jade('jd',srgb('#1c6a50'),srgb('#4fae8a'),srgb('#cdeedd'),scale=2.5);top=mat('top',srgb('#230d0b'),.62,0,noise=(srgb('#3d1814'),1.1,(1,3,1),1.2),spec=.25)
+    view(1000,820,3.1,52,(0,-.06,.44));K=kit();Z=.70;G=K['gold'];J=jade('jd',srgb('#1c6a50'),srgb('#4fae8a'),srgb('#cdeedd'),scale=2.5);ink=srgb('#050405');top=grain('top','#2a140d','#5c3320','#8a5a3a',stains=[(-.47,-.14,Z,.19,ink),(-.98,-.30,Z,.15,ink),(.44,.36,Z,.11,ink),(.52,-.38,Z,.09,ink),(-.36,-.42,Z,.05,ink)])
     box((0,0,Z-.035),(2.5,1.34,.07),top,.02)
     for s in(-1,1):
         # the scrolled ends, the legs drawn in and turned out

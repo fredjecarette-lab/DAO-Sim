@@ -368,6 +368,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   says where each mouth and fire lie), the Tempering Chamber's tub, sand, ring of fire, ice, drum, needles and stones (`skills/temperScene.tsx`), the fishing water and float. Pictures in `src/art/play` from `scripts/table-art/cauldron.py` and
   `stations.py`; what they hold and their fires are live (`fx/liquid.ts`: `brew`, `fire`, `fireBack|Front`, `water`). A brew or broth takes its colour from its icon (`useBrewTone`), so a new pill or dish needs nothing. Rocks, trees, herbs, snares, figures
   and places stay painted. No flat drawn props, ground line or ink grass in these scenes or the hunt (owner: “makes it look worse”): the contact shadows are the ground. The four painted stations (`props/craft`) are lore now: the First Hearths (`data/firstHearths.ts`, Archive › Relics).
+  Worn, not polished (owner, 1 Jan 2027: “not too shiny, I like a bit of texture in my crafting tables, these are being worked on”): `worn()` and `grain()` in
+  `cauldron.py` give every material its patina, soot, scratches and wood grain. The motion is detailed and expressive (same message): the recipe's real ingredients are
+  thrown in and leap (`lob`, `leap`), scale falls off the anvil (`flakes`), characters rise off a talisman (`glyphRise`; all in `skills/sceneFx.ts`).
 - In seclusion the Abode is `cultivation/SeclusionScene.tsx` (dark in both themes) and what is sealed is not shown, never greyed out. Owner, 1 Jan 2027: “sleek mode needs to look sleek, no clutter. Just a cohesive
   good looking game”: one thing to look at, facts in one line, breakdowns behind a tap, faces rather than chips of names.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
@@ -416,6 +419,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   between blocks on a page (`space-y-4`); 16 px inside a Panel (`p-4`); 12 px between groups inside a block (a header
   and its content, a list and its button: `ScrollHeader` gives this); 8 px between tiles in a grid and between buttons
   in a row (`gap-2`; skill and portrait card grids `gap-3`); 6 px between chips; 2-4 px between a name and its sub line.
+  Sleek breathes more (owner, 1 Jan 2027: “things need room to breathe … don’t overwhelm, don’t look overly shiny”): 20 px between blocks and 18 px over
+  and under a panel's contents, set once in `sleek.css`, never per screen. Matte everywhere: bars, buttons and the Qi have no highlight, lip or gloss;
+  gold is for what is won or waits, never the edge of every card; no frame inside a frame (a work scene is its card's top). Notices on the
+  Abode go in the one Waiting block (`shell/WaitingRow.tsx`, the next step is its last line), never as a slip of their own.
   A row of small actions in threes uses `grid-fill-3` (index.css) so a short last row still fills the width.
   Motion stays at 60-120 fps: animate transform and opacity only, never height, top or grid rows (they re-lay and
   repaint the page every frame and stuttered on the phone); no per-frame JS layout reads. In the work scenes, never

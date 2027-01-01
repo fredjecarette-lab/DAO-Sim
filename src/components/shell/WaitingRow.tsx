@@ -6,7 +6,7 @@ import { Panel, cx } from "../ui";
 /** Cards that are not urgent (an invitation, someone seeking you, a venture's trouble, a season's greeting, a found
  *  outfit piece, the ventures' deliveries) no longer open by themselves (owner, Dec 2026: too many pop-ups, too fast). They wait here, on the
  *  Abode, and open when tapped. */
-export type QuietKind = "visit" | "call" | "trouble" | "season" | "outfit" | "parcels" | "threat" | "festival" | "eve" | "word";
+export type QuietKind = "visit" | "call" | "trouble" | "season" | "outfit" | "parcels" | "threat" | "festival" | "eve" | "word" | "note";
 
 export interface WaitingItem {
   kind: QuietKind;
@@ -19,22 +19,22 @@ export interface WaitingItem {
   onTap?: () => void;
 }
 
-export const WaitingRow: React.FC<{ items: WaitingItem[]; onOpen: (kind: QuietKind) => void }> = ({ items, onOpen }) => {
-  if (!items.length) return null;
+export const WaitingRow: React.FC<{ items: WaitingItem[]; onOpen: (kind: QuietKind) => void; children?: React.ReactNode }> = ({ items, onOpen, children }) => {
+  if (!items.length) return <>{children}</>;
   return (
-    <Panel aria-label="Waiting for you" className="mb-4" padding="sm" animate>
-      <p className="mb-2 font-heading text-[13px] font-bold text-ink">
+    <Panel aria-label="Waiting for you" className="waiting-block mb-4" animate>
+      <p className="mb-3 font-heading text-[13px] font-bold text-ink">
         Waiting <span className="font-sans text-[12px] font-semibold text-ink-3">· {items.length}</span>
       </p>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {items.map((it) => (
           <button
             key={it.kind}
             type="button"
             onClick={() => (it.onTap ? it.onTap() : onOpen(it.kind))}
             className={cx(
-              "pressable flex min-h-10 items-center gap-1.5 rounded-full border bg-paper-2 py-1 pl-1 pr-3 text-[12.5px] font-semibold text-ink",
-              it.urgent ? "border-vermilion/60" : "border-gold/40"
+              "pressable flex min-h-10 items-center gap-1.5 rounded-full bg-[color:var(--sleek-well,var(--paper-2))] py-1 pl-1 pr-3.5 text-[12.5px] font-semibold text-ink",
+              it.urgent && "ring-1 ring-vermilion/50"
             )}
           >
             {it.c ? (
@@ -59,6 +59,8 @@ export const WaitingRow: React.FC<{ items: WaitingItem[]; onOpen: (kind: QuietKi
           </button>
         ))}
       </div>
+      {/* The next step, as a line of the same block (owner, 1 Jan 2027: “don’t overwhelm”). */}
+      {children}
     </Panel>
   );
 };

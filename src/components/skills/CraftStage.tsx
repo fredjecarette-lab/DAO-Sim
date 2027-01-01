@@ -11,7 +11,8 @@
 // Everything runs on the Web Animations API and CSS loops against refs (transform and opacity only).
 
 import { workmate } from "../../game/workTogether";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
+import { planCraft } from "../../game/skillsEngine";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { JobStation, TimedJob, stationBuildingLevel } from "../../data/timedActions";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
@@ -21,7 +22,7 @@ import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import type { LiquidTone } from "../../fx/liquid";
 import { CarvedStation, STATIONS, Seal, cx, useBrewTone, type CarvedStationId } from "../ui";
-import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { boxIn, dropItems, failWord, flakes, glyphRise, inkBlot, leap, lob, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
 import "../world/huntStage.css";
@@ -106,6 +107,17 @@ function brothOf(tone: string): LiquidTone {
   const c = /^#[0-9a-f]{6}$/i.test(tone) ? [1, 3, 5].map((i) => parseInt(tone.slice(i, i + 2), 16)) : [150, 170, 110];
   return `#${c.map((v, i) => Math.round(v * 0.34 + [226, 196, 146][i] * 0.66).toString(16).padStart(2, "0")).join("")}`;
 }
+/** What goes into it, as small pictures: the scene throws in what you are really cooking or brewing. */
+function jobInputs(game: GameState, job: TimedJob | null): string[] {
+  const cost = job ? planCraft(game, job.station, job.targetId)?.unitCost : undefined;
+  if (!cost) return [];
+  return Object.keys({ ...cost.herbs, ...cost.resources })
+    .map((k) => resolveItemArt(cost.herbs && k in cost.herbs ? "crop" : "resource", k, undefined, true).src)
+    .filter((x): x is string => !!x);
+}
+/** Characters that rise off a finished talisman. */
+const CHARMS = ["敕", "令", "福", "鎮", "靈"];
+
 /** The talisman's script, a stroke a beat. */
 const SCRIPT = ["M10 8 L30 8", "M20 8 L20 30", "M8 18 C14 16 26 16 32 19", "M12 30 C16 36 24 36 28 30", "M20 36 L20 52", "M10 44 L30 44", "M12 52 C18 49 22 55 29 51"];
 
@@ -153,6 +165,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const made = job ? jobItemArt(job) : undefined;
   const pure = useBrewTone(station === "alchemy" || station === "cooking" ? made : undefined);
   const brewTone = station === "cooking" ? brothOf(pure) : pure;
+  const inputsFor = `${job?.station}:${job?.targetId}`;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const inputs = useMemo(() => jobInputs(game, job), [inputsFor]);
   const carved = CARVED[station];
   const hotIn = (sp: { x: number; y: number; w: number; h: number }) => ({ x: sp.x + sp.w * (carved?.hot.x ?? 0.5), y: sp.y + sp.h * (carved?.hot.y ?? 0.4) });
   /** The fire is stoked: it stands up a moment. */
@@ -191,21 +206,33 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     const sp = boxIn(spot.current, w);
     if (station === "cooking") {
       if (!reduced) {
-        play(hero.current, [{ transform: "none" }, { transform: "translate3d(4px, -2px, 0) rotate(2deg)", offset: 0.3 }, { transform: "none" }], { duration: 600, easing: "ease-out" });
+        play(hero.current, [{ transform: "none" }, { transform: "translate3d(-3px, 1px, 0) rotate(-2deg)", offset: 0.2 }, { transform: "translate3d(6px, -3px, 0) rotate(3deg)", offset: 0.42 }, { transform: "none" }], { duration: 820, easing: "ease-in-out" });
       }
       const { x, y } = hotIn(sp);
-      window.setTimeout(() => {
+      const splash = () => {
         stir();
-        puffs(fx.current, x, y - 6, "mote", 2, "rgba(255,255,255,0.8)");
-      }, 260);
+        puffs(fx.current, x, y, "drop", 5, String(brewTone));
+      };
       stoke();
+      if (!inputs.length || reduced) window.setTimeout(splash, 260);
+      else if (k % 3 === 1) {
+        // In goes one of what the dish is made of, thrown from your hand.
+        const h = boxIn(hero.current, w);
+        lob(fx.current, inputs[Math.floor(k / 3) % inputs.length], { x: h.x + h.w * 0.9, y: h.y + h.h * 0.42 }, { x: x - 4, y: y + 2 }, 220, splash);
+      } else {
+        // The pan is tossed: it all leaps up and falls back in.
+        window.setTimeout(() => leap(fx.current, inputs, x, y, 4, splash), 240);
+        play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 1px, 0) rotate(-0.8deg)", offset: 0.3 }, { transform: "translate3d(0, -1px, 0) rotate(0.6deg)", offset: 0.5 }, { transform: "none" }], { duration: 620, easing: "ease-in-out" });
+      }
     } else if (station === "alchemy") {
       // Your palm streams qi into the cauldron; a ring of light runs out over the brew.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(6px, 0, 0)", offset: 0.35 }, { transform: "translate3d(6px, 0, 0)", offset: 0.7 }, { transform: "none" }], { duration: 1200, easing: "ease-in-out" });
       const h = boxIn(hero.current, w);
       const from = { x: h.x + h.w * 0.92, y: h.y + h.h * 0.48 };
       const to = hotIn(sp);
-      for (let i = 0; i < 7; i++) {
+      if (inputs.length && !reduced && k % 2 === 1)
+        lob(fx.current, inputs[Math.floor(k / 2) % inputs.length], { x: from.x - 4, y: from.y - 6 }, { x: to.x - 6, y: to.y + 2 }, 60, () => puffs(fx.current, to.x - 6, to.y, "drop", 6, String(brewTone)));
+      for (let i = 0; i < 10; i++) {
         const el = spawn(fx.current, "cs-qi", from.x, from.y);
         if (!el) break;
         const mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - 16 - Math.random() * 14 };
@@ -221,24 +248,31 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       }
       window.setTimeout(() => {
         stir();
-        puffs(fx.current, to.x, to.y - 6, "mote", 3, "#c9ffe0");
+        puffs(fx.current, to.x, to.y - 6, "mote", 5, "#c9ffe0");
+        ring(fx.current, to.x, to.y);
         stoke();
       }, 900);
     } else if (station === "forge") {
       if (!reduced) {
         play(hero.current, [
           { transform: "none", easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" },
-          { transform: "translate3d(-4px, -2px, 0) rotate(-3deg)", offset: 0.4, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
-          { transform: "translate3d(8px, 2px, 0) rotate(3deg)", offset: 0.55 },
+          { transform: "translate3d(-6px, -3px, 0) rotate(-5deg)", offset: 0.4, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
+          { transform: "translate3d(9px, 3px, 0) rotate(5deg)", offset: 0.55 },
           { transform: "none" },
         ], { duration: 760 });
       }
       window.setTimeout(() => {
         const { x: ix, y: iy } = hotIn(sp);
-        sparks(fx.current, ix, iy, "#ffd27a", 7);
+        sparks(fx.current, ix, iy, "#ffd27a", 11);
+        flakes(fx.current, ix, iy, sp.y + sp.h * 0.97, 9);
+        // Every fifth blow is the heavy one: the metal rings, and the furnace answers.
+        if (k % 5 === 0) {
+          ring(fx.current, ix, iy + 2);
+          smoke(fx.current, sp.x + sp.w * 0.29, sp.y + sp.h * 0.18, "rgba(120, 104, 92, 0.5)", 3);
+        }
         stoke();
-        play(ingot.current, [{ opacity: 1, transform: "scale(1.25)" }, { opacity: 0.7, transform: "scale(1)" }], { duration: 520, easing: "ease-out" });
-        if (!reduced) play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 1.5px, 0)", offset: 0.2 }, { transform: "none" }], { duration: 180 });
+        play(ingot.current, [{ opacity: 1, transform: "scale(1.45)" }, { opacity: 0.7, transform: "scale(1)" }], { duration: 520, easing: "ease-out" });
+        if (!reduced) play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 2px, 0)", offset: 0.2 }, { transform: "translate3d(0, -0.5px, 0)", offset: 0.5 }, { transform: "none" }], { duration: 240 });
       }, 760 * 0.55);
     } else if (station === "tempering") {
       temperBeat(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current, reduced);
@@ -249,7 +283,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       const p = hotIn(sp);
       window.setTimeout(() => {
         play(paper.current, [{ opacity: 0 }, { opacity: 0.45, offset: 0.35 }, { opacity: 0 }], { duration: 900 });
-        puffs(fx.current, p.x + (Math.random() - 0.5) * sp.w * 0.1, p.y, "mote", 3, "#ffe08a");
+        puffs(fx.current, p.x + (Math.random() - 0.5) * sp.w * 0.1, p.y, "mote", 5, "#ffe08a");
+        // The brush flicks as it lifts: a drop or two of cinnabar.
+        puffs(fx.current, p.x - sp.w * 0.06, p.y + sp.h * 0.03, "drop", 3, "#b53524");
       }, 320);
       const list = strokes.current;
       const s = list[(k - 1) % list.length];
@@ -327,8 +363,12 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     // The finished piece itself flies from the station into the loot feed (craftLoot.ts, raised by the engine
     // when the unit is done, so the last one shows too); here the station plays its finishing flourish.
     if (station === "cooking") {
+      const { x, y } = hotIn(sp);
       stir();
       stoke();
+      if (!reduced) leap(fx.current, inputs, x, y, 6, stir);
+      smoke(fx.current, x, y - 4, "rgba(255, 250, 240, 0.55)", reduced ? 2 : 5);
+      puffs(fx.current, x, y - 8, "mote", 6, "#fff3c4");
     } else if (station === "alchemy") {
       const { x: cx, y: cy } = hotIn(sp);
       stoke();
@@ -338,14 +378,17 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       puffs(fx.current, cx, cy - 10, "mote", 7, "#fff3c4");
     } else if (station === "forge") {
       const { x: ix, y: iy } = hotIn(sp);
-      puffs(fx.current, ix, iy, "mote", 8, "rgba(240,240,240,0.9)");
+      // Into the trough: a hiss, and white steam over it all.
+      smoke(fx.current, ix, iy - 2, "rgba(232, 236, 240, 0.75)", reduced ? 3 : 8);
+      puffs(fx.current, ix, iy, "drop", 8, "#dfeaf0");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
     } else if (station === "tempering") {
       temperDone(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
       play(paper.current, [{ opacity: 0 }, { opacity: 0.9, offset: 0.3 }, { opacity: 0 }], { duration: 1200 });
       const { x: px, y: py } = hotIn(sp);
-      puffs(fx.current, px, py, "mote", 8, "#ffe08a");
+      puffs(fx.current, px, py, "mote", 10, "#ffe08a");
+      if (!reduced) for (let i = 0; i < 3; i++) window.setTimeout(() => glyphRise(fx.current, px + (i - 1) * 15, py - 4, CHARMS[(Math.floor(now / 1000) + i) % CHARMS.length], (i - 1) * 15), i * 190);
       // A fresh sheet: the script fades and is drawn again from the first stroke.
       window.setTimeout(() => {
         for (const s of strokes.current) {

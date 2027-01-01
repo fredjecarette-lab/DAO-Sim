@@ -4152,6 +4152,9 @@ export default function App() {
     handleActionJump("sovereigns");
     setConcordHall(true);
   };
+  // A companion's own note, unread: it had a slip of its own under this row.
+  const noteFrom = game.companions.find((c) => c.id === game.unreadCompanionIds?.[0]);
+  if (noteFrom) waitingItems.unshift({ kind: "note", c: noteFrom, label: "Wrote", onTap: () => openCompanionChat(noteFrom.id) });
   if (wordFresh) waitingItems.push({ kind: "word", glyph: "聞", label: `Word · ${wordFresh >= 20 ? "20+" : wordFresh}`, onTap: () => setWordSheetOpen(true) });
   // Venture parcels: one chip for all of them, collected in one tap (owner, Dec 2026: the list had grown huge).
   const parcelsWaiting = (game.inbox ?? []).some((m) => m.kind === "parcel" && !m.claimed);
@@ -4368,26 +4371,34 @@ export default function App() {
     />
   ) : null;
 
+  const nextSlip = (
+    <NextStepSlip
+      game={game}
+      // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
+      // with the story's goal: playtest, two windows for going on with the story).
+      skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
+      onJump={handleActionJump}
+      onBreakthrough={handleBreakthrough}
+      onOpenLatestDispatch={openLatestDispatch}
+      onOpenSettings={() => setSettingsOpen(true)}
+      onOpenEpilogue={openEpilogue}
+      onOpenStory={() => setStoryOpen(true)}
+      // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
+      onOpenVentures={featureOpen(game, "companions") && venturesShown ? () => setVenturesOpen(true) : undefined}
+    />
+  );
   const cultivateHeader = (
     <>
       {/* The away report belongs to the Abode only (not Path, Meridians or Walk). */}
       {cultivateSubView === "abode" && awayCard}
       {cultivateSubView === "abode" && <TonightCard game={game} deck={tonight} onOpen={openTonight} onAnother={(x) => setGame((prev) => passTonight(prev, x, Date.now()))} />}
-      {cultivateSubView === "abode" && <WaitingRow items={waitingItems} onOpen={setQuietOpen} />}
-      <NextStepSlip
-        game={game}
-        // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
-        // with the story's goal: playtest, two windows for going on with the story).
-        skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
-        onJump={handleActionJump}
-        onBreakthrough={handleBreakthrough}
-        onOpenLatestDispatch={openLatestDispatch}
-        onOpenSettings={() => setSettingsOpen(true)}
-        onOpenEpilogue={openEpilogue}
-        onOpenStory={() => setStoryOpen(true)}
-        // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
-        onOpenVentures={featureOpen(game, "companions") && venturesShown ? () => setVenturesOpen(true) : undefined}
-      />
+      {cultivateSubView === "abode" ? (
+        <WaitingRow items={waitingItems} onOpen={setQuietOpen}>
+          {nextSlip}
+        </WaitingRow>
+      ) : (
+        nextSlip
+      )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
       {/* The Abode shows the seclusion itself, and the story tile glows when the story can go on. */}

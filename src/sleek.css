@@ -25,10 +25,8 @@
   --sleek-card: #fbf9f4;
   --sleek-edge: rgba(40, 30, 10, 0.09);
   --sleek-well: rgba(40, 30, 10, 0.035);
-  /* A plain button: lit along its top, resting on a thin lip, so it reads as something to press beside the gold and jade ones. */
-  --sleek-lift: rgba(255, 255, 255, 0.7);
-  --sleek-lit: rgba(255, 255, 255, 0.9);
-  --sleek-lip: rgba(96, 72, 30, 0.2);
+  /* A plain button: flat, one clear line round it (owner, 1 Jan 2027: nothing overly shiny). */
+  --sleek-edge-2: rgba(96, 72, 30, 0.3);
   --sleek-shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 4px 14px -6px rgba(40, 30, 10, 0.12);
 }
 :root[data-ui="sleek"][data-theme="dark"] {
@@ -36,9 +34,7 @@
   --sleek-card: #24252c; /* the story slip's old colour (paper-4): owner, Dec 2026, “perfect” */
   --sleek-edge: rgba(236, 230, 216, 0.16);
   --sleek-well: rgba(236, 230, 216, 0.055);
-  --sleek-lift: rgba(255, 244, 220, 0.07);
-  --sleek-lit: rgba(255, 244, 220, 0.16);
-  --sleek-lip: rgba(0, 0, 0, 0.5);
+  --sleek-edge-2: rgba(236, 226, 200, 0.26);
   --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
 }
 
@@ -52,7 +48,34 @@
 /* The story slip on the Abode (NextStepSlip) is a card like the others, keeping its vermilion edge. */
 :root[data-ui="sleek"] .next-step-slip {
   background-color: var(--sleek-card);
+  border-left-width: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
   box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
+}
+/* In the Waiting block it is a line of it, under a hairline. */
+:root[data-ui="sleek"] .waiting-block .next-step-slip {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  min-height: 48px;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 1px 0 var(--sleek-edge);
+}
+
+/* ---- Room to breathe (owner, 1 Jan 2027) ----
+   20 px between the blocks of a page, and a little more air over and under what is in them. */
+:root[data-ui="sleek"] main :where(.space-y-4):has(> .ui-panel) > :not(:last-child) { margin-block-end: 20px; }
+:root[data-ui="sleek"] main .ui-panel.p-4 { padding-block: 18px; }
+:root[data-ui="sleek"] main > * .ui-panel.mb-4, :root[data-ui="sleek"] .tn-card { margin-bottom: 20px; }
+
+/* The tabs lie on one hairline; a brush stroke, thin at both ends, marks yours. */
+:root[data-ui="sleek"] .ribbon-row { margin-bottom: 18px; box-shadow: inset 0 -1px 0 var(--sleek-edge); }
+:root[data-ui="sleek"] .ribbon-rule { display: none; }
+:root[data-ui="sleek"] .ribbon-bar {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--vermilion) 26%, var(--vermilion) 74%, transparent);
 }
 :root[data-ui="sleek"] .ui-panel {
   background: var(--sleek-card);
@@ -70,9 +93,9 @@
 
 /* ---- Buttons ---- */
 :root[data-ui="sleek"] .btn-ghost {
-  background: linear-gradient(180deg, var(--sleek-lift), transparent 70%), var(--sleek-well);
-  border-color: var(--sleek-edge);
-  box-shadow: inset 0 1px 0 var(--sleek-lit), 0 1.5px 0 var(--sleek-lip);
+  background: var(--sleek-well);
+  border-color: var(--sleek-edge-2);
+  box-shadow: none;
   border-radius: 10px;
 }
 :root[data-ui="sleek"] .btn-ghost,
@@ -88,14 +111,16 @@
 :root[data-ui="sleek"] .btn-lacquer .font-bold {
   font-weight: 540;
 }
+/* The coloured ones: one flat field, no lip under them. */
 :root[data-ui="sleek"] .btn-lacquer {
   text-shadow: none;
+  box-shadow: none;
   border-radius: 10px;
 }
 :root[data-ui="sleek"] .btn-lacquer::after {
   outline: none;
-  background: linear-gradient(180deg, rgba(255, 246, 222, 0.24), rgba(255, 246, 222, 0) 46%);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.42), inset 0 0 0 1px rgba(255, 226, 160, 0.2);
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 200, 0.14);
 }
 
 /* ---- Headings ---- */
@@ -293,3 +318,26 @@
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
 }
+
+/* The Chronicle's tile and the work scenes: cards like the rest, no gold frame or white line of their own. What can
+   go on is said by its gold seal and its line. */
+:root[data-ui="sleek"] .story-tile {
+  background: var(--sleek-card);
+  border-color: transparent;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
+}
+:root[data-ui="sleek"] .story-tile-ready::after { box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.5); }
+:root[data-ui="sleek"] .hs-stage { border-width: 0; border-radius: 10px; }
+/* Gold is for what you have won, not for the edge of every tile. */
+:root[data-ui="sleek"] :is(.ut-card, .st-slip) { box-shadow: inset 0 0 0 1px var(--sleek-edge), 0 6px 16px -10px rgb(15 11 8 / 0.5); border-radius: 12px; }
+:root[data-ui="sleek"] .log-row { background: var(--sleek-card); border-color: var(--sleek-edge); border-radius: 12px; }
+:root[data-ui="sleek"] .concord.sv-card { border-color: rgb(232 192 105 / 0.22); }
+:root[data-ui="sleek"] .concord.sv-card .book-ink { display: none; }
+:root[data-ui="sleek"] .cc-heart-seal { background: #b9924a; box-shadow: none; }
+/* A work scene at the top of its card is the card's own top: no frame inside a frame. */
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:has(> .hs-stage:only-child) { margin: -14px -14px 14px; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child:has(> .hs-stage:only-child) { margin-bottom: -14px; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child > .hs-stage:only-child { border-radius: 14px 14px 0 0; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child > .hs-stage:only-child { border-radius: 14px; }

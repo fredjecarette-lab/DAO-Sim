@@ -285,9 +285,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         (c) => c.id === gameState.favoriteCompanionId && c.recruited && c.gender === "female"
       ) ?? null
     : null;
-  const unreadId = gameState.unreadCompanionIds?.[0];
-  const unreadComp = unreadId ? gameState.companions.find((c) => c.id === unreadId) ?? null : null;
-  const unreadMsg = unreadComp ? (gameState.chatHistory[unreadComp.id] ?? []).slice(-1)[0] : undefined;
 
   // One reading of the breakthrough for the ring, this card, the Path and the slip (data/breakthrough.ts).
   const readiness = breakthroughReadiness(gameState);
@@ -388,27 +385,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       <FadeSwitch switchKey={subView} index={CULTIVATE_SUBVIEWS.indexOf(subView)}>
         {subView === "abode" && (
           <div className="space-y-4">
-            {unreadComp && (
-              <button
-                type="button"
-                onClick={() => onOpenCompanionChat(unreadComp.id)}
-                className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
-              >
-                <DaoImg
-                  src={smallArt(unreadComp.portraitUrl) ?? unreadComp.portraitUrl}
-                  alt=""
-                  className="h-9 w-9 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-bold text-ink">{unreadComp.name} is waiting</span>
-                  <span className="line-clamp-2 text-[11.5px] italic leading-snug text-ink-3">
-                    {unreadMsg?.text.replace(/\*/g, "") ?? "A private word outside your lantern screen…"}
-                  </span>
-                </span>
-                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Answer ›</span>
-              </button>
-            )}
-
             {activeEvent && (
               <div ref={fateRef}>
               <Panel animate aria-label="Fate encounter">
@@ -497,7 +473,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     ) : (
                       <div className="ink-mountains h-full w-full opacity-30" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/95 via-[#16171c]/50 to-transparent" />
                     <SeasonWeather count={10} sun={["73%", "24%"]} />
                     {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                     {/* Your Lotus Toad, if you have it, keeps the cave company */}

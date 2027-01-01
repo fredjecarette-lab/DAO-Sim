@@ -40,8 +40,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
     aria-label="Mobile Navigation"
     data-app-bottomnav=""
     data-under-scene=""
-    className="ui-lacquer fixed inset-x-0 bottom-0 z-30 border-t-2 border-gold shadow-[0_-6px_18px_-8px_rgba(15,11,8,0.5)]"
-    style={{ paddingBottom: "max(var(--safe-bottom), 8px)", background: "linear-gradient(#25262d,#1a130e)" }}
+    className="ui-lacquer fixed inset-x-0 bottom-0 z-30 border-t border-gold-2/30 shadow-[0_-6px_18px_-10px_rgba(15,11,8,0.5)]"
+    style={{ paddingBottom: "max(var(--safe-bottom), 8px)", background: "linear-gradient(#1f2026,#16171b)" }}
   >
     <div className="mx-auto grid h-[var(--nav-h)] w-full max-w-3xl" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((item) => {

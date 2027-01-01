@@ -51,7 +51,7 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
       }}
       aria-label={`${info.label}: open it`}
       title={info.label}
-      className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 hover:bg-white/5"
+      className="pressable relative grid h-11 w-10 shrink-0 place-items-center rounded-[10px] hover:bg-white/5"
     >
       <span className="gather-chip-ring absolute inset-[3px] rounded-[8px]" aria-hidden="true" />
       {info.picture ?? <ItemIcon kind="resource" itemKey={info.itemKey} size={30} className="rounded-md" />}
@@ -112,7 +112,7 @@ const WardrobeBanner: React.FC<{ news: WardrobeAnnouncement; onOpen?: () => void
     role="status"
     aria-label={`${news.blessed ? "New vestments" : "A new look"}: ${news.name}. Open the Wardrobe`}
   >
-    <span className="topbar-news-seal block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
+    <span className="topbar-news-seal block h-9 w-9 shrink-0 overflow-hidden rounded-full border border-gold-2/70 bg-lacquer-2">
       <DaoImg src={news.portraitUrl} alt="" className="h-full w-full scale-[1.35] object-cover object-[center_14%]" />
     </span>
     <span className="min-w-0 flex-1 leading-tight">
@@ -281,21 +281,21 @@ export const TopBar: React.FC<TopBarProps> = ({
       data-app-topbar=""
       data-under-scene=""
       // Above sheets, dialogs and pages (z 40-50), below scenes and story moments (z 55+): see utils/windowNav.ts.
-      className="ui-lacquer sticky top-0 z-[52] border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
+      className="ui-lacquer sticky top-0 z-[52] shadow-[0_1px_0_rgba(208,171,92,0.3),0_6px_16px_-10px_rgba(10,10,16,0.7)]"
       style={{ paddingTop: "var(--safe-top)" }}
     >
       <div className="relative mx-auto h-[var(--topbar-h)] w-full max-w-3xl">
       {levelUp ? <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} /> : wardrobeNews && <WardrobeBanner news={wardrobeNews} onOpen={onOpenWardrobe} />}
       {/* A wave of gold sparks falling from the bar while it carries the news, so the eye finds it. */}
       {((levelUp && !levelUp.quiet) || (!levelUp && wardrobeNews)) && <NewsWave key={levelUp ? `l${levelUp.key}` : `w${wardrobeNews!.key}`} />}
-      <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", (levelUp || wardrobeNews) && "topbar-row-away")}>
+      <div className={cx("topbar-row flex h-full w-full items-center gap-1 pl-3.5 pr-1.5", (levelUp || wardrobeNews) && "topbar-row-away")}>
         <button
           type="button"
           onClick={go(onOpenCharacter)}
           aria-label={`${name}: open Character`}
           className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left"
         >
-          <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
+          <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full border border-gold-2/70 bg-lacquer-2">
             <DaoImg
               // The hero's 1200 px portrait drawn at 36 px: its tile copy (perf audit, Dec 2026).
               src={portraitUrl ? thumbFor(smallArt(portraitUrl) ?? portraitUrl) : portraitUrl}
@@ -317,7 +317,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 action a long realm name ran under its button: it takes both lines there, and the path waits. */}
             <span className="flex flex-wrap gap-x-1.5 text-[11px] leading-tight">
               <span className={cx("text-gold-2", !tightRealm && "whitespace-nowrap")}>{realmName}</span>
-              {!tightRealm && <span className="whitespace-nowrap text-[#c9c3b4]">{alignmentLabel}</span>}
+              {!tightRealm && <span className="sleek-hide whitespace-nowrap text-[#c9c3b4]">{alignmentLabel}</span>}
             </span>
           </span>
         </button>
@@ -332,8 +332,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={onOpenStones ? go(onOpenStones) : undefined}
           className="pressable flex h-11 shrink-0 items-center"
         >
-          {/* A 32 px pill in a 44 px tap. */}
-          <span className="flex h-8 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]">
+          {/* Plain on the lacquer: no pill, no frames beside it (owner, 1 Jan 2027: room to breathe). */}
+          <span className="flex h-8 items-center gap-1 px-1.5 text-[12.5px] font-semibold tabular-nums text-[#f6dfa4]">
             <InkIcon name="stones" size={14} />
             <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(shownStones)}</span>
           </span>
@@ -343,11 +343,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={go(onOpenJournal)}
           aria-label={journalCount > 0 ? `Dao Journal, ${journalCount} waiting` : "Dao Journal"}
-          className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
+          className="pressable relative grid h-11 w-10 shrink-0 place-items-center rounded-[10px] text-[#e0d8c6] hover:bg-white/5"
         >
           <InkIcon name="journal" size={21} />
           {journalCount > 0 && (
-            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-[1.5px] border-[#18191e] bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
+            <span className="absolute right-0 top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
               {journalCount > 9 ? "9+" : journalCount}
             </span>
           )}
@@ -356,7 +356,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={go(onOpenMenu)}
           aria-label="Menu"
-          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
+          className="pressable grid h-11 w-10 shrink-0 place-items-center rounded-[10px] text-[#e0d8c6] hover:bg-white/5"
         >
           <InkIcon name="menu" size={21} />
         </button>

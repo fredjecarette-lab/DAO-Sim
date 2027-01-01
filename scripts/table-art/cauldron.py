@@ -9,12 +9,62 @@ def tube(P,r,m,res=10):
     c=bpy.data.curves.new('t','CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=res;c.use_fill_caps=True;q=c.splines.new('POLY');q.points.add(len(P)-1)
     for a,b in zip(q.points,P):a.co=(*b[:3],1);a.radius=b[3] if len(b)>3 else 1
     o=bpy.data.objects.new('t',c);bpy.context.collection.objects.link(o);c.materials.append(m);return o
-def kit():
+def worn(m,rough,edge,grime,scratch=.25,pit=.35,keep=.6,hammer=0,stains=()):
+    """used for years: uneven in its shine, rubbed bright along the edges, dark in the hollows, scratched and pitted (owner, 1 Jan 2027: not too shiny, these are being worked on)"""
+    nt=m.node_tree;L=nt.links;b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED')
+    def N(t,**k):
+        n=nt.nodes.new('ShaderNode'+t)
+        for a,v in k.items():setattr(n,a,v)
+        return n
+    def noise(scale,detail=8,stretch=None):
+        g=N('NewGeometry');n=N('TexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=detail
+        if stretch:
+            q=N('Mapping');q.inputs['Scale'].default_value=stretch;q.inputs['Rotation'].default_value=(.3,.5,.7);L.new(g.outputs['Position'],q.inputs[0]);L.new(q.outputs[0],n.inputs['Vector'])
+        else:L.new(g.outputs['Position'],n.inputs['Vector'])
+        return n.outputs[0]
+    def ramp(v,a,c,lo=0.,hi=1.):
+        r=N('MapRange');r.inputs[1].default_value=a;r.inputs[2].default_value=c;r.inputs[3].default_value=lo;r.inputs[4].default_value=hi;L.new(v,r.inputs[0]);return r.outputs[0]
+    def mul(u,v):
+        q=N('Math',operation='MULTIPLY');L.new(u,q.inputs[0]);L.new(v,q.inputs[1]);return q.outputs[0]
+    def mix(f,a,c):
+        q=N('MixRGB');L.new(f,q.inputs[0]);q.inputs[2].default_value=(*c,1)
+        if hasattr(a,'links'):L.new(a,q.inputs[1])
+        else:q.inputs[1].default_value=a
+        return q.outputs[0]
+    col=b.inputs['Base Color'];base=col.links[0].from_socket if col.links else tuple(col.default_value)
+    patch=noise(3.2);fine=noise(11)
+    ao=N('AmbientOcclusion');ao.inputs['Distance'].default_value=.16;dirt=mul(ramp(ao.outputs['AO'],.95,.45),ramp(fine,.3,.6,.45,1))
+    dirt2=mul(ramp(patch,.5,.66,0,.8),ramp(fine,.36,.58,.3,1));q=N('Math',operation='MAXIMUM');L.new(dirt,q.inputs[0]);L.new(dirt2,q.inputs[1])
+    c=mix(q.outputs[0],base,grime)
+    for x,y,z,rad,sc in stains:
+        # soot over a fire, ink round a stone: dark in the middle, ragged at its edge
+        g=N('NewGeometry');v=N('VectorMath',operation='DISTANCE');L.new(g.outputs['Position'],v.inputs[0]);v.inputs[1].default_value=(x,y,z);a=N('Math',operation='ADD');L.new(v.outputs['Value'],a.inputs[0]);L.new(ramp(fine,.3,.7,-rad*.5,rad*.5),a.inputs[1]);c=mix(ramp(a.outputs[0],rad,rad*.45,0,.92),c,sc)
+    # lighter where the years have worn it thin
+    q=N('MixRGB',blend_type='SCREEN');L.new(mul(ramp(patch,.5,.34,0,.55),ramp(fine,.4,.62,.2,1)),q.inputs[0]);L.new(c,q.inputs[1]);q.inputs[2].default_value=(*[k*.45 for k in edge],1);c=q.outputs[0]
+    pt=N('NewGeometry').outputs['Pointiness'];rub=mul(ramp(pt,.508,.56),ramp(fine,.35,.6,.1,keep));L.new(mix(rub,c,edge),col)
+    L.new(ramp(patch,.3,.72,rough[0],rough[1]),b.inputs['Roughness']);b.inputs['Coat Roughness'].default_value=.32
+    # pits and hammer marks first, then hair scratches, over whatever bump it had
+    nr=b.inputs['Normal'];was=nr.links[0].from_socket if nr.links else None
+    p1=N('Bump');p1.inputs['Strength'].default_value=pit;p1.inputs['Distance'].default_value=.05;L.new(fine,p1.inputs['Height'])
+    if hammer:
+        g=N('NewGeometry');v=N('TexVoronoi',feature='SMOOTH_F1');v.inputs['Scale'].default_value=6.5;v.inputs['Smoothness'].default_value=.35;L.new(g.outputs['Position'],v.inputs['Vector']);h=N('Bump');h.inputs['Strength'].default_value=hammer;h.inputs['Distance'].default_value=.06;L.new(v.outputs['Distance'],h.inputs['Height'])
+        if was:L.new(was,h.inputs['Normal'])
+        was=h.outputs[0]
+    if was:L.new(was,p1.inputs['Normal'])
+    p2=N('Bump');p2.inputs['Strength'].default_value=scratch;p2.inputs['Distance'].default_value=.02;L.new(ramp(noise(2.6,3,(.5,14,14)),.58,.66),p2.inputs['Height']);L.new(p1.outputs[0],p2.inputs['Normal']);L.new(p2.outputs[0],nr)
+    return m
+def kit(soot=()):
     """what every station is made of: bronze, fine gold, black iron, lacquer, wood"""
-    return dict(bronze=mat('bronze',srgb('#3b2a1a'),.3,.95,noise=(srgb('#77552e'),1.5,(1,1,1),1),bump=.12),dark=mat('dark',srgb('#16100b'),.5,.8,noise=(srgb('#33241a'),2,(1,1,1),1),bump=.15),
-        gold=mat('gold',(.92,.62,.22),.2,1),inside=mat('in',srgb('#0c0806'),.7,.3),iron=mat('iron',srgb('#1b1c20'),.34,.9,noise=(srgb('#3c3f47'),2.2,(1,1,1),1),bump=.1),
-        lacquer=mat('lacquer',srgb('#2a0f0d'),.24,0,coat=.7,noise=(srgb('#471914'),1.3,(1,1,1),1.2)),black=mat('black',srgb('#0f0c0d'),.2,0,coat=.8,noise=(srgb('#1d1617'),1.3,(1,1,1),1)),
-        wood=mat('wood',srgb('#2c1910'),.42,0,coat=.3,noise=(srgb('#4d2c1a'),1.6,(4,4,.3),1.2),bump=.12))
+    return dict(bronze=worn(mat('bronze',srgb('#3b2a1a'),.5,.85,noise=(srgb('#6b4d2b'),1.5,(1,1,1),1),bump=.2),(.42,.72),srgb('#a8824c'),srgb('#2b3f36'),hammer=.55),
+        dark=worn(mat('dark',srgb('#16100b'),.6,.7,noise=(srgb('#33241a'),2,(1,1,1),1),bump=.2),(.55,.8),srgb('#5d452b'),srgb('#0e0b09')),
+        gold=worn(mat('gold',(.66,.44,.17),.4,.95),(.34,.62),(.86,.64,.3),srgb('#3b2712'),.15,.2),inside=mat('in',srgb('#0c0806'),.8,.2),
+        iron=worn(mat('iron',srgb('#1b1c20'),.5,.75,noise=(srgb('#37393f'),2.2,(1,1,1),1),bump=.2),(.5,.78),srgb('#71747a'),srgb('#17110d')),
+        lacquer=worn(mat('lacquer',srgb('#2a0f0d'),.45,0,coat=.25,noise=(srgb('#471914'),1.3,(1,1,1),1.2)),(.42,.66),srgb('#7a3a26'),srgb('#120807'),.3,.3,.7,stains=soot),
+        black=worn(mat('black',srgb('#0f0c0d'),.45,0,coat=.2,noise=(srgb('#1d1617'),1.3,(1,1,1),1)),(.45,.68),srgb('#57351f'),srgb('#080606'),.3,.14,.5),
+        wood=worn(mat('wood',srgb('#2c1910'),.6,0,coat=.06,noise=(srgb('#55331f'),1.6,(4,4,.3),1.2),bump=.5),(.55,.82),srgb('#8a6240'),srgb('#150b07'),.3,.2,.6))
+def grain(name,a,c,edge,along=(.35,5,5),stains=()):
+    """oiled wood, its grain running along x and standing a little proud"""
+    return worn(mat(name,srgb(a),.6,0,noise=(srgb(c),2.4,along,2.2),bump=.9),(.55,.8),srgb(edge),srgb('#120a07'),.35,.25,.7,stains=stains)
 def smooth(p,k=8):
     p=np.array(p,float);n=len(p);o=[]
     for i in range(n-1):

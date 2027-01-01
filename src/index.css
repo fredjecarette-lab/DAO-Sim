@@ -56,7 +56,7 @@
 
   /* Shell metrics (top bar / bottom nav) used by layout. */
   --topbar-h: 56px;
-  --qibar-h: 10px;
+  --qibar-h: 7px;
   --nav-h: 54px;
   /* Safe areas: the larger of Capacitor's injected insets (Android, capacitor.config.ts SystemBars) and the
      browser's own, so the camera cutout and the gesture bar are always cleared. */
@@ -668,17 +668,17 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 /* One finish for every bar and small round button (owner, 30 Dec 2026: cohesion with the game table): a groove with a
    gold rim, polished jade, gold or cinnabar in it; round buttons are lacquer or jade in a gold ring. */
 .bar-groove {
-  background: rgba(70, 52, 30, 0.2);
-  box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.5);
+  background: rgba(70, 52, 30, 0.16);
+  box-shadow: none;
 }
 :root[data-theme="dark"] .bar-groove {
-  background: rgba(0, 0, 0, 0.45);
-  box-shadow: 0 0 0 1px rgba(208, 166, 84, 0.42);
+  background: rgba(236, 230, 216, 0.1);
 }
-.bar-jade { background: linear-gradient(#b9efd3 0%, #4fbf92 30%, #22805d 74%, #1a6348 100%); }
-.bar-gold { background: linear-gradient(#ffefc0 0%, #e0b050 30%, #a97a24 74%, #835a16 100%); }
-.bar-cinnabar { background: linear-gradient(#ffc6b0 0%, #da5a44 30%, #9c2a1e 74%, #741810 100%); }
-.bar-violet { background: linear-gradient(#e2d2fa 0%, #9c7ad2 30%, #5f4193 74%, #462d72 100%); }
+/* Honed, not polished (owner, 1 Jan 2027: “don’t look overly shiny”): one soft turn of light, no highlight. */
+.bar-jade { background: linear-gradient(#4fa685, #338064); }
+.bar-gold { background: linear-gradient(#cfa355, #a97c31); }
+.bar-cinnabar { background: linear-gradient(#c25443, #97352a); }
+.bar-violet { background: linear-gradient(#8d72b8, #664a94); }
 
 /* The story's chapters as beads on a thread (cultivation/RoadAhead.tsx): lived, here, to come. */
 .road-beads { width: 100%; }
@@ -691,7 +691,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 .round-lacquer,
 .round-jade {
-  border: 1.5px solid #c79a46;
+  border: 1px solid #b08a48;
   color: #fdf4dc;
 }
 /* In someone's own place the lacquer takes their colour: --lacquer, from the ink of the window it lies in (.book-ink) or
@@ -699,20 +699,20 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .round-lacquer {
   background: radial-gradient(
     circle at 36% 26%,
-    color-mix(in srgb, var(--lacquer, #7c2a20) 90%, #fff) 0%,
+    color-mix(in srgb, var(--lacquer, #7c2a20) 84%, #0a0605) 0%,
     color-mix(in srgb, var(--lacquer, #7c2a20) 66%, #0a0605) 46%,
     color-mix(in srgb, var(--lacquer, #7c2a20) 30%, #0a0605) 100%
   );
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 220, 170, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 170, 0.14);
 }
 .round-jade {
-  background: radial-gradient(circle at 36% 24%, #8fdcb8 0%, #379b75 38%, #1d6a4c 100%);
-  box-shadow: 0 1px 4px rgba(40, 26, 10, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  background: radial-gradient(circle at 36% 24%, #4fa685 0%, #338064 50%, #22634b 100%);
+  box-shadow: 0 1px 4px rgba(40, 26, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .toggle-on,
 .toggle-off { box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.35); }
-.toggle-on { background: linear-gradient(#1f7354, #3fa67e); }
+.toggle-on { background: #2f7d60; }
 .toggle-off { background: rgba(84, 70, 50, 0.38); }
 .toggle-bead {
   background: radial-gradient(circle at 36% 28%, #ffffff 0%, #f3ead4 42%, #cdb98f 100%);
@@ -1284,8 +1284,8 @@ button:not(:disabled):active {
 }
 
 /* The Qi bar (TopBar): a dark groove under glass; the liquid in it is drawn by fx/liquid.ts. */
-.qibar-track { background: linear-gradient(#07080b, #171a20); }
-.qibar-glass { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(208, 171, 92, 0.28); }
+.qibar-track { background: #0c0d11; }
+.qibar-glass { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45); }
 
 /* A counter receiving a reward: a short warm glow around it (one-shot). */
 .anim-counter-glow {
@@ -1489,7 +1489,7 @@ button:not(:disabled):active {
   to { transform: scaleX(1); opacity: 1; }
 }
 .nav-glow {
-  background: radial-gradient(closest-side, rgba(243, 207, 122, 0.26), rgba(243, 207, 122, 0));
+  background: radial-gradient(closest-side, rgba(243, 207, 122, 0.14), rgba(243, 207, 122, 0));
   animation: navGlow 420ms ease-out;
 }
 @keyframes navGlow {

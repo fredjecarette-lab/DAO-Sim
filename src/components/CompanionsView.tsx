@@ -2,7 +2,7 @@ import { subTabOpen } from "../game/storyUnlocks";
 import { bringToTop, scrollPageTop, settle } from "../utils/pageScroll";
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { SlidersHorizontal, Landmark } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import {
   REALM_TARGETS,
   TailoredGiftKey,
@@ -496,7 +496,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
       {/* The filters, Ventures and the refine button wrap as one row: nothing scrolls sideways or gets cut (owner,
           Dec 2026). */}
-      <div role="group" aria-label="Roster filter" className="-mx-0.5 flex flex-wrap items-center gap-x-1">
+      <div role="group" aria-label="Roster filter" className="roster-filters -mx-0.5 flex flex-wrap items-center gap-x-0.5">
         {filterOptions.map((o) => (
           <Chip key={o.id} selected={o.id === filter} count={o.count} onClick={() => setFilter(o.id)}>
             {o.label}
@@ -508,8 +508,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             onClick={onOpenVentures}
             className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
           >
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/45 bg-gold/10 px-3 text-gold">
-              <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex h-8 items-center rounded-full border border-gold/45 px-3 text-gold">
               Ventures
             </span>
           </button>
@@ -520,7 +519,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           onClick={() => setShowFilters(true)}
           aria-label="Refine roster"
           className={cx(
-            "pressable relative grid h-11 w-10 shrink-0 place-items-center rounded-full",
+            "pressable relative ml-auto grid h-11 w-9 shrink-0 place-items-center rounded-full",
             refined ? "text-vermilion" : "text-ink-2"
           )}
         >

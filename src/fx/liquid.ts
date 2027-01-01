@@ -14,8 +14,8 @@ const SHAPES: LiquidShape[] = ["bar", "orb", "brew", "fire", "fireBack", "fireFr
 
 /** deep, body, light, thread */
 const TONES: Record<string, Rgb[]> = {
-  jade: [[0.02, 0.2, 0.16], [0.1, 0.55, 0.41], [0.56, 0.95, 0.79], [1, 0.93, 0.68]],
-  gold: [[0.3, 0.15, 0.03], [0.72, 0.47, 0.14], [1, 0.87, 0.52], [1, 0.98, 0.88]],
+  jade: [[0.05, 0.23, 0.19], [0.14, 0.47, 0.37], [0.5, 0.78, 0.66], [0.92, 0.88, 0.7]],
+  gold: [[0.34, 0.21, 0.08], [0.66, 0.46, 0.2], [0.9, 0.74, 0.45], [0.98, 0.9, 0.7]],
   violet: [[0.13, 0.06, 0.28], [0.42, 0.25, 0.68], [0.83, 0.7, 1], [1, 0.9, 0.98]],
   ember: [[0.34, 0.04, 0.01], [0.93, 0.31, 0.06], [1, 0.66, 0.24], [1, 0.93, 0.7]],
   dragon: [[0.25, 0, 0.03], [0.82, 0.12, 0.06], [1, 0.46, 0.18], [1, 0.86, 0.58]],
@@ -51,9 +51,9 @@ vec2 fold(vec2 p){
 vec3 flow(vec2 s,vec2 e){
   vec2 f=fold(s);float h=fbm(f*1.15);
   float hx=fbm(fold(s+vec2(e.x,0.))*1.15)-h,hy=fbm(fold(s+vec2(0.,e.y))*1.15)-h,k=smoothstep(.27,.74,h);
-  vec3 c=mix(deep,body,smoothstep(0.,.55,k));c=mix(c,light,smoothstep(.5,1.,k)*.85);
-  float th=abs(fbm(f*1.9+vec2(3.,-t*.05))-.5);c=mix(c,thread,smoothstep(.045,0.,th)*.36*smoothstep(.2,.7,k));
-  float lit=clamp(-hy*5.-hx*2.5,-1.,1.);return c*(1.+lit*.38)+light*pow(max(lit,0.),3.)*.38;
+  vec3 c=mix(deep,body,smoothstep(0.,.55,k));c=mix(c,light,smoothstep(.5,1.,k)*.5);
+  float th=abs(fbm(f*1.9+vec2(3.,-t*.05))-.5);c=mix(c,thread,smoothstep(.06,0.,th)*.2*smoothstep(.2,.7,k));
+  float lit=clamp(-hy*5.-hx*2.5,-1.,1.);return c*(1.+lit*.2)+light*pow(max(lit,0.),3.)*.07;
 }
 /** In a glass ball it turns slowly about itself, and stands as high as the level. */
 vec4 ball(){
@@ -65,7 +65,7 @@ vec4 ball(){
   float run=surge*3.2-1.3;c=mix(c,light,exp(-pow((q.y-run)*3.,2.))*step(.001,surge)*.7);
   c=mix(deep*.3+light*.05*exp(min(d,0.)*2.5),c,wet);
   c*=.42+.72*pow(z,.55);c+=light*pow(1.-z,3.)*.35*max(0.,.2-q.y);
-  vec2 g=(q-vec2(-.34,.5))*vec2(1.,1.5);c+=vec3(.72)*exp(-dot(g,g)*22.);
+  vec2 g=(q-vec2(-.34,.5))*vec2(1.,1.5);c+=vec3(.3)*exp(-dot(g,g)*12.);
   return vec4(c,1.)*smoothstep(1.,1.-2.*px,r);
 }
 /** The top of a pot of it: drawn in to the middle as it turns, bubbles coming up and going. */
@@ -113,10 +113,11 @@ void main(){
   float face=level*w+(.30-1.25*(y-.5)*(y-.5))+(noise(vec2(y*1.6,t*.9))-.5)*.55*min(1.,level*w);
   float full=step(.9995,level);face=mix(face,w+2.,full);face=mix(-1.,face,step(.0005,level));
   float px=1./res.y,inside=smoothstep(-1.2*px,1.2*px,face-p.x);
-  vec3 c=flow(vec2(p.x*.42-t*.24,y*.8),vec2(.045,.09));
-  float tube=y*(1.-y)*4.;c*=.5+.62*sqrt(tube);c+=vec3(.9,1.,.95)*smoothstep(.16,0.,abs(y-.79))*.24;
+  vec3 c=flow(vec2(p.x*.42-t*.16,y*.8),vec2(.045,.09));
+  // Silk, not foil: its folds drawn towards the middle colour.
+  c=mix(c,mix(body,light,.24+.24*y),.38);float tube=y*(1.-y)*4.;c*=.7+.32*sqrt(tube);
   // The crest, and what a gift of Qi sends running through it.
-  float d=face-p.x;c+=(light*.75+.2)*exp(-max(d,0.)*1.5)*(1.-full)*.9;
+  float d=face-p.x;c+=light*exp(-max(d,0.)*1.5)*(1.-full)*.6;
   float run=surge*(w+6.)-3.;c=mix(c,light*1.05,exp(-pow((p.x-run)*.3,2.))*step(.001,surge)*(1.-surge*.6)*.72);
   float halo=exp(-max(-d,0.)*1.3)*.34*(1.-full)*step(.0005,level);
   float a=max(inside,halo);gl_FragColor=vec4(mix(light*halo,c,inside),a);

@@ -289,3 +289,96 @@ export function failWord(fx: HTMLDivElement | null, x: number, y: number, text: 
   removeOnEnd(a, el);
 }
 
+
+/** Something real (an ingredient's own picture) thrown in a high arc: it turns as it goes and drops in over the rim. */
+export function lob(fx: HTMLDivElement | null, url: string, from: { x: number; y: number }, to: { x: number; y: number }, delay: number, onLand?: () => void) {
+  const el = spawn(fx, "cs-bit", from.x, from.y, { backgroundImage: `url("${url}")` });
+  if (!el) return;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const top = Math.min(0, dy) - 26 - Math.random() * 10;
+  const spin = (Math.random() < 0.5 ? -1 : 1) * (150 + Math.random() * 130);
+  const a = el.animate(
+    [
+      { transform: "translate3d(0, 0, 0) rotate(0deg) scale(0.5)", opacity: 0, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
+      { transform: `translate3d(${dx * 0.18}px, ${top * 0.6}px, 0) rotate(${spin * 0.2}deg) scale(1)`, opacity: 1, offset: 0.2, easing: "cubic-bezier(0.3, 0.6, 0.6, 1)" },
+      { transform: `translate3d(${dx * 0.55}px, ${top}px, 0) rotate(${spin * 0.55}deg) scale(1)`, opacity: 1, offset: 0.52, easing: "cubic-bezier(0.5, 0, 0.9, 0.7)" },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${spin}deg) scale(0.72)`, opacity: 1, offset: 0.94 },
+      { transform: `translate3d(${dx}px, ${dy + 3}px, 0) rotate(${spin}deg) scale(0.5)`, opacity: 0 },
+    ],
+    { duration: 860, delay, fill: "backwards" }
+  );
+  a.onfinish = () => {
+    el.remove();
+    onLand?.();
+  };
+  a.oncancel = () => el.remove();
+}
+
+/** What is in the pan leaps up together and falls back in, each in its own time. */
+export function leap(fx: HTMLDivElement | null, urls: string[], x: number, y: number, n: number, onLand?: () => void) {
+  for (let i = 0; i < n && urls.length; i++) {
+    const at = x + (i - (n - 1) / 2) * 13 + (Math.random() - 0.5) * 6;
+    const el = spawn(fx, "cs-bit cs-bit-small", at, y, { backgroundImage: `url("${urls[i % urls.length]}")` });
+    if (!el) return;
+    const up = 24 + Math.random() * 18;
+    const over = (Math.random() - 0.5) * 16;
+    const spin = (Math.random() - 0.5) * 420;
+    const a = el.animate(
+      [
+        { transform: "translate3d(0, 4px, 0) scale(0.6)", opacity: 0, easing: "cubic-bezier(0.15, 0.7, 0.4, 1)" },
+        { transform: `translate3d(${over * 0.2}px, ${-up * 0.5}px, 0) rotate(${spin * 0.2}deg) scale(1)`, opacity: 1, offset: 0.18, easing: "cubic-bezier(0.2, 0.6, 0.5, 1)" },
+        { transform: `translate3d(${over * 0.6}px, ${-up}px, 0) rotate(${spin * 0.55}deg) scale(1.04)`, opacity: 1, offset: 0.48, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
+        { transform: `translate3d(${over}px, 1px, 0) rotate(${spin}deg) scale(0.9)`, opacity: 1, offset: 0.92 },
+        { transform: `translate3d(${over}px, 5px, 0) rotate(${spin}deg) scale(0.6)`, opacity: 0 },
+      ],
+      { duration: 820 + Math.random() * 160, delay: i * 45, fill: "backwards" }
+    );
+    a.onfinish = () => {
+      el.remove();
+      if (i === 0) onLand?.();
+    };
+    a.oncancel = () => el.remove();
+  }
+}
+
+/** Scale knocked off hot metal: it glows, falls, skips once on the ground and dies. */
+export function flakes(fx: HTMLDivElement | null, x: number, y: number, groundY: number, n: number) {
+  for (let i = 0; i < n; i++) {
+    const s = 1.6 + Math.random() * 2;
+    const el = spawn(fx, "cs-flake", x, y, { width: `${s}px`, height: `${s}px` });
+    if (!el) return;
+    const vx = (Math.random() - 0.5) * 92;
+    const up = 10 + Math.random() * 30;
+    const fall = Math.max(6, groundY - y + (Math.random() - 0.5) * 8);
+    const a = el.animate(
+      [
+        { transform: "translate3d(0, 0, 0)", opacity: 1, easing: "cubic-bezier(0.1, 0.7, 0.4, 1)" },
+        { transform: `translate3d(${vx * 0.4}px, ${-up}px, 0)`, opacity: 1, offset: 0.26, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
+        { transform: `translate3d(${vx}px, ${fall}px, 0)`, opacity: 0.9, offset: 0.64, easing: "ease-out" },
+        { transform: `translate3d(${vx * 1.16}px, ${fall - 5}px, 0)`, opacity: 0.75, offset: 0.76, easing: "ease-in" },
+        { transform: `translate3d(${vx * 1.28}px, ${fall}px, 0) scale(0.4)`, opacity: 0 },
+      ],
+      { duration: 900 + Math.random() * 500, delay: Math.random() * 40, fill: "backwards" }
+    );
+    removeOnEnd(a, el);
+  }
+}
+
+/** A character lifts off the sheet in light, grows and is gone. */
+export function glyphRise(fx: HTMLDivElement | null, x: number, y: number, glyph: string, drift: number) {
+  const el = spawn(fx, "cs-glyph", x, y);
+  if (!el) return;
+  el.textContent = glyph;
+  removeOnEnd(
+    el.animate(
+      [
+        { transform: "translate(-50%, -50%) scale(0.5)", opacity: 0 },
+        { transform: `translate(calc(-50% + ${drift * 0.3}px), calc(-50% - 14px)) scale(0.95)`, opacity: 0.95, offset: 0.3 },
+        { transform: `translate(calc(-50% + ${drift}px), calc(-50% - 46px)) scale(1.25)`, opacity: 0 },
+      ],
+      { duration: 1900, easing: "cubic-bezier(0.25, 0.6, 0.4, 1)" }
+    ),
+    el
+  );
+}

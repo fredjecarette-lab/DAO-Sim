@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "sealed" | "stations" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "sealed" | "stations" | "calm" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -47,10 +47,17 @@ export const WHATS_NEW: NewsUpdate[] = [
         go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
       },
       {
+        id: "calm",
+        glyph: "靜",
+        title: "Room to breathe",
+        what: "More space between things, less shine and fewer frames on every screen. On the Abode, all that waits for you stands in one place: letters, callers, a threat, and the next step.",
+        how: ["Open the **Abode** and look under **Waiting**."],
+      },
+      {
         id: "stations",
         glyph: "工",
         title: "Every craft, one hand",
-        what: "The stove, the forge, the writing desk and the trials of the Tempering Chamber are carved like the cauldron now. Broth, molten metal and medicine baths move by themselves, and the fires burn low and slow.",
+        what: "The stove, the forge, the writing desk and the trials of the Tempering Chamber are carved like the cauldron now, in bronze, clay and wood that have seen years of use. What you put in is what you see go in: ingredients fly into the pan, sparks skip off the anvil, the talisman is written stroke by stroke.",
         how: ["Start any **craft**, or go **fishing**: the water is live too."],
       },
       {

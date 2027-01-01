@@ -235,3 +235,9 @@
   color: #d8d2c4;
   text-shadow: 0 1px 0 #15120c, 0 0 4px rgba(21, 18, 12, 0.95), 0 0 9px rgba(21, 18, 12, 0.6);
 }
+
+/* What the work throws up (sceneFx.ts): the real ingredients, glowing scale off the anvil, characters in light. */
+.cs-bit { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+.cs-bit-small { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.cs-flake { position: absolute; border-radius: 50%; background: #ffc46a; box-shadow: 0 0 5px 1px rgba(255, 138, 40, 0.75); pointer-events: none; }
+.cs-glyph { position: absolute; font-family: "Ma Shan Zheng", cursive; font-size: 20px; line-height: 1; color: #ffe39a; text-shadow: 0 0 8px rgba(255, 190, 80, 0.9); pointer-events: none; }

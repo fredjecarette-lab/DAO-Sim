@@ -31,6 +31,7 @@ FACES: dict[str, list[float]] = {
     "huaqing_autumn": [0.552, 0.403], "huaqing_day3": [0.614, 0.303], "huaqing_day4": [0.471, 0.37], "huaqing_night3": [0.586, 0.304],
     "huaqing_spring": [0.612, 0.286], "huaqing_summer": [0.551, 0.378], "lengshuang_court": [0.559, 0.39], "lengshuang_day4": [0.593, 0.32],
     "lengshuang_night4": [0.558, 0.33], "lengshuang_summer": [0.453, 0.351], "chilian_court": [0.551, 0.37],
+    "yunxi_day3": [0.553, 0.315], "yunxi_spring": [0.525, 0.352],
     "yemo_autumn": [0.547, 0.449], "yemo_day3": [0.559, 0.376], "yemo_day4": [0.531, 0.382], "yemo_festival": [0.523, 0.379],
     "yemo_night3": [0.567, 0.355], "yemo_spring": [0.544, 0.368], "yemo_summer": [0.541, 0.456], "yemo_winter": [0.542, 0.371],
     "xuanji_autumn": [0.551, 0.356], "xuanji_day3": [0.586, 0.335], "xuanji_day4": [0.603, 0.356], "xuanji_festival": [0.491, 0.406],
@@ -40,6 +41,7 @@ FACES: dict[str, list[float]] = {
 # Boxes to clear (x0, y0, x1, y1 in the original): a lock of hair cut off straight, sparks, a waist cut lower on one side.
 CLEAR: dict[str, list[tuple[int, int, int, int]]] = {
     "fengling_night1": [(380, 1546, 640, 1960), (60, 860, 180, 1020)],
+    "fengling_night1_beaten": [(0, 850, 305, 1110), (1380, 1500, 1536, 1545)],
     "fengling_night2": [(320, 1551, 1536, 2048)],
     "chiyue_night1_beaten": [(950, 1553, 1110, 1775)],
     "huaqing_court": [(0, 1556, 300, 2048), (300, 1560, 324, 1650)],
@@ -55,6 +57,12 @@ BELOW: dict[str, list[tuple[int, int]]] = {
 HOLE: dict[str, list[tuple[int, int]]] = {"chiyue_night4": [(650, 1535), (890, 1535)]}
 # Something she holds below the table's edge that the model passed by.
 LOW = {"xinglan_summer"}
+# Shaded fur, hair or gauze that came back as flat background grey inside her.
+# Where its grain is taken from is found close by, or told: so far across, so far down.
+MEND: dict[str, tuple[int, int] | None] = {
+    "yunxi_spring": None, "yunxi_night3": None, "yunxi_festival": None, "lengshuang_festival": None, "lengshuang_night1_pleased": None, "xinglan_day3": None,
+    "lengshuang_autumn": (-450, 10),
+}
 # A pale rim painted round something in the air: the box, and how many pixels of it go.
 RIMS: dict[str, tuple[int, int, int, int, int]] = {"xuanji_autumn": (1040, 630, 1320, 900, 9)}
 # A sleeve cut off straight above another's end: from where it fades out, and to where.
@@ -125,6 +133,47 @@ def tidy(a: np.ndarray, name: str) -> None:
         a *= 1 - cv2.GaussianBlur(gone.astype(np.float32), (0, 0), 1.2)
 
 
+def mend(c: np.ndarray, a: np.ndarray, grey: np.ndarray, like: tuple[int, int] | None) -> np.ndarray:
+    """Shaded fur or silk that went out with the background lies flat grey inside her: its colour comes back from its edges, its grain from the cloth beside it."""
+    flat = ((np.abs(c - grey).max(-1) <= 4) & (a > 0.5)).astype(np.uint8)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(flat)
+    flat = np.isin(lab, [i for i in range(1, n) if stats[i, 4] > 60]).astype(np.uint8)
+    hole = cv2.dilate(flat, np.ones((5, 5), np.uint8))
+    # The page beyond her must not run in with it.
+    near = np.where((a > 0.5)[..., None], c, 0).astype(np.float32)
+    solid = ((a > 0.5) & (hole == 0)).astype(np.float32)
+    blur = lambda x, r: cv2.GaussianBlur(x, (0, 0), r)
+    soft = np.zeros_like(c)
+    left = np.ones(a.shape, bool)
+    for r in (3, 6, 12, 24, 48):
+        w = blur(solid, r)
+        here = left & (w > 0.12)
+        soft[here] = (blur(near * solid[..., None], r) / np.maximum(w, 1e-4)[..., None])[here]
+        left &= ~here
+    soft[left] = (near * solid[..., None]).sum((0, 1)) / solid.sum()
+    soft = blur(soft, 2)
+    grain = (c - blur(near * solid[..., None], 7) / np.maximum(blur(solid, 7), 1e-4)[..., None]) * solid[..., None]
+    # Strands, and never a jewel or a seam.
+    bold = blur((np.abs(grain).max(-1) > 42).astype(np.float32), 3) > 0.12
+    grain = np.where(bold[..., None], 0, grain)
+    out = c.copy()
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(hole)
+    for i in range(1, n):
+        x, y, w, h = (int(v) for v in stats[i, :4])
+        on = lab[y : y + h, x : x + w] == i
+        best, at = -1.0, (0, 0)
+        big = like and stats[i, 4] > 3000
+        for dy in [like[1]] if big else range(-120, 121, 12):
+            for dx in [like[0]] if big else range(-120, 121, 12):
+                if 0 <= y + dy and y + dy + h <= a.shape[0] and 0 <= x + dx and x + dx + w <= a.shape[1]:
+                    there = (solid * ~bold)[y + dy : y + dy + h, x + dx : x + dx + w][on].mean() - np.hypot(dx, dy) / 1500
+                    if there > best:
+                        best, at = there, (dx, dy)
+        dx, dy = at
+        out[y : y + h, x : x + w][on] = (soft[y : y + h, x : x + w] + 0.8 * grain[y + dy : y + dy + h, x + dx : x + dx + w])[on]
+    return np.clip(out, 0, 255)
+
+
 def main() -> None:
     model = None
     finder = cv2.CascadeClassifier(sys.argv[2])
@@ -186,6 +235,8 @@ def main() -> None:
         if name in FADE or (a[foot - 4] > 0.5).sum() > 50:
             y0, y1 = FADE.get(name, (foot - 120, foot - 2))
             a[y0:] *= np.clip((y1 - np.arange(y0, a.shape[0])) / (y1 - y0), 0, 1)[:, None] ** 0.8
+        if name in MEND:
+            c = mend(c, a, grey, MEND[name])
         rgb = np.clip((c - grey * (1 - a[..., None])) / np.maximum(a[..., None], 0.08), 0, 255)
         edge = round(EDGE[name] * a.shape[0]) if name in EDGE else edge_of(a)
         ys, xs = np.where(a > 0.02)

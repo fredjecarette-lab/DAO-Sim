@@ -1,4 +1,4 @@
-# Gemini brief: the realm maidens at the game table (7 pictures)
+# Gemini brief: the realm maidens at the game table (0 pictures)
 
 Hello Gemini! This is a standalone brief. Please send your work back as zips with the folder layout under “What to deliver”.
 
@@ -10,9 +10,9 @@ so that she really sits there. **The first forty you painted are in the game and
 
 | Part | What | Pictures |
 |---|---|---|
-| 1 | More seats: two more by day and two more by night for each | 1 |
-| 2 | How she takes a win and a loss | 5 |
-| 3 | Her own outfits, seated | 1 |
+| 1 | More seats: two more by day and two more by night for each | 0 |
+| 2 | How she takes a win and a loss | 0 |
+| 3 | Her own outfits, seated | 0 |
 
 Any part can come back by itself, in any order.
 
@@ -64,78 +64,6 @@ night the light named in each line. Her face, hair and colours as on her referen
 - **Day:** sleek and well cut, as each line says: silk that follows the figure, few layers, fine detail. No armour, no heavy court robes (part 3 apart).
 - **Night: see the description in the chat prompt.** The art director gives the dress there; this brief holds only pose and light.
 - All of it new, as above: nothing she has worn before.
-
-# Part 1 · More seats (1)
-
-### Fairy Yun Xi · 120 years old, looks 26
-
-Long straight black hair, half pinned with silver and pearl; pale skin, gentle grey-blue eyes; calm, a little shy. Mist blue, white, silver. (`references/yunxi.jpg`)
-
-**Already painted, not to be repeated:**
-- A slim, close-fitting gown of mist-blue silk with a high collar of silver lace, long narrow sleeves opening wide at the wrist. Forearms folded on the table, leaning in, head tilted, listening. One wide cuff and the end of a gauze scarf fall over the edge.
-- A sleek white wrap dress crossed at the waist, a silver sash, a sheer pale blue mantle set at the shoulders. Chin on the back of one hand, the other hand lying open on the table toward you, fingertips over the edge. A small smile.
-- A sleek two-tone gown, deep lake blue below a white silk bodice, a fine silver chain across the collarbones. Caught mid-sentence, leaning in on one elbow, that hand open as she explains something; the other hand flat on the table, fingers over the edge.
-- (night) Cheek resting on her folded arms, looking up, hair poured across the table and over the edge. Moonlight, silver blue.
-- (night) Sitting upright, one hand at a lock of hair, the other flat on the table, fingers curled over the edge. Moonlight with one warm lamp from the right.
-- (night) Both hands round a small warm lamp on the table, her face lit by it, looking up at you. Warm light from below, blue night behind.
-- (night) Leaning on one forearm, drawing a pin out of her hair with the other hand, one long lock already down over the edge. Moonlight from the left.
-
-**New:**
-
-- `tablefigures/yunxi_day3` · **Day.** A narrow gown of deep teal silk embroidered with white cranes, a wide neckline edged in white lace, sleeves tight to the wrist. *Pose:* Sitting tall, one hand lifting a teacup to her lips, eyes on you over the rim; the other forearm lies along the table. A white sash end falls over the edge.
-  - **Second try, please mind:** The grey dress went into the grey background and could not be cut out. Nothing in this picture is grey: dress, sash and lace each in a clear colour.
-
-# Part 2 · How she takes a win and a loss (5)
-
-When a game ends, the game changes the picture she sits in for one of these, **so the two must be the same painting but for her feeling**:
-- Work **from your own finished picture** named in the line: by day `references/<id>_day1.jpg`; by night `<id>_night1` from your last batch.
-- **Keep as they are:** face, hair, crown, dress, jewellery, light, size, how far she sits from us, where her head is (within a hand's width),
-  the table's edge, and what hangs over it.
-- **Change only:** her expression, the tilt of her head, and the hand or arm the line names.
-- A feeling a grown ruler shows: clear at a glance on a phone, never a cartoon face.
-
-The others you painted this way change in the game without a seam: same size, same place. These should do the same.
-
-### Princess Feng Zhi · 27 years old
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/fengzhi_day1_beaten` · from `fengzhi_day1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.
-  - **Second try, please mind:** The fingers ran into her nose. Both hands stay away from her face.
-- `tablefigures/fengzhi_night1_beaten` · from `fengzhi_night1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.
-  - **Second try, please mind:** A finger ran into her eye. Both hands stay away from her face.
-
-### War-Queen Feng Ling · 35 years old
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/fengling_night1_beaten` · from `fengling_night1`, **you have beaten her.** Head thrown back a little, laughing in disbelief, both forearms on the table, one hand open, palm up: how?
-  - **Second try, please mind:** The fingers tangled at her mouth. Both hands stay away from her face.
-
-### Empress Hua Qing · 3,000 years old, looks 40
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/huaqing_night1_pleased` · from `huaqing_night1`, **she has won.** A gracious, sparkling smile, head inclined as if to an ovation, one hand over her heart.
-  - **Second try, please mind:** This was another painting: other hair, other dress, other light. Put `huaqing_night1` beside it and change only what the line says.
-- `tablefigures/huaqing_night1_beaten` · from `huaqing_night1`, **you have beaten her.** Eyebrows up, a slow nod of real respect, both hands resting on the table.
-  - **Second try, please mind:** Another painting again, and the fingers were bent the wrong way. Put `huaqing_night1` beside it; both hands relaxed, palms down on the table.
-
-# Part 3 · Her own outfits, seated (1)
-
-The player can choose what she wears at the table. Her outfits are on one sheet each, `references/<id>_outfits.jpg`, every one with its name above it.
-- **The same outfit**, recognisably: cut, colours, pattern, crown and hair. The pose is new, never one from the sheet or from any other picture of her.
-- **The sheet is in the ink-wash style: take the clothes from it, never the finish.** These are in the oil style of the first forty.
-  Her face is the one on `references/<id>.jpg`.
-- Leave out the place, the weather and what she holds on the sheet (lantern, parasol, basket, horse), unless the line names it.
-- Wide sleeves and cloaks may lie on the table and hang over its edge, but nothing is cut by the frame: let them fall close to her.
-
-### Fairy Yun Xi · 120 years old, looks 26
-
-`references/yunxi_outfits.jpg` · face: `references/yunxi.jpg`
-
-- `tablefigures/yunxi_spring` · One hand catching the floating end of her gauze scarf, the other on the table; the scarf drifts over the edge.
-  - **Second try, please mind:** Her left sleeve and the scarf's fringe were as pale and grey as the background and were lost. Give them a clear blue, with a firm edge all round. She also sat smaller than in her other pictures: her face is a fifth of the height.
 
 ## What to deliver
 ```

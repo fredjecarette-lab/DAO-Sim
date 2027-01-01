@@ -2085,6 +2085,21 @@ img[data-dao-img="in"] {
     linear-gradient(#1d1e24, #121317);
   animation: chapterIn 700ms ease-out both;
 }
+/* The scroll: dark silk above and below, drawn back behind its rollers. */
+.chapter-silk {
+  position: absolute;
+  inset-inline: 0;
+  height: 51%;
+  background: url("./art/gates/silk_ink.webp") 0 0 / 132px 132px, #17181d;
+  pointer-events: none;
+}
+.chapter-silk-a { top: 0; animation: chapterUp 1.35s cubic-bezier(0.62, 0.02, 0.2, 1) 0.35s both; }
+.chapter-silk-b { bottom: 0; animation: chapterDown 1.35s cubic-bezier(0.62, 0.02, 0.2, 1) 0.35s both; }
+.chapter-roller { position: absolute; left: -2%; width: 104%; max-width: none; height: auto; }
+.chapter-silk-a .chapter-roller { bottom: 0; }
+.chapter-silk-b .chapter-roller { top: 0; }
+@keyframes chapterUp { from { transform: none; } to { transform: translateY(-80%); } }
+@keyframes chapterDown { from { transform: none; } to { transform: translateY(80%); } }
 @keyframes chapterIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -2099,6 +2114,7 @@ img[data-dao-img="in"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .story-tile-ready::after, .story-page-turn, .chapter-card { animation: none; }
+  .chapter-silk { animation-duration: 0.01ms; animation-delay: 0ms; }
 }
 
 /* Inside an open window, a list scrolled to its end doesn't hand the swipe on to the page behind
@@ -2767,37 +2783,6 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   border: 1px solid color-mix(in srgb, var(--book-ink) 34%, transparent);
   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--book-ink) 16%, transparent);
   border-radius: 6px;
-}
-
-/* ---- The Library's covers (Archive Pavilion › Library) ---- */
-.book-cover-tile {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: 3px 7px 7px 3px;
-  box-shadow:
-    inset 6px 0 8px -4px rgba(0, 0, 0, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.25),
-    0 6px 14px -6px rgba(0, 0, 0, 0.45);
-}
-/* The thread binding on the left edge: four stitches and the thread round the spine. */
-.book-cover-tile .book-binding {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 13px;
-  background:
-    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 14% / 3px 3px no-repeat,
-    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 38% / 3px 3px no-repeat,
-    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 62% / 3px 3px no-repeat,
-    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 86% / 3px 3px no-repeat,
-    linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.05));
-  border-right: 1px solid rgba(250, 240, 215, 0.25);
-}
-/* The pasted title slip. */
-.book-slip {
-  background: var(--book-grain, url("./art/parchment-grain.webp")) 0 0 / 160px 160px, linear-gradient(#fbf5e4, #efe3c6);
-  color: #2b2117;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 /* ---- Themed pages: a realm maiden's book and the Chronicle (components/companions/bookThemes.tsx) ----

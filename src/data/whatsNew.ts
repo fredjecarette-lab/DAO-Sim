@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "gates" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -35,7 +35,7 @@ export const WHATS_NEW: NewsUpdate[] = [
   {
     id: "2027-01-01",
     date: "1 January",
-    title: "Ten gates",
+    title: "Gates and covers",
     items: [
       {
         id: "gates",
@@ -43,6 +43,13 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "A gate for every realm",
         what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
         how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once."],
+      },
+      {
+        id: "covers",
+        glyph: "冊",
+        title: "Bound books",
+        what: "The Archive’s books are bound in cloth and brass now, and each comes off its shelf and opens in your hands. A new chapter of the story unrolls as a scroll, and a campaign begins at the realm’s own gate.",
+        go: { label: "To the Books", tab: "sect", sub: "library:books" },
       },
       {
         id: "carved",

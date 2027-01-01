@@ -16,6 +16,8 @@ import { annalEntries, type AnnalEntry } from "../../game/reign";
 import { CHRONICLE_PLATES, chroniclePlateId } from "../../data/bookArt";
 import { artFor } from "../../data/artRegistry";
 import { pictureLook, romanNumeral } from "../../game/bookSpine";
+import { useBookOpening } from "../companions/BookOpening";
+import { chronicleCover } from "./chronicleCover";
 import { skipWhileClosed } from "../../utils/closedSheet";
 
 /**
@@ -26,6 +28,7 @@ import { skipWhileClosed } from "../../utils/closedSheet";
  */
 const THEME = BOOK_THEMES.chronicle;
 const PAINTED = pageArt("chronicle");
+const PAGE_CLASS = `book-type book-paper book-themed book-ink${PAINTED.className}`;
 const PAGE_STYLE = { ...themeStyle(THEME), ...PAINTED.style, "--book-ink-light": "#a8853a", "--book-ink-dark": "#d9b45e" } as React.CSSProperties;
 const told = (t: string) => sceneText(personalize(t));
 
@@ -61,14 +64,16 @@ const ChronicleView: React.FC<{
   onOpenEpilogue?: () => void;
 }> = ({ open, onClose, game, onOpenCurrent, onOpenEpilogue }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
-  const scenes = open ? chronicleScenes(game) : [];
+  // The book comes off its shelf and opens (companions/BookOpening.tsx).
+  const { shown, layer } = useBookOpening(open, () => bodyRef.current?.closest('[role="dialog"]'), { cover: chronicleCover(game), leafClass: PAGE_CLASS, leafStyle: PAGE_STYLE });
+  const scenes = shown ? chronicleScenes(game) : [];
   const chapters = MAIN_STORY_CHAPTERS.filter((c) => scenes.some((s) => s.chapter.id === c.id));
   const current = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
   const currentBeat = current?.beats[game.storyBeatIndex];
-  const plates = open ? platesByBeat() : new Map<string, { url: string; title: string; caption: string }>();
+  const plates = shown ? platesByBeat() : new Map<string, { url: string; title: string; caption: string }>();
   // Plate numbers, in reading order: the prologue's painting, then each chapter's painting and the plates in it.
   const plateNo = new Map<string, number>();
-  if (open && pictureLook("chronicle") === "printed") {
+  if (shown && pictureLook("chronicle") === "printed") {
     let n = 0;
     if (scenes.length && plates.get("")) plateNo.set("", ++n);
     for (const c of chapters) {
@@ -79,7 +84,7 @@ const ChronicleView: React.FC<{
   // The annals fall after the last scene lived before them (scenes from before the story kept times follow the one before).
   const annalsAfter = new Map<string, AnnalEntry[]>();
   const annalsFirst: AnnalEntry[] = [];
-  if (open && scenes.length) {
+  if (shown && scenes.length) {
     const log = new Map((game.storyLog ?? []).map((e) => [e.beatId, e.at]));
     let t = -Infinity;
     const times = scenes.map((sc) => (t = Math.max(t, log.get(sc.beat.id) ?? t)));
@@ -96,7 +101,7 @@ const ChronicleView: React.FC<{
 
   // Open at the latest chapter you've written in.
   useEffect(() => {
-    if (!open) return;
+    if (!shown) return;
     const t = window.setTimeout(() => {
       const last = chapters[chapters.length - 1];
       const el = last ? bodyRef.current?.querySelector(`[data-chapter="${last.id}"]`) : null;
@@ -104,16 +109,17 @@ const ChronicleView: React.FC<{
     }, 60);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [shown]);
 
   return (
     <LoreScope>
+    {layer}
     <FullScreenPage
-      open={open}
+      open={shown}
       onClose={onClose}
       title="The Chronicle"
       bodyRef={bodyRef}
-      className={`book-type book-paper book-themed book-ink${PAINTED.className}`}
+      className={PAGE_CLASS}
       style={PAGE_STYLE}
       frame={<ThemeFrame theme={THEME} />}
       toolbar={

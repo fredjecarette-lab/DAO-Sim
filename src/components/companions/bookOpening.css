@@ -1,0 +1,99 @@
+/* A book's binding (BookCover) and how it opens (BookOpening.tsx). Everything on the cover is in cqw: hundredths of its width. */
+.bc {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 2px 5px 5px 2px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bc-ink) 88%, #fff), var(--bc-ink) 38%, color-mix(in srgb, var(--bc-ink) 74%, #0d0a07));
+  text-align: center;
+}
+.bc > * { position: absolute; }
+.bc-cloth { inset: 0; width: 100%; height: 100%; max-width: none; }
+.bc-window { left: 15.5cqw; right: 5cqw; top: 5cqw; bottom: 5cqw; overflow: hidden; border-radius: 1cqw; box-shadow: 0 0 0 0.7cqw #c9a24e, 0 0 0 1.5cqw rgb(0 0 0 / 0.28); }
+.bc-window-shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bc-ink) 4%, color-mix(in srgb, var(--bc-ink) 45%, transparent) 36%, transparent 68%); box-shadow: inset 0 0 5cqw rgb(0 0 0 / 0.55); }
+.bc-motif { left: 33cqw; top: 62cqw; width: 46cqw; height: 46cqw; color: rgb(238 206 132 / 0.8); }
+.bc-corner { right: 0; top: 0; width: 20cqw; height: 20cqw; max-width: none; }
+.bc-corner-b { top: auto; bottom: 0; transform: scaleY(-1); }
+.bc-slip {
+  left: 19cqw;
+  right: 9cqw;
+  top: 20cqw;
+  padding: 3.4cqw 3cqw;
+  border-radius: 0.8cqw;
+  background: var(--book-grain, url("../../art/parchment-grain.webp")) 0 0 / 160px 160px, linear-gradient(#fbf5e4, #efe3c6);
+  box-shadow: 0 0.6cqw 1.6cqw rgb(0 0 0 / 0.4), inset 0 0 0 1cqw #f7efda, inset 0 0 0 1.5cqw color-mix(in srgb, var(--bc-ink) 60%, transparent);
+  /* A printed slip: the book's own lettering in either interface. */
+  font-family: "Spectral", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  font-size: max(9.5px, 7.6cqw);
+  line-height: 1.16;
+  color: #2b2117;
+}
+.bc-face { left: 19cqw; bottom: 9cqw; width: 33cqw; height: 33cqw; border-radius: 50%; box-shadow: 0 0 0 1.3cqw #d2ab58, 0 0 0 2cqw rgb(0 0 0 / 0.3), 0 1.5cqw 4cqw rgb(0 0 0 / 0.45); }
+.bc-seal {
+  position: absolute;
+  right: -5cqw;
+  bottom: -2cqw;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 17cqw;
+  border-radius: 2cqw;
+  background: var(--bc-ink);
+  box-shadow: inset 0 0 0 0.8cqw rgb(251 243 221 / 0.6), 0 0.6cqw 1.6cqw rgb(0 0 0 / 0.4);
+  font-family: var(--font-heading);
+  font-size: 11cqw;
+  line-height: 1;
+  color: #fbf3dd;
+}
+.bc-seal-alone { right: auto; left: 46cqw; bottom: 12cqw; }
+
+/* On the shelf. */
+.bc-tile { box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 14px -6px rgb(0 0 0 / 0.5); }
+
+/* ------------------------------------------------------------------ opening */
+.bo {
+  --ease: cubic-bezier(0.45, 0.05, 0.2, 1);
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  top: var(--topbar-bottom, 0px);
+  z-index: 51;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.bo-dim { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 50%, color-mix(in srgb, var(--bc-ink) 40%, #0f0c0a), #0f0c0a); opacity: 0; }
+.bo-fly { position: relative; display: block; width: min(68vw, 46vh, 340px); aspect-ratio: 2 / 3; perspective: 1500px; transform: translate(var(--fx, 0), var(--fy, 0)) scale(var(--fs, 1)); opacity: 0; }
+.bo-rise .bo-fly { transition: opacity 0.35s ease; }
+.bo-grow, .bo-cover { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.bo-block, .bo-leaf, .bo-turn, .bo-endpaper { position: absolute; display: block; }
+/* At night the book's own paper is dark, and so are its edges. */
+:root[data-theme="dark"] .bo-block { background: repeating-linear-gradient(90deg, #4a3f30 0 1px, #352c21 1px 2px); }
+/* …and a faint light runs along their rims. */
+:root[data-theme="dark"] :is(.bo-leaf, .bo-turn) { box-shadow: inset 0 0 0 1px rgb(255 232 186 / 0.2), inset -14px 0 22px -14px rgb(255 232 186 / 0.16); }
+/* The leaves under the first, seen along the edge. */
+.bo-block { inset: 1.2% -1.4% -0.9% 1%; border-radius: 2px; background: repeating-linear-gradient(90deg, #e9dcc0 0 1px, #cdbd9a 1px 2px); box-shadow: 0 24px 50px -12px rgb(0 0 0 / 0.75); }
+.bo-leaf, .bo-turn { inset: 0.9% 0.6% 0.9% 0; border-radius: 1px 3px 3px 1px; background-color: var(--paper); }
+.bo-leaf-words { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12%; text-align: center; color: var(--book-ink); }
+.bo-leaf-seal { position: static; margin-top: 18px; width: 34px; height: 34px; border-radius: 4px; font-size: 20px; box-shadow: none; }
+.bo-cover, .bo-turn { transform-origin: 0 50%; backface-visibility: visible; }
+.bo-cover > .bc { position: absolute; inset: 0; height: 100%; backface-visibility: hidden; }
+.bo-endpaper { inset: 0; transform: rotateY(180deg); backface-visibility: hidden; border-radius: 5px 2px 2px 5px; box-shadow: inset 0 0 0 7px var(--bc-ink); }
+
+.bo-go .bo-dim { opacity: 1; transition: opacity 0.5s ease; }
+.bo-go .bo-fly { opacity: 1; animation: boFly 0.58s var(--ease) both; }
+@keyframes boFly { to { transform: none; } }
+.bo-go .bo-cover { animation: boTurn 0.86s cubic-bezier(0.5, 0.03, 0.25, 1) 0.5s both; }
+.bo-go .bo-turn-2 { animation: boTurn 0.84s cubic-bezier(0.5, 0.03, 0.25, 1) 0.6s both; }
+.bo-go .bo-turn-3 { animation: boTurn 0.82s cubic-bezier(0.5, 0.03, 0.25, 1) 0.68s both; }
+@keyframes boTurn { from { transform: none; } to { transform: rotateY(-168deg); } }
+.bo-go .bo-grow { animation: boGrow 0.72s var(--ease) 0.78s both; }
+@keyframes boGrow { from { transform: none; } to { transform: scale(var(--grow, 2)); } }
+.bo-go .bo-leaf-words { animation: boWords 0.4s ease 0.95s both; }
+@keyframes boWords { to { opacity: 0; } }
+.bo-leave { opacity: 0; transition: opacity 0.38s ease; pointer-events: none; }

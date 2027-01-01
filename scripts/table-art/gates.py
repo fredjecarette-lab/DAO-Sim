@@ -189,7 +189,9 @@ def silk(to):
                     p,q=(u-ax)*sg,v-ay;r=np.hypot(p,q);t=np.arctan2(q,p);g=R/2.3;arm=np.abs(((r-g*t/(2*np.pi))/g+.5)%1-.5)*g;m=np.maximum(m,np.clip(1.6-arm/.0068,0,1)*(r<R))
                 for k in (0,1):
                     w=np.clip((u+.24)/.48,0,1);m=np.maximum(m,np.clip(1.5-np.abs(v-.115-.028*k+.02*np.sin(w*np.pi*2))/.005,0,1)*(np.abs(u)<.22-.06*k))
-    wv=.5+.5*np.sin(np.arange(N)*np.pi)[None]*np.ones((N,1));b=np.array(srgb8('#6b4a12'));c=np.array(srgb8('#94702c'));z=b+(c-b)*(m*.72)[...,None];z=z*(1-.05*((np.arange(N)%3==0)[:,None]))[...,None]*(1-.03*((np.arange(N)%2==0)[None]))[...,None];save(z,f'{to}/silk.webp',88)
+    wv=.5+.5*np.sin(np.arange(N)*np.pi)[None]*np.ones((N,1));
+    for name,lo,hi in (('silk','#6b4a12','#94702c'),('silk_ink','#17181d','#33343d')):
+        b=np.array(srgb8(lo));c=np.array(srgb8(hi));z=b+(c-b)*(m*.72)[...,None];z=z*(1-.05*((np.arange(N)%3==0)[:,None]))[...,None]*(1-.03*((np.arange(N)%2==0)[None]))[...,None];save(z,f'{to}/{name}.webp',88)
 def eclipse(to):
     N=900;y,x=(np.mgrid[0:N,0:N]/(N-1)*2-1)*1.0;r=np.hypot(x,y);t=np.arctan2(y,x);R=.36;S=2048
     def polar(s,sr,k):n=ND.gaussian_filter(rs.randn(300,S),(sr,s),mode=('nearest','wrap'));n/=n.std();return ND.map_coordinates(n,[np.clip((r-R)/(1-R),0,1)*299,((t/(2*np.pi))%1)*(S-1)],order=1)*k
@@ -212,6 +214,7 @@ def put(repo):
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a.startswith('to='):put(a[3:])
+        elif a.startswith('silk='):silk(a[5:]+'/src/art/gates')
         elif a.startswith('mist='):mist(a[5:]+'/src/art/gates')
         elif a[:-1] in('stem','lotus','orrery'):globals()[a[:-1]](int(a[-1]))
         else:globals()[a]()

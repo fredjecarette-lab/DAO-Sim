@@ -132,11 +132,6 @@ const STYLE_COLOR: Record<CombatStyle, string> = { blade: "#a9e3cc", flyingsword
 const CRIT_COLOR = "#d9a53c";
 const ALLY_COLOR = "#5cc79c";
 
-/** A tileable strip of ink grass and pebbles for the near ground (160 × 26). */
-const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'><g fill='none' stroke='#1b1714' stroke-linecap='round'><path d='M8 26 C9 19 7 15 4 12' stroke-width='1.4'/><path d='M10 26 C11 20 13 16 17 13' stroke-width='1.2'/><path d='M12 26 C12 21 11 18 10 16' stroke-width='1'/><path d='M70 26 C71 21 69 18 67 16' stroke-width='1.2'/><path d='M72 26 C73 20 76 17 79 15' stroke-width='1'/><path d='M118 26 C118 18 115 13 111 10' stroke-width='1.5'/><path d='M120 26 C121 19 124 14 129 11' stroke-width='1.3'/><path d='M122 26 C122 21 123 18 125 16' stroke-width='1'/><path d='M116 26 C115 22 113 20 110 19' stroke-width='1'/></g><g fill='#1b1714'><ellipse cx='42' cy='24.5' rx='6' ry='2.2' opacity='.55'/><ellipse cx='48' cy='25' rx='3' ry='1.5' opacity='.45'/><ellipse cx='97' cy='25' rx='4' ry='1.6' opacity='.5'/><ellipse cx='148' cy='24.8' rx='5' ry='1.9' opacity='.45'/></g></svg>`
-)}")`;
-
 /** Smoke puffs and embers for a death (position in % of the creature box, drift in px). */
 const SMOKE = [
   { x: 22, y: 8, s: 56, dx: -18, dy: -24, d: 540 },
@@ -729,7 +724,6 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   const panMs = useRef(1200);
   const tile = useRef(0);
   const strip = useRef<HTMLDivElement>(null);
-  const tufts = useRef<HTMLDivElement>(null);
 
   const clearSeq = () => {
     seqTimers.current.forEach((id) => window.clearTimeout(id));
@@ -949,10 +943,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     tile.current = (from + 1) % 2;
     const ease = "cubic-bezier(0.45, 0, 0.35, 1)";
     const a = play(strip.current, [{ transform: tileX(from) }, { transform: tileX(from + 1) }], { duration: dur, easing: ease, fill: "forwards" });
-    const w = strip.current?.parentElement?.clientWidth ?? 360;
-    const near = Math.min(6, Math.max(2, Math.round((w * 1.5) / 160))) * 160;
-    const b = play(tufts.current, [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-near}px, 0, 0)` }], { duration: dur, easing: ease });
-    pan.current = [a, b].filter((x): x is Animation => !!x);
+    pan.current = a ? [a] : [];
     if (a) a.onfinish = settlePan;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene.phase, reduced]);
@@ -1009,7 +1000,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   return (
     <div className={cx("hs-stage relative h-[172px] overflow-hidden rounded-md border border-ink/15", walking && "hs-walking", className)} aria-hidden="true" data-phase={scene.phase} data-deaths={seq}>
       <div ref={(el) => void (rig.world = el)} className="absolute inset-0">
-        {/* Backdrop and near ground */}
+        {/* Backdrop */}
         <div className="absolute inset-0 overflow-hidden">
           <div ref={strip} className="hs-strip absolute inset-y-0 left-0" style={{ transform: tileX(tile.current) }}>
             <div className="hs-tile" style={tileStyle(0)} />
@@ -1020,8 +1011,6 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         <div className="hs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
         <SceneWeather region={region} />
-        <div className="hs-groundline absolute inset-x-0" />
-        <div ref={tufts} className="hs-tufts absolute bottom-0 left-0" style={{ backgroundImage: TUFTS }} />
 
         {/* The companion, a step behind you */}
         {companion && (

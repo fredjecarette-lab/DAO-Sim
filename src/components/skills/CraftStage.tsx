@@ -457,7 +457,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
         <div className="hs-shade absolute inset-0" />
         {/* Warm light from the fire or furnace */}
         {station !== "scribe" && (station !== "tempering" || theme.kind === "fire") && <div className="cs-warm absolute inset-0" />}
-        <div className="hs-groundline absolute inset-x-0" />
         {/* The chamber: dim at the edges, a pool of lamplight on the floor where you stand. */}
         {station === "tempering" && (
           <>

@@ -647,11 +647,16 @@ export const TableScene: React.FC<{
                 )}
                 {games.map((g) => {
                   const rec = p.games?.[g.id];
+                  const hand = words.love?.includes(g.id) ? "best" : words.poor === g.id ? "worst" : "";
                   return (
                     <button key={g.id} type="button" onClick={() => play(g.id)} className={cx("tb-game pressable", games.length === 1 && "tb-game-one")}>
                       <GameIcon game={g.id} companionId={c.id} />
                       <span className="block font-heading text-[14px] leading-tight text-white">{g.name}</span>
-                      <span className="mt-0.5 block text-[11px] font-semibold tabular-nums text-white/70">{rec ? `${rec[0]} – ${rec[1]}` : words.love?.includes(g.id) ? (her ? "Her best" : "His best") : "New"}</span>
+                      <span className="mt-0.5 block whitespace-nowrap text-[11px] font-semibold tabular-nums text-white/70">
+                        {hand && <span className={hand === "best" ? "text-[#f2c152]" : "text-[#9fd8b4]"}>{`${her ? "Her" : "His"} ${hand}`}</span>}
+                        {hand && rec && " · "}
+                        {rec ? `${rec[0]} – ${rec[1]}` : hand ? "" : "New"}
+                      </span>
                     </button>
                   );
                 })}

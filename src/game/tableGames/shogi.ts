@@ -204,8 +204,8 @@ export function shogiPick(st: ShogiState, skill: number, rng: Rng): ShogiMove | 
   if (!ms.length) return null;
   const wins = ms.find((m) => shogiWinner(shogiApply(st, m)) === st.turn);
   if (wins) return wins;
-  if (rng() < 0.28 * (1 - skill)) return ms[Math.floor(rng() * ms.length)];
-  const depth = skill > 0.7 ? 3 : skill > 0.35 ? 2 : 1;
+  if (rng() < 0.36 * (1 - skill)) return ms[Math.floor(rng() * ms.length)];
+  const depth = skill > 0.7 ? 3 : skill > 0.35 ? 2 : skill > 0.1 ? 1 : 0;
   let best = ms[0];
   let top = -Infinity;
   for (const m of ms.sort((a, b) => worth(st, b) - worth(st, a))) {

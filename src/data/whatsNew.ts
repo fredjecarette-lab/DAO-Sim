@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,20 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2027-01-03",
+    date: "3 January",
+    title: "Fairer games",
+    items: [
+      {
+        id: "hands",
+        glyph: "弈",
+        title: "Their best and their worst",
+        what: "Everyone at the game table now has games they are good or bad at, and the tile says which. They have sharp rounds and dreamy ones, and ease off while you are losing. Draughts and Pitch-Pot are kinder than they were.",
+        how: ["For a hard fight, pick **their best**; to win, **their worst**."],
+      },
+    ],
+  },
   {
     id: "2027-01-02",
     date: "2 January",

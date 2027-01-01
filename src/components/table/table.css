@@ -273,13 +273,13 @@
 
 /* Jade tiles, on a green felt. */
 .tb-felt {
-  border: 13px solid transparent;
-  border-image: url("../../art/table/frame.webp") 48 round;
-  background: radial-gradient(75% 70% at 50% 40%, #2d7a62, #14473a 65%, #0a2a24) padding-box;
+  border: 6px solid transparent;
+  border-image: url("../../art/table/frame_slim.webp") 84 / 28px stretch;
+  background: radial-gradient(75% 70% at 50% 40%, #2d7a62, #14473a 65%, #0a2a24) border-box;
   padding: 12px 8px 14px;
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.55));
 }
-.tb-late .tb-felt { background: radial-gradient(75% 70% at 50% 40%, #5a3a86, #2c1a52 65%, #170b30) padding-box; }
+.tb-late .tb-felt { background: radial-gradient(75% 70% at 50% 40%, #5a3a86, #2c1a52 65%, #170b30) border-box; }
 .tb-tiles { --tw: min(11.6vw, 52px); --th: min(15.4vw, 8.5vh, 68px); width: calc(var(--tw) * 7); height: calc(var(--th) * 5); }
 .tb-tile { width: calc(var(--tw) - 1px); height: calc(var(--th) - 1px); transition: transform 0.16s ease-out; }
 /* The face fills the box; the jade back shows past its right and foot. */
@@ -325,7 +325,7 @@
 .tb-rule-far { border-radius: 9px; background: linear-gradient(90deg, transparent, #ffd98f, transparent); }
 
 /* Crane flight: a string of lanterns above, a pagoda below. */
-.tb-sky, .tb-court { border: 13px solid transparent; border-image: url("../../art/table/frame.webp") 48 round; }
+.tb-sky, .tb-court { border: 6px solid transparent; border-image: url("../../art/table/frame_slim.webp") 84 / 28px stretch; }
 .tb-sky { background: linear-gradient(180deg, #5f7f9c, #d9c9b0) padding-box; }
 .tb-gate { height: 100%; will-change: transform; }
 .tb-gate-a, .tb-gate-b { position: absolute; left: 50%; width: 0; }

@@ -2538,7 +2538,7 @@ html[data-idle] :is(.xp-pace-dot, .gz-pip-ready, .gz-ready-dot, .lantern-lit .la
 html[data-idle] :is(.nav-badge, .gather-chip-ring, .sw-col, .sw-flake, .sw-rays, .sw-sun-core, .sw-glint, .sw-layer i, .sp-pet-live, .sw-twinkle,
   .sw-drift, .sw-scarf, .msm-step),
 /* And these never had (found 1 Jan 2027: the figure breathing on the Abode’s top card alone kept the phone drawing for hours). */
-html[data-idle] :is(.tb-breath, .cc-heart, .gd-plant, .gd-ripe, .gd-walk, .anim-float, .anim-sway, .animate-pulse, .sw-drift-slow),
+html[data-idle] :is(.tb-breath, .cc-heart, .gd-plant, .gd-ripe, .gf-glow, .gf-glint, .gf-cloud > img, .gf-who > img, .anim-float, .anim-sway, .animate-pulse, .sw-drift-slow),
 html[data-idle] :is(.hl-stone, .hl-afloat, .hl-orbit, .hl-array img, .hl-fighter .hs-idle, .hl-lamp i),
 html[data-idle] .hl-lamp::before,
 html[data-idle] .item-rarity[data-rarity="legendary"]::after,

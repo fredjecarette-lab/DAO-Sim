@@ -34,8 +34,6 @@
 :root[data-theme="dark"] .border-\[\#c8b5e3\] { border-color: hsl(265 45% 29%); }
 :root[data-theme="dark"] .border-\[\#c9b99c\] { border-color: hsl(39 29% 33%); }
 :root[data-theme="dark"] .border-\[\#d48b9c\] { border-color: hsl(346 46% 33%); }
-:root[data-theme="dark"] .border-\[\#d6c3a0\]\/40 { border-color: hsl(39 40% 31% / 0.4); }
-:root[data-theme="dark"] .border-\[\#d6c3a0\]\/70 { border-color: hsl(39 40% 31% / 0.7); }
 :root[data-theme="dark"] .border-\[\#d9b97e\] { border-color: hsl(39 50% 33%); }
 :root[data-theme="dark"] .border-\[\#deb1b7\] { border-color: hsl(352 41% 30%); }
 :root[data-theme="dark"] .border-\[\#e8b768\] { border-color: hsl(37 50% 34%); }

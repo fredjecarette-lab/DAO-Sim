@@ -1,5 +1,5 @@
 // Painted poses for the work scenes (gathering: components/skills/GatherStage.tsx; crafting: CraftStage.tsx; the
-// Herb Terrace: sect/GardenStage.tsx), as drop-in art. Brief: docs/gemini-content/COMPANION_ART_BRIEF.md
+// Herb Terrace: sect/GardenField.tsx), as drop-in art. Brief: docs/gemini-content/COMPANION_ART_BRIEF.md
 // part 1 (scripts/companion-art-brief.ts).
 //
 //   figures/gather/<skill>_rest    the Sovereign takes a breather at this craft (shown now and then, and while idle)

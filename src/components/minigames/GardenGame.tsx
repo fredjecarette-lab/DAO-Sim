@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { haptic } from "./haptics";
 import { MinigameProps } from "./types";
-import { PlotArt } from "./inkIcons";
-import { artFor } from "../../data/artRegistry";
-import { GARDEN_CSS, SoilBed, Sparkle } from "./craftPieces";
+import { Sparkle } from "./craftPieces";
+import { Bed, Plant, RainCloud, Terrace, gardenArt } from "../sect/gardenPieces";
+import type { CropKey } from "../../types/game";
+import "../sect/gardenStage.css";
+import "./gardenGame.css";
 
 const TIME_LIMIT_MS = 8000;
 const TILE_COUNT = 6;
@@ -16,24 +18,12 @@ interface Tile {
   expiresAt?: number;
 }
 
-const NEED_HINT: Record<Need, string> = {
-  weed: "Tap to pull",
-  dry: "Drag to water",
-  ripe: "Tap to harvest",
-  done: "",
-};
+const NEED_HINT: Record<Need, string> = { weed: "Pull", dry: "Water", ripe: "Harvest", done: "" };
 
-/** A plot's picture: the painted sprite (src/art/gemini/minigames/garden/<need>.webp) or the ink drawing. */
-const PlotSprite: React.FC<{ need: Need; className?: string; style?: React.CSSProperties }> = ({ need, className = "", style }) => {
-  const painted = artFor("minigames/garden", need);
-  return painted ? (
-    <img decoding="async" src={painted} alt="" aria-hidden="true" draggable={false} data-need={need} className={`gd-sprite ${className}`} style={style} />
-  ) : (
-    <span aria-hidden="true" className={`gd-sprite grid place-items-center ${className}`} style={style}>
-      <PlotArt need={need} />
-    </span>
-  );
-};
+/** What grows here this time: six of the terraces' crops. */
+const CROPS_HERE: CropKey[] = ["lotus", "orchid", "ginseng", "dewflower", "flameberry", "frostplum", "nightlotus", "pantao", "chaoslotus", "wyrmfruit"];
+
+const Picture: React.FC<{ id: string }> = ({ id }) => <img src={gardenArt(id)} alt="" aria-hidden="true" draggable={false} decoding="async" className="gf-pic" />;
 
 const SPECKS = [
   [-26, -22],
@@ -42,7 +32,6 @@ const SPECKS = [
   [20, -24],
   [30, -12],
 ];
-const RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
 const STARS = [
   [-30, -26],
   [26, -30],
@@ -52,13 +41,22 @@ const STARS = [
 ];
 
 /**
- * Gardening: tap weeds, drag your finger across dry soil to water it,
- * and tap sparkling spirit fruit before it fades.
+ * Gardening: tap weeds, draw the rain cloud over dry soil with your finger,
+ * and tap spirit fruit while it glows. The beds and plants are the Herb Terraces' own.
  */
 export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
   const [tiles, setTiles] = useState<Tile[]>(() =>
     Array.from({ length: TILE_COUNT }, (_, i) => ({ need: i % 2 === 0 ? "weed" : "dry" }))
   );
+  const [crops] = useState(() => [...CROPS_HERE].sort(() => Math.random() - 0.5).slice(0, TILE_COUNT));
+  const stage = useRef<HTMLDivElement>(null);
+  const cloud = useRef<HTMLSpanElement>(null);
+  const [rain, setRain] = useState(0);
+  useEffect(() => {
+    if (!rain) return;
+    const id = window.setTimeout(() => setRain(0), 620);
+    return () => window.clearTimeout(id);
+  }, [rain]);
   const [elapsed, setElapsed] = useState(0);
   const [score, setScore] = useState(0);
   const totalRef = useRef(TILE_COUNT);
@@ -134,12 +132,26 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
     if (!ok) return;
     haptic.tap();
     const n = ++fxCount.current;
+    if (t.need === "dry") setRain(n);
     setFx((f) => ({ ...f, [i]: { need: t.need, n } }));
     scoreRef.current += 1;
     setScore(scoreRef.current);
     const next = tilesRef.current.map((tile, idx) => (idx === i ? { need: "done" as Need } : tile));
     tilesRef.current = next;
     setTiles((prev) => prev.map((tile, idx) => (idx === i ? { need: "done" as Need } : tile)));
+  };
+
+  /** The cloud hangs over the finger while it is down. */
+  const moveCloud = (x: number, y: number, shown: boolean) => {
+    const el = cloud.current;
+    const box = stage.current?.getBoundingClientRect();
+    if (!el || !box) return;
+    if (shown) el.style.transform = `translate3d(${x - box.left}px, ${y - box.top}px, 0)`;
+    el.style.opacity = shown ? "1" : "0";
+  };
+  const lift = () => {
+    pointerDown.current = false;
+    window.setTimeout(() => !pointerDown.current && moveCloud(0, 0, false), 420);
   };
 
   const tileFromPoint = (x: number, y: number): number | null => {
@@ -165,115 +177,79 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
           /* synthetic pointer */
         }
         const i = tileFromPoint(e.clientX, e.clientY);
+        if (i != null && tilesRef.current[i]?.need === "dry") moveCloud(e.clientX, e.clientY, true);
         if (i != null) resolve(i, "tap");
       }}
       onPointerMove={(e) => {
         if (!pointerDown.current) return;
+        moveCloud(e.clientX, e.clientY, true);
         const i = tileFromPoint(e.clientX, e.clientY);
         if (i != null && tilesRef.current[i]?.need === "dry") resolve(i, "drag");
       }}
-      onPointerUp={() => (pointerDown.current = false)}
-      onPointerCancel={() => (pointerDown.current = false)}
-      onLostPointerCapture={() => (pointerDown.current = false)}
+      onPointerUp={lift}
+      onPointerCancel={lift}
+      onLostPointerCapture={lift}
     >
-      <style>{GARDEN_CSS}</style>
       <p className="mg-prompt">
         <span className="mg-em">Pull</span> weeds, <span className="mg-em">water</span> dry soil and catch the{" "}
-        <span className="mg-em">sparkling</span> spirit fruit.
+        <span className="mg-em">glowing</span> spirit fruit.
       </p>
       <div className="mg-meter w-full max-w-[340px]">
         <div className="mg-meter-fill" data-tone="jade" style={{ width: "100%", transform: `scaleX(${Math.max(0, Math.min(1, timePct / 100))})` }} />
       </div>
-      <div className="mg-stage w-full max-w-[360px]">
-        <div className="gd-grid">
-          {tiles.map((t, i) => {
-            const last = fx[i];
-            return (
-              <div
-                key={i}
-                data-tile={i}
-                data-need={t.need}
-                data-state={t.need === "ripe" ? "lit" : undefined}
-                className="mg-tile gd-plot"
-              >
-                {/* The drawing never takes the touch: the tile (which stays) does. */}
-                <SoilBed dry={t.need === "dry"} />
-                <span className="gd-scene">
-                  {t.need === "ripe" && (
-                    <>
-                      <span className="gd-halo" />
-                      <span key={`fade-${t.expiresAt}`} className="gd-fade" />
-                    </>
+      <div ref={stage} className="mg-stage gg-stage w-full max-w-[360px]">
+        {[0, 3].map((from) => (
+          <div key={from} className="gg-row" style={{ zIndex: from ? 2 : 1 }}>
+            <Terrace shift={from * 19} />
+            {tiles.slice(from, from + 3).map((t, k) => {
+              const i = from + k;
+              const last = fx[i];
+              const star = (x: number, y: number, n: number) => ({ "--dx": `${x}px`, "--dy": `${y}px`, animationDelay: `${n}ms` }) as React.CSSProperties;
+              return (
+                <div key={i} data-tile={i} data-need={t.need} className="gg-cell">
+                  {/* Nothing drawn takes the touch: the cell (which stays) does. */}
+                  <Bed soil={1} wet={t.need !== "dry"} />
+                  {t.need === "ripe" ? (
+                    <React.Fragment key={`ripe-${t.expiresAt}`}>
+                      <Plant crop={crops[i]} stage="Mature" index={i} fresh />
+                      <span className="gg-fade" />
+                    </React.Fragment>
+                  ) : t.need === "done" ? (
+                    <Plant key={`done-${last?.n}`} crop={crops[i]} stage={last?.need === "ripe" ? "Sprout" : "Growing"} index={i} fresh />
+                  ) : (
+                    <span key={t.need} className="gf-plant gf-grow">
+                      <span className="gd-plant absolute inset-0"><Picture id={t.need === "dry" ? "wilt_0" : "weed_0"} /></span>
+                    </span>
                   )}
-                  <PlotSprite
-                    key={`${t.need}-${t.expiresAt ?? ""}`}
-                    need={t.need}
-                    className="gd-in"
-                    style={{ animationDelay: elapsed < 300 ? `${i * 60}ms` : t.need === "done" && last ? "140ms" : undefined }}
-                  />
                   {last && (
                     <React.Fragment key={last.n}>
                       {last.need === "weed" && (
                         <>
-                          <span className="gd-out gd-out-pull">
-                            <PlotSprite need="weed" />
-                          </span>
-                          {SPECKS.map(([x, y], k) => (
-                            <span
-                              key={k}
-                              className="gd-speck"
-                              style={{ ["--dx" as string]: `${x}px`, ["--dy" as string]: `${y}px`, animationDelay: `${60 + k * 20}ms` } as React.CSSProperties}
-                            />
-                          ))}
+                          <span className="gf-plant gg-pull"><Picture id="weed_0" /></span>
+                          {SPECKS.map(([x, y], n) => <span key={n} className="gg-speck" style={star(x, y, 60 + n * 20)} />)}
                         </>
                       )}
                       {last.need === "dry" && (
                         <>
-                          <span className="gd-out gd-out-water">
-                            <PlotSprite need="dry" />
-                          </span>
-                          {[30, 52, 70].map((x, k) => (
-                            <span key={k} className="gd-rain" style={{ left: `${x}%`, animationDelay: `${k * 70}ms` }} />
-                          ))}
-                          <span className="gd-ripple" style={{ animationDelay: "200ms" }} />
-                          <span className="gd-ripple b" style={{ animationDelay: "330ms" }} />
+                          <span className="gg-ripple" style={{ animationDelay: "160ms" }} />
+                          <span className="gg-ripple" style={{ animationDelay: "320ms" }} />
                         </>
                       )}
                       {last.need === "ripe" && (
                         <>
-                          <span className="gd-out gd-out-catch">
-                            <PlotSprite need="ripe" />
-                          </span>
-                          <span className="gd-burst">
-                            <span />
-                            <span style={{ animationDelay: "120ms" }} />
-                          </span>
-                          {RAYS.map((deg) => (
-                            <span key={deg} className="gd-ray" style={{ ["--r" as string]: `${deg}deg` } as React.CSSProperties} />
-                          ))}
-                          {STARS.map(([x, y], k) => (
-                            <Sparkle
-                              key={k}
-                              className="gd-star"
-                              style={{ ["--dx" as string]: `${x}px`, ["--dy" as string]: `${y}px`, animationDelay: `${k * 40}ms` } as React.CSSProperties}
-                            />
-                          ))}
+                          <span className="gg-catch"><Plant crop={crops[i]} stage="Mature" index={i} /></span>
+                          {STARS.map(([x, y], n) => <Sparkle key={n} className="gg-star" style={star(x, y, n * 40)} />)}
                         </>
                       )}
                     </React.Fragment>
                   )}
-                  {t.need === "ripe" && (
-                    <>
-                      <Sparkle className="gd-glint" style={{ right: "2%", top: "6%" }} />
-                      <Sparkle className="gd-glint" style={{ left: "6%", top: "38%", animationDelay: ".45s", width: 9, height: 9 }} />
-                    </>
-                  )}
-                </span>
-                <span className="gd-hint">{NEED_HINT[t.need]}</span>
-              </div>
-            );
-          })}
-        </div>
+                  <span className="gg-hint">{NEED_HINT[t.need]}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+        <RainCloud ref={cloud} raining={rain > 0} />
       </div>
       <p className="mg-caption tabular-nums">Tended: {score}</p>
     </div>

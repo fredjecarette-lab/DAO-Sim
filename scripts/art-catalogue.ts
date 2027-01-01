@@ -90,7 +90,7 @@ export const FIGURE_GATHER_POSES = [
   // The crafting scenes (components/skills/CraftStage.tsx): wind-up and the action at each station.
   "cooking_stir", "cooking_toss", "alchemy_channel", "alchemy_tend", "forging_raise", "forging_strike",
   "scribing_dip", "scribing_write", "tempering_stance", "tempering_strike",
-  // The Herb Terrace (components/sect/GardenStage.tsx) when you tend the beds yourself.
+  // The Herb Terrace (components/sect/GardenField.tsx) when you tend the beds yourself.
   "farming_tend",
 ];
 /** Petitioners' cut-out figures for the Throne Audience (petitioners/<figure>, docs/gemini-content/THRONE_BRIEF.md). */

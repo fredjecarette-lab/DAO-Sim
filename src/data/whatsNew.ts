@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "garden" | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -59,6 +59,13 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Peaks by day, stars by night",
         what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
         how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "garden",
+        glyph: "苗",
+        title: "The Herb Terraces, in full leaf",
+        what: "The garden is one painting now, and its beds are what you tap. Every crop stands in its own shape and colour, from seed to ripe; richer soil has a finer curb, from field stones to jade; and a small cloud goes from bed to bed and rains. Its game is played in the same beds.",
+        how: ["Open **Sect › Herb Terrace**. Tap a bed to plant, tend or harvest it."],
       },
       {
         id: "chamber",

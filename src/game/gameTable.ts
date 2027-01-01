@@ -16,6 +16,7 @@ import { gossipTalks, madeTalk, newsTalks, pickGossip, tablesTalk, viewAsks } fr
 import { bondLine, withBond, type BondDelta } from "./bond";
 import { incomeStones } from "./incomeStones";
 import { withFavour } from "./realmHall";
+import { DAY_SEATS, NIGHT_SEATS, type Mien } from "../data/tableSeats";
 import { gossipOf } from "../data/tables/gossip";
 import { pastimeOf } from "../data/tables/pastimes";
 import { taleTalks } from "./reignTales";
@@ -391,8 +392,11 @@ export function dressChoices(state: GameState, c: Companion): TableDress[] {
   const p = tableProgress(state, c.id);
   const list = openLooks(c, "mid").map((l) => ({ slot: l.slot ?? "", url: l.url, label: l.label })).filter((l) => l.slot && l.slot !== p.wear);
   if (!list.length) return [];
-  const at = (p.won * 3) % list.length;
-  return Array.from({ length: Math.min(3, list.length) }, (_, i) => list[(at + i) % list.length]);
+  // Two she was painted in at this very table, and one of the others.
+  const some = (of: TableDress[], n: number) => Array.from({ length: Math.min(n, of.length) }, (_, i) => of[(p.won * n + i) % of.length]);
+  const here = list.filter((l) => seatOf(`${c.id}_${l.slot}`).length);
+  const rest = list.filter((l) => !here.includes(l));
+  return some(here, 3 - Math.min(1, rest.length)).concat(some(rest, 3 - Math.min(2, here.length)));
 }
 export const chooseDress = (state: GameState, id: string, slot: string): GameState => put(state, id, { wear: slot || undefined });
 
@@ -438,32 +442,41 @@ export function tableDress(state: GameState, c: Companion, now: number, seat: nu
   return turn(dayPool(c, now), c, seat) ?? { url: c.portraitUrl };
 }
 
-/** A picture painted for the table itself (`tablefigures/<id>_<day1|day2|night1|night2>`): she leans on it, her hands over the edge. */
+/** A picture painted for the table itself (data/tableSeats.ts): she leans on it, her hands over the edge. */
 export interface TableSeat {
   url: string;
   slot?: string;
   /** Its key in data/tableFigures.json, when it is one of those. */
   seated?: string;
 }
-const seatedPool = (id: string, late: boolean): TableSeat[] =>
-  [1, 2].flatMap((n) => {
-    const key = `${id}_${late ? "night" : "day"}${n}`;
-    const url = artFor("tablefigures", key);
-    return url ? [{ url, seated: key }] : [];
-  });
+const seatOf = (key: string, slot?: string): TableSeat[] => {
+  const url = artFor("tablefigures", key);
+  return url ? [{ url, seated: key, slot }] : [];
+};
 /** Has she been painted for the table? */
-export const paintedForTable = (id: string): boolean => seatedPool(id, false).length > 0;
+export const paintedForTable = (id: string): boolean => seatOf(`${id}_${DAY_SEATS[0]}`).length > 0;
+/** By day her own dresses and what is worn now (her regalia, the season's outfit, the festival's), in turn; late, her four for the night. */
+function seatedPool(c: Companion, now: number, late: boolean): TableSeat[] {
+  if (late) return NIGHT_SEATS.flatMap((s) => seatOf(`${c.id}_${s}`));
+  const days = DAY_SEATS.flatMap((s) => seatOf(`${c.id}_${s}`));
+  const worn = days.length ? looksNow(c, "mid", now).flatMap((l) => (l.slot ? seatOf(`${c.id}_${l.slot}`, l.slot) : [])) : [];
+  return Array.from({ length: Math.max(days.length, worn.length) }, (_, i) => [days[i], worn[i]]).flat().filter(Boolean);
+}
 /**
- * What she sits down in at the game table: the pictures painted for it two sittings of three, one of her others (an outfit of the
- * season, a portrait) the third; an outfit you chose for her always. Who has none sits in the others alone.
+ * What she sits down in at the game table: the outfit you chose for her, else the next of the pictures painted for it at each
+ * sitting. Who has none sits in her portraits and outfits.
  */
 export function seatAtTable(state: GameState, c: Companion, now: number, seat: number, late: boolean, beaten = false): TableSeat {
-  const pool = seatedPool(c.id, late);
-  const other = (s: number): TableSeat => (late ? lateDress(state, c, now, s, beaten) : tableDress(state, c, now, s));
-  if (!pool.length || (!late && tableProgress(state, c.id).wear)) return other(seat);
-  const k = seat % 3;
-  // Beaten late at night, she shifts in her seat: her other picture.
-  return k === 2 ? other(Math.floor(seat / 3)) : pool[(k + (beaten ? 1 : 0)) % pool.length];
+  const wear = late ? undefined : tableProgress(state, c.id).wear;
+  if (wear && openLooks(c, "mid").some((l) => l.slot === wear)) return seatOf(`${c.id}_${wear}`, wear)[0] ?? tableDress(state, c, now, seat);
+  const pool = seatedPool(c, now, late);
+  if (pool.length) return pool[seat % pool.length];
+  return late ? lateDress(state, c, now, seat, beaten) : tableDress(state, c, now, seat);
+}
+/** The same picture as a game's end leaves her, where that was painted. */
+export function seatMien(seated: string | undefined, mien: Mien): { id: string; url: string } | undefined {
+  const url = seated && artFor("tablefigures", `${seated}_${mien}`);
+  return url ? { id: `${seated}_${mien}`, url } : undefined;
 }
 
 const PEEK_KEY = (url: string) => url.split("/").pop()!.replace(/(-[\w-]{8})?\.\w+$/, "");

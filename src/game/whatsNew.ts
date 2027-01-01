@@ -59,6 +59,7 @@ function person(state: GameState, id: NewsId, now: number): { open: boolean; go?
     case "pastimes":
       return to("table", someone(state, (c) => tableOpen(state, c) && !maidenRealm(c) && Boolean(friendOf(c))), (n) => `Time with ${n}`);
     case "seated":
+    case "mien":
       return to("table", someone(state, (c) => tableOpen(state, c) && paintedForTable(c)), (n) => `Sit down with ${n}`);
     case "rules":
       return to("table", someone(state, (c) => tableOpen(state, c) && Boolean(maidenRealm(c))) ?? someone(state, (c) => tableOpen(state, c)), (n) => `Sit down with ${n}`);

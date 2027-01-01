@@ -31,7 +31,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   free more in the workflow's "Make room" step (android.yml).
 - **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
   HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
-  an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2047.6 on 31 Dec, so about 6 MiB are left: make room before the next art batch; 2053.4 late on 31 Dec with the undertakings and visits: text packs to a third, so the APK is reckoned at 2043 MiB; build into `dist` itself, another --outDir leaves out the 108 MiB of `src/assets`). The build
+  an art batch (2048.5 MiB late on 27 Dec 2026; the APK comes out about 7 MiB under it (app-1.0.592: 2041 MiB from 2048.2), and app-1.0.603: 2044 MiB from 2050.8; 2047.6 on 31 Dec, so about 6 MiB are left: make room before the next art batch; 2053.4 late on 31 Dec with the undertakings and visits: text packs to a third, so the APK is reckoned at 2043 MiB; app-1.0.610: 2017.5; 2046.7 on 1 Jan 2027 with the second round of seats, so the APK is reckoned at about 2038: make room before another batch; build into `dist` itself, another --outDir leaves out the 108 MiB of `src/assets`). The build
   already skips copies that barely shrink a picture, drops the `.woff` fonts and saves the folders that arrived heavier
   than the rest (`HEAVY_ART` in vite.config.ts: books, hero, unwrittennights, and eight more since 30 Dec) at q90 in the bundle only;
   the other originals are phone-sized and near WebP q90, so more room means a real choice. Since 31 Dec
@@ -283,11 +283,15 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
   The realm maidens painted for the table (`tablefigures/<id>_<day1|day2|night1|night2>`, oil series; `table/SeatedFigure.tsx`): she leans on the
   rim, hands, sleeves and hair over it, on the left with her words beside her; the figure lives in the table, moves about its edge, and never
-  sizes what sizes it (a loop). Two sittings of three (`seatAtTable`), a chosen dress always first. Gemini sends them on flat grey: cut with
+  sizes what sizes it (a loop). A chosen dress always first (`seatAtTable`). Gemini sends them on flat grey: cut with
   `python3 scripts/table-figures.py <folder> <lbpcascade_animeface.xml>` (writes the pictures and `data/tableFigures.json`), never art-intake.
   All forty are in (31 Dec 2026). By hand in that script: a face it misses, boxes to clear, the edge, and who is mirrored (`FLIP`: what would lie
   off the left of the screen). A new maiden: `TABLE_FIGURES_BRIEF.md`, from `npx tsx scripts/table-figures-brief.ts`; the night outfits are the
-  owner's to give Gemini in the chat.
+  owner's to give Gemini in the chat. The second round (1 Jan 2027, 140 pictures asked, words in `scripts/table-figures-more.ts`): `day3|4`, `night3|4`, the six outfits
+  of `SEATED_OUTFITS` (`data/tableSeats.ts` lists every seat) and how she takes a game's end (`_day1_pleased|_beaten`, `_night1_…`: the same painting but for her feeling, laid over it by
+  what the two have in common, `tall` and `from` in tableFigures.json; shown while she speaks of it, `seatMien`). She sits in these alone, the next at each sitting; an older cut-out comes only for
+  an outfit chosen for her that has no seat. Gemini cuts its own grey: a grey dress on grey comes back torn, shaded fur or gauze gone flat grey is mended (`MEND`), a sleeve cut off straight is faded (`FADE`), and a picture left out
+  goes back in the brief by itself, with what to mind (`AGAIN`). All 140 are in (1 Jan 2027). The bundle carries them 1080 px wide (`SEATED_ART`, vite.config.ts).
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.

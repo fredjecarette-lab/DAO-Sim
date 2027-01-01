@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,21 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2027-01-02",
+    date: "2 January",
+    title: "Fourteen more of each maiden",
+    items: [
+      {
+        id: "mien",
+        glyph: "顔",
+        title: "She takes it as she would",
+        what: "The realm maidens sit at the game table in many more paintings: new dresses by day, new ones late at night, her regalia, the festival’s and one for every season. In some of them her face tells you how she takes a win or a loss.",
+        how: ["Sit down with any of them at the **game table**: each sitting, another painting.", "Win by day and choose **her dress**: most of them she now wears at the table itself."],
+        needs: "Her realm won",
+      },
+    ],
+  },
   {
     id: "2027-01-01",
     date: "1 January",
@@ -76,7 +91,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         id: "seated",
         glyph: "倚",
         title: "Painted for the table",
-        what: "The realm maidens now lean on the game table itself, their hands, sleeves and hair over its edge: two paintings each by day and two late at night, forty in all.",
+        what: "The realm maidens now lean on the game table itself, their hands, sleeves and hair over its edge: in paintings made for it, by day and late at night.",
         how: ["Sit down with any of them at the **game table**. The sun and moon in the corner turn day to late night.", "By day, a dress you chose for her still comes first."],
         needs: "Her realm won",
       },

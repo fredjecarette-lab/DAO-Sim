@@ -121,6 +121,9 @@ const HEAVY_ART = /\/src\/art\/gemini\/(books|hero|unwrittennights|concord|weddi
  */
 const ICON_ART = /\/src\/art\/gemini\/(items|gear|trophies|keepsakes|outfits|cubs|roadgifts|techniques|seals|spots|dao|pastimes|roots|blessings|refine|trails|encounters|tribulations)\/[^?]+\.webp$/;
 const ICON_EDGE = 640;
+/** The maidens at the game table stand in at most four fifths of the screen's width (SeatedFigure.tsx): 1080 px of them are carried. */
+const SEATED_ART = /\/src\/art\/gemini\/tablefigures\/[^?]+\.webp$/;
+const SEATED_WIDTH = 1080;
 function evenArtQuality() {
   return {
     name: 'even-art-quality',
@@ -133,7 +136,7 @@ function evenArtQuality() {
         return;
       }
       const from = (a: {originalFileNames?: string[]}, re: RegExp) => (a.originalFileNames ?? []).some((f) => re.test('/' + f.split(path.sep).join('/')));
-      const heavy = Object.values(bundle).filter((a) => a.type === 'asset' && typeof a.source !== 'string' && a.source && (from(a, HEAVY_ART) || from(a, ICON_ART)));
+      const heavy = Object.values(bundle).filter((a) => a.type === 'asset' && typeof a.source !== 'string' && a.source && (from(a, HEAVY_ART) || from(a, ICON_ART) || from(a, SEATED_ART)));
       let next = 0;
       await Promise.all(
         Array.from({length: 4}, async () => {
@@ -142,6 +145,7 @@ function evenArtQuality() {
             try {
               const img = sharp(a.source as Uint8Array);
               if (from(a, ICON_ART)) img.resize({width: ICON_EDGE, height: ICON_EDGE, fit: 'inside', withoutEnlargement: true});
+              if (from(a, SEATED_ART)) img.resize({width: SEATED_WIDTH, withoutEnlargement: true});
               const out = await img.webp({quality: 90, alphaQuality: 100, effort: 5}).toBuffer();
               if (out.length < (a.source as Uint8Array).length * 0.93) a.source = out;
             } catch {

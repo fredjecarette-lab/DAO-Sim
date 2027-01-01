@@ -8048,13 +8048,19 @@ test("the game table dresses them from the finest pictures, all cut out, a new o
 test("the maidens painted for the table: each cut, its edge known, and only maidens", async () => {
   const INFO = (await import("../src/data/tableFigures.json")).default as Record<string, number[]>;
   const { maidenRealm, seatAtTable, tableDress, lateDress } = await import("../src/game/gameTable");
+  const { tableSeatIds } = await import("../src/data/tableSeats");
+  const { REALM_HALLS } = await import("../src/data/realmHalls");
+  const known = new Set(REALM_HALLS.flatMap((h) => tableSeatIds(h.companionId)));
   const dir = "src/art/gemini/tablefigures";
   const files = readdirSync(dir).map((f) => f.replace(/\.webp$/, ""));
   assert.deepEqual([...files].sort(), Object.keys(INFO).sort());
-  for (const [key, [ratio, edge, faceX, faceY]] of Object.entries(INFO)) {
-    const m = /^([a-z]+)_(day|night)[12]$/.exec(key);
-    assert.ok(m && maidenRealm(m[1]), key);
+  for (const [key, [ratio, edge, faceX, faceY, tall, from]] of Object.entries(INFO)) {
+    assert.ok(known.has(key) && maidenRealm(key.split("_")[0]), key);
     assert.ok(ratio > 0.5 && ratio < 1.2 && edge > 0.6 && edge <= 1 && faceX > 0.2 && faceX < 0.8 && faceY > 0.05 && faceY < 0.5, `${key}: ${INFO[key]}`);
+    // How she takes a game's end lies over the picture it was painted from, near enough the same size and place.
+    const base = /^(.+)_(pleased|beaten)$/.exec(key)?.[1];
+    assert.equal(Boolean(base), tall !== undefined, key);
+    if (base) assert.ok(INFO[base] && tall > 0.7 && tall < 1.45 && Math.abs(from) < 0.3, `${key}: ${INFO[key]}`);
   }
   // Nobody loses a seat: without such a picture (none are loaded here) they sit as before.
   const state = normalizeState(fresh());

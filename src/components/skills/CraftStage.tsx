@@ -19,6 +19,7 @@ import { STATION_BUILDING } from "../../data/timedActions";
 import { FORGE_RECIPES } from "../../data/craftingData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
+import type { LiquidTone } from "../../fx/liquid";
 import { CarvedStation, STATIONS, Seal, cx, useBrewTone, type CarvedStationId } from "../ui";
 import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
@@ -100,6 +101,11 @@ const CARVED: Partial<Record<JobStation, { id: CarvedStationId; hot: { x: number
 };
 /** The working stance steps out only once the other stands whole over it, and is back before it goes: never two ghosts. */
 const STANCE_OUT: Keyframe[] = [{ opacity: 1 }, { opacity: 1, offset: 0.32 }, { opacity: 0, offset: 0.33 }, { opacity: 0, offset: 0.74 }, { opacity: 1, offset: 0.75 }, { opacity: 1 }];
+/** A dish's colour as a broth has it: let down with cream (the pure colour looked like lava in the wok). */
+function brothOf(tone: string): LiquidTone {
+  const c = /^#[0-9a-f]{6}$/i.test(tone) ? [1, 3, 5].map((i) => parseInt(tone.slice(i, i + 2), 16)) : [150, 170, 110];
+  return `#${c.map((v, i) => Math.round(v * 0.34 + [226, 196, 146][i] * 0.66).toString(16).padStart(2, "0")).join("")}`;
+}
 /** The talisman's script, a stroke a beat. */
 const SCRIPT = ["M10 8 L30 8", "M20 8 L20 30", "M8 18 C14 16 26 16 32 19", "M12 30 C16 36 24 36 28 30", "M20 36 L20 52", "M10 44 L30 44", "M12 52 C18 49 22 55 29 51"];
 
@@ -145,7 +151,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const ingot = useRef<HTMLDivElement | null>(null);
   const fire = useRef<HTMLSpanElement | null>(null);
   const made = job ? jobItemArt(job) : undefined;
-  const brewTone = useBrewTone(station === "alchemy" || station === "cooking" ? made : undefined);
+  const pure = useBrewTone(station === "alchemy" || station === "cooking" ? made : undefined);
+  const brewTone = station === "cooking" ? brothOf(pure) : pure;
   const carved = CARVED[station];
   const hotIn = (sp: { x: number; y: number; w: number; h: number }) => ({ x: sp.x + sp.w * (carved?.hot.x ?? 0.5), y: sp.y + sp.h * (carved?.hot.y ?? 0.4) });
   /** The fire is stoked: it stands up a moment. */

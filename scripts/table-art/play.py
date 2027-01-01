@@ -229,9 +229,13 @@ def sword():
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.27,location=(.12,0,0));o=bpy.context.object;o.data.materials.append(G);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons))
     a=np.linspace(-1,1,60)[:,None];q=np.linspace(0,2*np.pi,33)[None];cx=1.78+.26*a**2;r=.13*(1-.35*np.abs(a))+.05*(np.abs(a)>.9);surf(cx+r*np.cos(q),a*.62+0*q,r*np.sin(q),G)
     cam(8.9,0,target=(4.25,0,0));area((2,5,5),4,900,(1,.95,.88),(4,0,0));area((7,-4,4),4,420,(.75,.88,1),(5,0,0));area((4,0,8),7,300,(1,1,1),(4,0,0));render('out/sword.png')
+PAINTED=('trunk','trunk_cut','axe','float','pad','beam','post','mallet','peg','vessel')   # what stands in a scene is painted (inkwash.py); what you press, and light, stays carved
+MATTE=dict(float=.5,pad=.12,post=.22,mallet=.2,peg=.3)
 def export(dst,only=None):
     S={'orb':300,'dial':720,'sight':360,'trunk':420,'trunk_cut':420,'axe':300,'float':96,'pad':300,'beam':1000,'post':200,'mallet':170,'peg':64,'vessel':300,'planter':260,'star':120,'rail':640,'bead':96,'paw':150,'slash':230,'slash_ink':230,'slash_edge':230,'spell':260,'sword_tail':260,'sword':260};t=0
     for k,s in S.items():
+        if k in PAINTED and (not only or k in only) and os.path.exists(f'out/{k}.png'):
+            from inkwash import paint;paint(f'out/{k}.png',f'{dst}/{k}.webp',s,crop=k in('float','pad','mallet','axe'),matte=MATTE.get(k,0));continue
         if (not only or k in only) and os.path.exists(f'out/{k}.png'):t+=(n:=finish(f'out/{k}.png',f'{dst}/{k}.webp',s,crop=k in('orb','float','pad','mallet','axe','sight'),q=82,ink=.9 if k not in('slash','slash_ink','slash_edge','spell','sword_tail','paw') else 0));print(k,n,end=' ')
     print('\nall',t)
 if __name__=='__main__':

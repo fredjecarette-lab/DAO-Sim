@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "garden" | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -59,6 +59,48 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Peaks by day, stars by night",
         what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
         how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "garden",
+        glyph: "苗",
+        title: "The Herb Terraces, in full leaf",
+        what: "The garden is one painting now, and its beds are what you tap. Every crop stands in its own shape and colour, from seed to ripe; richer soil has a finer curb, from field stones to jade; and a small cloud goes from bed to bed and rains. Wind crosses the terraces, with butterflies by day and fireflies by night. Its game is played in the same beds, and every cauldron, forge, desk and bath is now painted in the same ink, each craft in a workshop of its own.",
+        how: ["Open **Sect › Herb Terrace**. Tap a bed to plant, tend or harvest it."],
+      },
+      {
+        id: "chamber",
+        glyph: "煉",
+        title: "The Tempering Chamber",
+        what: "You sit in the trial now: a wide bronze-bound bath that steams in the colour of its brew, iron sand to the chest, a ring of fire, the frozen lake, silver needles, the void closing round you, the Thunder-Kui’s drum.",
+        how: ["Open **Sect › Training Grounds › Body** and start a session."],
+      },
+      {
+        id: "drills",
+        glyph: "武",
+        title: "Drills and studies you can watch",
+        what: "In the Training Grounds your people trade blows with one another, work the training post or draw Qi up through their channels. In the Archive you sit at the low desk, and the words lift off the slips. The training post and the fishing water are new in their games too.",
+        how: ["Begin a drill under **Train**, or a study in the **Archive Pavilion**."],
+      },
+      {
+        id: "tempest",
+        glyph: "劫",
+        title: "Heaven’s own fire",
+        what: "The tribulations are storms now: lightning forks out of turning cloud and breaks on your shield, falling fire streams in with its tail torn behind it, and the gale parts round you where you sit.",
+        how: ["Begin your next **breakthrough**. The cloud gathers before the trial starts."],
+      },
+      {
+        id: "cool",
+        glyph: "涼",
+        title: "A cooler phone",
+        what: "Motion goes on for two minutes after your last touch, and then the page rests completely. If your phone grows warm, or its battery saver is on, it rests sooner.",
+        how: ["Nothing to set. A touch wakes it."],
+      },
+      {
+        id: "soft",
+        glyph: "輕",
+        title: "A softer touch",
+        what: "Vibration has three strengths now. Soft keeps every feeling as it is, only lighter: made for playing at night.",
+        how: ["Open the **Menu** and set **Vibration** to **Soft**."],
       },
       {
         id: "level-bar",

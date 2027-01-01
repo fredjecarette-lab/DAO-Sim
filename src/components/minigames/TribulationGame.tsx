@@ -4,6 +4,7 @@ import { MinigameProps } from "./types";
 import { Piece } from "./playArt";
 import { BoltStrike, Cultivator, EASE, GOLD, GOLD_2, TribStyle, jaggedRing, useShake } from "./tribulationPieces";
 import { useReducedMotion } from "motion/react";
+import { useTempest } from "./useTempest";
 
 const GAP_MS = 650;
 const DRAIN_PER_SEC = 45;
@@ -43,6 +44,8 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
   const lastPulse = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  // The storm itself: cloud, bolts, the closing ring and the shield (fx/tempest.ts).
+  const { live, storm } = useTempest("lightning", stageRef);
 
   const finish = () => {
     if (doneRef.current) return;
@@ -93,6 +96,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           resultsRef.current = [...resultsRef.current, blocked];
           setResults(resultsRef.current);
           setFlash(blocked ? "blocked" : "hit");
+          storm.current?.strike(blocked);
           if (blocked) haptic.tap();
           else haptic.strike();
           window.setTimeout(() => setFlash(null), 280);
@@ -103,6 +107,12 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
             window.setTimeout(finish, 500);
           }
         }
+      }
+      if (storm.current) {
+        const near = boltRef.current < boltCount && t >= boltStart.current ? Math.max(0, 1 - (t - boltStart.current) / plan.current[boltRef.current].telegraphMs) : -1;
+        storm.current.ring = near;
+        storm.current.charge = near < 0 ? 0 : 1 - near;
+        storm.current.shield = holdRef.current && reserveRef.current > 0;
       }
       if (!doneRef.current) raf = requestAnimationFrame(loop);
     };
@@ -195,7 +205,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           </svg>
 
           {/* the closing ring of lightning: scaled on its box, its spin and crackle on whole drawings (compositor) */}
-          {boltIdx < boltCount && (
+          {!live && boltIdx < boltCount && (
             <div aria-hidden="true" className="absolute inset-0" style={{ transform: `scale(${ringScale})`, opacity: 0.3 + (1 - ring) * 0.7, willChange: "transform, opacity" }}>
               <RingHalo />
               <svg viewBox="0 0 100 100" className="trib-ring-spin absolute inset-0 h-full w-full overflow-visible">
@@ -210,7 +220,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           )}
 
           {/* the golden shield */}
-          <span
+          {!live && <span
             aria-hidden="true"
             className="absolute left-1/2 top-1/2 h-[56%] w-[56%] rounded-full"
             style={{
@@ -220,12 +230,12 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
               background: "radial-gradient(circle, rgba(236,198,110,.05) 40%, rgba(236,198,110,.28) 78%, rgba(236,198,110,0) 100%)",
               boxShadow: `inset 0 0 0 1.5px ${GOLD_2}, 0 0 22px rgba(232,185,84,.45)`,
             }}
-          />
+          />}
           <span aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[52%]">
             <Cultivator size={122} tone={flash === "hit" ? "bad" : shieldUp ? "good" : "calm"} />
           </span>
         </div>
-        {last !== null && <BoltStrike key={results.length} ok={last} seed={results.length * 7 + 1} shieldR={0.28} />}
+        {!live && last !== null && <BoltStrike key={results.length} ok={last} seed={results.length * 7 + 1} shieldR={0.28} />}
       </div>
 
       <div className="w-full" style={{ maxWidth: BAR_W }}>

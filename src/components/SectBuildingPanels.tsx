@@ -39,6 +39,7 @@ import { BackLink, Button, ChoicePicker, InkIcon, ItemIcon, Panel, ProgressBar, 
 import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
 import { openItemInfo } from "../utils/itemInfo";
+import { DrillStage, StudyStage } from "./skills/HallStage";
 import { TRAINING_RULES, levelProgress, maxRounds, nextTrainee, roundMs as drillRoundMs, trainees } from "../game/training";
 import { insightLeftToday, insightMeasure, maxStudyRounds, studyRests, studySkillXp, studyTechnique } from "../game/study";
 import { BatchPicker } from "./skills/skillUi";
@@ -666,7 +667,7 @@ export const LibraryPanel: React.FC<{
       {/* The desk's card only while a study runs: idle, it took a whole card to say nothing (owner, Dec 2026). */}
       {job && (
         <div data-work-top>
-          <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopStudy} />
+          <JobProgressCard station="library" scene={<StudyStage job={job} />} job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopStudy} />
         </div>
       )}
       {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
@@ -758,7 +759,7 @@ export const TrainingGroundsPanel: React.FC<{
     <div className="space-y-4">
       {job && (
         <div data-work-top>
-          <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopDrill} />
+          <JobProgressCard station="training" scene={<DrillStage game={game} job={job} />} job={job} idleHint="" onFocus={onFocusJob} onCancel={onStopDrill} />
         </div>
       )}
       {level === 0 && <BuildFirstNotice name="Training Grounds" onOpenUpgrades={onOpenUpgrades} />}

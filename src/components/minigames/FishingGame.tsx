@@ -4,6 +4,7 @@ import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
 import { GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, VERMILION } from "./gatherPieces";
 import { Piece } from "./playArt";
+import { QiLiquid } from "../ui";
 
 const CASTS = 3;
 const PAUSE_MS = 450;
@@ -35,6 +36,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
   const biteAt = useRef(0);
   const castsRef = useRef<Cast[]>([]);
   const doneRef = useRef(false);
+  const pond = useRef<HTMLSpanElement>(null);
   const timers = useRef(new Set<number>());
   const stepTimer = useRef<number | null>(null);
 
@@ -110,6 +112,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
     clearStep();
     castsRef.current = [...castsRef.current, { outcome, speed }];
     setCasts(castsRef.current);
+    if (outcome === "hooked") pond.current?.querySelectorAll("canvas").forEach((c) => c.dispatchEvent(new Event("qi-surge", { bubbles: true })));
     go(outcome);
     const next = castsRef.current.length;
     later(() => startCast(next), PAUSE_MS);
@@ -186,9 +189,8 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
           background: "radial-gradient(120% 90% at 50% 45%, rgba(40,110,120,.16) 0%, rgba(10,40,52,.3) 60%, rgba(6,20,30,.6) 100%) padding-box",
         }}
       >
-        {/* Light moving on the painted pond, a koi circling the bait, two lotus leaves */}
-        <span aria-hidden="true" className="fs-glim" />
-        <span aria-hidden="true" className="fs-glim b" />
+        {/* Live water (fx/liquid.ts), a koi circling the bait, two lotus leaves */}
+        <span ref={pond} aria-hidden="true" className="fs-pond"><QiLiquid shape="water" tone="water" className="h-full w-full" /></span>
         <span aria-hidden="true" className="absolute left-1/2 top-[62%] h-0 w-0">
           <span className={reduce ? "block" : "fs-swim"} style={{ opacity: failed ? 0 : 1, transition: "opacity 300ms ease" }}>
             <svg viewBox="-34 -14 68 28" className="absolute -left-[88px] -top-[14px] h-[28px] w-[68px] overflow-visible">
@@ -294,17 +296,10 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
   );
 };
 
-/** Two bands of light sliding over the water at their own pace. */
-const GLIM = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120"><g fill="none" stroke="#dff6ef" stroke-linecap="round"><path d="M10 18q22-9 44 0t44 0" stroke-width="2"/><path d="M136 34q16-7 32 0t32 0" stroke-width="1.4"/><path d="M48 62q26-10 52 0t52 0" stroke-width="2.2"/><path d="M176 84q14-6 28 0t28 0" stroke-width="1.6"/><path d="M16 104q18-7 36 0t36 0" stroke-width="1.5"/></g></svg>`
-);
 const WATER_CSS = `
-.fs-glim { position: absolute; left: -240px; right: 0; top: 0; bottom: 0; pointer-events: none; opacity: .2; background: url("data:image/svg+xml,${GLIM}"); animation: fsGlim 11s linear infinite; }
-.fs-glim.b { opacity: .13; background-size: 340px 170px; left: -340px; animation: fsGlimB 17s linear infinite reverse; }
-@keyframes fsGlim { to { transform: translate3d(240px, 0, 0); } }
-@keyframes fsGlimB { to { transform: translate3d(340px, 0, 0); } }
+.fs-pond { position: absolute; inset: 0; pointer-events: none; opacity: .82; }
 .fs-swim { position: absolute; left: 0; top: 0; transform: scaleY(.55); }
 .fs-swim > svg { animation: fsSwim 7s linear infinite; transform-origin: 88px 14px; }
 @keyframes fsSwim { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .fs-glim, .fs-swim > svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fs-swim > svg { animation: none; } }
 `;

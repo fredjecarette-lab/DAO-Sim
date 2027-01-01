@@ -1,16 +1,17 @@
 // Qi as a liquid (owner, Jan 2027: “that swirly liquidy feel”): jade that folds into itself, lit from above, with a
 // bright crest where it ends. One small WebGL shader draws every bar of it, each into its own canvas: the picture is
 // reckoned for the moment, so it never loops, and the whole top bar is about 35,000 pixels. It rests with the other
-// always-on motion (utils/idleMotion: 12 s without a touch), when the page is hidden and where it is scrolled away.
-import { isMotionIdle, onMotionIdle } from "../utils/idleMotion";
+// always-on motion (utils/idleMotion: two minutes without a touch), when the page is hidden and where it is scrolled away.
+import { FRAME_MS, Pace, isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
 type Rgb = [number, number, number];
 /** One of the game's own, or any colour of its own (`#rrggbb`: a pill's brew). */
 export type LiquidTone = "jade" | "gold" | "violet" | "ember" | "dragon" | "cinnabar" | "water" | `#${string}`;
 /** `bar` runs from left to right, `orb` is a glass ball that fills from the bottom, `brew` the top of a pot, turning;
- *  `fire` a low fire, `fireBack`/`fireFront` the far and near side of a ring of it; `water` a pond seen from its bank. */
-export type LiquidShape = "bar" | "orb" | "brew" | "fire" | "fireBack" | "fireFront" | "water";
-const SHAPES: LiquidShape[] = ["bar", "orb", "brew", "fire", "fireBack", "fireFront", "water"];
+ *  `fire` a low fire, `fireBack`/`fireFront` the far and near side of a ring of it; `water` a pond seen from its bank; `steam`
+ *  rises off a bath, or off ice as cold; `void` is a dark sphere, its light drawn in to the middle. */
+export type LiquidShape = "bar" | "orb" | "brew" | "fire" | "fireBack" | "fireFront" | "water" | "steam" | "void";
+const SHAPES: LiquidShape[] = ["bar", "orb", "brew", "fire", "fireBack", "fireFront", "water", "steam", "void"];
 
 /** deep, body, light, thread */
 const TONES: Record<string, Rgb[]> = {
@@ -103,7 +104,31 @@ vec4 water(){
   float l=abs(fbm(vec2(s.x*1.1-t*.045,s.y*2.7+t*.06)+n*.8)-.5);c+=light*smoothstep(.05,0.,l)*(.14+.26*d)*smoothstep(0.,.12,d);
   float a=mix(.62,.94,d)*smoothstep(1.,.93,p.y);return vec4(c*a,a);
 }
+/** Wisps that rise, lean and come apart. */
+vec4 steam(){
+  vec2 p=gl_FragCoord.xy/res;float w=res.x/res.y;vec2 s=vec2(p.x*w*2.1,p.y*1.5-t*.3);
+  // Turned and folded through itself, so no wisp ever ends along a straight edge.
+  vec2 q=vec2(fbm(s*.9+vec2(0.,3.)),fbm(s*.9+vec2(5.2,1.3)))-.5;s+=q*vec2(2.1,1.3)*(.35+p.y);s=mat2(.83,-.55,.55,.83)*s;
+  float n=fbm(s*1.1),m=fbm(s*2.3+q*3.+vec2(4.,t*.2));
+  float side=smoothstep(0.,.42,p.x)*smoothstep(1.,.58,p.x),up=smoothstep(0.,.2,p.y)*pow(1.-p.y,1.25);
+  float wisp=smoothstep(.24,.86,n*.66+m*.40),a=.6*(1.-exp(-2.9*wisp*wisp*side*up*(1.25+.6*sin(surge*3.14))*1.5));
+  return vec4(mix(light,thread,.7)*a,a);
+}
+/** What presses on you from every side. */
+vec4 voids(){
+  vec2 q=gl_FragCoord.xy/res*2.-1.;float r=length(q),px=2./res.y,a=atan(q.y,q.x),in_=log(max(r,.03));
+  float turn=a/6.28318,l=0.;
+  vec2 k=vec2(cos(a+in_*1.7+t*.22),sin(a+in_*1.7+t*.22));
+  float n=fbm(k*1.7+vec2(in_*1.5+t*.16,2.)),f=abs(n-.5);
+  l=smoothstep(.075,0.,f)*smoothstep(.16,.5,r);
+  vec3 c=deep*.34+body*.5*smoothstep(.3,.75,n)*smoothstep(.1,.85,r)+light*l*.5;
+  float shell=exp(-abs(r-.955+.05*sin(surge*3.14))*52.);c+=mix(light,thread,.5)*shell*(.55+.3*sin(a*3.+t*.7));
+  float run=surge>0.?exp(-pow((r-1.+surge*.95)*9.,2.))*(1.-surge):0.;c+=light*run*.8;
+  c+=light*exp(-r*r*7.)*.16;float al=smoothstep(1.,.97,r)*mix(.62,.94,smoothstep(.2,.9,r));return vec4(c*al,al);
+}
 void main(){
+  if(orb>7.5){gl_FragColor=voids();return;}
+  if(orb>6.5){gl_FragColor=steam();return;}
   if(orb>5.5){gl_FragColor=water();return;}
   if(orb>2.5){gl_FragColor=flame();return;}
   if(orb>1.5){gl_FragColor=brew();return;}
@@ -141,6 +166,8 @@ interface Bar {
   /** On the page, which a full-screen scene covers (utils/windowNav.ts). */
   page: boolean;
   dirty: boolean;
+  /** Its canvas, at the size it is laid out and drawn at. */
+  fit: () => void;
 }
 
 const bars = new Set<Bar>();
@@ -214,7 +241,8 @@ function paint(b: Bar, now: number): void {
       f.addColorStop(1, "transparent");
       b.ctx.fillStyle = f;
       b.ctx.fillRect(0, 0, w, h);
-    } else if (b.shape === "orb" || b.shape === "brew") {
+    } else if (b.shape === "steam") b.ctx.clearRect(0, 0, w, h);
+    else if (b.shape === "orb" || b.shape === "brew" || b.shape === "void") {
       b.ctx.beginPath();
       b.ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7);
       b.ctx.fill();
@@ -238,11 +266,12 @@ function paint(b: Bar, now: number): void {
   b.ctx.drawImage(board, 0, board.height - h, w, h, 0, 0, w, h);
 }
 
+const pace = new Pace();
 function frame(now: number): void {
   raf = 0;
+  if (now - last < FRAME_MS) return wake();
+  if (pace.tick(now - last)) bars.forEach((b) => b.fit());
   const resting = still || isMotionIdle() || document.hidden;
-  // Sixty times a second is plenty, on a 120 Hz screen too.
-  if (!resting && now - last < 14) return wake();
   if (!resting) clock += Math.min(0.05, (now - last) / 1000);
   last = now;
   const covered = document.documentElement.hasAttribute("data-scene-cover");
@@ -274,16 +303,22 @@ export interface Liquid {
 
 /** Fill a canvas with it. The canvas is drawn at its laid-out size. */
 export function pourLiquid(canvas: HTMLCanvasElement, tone: LiquidTone, level: number, shape: LiquidShape = "bar"): Liquid {
-  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone: toneOf(tone), was: toneOf(tone), turned: 0, turnMs: 0, shape, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true };
+  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone: toneOf(tone), was: toneOf(tone), turned: 0, turnMs: 0, shape, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true, fit: () => {} };
   bars.add(b);
-  const size = (w: number, h: number) => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+  let w = 0;
+  let h = 0;
+  b.fit = () => {
+    // Steam is soft: drawn small, it costs a quarter.
+    const dpr = shape === "steam" ? 1 : Math.min(2, window.devicePixelRatio || 1) * pace.size;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     b.dirty = true;
     wake();
   };
-  const ro = new ResizeObserver((e) => size(e[0].contentRect.width, e[0].contentRect.height));
+  const ro = new ResizeObserver((e) => {
+    ({ width: w, height: h } = e[0].contentRect);
+    b.fit();
+  });
   ro.observe(canvas);
   const io = new IntersectionObserver((e) => {
     b.seen = e[e.length - 1].isIntersecting;

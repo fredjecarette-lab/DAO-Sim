@@ -1,10 +1,12 @@
 // What a breakthrough looks like (BreakthroughModal.tsx), in the game's own carved pieces (scripts/table-art/crown.py):
 // Qi gathers round the seated Sovereign inside a ring of jade and the bronze dial the tribulation is then fought on; the
 // new realm's emblem opens in a lotus; a failure leaves the ring in three. Transform and opacity only.
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { artFor } from "../../data/artRegistry";
 import { ASCENT_REALMS } from "../../data/cultivation/ascent";
 import { GoldBurst, Piece, playArt } from "../minigames/playArt";
+import { useTempest } from "../minigames/useTempest";
+import type { TempestKind } from "../../fx/tempest";
 import { Seal, cx } from "../ui";
 import "./breakthroughStage.css";
 
@@ -51,8 +53,17 @@ export const RealmStep: React.FC<{ from: number; to: number }> = ({ from, to }) 
 const PEARLS = Array.from({ length: 12 }, (_, i) => ({ a: (i * 137.5) % 360, d: -((i * 0.37) % 2.2) }));
 
 /** The gathering: `step` 0 to 2, one more part of the array with each line. */
-export const Gathering: React.FC<{ step: number }> = ({ step }) => (
-  <div aria-hidden="true" className="bt-stage" data-step={step}>
+export const Gathering: React.FC<{ step: number; kind: TempestKind }> = ({ step, kind }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  // Heaven stirs while you gather, and goes over into the trial without a break.
+  const { storm } = useTempest(kind, ref);
+  useEffect(() => {
+    if (!storm.current) return;
+    storm.current.charge = 0.25 + step * 0.25;
+    storm.current.heat = step * 0.15;
+  }, [step, storm]);
+  return (
+  <div ref={ref} aria-hidden="true" className="bt-stage" data-step={step}>
     <span className="bt-glow" />
     <span className="bt-dial"><Piece id="dial" className="bt-turn h-full w-full" /></span>
     <span className="bt-halo"><Piece id="halo" className="bt-turn-back h-full w-full" /></span>
@@ -64,7 +75,8 @@ export const Gathering: React.FC<{ step: number }> = ({ step }) => (
     <Piece id="seated" className="bt-seated" />
     <span className="bt-heart" />
   </div>
-);
+  );
+};
 
 /** The heavens have answered: a lotus opens round the new realm's emblem. */
 export const Ascended: React.FC<{ realm: number }> = ({ realm }) => (

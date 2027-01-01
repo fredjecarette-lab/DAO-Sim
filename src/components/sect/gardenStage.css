@@ -1,37 +1,95 @@
-/* The Herb Terraces scene (GardenStage.tsx). */
-.gd-bed { width: 100%; height: 100%; }
-.gd-plant, .gd-ripe { transform-origin: 50% 100%; animation: gdSway 4.2s ease-in-out infinite; }
-.gd-ripe { animation-duration: 3.4s; }
-.gd-glow { position: absolute; left: 10%; right: 10%; top: 10%; bottom: 0; border-radius: 50%; animation: csFlicker 2.6s ease-in-out infinite; }
-/* A glint now and then on a ripe crop. */
-.gd-sparkle {
-  position: absolute;
-  left: 58%;
-  top: 22%;
-  width: 9px;
-  height: 9px;
-  opacity: 0;
-  background: conic-gradient(from 0deg, transparent 0 20%, #fff 25%, transparent 30% 45%, #fff 50%, transparent 55% 70%, #fff 75%, transparent 80% 95%, #fff 100%);
-  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
-  animation: gsTwinkle 3s ease-in-out infinite;
-}
-@keyframes gdSway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
-}
-/* The back terrace's stone retaining wall. */
-.gd-terrace {
-  background:
-    repeating-linear-gradient(90deg, transparent 0 34px, rgba(20, 18, 16, 0.35) 34px 35px),
-    linear-gradient(to bottom, #8a8278, #5a544c);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.3);
-  opacity: 0.85;
-}
-/* You walk the path from bed to bed. */
-.gd-walker { transition: transform 1.4s cubic-bezier(0.45, 0, 0.35, 1); }
-.gd-drop { position: absolute; width: 3px; height: 4px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #dff2fa; box-shadow: 0 0 2px rgba(160, 210, 235, 0.9); pointer-events: none; }
+/* The Herb Terraces (GardenField.tsx) and their pieces (gardenPieces.tsx). Transform and opacity only.
+   By day the mist between the terraces is paper, by night it is ink: the painted plants carry their own line, and stand on both. */
+.gf-field { --gf-mist: #d3d4c7; --gf-deep: #b4b9ab; --gf-lit: 1.16; --gf-ink: #3d5447; --gf-grove: .5; --gf-veil: .55; contain: paint; overflow: hidden; border-radius: 10px; background: linear-gradient(var(--gf-mist), var(--gf-deep)); isolation: isolate; }
+[data-theme="dark"] .gf-field { --gf-mist: #252d30; --gf-deep: #171c1f; --gf-lit: 0.84; --gf-ink: #84a094; --gf-grove: .3; --gf-veil: .13; }
+
+.gf-view { position: relative; height: 116px; }
+.gf-sky { position: absolute; inset: 0; background-size: cover; background-position: 50% 38%; filter: saturate(0.7) brightness(calc(var(--gf-lit) * 0.92)); }
+.gf-mist { position: absolute; inset: 0; background: linear-gradient(to top, var(--gf-mist) 4%, color-mix(in srgb, var(--gf-mist) 70%, transparent) 22%, transparent 62%); }
+.gf-who { position: absolute; bottom: -4px; width: 88px; height: 104px; }
+.gf-who > i { position: absolute; left: 12%; right: 12%; bottom: -3px; height: 11px; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 8, 10, 0.5), rgba(8, 8, 10, 0)); }
+.gf-who > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; }
+.gf-who > .gf-portrait { inset: auto 18px 6px; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.gf-you { left: 4%; }
+.gf-mate { left: calc(4% + 74px); height: 100px; bottom: 0; }
+
+/* A terrace: the earth the beds stand on, its moss, the laid stones below. */
+.gf-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 117px; }
+.gf-grove { position: absolute; left: 0; right: 0; top: -3px; height: 100px; background: var(--gf-ink); opacity: var(--gf-grove); -webkit-mask-size: auto 100px; mask-size: auto 100px; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; }
+.gf-wall { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; background-size: auto 100%; background-repeat: repeat-x; filter: brightness(var(--gf-lit)); -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 66%, transparent); }
+.gf-row:last-child .gf-wall, .gf-row:nth-child(4) .gf-wall { -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); }
+
+.gf-cell { position: relative; display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gf-spot { position: absolute; inset: 0; transform-origin: 50% 70%; transition: transform 180ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+button.gf-cell:active .gf-spot { transform: scale(0.965); }
+.gf-bed { position: absolute; left: -2%; right: -2%; bottom: 18px; aspect-ratio: 1000 / 620; pointer-events: none; }
+.gf-bed-shade { position: absolute; left: 3%; right: 3%; bottom: 12%; height: 28%; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 8, 10, 0.55), rgba(8, 8, 10, 0)); }
+.gf-bed-pic { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(var(--gf-lit)); }
+.gf-wet { opacity: 0; transition: opacity 1.2s ease; }
+.gf-wet-on { opacity: 1; }
+.gf-wild .gf-bed-pic { filter: brightness(calc(var(--gf-lit) * 0.8)) saturate(0.4); }
+.gf-wild { opacity: 0.85; }
+
+.gf-plant { --gf-size: 84px; position: absolute; left: 50%; bottom: 35px; width: var(--gf-size); height: var(--gf-size); margin-left: calc(var(--gf-size) / -2); pointer-events: none; transform-origin: 50% 96%; }
+.gf-pic { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; }
+/* The wind: a long breath, and now and then a gust that goes from bed to bed (gardenPieces.tsx › gust). */
+.gf-sway { position: absolute; inset: 0; transform-origin: 50% 94%; animation: gfWind 9s ease-in-out infinite; }
+@keyframes gfWind { 0%, 100% { transform: rotate(-1.2deg); } 18% { transform: rotate(1.3deg); } 36% { transform: rotate(-1deg); } 50% { transform: rotate(.4deg); } 57% { transform: rotate(5.4deg) skewX(-3deg); } 64% { transform: rotate(2deg); } 70% { transform: rotate(4.2deg) skewX(-2deg); } 82% { transform: rotate(-1.8deg); } 91% { transform: rotate(.6deg); } }
+.gf-behind { bottom: 11%; transform-origin: 50% 88%; }
+.gf-left, .gf-right { filter: brightness(.8); }
+.gf-left { transform: translateX(-36%) scale(.56); }
+.gf-right { transform: translateX(36%) scale(-.52, .52); }
+.gf-small .gf-left, .gf-small .gf-right { filter: brightness(.94); }
+.gf-small .gf-left { transform: translateX(-34%) scale(.82); }
+.gf-small .gf-right { transform: translateX(34%) scale(-.78, .78); }
+.gf-seed { position: absolute; width: 17px; height: 17px; margin-left: -8.5px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+.gf-grow { animation: gfGrow 900ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+@keyframes gfGrow { from { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.55); } }
+.gf-glow { position: absolute; inset: 2% -6% -4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 222, 140, 0.55), rgba(255, 214, 120, 0)); animation: gfGlow 4s ease-in-out infinite; }
+@keyframes gfGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.gf-glint { position: absolute; left: 60%; top: 22%; width: 11px; height: 11px; opacity: 0; background: conic-gradient(from 0deg, transparent 0 20%, #fff 25%, transparent 30% 45%, #fff 50%, transparent 55% 70%, #fff 75%, transparent 80% 95%, #fff 100%); -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%); mask-image: radial-gradient(closest-side, #000 25%, transparent 100%); animation: gsTwinkle 3.6s ease-in-out infinite; }
+
+/* Mist along the foot of each terrace's bamboo. */
+.gf-veil { position: absolute; left: -30%; top: 20px; width: 160%; height: 60px; background-size: 100% 100%; opacity: var(--gf-veil); animation: gfVeil 46s ease-in-out infinite alternate; }
+@keyframes gfVeil { from { transform: translate3d(-16%, 0, 0); } to { transform: translate3d(16%, 4px, 0); } }
+
+.gf-life { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.gf-fly { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: gfFly0 26s ease-in-out infinite; }
+.gf-fly-1 { animation: gfFly1 31s ease-in-out -11s infinite; }
+@keyframes gfFly0 { 0%, 100% { transform: translate3d(58%, 30%, 0); } 12% { transform: translate3d(44%, 25%, 0); } 24%, 31% { transform: translate3d(20%, 33%, 0); } 44% { transform: translate3d(36%, 47%, 0); } 58% { transform: translate3d(70%, 52%, 0); } 68%, 76% { transform: translate3d(82%, 60%, 0); } 90% { transform: translate3d(72%, 40%, 0); } }
+@keyframes gfFly1 { 0%, 100% { transform: translate3d(14%, 62%, 0); } 14% { transform: translate3d(26%, 74%, 0); } 27%, 35% { transform: translate3d(48%, 79%, 0); } 48% { transform: translate3d(66%, 70%, 0); } 62% { transform: translate3d(52%, 52%, 0); } 78%, 84% { transform: translate3d(30%, 56%, 0); } }
+.gf-wings { position: absolute; left: 0; top: 0; width: 20px; height: 20px; transform: rotate(24deg) scale(.86, 1); }
+.gf-fly-1 .gf-wings { transform: rotate(-30deg) scale(.7, .82); }
+.gf-wing { position: absolute; left: 50%; top: 0; width: 20px; height: 20px; transform-origin: 0 50%; animation: gfWing .34s ease-in-out infinite alternate; }
+.gf-wing-l { animation-name: gfWingL; }
+@keyframes gfWing { from { transform: scaleX(1); } to { transform: scaleX(.22); } }
+@keyframes gfWingL { from { transform: scaleX(-1); } to { transform: scaleX(-.22); } }
+.gf-firefly { display: none; position: absolute; width: 14px; height: 14px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #fbffd8 12%, rgba(214, 240, 130, .75) 26%, rgba(190, 226, 110, 0)); animation: gfFirefly 8s ease-in-out infinite; }
+@keyframes gfFirefly { 0%, 100% { opacity: 0; transform: none; } 22% { opacity: .95; transform: translate3d(12px, -14px, 0); } 40% { opacity: .25; transform: translate3d(20px, -6px, 0); } 58% { opacity: 1; transform: translate3d(6px, -24px, 0); } 80% { opacity: .1; transform: translate3d(-10px, -12px, 0); } }
+[data-theme="dark"] .gf-firefly { display: block; }
+[data-theme="dark"] .gf-fly { display: none; }
+
+.gf-add { position: absolute; left: 50%; bottom: 43px; display: grid; place-items: center; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; color: #f3ead2; background: rgba(24, 18, 13, 0.62); box-shadow: inset 0 0 0 1px rgba(233, 205, 140, 0.55); }
+/* The bed's tag, solid on the stones. */
+.gf-tag { position: absolute; left: 50%; bottom: 5px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: calc(100% - 8px); min-width: 62px; height: 21px; padding: 0 8px; overflow: hidden; border-radius: 6px; transform: translateX(-50%); background: #1d1f22; color: #efe9da; font-size: 11.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gf-cell[data-ready] .gf-tag { background: var(--fill-gold); color: #fffaf0; }
+.gf-wild .gf-tag { color: #b9b3a5; }
+.gf-grade { display: grid; place-items: center; width: 14px; height: 14px; margin-left: -3px; border-radius: 3px; font-size: 9.5px; color: #fff; }
+.gf-time { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #4fa584; transform-origin: 0 50%; }
+.gf-thirst { width: 7px; height: 9px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #8ec8e6; }
+
+/* The cloud: it drifts from bed to bed, and rains. */
+.gf-cloud { position: absolute; left: 0; top: 0; z-index: 6; width: 92px; margin: -30px 0 0 -46px; opacity: 0; pointer-events: none; transition: transform 2.6s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.8s ease; }
+.gf-cloud > img { position: relative; display: block; animation: gfBob 4.4s ease-in-out infinite; }
+@keyframes gfBob { 50% { transform: translate3d(0, -3px, 0); } }
+.gf-rain { position: absolute; left: 20%; right: 20%; top: 70%; height: 62px; overflow: hidden; opacity: 0; transition: opacity 0.5s ease; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.gf-rain::before { content: ""; position: absolute; left: 0; right: 0; top: -40px; height: 140px; background-image: radial-gradient(0.8px 5px at 8px 8px, rgba(226, 242, 250, 0.95), transparent), radial-gradient(0.7px 4px at 21px 25px, rgba(200, 228, 242, 0.9), transparent), radial-gradient(0.8px 5px at 33px 14px, rgba(226, 242, 250, 0.85), transparent), radial-gradient(0.7px 4px at 46px 33px, rgba(200, 228, 242, 0.9), transparent); background-size: 52px 40px; animation: gfRain 0.55s linear infinite; animation-play-state: paused; }
+@keyframes gfRain { to { transform: translate3d(0, 40px, 0); } }
+.gf-raining .gf-rain { opacity: 1; }
+.gf-raining .gf-rain::before { animation-play-state: running; }
+
 @media (prefers-reduced-motion: reduce) {
-  .gd-plant, .gd-ripe, .gd-glow, .gd-sparkle { animation: none; }
-  .gd-walker { transition: none; }
+  .gf-sway, .gf-veil, .gf-glow, .gf-glint, .gf-grow, .gf-cloud > img { animation: none; }
+  .gf-life { display: none; }
+  .gf-cloud { display: none; }
 }

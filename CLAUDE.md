@@ -365,12 +365,23 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   glass ball in the nine-layer dish (`orb`). For Qi and what is brewed, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
   Its shapes: `bar`, `orb` (a glass ball: the dish, the breathing exercise), `brew` (the top of a pot). A tone may be any `#rrggbb`.
 - The crafting stations are carved, all of one kind (owner, 1 Jan 2027: “better all unified than one a bit different”; “a calm game so the style should also be sleek and calming”): cauldron, stove, forge, desk (`ui/Brew.tsx`: `CarvedStation`, `STATIONS`
-  says where each mouth and fire lie), the Tempering Chamber's tub, sand, ring of fire, ice, drum, needles and stones (`skills/temperScene.tsx`), the fishing water and float. Pictures in `src/art/play` from `scripts/table-art/cauldron.py` and
+  says where each mouth and fire lie), the Tempering Chamber's bath, sand, ring of fire, ice, drum, needles and stones, the training post and the Archive's desk (`skills/HallStage.tsx`), the fishing water and float. Pictures in `src/art/play` from `scripts/table-art/cauldron.py` and
   `stations.py`; what they hold and their fires are live (`fx/liquid.ts`: `brew`, `fire`, `fireBack|Front`, `water`). A brew or broth takes its colour from its icon (`useBrewTone`), so a new pill or dish needs nothing. Rocks, trees, herbs, snares, figures
   and places stay painted. No flat drawn props, ground line or ink grass in these scenes or the hunt (owner: “makes it look worse”): the contact shadows are the ground. The four painted stations (`props/craft`) are lore now: the First Hearths (`data/firstHearths.ts`, Archive › Relics).
+  The halls' own scenes (owner, 1 Jan 2027: “training, bathing etc looked maybe weak”): `TemperStage` (you sit facing us, large, in a dim place of the trial's own; never a small figure before a busy crowd), `DrillStage` (two of
+  your people spar) and `StudyStage`, on the card of the work that runs (`JobProgressCard`'s `scene`). Steam is live (`fx/liquid.ts` `steam`), and so is the void's dark (`void`). All of them at once: `/craftstage-lab.html?halls=1`.
   Worn, not polished (owner, 1 Jan 2027: “not too shiny, I like a bit of texture in my crafting tables, these are being worked on”): `worn()` and `grain()` in
   `cauldron.py` give every material its patina, soot, scratches and wood grain. The motion is detailed and expressive (same message): the recipe's real ingredients are
   thrown in and leap (`lob`, `leap`), scale falls off the anvil (`flakes`), characters rise off a talisman (`glyphRise`; all in `skills/sceneFx.ts`).
+  Each craft stands in a workshop (owner, 1 Jan 2027: “not so sure about the backgrounds”): `scripts/table-art/rooms.py` crops a quiet part of a painting we have, sharp and dim, into `src/art/rooms/<station>.webp`
+  (baked: no live filter; nothing in the room outshines the work), and the station throws its own light on it (`cs-warm`, `GLOW`). Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
+- The garden (owner, 1 Jan 2027: “very basic graphics … not too far from our inkwash calm Chinese mystical cultivation vibes”): Sect › Herb Terrace › Plots is one painted garden whose beds are the buttons
+  (`sect/GardenField.tsx`; pieces `sect/gardenPieces.tsx`, shared with its minigame). Plants at three ages come from the gathering scenes' painted herbs in each crop's colours (`python3 scripts/garden-plants.py` →
+  `src/art/garden/<crop>_<1|2|3>`; a painting `props/farm/<crop>_<n>` wins), beds from `scripts/table-art/garden.py`. A new crop needs a line in `PLANTS`. A small scrolled cloud rains on what grows. Lab: `/gardenart-lab.html[?field&dark&ruins]`.
+  Plants are set in turned earth and stand behind the bed's near curb (`BedFront`), one before two younger; wind crosses the beds (`gust`), mist, butterflies by day, fireflies by night.
+- What stands in a scene is painted, what you press is carved (owner, 1 Jan 2027: “don’t lose too much sharpness with the Chinese ink wash and … pull that style through to all other crafts”): every station, tub, desk, drum, post, axe, trunk, pillar,
+  float and bed goes through `scripts/table-art/inkwash.py` (`paint`: flat washes in sharp edges, brushed contours, the grain kept) on its way to `src/art/play|garden`. Jade buttons, stones, beads, dials and the game tables' pieces stay carved.
+- The frame round a minigame or a game-table board is a fine gold wire with a small key (回) in each corner (`table/frame_slim.webp`, `scripts/table-art/slimframe.py`; owner, same day: “can be thinner”), laid over the play in `.mg-stage::after`.
 - In seclusion the Abode is `cultivation/SeclusionScene.tsx` (dark in both themes) and what is sealed is not shown, never greyed out. Owner, 1 Jan 2027: “sleek mode needs to look sleek, no clutter. Just a cohesive
   good looking game”: one thing to look at, facts in one line, breakdowns behind a tap, faces rather than chips of names.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
@@ -379,6 +390,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `src/art/ground_day|night.webp` (peaks in mist; by night the stars come first, with one faint range at the foot) and `marble_day|night.webp`. The ground is one still layer (`body::before`), never a
   background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
   What lies on the stone is solid (owner, same day: “buttons are overlayed on the marble … cleaner and sleek”): on a button, chip, tag or tray mix a tint into `--stone`, never into transparent (end of index.css).
+  A rule that paints a whole kind of thing (`.bg-paper-4` in a panel) stays in `:where()`, or it boxes in what has a look of its own (the Abode's story line, 1 Jan 2027).
 - A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
   text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all
@@ -466,6 +478,13 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   gain an item (a shop, a drop, a chest) gets a line in `whereToFind`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
+- Smooth before cool (owner, 1 Jan 2027: “I prefer a bit hotter phone and smooth fps”): whatever moves runs at a full 60 until it rests, never at 30. What draws itself steps by `FRAME_MS` from the
+  screen's own refresh (never a timer) and holds a `Pace` (`utils/idleMotion.ts`): late frames make it smaller, not slower. Looping motion rests after two minutes without a touch (`data-idle`; 12 s was too soon),
+  one minute once the phone says it is warm or its battery saver is on, 20 s when hot (`DaoPhonePlugin.java`). **Every new endless loop joins the
+  `data-idle` list in index.css** (never `*`: entrances would stick); one that JS starts listens to `onMotionIdle`. At rest the Abode must draw 0 frames a second: one breathing figure left out kept it drawing for hours.
+- The tribulations' heaven is live (`fx/tempest.ts`, two WebGL canvases over the scene: cloud, smoke or haze behind, bolts, fire or wind in front; `minigames/useTempest.ts` raises one per dialog and hands it from the gathering to the trial).
+  It fades past the arena so words and buttons read. Without WebGL or with reduced motion the drawn pieces (`tribulationPieces.tsx`) stand in: keep both working.
+- Vibration is Off, Soft (the same patterns at a little over half strength, `soften`; for the night) or Full (`shell/VibrationChoice.tsx`).
 - Vibration (`utils/haptics.ts`, native `DaoHapticsPlugin.java`, Android 12+ composed primitives): a vocabulary, not one
   buzz. Taps get the keyboard click, buttons by colour (gold a textured brrr, `purr` in the plugin; vermilion a firm press;
   jade a two-step confirm; set in `Button`), the amount wheel a detent per step, bottom tabs a weighted click, folds open/shut, switches on/off, buy/sell a coin

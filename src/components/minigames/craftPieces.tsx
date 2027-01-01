@@ -50,7 +50,7 @@ export const CRAFT_CSS = `
 .cg-step[data-state="now"] .cg-step-name { color: #f3dc9c; }
 .cg-step[data-state="done"] .cg-step-name { color: #a99f86; }
 
-.cg-tray { display: grid; gap: 8px; padding: 10px; }
+.cg-tray { display: grid; gap: 7px; padding: 19px 17px; }
 .cg-tile { display: flex; min-height: 80px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px 4px; }
 .cg-tile-name { font-size: 11px; line-height: 1.25; color: #e3dccb; text-align: center; }
 .cg-tile:disabled { opacity: 1; }
@@ -238,111 +238,9 @@ export const IngredientArt: React.FC<{ ing: CraftIngredient; size: number }> = (
 /* Garden                                                              */
 /* ------------------------------------------------------------------ */
 
-export const GARDEN_CSS = `
-.gd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
-.gd-plot { aspect-ratio: 1 / 1.22; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; }
-.gd-plot::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  transition: opacity 320ms ease;
-}
-.gd-plot[data-need="dry"]::before { opacity: 1; background: radial-gradient(90% 70% at 50% 85%, rgba(184,122,60,.22), rgba(184,122,60,0) 70%); }
-.gd-plot[data-need="ripe"]::before { opacity: 1; background: radial-gradient(80% 70% at 50% 55%, rgba(236,198,110,.26), rgba(236,198,110,0) 70%); }
-.gd-plot[data-need="done"]::before { opacity: 1; background: radial-gradient(80% 60% at 50% 80%, rgba(79,165,132,.16), rgba(79,165,132,0) 70%); }
-.gd-plot[data-need="done"] { box-shadow: inset 0 0 0 1px rgba(111,196,160,.28), 0 3px 10px rgba(0,0,0,.35); }
-.gd-bed { position: absolute; left: 10%; width: 80%; bottom: 17px; height: auto; pointer-events: none; }
-.gd-scene { position: relative; display: grid; place-items: center; width: 70%; aspect-ratio: 1 / 1; margin-bottom: 27%; pointer-events: none; }
-.gd-sprite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) brightness(1.5) saturate(1.15); }
-.gd-sprite[data-need="weed"], .gd-sprite[data-need="ripe"] { filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)) brightness(1.18) saturate(1.2); }
-.gd-in { animation: gdIn 460ms ${EASE} both; }
-.gd-hint { position: relative; min-height: 13px; font-size: 10.5px; line-height: 13px; color: #d9d2bf; text-shadow: 0 1px 2px rgba(0,0,0,.95); pointer-events: none; }
-.gd-plot[data-need="ripe"] .gd-hint { color: #f3dc9c; }
-.gd-halo {
-  position: absolute; inset: 4%; border-radius: 9999px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(243,220,156,.5), rgba(232,185,84,.16) 60%, rgba(232,185,84,0));
-  animation: gdHalo 1.2s ease-in-out infinite;
-}
-.gd-fade {
-  position: absolute; inset: -6%; border-radius: 9999px; pointer-events: none;
-  box-shadow: inset 0 0 0 1.5px rgba(236,198,110,.8);
-  animation: gdFade 1600ms linear both;
-}
-.gd-glint { position: absolute; width: 12px; height: 12px; pointer-events: none; animation: gdGlint 1.1s ease-in-out infinite; }
-.gd-out { position: absolute; inset: 0; pointer-events: none; }
-.gd-out-pull { animation: gdPull 560ms cubic-bezier(.3,.6,.4,1) both; }
-.gd-out-water { animation: gdSoak 520ms ease-out both; }
-.gd-out-catch { animation: gdCatch 620ms ${EASE} both; }
-.gd-speck {
-  position: absolute; left: 50%; top: 72%; width: 5px; height: 5px; margin: -2.5px; border-radius: 9999px;
-  background: #2a2620; box-shadow: 0 0 0 1px rgba(217,180,101,.25); opacity: 0;
-  animation: gdSpeck 560ms cubic-bezier(.2,.75,.45,1) both;
-}
-.gd-ripple {
-  position: absolute; left: 14%; right: 14%; top: 60%; height: 22%; border-radius: 50%; pointer-events: none;
-  border: 2px solid rgba(206,232,220,.9); opacity: 0; animation: gdRipple 820ms ${EASE} both;
-}
-.gd-ripple.b { animation-delay: 160ms; border-color: rgba(111,196,160,.7); }
-.gd-rain {
-  position: absolute; top: 8%; width: 4px; height: 9px; margin-left: -2px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: linear-gradient(180deg, rgba(220,240,232,.2), rgba(206,232,220,.95)); opacity: 0;
-  animation: gdRain 460ms cubic-bezier(.55,0,.9,.5) both;
-}
-.gd-burst {
-  position: absolute; left: 50%; top: 45%; width: 70%; aspect-ratio: 1 / 1; margin-left: -35%; border-radius: 9999px;
-  transform: translateY(-50%); pointer-events: none;
-}
-.gd-burst > span { position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgba(236,198,110,.9); opacity: 0; animation: gdRing 700ms ${EASE} both; }
-.gd-ray {
-  position: absolute; left: 50%; top: 45%; width: 14px; height: 2.5px; margin: -1.25px 0 0 -7px; border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(236,198,110,0), #f3dc9c); opacity: 0; animation: gdRay 640ms ${EASE} both;
-}
-.gd-star { position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; margin: -5px; opacity: 0; animation: gdStar 720ms ${EASE} both; }
-
-@keyframes gdIn { from { opacity: 0; transform: translateY(6px) scale(.72); } to { opacity: 1; transform: none; } }
-@keyframes gdHalo { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
-@keyframes gdFade { 0% { opacity: .9; transform: scale(1); } 100% { opacity: .15; transform: scale(.62); } }
-@keyframes gdGlint { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
-@keyframes gdPull {
-  0% { opacity: 1; transform: none; }
-  30% { opacity: 1; transform: translateY(-6px) rotate(-6deg) scale(1.04); }
-  100% { opacity: 0; transform: translateY(-42px) rotate(-16deg) scale(.82); }
-}
-@keyframes gdSoak { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.94); } }
-@keyframes gdCatch { 0% { opacity: 1; transform: none; } 35% { opacity: 1; transform: translateY(-8px) scale(1.14); } 100% { opacity: 0; transform: translateY(-34px) scale(.6); } }
-@keyframes gdSpeck {
-  0% { opacity: 1; transform: translate(0, 0); }
-  50% { opacity: 1; transform: translate(calc(var(--dx) * .6), var(--dy)); }
-  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) * .2 + 10px)); }
-}
-@keyframes gdRipple { 0% { opacity: .95; transform: scale(.25); } 100% { opacity: 0; transform: scale(1.25); } }
-@keyframes gdRain { 0% { opacity: 0; transform: translateY(-14px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(44px) scaleY(.6); } }
-@keyframes gdRing { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }
-@keyframes gdRay {
-  0% { opacity: 0; transform: rotate(var(--r)) translateX(10px) scaleX(.4); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(var(--r)) translateX(42px) scaleX(1); }
-}
-@keyframes gdStar {
-  0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(90deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gd-in, .gd-halo, .gd-glint { animation: none; }
-  .gd-fade { animation: none; opacity: .6; }
-  .gd-out, .gd-speck, .gd-ripple, .gd-rain, .gd-burst > span, .gd-ray, .gd-star { animation: none; opacity: 0; }
-  .gd-plot::before { transition: none; }
-}
-`;
-
 /** A small four-point sparkle, in gold. */
 export const Sparkle: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => (
   <svg viewBox="0 0 12 12" aria-hidden="true" className={className} style={style}>
     <path d="M6 0 L7.2 4.8 L12 6 L7.2 7.2 L6 12 L4.8 7.2 L0 6 L4.8 4.8 Z" fill="#fff1c4" />
   </svg>
-);
-
-/** A raised bed of dark earth with an ink edge, for one garden plot. Dry soil is paler and cracked. */
-export const SoilBed: React.FC<{ dry?: boolean }> = ({ dry }) => (
-  <Piece id="planter" className="gd-bed" style={dry ? { filter: "sepia(.35) brightness(1.12) saturate(.75)" } : undefined} />
 );

@@ -106,7 +106,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
     if (company) setEnded(company.end(r));
     setResult(r);
   };
-  const backdrop = artFor("minigames", id);
+  const backdrop = id === "spar" ? artFor("halls", "martial_arena_3", "mid") : artFor("minigames", id);
   const Game = MINIGAMES[id];
 
   // Quick repeat actions (meditation, breathing) close their result by themselves, but never before it
@@ -135,7 +135,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
       {/* The painted scene fills the screen; the game's pieces sit on it. Without a painting: lacquer and ink mountains. */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
         {backdrop ? (
-          <span className="mg-painting absolute inset-0" style={{ background: `url(${backdrop}) center / cover no-repeat` }} />
+          <span className="mg-painting absolute inset-0" style={{ background: `url(${backdrop}) center / cover no-repeat`, filter: id === "spar" ? "brightness(.42) saturate(.75)" : undefined }} />
         ) : (
           <span
             className="absolute inset-0"

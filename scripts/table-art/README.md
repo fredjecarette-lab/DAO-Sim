@@ -51,7 +51,11 @@ fire lie (copy them to `src/components/ui/Brew.tsx`), then `to=<repo>`. `DRAFT=.
 `grounds.py` paints what lies behind every page and the stone the panels are cut from (numpy and Pillow alone, no Blender, half a
 minute): `python grounds.py out=<repo>/src/art`, `only=day,night,marble` for some of them.
 
+`garden.py` carves the Herb Terraces' beds (a curb for each level of the soil, the soil dry and watered, the laid stones), painted like everything that
+stands in a scene by `inkwash.py` (`paint(src, dst, width)`; the cauldron, stations and the games' props use it too), so they sit with the painted plants (`scripts/garden-plants.py`). `slimframe.py` (no Blender) draws the fine frame of the
+minigames and game tables.
+
 `stations.py` carves the rest of the crafting scenes in the same materials (`cauldron.py`'s `kit`): the stove and wok, the forge, the
-desk, and the Tempering Chamber's tub, sand, ring of fire, ice, sky stone, drum and needle. `python stations.py <names>` renders
+desk, the Tempering Chamber's bath, sand, ring of fire, ice, sky stone, drum and needle, the Archive's desk and the training post. `python stations.py <names>` renders
 them and prints where their mouths and fires lie (`STATIONS` in `src/components/ui/Brew.tsx`; the tub shares the scene's 150 × 130
-box), then `python stations.py to=<repo> [names]`; the tub, the sand and the ring are saved in a far and a near half.
+box), then `python stations.py to=<repo> [names]`; the bath, its sand and the ring are saved in a far and a near half.

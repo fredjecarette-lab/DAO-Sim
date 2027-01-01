@@ -123,5 +123,5 @@ def cauldron():
     render('out/cauldron.png')
 if __name__=='__main__':
     os.makedirs('out',exist_ok=True);a=sys.argv[1:]
-    if a and a[0].startswith('to='):print(finish('out/cauldron.png',a[0][3:]+'/src/art/play/cauldron.webp',640,ink=.55,q=88))
+    if a and a[0].startswith('to='):from inkwash import paint;paint('out/cauldron.png',a[0][3:]+'/src/art/play/cauldron.webp',640)
     else:cauldron()

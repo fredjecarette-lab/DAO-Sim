@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
+import { useTempest } from "./useTempest";
 import { MinigameProps } from "./types";
 import { Cultivator, EmberBurst, GOLD, HeavenlyFlame, TribStyle, VERMILION, useShake, useWidth } from "./tribulationPieces";
 
@@ -61,6 +62,10 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const timers = useRef(new Set<number>());
   const [arenaRef, arenaW] = useWidth<HTMLDivElement>(280);
 
+  // The fire itself: the wall round the arena, the comets and how they end (fx/tempest.ts).
+  const { live: lit, storm } = useTempest("fire", arenaRef);
+  const spot = (s: Spark): [number, number] => [(Math.cos(s.angle) * radiusAt(s.p)) / 50, (Math.sin(s.angle) * radiusAt(s.p)) / 50];
+
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
       timers.current.delete(id);
@@ -100,6 +105,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
     s.state = "quenched";
     blockedRef.current += 1;
     setBlocked(blockedRef.current);
+    storm.current?.burst(...spot(s), true);
     haptic.tap();
     settle();
   };
@@ -121,6 +127,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           missedRef.current += 1;
           setMissed(missedRef.current);
           setBurn(true);
+          storm.current?.burst(0, 0, false);
           later(() => setBurn(false), 300);
           haptic.strike();
           settle();
@@ -129,6 +136,14 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       if (hottest > 0.35 && now - lastPulse > 520 - hottest * 360) {
         lastPulse = now;
         haptic.pulse(hottest * 0.6);
+      }
+      if (storm.current) {
+        storm.current.sparks = sparks.current.flatMap((s, i) => {
+          if (s.state !== "live") return [];
+          const [x, y] = spot(s);
+          return [{ x, y, p: s.p, seed: i + 1 }];
+        });
+        storm.current.heat = Math.min(1, (missedRef.current + hottest * 0.5) / failAt);
       }
       setFrame(t);
       if (!doneRef.current) raf = requestAnimationFrame(loop);
@@ -183,7 +198,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
       <div
         ref={arenaRef}
-        className="mg-stage mg-round aspect-square"
+        className="mg-stage mg-round my-5 aspect-square"
         style={{ width: ARENA_W, borderRadius: 9999, touchAction: "manipulation" }}
         onContextMenu={(e) => e.preventDefault()}
       >
@@ -193,8 +208,8 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(circle, rgba(184,69,60,.34) 0%, rgba(120,36,24,.18) 38%, rgba(20,8,6,0) 70%)", opacity: 0.35 + (heat / 100) * 0.65 }}
         />
-        <FireRim />
-        <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
+        {!lit && <FireRim />}
+        {!lit && <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
           <defs>
             <linearGradient id="tribTrail" x1="1" y1="0" x2="0" y2="0">
               <stop offset="0%" stopColor={VERMILION} stopOpacity="0" />
@@ -213,7 +228,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               </g>
             );
           })}
-        </svg>
+        </svg>}
 
         {/* Dantian: the cultivator at the heart of the arena */}
         <span
@@ -233,7 +248,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         </span>
 
         {/* quenched sparks and burns leave an ember burst (mounted once, fades out by itself) */}
-        {sparks.current.map((s) => {
+        {!lit && sparks.current.map((s) => {
           if (s.state === "quenched") {
             const [x, y] = at(s.angle, radiusAt(s.p));
             return <EmberBurst key={s.spawnAt} ok x={half + x} y={half + y} />;
@@ -258,7 +273,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               className="absolute left-1/2 top-1/2 -ml-6 -mt-6 grid h-12 w-12 place-items-center rounded-full"
               style={{ transform: `translate3d(${x}px, ${y}px, 0)`, WebkitTapHighlightColor: "transparent" }}
             >
-              <HeavenlyFlame heat={s.p} angleDeg={(s.angle * 180) / Math.PI - 90} size={size} />
+              {!lit && <HeavenlyFlame heat={s.p} angleDeg={(s.angle * 180) / Math.PI - 90} size={size} />}
             </button>
           );
         })}
@@ -283,7 +298,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             style={{ width: "100%", transform: `scaleX(${heat / 100})`, transformOrigin: "0 50%", transition: "none", opacity: heat >= 70 ? 1 : 0.8 }}
           />
         </div>
-        <p className="mg-caption mt-3 hidden text-[12.5px] [@media(pointer:fine)]:block">Keyboard: Space / Enter quenches inside the inner ring</p>
+        {!lit && <p className="mg-caption mt-3 hidden text-[12.5px] [@media(pointer:fine)]:block">Keyboard: Space / Enter quenches inside the inner ring</p>}
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { isMotionIdle, onMotionIdle } from "../../utils/idleMotion";
 import React, { memo, useEffect, useId, useRef } from "react";
 import { tapThen } from "../ui/tapThen";
 import { BUILDINGS } from "../../data/gameData";
@@ -127,7 +128,14 @@ const StrollWalker: React.FC<{ route: (typeof STROLL_ROUTES)[number]; delay: num
     const el = ref.current;
     if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const a = walkRoute(el, route.pts, route.phase);
-    return () => a?.cancel();
+    // They stand still while the page rests (utils/idleMotion.ts).
+    const rest = () => (isMotionIdle() ? a?.pause() : a?.play());
+    const un = onMotionIdle(rest);
+    rest();
+    return () => {
+      un();
+      a?.cancel();
+    };
   }, [route]);
   const [x, y] = route.pts[0];
   return (

@@ -23,6 +23,7 @@ import { specialityFailMult } from "../../game/speciality";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { JobProgressCard } from "../JobProgressCard";
 import { CraftStage, SCENE_STATIONS } from "./CraftStage";
+import { TemperStage } from "./HallStage";
 import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
 import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "../sect/SectParts";
@@ -107,7 +108,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         statusShown
         onFocus={onFocusJob}
         onCancel={actions.cancelJob}
-        scene={hasScene ? <CraftStage game={game} job={jobs[0] ?? null} station={station} heroPortrait={props.heroPortrait} /> : undefined}
+        scene={hasScene ? station === "tempering" ? <TemperStage game={game} job={jobs[0] ?? null} /> : <CraftStage game={game} job={jobs[0] ?? null} station={station} heroPortrait={props.heroPortrait} /> : undefined}
       />
     </div>
   ) : null;

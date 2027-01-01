@@ -1,6 +1,6 @@
 """The breakthrough's lotus and broken ring, and the small things the game shows all day: the layer plate, its beads, the
 Spirit Stone, the Samsara wheel. The app's icon is here too.
-    python crown.py bloom plate core bead stone wheel icon    renders into out/ (the broken ring is cut from wait.py's)
+    python crown.py bloom plate core bead stone wheel icon    renders into out/ (the whole and the broken ring come from wait.py halo)
     python crown.py to=<repo>                                 writes src/art/play, and the icons in public/ and android/"""
 import sys
 from lib2 import *
@@ -17,10 +17,10 @@ def bloom():
     for i in range(2):gates.lotus(i,((('#03573a','#158f5e'),('#8a5206','#dc9a2c')),'#7fe0ae' if i==0 else '#ffe9a6'),'c_bloom',.55,(.9,1,.94) if i==0 else (1,.92,.78))
 def plate():
     # a lacquer dish: nine sockets round a groove the Qi fills, threads of gold (LayerRing.tsx holds the same numbers, out of 60)
-    reset(480,480,80);h=.05*dome(R-.955,.035);g=(np.abs(R-.955)<.033)*1.;h-=.05*np.clip(1-((R-.633)/.066)**4,0,1)*(np.abs(R-.633)<.066)
-    for r in (.560,.706):h+=.016*dome(R-r,.008);g=np.maximum(g,(np.abs(R-r)<.008)*1.)
+    reset(480,480,80);h=.03*dome(R-.974,.015);g=(np.abs(R-.974)<.014)*1.;h-=.03*np.clip(1-((R-.645)/.034)**4,0,1)*(np.abs(R-.645)<.034)
+    for r in (.606,.684):h+=.01*dome(R-r,.005);g=np.maximum(g,(np.abs(R-r)<.005)*1.)
     for i in range(9):
-        a=np.pi/2-i*2*np.pi/9;d=np.hypot(xx-.805*np.cos(a),yy-.805*np.sin(a));h=np.where(d<.082,-.05*dome(d,.082),h)+.022*dome(d-.088,.012);g=np.maximum(g*(d>.076),(np.abs(d-.088)<.012)*1.)
+        a=np.pi/2-i*2*np.pi/9;d=np.hypot(xx-.825*np.cos(a),yy-.825*np.sin(a));h=np.where(d<.072,-.04*dome(d,.072),h)+.012*dome(d-.077,.006);g=np.maximum(g*(d>.07),(np.abs(d-.077)<.006)*1.)
     m=inlaid('pl',srgb('#120d0c'),srgb('#2b1c18'),gold=GOLD,rough=.3,grough=.24,coat=.35,n=(2,(1,1,1),1));field(ND.gaussian_filter(h,1),-1,1,-1,1,m,keep=R<.99,g=g,d=g*0)
     cam(2.0);air(.4);area((-2.6,3.2,4),2,260,(1,.95,.88));area((3,-2,3),3,70,(.8,.9,1));render('out/c_plate.png')
 def core():
@@ -105,7 +105,7 @@ def put(to):
         p=f'{P}/{n}.webp';im.save(p,quality=q,method=6,alpha_quality=92);print(n,os.path.getsize(p))
     for i in range(2):save(rd(f'c_bloom{i}',600),f'bloom{i}')
     for n,w in (('plate',330),('bead_jade',48),('bead_gold',48),('stone',88),('wheel',288)):save(rd('c_'+n,w),n)
-    halo=rd('wait_ring',560);save(halo,'halo')
+    halo=rd('wait_halo',560);save(halo,'halo')
     # the same ring broken in three, the breaks ragged
     a=np.asarray(halo).astype(np.float32);S=560;y,x=np.mgrid[0:S,0:S]/(S-1)*2-1;r=np.hypot(x,y);t=np.arctan2(-y,x);rs=np.random.RandomState(5)
     jag=lambda k:np.interp(r,np.linspace(.70,1.0,9),rs.randn(9)*.035)+.05*(r-.86)*k

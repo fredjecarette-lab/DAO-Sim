@@ -77,8 +77,8 @@ function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
 
 /** The plate's own measures (scripts/table-art/crown.py `plate`), out of the ring's 120. */
 const C = 60;
-const ARC_R = 38;
-const SOCKET_R = 48.3;
+const ARC_R = 38.7;
+const SOCKET_R = 49.5;
 const BEADS = Array.from({ length: 9 }, (_, i) => {
   const a = (-90 + (i * 360) / 9) * (Math.PI / 180);
   return { left: `${((C + SOCKET_R * Math.cos(a)) / 120) * 100}%`, top: `${((C + SOCKET_R * Math.sin(a)) / 120) * 100}%` };
@@ -113,7 +113,7 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
           r={ARC_R}
           fill="none"
           stroke="url(#lr-arc)"
-          strokeWidth="4.4"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={`${circ * Math.max(0.01, arc.v)} ${circ}`}
           transform={`rotate(-90 ${C} ${C})`}
@@ -121,7 +121,7 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
         />
       </svg>
       {/* The Qi of this layer, swirling in its glass ball (fx/liquid.ts). */}
-      <QiLiquid orb level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[25.5%] top-[25.5%] h-[49%] w-[49%]" />
+      <QiLiquid orb level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[21.5%] top-[21.5%] h-[57%] w-[57%]" />
       <span
         aria-hidden="true"
         className="absolute inset-0 flex flex-col items-center justify-center font-bold leading-none"
@@ -132,7 +132,7 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
       </span>
       {BEADS.map((at, i) =>
         i < layer || peakFull ? (
-          <span key={i} aria-hidden="true" className={cx("absolute h-[9.6%] w-[9.6%] -translate-x-1/2 -translate-y-1/2 rounded-full", i === layer - 1 && !peakFull && "shadow-[0_0_7px_2px_rgba(255,205,110,0.7)]")} style={at}>
+          <span key={i} aria-hidden="true" className={cx("absolute h-[8.2%] w-[8.2%] -translate-x-1/2 -translate-y-1/2 rounded-full", i === layer - 1 && !peakFull && "shadow-[0_0_7px_2px_rgba(255,205,110,0.7)]")} style={at}>
             <Piece id={peakFull || i === layer - 1 ? "bead_gold" : "bead_jade"} className="block h-full w-full" />
           </span>
         ) : null

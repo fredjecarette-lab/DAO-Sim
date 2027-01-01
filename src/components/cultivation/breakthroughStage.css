@@ -17,7 +17,7 @@
 .bt-turn { display: block; animation: btTurn 40s linear infinite; }
 .bt-turn-back { display: block; animation: btTurn 24s linear infinite reverse; }
 @keyframes btTurn { to { transform: rotate(360deg); } }
-.bt-seated { left: 27%; top: 24%; width: 46%; animation: btRise 3.4s ease-out both; }
+.bt-seated { left: 25.5%; top: 22.5%; width: 49%; animation: btRise 3.4s ease-out both; }
 @keyframes btRise { from { opacity: 0; transform: translateY(7%); } 22% { opacity: 1; } to { opacity: 1; transform: translateY(-2%); } }
 .bt-pearl { left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; animation: btDraw 2.2s cubic-bezier(0.5, 0, 0.8, 0.6) infinite backwards; }
 @keyframes btDraw {

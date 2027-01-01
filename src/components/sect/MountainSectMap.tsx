@@ -151,7 +151,7 @@ const StrollWalker: React.FC<{ route: (typeof STROLL_ROUTES)[number]; delay: num
 };
 
 /** Base medallion size: follows the map width (cqw), clamped for phones and tablets. */
-const MEDAL_BASE = "clamp(48px, 15.6cqw, 64px)";
+const MEDAL_BASE = "clamp(51px, 16.8cqw, 69px)";
 
 type Tier = "ruins" | "dormant" | "restored" | "grand" | "exalted" | "sovereign";
 

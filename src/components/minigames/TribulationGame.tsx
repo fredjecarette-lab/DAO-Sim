@@ -162,7 +162,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
       </div>
 
       <div className="relative my-[11%] aspect-square" style={{ width: STAGE_W }}>
-        <Piece id="dial" className="absolute left-1/2 top-1/2 h-[138%] w-[138%] -translate-x-1/2 -translate-y-1/2" style={{ filter: "drop-shadow(0 10px 14px rgba(0,0,0,.55))" }} />
+        <Piece id="dial" className="absolute left-1/2 top-1/2 h-[119%] w-[119%] -translate-x-1/2 -translate-y-1/2" style={{ filter: "drop-shadow(0 10px 14px rgba(0,0,0,.55))" }} />
         <div ref={stageRef} className="absolute inset-0 overflow-hidden rounded-full" style={{ background: "radial-gradient(circle, rgba(30,34,60,.35), rgba(8,8,20,.72))" }}>
           {/* the storm darkens as the bolt gathers */}
           <span

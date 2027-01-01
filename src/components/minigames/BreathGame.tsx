@@ -246,7 +246,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
 const BREATH_CSS = `
 .br-wheel { -webkit-tap-highlight-color: transparent; }
 .br-disc { position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; background: radial-gradient(circle, rgba(10,34,28,.35) 0%, rgba(6,14,14,.72) 78%, rgba(4,8,8,.9) 100%); }
-.br-dial { position: absolute; left: 50%; top: 50%; width: 139%; height: 139%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+.br-dial { position: absolute; left: 50%; top: 50%; width: 120%; height: 120%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
 .br-bead-track { position: absolute; inset: 0; pointer-events: none; transition: opacity 300ms ease; }
 .br-bead {
   position: absolute; left: 50%; top: 4%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 9999px;

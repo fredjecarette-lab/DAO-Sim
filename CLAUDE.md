@@ -365,6 +365,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   glass ball in the nine-layer dish (`orb`). For Qi alone, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
   `data/cultivation/meridianLayout.json`: change a channel there and render again, never by hand in one place only. What is open is light laid over the gold, the same in both themes.
+- Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all
+  made thinner for it. And clothes fit (his trousers follow his legs; the first wrap read as “quite broad pants”).
 - The maps (`ui/MapPieces.tsx`, `scripts/table-art/maps.py`): rings, lacquer plates and marks on small stones; in the dark theme each `maps/<id>` painting has a night version, gold ink on indigo (`src/art/maps/night_<id>.webp`),
   made from it by `python maps.py nights=<repo>`: run it after a map is repainted (a test fails without).
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a

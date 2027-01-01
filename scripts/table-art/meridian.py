@@ -135,24 +135,33 @@ def figure():
     silk=mat('silk',srgb('#17191f'),.46,.15,noise=(srgb('#2b2c35'),.8,(1,1,1),1),coat=.15);b=next(q for q in silk.node_tree.nodes if q.type=='BSDF_PRINCIPLED');b.inputs['Sheen Weight'].default_value=.5
     o=mesh('body',v,f,skin);o.modifiers.new('s','SUBSURF').render_levels=2
     for k in 'pdg':attr(o,k,lambda a,b,c:a*0)
-    # the wrap: cloth hung from the hips, its folds deepening as it falls; gold at the waist and the hem
-    wt,wl=float(os.environ.get('WT','1.35')),float(os.environ.get('WL','-3.9'));T=np.linspace(0,2*np.pi,721);Zs=np.linspace(wt,wl,90)
-    def ring(z,pad):
-        q=v[(np.abs(v[:,2]-z)<.22)&(np.abs(v[:,0])<2.4)];X,Y=q[:,0],q[:,1];cy=(Y.min()+Y.max())/2;return np.abs(X).max()+pad,(Y.max()-Y.min())/2+pad,cy
-    R=np.array([ring(z,.1) for z in Zs])
-    for c in range(3):R[:,c]=ND.gaussian_filter1d(np.maximum.accumulate(R[:,c]) if c<2 else R[:,c],5)
-    def drape(lo,hi,out,mt,amp=1.,thick=.06):
-        i=(Zs<=hi+1e-6)&(Zs>=lo-1e-6);P=[]
-        for z,(a,d,cy) in zip(Zs[i],R[i]):
-            k=np.clip((wt-z)/(wt-wl),0,1);h=amp*k**1.1*(.11*np.sin(T*15+2*np.sin(T*2)+.5*k)+.06*np.sin(T*26+1.7+k*1.2));e=.8
-            P.append(np.stack([(a+out+h+.16*k)*np.sign(np.cos(T))*np.abs(np.cos(T))**e,cy+(d+out+h+.1*k)*np.sign(np.sin(T))*np.abs(np.sin(T))**e,np.full_like(T,z)+k*.1*np.cos(T*2)],-1))
-        q=mesh('wrap',*grid(np.array(P)),mt);m=q.modifiers.new('w','SOLIDIFY');m.thickness=thick;m.offset=1;return q
-    drape(wl,wt,0,silk);drape(wl,wl+.2,.035,gold);drape(wt-.32,wt,.07,gold,0,.08)
-    # the sash's knot and its two falling ends
-    a,d,cy=R[0];y0=cy-d-.2;bpy.ops.mesh.primitive_uv_sphere_add(radius=.2,location=(0,y0,wt-.16),scale=(1.15,.6,1));bpy.context.object.data.materials.append(gold);bpy.ops.object.shade_smooth()
-    for e,l in((-1,1.9),(1,1.55)):
-        t=np.linspace(0,1,40)[:,None];u=np.linspace(-1,1,13)[None];wd=.1+.07*t;yf=np.interp(wt-.2-l*t[:,0],Zs[::-1],(R[:,2]-R[:,1])[::-1])[:,None]
-        P=np.stack([e*(.05+.2*t**.8+.06*np.sin(t*5))+u*wd,yf-.2-.17*t+.03*np.cos(u*3+t*6),np.broadcast_to(wt-.2-l*t,(40,13))-.03*np.abs(u)*t],-1);q=mesh('end',*grid(P),gold);q.modifiers.new('w','SOLIDIFY').thickness=.03
+    # the trousers: silk drawn over his own legs (the body, smoothed and let out a finger's width), tucked into a slim cuff below the knee
+    wt,wl=1.3,float(os.environ.get('WL','-6.55'));B=bone[:len(v)] if len(bone)>=len(v) else bone
+    leg=np.array([b.startswith(('upperleg','lowerleg','pelvis','root','spine05','spine04','foot')) for b in B])&(np.abs(v[:,0])<2.6);keep=leg[f].all(1)&(v[f][:,:,2].max(1)>wl-.5)&(v[f][:,:,2].min(1)<wt+.6)
+    g=f[keep];u,ix=np.unique(g,return_inverse=True);g=ix.reshape(-1,4);c=v[u].copy();E=np.concatenate([g[:,[0,1]],g[:,[1,2]],g[:,[2,3]],g[:,[3,0]]]);E=np.concatenate([E,E[:,::-1]]);dg=np.bincount(E[:,0],minlength=len(c))[:,None]
+    def soften(q,k,w=.5):
+        for _ in range(k):
+            a=np.zeros_like(q);np.add.at(a,E[:,0],q[E[:,1]]);q=q+w*(a/np.maximum(dg,1)-q)
+        return q
+    w0=c[:,2].copy();m=normals(c,g);c=soften(c+m*.1,8);c[:,2]=w0*.6+c[:,2]*.4;m=normals(c,g);k=np.clip((wt-c[:,2])/(wt-wl),0,1)
+    full=.015+.085*np.sin(np.pi*np.clip(k*1.02+.03,0,1))**.8;c=c+m*full[:,None]
+    def cloth(name,lo,hi,out,mt,fold=True):
+        q=mesh(name,c+m*out,g,mt);q.modifiers.new('s','SUBSURF').render_levels=3;bpy.context.view_layer.objects.active=q;q.modifiers['s'].levels=3;bpy.ops.object.modifier_apply(modifier='s')
+        cut(q,(0,0,hi),(0,0,1));cut(q,(0,0,lo),(0,0,-1))
+        if fold:
+            n_=len(q.data.vertices);P=np.zeros(n_*3);q.data.vertices.foreach_get('co',P);P=P.reshape(-1,3);N_=np.zeros(n_*3);q.data.vertices.foreach_get('normal',N_);N_=N_.reshape(-1,3);x,y,z=P.T;sd=np.sign(x);ax=np.abs(x);h=0
+            # creases: drawn from the hip across the thigh, gathered over the knee, and close above the cuff
+            kn=float(Jp['lowerleg01.L____head'][1]);up=lambda z0,w:np.exp(-((z-z0)/w)**2);ph=sd*1.3
+            h=h+.032*np.sin((z*1.5+ax*3.4+.5*np.sin(y*2+ph))*3.1+ph)*up(.1,.9)+.03*np.sin((z+ax*.55+.12*np.sin(y*3+ph))*9+ph)*up(kn+.15,.55)+.03*np.sin((z-ax*.3+.1*np.sin(ax*5+ph))*12)*up(wl+.35,.42)+.014*np.sin(ax*11+z*.8+ph)*np.clip((z-wl)/1.5,0,1)
+            P+=N_*(h-np.abs(h)*.2)[:,None];q.data.vertices.foreach_set('co',P.ravel());q.data.update()
+        md=q.modifiers.new('w','SOLIDIFY');md.thickness=.03;md.offset=1;bpy.ops.object.shade_smooth();return q
+    cloth('trousers',wl,wt,0,silk);cloth('cuff',wl-.02,wl+.1,.03,gold,False);cloth('belt',wt-.16,wt+.02,.045,gold,False)
+    # the sash's knot and its two falling ends, lying on the cloth
+    fr=np.abs(c[:,0])<.35;front=lambda z:np.array([c[fr&(np.abs(c[:,2]-q)<.3)][:,1].min() if (fr&(np.abs(c[:,2]-q)<.3)).any() else np.nan for q in np.atleast_1d(z)])
+    y0=front(wt-.1)[0]-.12;bpy.ops.mesh.primitive_uv_sphere_add(radius=.13,location=(0,y0,wt-.1),scale=(1.15,.6,1));bpy.context.object.data.materials.append(gold);bpy.ops.object.shade_smooth()
+    for e,l in((-1,1.45),(1,1.15)):
+        t=np.linspace(0,1,40)[:,None];q_=np.linspace(-1,1,13)[None];wd=.055+.045*t;yf=front(wt-.14-l*t[:,0]);yf=np.interp(np.arange(40),np.where(~np.isnan(yf))[0],yf[~np.isnan(yf)]);yf=np.minimum.accumulate(ND.gaussian_filter1d(yf,3))[:,None]
+        P=np.stack([e*(.03+.13*t**.8+.035*np.sin(t*5))+q_*wd,yf-.1-.04*t+.02*np.cos(q_*3+t*6),np.broadcast_to(wt-.14-l*t,(40,13))-.03*np.abs(q_)*t],-1);q=mesh('end',*grid(P),gold);q.modifiers.new('w','SOLIDIFY').thickness=.02
     # hair: a cap over the skull, drawn up into a knot with a small crown and its pin
     u=n.copy();u[(np.abs(v[:,0])>.66)&(v[:,2]<top-.95)]*=-1.2   # never over the ears
     q=mesh('hair',v+u*.07,f,hair);cut(q,(0,-1.35,top-.72),(0,-.62,-.78));cut(q,(0,0,top-1.95),(0,0,-1));q.modifiers.new('s','SUBSURF').render_levels=2

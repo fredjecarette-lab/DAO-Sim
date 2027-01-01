@@ -16,25 +16,26 @@ def band(r0,r1,h,m,relief=None):
     t=np.linspace(0,np.pi,24);return lathe([((r0+r1)/2-(r1-r0)/2*math.cos(k),h*math.sin(k)**.6) for k in t],m,720,relief)
 def ring(k):
     reset(int(560*D),int(560*D),int(96*max(.3,D)));cam(2.5);lights(.9);area((3,6,3),2,160,(1,.95,.85))
-    bronze=mat('bronze',srgb('#3a2c1c'),.34,.9,noise=(srgb('#7a5c34'),2.2,(1,1,1),1),bump=.2);jd=jade('ring',srgb('#0f4a39'),srgb('#2f8a68'),srgb('#8fdcb6'),scale=2.2,glow=.6);cin=mat('cin',srgb('#8f1f18'),.16,0,.3,coat=1)
+    # slim, all of them: a fine wire round the painting, richer as the hall grows, never a heavy frame
+    bronze=mat('bronze',srgb('#4a3824'),.3,.95,noise=(srgb('#8a6a3e'),2.2,(1,1,1),1),bump=.1);jd=jade('ring',srgb('#0f5a42'),srgb('#35a079'),srgb('#a6ecc9'),scale=2.2,glow=.8);cin=mat('cin',srgb('#a8261c'),.16,0,.3,coat=1)
     if k==0:
-        st=mat('stone',srgb('#5f5d58'),.85,noise=(srgb('#8f8b82'),3.5,(1,1,1),1.5),bump=.9);rg=np.random.default_rng(4);ph=rg.uniform(0,6.28,6)
-        band(.84,1.02,.1,st,lambda X,Y:sum(.012*np.sin((3+2*i)*np.arctan2(Y,X)+p) for i,p in enumerate(ph)));return
-    if k==1:band(.86,1.02,.09,bronze);torus(.865,.018,.05,gold(.28));torus(1.015,.012,.02,gold(.3));return
-    if k==2:band(.86,1.03,.1,bronze);torus(.865,.024,.06,gold());torus(1.03,.034,.03,gold(),twist=42,amp=.28);[ball(.945*math.cos(a),.945*math.sin(a),.1,.036,gold()) for a in np.arange(8)*math.pi/4+math.pi/8];return
-    o=band(.87,1.05,.13,jd)
+        st=mat('stone',srgb('#6d6a64'),.85,noise=(srgb('#9a968c'),3.5,(1,1,1),1.5),bump=.9);rg=np.random.default_rng(4);ph=rg.uniform(0,6.28,6)
+        band(.872,.945,.06,st,lambda X,Y:sum(.006*np.sin((3+2*i)*np.arctan2(Y,X)+p) for i,p in enumerate(ph)));return
+    if k==1:band(.872,.94,.06,bronze);torus(.944,.009,.02,gold(.3));return
+    if k==2:band(.872,.94,.06,bronze);torus(.875,.011,.04,gold());torus(.95,.015,.03,gold(),twist=64,amp=.28);return
+    o=band(.874,.95,.07,jd)
     for q in 'pdg':attr(o,q,lambda x,y,z:x*0)
-    torus(.868,.026,.07,gold());torus(1.06,.034,.03,gold(),twist=44,amp=.28)
+    torus(.872,.01,.04,gold());torus(.957,.013,.03,gold(),twist=70,amp=.28)
     n=4 if k==3 else 8
     for i in range(n):
-        a=i*2*math.pi/n+math.pi/4;x,y=.962*math.cos(a),.962*math.sin(a);ball(x,y,.1,.075,gold(),.6)
-        ball(x,y,.15,.05,cin if k==4 else jd,.7)
+        a=i*2*math.pi/n+math.pi/4;x,y=.913*math.cos(a),.913*math.sin(a);ball(x,y,.07,.036,gold(),.6)
+        if k==4:ball(x,y,.1,.023,cin,.7)
     if k==4:
-        # the crest: a flame of gold over the crown of the ring
-        for s,h,dx,rot in((.1,.2,0,0),(.06,.15,.12,-.5),(.06,.15,-.12,.5)):
-            t=np.linspace(0,1,30)[:,None];u=np.linspace(0,2*np.pi,25)[None];w=s*np.sin(np.pi*t**.7)*(1-t*.25);X=w*np.cos(u);Z=.1+w*.5*np.sin(u);Y=np.broadcast_to(h*t,X.shape);c,q=math.cos(rot),math.sin(rot)
-            mesh('fl',*grid(np.stack([dx+X*c-Y*q,1.05+X*q+Y*c,Z],-1)),gold(.16))
-        ball(0,1.12,.2,.05,cin)
+        # the crest: a small flame of gold over the crown of the ring
+        for s,h,dx,rot in((.06,.15,0,0),(.036,.1,.07,-.5),(.036,.1,-.07,.5)):
+            t=np.linspace(0,1,30)[:,None];u=np.linspace(0,2*np.pi,25)[None];w=s*np.sin(np.pi*t**.7)*(1-t*.25);X=w*np.cos(u);Z=.08+w*.5*np.sin(u);Y=np.broadcast_to(h*t,X.shape);c,q=math.cos(rot),math.sin(rot)
+            mesh('fl',*grid(np.stack([dx+X*c-Y*q,.955+X*q+Y*c,Z],-1)),gold(.16))
+        ball(0,.995,.14,.028,cin)
 def plate(kind):
     """a lacquer name plate; drawn stretched from its corners (border-image), so its middle is plain"""
     w,h=3.,1.2;reset(int(600*D),int(240*D),int(96*max(.3,D)));cam(w+.16);lights(.8)
@@ -50,7 +51,7 @@ def plate(kind):
     def loft(st,mt):mesh('p',*grid(np.array([np.c_[outline(x-i,y-i,c),np.full(4*14+1,z)] for i,z in st])[:,:,:]),mt)
     f=outline(x-.1,y-.1,c);bpy.ops.mesh.primitive_plane_add(size=1);bpy.context.object.scale=(0,0,0)
     v=np.r_[[[0,0,.07]],np.c_[f[:-1],np.full(len(f)-1,.07)]];n=len(f)-1;mesh('face',v,[(0,i+1,(i+1)%n+1) for i in range(n)],m,False)
-    t=np.linspace(0,np.pi,14);loft([(.036-.036*math.cos(k),.09*math.sin(k)) for k in t],rim)
+    t=np.linspace(0,np.pi,14);loft([(.06-.022*math.cos(k),.06*math.sin(k)) for k in t],rim)
 def night(im):
     """ink on paper as gold on indigo silk: dark strokes come out light, paper goes deep, colours keep their own"""
     a=np.asarray(im.convert('RGB')).astype(float)/255;L=a@np.array([.3,.59,.11]);ch=a-L[...,None];sat=a.max(-1)-a.min(-1)

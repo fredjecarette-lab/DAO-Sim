@@ -19,7 +19,7 @@ import { artFor } from "../../data/artRegistry";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { DaoImg } from "../DaoImg";
-import { Button, ItemIcon, Seal } from "../ui";
+import { Button, InkIcon, ItemIcon, Seal } from "../ui";
 import { WORK_TUNING, workDef } from "../../game/workTogether";
 import { mateWorkPoses } from "../../data/workPoses";
 import { TRAIL_TIER, TRAIL_TUNING, getTrails, trailLines } from "../../game/trails";
@@ -285,7 +285,7 @@ const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void
                     <ItemIcon kind={icon} itemKey={g.id} size={22} />
                   ) : (
                     <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px] text-gold">
-                      {g.kind === "stones" ? "◆" : "悟"}
+                      {g.kind === "stones" ? <InkIcon name="stones" size={16} /> : "悟"}
                     </span>
                   )}
                   <span className="tabular-nums">{formatNum(g.n)}</span> {g.kind === "stones" ? "Stones" : goodName(g)}

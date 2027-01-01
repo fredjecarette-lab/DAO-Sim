@@ -8,7 +8,7 @@ import type { GearRarity, ResourceKey } from "../../types/game";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 import { formatNum } from "../../utils/formatNum";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { ItemIcon, Seal } from "../ui";
+import { InkIcon, ItemIcon, Seal } from "../ui";
 import type { SealTone } from "../ui";
 
 export const SpoilsCard: React.FC<{
@@ -52,7 +52,7 @@ export const SpoilChips: React.FC<{
   <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
     {stones ? (
       <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">
-        <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">◆</span>+{formatNum(stones)} Stones
+        <InkIcon name="stones" size={20} />+{formatNum(stones)} Stones
       </li>
     ) : null}
     {resources.map((r) => (

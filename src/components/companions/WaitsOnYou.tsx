@@ -31,7 +31,7 @@ export const WaitsOnYou: React.FC<{ game: GameState; /** To someone's own page. 
           <span className="block font-heading text-[15.5px] leading-tight text-ink">{title(x)}</span>
           <span className="mt-0.5 block text-[12px] leading-snug text-ink-3">{personalize(x.line)}</span>
         </span>
-        <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+        <InkIcon name="chevronRight" size={16} className="shrink-0 cta-link text-vermilion" />
       </button>
     ));
   return (

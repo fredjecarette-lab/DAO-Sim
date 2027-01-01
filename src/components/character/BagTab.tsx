@@ -502,7 +502,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                         onClick={() => setSelKey(`gear:${c.uid}`)}
                         className={cx(
                           "pressable tap-40 min-h-[32px] rounded-full border px-2.5 text-[11.5px] font-semibold tabular-nums",
-                          on ? "border-gold/70 bg-gold/15 text-ink" : "border-ink-2/20 bg-paper-4 text-ink-2"
+                          on ? "picked border-gold text-ink" : "border-ink-2/20 bg-paper-4 text-ink-2"
                         )}
                       >
                         {affixLine(c) || `${formatNum(powerOf(c))} Power`}

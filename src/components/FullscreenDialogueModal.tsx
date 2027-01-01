@@ -1087,7 +1087,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       </span>
                     </span>
                     <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#16171c]">
-                      Begin ▸
+                      Begin ›
                     </span>
                   </button>
                 ))}
@@ -1449,7 +1449,7 @@ const Bubble: React.FC<BubbleProps> = ({
             : isUser
             ? "rounded-tr-sm border-jade/30 bg-[#e6f0e6]/96 text-[#123d2d]"
             : "talk-her rounded-tl-sm border-[color:var(--thread)] bg-paper-4/96 text-ink"
-        } ${clickable ? "pressable cursor-pointer ring-2 ring-gold/80 hover:shadow-[0_6px_18px_rgba(40,25,10,0.28)]" : ""}`}
+        } ${clickable ? "pressable cursor-pointer ring-1 ring-gold/70 hover:shadow-[0_6px_18px_rgba(40,25,10,0.28)]" : ""}`}
       >
         {theme && tone === "companion" && <ThemeCorner theme={theme} className="absolute -left-px -top-px h-7 w-7 opacity-60" />}
         <div className={`mb-0.5 flex items-center justify-between gap-2 ${theme && tone === "companion" ? "pl-4" : ""}`}>

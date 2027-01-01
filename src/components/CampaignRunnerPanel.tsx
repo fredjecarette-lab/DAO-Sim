@@ -192,7 +192,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                           onClick={() => onPickFood(d.id)}
                           className={cx(
                             "pressable flex items-center gap-1 rounded-md py-0.5 pl-0.5 pr-1.5 text-[11px] font-semibold tabular-nums",
-                            on ? (weak ? "bg-vermilion/10 text-vermilion ring-1 ring-vermilion" : "bg-jade/12 text-jade ring-1 ring-jade") : "bg-paper-4 text-ink-2"
+                            on ? (weak ? "bg-vermilion/10 text-vermilion ring-1 ring-vermilion" : "picked text-ink") : "bg-paper-4 text-ink-2"
                           )}
                         >
                           <ItemIcon kind="dish" itemKey={d.id} size={22} />

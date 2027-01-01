@@ -670,7 +670,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           {activeTravel ? (
             <span className="shrink-0 text-[13px] font-bold tabular-nums text-[#8a6418]">{formatDuration(travelRemMs)}</span>
           ) : canEnter ? (
-            <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "!text-vermilion")}>
+            <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "btn-go")}>
               Enter
             </Button>
           ) : null}
@@ -718,7 +718,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   )}
                 </div>
                 {isHere ? (
-                  <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "!text-vermilion")}>
+                  <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "btn-go")}>
                     Enter
                   </Button>
                 ) : travelingHere ? null : (

@@ -147,7 +147,7 @@ export const StoryScene: React.FC<{
             <button
               type="button"
               onClick={onGreetAtGate}
-              className="pressable mt-1.5 block min-h-[32px] text-left text-[12.5px] font-semibold text-vermilion"
+              className="pressable mt-1.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
             >
               A guest waits · Greet at the Gate ›
             </button>

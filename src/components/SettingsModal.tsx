@@ -4,6 +4,7 @@ import { Share } from "@capacitor/share";
 import React, { useRef, useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, FoldToggle, InkIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
+import { Segmented } from "./ui/Segmented";
 import { Toggle } from "./ui/Toggle";
 import { VibrationChoice } from "./shell/VibrationChoice";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
@@ -198,78 +199,38 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
 
       <section>
         <ScrollHeader title="Theme" level={4} />
-        <div role="radiogroup" aria-label="Theme" className="mb-4 mt-2 grid grid-cols-3 gap-1.5">
-          {THEMES.map((t) => {
-            const on = theme === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => {
-                  setTheme(t.id);
-                  saveTheme(t.id);
-                }}
-                className={cx(
-                  "pressable min-h-[40px] rounded-md border px-1 py-2 text-[13px] font-semibold",
-                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
-                )}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+        <Segmented
+          label="Theme"
+          className="mb-4 mt-2"
+          options={THEMES}
+          value={theme}
+          onChange={(t) => {
+            setTheme(t);
+            saveTheme(t);
+          }}
+        />
         <ScrollHeader title="Interface" level={4} />
-        <div role="radiogroup" aria-label="Interface" className="mb-4 mt-2 grid grid-cols-2 gap-1.5">
-          {UI_STYLES.map((t) => {
-            const on = uiStyle === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => {
-                  setUiStyle(t.id);
-                  saveUiStyle(t.id);
-                }}
-                className={cx(
-                  "pressable min-h-[40px] rounded-md border px-1 py-2 text-[13px] font-semibold",
-                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
-                )}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+        <Segmented
+          label="Interface"
+          className="mb-4 mt-2"
+          options={UI_STYLES}
+          value={uiStyle}
+          onChange={(t) => {
+            setUiStyle(t);
+            saveUiStyle(t);
+          }}
+        />
         <ScrollHeader title="Text size" level={4} />
-        <div role="radiogroup" aria-label="Text size" className="mt-2 grid grid-cols-4 gap-1.5">
-          {TEXT_SCALES.map((t) => {
-            const on = textScale === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => {
-                  setTextScale(t.id);
-                  saveTextScale(t.id);
-                }}
-                className={cx(
-                  "pressable min-h-[40px] rounded-md border px-1 py-2 font-semibold",
-                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
-                )}
-                style={{ fontSize: `${13 * t.scale}px` }}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+        <Segmented
+          label="Text size"
+          className="mt-2"
+          options={TEXT_SCALES.map((t) => ({ id: t.id, label: <span style={{ fontSize: `${13 * t.scale}px` }}>{t.label}</span> }))}
+          value={textScale}
+          onChange={(t) => {
+            setTextScale(t);
+            saveTextScale(t);
+          }}
+        />
       </section>
 
       <section className="mt-4">

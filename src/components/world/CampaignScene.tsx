@@ -158,7 +158,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   {sceneText(personalize(target.miniStory))}
                 </p>
                 <div className="cq-rise mx-6 mt-4" style={{ animationDelay: "1.1s" }}>
-                  <Button variant="primary" block className="btn-martial-surge" onClick={() => setOpened(true)}>
+                  <Button variant="primary" block onClick={() => setOpened(true)}>
                     Raise the banner
                   </Button>
                 </div>
@@ -272,7 +272,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                     </>
                   )}
                 </p>
-                <Button variant="primary" block className="btn-martial-surge mx-auto mt-4 w-[calc(100%-48px)]" onClick={onLaunchBossDuel}>
+                <Button variant="primary" block className="mx-auto mt-4 w-[calc(100%-48px)]" onClick={onLaunchBossDuel}>
                   {patrol ? "Break them" : `Confront ${target.enemyName}`}
                 </Button>
                 <Withdraw onAbandon={onAbandonCampaign} />

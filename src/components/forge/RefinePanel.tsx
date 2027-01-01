@@ -42,7 +42,7 @@ import {
 } from "../../game/refinery";
 import { SMELT_ESSENCE_PER_FORGE_LEVEL, smeltXpFor } from "../../game/gearSmelt";
 import { gearStatLine, wornByMap } from "../character/gear";
-import { ArtHero, ArtSeal, Button, Chip, FilterChips, ItemIcon, Panel, ScrollHeader, Seal, SmoothCollapse, cx, rarityGlow, resolveItemArt } from "../ui";
+import { ArtHero, ArtSeal, Button, Chip, FilterChips, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, SmoothCollapse, cx, rarityGlow, resolveItemArt } from "../ui";
 import { formatNum } from "../../utils/formatNum";
 import { bringToTop, keepInView } from "../../utils/pageScroll";
 import { takeRefineFocus } from "./refineFocus";
@@ -99,7 +99,7 @@ const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats
           {!gain && <span className="font-normal opacity-70">/{formatNum(have(k))}</span>}
         </span>
       ))}
-      {stones ? <span className={cx(chip, "pl-2.5", tone(game.stones >= stones))}>{sign}{formatNum(stones)}◆</span> : null}
+      {stones ? <span className={cx(chip, "pl-2.5", tone(game.stones >= stones))}><InkIcon name="stones" size={14} className="mr-1 inline-block" />{sign}{formatNum(stones)}</span> : null}
       {/* The anvil's work teaches Forging (gearSmelt.ts smeltXpFor). */}
       {xp ? <span className={cx(chip, "pl-2.5", tone(true))}>+{formatNum(xp)} Forging XP</span> : null}
     </div>
@@ -266,7 +266,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                 <ItemIcon kind="resource" itemKey="refining_essence" size={18} />
                 {formatNum(game.resources.refining_essence ?? 0)}
               </span>
-              <span>{formatNum(game.stones)}◆</span>
+              <span className="inline-flex items-center gap-1"><InkIcon name="stones" size={14} />{formatNum(game.stones)}</span>
             </span>
           </div>
           {g ? (

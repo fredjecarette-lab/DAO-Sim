@@ -233,7 +233,7 @@ const ChronicleView: React.FC<{
             <button
               type="button"
               onClick={onOpenCurrent}
-              className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold text-vermilion"
+              className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold cta-link text-vermilion"
             >
               Read on ›
             </button>
@@ -246,7 +246,7 @@ const ChronicleView: React.FC<{
             <button
               type="button"
               onClick={onOpenEpilogue}
-              className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold text-vermilion"
+              className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold cta-link text-vermilion"
             >
               Read the epilogue ›
             </button>

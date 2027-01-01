@@ -37,7 +37,7 @@ export const SourceList: React.FC<{ sources: ItemSource[]; title?: string; onGo?
                 </span>
                 {later && <span className="shrink-0 text-[12px] font-semibold text-ink-3">Not yet</span>}
                 {go && (
-                  <span className="flex shrink-0 items-center text-[12px] font-semibold text-vermilion">
+                  <span className="flex shrink-0 items-center text-[12px] font-semibold cta-link text-vermilion">
                     {s.cta ?? "Go"}
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </span>

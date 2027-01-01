@@ -682,7 +682,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={onBreakthrough}
-                      className="pressable min-h-[36px] whitespace-nowrap text-[13px] font-bold text-vermilion"
+                      className="pressable min-h-[36px] whitespace-nowrap text-[13px] font-bold cta-link text-vermilion"
                     >
                       Prepare ›
                     </button>

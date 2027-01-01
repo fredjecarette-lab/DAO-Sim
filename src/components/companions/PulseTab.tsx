@@ -112,7 +112,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
           title="Living Pulse"
           meta={waiting > 0 ? `${waiting} waiting` : undefined}
           right={
-            <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "!text-vermilion" : undefined} onClick={observe}>
+            <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "btn-go" : undefined} onClick={observe}>
               Observe
             </Button>
           }
@@ -176,7 +176,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                 <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
                   <span className={`text-[12.5px] font-bold ${PAIR_TONE[status] ?? "text-ink-2"}`}>{status}</span>
                   <span className="text-[11.5px] tabular-nums text-ink-3">{list.length}</span>
-                  {ready > 0 && <span className="text-[11.5px] font-semibold text-vermilion">· {ready} ready</span>}
+                  {ready > 0 && <span className="text-[11.5px] font-semibold text-gold">· {ready} ready</span>}
                   <span className="flex-1" />
                   <FoldToggle size="sm" />
                 </summary>
@@ -202,7 +202,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                           ))}
                       </div>
                       {readyPairs.has(pairKey(pair.a.id, pair.b.id)) && (
-                        <span className="shrink-0 text-[11px] font-semibold text-vermilion">Ready</span>
+                        <span className="shrink-0 text-[11px] font-semibold text-gold">Ready</span>
                       )}
                       {pair.status in LADDER && <RomanceLadder stage={LADDER[pair.status]} />}
                     </li>

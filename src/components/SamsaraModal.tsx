@@ -264,7 +264,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
                       aria-hidden="true"
                       className={cx(
                         "grid h-5 w-5 shrink-0 place-items-center rounded-full border-[1.5px]",
-                        selected ? "border-vermilion bg-vermilion text-white" : "border-ink/30"
+                        selected ? "border-gold bg-gold text-white" : "border-ink/30"
                       )}
                     >
                       {selected && <Check className="h-3 w-3" strokeWidth={3} />}

@@ -250,7 +250,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                   <div
                     className={cx(
                       "relative aspect-[4/3] overflow-hidden rounded-lg border bg-lacquer",
-                      isCurrent ? "border-gold shadow-[0_0_0_1px_var(--gold)]" : "border-ink-2/25"
+                      isCurrent ? "picked border-gold" : "border-ink-2/25"
                     )}
                   >
                     <DaoImg
@@ -379,7 +379,7 @@ const HallMasterPickerView: React.FC<{
                     alt={comp.name}
                     className={cx(
                       "h-10 w-10 shrink-0 rounded-lg border object-cover object-top",
-                      currentMode ? "border-gold" : "border-ink-2/25"
+                      currentMode ? "picked border-gold" : "border-ink-2/25"
                     )}
                   />
                   <div className="min-w-0 flex-1">

@@ -373,8 +373,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Worn, not polished (owner, 1 Jan 2027: “not too shiny, I like a bit of texture in my crafting tables, these are being worked on”): `worn()` and `grain()` in
   `cauldron.py` give every material its patina, soot, scratches and wood grain. The motion is detailed and expressive (same message): the recipe's real ingredients are
   thrown in and leap (`lob`, `leap`), scale falls off the anvil (`flakes`), characters rise off a talisman (`glyphRise`; all in `skills/sceneFx.ts`).
-  Each craft stands in a workshop (owner, 1 Jan 2027: “not so sure about the backgrounds”): `scripts/table-art/rooms.py` crops a quiet part of a painting we have, sharp and dim, into `src/art/rooms/<station>.webp`
-  (baked: no live filter; nothing in the room outshines the work), and the station throws its own light on it (`cs-warm`, `GLOW`). Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
+  Each craft stands in a workshop built round its station (owner, 1 Jan 2027: “make it so the craft tables fit within the room … a bit of perspective”): `scripts/table-art/workshops.py` renders floor, walls and
+  what hangs there with the station's model in it unseen, so its shadow and its fire's light fall on the boards, then paints it: `src/art/rooms/<station>.webp` and `_lit` (the fire's light: over the room, flickering while you
+  work, out when you rest). The picture is laid from the station's middle (`ROOM` in CraftStage.tsx, the script prints the numbers), never `cover`; move a station in `SPOT` and its room goes along, but a new `bottom` or size means a
+  new render (`ST` there). Then it is drawn in ink like the regions behind the gathering (owner, same day: “a style that the 2d character cutout still kinda fits”): brushed contours, pale grey washes, mist, colour for what glows; never a shaded 3D look
+  behind the painted figures. Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
 - The garden (owner, 1 Jan 2027: “very basic graphics … not too far from our inkwash calm Chinese mystical cultivation vibes”): Sect › Herb Terrace › Plots is one painted garden whose beds are the buttons
   (`sect/GardenField.tsx`; pieces `sect/gardenPieces.tsx`, shared with its minigame). Plants at three ages come from the gathering scenes' painted herbs in each crop's colours (`python3 scripts/garden-plants.py` →
   `src/art/garden/<crop>_<1|2|3>`; a painting `props/farm/<crop>_<n>` wins), beds from `scripts/table-art/garden.py`. A new crop needs a line in `PLANTS`. A small scrolled cloud rains on what grows. Lab: `/gardenart-lab.html[?field&dark&ruins]`.
@@ -391,6 +394,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
   What lies on the stone is solid (owner, same day: “buttons are overlayed on the marble … cleaner and sleek”): on a button, chip, tag or tray mix a tint into `--stone`, never into transparent (end of index.css).
   A rule that paints a whole kind of thing (`.bg-paper-4` in a panel) stays in `:where()`, or it boxes in what has a look of its own (the Abode's story line, 1 Jan 2027).
+- One of each part (owner, 1 Jan 2027: “different colours where needed … but style should read the same”): `docs/UI_PARTS.md` lists the one button, dropdown, switch, tab, fold, back, close, arrow and frame. What is chosen of several is
+  `.picked` everywhere (gold wire, faint gold wash); a way onward is gold (`cta-link`), a button that can be pressed now `btn-go`; red only for what needs you; a gold edge only for what waits or is chosen. Coloured buttons are an ink wash (`src/art/wash.webp`).
+  The round buttons' colour is `--round`; `--lacquer` is the game's own black.
 - A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
   text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all

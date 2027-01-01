@@ -143,11 +143,11 @@ const CompanionCardView: React.FC<CompanionCardProps> = ({
             </span>
           </button>
           {canTalk ? (
-            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onTalk}>
+            <Button variant="ghost" size="sm" className="shrink-0 btn-go" onClick={onTalk}>
               {c.staysInDomain ? "Visit" : "Talk"}
             </Button>
           ) : arrived && hasQuest ? (
-            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onOpen}>
+            <Button variant="ghost" size="sm" className="shrink-0 btn-go" onClick={onOpen}>
               Greet
             </Button>
           ) : (

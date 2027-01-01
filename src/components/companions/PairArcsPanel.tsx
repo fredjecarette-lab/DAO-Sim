@@ -102,7 +102,7 @@ export const PairArcsPanel: React.FC<{
                     {romantic && <Heart aria-label="A romance can bloom" className="mx-1 inline-block h-3 w-3 -translate-y-px fill-current text-vermilion" />}
                     {" "}· step {p.step + 1}/{arc.steps.length}
                     {ready ? (
-                      <span className="font-semibold text-vermilion"> · Ready</span>
+                      <span className="font-semibold text-gold"> · Ready</span>
                     ) : rest > 0 ? (
                       ` · next in ${formatDuration(rest)}`
                     ) : null}

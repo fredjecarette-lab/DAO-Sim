@@ -14,7 +14,7 @@ import { ventureFor } from "../../game/patronage";
 import { goodName, waitingParcels } from "../../game/ventureReturns";
 import { formatNum } from "../../utils/formatNum";
 import { haptic } from "../../utils/haptics";
-import { Button, ItemIcon, Panel, ScrollHeader, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { SpoilsCard } from "../world/SpoilsCard";
 import { Portrait } from "./shared";
@@ -46,7 +46,7 @@ export const DeliveryChips: React.FC<{ totals: Totals; max?: number }> = ({ tota
           <ItemIcon kind={kind} itemKey={g.id} size={22} rarity={null} />
         ) : (
           <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">
-            {g.kind === "stones" ? "◆" : "悟"}
+            {g.kind === "stones" ? <InkIcon name="stones" size={16} /> : "悟"}
           </span>
         )}
         <span className="tabular-nums">{formatNum(g.n)}</span>

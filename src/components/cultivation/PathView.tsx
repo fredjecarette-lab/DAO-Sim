@@ -406,7 +406,7 @@ const Row: React.FC<{ label: string; value: string; tone?: string; onClick?: () 
       <span className="shrink-0 text-ink-3">{label}</span>
       <span className={cx("flex min-w-0 items-center gap-1 py-1.5 font-semibold", tone ?? "text-ink")}>
         <span className="text-right leading-snug">{value}</span>
-        {onClick && <span aria-hidden="true" className="shrink-0 text-vermilion">›</span>}
+        {onClick && <span aria-hidden="true" className="shrink-0 cta-link text-vermilion">›</span>}
       </span>
     </>
   );

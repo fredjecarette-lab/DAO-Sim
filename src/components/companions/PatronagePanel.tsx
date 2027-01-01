@@ -146,7 +146,7 @@ export const PatronagePanel: React.FC<{
             )}
           </p>
           {waiting > 0 && onOpenVentures && (
-            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onOpenVentures}>
+            <Button variant="ghost" size="sm" className="shrink-0 btn-go" onClick={onOpenVentures}>
               Collect ›
             </Button>
           )}

@@ -89,7 +89,7 @@ const RootChoiceSheetView: React.FC<RootChoiceSheetProps> = ({ open, onClose, on
                 onClick={() => setPick(e)}
                 className={cx(
                   "pressable flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-lg border",
-                  pick === e ? "border-vermilion bg-paper-4" : "border-ink/15 bg-paper-2"
+                  pick === e ? "picked border-gold" : "border-ink/15 bg-paper-2"
                 )}
               >
                 <ArtSeal category="roots" id={e} glyph={ELEMENTS[e].glyph} tone={pick === e ? "vermilion" : "ink"} size={28} />

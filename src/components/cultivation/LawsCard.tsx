@@ -57,7 +57,7 @@ export const LawsCard: React.FC<{ game: GameState; onWrite: (realm: number, id: 
                       }}
                       className={cx(
                         "pressable block min-h-[56px] w-full rounded-lg border px-3 py-2 text-left transition-colors",
-                        on ? "border-gold bg-paper-4 shadow-[0_0_0_1px_var(--gold)]" : asking ? "border-vermilion/60 bg-paper-4" : "border-ink/15 bg-paper-2/60",
+                        on ? "picked border-gold" : asking ? "border-vermilion/60 bg-paper-4" : "border-ink/15 bg-paper-2/60",
                         written && !on && !asking && "opacity-65"
                       )}
                     >

@@ -677,10 +677,9 @@ const WHERE: Record<BreakthroughSource, string> = {
   forge: "Forge · Artifact Forge",
 };
 
-/** Lacquer card with a gold inner thread: the dark twin of the paper Panel. */
+/** Lacquer card in one fine gold wire: the dark twin of the paper Panel. */
 const DarkPanel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <section className="anim-unroll relative rounded-lg bg-[linear-gradient(#25262d,#18191e)] p-3.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.7)]">
-    <span aria-hidden="true" className="pointer-events-none absolute inset-1 rounded-[5px] border border-gold/45" />
+  <section className="anim-unroll relative rounded-xl bg-[linear-gradient(#25262d,#1b1c22)] p-4 shadow-[inset_0_0_0_1px_rgba(226,194,122,0.26),0_8px_24px_-12px_rgba(0,0,0,0.7)]">
     <div className="relative">{children}</div>
   </section>
 );

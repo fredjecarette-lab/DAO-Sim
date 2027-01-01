@@ -103,7 +103,7 @@ const SeclusionSheetView: React.FC<SeclusionSheetProps> = ({ open, onClose, game
                 aria-pressed={hours === h}
                 aria-label={`${h} h`}
                 onClick={() => setHours(h)}
-                className={cx("pressable min-h-[44px] rounded-full text-[14px] font-bold tabular-nums", hours === h ? "bg-ink text-paper-2" : "text-ink-2")}
+                className={cx("pressable min-h-[44px] rounded-full text-[14px] font-bold tabular-nums", hours === h ? "picked text-ink" : "text-ink-2")}
               >
                 {h}
                 {hours === h && <span className="text-[11px] font-semibold">h</span>}

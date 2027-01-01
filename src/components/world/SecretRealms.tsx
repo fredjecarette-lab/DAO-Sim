@@ -227,12 +227,12 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                     </span>
                     {/* Choose who goes (playtest: the squad was filled in with no say); the best squad is the default. */}
                     {free.length > 0 && !busy && (
-                      <button type="button" onClick={() => setPickFor(e.id)} className="pressable shrink-0 text-[11.5px] font-semibold text-vermilion">
+                      <button type="button" onClick={() => setPickFor(e.id)} className="pressable shrink-0 text-[11.5px] font-semibold cta-link text-vermilion">
                         Change ›
                       </button>
                     )}
                   </div>
-                  <Button variant={afford && !busy && !sleek ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => { actions.start(e.id, squad.map((c) => c.id)); scrollToWork(); }} className={cx("shrink-0", sleek && afford && !busy && "!text-vermilion")}>
+                  <Button variant={afford && !busy && !sleek ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => { actions.start(e.id, squad.map((c) => c.id)); scrollToWork(); }} className={cx("shrink-0", sleek && afford && !busy && "btn-go")}>
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />

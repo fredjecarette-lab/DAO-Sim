@@ -508,9 +508,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             onClick={onOpenVentures}
             className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
           >
-            <span className="inline-flex h-8 items-center rounded-full border border-gold/45 px-3 text-gold">
-              Ventures
-            </span>
+            <span className="cta-link inline-flex h-8 items-center px-2 text-vermilion">Ventures ›</span>
           </button>
         )}
         {/* View (list or portraits) lives in the Refine sheet, so the chips never clip (audit). */}

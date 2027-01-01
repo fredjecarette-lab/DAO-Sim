@@ -272,7 +272,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
       </header>
       <div className="rh-tally cs-dark absolute right-3 z-[3] flex gap-1.5" style={{ top: "calc(env(safe-area-inset-top) + 60px)" }}>
         <span data-reward-target="stones" className="rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white">
-          <span aria-hidden className="mr-1 text-[#f2c152]">◆</span>
+          <InkIcon name="stones" size={15} className="mr-1 inline-block align-[-2px]" />
           {formatNum(stonesShown)}
         </span>
         <span className="rh-favour rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white">

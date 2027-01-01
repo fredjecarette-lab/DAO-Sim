@@ -246,7 +246,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                       aria-pressed={sel}
                       className={cx(
                         "pressable flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-lg border px-0.5 py-1.5 text-center",
-                        sel ? "border-gold bg-gold/15" : "border-ink/15 bg-paper-2"
+                        sel ? "picked border-gold" : "border-ink/15 bg-paper-2"
                       )}
                     >
                       <span className="flex gap-1">

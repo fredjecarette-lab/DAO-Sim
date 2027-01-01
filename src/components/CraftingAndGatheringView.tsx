@@ -177,7 +177,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                         : `${activity ?? "Resting"}${ov ? ` · overseer ${ov.name}` : ""}`}
                     </span>
                   </span>
-                  <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />
+                  <InkIcon name="chevronRight" size={18} className="shrink-0 cta-link text-vermilion" />
                 </button>
               </li>
             );
@@ -364,7 +364,7 @@ const PickerChip: React.FC<{ label: string; value: string; onClick: () => void }
       <span className="block text-[10px] font-bold uppercase leading-none tracking-[0.08em] text-ink-3">{label}</span>
       <span className="mt-0.5 block truncate text-[12.5px] font-bold leading-tight text-ink">{value}</span>
     </span>
-    <span aria-hidden="true" className="shrink-0 text-[11px] text-ink-3">▾</span>
+    <InkIcon name="chevronRight" size={13} className="shrink-0 rotate-90 text-ink-3" />
   </button>
 );
 
@@ -566,7 +566,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           needs={recipeNeeds({ stones: recipe.costStones, stonesHave: stones, materials: recipe.materials, resources })}
           action={
             reason ? undefined : (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onForgeItem(recipe.id)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "btn-go")} disabled={!canCraft} onClick={() => onForgeItem(recipe.id)}>
                 {busy ? "Full" : "Forge"}
               </Button>
             )
@@ -661,7 +661,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                   }}
                   className={cx(
                     "pressable flex min-w-0 flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center",
-                    on ? "border-gold bg-gold/10" : "border-ink/15"
+                    on ? "picked border-gold" : "border-ink/15"
                   )}
                 >
                   {rec ? (
@@ -852,7 +852,7 @@ const ToolRecipeList: React.FC<{
             owned ? (
               <Tag tone="jade">Owned</Tag>
             ) : skillOk ? (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onForge(tool.id)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "btn-go")} disabled={!canCraft} onClick={() => onForge(tool.id)}>
                 {busy ? "Full" : "Forge"}
               </Button>
             ) : undefined
@@ -1035,7 +1035,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
           }
           action={
             reason ? undefined : (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onScribeScroll(recipe.key)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "btn-go")} disabled={!canCraft} onClick={() => onScribeScroll(recipe.key)}>
                 {busy ? "Full" : "Scribe"}
               </Button>
             )

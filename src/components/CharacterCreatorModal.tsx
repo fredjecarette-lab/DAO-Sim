@@ -107,7 +107,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
           aria-hidden="true"
           className={cx(
             "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors",
-            active ? "border-vermilion bg-vermilion text-white" : "border-ink/30 bg-paper-4"
+            active ? "border-gold bg-gold text-white" : "border-ink/30 bg-paper-4"
           )}
         >
           {active && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -199,7 +199,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               title={pose.desc}
               className={cx(
                 "pressable flex min-h-[44px] flex-col items-center gap-1 rounded-lg border-[1.5px] p-1 text-center",
-                selected ? "border-vermilion bg-paper-4" : "border-ink/15 bg-paper-4/50"
+                selected ? "picked border-gold" : "border-ink/15 bg-paper-4/50"
               )}
             >
               <DaoImg

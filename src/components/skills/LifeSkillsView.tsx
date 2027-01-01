@@ -177,7 +177,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
           <span className="min-w-0 flex-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
             {`${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}`}
           </span>
-          <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+          <InkIcon name="chevronRight" size={16} className="shrink-0 cta-link text-vermilion" />
         </button>}
       </Panel>
 

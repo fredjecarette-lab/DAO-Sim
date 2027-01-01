@@ -503,7 +503,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <span className="block font-heading text-[16px] leading-snug text-ink">{campTarget.name}</span>
                         <span className="block text-[12px] text-ink-3">{campaignDuel ? "Duel under way" : `Squad HP ${campaign.heroHpPct}%`}</span>
                       </span>
-                      <span className="shrink-0 text-[13px] font-semibold text-vermilion">Return ›</span>
+                      <span className="shrink-0 text-[13px] font-semibold cta-link text-vermilion">Return ›</span>
                     </button>
                   </Panel>
                 )}
@@ -703,7 +703,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className={cx("shrink-0", canDispatch && "!text-vermilion")}
+                              className={cx("shrink-0", canDispatch && "btn-go")}
                               disabled={!canDispatch}
                               onClick={() => onStartMission(mission.id)}
                             >

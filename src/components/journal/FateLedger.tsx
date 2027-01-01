@@ -51,7 +51,7 @@ export const CourtReactions: React.FC<{ game: GameState; onDismiss: () => void; 
                 </div>
                 <Prose text={x.line} className="mt-0.5" />
                 {x.strain && (
-                  <button type="button" className="mt-1 text-[11.5px] font-bold text-vermilion underline underline-offset-2" onClick={() => onOpenCompanion?.(c.id)}>
+                  <button type="button" className="mt-1 text-[11.5px] font-bold cta-link text-vermilion underline underline-offset-2" onClick={() => onOpenCompanion?.(c.id)}>
                     Strained: {c.gender === "male" ? "win him back" : "win her back"} over the coming days
                   </button>
                 )}
@@ -253,7 +253,7 @@ export const PastLivesPanel: React.FC<{ game: GameState }> = ({ game }) => {
               {close.length > 0 && <p className="mt-0.5 text-[12px] text-ink-3">Closest: {close.slice(0, 6).join(", ")}</p>}
               {life.ending && (
                 <details className="group mt-1.5">
-                  <summary className="cursor-pointer list-none text-[12.5px] font-bold text-vermilion">
+                  <summary className="cursor-pointer list-none text-[12.5px] font-bold cta-link text-vermilion">
                     <span className="group-open:hidden">Read that life’s epilogue ›</span>
                     <span className="hidden group-open:inline">That life’s epilogue</span>
                   </summary>

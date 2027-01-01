@@ -3,6 +3,7 @@
 // line); tapping it unrolls the options right below it, in the page, so it also works inside a sheet.
 import React, { useEffect, useRef, useState } from "react";
 import { cx } from "./cx";
+import { InkIcon } from "./InkIcons";
 import { SmoothCollapse } from "./SmoothCollapse";
 
 export interface ChoiceOption {
@@ -50,9 +51,7 @@ export const ChoicePicker: React.FC<{
           <span className={cx("block truncate text-[13px] font-semibold", chosen ? "text-ink" : "text-ink-3")}>{chosen?.label ?? placeholder}</span>
           {chosen?.sub && <span className="block truncate text-[11px] text-ink-3">{chosen.sub}</span>}
         </span>
-        <span className={cx("shrink-0 text-[13px] text-ink-3 transition-transform", open && "rotate-180")} aria-hidden="true">
-          ▾
-        </span>
+        <InkIcon name="chevronRight" size={14} className={cx("shrink-0 text-ink-3 transition-transform duration-200", open ? "-rotate-90" : "rotate-90")} />
       </button>
       {/* Unrolls in place (and scrolls itself into view, SmoothCollapse). */}
       <SmoothCollapse open={open}>
@@ -68,7 +67,7 @@ export const ChoicePicker: React.FC<{
                     onChange(o.value);
                     setOpen(false);
                   }}
-                  className={cx("pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-md px-2 py-1 text-left", on ? "bg-gold/12" : "")}
+                  className={cx("pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-md px-2 py-1 text-left", on && "picked")}
                 >
                   {o.icon && <span className="shrink-0">{o.icon}</span>}
                   <span className="min-w-0 flex-1">

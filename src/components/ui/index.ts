@@ -8,7 +8,6 @@
  *  Seal          red seal-stamp glyph badge (optionally stamps in)
  *  StatTile      label/value well (Power, Qi/s …)
  *  ProgressBar   jade/gold/vermilion/violet bar
- *  ScrollCard    wooden-roller scroll for story text
  *  Chip, FilterChips   pill chips / single-select filter row
  *  EmptyState    placeholder for empty or locked lists
  *  ChoicePicker  the game's own select: a button that unrolls portraits or icons in place
@@ -36,7 +35,6 @@ export { StatTile } from "./StatTile";
 export { ProgressBar, CycleBar, TimedBar } from "./ProgressBar";
 export { CAULDRON, CarvedStation, Cauldron, STATIONS, type CarvedStationId, useBrewTone } from "./Brew";
 export { QiBar, QiLiquid } from "./QiLiquid";
-export { ScrollCard } from "./ScrollCard";
 export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";

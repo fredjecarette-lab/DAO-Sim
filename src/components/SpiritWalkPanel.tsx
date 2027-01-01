@@ -266,8 +266,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             }}
           </InkLandscape>
 
-          {/* Distance plaque: paper slip with a gold hairline */}
-          <div className="absolute left-3 top-3 rounded-[3px] bg-[#f8f7f3]/92 px-2.5 py-1.5 shadow-[0_0_0_1px_#d6bc7c,inset_0_0_0_2px_#f8f7f3,inset_0_0_0_2.5px_rgba(214,188,124,0.45),0_1px_4px_rgba(21,21,26,0.12)]">
+          {/* Distance plaque: a slip of paper */}
+          <div className="absolute left-3 top-3 rounded-md bg-[#f8f7f3]/92 px-2.5 py-1.5 shadow-[0_0_0_1px_rgba(96,72,30,0.22),0_1px_4px_rgba(21,21,26,0.12)]">
             <p className="whitespace-nowrap text-[10.5px] font-semibold uppercase leading-[14px] tracking-[0.12em] text-[#43434b]">
               {route && journey ? route.road : "Cloudpeak ridge"} <span aria-hidden="true">·</span>{" "}
               <span className="font-bold normal-case tracking-normal tabular-nums text-[#15151a]">

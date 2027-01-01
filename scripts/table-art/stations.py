@@ -1,6 +1,6 @@
 """The crafting stations and the tempering chamber's trials, carved to go with the open cauldron (cauldron.py): bronze, lacquer,
 black iron, fine gold. What is liquid in them (broth, molten metal, ink, a bath) is poured live into the mouths left dark.
-  python stations.py kitchen forge scribe tub sand firering ice skystone drum needle    renders out/<name>.png, says where the mouths lie
+  python stations.py kitchen forge scribe bathsand firering ice skystone drum needle bath study dummy    renders out/<name>.png, says where the mouths lie
   python stations.py to=<repo> [names]                                             writes src/art/play
 DRAFT=.5 SPP=24 for a quick look. The places go in src/components/ui/Brew.tsx."""
 import sys
@@ -97,19 +97,6 @@ def scribe():
     for x in(.78,.94):
         tube([(x,-.46,Z+.115),(x,.2,Z+.115)],.022,K['wood']);tube([(x,-.47,Z+.115),(x,-.44,Z+.115)],.025,G);tube([(x,.20,Z+.115),(x,.23,Z+.115)],.024,G);tube([(x,.23,Z+.115,1),(x,.30,Z+.113,1.15),(x,.36,Z+.11,.7),(x,.41,Z+.106,.08)],.022,mat('hair',srgb('#17110f'),.7))
     light((0,0,.5),.62);mouth('scribe',.198,Z+.06,c);place('sheet',(X-.33,.5,Z),(X+.33,-.5,Z));render('out/scribe.png')
-def tub():
-    w=150/35;view(900,780,w,71.7,(0,0,1.681));K=kit();N=28;n=60;zz=np.linspace(0,1.38,n);th=np.linspace(0,2*np.pi,1401);f=zz/1.38;R=.83+.17*f+.035*np.sin(f*np.pi);g=np.abs(((th*N/(2*np.pi))%1)-.5)*2;cut=.02*np.clip((g-.9)/.1,0,1)
-    rr=R[:,None]-cut;a,F=grid(np.stack([rr*np.cos(th),rr*np.sin(th),np.repeat(zz[:,None],1401,1)],-1));mesh('st',a,F[:,::-1],K['wood'])
-    for z,h in((.28,.075),(1.02,.075)):
-        rz=lambda q:float(np.interp(q,zz,R));turned([(rz(z-h)+.004,z-h),(rz(z-h)+.026,z-h+.012),(rz(z+h)+.026,z+h-.012),(rz(z+h)+.004,z+h)],K['bronze'])
-        for q in(z-h+.006,z+h-.006):circle(rz(q)+.024,q,.009,K['gold'])
-    turned(smooth([(.985,1.33),(1.02,1.345),(1.03,1.375),(1.02,1.405),(.98,1.415),(.94,1.405),(.925,1.37)],6),K['bronze']);circle(1.012,1.409,.009,K['gold']);circle(.95,1.411,.007,K['gold']);turned([(.925,1.38),(.90,1.2),(.86,.7),(.001,.6)],K['inside'])
-    light((0,0,1.0),.95);mouth('tub',.925,1.385);mouth('tub water',.915,1.30);cx,cy=at(0,0,1.385);open('out/tub.cut','w').write(repr((cy,cx,at(.925,0,1.385)[0]-cx,at(0,-.925,1.385)[1]-cy,0)));render('out/tub.png')
-def sand():
-    """the iron sand in the tub, heaped where he sits: the tub's own view, so it lies over it"""
-    w=150/35;view(900,780,w,71.7,(0,0,1.681));m=mat('sand',srgb('#17181c'),.7,.35,noise=(srgb('#4c505a'),30,(1,1,1),1),bump=.9)
-    rr=np.linspace(0,.915,90);th=np.linspace(0,2*np.pi,361);R,T=np.meshgrid(rr,th,indexing='ij');rip=.012*np.sin(R*34+1.5*np.sin(T*3))*np.clip(R*3,0,1);Z=1.30+.10*np.exp(-(R/.5)**2)+rip
-    v,f=grid(np.stack([R*np.cos(T),R*np.sin(T),Z],-1));mesh('s',v,f,m);light((0,0,1),.45);open('out/sand.cut','w').write(repr((at(0,0,1.3)[1],.5,1,0,0)));render('out/sand.png')
 def firering():
     view(1000,330,2.28,78.5,(0,0,.02));K=kit();turned(smooth([(.84,0),(.86,-.05),(.92,-.07),(1.0,-.07),(1.06,-.05),(1.085,0),(1.08,.045),(1.06,.055),(1.04,.045),(1.02,0),(.9,0),(.885,.045),(.865,.055),(.845,.045),(.84,0)],6),K['bronze'])
     for r in(1.062,.863):circle(r,.058,.008,K['gold'])
@@ -149,7 +136,70 @@ def drum():
 def needle():
     view(90,640,2.45,90,(0,0,0));K=kit();sil=mat('sil',srgb('#e6ebf3'),.35,.6);J=jade('jd',srgb('#1c6a50'),srgb('#4fae8a'),srgb('#cdeedd'),scale=6);tube([(0,0,-1.17,.2),(0,0,-.95,.75),(0,0,.5,1)],.045,sil)
     tube([(.058*math.cos(t),.058*math.sin(t),.42+.5*t/(26*math.pi)) for t in np.linspace(0,26*math.pi,520)],.014,K['gold'],3);bpy.ops.mesh.primitive_uv_sphere_add(radius=.1,location=(0,0,1.03));bpy.context.object.data.materials.append(J);bpy.ops.object.shade_smooth();circle(.06,.935,.015,K['gold']);light((0,0,0));render('out/needle.png')
-SIZE=dict(kitchen=640,forge=760,scribe=720,tub=640,sand=640,firering=720,ice=720,skystone=200,drum=560,needle=200)
+def bath():
+    """wide and low, so you sit in it facing us, sunk to the chest"""
+    view(1200,600,3.56,70,(0,0,.36));K=kit();N=52;H=.66;n=50;zz=np.linspace(0,H,n);th=np.linspace(0,2*np.pi,2401);f=zz/H;R=1.42+.13*f+.03*np.sin(f*np.pi);g=np.abs(((th*N/(2*np.pi))%1)-.5)*2;cut=.022*np.clip((g-.9)/.1,0,1)
+    a,F=grid(np.stack([(R[:,None]-cut)*np.cos(th),(R[:,None]-cut)*np.sin(th),np.repeat(zz[:,None],2401,1)],-1));mesh('st',a,F[:,::-1],grain('stave','#24110b','#55301f','#87593a',along=(5,5,.35)))
+    rz=lambda q:float(np.interp(q,zz,R))
+    for z,h in((.13,.05),(.49,.05)):
+        turned([(rz(z-h)+.004,z-h),(rz(z-h)+.028,z-h+.012),(rz(z+h)+.028,z+h-.012),(rz(z+h)+.004,z+h)],K['bronze'],seg=400)
+        for q in(z-h+.006,z+h-.006):circle(rz(q)+.026,q,.007,K['gold'])
+    turned(smooth([(1.47,H-.03),(1.55,H-.015),(1.575,H+.02),(1.56,H+.055),(1.49,H+.065),(1.42,H+.055),(1.395,H+.02)],6),K['bronze'],seg=400);circle(1.553,H+.06,.008,K['gold']);circle(1.425,H+.062,.007,K['gold']);turned([(1.395,H+.03),(1.36,.4),(1.3,.12),(.001,.1)],K['inside'])
+    # a beast's ring to lift it by on either side, and one before us
+    for an in(-math.pi/2,-math.pi/2-.95,-math.pi/2+.95):
+        r=rz(.33)+.03;P=lambda d,z,o=0:((r+o)*math.cos(an)+d*math.sin(an),(r+o)*math.sin(an)-d*math.cos(an),z)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.07,location=P(0,.365));o=bpy.context.object;o.scale=(1,1,.85);o.data.materials.append(K['bronze']);bpy.ops.object.shade_smooth()
+        tube([P(.085*math.sin(t),.295+.085*math.cos(t),.05) for t in np.linspace(0,2*np.pi,60)],.014,K['gold'],5)
+    for an in np.linspace(0,2*np.pi,7)[:-1]+.52:tube([((1.36+.06*k)*math.cos(an),(1.36+.06*k)*math.sin(an),-.10+.12*k) for k in(0,.5,1)],.08,K['bronze'])
+    light((0,0,.5),.95);mouth('bath',1.395,H+.03);mouth('bath water',1.37,H-.05);cx,cy=at(0,0,H+.03);open('out/bath.cut','w').write(repr((cy,cx,at(1.395,0,H+.03)[0]-cx,at(0,-1.395,H+.03)[1]-cy,0)));render('out/bath.png')
+def bathsand():
+    """iron sand heaped in the bath where he sits: the bath's own view, so it lies over it"""
+    view(1200,600,3.56,70,(0,0,.36));m=mat('sand',srgb('#17181c'),.7,.35,noise=(srgb('#4c505a'),30,(1,1,1),1),bump=.9);rr=np.linspace(0,1.385,120);th=np.linspace(0,2*np.pi,481);R,T=np.meshgrid(rr,th,indexing='ij')
+    Z=.60+.13*np.exp(-(R/.62)**2)+.012*np.sin(R*30+1.6*np.sin(T*3)+.8*np.sin(T*7))*np.clip(R*2,0,1);v,f=grid(np.stack([R*np.cos(T),R*np.sin(T),Z],-1));mesh('s',v,f,m);light((0,0,.5),.6);open('out/bathsand.cut','w').write(repr((at(0,0,.62)[1],.5,1,0,0)));render('out/bathsand.png')
+def study():
+    """a low desk, a book of bamboo slips unrolled on it, scrolls and a lamp"""
+    view(1200,560,3.3,64,(0,0,.38));K=kit();G=K['gold'];Z=.52;top=grain('top','#2a140d','#5c3320','#8a5a3a');bam=mat('bam',srgb('#b98f4e'),.6,0,sss=.05,noise=(srgb('#e0bd7c'),4,(9,1,1),1.3),bump=.3);ink=mat('ink',srgb('#120c0a'),.7);cord=mat('cord',srgb('#7c1f18'),.8);J=jade('jd',srgb('#1c6a50'),srgb('#4fae8a'),srgb('#cdeedd'),scale=2.5)
+    box((0,0,Z-.035),(2.9,1.1,.07),top,.02);tube([(-1.45,-.555,Z-.035),(1.45,-.555,Z-.035)],.009,G,4);rect(-1.38,-.48,1.38,.48,Z+.002,.005,G);box((0,-.5,Z-.11),(2.5,.03,.09),K['lacquer'],.01)
+    for s in(-1,1):
+        tube([(s*1.46,-.565,Z+.03),(s*1.46,.565,Z+.03)],.05,K['lacquer']);tube([(s*1.47,-.58,Z+.08),(s*1.47,.58,Z+.08)],.008,G,4)
+        for y in(-.46,.46):
+            t=np.linspace(0,1,24);tube([(s*(1.24-.07*math.sin(k*math.pi)+.10*k**3),y*(1+.05*k**3),Z-.06-k*.46,1.35-.5*k+.5*max(0,k-.86)/.14) for k in t],.07,K['lacquer'])
+    rg=np.random.default_rng(3);n=25;w=.062
+    for i in range(n):
+        x=(i-(n-1)/2)*w;u=abs(x)/(n/2*w);zc=Z+.018+.05*max(0,u-.82)/.18
+        box((x,-.03+rg.uniform(-.004,.004),zc),(w*.9,.70,.022),bam,.006)
+        y=.27
+        while y>-.30:
+            for q in range(3):
+                dx,dy=rg.uniform(-.014,.014),rg.uniform(-.012,.012);b=rg.uniform(0,1)>.45;l=.013
+                tube([(x+dx-(l if b else 0),y+dy-(0 if b else l),zc+.0125),(x+dx+(l if b else 0),y+dy+(0 if b else l),zc+.0125)],.0032,ink,3)
+            y-=.052
+    for y in(.22,-.20):tube([((i-(n-1)/2)*w/2,y+.006*math.sin(i*1.6),Z+.033+.05*max(0,abs((i-(n-1)/2)*.5)/(n/2)-.82*1)/.18) for i in range(-n//2+1,n+n//2)],.006,cord,4)
+    for s in(-1,1):
+        for k in range(3):
+            r=.075+.018*k;c=(s*(.79+.06),Z+.085);tube([(c[0]+r*math.cos(t)*.9,-.03+yy,c[1]+r*math.sin(t)*.9) for yy in(0,) for t in np.linspace(0,2*np.pi,9)],.02,bam,3)
+        bpy.ops.mesh.primitive_cylinder_add(radius=.095,depth=.70,vertices=18,location=(s*.85,-.03,Z+.095),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(bam)
+    # scrolls rolled on the left, tied in gold, with jade ends
+    for x,y,z,an in((-1.17,-.1,.07,.1),(-1.16,.16,.07,-.06),(-1.165,.03,.19,.03)):
+        d=(math.sin(an),math.cos(an));E=lambda k:(x+d[0]*k,y+d[1]*k-.0,Z+z);m=mat('pp%g'%z,srgb('#d9c08a'),.8,0,noise=(srgb('#b9985c'),3,(1,1,1),1))
+        tube([E(-.30),E(.30)],.062,m);tube([E(-.37),E(-.31)],.03,J);tube([E(.31),E(.37)],.03,J);tube([(E(0)[0]+.066*math.cos(t),E(0)[1],E(0)[2]+.066*math.sin(t)) for t in np.linspace(0,2*np.pi,30)],.009,G,4)
+    # the lamp: a bronze dish on a stem, its flame lit by the scene
+    c=(1.17,.08);turned(smooth([(.001,Z),(.15,Z),(.16,Z+.02),(.13,Z+.04),(.04,Z+.07),(.03,Z+.2),(.045,Z+.26),(.03,Z+.30),(.05,Z+.34),(.15,Z+.37),(.165,Z+.40),(.15,Z+.405),(.12,Z+.385),(.001,Z+.38)],6),K['bronze'],c);circle(.155,Z+.402,.006,G,c);circle(.15,Z+.02,.006,G,c);turned([(.118,Z+.388),(.001,Z+.388)],mat('wax',srgb('#e6c784'),.5,sss=.3),c);tube([(c[0],c[1],Z+.38),(c[0],c[1],Z+.43)],.008,ink)
+    point((c[0],c[1]-.02,Z+.5),7,(1,.62,.28),.06);light((0,0,.5),.6);place('study flame',(c[0]-.07,c[1],Z+.62),(c[0]+.07,c[1],Z+.40));place('study book',(-.75,.32,Z),(.75,-.38,Z));render('out/study.png')
+def dummy():
+    """the training post of the Parry (minigames/SparGame.tsx, whose POINTS these are) and of the drills: 16 by 10, so an arm's end at x%, y% lies there"""
+    sc=4.0;view(1280,800,sc,90,(0,0,0));K=kit();G=K['gold'];q=lambda x,y:((x/100-.5)*sc,(.5-y/100)*sc*800/1280);wood=grain('dw','#2b160d','#6a3d23','#a06f45',along=(5,5,.35));arm=grain('da','#3a2112','#7d4f2d','#b88553',along=(.35,5,5));rope=mat('rope',srgb('#8d7148'),.9,0,noise=(srgb('#5d4729'),14,(1,1,1),1),bump=.6)
+    turned(smooth([(.001,-1.02),(.235,-1.02),(.24,-.9),(.235,.7),(.25,.86),(.24,.95),(.2,1.0),(.001,1.01)],8),wood);turned(smooth([(.2,-1.20),(.62,-1.20),(.66,-1.16),(.64,-1.10),(.5,-1.06),(.42,-.98),(.32,-.95),(.2,-.95)],8),worn(mat('st',srgb('#55534e'),.85,0,noise=(srgb('#8a867c'),3,(1,1,1),1.2),bump=.6),(.7,.9),srgb('#a7a294'),srgb('#22201d'),.3,.6))
+    for z in(.90,-.93):turned([(.235,z-.04),(.262,z-.03),(.262,z+.03),(.235,z+.04)],K['bronze']);circle(.262,z-.03,.006,G);circle(.262,z+.03,.006,G)
+    for z0 in(.20,-.62):
+        for i in range(6):circle(.25,z0+i*.034,.018,rope)
+    for i,(x,y) in enumerate(((33,30),(69,47),(31,66))):
+        X,z=q(x,y);s=1 if X>0 else -1;tube([(s*.10,-.06,z,1.1),(X*.55,-.10,z,1.0),(X,-.14,z,.86)],.088,arm)
+        tube([(s*.245,-.075,z),(s*.285,-.08,z)],.115,K['bronze']);tube([(X-s*.13,-.13,z),(X+s*.02,-.14,z)],.088,K['bronze']);tube([(X-s*.13,-.13,z),(X-s*.115,-.13,z)],.096,G);
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.086,location=(X+s*.02,-.14,z));o=bpy.context.object;o.scale=(.55,1,1);o.data.materials.append(K['bronze']);bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(radius=.075,depth=.03,vertices=48,location=(X,-.232,z),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(G)
+    light((0,0,0),.9);render('out/dummy.png')
+SIZE=dict(kitchen=640,forge=760,scribe=720,bathsand=900,firering=720,ice=720,skystone=200,drum=560,needle=200,bath=900,study=860,dummy=960)
 def split(src,cy,cx,rx,ry,dy):
     """what stands before you and what behind: cut along the near edge of the opening"""
     im=Image.open(src).convert('RGBA');w,h=im.size;x=(np.arange(w)+.5)/w;e=cy*h+dy*h+ry*h*np.sqrt(np.clip(1-((x-cx)/rx)**2,0,1));y=np.arange(h)[:,None]+.5;k=np.clip(y-e[None]+.5,0,1);a=np.asarray(im).astype(float);f=a.copy();f[...,3]*=k;b=a.copy();b[...,3]*=1-k*.999
@@ -159,7 +209,7 @@ if __name__=='__main__':
     if a and a[0].startswith('to='):
         for n in a[1:] or SIZE:
             p='out/%s.png'%n;d=a[0][3:]+'/src/art/play/'
-            if n in('tub','sand','firering'):
+            if n in('bath','bathsand','firering'):
                 sys.path.insert(0,'.');M=eval(open('out/%s.cut'%n).read());split(p,*M)
                 for q in('back','front'):print(n,q,finish('out/%s_%s.png'%(n,q),d+'%s_%s.webp'%(n,q),SIZE[n],ink=0 if q=='front' else .5,q=88))
             elif n=='needle':

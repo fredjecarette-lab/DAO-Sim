@@ -1,0 +1,101 @@
+/* The Training Grounds' and the Archive's scenes (HallStage.tsx). Transform and opacity only. */
+.hl-stage { height: 172px; background: #15151a; }
+.hl-tall { height: 190px; }
+.hl-sky { background-repeat: no-repeat; will-change: transform; }
+.hl-dusk { background: radial-gradient(ellipse 66% 92% at 50% 58%, rgba(10, 9, 13, 0) 30%, rgba(10, 9, 13, 0.46) 72%, rgba(10, 9, 13, 0.74) 100%), linear-gradient(to top, rgba(10, 9, 13, 0.6), rgba(10, 9, 13, 0) 34%); }
+.hl-glow { background: radial-gradient(ellipse 52% 66% at 50% 74%, var(--glow), transparent); }
+.hl-foot { position: absolute; left: 4%; right: 4%; bottom: -5px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 4, 6, 0.75), rgba(5, 4, 6, 0)); }
+.hl-seat { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4)); transform-origin: 50% 70%; }
+/* Gold runs through you: the light is cut to your own shape. */
+.hl-aura {
+  opacity: 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(255, 232, 160, 0.95), rgba(255, 196, 90, 0.5) 60%, rgba(255, 196, 90, 0.16));
+  mix-blend-mode: screen;
+  -webkit-mask: var(--seated) center / 100% 100% no-repeat;
+  mask: var(--seated) center / 100% 100% no-repeat;
+}
+
+.hl-stage .cs-column { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 236, 170, 0.85), rgba(255, 236, 170, 0)); -webkit-mask-image: none; mask-image: none; }
+
+/* The bath: what lies in it has its mouth's place (stations.py prints it). */
+.hl-bath { left: calc(50% - 138px); bottom: -6px; width: 276px; height: 138px; }
+.hl-mouth { position: absolute; left: 11.5%; top: 10.5%; width: 77%; height: 52.6%; border-radius: 50%; overflow: hidden; }
+.hl-near { z-index: 3; -webkit-mask-image: linear-gradient(transparent 50%, #000 78%); mask-image: linear-gradient(transparent 50%, #000 78%); }
+/* You go down into it: gone below the surface. */
+.hl-sunk { -webkit-mask-image: linear-gradient(#000 47%, transparent 62%); mask-image: linear-gradient(#000 47%, transparent 62%); }
+.hl-steam { position: absolute; z-index: 4; left: 6%; top: -46%; width: 88%; height: 96%; pointer-events: none; }
+.hl-breath { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; }
+.hl-breath-jade { left: calc(50% - 80px); right: auto; width: 160px; bottom: 8px; height: 150px; }
+
+.hl-ring { left: calc(50% - 125px); bottom: 2px; width: 250px; height: 82.5px; }
+.hl-bronze { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hl-flames { position: absolute; left: 8%; width: 84%; }
+.hl-flames-back { bottom: 44%; height: 130px; }
+.hl-flames-front { bottom: 12%; height: 58px; }
+.hl-ice { left: calc(50% - 148px); bottom: -8px; width: 296px; height: 124px; }
+
+.hl-void { left: calc(50% - 98px); bottom: -4px; width: 196px; height: 196px; }
+.hl-stone { width: 30px; animation: hlDrift 7s ease-in-out infinite; }
+.hl-stone[data-k="0"] { left: calc(50% - 128px); top: 34px; }
+.hl-stone[data-k="1"] { left: calc(50% + 92px); top: 22px; width: 38px; animation-delay: -2.4s; }
+.hl-stone[data-k="2"] { left: calc(50% + 116px); top: 112px; width: 22px; animation-delay: -4.1s; }
+.hl-stone[data-k="3"] { left: calc(50% - 146px); top: 118px; width: 24px; animation-delay: -5.6s; }
+@keyframes hlDrift { 50% { transform: translate3d(0, -9px, 0) rotate(7deg); } }
+.hl-afloat { animation: hlFloat 6s ease-in-out infinite; }
+@keyframes hlFloat { 50% { translate: 0 -5px; } }
+
+.hl-orbit { left: 50%; bottom: 88px; width: 0; height: 0; animation: hlTurn 48s linear infinite; }
+.hl-orbit i, .hl-needle { position: absolute; width: 42px; height: 6px; margin-top: -3px; }
+.hl-orbit i { left: 0; top: 0; transform-origin: 0 50%; }
+.hl-orbit i::before { content: ""; position: absolute; inset: 0; rotate: 180deg; background: var(--needle) center / 100% 100% no-repeat; }
+.hl-needle { margin-left: -42px; transform-origin: 100% 50%; background: center / 100% 100% no-repeat; pointer-events: none; }
+
+.hl-drum { left: calc(50% - 16px); bottom: 2px; width: 184px; height: 176px; transform-origin: 50% 60%; }
+.hl-man { left: calc(50% - 142px); bottom: 6px; width: 136px; height: 170px; }
+.hl-man img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.hl-boom { position: absolute; width: 120px; height: 120px; border: 1.5px solid; border-radius: 50%; pointer-events: none; }
+
+/* Frost that forms and goes, and the gold spark where a needle goes in. */
+.tm-frost {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 10%, #fff 12%, transparent 14% 26%, #fff 28%, transparent 30% 43%, #fff 45%, transparent 47% 60%, #fff 62%, transparent 64% 76%, #fff 78%, transparent 80% 93%, #fff 95%, transparent 97%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  filter: drop-shadow(0 0 2px #bfe6ff);
+}
+/* Where a needle goes in: a gold spark on the acupoint. */
+.tm-point {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #fff 0 18%, #ffe08a 34%, rgba(255, 190, 70, 0.55) 55%, rgba(255, 190, 70, 0) 100%);
+}
+
+/* The drills. */
+.hl-fighter { bottom: 6px; width: 120px; height: 150px; transform-origin: 50% 100%; }
+.hl-post { left: calc(50% - 78px); bottom: 3px; width: 256px; height: 160px; transform-origin: 50% 96%; }
+.hl-blow { top: 48%; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; }
+.hl-array { left: calc(50% - 96px); bottom: -62px; width: 192px; transform: scaleY(0.3); opacity: 0.9; }
+.hl-array img { animation: hlTurn 40s linear infinite; }
+@keyframes hlTurn { to { transform: rotate(360deg); } }
+.hl-welling { left: calc(50% - 70px); bottom: 2px; width: 140px; height: 160px; opacity: 0.35; transform-origin: 50% 100%; background: radial-gradient(ellipse 50% 60% at 50% 78%, rgba(120, 236, 190, 0.5), rgba(120, 236, 190, 0)); }
+
+/* The desk. */
+.hl-desk { left: calc(50% - 142px); bottom: -12px; width: 284px; height: 132.5px; }
+.hl-page { position: absolute; left: 27.3%; width: 45.4%; top: 32.7%; height: 19.9%; overflow: hidden; }
+.hl-page span { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 30% 90% at 50% 50%, rgba(255, 236, 170, 0.95), rgba(255, 214, 120, 0)); mix-blend-mode: screen; }
+.hl-page span[data-dark] { background: radial-gradient(ellipse 30% 90% at 50% 50%, rgba(255, 130, 100, 0.95), rgba(224, 60, 40, 0)); }
+.hl-lamp { position: absolute; left: 85.45%; top: 13.5%; width: 0; height: 0; }
+.hl-lamp::before { content: ""; position: absolute; left: -64px; top: -76px; width: 128px; height: 128px; background: radial-gradient(closest-side, rgba(255, 190, 100, 0.42), rgba(255, 180, 90, 0.12) 55%, rgba(255, 180, 90, 0)); animation: hlLamp 5.2s ease-in-out infinite; }
+/* One small flame: blue at the wick, white at the heart, and it leans. */
+.hl-lamp i { position: absolute; left: -5px; bottom: 0; width: 10px; height: 25px; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: radial-gradient(ellipse 42% 46% at 50% 72%, #fffbe6 0 30%, rgba(255, 226, 130, 0.95) 62%, rgba(255, 168, 60, 0) 100%), linear-gradient(to top, rgba(120, 150, 255, 0.75), #ffb648 22%, #ff8f32 62%, rgba(255, 110, 40, 0.25)); filter: blur(0.5px); animation: hlFlame 2.9s ease-in-out infinite; }
+@keyframes hlFlame { 0%, 100% { transform: scaleY(1) skewX(0deg); } 22% { transform: scaleY(1.1) skewX(-3deg); } 45% { transform: scaleY(0.93) skewX(2.5deg); } 70% { transform: scaleY(1.06) skewX(4deg); } 86% { transform: scaleY(0.97) skewX(-1.5deg); } }
+@keyframes hlLamp { 0%, 100% { opacity: 0.85; } 35% { opacity: 1; } 65% { opacity: 0.78; } }
+
+@media (prefers-reduced-motion: reduce) { .hl-stone, .hl-afloat, .hl-orbit, .hl-array img, .hl-lamp i, .hl-lamp::before { animation: none; } }

@@ -52,6 +52,6 @@ fire lie (copy them to `src/components/ui/Brew.tsx`), then `to=<repo>`. `DRAFT=.
 minute): `python grounds.py out=<repo>/src/art`, `only=day,night,marble` for some of them.
 
 `stations.py` carves the rest of the crafting scenes in the same materials (`cauldron.py`'s `kit`): the stove and wok, the forge, the
-desk, and the Tempering Chamber's tub, sand, ring of fire, ice, sky stone, drum and needle. `python stations.py <names>` renders
+desk, the Tempering Chamber's bath, sand, ring of fire, ice, sky stone, drum and needle, the Archive's desk and the training post. `python stations.py <names>` renders
 them and prints where their mouths and fires lie (`STATIONS` in `src/components/ui/Brew.tsx`; the tub shares the scene's 150 × 130
-box), then `python stations.py to=<repo> [names]`; the tub, the sand and the ring are saved in a far and a near half.
+box), then `python stations.py to=<repo> [names]`; the bath, its sand and the ring are saved in a far and a near half.

@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
 import { CultivationStyles, InkBurst } from "./cultivationPieces";
+import { Piece } from "./playArt";
+import { boxIn, debris, play, sparks } from "../skills/sceneFx";
+import "../skills/gatherStage.css";
 
 /**
  * Sparring (Training Grounds drills and Body Tempering): a training post swings its arms at you. A ring
@@ -32,6 +35,8 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   const [results, setResults] = useState<Outcome[]>([]);
   const [waiting, setWaiting] = useState(true);
   const [pressed, setPressed] = useState(false);
+  const post = useRef<HTMLSpanElement>(null);
+  const fx = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<Outcome[]>([]);
   const strikeStart = useRef(performance.now() + 1200);
   const pointRef = useRef(0);
@@ -55,6 +60,22 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
     });
   };
 
+  /** The post takes it: it rocks back with chips flying, or swings on through your guard. */
+  const answer = (ok: boolean) => {
+    const at = POINTS[pointRef.current];
+    const s = boxIn(fx.current, fx.current);
+    const x = (at.x / 100) * s.w;
+    const y = (at.y / 100) * s.h;
+    const away = at.x < 50 ? 1 : -1;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const k = ok ? 2.6 * away : -3.4 * away;
+      play(post.current, [{ transform: "none" }, { transform: `rotate(${k}deg)`, offset: 0.18 }, { transform: `rotate(${-k * 0.45}deg)`, offset: 0.48 }, { transform: `rotate(${k * 0.16}deg)`, offset: 0.74 }, { transform: "none" }], { duration: 820, easing: "ease-out" });
+    }
+    if (!ok) return;
+    sparks(fx.current, x, y, "#ffe29a", 12);
+    debris(fx.current, x, y, s.h - 10, ["#a06f45", "#6a3d23", "#c99a62"], 8, -away as 1 | -1, "wood");
+  };
+
   const resolve = (ok: boolean) => {
     if (resolved.current || doneRef.current) return;
     resolved.current = true;
@@ -62,6 +83,7 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
     else haptic.fail();
     resultsRef.current = [...resultsRef.current, { at: pointRef.current, ok }];
     setResults(resultsRef.current);
+    answer(ok);
     setWaiting(true);
     if (resultsRef.current.length >= STRIKES) {
       window.setTimeout(finish, 450);
@@ -139,21 +161,11 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
       </div>
 
       <div className="mg-stage sp-stage aspect-[16/10] w-full max-w-[360px]" onPointerDown={parry} onPointerUp={() => setPressed(false)}>
-        <svg aria-hidden="true" viewBox="0 0 320 200" className="absolute inset-0 h-full w-full">
-          <TrainingPost />
-          {POINTS.map((q, i) => (
-            <circle
-              key={i}
-              cx={q.x * 3.2}
-              cy={q.y * 2}
-              r="9"
-              fill={i === point && !waiting ? "rgba(236,198,110,.22)" : "rgba(236,198,110,.07)"}
-              stroke="#ecc66e"
-              strokeOpacity={i === point && !waiting ? 0.95 : 0.3}
-              strokeWidth="1.6"
-            />
-          ))}
-        </svg>
+        <i aria-hidden="true" className="sp-floor" />
+        <span ref={post} aria-hidden="true" className="sp-post"><Piece id="dummy" className="h-full w-full" /></span>
+        {POINTS.map((q, i) => (
+          <i key={i} aria-hidden="true" className="sp-mark" data-on={i === point && !waiting ? "" : undefined} style={{ left: `${q.x}%`, top: `${q.y}%` }} />
+        ))}
         {!waiting && (
           <span
             aria-hidden="true"
@@ -171,6 +183,7 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
             size={last.ok ? 58 : 42}
           />
         )}
+        <div ref={fx} aria-hidden="true" className="gs-fx pointer-events-none absolute inset-0" />
       </div>
 
       <button
@@ -188,35 +201,19 @@ export const SparGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   );
 };
 
-/** A wooden training post on a stone base, three arms out (one high left, one right, one low left). */
-const TrainingPost: React.FC = () => (
-  <g>
-    <defs>
-      <linearGradient id="sp-wood" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor="#3a2716" />
-        <stop offset=".45" stopColor="#7a5432" />
-        <stop offset="1" stopColor="#3a2716" />
-      </linearGradient>
-    </defs>
-    <path d="M6 196 Q80 192.5 160 195 T314 195.5 L314 198.5 Q160 199.5 6 198.5 Z" fill="#111115" opacity=".75" />
-    <rect x="128" y="168" width="64" height="18" rx="3" fill="#4a4740" stroke="#111115" strokeWidth="1.2" />
-    <rect x="146" y="22" width="28" height="150" rx="9" fill="url(#sp-wood)" stroke="#111115" strokeWidth="1.4" />
-    <path d="M150 52 h20 M150 98 h20 M150 140 h20" stroke="#2a1c10" strokeWidth="1.1" strokeOpacity=".7" />
-    {/* High left, right, low left: each ends at its POINT */}
-    <path d="M148 60 L106 60" stroke="#6b482a" strokeWidth="11" strokeLinecap="round" />
-    <path d="M172 94 L221 94" stroke="#6b482a" strokeWidth="11" strokeLinecap="round" />
-    <path d="M148 132 L99 132" stroke="#6b482a" strokeWidth="11" strokeLinecap="round" />
-    <path d="M148 60 L106 60 M172 94 L221 94 M148 132 L99 132" stroke="#111115" strokeWidth="1" strokeOpacity=".5" fill="none" />
-  </g>
-);
-
 const SPAR_CSS = `
 .sp-stage { touch-action: manipulation; }
-.sp-ring {
-  position: absolute; width: 44px; height: 44px; border-radius: 50%;
-  border: 2.5px solid rgba(241, 238, 230, .85);
-  box-shadow: 0 0 10px rgba(0, 0, 0, .45);
-  will-change: transform; pointer-events: none;
+.sp-floor { position: absolute; left: 12%; right: 12%; bottom: 0; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 4, 6, .8), rgba(5, 4, 6, 0)); }
+.sp-post { position: absolute; inset: 0; transform-origin: 50% 96%; will-change: transform; }
+.sp-mark, .sp-ring { position: absolute; border-radius: 50%; pointer-events: none; }
+.sp-mark {
+  width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: .5; transform: scale(.82); transition: opacity 180ms ease, transform 180ms ease;
+  border: 1.5px solid #ecc66e; background: radial-gradient(circle, rgba(255, 232, 160, .55), rgba(236, 198, 110, .12) 70%); box-shadow: 0 0 0 1px rgba(20, 10, 6, .6);
 }
-.sp-ring[data-hot] { border-color: #ecc66e; box-shadow: 0 0 14px rgba(232, 185, 84, .6); }
+.sp-mark[data-on] { opacity: 1; transform: scale(1); box-shadow: 0 0 0 1px rgba(20, 10, 6, .6), 0 0 16px 3px rgba(255, 214, 120, .6); }
+.sp-ring {
+  width: 44px; height: 44px; will-change: transform;
+  border: 1.6px solid rgba(214, 244, 232, .95); box-shadow: 0 0 0 1px rgba(8, 20, 16, .5), 0 0 12px rgba(120, 220, 180, .5), inset 0 0 10px rgba(120, 220, 180, .35);
+}
+.sp-ring[data-hot] { border-color: #ffe29a; box-shadow: 0 0 0 1px rgba(40, 20, 6, .5), 0 0 18px 3px rgba(255, 210, 110, .85), inset 0 0 12px rgba(255, 210, 110, .5); }
 `;

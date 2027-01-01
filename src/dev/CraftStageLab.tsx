@@ -6,8 +6,9 @@ import "@fontsource/spectral/400.css";
 import "@fontsource/spectral/700.css";
 import "../index.css";
 import { CraftStage } from "../components/skills/CraftStage";
+import { DrillStage, StudyStage, TemperStage } from "../components/skills/HallStage";
 import { RewardFlyOverlay } from "../components/RewardFlyOverlay";
-import { PILLS } from "../data/gameData";
+import { PILLS, newGameState } from "../data/gameData";
 import { FORGE_RECIPES, SCROLL_RECIPES } from "../data/craftingData";
 import { DISHES } from "../data/skills/recipes";
 import { jobUnitsDue, type TimedJob } from "../data/timedActions";
@@ -16,12 +17,14 @@ import { SPIRIT_PETS } from "../data/skills/milestones";
 
 const hero = "/src/assets/images/hero_jade_blade_1794906357124.webp"; // served as a file by server.ts
 const TARGET: Record<string, string> = { cooking: DISHES[0].id, alchemy: PILLS[0].key, forge: FORGE_RECIPES[0].id, scribe: SCROLL_RECIPES[0].key };
-const game = { buildings: { alchemy_hall: 5, artifact_forge: 5, talisman_pavilion: 5, spirit_kitchen: 5, martial_arena: 5 }, lifeSkills: { pets: SPIRIT_PETS.map((x) => x.id) } } as unknown as GameState;
+const q = new URLSearchParams(location.search);
+const fresh = newGameState();
+const game = { ...fresh, companions: fresh.companions.map((c) => ({ ...c, recruited: true, staysInDomain: false })), buildings: { alchemy_hall: 5, artifact_forge: 5, talisman_pavilion: 5, spirit_kitchen: 5, martial_arena: 5 }, lifeSkills: { ...fresh.lifeSkills, pets: SPIRIT_PETS.map((x) => x.id) } } as unknown as GameState;
 
 const Stage: React.FC<{ station: TimedJob["station"]; ms: number; target?: string }> = ({ station, ms, target }) => {
   const make = (): TimedJob => {
     const now = Date.now();
-    return { id: String(now), station, targetId: target ?? TARGET[station], label: target ?? station, startedAt: now, durationMs: ms, endsAt: now + ms, count: 4 };
+    return { id: String(now), station, targetId: target ?? TARGET[station], label: target ?? station, startedAt: now, durationMs: ms, endsAt: now + ms, count: 4, subjectId: station === "training" ? q.get("who") ?? "sect" : undefined };
   };
   const [job, setJob] = useState<TimedJob>(make);
   useEffect(() => {
@@ -33,23 +36,27 @@ const Stage: React.FC<{ station: TimedJob["station"]; ms: number; target?: strin
   return (
     <div style={{ marginBottom: 16 }}>
       <div style={{ font: "12px sans-serif", color: "#555", marginBottom: 4 }}>{target ?? station}</div>
-      <CraftStage game={game} job={job} heroPortrait={hero} />
+      {station === "tempering" ? <TemperStage game={game} job={target === "rest" ? null : job} />
+        : station === "training" ? <DrillStage game={game} job={job} />
+        : station === "library" ? <StudyStage job={job} />
+        : <CraftStage game={game} job={job} heroPortrait={hero} />}
     </div>
   );
 };
 
 const Lab: React.FC = () => {
-  const q = new URLSearchParams(location.search);
   const ms = Number(q.get("ms") ?? 12000);
   const only = q.get("only");
-  // ?temper=1: one tempering trial of each kind.
-  if (q.get("temper")) {
-    const ids = ["hide_scrub", "iron_sand_bath", "core_infusion", "resin_steam", "qilin_marrow", "astral_horn_steeping", "nether_needles", "cinnabar_baptism", "frost_trial", "void_pressure", "kui_drum_trial"];
+  // ?halls=1: every tempering trial, the three drills, two studies, in two columns.
+  if (q.get("halls")) {
+    const all: [TimedJob["station"], string][] = [
+      ...["hide_scrub", "iron_sand_bath", "core_infusion", "resin_steam", "qilin_marrow", "astral_horn_steeping", "nether_needles", "cinnabar_baptism", "dragon_bone_forging", "frost_trial", "void_pressure", "kui_drum_trial", "rest"].map((id): [TimedJob["station"], string] => ["tempering", id]),
+      ["training", "sparring"], ["training", "blood_marrow"], ["training", "meridian_opening"],
+      ["library", "lotus_sutra"], ["library", "forbidden_manual"],
+    ];
     return (
-      <div style={{ width: 390, padding: 12, background: "var(--paper)", minHeight: "100vh" }}>
-        {ids.map((id) => (
-          <Stage key={id} station="tempering" target={id} ms={ms} />
-        ))}
+      <div style={{ width: 756, padding: 12, background: "var(--paper)", minHeight: "100vh", columns: 2, columnGap: 14 }}>
+        {all.filter(([, id]) => !only || only.split(",").includes(id)).map(([st, id]) => <div key={id} style={{ breakInside: "avoid" }}><Stage station={st} target={id} ms={ms} /></div>)}
         <RewardFlyOverlay />
       </div>
     );

@@ -24,7 +24,7 @@ import type { LiquidTone } from "../../fx/liquid";
 import { CarvedStation, STATIONS, Seal, cx, useBrewTone, type CarvedStationId } from "../ui";
 import { boxIn, dropItems, failWord, flakes, glyphRise, inkBlot, leap, lob, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
-import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
+
 import "../world/huntStage.css";
 import "./gatherStage.css";
 import "./craftStage.css";
@@ -39,7 +39,6 @@ const CRAFT_POSES: Partial<Record<JobStation, [string, string]>> = {
   alchemy: ["alchemy_channel", "alchemy_tend"],
   forge: ["forging_raise", "forging_strike"],
   scribe: ["scribing_dip", "scribing_write"],
-  tempering: ["tempering_stance", "tempering_strike"],
 };
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
@@ -51,14 +50,13 @@ const BACKDROP_FRAME: Partial<Record<JobStation, React.CSSProperties>> = {
   alchemy: { backgroundSize: "175%", backgroundPosition: "0% 35%" },
   forge: { backgroundSize: "150%", backgroundPosition: "0% 30%" },
   scribe: { backgroundSize: "150%", backgroundPosition: "15% 40%" },
-  tempering: { backgroundSize: "150%", backgroundPosition: "50% 40%" },
 };
 
 /** One beat of work (a toss, a palm push, a hammer blow, a brush stroke). */
 /** Holding up the finished piece lasts this long, and comes at most this often. */
 const YIELD_HOLD_MS = 1600;
 const YIELD_EVERY_MS = 8000;
-const BEAT_MS: Partial<Record<JobStation, number>> = { cooking: 1500, alchemy: 1800, forge: 1100, scribe: 1300, tempering: 1700 };
+const BEAT_MS: Partial<Record<JobStation, number>> = { cooking: 1500, alchemy: 1800, forge: 1100, scribe: 1300 };
 
 const svgUrl = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 /** Until dishes and tools are painted: a steaming bowl, a forged tool head. */
@@ -134,11 +132,6 @@ export interface CraftStageProps {
   className?: string;
 }
 
-/** Seated in a tempering tub: how far you sink, the step that centres the breather's stance on the tub (it is painted
- *  left of its picture's middle, its breath trailing right), a touch larger since only your head and shoulders show,
- *  and where the scene stops drawing you (px from its bottom: under the tub's rim, hidden by its staves). */
-const SOAK = { dx: 15, sink: 27.5, scale: 1.12, clip: 30 } as const;
-
 /** The skill each station trains (whose spirit pet keeps you company there). */
 const STATION_SKILL: Record<string, IdleSkillId> = { cooking: "cooking", alchemy: "alchemy", forge: "forging", scribe: "scribing", tempering: "tempering" };
 const MATE_CRAFT: Partial<Record<JobStation, IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
@@ -176,10 +169,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const stir = () => brew.current?.dispatchEvent(new Event("qi-surge"));
   const paper = useRef<HTMLDivElement | null>(null);
   const strokes = useRef<(SVGPathElement | null)[]>([]);
-  const temper = useRef<TemperRefs>({ prop: null, aura: null });
-  const theme = temperTheme(job?.targetId ?? "");
-  /** Soaking in a tub (set below, read by the beat): you sit in it, eyes closed, and no stance changes. */
-  const soakRef = useRef(false);
+
 
   const level = stationBuildingLevel(game, station);
   const building = STATION_BUILDING[station];
@@ -199,7 +189,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       play(mateRefA.current, STANCE_OUT, { duration: 1000, delay: 300 });
     }
     // The painted poses: the action pose shows through the middle of the beat.
-    if (poseRefA.current && poseRefB.current && !reduced && !soakRef.current && performance.now() >= holdUntil.current) {
+    if (poseRefA.current && poseRefB.current && !reduced && performance.now() >= holdUntil.current) {
       play(poseRefB.current, [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.32 }, { opacity: 1, offset: 0.75 }, { opacity: 0, offset: 0.82 }], { duration: 1000 });
       play(poseRefA.current, STANCE_OUT, { duration: 1000 });
     }
@@ -274,8 +264,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
         play(ingot.current, [{ opacity: 1, transform: "scale(1.45)" }, { opacity: 0.7, transform: "scale(1)" }], { duration: 520, easing: "ease-out" });
         if (!reduced) play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 2px, 0)", offset: 0.2 }, { transform: "translate3d(0, -0.5px, 0)", offset: 0.5 }, { transform: "none" }], { duration: 240 });
       }, 760 * 0.55);
-    } else if (station === "tempering") {
-      temperBeat(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current, reduced);
     } else if (station === "scribe") {
       // One stroke of the script goes down.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(5px, 3px, 0) rotate(3deg)", offset: 0.4 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
@@ -349,7 +337,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     // Now and then you hold up what you made (figures/gather/<skill>_yield), a moment before going on.
     const now = performance.now();
     const yp = poseRefYield.current;
-    if (yp && poseRefA.current && !reduced && !soakRef.current && now - lastShown.current > (last ? YIELD_HOLD_MS + 1000 : YIELD_EVERY_MS)) {
+    if (yp && poseRefA.current && !reduced && now - lastShown.current > (last ? YIELD_HOLD_MS + 1000 : YIELD_EVERY_MS)) {
       lastShown.current = now;
       holdUntil.current = now + YIELD_HOLD_MS;
       poseRefB.current?.getAnimations().forEach((a) => a.cancel());
@@ -382,8 +370,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       smoke(fx.current, ix, iy - 2, "rgba(232, 236, 240, 0.75)", reduced ? 3 : 8);
       puffs(fx.current, ix, iy, "drop", 8, "#dfeaf0");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
-    } else if (station === "tempering") {
-      temperDone(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
       play(paper.current, [{ opacity: 0 }, { opacity: 0.9, offset: 0.3 }, { opacity: 0 }], { duration: 1200 });
       const { x: px, y: py } = hotIn(sp);
@@ -456,7 +442,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     alchemy: { right: "12%", bottom: 5, width: 114, height: 109 },
     forge: { right: "3%", bottom: 4, width: 152, height: 117.5 },
     scribe: { right: "10%", bottom: 3, width: 130, height: 106.6 },
-    tempering: { left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 },
   };
   const mateSkill = MATE_CRAFT[station];
   const mate = mateSkill ? workmate(game, mateSkill) : undefined;
@@ -465,13 +450,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const matePoses = mate ? mateWorkPoses(mate.id, mateSkill, "tile") : undefined;
   // Your breather while the station is idle, and the finished piece held up now and then.
   const extra = heroExtraPoses(STATION_SKILL[station]);
-  // In a tempering tub you sit sunk to the chest in your breather's stance (eyes closed), between the tub's back and front.
-  const soak = station === "tempering" && theme.kind === "tub" && !!extra.rest;
-  soakRef.current = soak;
-  // Tempering's breather is painted left of its picture's middle (his breath trails right): stood on the chamber's
-  // spot, under the light and over his shadow, he is stepped across (the tub does its own centring).
-  const restStyle = station === "tempering" && !soak ? { ...extra.restStyle, transform: `translate3d(22px, 0, 0) ${extra.restStyle?.transform ?? ""}` } : extra.restStyle;
-  const resting = (!job || soak) && !!extra.rest;
+  const resting = !job && !!extra.rest;
   // The breather and the work stance cross-fade as an order ends or starts. With the Web Animations API, not a CSS
   // transition: a running transition outranks every animation, so the held-up piece could not hide them meanwhile.
   const wasResting = useRef(resting);
@@ -486,12 +465,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     play(poseRefA.current, [{ opacity: resting ? 1 : 0 }, { opacity: resting ? 0 : 1 }], { duration: 500, easing: "ease-in-out" });
     play(poseRefRest.current, [{ opacity: resting ? 0 : 1 }, { opacity: resting ? 1 : 0 }], { duration: 500, easing: "ease-in-out" });
   }, [resting, reduced]);
-  // On the ice, and in the ring of fire, you stand a little higher.
-  const stand = station === "tempering" && theme.kind === "ice" ? 18 : station === "tempering" && theme.kind === "fire" ? 14 : 8;
-  const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
+  const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%" };
 
   return (
-    <div className={cx("hs-stage gs-stage cs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", station === "tempering" && "cs-temper", className)} aria-hidden="true">
+    <div className={cx("hs-stage gs-stage cs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", className)} aria-hidden="true">
       <div ref={world} className="absolute inset-0">
         <div className="absolute inset-0 overflow-hidden">
           <div className="hs-tile gs-sky cs-sky" style={{ left: 0, width: "100%", backgroundImage: backdrop ? `url(${backdrop})` : undefined, ...BACKDROP_FRAME[station] }} />
@@ -499,15 +476,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
         <div className="hs-wash cs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
         {/* Warm light from the fire or furnace */}
-        {station !== "scribe" && (station !== "tempering" || theme.kind === "fire") && <div className="cs-warm absolute inset-0" />}
-        {/* The chamber: dim at the edges, a pool of lamplight on the floor where you stand. */}
-        {station === "tempering" && (
-          <>
-            <div className="tm-vignette absolute inset-0" />
-            <div className="tm-pool absolute" style={{ ["--tm-t" as string]: theme.kind === "rest" || theme.kind === "scrub" || theme.kind === "tub" || theme.kind === "drum" ? "#ffd9a0" : theme.light }} />
-          </>
-        )}
-
+        {station !== "scribe" && <div className="cs-warm absolute inset-0" />}
         <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
           {carved && <i className="cs-foot" />}
           {carved ? (
@@ -533,9 +502,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
                 </>
               )}
             </>
-          ) : (
-            <TemperBack theme={theme} refs={temper} />
-          )}
+          ) : null}
           {/* Steam and vapour rising (kitchen, cauldron) */}
           {(station === "cooking" || station === "alchemy") && (
             <div
@@ -567,18 +534,16 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
         )}
 
         {/* You */}
-        <div className={cx("absolute z-[2]", soak && "overflow-hidden")} style={soak ? { left: 0, right: 0, top: 0, bottom: SOAK.clip } : { left: HERO_LEFT[station], bottom: stand }}>
-         <div style={soak ? { position: "absolute", left: HERO_LEFT[station], bottom: 8 - SOAK.clip, transform: `translate3d(${SOAK.dx}px, ${SOAK.sink}px, 0) scale(${SOAK.scale})`, transformOrigin: "50% 100%" } : undefined}>
-          <div className="hs-shadow" style={{ width: station === "tempering" ? 88 : 70 }} />
+        <div className="absolute z-[2]" style={{ left: HERO_LEFT[station], bottom: 8 }}>
+          <div className="hs-shadow" style={{ width: 70 }} />
           <div ref={hero} style={{ transformOrigin: "50% 100%" }}>
             <div className="hs-idle">
               {poseA ? (
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
                   <img ref={poseRefA} src={poseA} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom", resting && "opacity-0")} />
                   {poseB && <img ref={poseRefB} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
-                  {extra.rest && <img ref={poseRefRest} src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom", !resting && "opacity-0")} style={restStyle} />}
+                  {extra.rest && <img ref={poseRefRest} src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom", !resting && "opacity-0")} style={extra.restStyle} />}
                   {extra.yield && <img ref={poseRefYield} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" style={extra.yieldStyle} />}
-                  {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" style={soak ? { transform: "translate3d(-24%, -12%, 0)" } : undefined} />}
                 </div>
               ) : (
                 <div className="hs-vignette relative" style={{ width: 80, height: 112 }}>
@@ -589,19 +554,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
                       <Seal glyph="主" tone="vermilion" size={38} />
                     </div>
                   )}
-                  {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
                 </div>
               )}
             </div>
           </div>
-         </div>
         </div>
-
-        {station === "tempering" && (
-          <div className="pointer-events-none absolute z-[2]" style={{ left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 }}>
-            <TemperFront theme={theme} refs={temper} />
-          </div>
-        )}
 
         {/* Your spirit pet of this craft keeps watch from the corner (as on the meditation card) */}
         <SpiritPetFigure

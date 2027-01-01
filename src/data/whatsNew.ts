@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -59,6 +59,20 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Peaks by day, stars by night",
         what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
         how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "chamber",
+        glyph: "煉",
+        title: "The Tempering Chamber",
+        what: "You sit in the trial now: a wide bronze-bound bath that steams in the colour of its brew, iron sand to the chest, a ring of fire, the frozen lake, silver needles, the void closing round you, the Thunder-Kui’s drum.",
+        how: ["Open **Sect › Training Grounds › Body** and start a session."],
+      },
+      {
+        id: "drills",
+        glyph: "武",
+        title: "Drills and studies you can watch",
+        what: "In the Training Grounds your people trade blows with one another, work the training post or draw Qi up through their channels. In the Archive you sit at the low desk, and the words lift off the slips. The training post and the fishing water are new in their games too.",
+        how: ["Begin a drill under **Train**, or a study in the **Archive Pavilion**."],
       },
       {
         id: "tempest",

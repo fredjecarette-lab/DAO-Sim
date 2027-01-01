@@ -59,3 +59,7 @@ minigames and game tables.
 desk, the Tempering Chamber's bath, sand, ring of fire, ice, sky stone, drum and needle, the Archive's desk and the training post. `python stations.py <names>` renders
 them and prints where their mouths and fires lie (`STATIONS` in `src/components/ui/Brew.tsx`; the tub shares the scene's 150 × 130
 box), then `python stations.py to=<repo> [names]`; the bath, its sand and the ring are saved in a far and a near half.
+
+`workshops.py` builds the room each craft stands in (`skills/CraftStage.tsx`) round that station: floor, walls and what hangs there, seen from as high as the station was, its model
+standing there unseen so its shadow and its fire's light fall on the boards. `python workshops.py [alchemy cooking forge scribe]` renders each twice (fire lit, fire out; about 10 minutes for all four; `SEE=1` leaves the
+station in), `python workshops.py to=<repo> [names]` paints them into `src/art/rooms` and prints how far each reaches from its station's middle (`ROOM`).

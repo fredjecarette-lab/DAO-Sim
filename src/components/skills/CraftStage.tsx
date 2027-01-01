@@ -35,6 +35,10 @@ import alchemy from "../../art/rooms/alchemy.webp";
 import cooking from "../../art/rooms/cooking.webp";
 import forge from "../../art/rooms/forge.webp";
 import scribe from "../../art/rooms/scribe.webp";
+import alchemyLit from "../../art/rooms/alchemy_lit.webp";
+import cookingLit from "../../art/rooms/cooking_lit.webp";
+import forgeLit from "../../art/rooms/forge_lit.webp";
+import scribeLit from "../../art/rooms/scribe_lit.webp";
 
 /** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
  *  beat as in the gathering scene. Until they are painted, your portrait stands in its vignette. */
@@ -47,10 +51,15 @@ const CRAFT_POSES: Partial<Record<JobStation, [string, string]>> = {
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
-/** The workshop each craft stands in (scripts/table-art/rooms.py), and the light its work throws on it. A hall still in
- *  ruins shows its ruins. */
-const ROOM: Partial<Record<JobStation, string>> = { cooking, alchemy, forge, scribe };
-const GLOW: Partial<Record<JobStation, string>> = { cooking: "#ff9a46", forge: "#ff7a30", scribe: "#ffd58a" };
+/** The workshop each craft stands in, built round its station (scripts/table-art/workshops.py prints `left` and `right`: how far
+ *  it reaches, in px, from the station's middle, so the floor and the shadow lie under it at every width): the room, and the
+ *  same room in the light of its fire. A hall still in ruins shows its ruins. */
+const ROOM: Partial<Record<JobStation, { art: string; lit: string; left: number; right: number }>> = {
+  alchemy: { art: alchemy, lit: alchemyLit, left: 340.2, right: 133.9 },
+  cooking: { art: cooking, lit: cookingLit, left: 341.2, right: 136.5 },
+  forge: { art: forge, lit: forgeLit, left: 349.5, right: 130.1 },
+  scribe: { art: scribe, lit: scribeLit, left: 335.5, right: 138.4 },
+};
 
 /** One beat of work (a toss, a palm push, a hammer blow, a brush stroke). */
 /** Holding up the finished piece lasts this long, and comes at most this often. */
@@ -437,12 +446,14 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const poseIds = CRAFT_POSES[station];
   const poseA = poseIds ? artFor("figures/gather", poseIds[0], "tile") : undefined;
   const poseB = poseIds ? artFor("figures/gather", poseIds[1], "tile") : undefined;
-  const SPOT: Record<string, React.CSSProperties> = {
-    cooking: { right: "10%", bottom: 5, width: 116, height: 105.7 },
+  const SPOT: Record<string, { right: string; bottom: number; width: number; height: number }> = {
+    cooking: { right: "10%", bottom: -5, width: 116, height: 105.7 },
     alchemy: { right: "12%", bottom: 5, width: 114, height: 109 },
-    forge: { right: "3%", bottom: 4, width: 152, height: 117.5 },
-    scribe: { right: "10%", bottom: 3, width: 130, height: 106.6 },
+    forge: { right: "3%", bottom: -4, width: 152, height: 117.5 },
+    scribe: { right: "10%", bottom: -8, width: 130, height: 106.6 },
   };
+  const room = ROOM[station];
+  const roomBox = room && { right: `calc(${SPOT[station].right} + ${SPOT[station].width / 2 - room.right}px)`, width: room.left + room.right };
   const mateSkill = MATE_CRAFT[station];
   const mate = mateSkill ? workmate(game, mateSkill) : undefined;
   const mateFigure = mate ? artFor("figures/companions", mate.id, "tile") : undefined;
@@ -468,15 +479,21 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%" };
 
   return (
-    <div className={cx("hs-stage gs-stage cs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", className)} aria-hidden="true">
-      <div ref={world} className="absolute inset-0">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className={cx("cs-room absolute inset-0", ruins && "cs-ruins")} style={{ backgroundImage: `url(${ruins ?? ROOM[station]})` }} />
-        </div>
-        {/* Warm light from the fire or furnace */}
-        <div className="cs-warm absolute inset-0" style={{ "--glow": GLOW[station] ?? (/^#/.test(brewTone) ? brewTone : "#5fe0b0") } as React.CSSProperties} />
+    <div className={cx("hs-stage gs-stage cs-stage relative h-[184px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", className)} aria-hidden="true">
+      <div ref={world} className="cs-world absolute inset-y-0 left-0 right-0 mx-auto">
+        {ruins ? (
+          <div className="cs-ruins absolute inset-0" style={{ backgroundImage: `url(${ruins})` }} />
+        ) : room ? (
+          <>
+            <img src={room.art} alt="" decoding="async" className="cs-room" style={roomBox} />
+            {/* The light of the fire on the boards and the walls */}
+            <img src={room.lit} alt="" decoding="async" className="cs-room cs-lit" style={roomBox} />
+          </>
+        ) : null}
+        {/* What stands in the cauldron shines in its own colour */}
+        {station === "alchemy" && job && <div className="cs-warm absolute inset-0" style={{ "--glow": /^#/.test(brewTone) ? brewTone : "#5fe0b0" } as React.CSSProperties} />}
         <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
-          {carved && <i className="cs-foot" />}
+          {carved && ruins && <i className="cs-foot" />}
           {carved ? (
             // The carved station, what it holds and its fire live in it; the hot ingot or the sheet's glow on top.
             <>
@@ -516,7 +533,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
 
         {/* The companion working beside you (game/workTogether.ts), a step behind */}
         {mateFigure && (
-          <div className="pointer-events-none absolute z-[1]" style={{ left: `calc(${HERO_LEFT[station]} - 58px)`, bottom: 14 }}>
+          <div className="pointer-events-none absolute z-[1]" style={{ left: `calc(${HERO_LEFT[station]} - 54px)`, bottom: 26 }}>
             <div className="hs-shadow" style={{ width: 52 }} />
             <div className="hs-idle" style={{ animationDelay: "-1.1s" }}>
               {matePoses ? (

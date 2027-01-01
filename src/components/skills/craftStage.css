@@ -5,7 +5,7 @@
 .cs-script path { stroke: #a8271a; }
 /* A station's light (CraftStage): the hot ingot, the sheet as a stroke goes down. */
 .cs-painted-glow { background: radial-gradient(closest-side, var(--glow), transparent); mix-blend-mode: screen; opacity: 0.7; }
-.cs-warm { background: radial-gradient(44% 74% at 76% 62%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 100%); animation: csWarm 5s ease-in-out infinite; }
+.cs-warm { background: radial-gradient(34% 62% at 74% 50%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 100%); animation: csWarm 5s ease-in-out infinite; }
 @keyframes csWarm { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
 
 @keyframes csFlicker { 0%, 100% { opacity: 0.85; } 40% { opacity: 1; } 70% { opacity: 0.7; } }
@@ -44,14 +44,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-warm, .cs-steam i { animation: none; }
+  .cs-warm, .cs-lit, .cs-steam i { animation: none; }
   .cs-steam i { opacity: 0; }
 }
 
-/* The workshop behind: baked in its own dim light (scripts/table-art/rooms.py), no live filter. */
-.cs-stage { background: #15151a; }
-.cs-room { background-size: cover; background-position: 50% 50%; will-change: transform; }
-.cs-ruins { filter: brightness(0.5) saturate(0.6); }
+/* The workshop round the station (scripts/table-art/workshops.py): the room, and over it the same room in its fire's light.
+   No wider than the room was built: a wide screen has the dark either side. */
+.cs-stage { background: #0e0d11; }
+.cs-world { max-width: 446px; }
+@media (min-width: 490px) { .cs-world { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }
+/* Feet on the boards: a tight shadow right under them. */
+.cs-stage .hs-shadow { bottom: -1px; height: 9px; background: radial-gradient(closest-side, rgba(5, 4, 6, 0.8), rgba(5, 4, 6, 0)); }
+.cs-room { position: absolute; bottom: 0; height: 184px; max-width: none; }
+.cs-lit { animation: csLit 3.4s ease-in-out infinite; }
+@keyframes csLit { 0%, 100% { opacity: 0.86; } 22% { opacity: 1; } 41% { opacity: 0.8; } 63% { opacity: 0.97; } 80% { opacity: 0.84; } }
+.cs-resting .cs-lit { animation: none; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.cs-ruins { background-size: cover; background-position: 50% 50%; filter: brightness(0.5) saturate(0.6); }
 
 /* The light a finished pill rises in, soft all round on the dark. */
 .cs-stage .cs-column { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 236, 170, 0.8), rgba(255, 236, 170, 0)); -webkit-mask-image: none; mask-image: none; }

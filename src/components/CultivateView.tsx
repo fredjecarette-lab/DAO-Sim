@@ -19,7 +19,7 @@ import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
 import { useGameNav } from "./shell/navContext";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm, WalkMood } from "../types/game";
-import { Button, DaoWait, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
+import { Button, DaoWait, FadeSwitch, InkIcon, Panel, ProgressBar, QiBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -30,7 +30,11 @@ import { PathView } from "./cultivation/PathView";
 import { MeridiansView } from "./cultivation/MeridiansView";
 import { BreakthroughNeedChips } from "./cultivation/BreakthroughNeeds";
 import { SpotSheet } from "./cultivation/SpotSheet";
+import { SeclusionScene } from "./cultivation/SeclusionScene";
 import { SeclusionSheet } from "./cultivation/SeclusionSheet";
+import { Portrait } from "./companions/shared";
+import { flushSync } from "react-dom";
+import { swapGlide } from "../utils/foldMotion";
 import { formatQi, formatRate } from "./cultivation/format";
 import { layerKey, layerLabel, layerProgress } from "../data/cultivation/layers";
 import { getMeditationSpot } from "../data/skills/inner";
@@ -236,6 +240,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const c = gameState.cultivation;
   const secluded = inSeclusion(gameState);
   const seclusion = c.seclusion;
+  const doorGuard = seclusion?.guardId ? gameState.companions.find((x) => x.id === seclusion.guardId) : undefined;
+  // Shutting the door and opening it: the cave takes the place of the Abode and the page below glides.
+  const abodeHead = useRef<HTMLDivElement>(null);
+  const glideAbode = (apply: () => void) => (abodeHead.current ? swapGlide(abodeHead.current, () => flushSync(apply), 0.8) : apply());
   const spot = getMeditationSpot(gameState.lifeSkills.meditationSpot);
   const density = spotDensity(gameState, spot);
   // A fate encounter just answered: its outcome stays on the page until closed (or the next one is drawn).
@@ -277,9 +285,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         (c) => c.id === gameState.favoriteCompanionId && c.recruited && c.gender === "female"
       ) ?? null
     : null;
-  const unreadId = gameState.unreadCompanionIds?.[0];
-  const unreadComp = unreadId ? gameState.companions.find((c) => c.id === unreadId) ?? null : null;
-  const unreadMsg = unreadComp ? (gameState.chatHistory[unreadComp.id] ?? []).slice(-1)[0] : undefined;
 
   // One reading of the breakthrough for the ring, this card, the Path and the slip (data/breakthrough.ts).
   const readiness = breakthroughReadiness(gameState);
@@ -314,20 +319,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         variant="primary"
         size="lg"
         block
-        disabled={secluded}
         onClick={onMeditate}
         icon={<InkIcon name="cultivate" size={20} />}
       >
-        {secluded ? "Sealed in seclusion" : "Meditate"}
-        {!secluded && <span className="font-semibold tabular-nums text-[#ffd9c9]">+{formatQi(tapQi)} Qi</span>}
+        Meditate
+        <span className="font-semibold tabular-nums text-[#ffd9c9]">+{formatQi(tapQi)} Qi</span>
       </Button>
     ) : (
-      <SmallAction
-        label="Meditate"
-        sub={secluded ? "Sealed" : `+${formatQi(tapQi)} Qi`}
-        disabled={secluded}
-        onClick={onMeditate}
-      />
+      <SmallAction label="Meditate" sub={`+${formatQi(tapQi)} Qi`} onClick={onMeditate} />
     );
   const fulfilledMandates = gameState.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
   const statusRows: React.ReactNode[] = [];
@@ -386,27 +385,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       <FadeSwitch switchKey={subView} index={CULTIVATE_SUBVIEWS.indexOf(subView)}>
         {subView === "abode" && (
           <div className="space-y-4">
-            {unreadComp && (
-              <button
-                type="button"
-                onClick={() => onOpenCompanionChat(unreadComp.id)}
-                className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
-              >
-                <DaoImg
-                  src={smallArt(unreadComp.portraitUrl) ?? unreadComp.portraitUrl}
-                  alt=""
-                  className="h-9 w-9 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-bold text-ink">{unreadComp.name} is waiting</span>
-                  <span className="line-clamp-2 text-[11.5px] italic leading-snug text-ink-3">
-                    {unreadMsg?.text.replace(/\*/g, "") ?? "A private word outside your lantern screen…"}
-                  </span>
-                </span>
-                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Answer ›</span>
-              </button>
-            )}
-
             {activeEvent && (
               <div ref={fateRef}>
               <Panel animate aria-label="Fate encounter">
@@ -475,30 +453,41 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
             {/* Abode: illustration, idle Qi, one main action, two quiet ones */}
             <Panel padding="none" animate>
-              <div className="relative h-28 w-full bg-lacquer-2">
-                {!abodeImgError ? (
-                  <DaoImg
-                    src={artFor("seasons", currentSeason(), "mid") ?? ABODE_IMAGE}
-                    alt="Immortal Cave Abode overlooking misty peaks"
-                    onError={() => setAbodeImgError(true)}
-                    className="h-full w-full object-cover"
+              <div ref={abodeHead} className="bg-lacquer-2">
+                {secluded && seclusion ? (
+                  <SeclusionScene
+                    painting={artFor("seasons", currentSeason(), "mid") ?? ABODE_IMAGE}
+                    startedAt={seclusion.startedAt}
+                    endsAt={seclusion.endsAt}
+                    onLeave={() => glideAbode(cult.actions.leaveSeclusion)}
                   />
                 ) : (
-                  <div className="ink-mountains h-full w-full opacity-30" />
+                  <div className="relative h-28 w-full">
+                    {!abodeImgError ? (
+                      <DaoImg
+                        src={artFor("seasons", currentSeason(), "mid") ?? ABODE_IMAGE}
+                        alt="Immortal Cave Abode overlooking misty peaks"
+                        onError={() => setAbodeImgError(true)}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="ink-mountains h-full w-full opacity-30" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/95 via-[#16171c]/50 to-transparent" />
+                    <SeasonWeather count={10} sun={["73%", "24%"]} />
+                    {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
+                    {/* Your Lotus Toad, if you have it, keeps the cave company */}
+                    <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
+                    <div className="absolute bottom-3 left-3.5 right-[72px]">
+                      <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-[#efd9a6] [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+                        {activeTech.name}
+                      </p>
+                      <h2 className="font-heading text-[22px] font-bold leading-tight text-[#faf3e3]">
+                        Immortal Cave Abode
+                      </h2>
+                    </div>
+                  </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
-                <SeasonWeather count={10} sun={["73%", "24%"]} />
-                {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
-                {/* Your Lotus Toad, if you have it, keeps the cave company */}
-                <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
-                <div className="absolute bottom-3 left-3.5 right-[72px]">
-                  <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
-                    Method · {activeTech.name}
-                  </p>
-                  <h2 className="font-heading text-[22px] font-bold leading-tight text-[#faf3e3]">
-                    Immortal Cave Abode
-                  </h2>
-                </div>
               </div>
 
               <div className="p-3.5" data-abode-work="">
@@ -528,10 +517,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         ? `Next layer in ${formatDuration(nextLayerMs)}`
                         : `${Math.round(lp.frac * 100)}%`}
                     </p>
-                    <ProgressBar
+                    <QiBar
                       className="mt-1.5"
-                      size="sm"
-                      value={qi / Math.max(1, realm.maxQi)}
+                      level={qi / Math.max(1, realm.maxQi)}
                       tone={canBreak ? "gold" : "jade"}
                       label={`Realm Qi ${formatQi(qi)} of ${formatQi(realm.maxQi)}`}
                     />
@@ -541,41 +529,31 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSpotsOpen(true)}
-                  className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
-                >
-                  <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone="ink" size={26} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12px] font-semibold text-ink">{spot.name}</span>
-                    <span className="block truncate text-[11px] text-ink-3">
-                      {spotElementLabel(spot)} Qi · density ×{density.total.toFixed(2)}
+                {secluded && seclusion ? (
+                  <div className="mt-2.5 flex min-h-[44px] items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5">
+                    {doorGuard ? <Portrait c={doorGuard} round className="h-8 w-8 shrink-0" /> : <Seal glyph="閉" tone="ink" size={26} />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[12px] font-semibold text-ink">{doorGuard ? `${doorGuard.name} keeps the door` : "The door is sealed"}</span>
+                      <span className="block truncate text-[11px] tabular-nums text-ink-3">
+                        +{formatQi(seclusion.bonusQi)} bonus Qi · {(seclusion.risk * 100).toFixed(1)}% risk
+                      </span>
                     </span>
-                  </span>
-                  <span className="shrink-0 text-[12px] font-bold cta-link text-vermilion">Spots ›</span>
-                </button>
-
-                {secluded && seclusion && (
-                  <div className="anim-unroll mt-2.5 rounded-lg border-l-4 border-vermilion bg-paper-4 px-3 py-2">
-                    <div className="flex items-center gap-2.5">
-                      <Seal glyph="閉" tone="vermilion" size={28} />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-bold text-ink">In seclusion</p>
-                        <p className="truncate text-[11.5px] tabular-nums text-ink-3">
-                          {formatDuration(seclusion.endsAt - Date.now())} left · +{formatQi(seclusion.bonusQi)} bonus Qi
-                          {seclusion.guardId ? ` · guarded` : ""}
-                        </p>
-                      </div>
-                    </div>
-                    <TimedBar className="mt-1.5" size="sm" tone="violet" startedAt={seclusion.startedAt} endsAt={seclusion.endsAt} label="Seclusion progress" />
-                    <div className="mt-1.5 flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] tabular-nums text-ink-3">Deviation risk {(seclusion.risk * 100).toFixed(1)}%</span>
-                      <Button variant="quiet" size="sm" onClick={cult.actions.leaveSeclusion}>
-                        Leave early
-                      </Button>
-                    </div>
                   </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setSpotsOpen(true)}
+                    className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
+                  >
+                    <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone="ink" size={26} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[12px] font-semibold text-ink">{spot.name}</span>
+                      <span className="block truncate text-[11px] text-ink-3">
+                        {spotElementLabel(spot)} Qi · density ×{density.total.toFixed(2)}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-[12px] font-bold cta-link text-vermilion">Spots ›</span>
+                  </button>
                 )}
 
                 {/* Phase 7: Meditation skill + the running gathering action */}
@@ -633,25 +611,30 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       </span>
                     </Button>
                   ) : (
-                    meditateButton(true)
+                    !secluded && meditateButton(true)
                   )}
                   <div className="grid-fill-3">
-                    {heroBreak && meditateButton(false)}
-                    <SmallAction label="Breathe" sub="Bonus Qi" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
-                    <SmallAction
-                      label="Absorb"
-                      sub={absorb.kept <= 0 ? "Qi full" : `${formatQi(absorb.cost)} stones`}
-                      disabled={secluded || gameState.stones < absorb.cost || absorb.kept <= 0}
-                      onClick={cult.actions.absorb}
-                      title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.kept)} Qi`}
-                    />
-                    <SmallAction
-                      label="Seclusion"
-                      sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? (REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "A higher realm") : "1–8 hours"}
-                      locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
-                      disabled={secluded || realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
-                      onClick={() => setSeclusionOpen(true)}
-                    />
+                    {/* Shut away, what is sealed is not shown. */}
+                    {!secluded && (
+                      <>
+                        {heroBreak && meditateButton(false)}
+                        <SmallAction label="Breathe" sub="Bonus Qi" onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
+                        <SmallAction
+                          label="Absorb"
+                          sub={absorb.kept <= 0 ? "Qi full" : `${formatQi(absorb.cost)} stones`}
+                          disabled={gameState.stones < absorb.cost || absorb.kept <= 0}
+                          onClick={cult.actions.absorb}
+                          title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.kept)} Qi`}
+                        />
+                        <SmallAction
+                          label="Seclusion"
+                          sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? (REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "A higher realm") : "1–8 hours"}
+                          locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
+                          disabled={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
+                          onClick={() => setSeclusionOpen(true)}
+                        />
+                      </>
+                    )}
                     <SmallAction
                       label="Seek Fate"
                       icon={<Compass className="h-3.5 w-3.5 text-gold" />}
@@ -862,7 +845,11 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         open={seclusionOpen}
         onClose={() => setSeclusionOpen(false)}
         game={gameState}
-        onStart={cult.actions.startSeclusion}
+        onStart={(...order) => {
+          // The scene is there, in view, as the sheet draws away from over it.
+          flushSync(() => cult.actions.startSeclusion(...order));
+          if (abodeHead.current) bringToTop(abodeHead.current);
+        }}
       />
     </div>
   );

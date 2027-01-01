@@ -324,16 +324,16 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       transition={{ duration: GLIDE_IN, ease: EASE_GLIDE }}
       style={{
         top: "var(--topbar-bottom, 0px)",
-        backgroundColor: "var(--paper)",
+        backgroundColor: "var(--ground-top)",
         willChange: "transform, opacity",
         backfaceVisibility: "hidden",
-        backgroundImage:
-          "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, var(--paper-4) 0%, var(--paper) 55%, var(--paper-3) 100%)",
+        // The same ground as every page (index.css); a book brings its own paper.
+        ...(!style && { backgroundImage: "var(--ground)", backgroundSize: "cover", backgroundPosition: "center top" }),
         ...style,
       }}
     >
       {/* The page's own title strip, in paper under the lacquer top bar (like a sheet's header). */}
-      <header data-app-topbar="" className="ui-sheet-head relative shrink-0 bg-paper-2/80">
+      <header data-app-topbar="" className={`ui-sheet-head relative shrink-0 ${style ? "bg-paper-2/80" : ""}`}>
         <div className="mx-auto flex w-full max-w-3xl items-center gap-2 py-1.5 pl-4 pr-2">
           <div className="min-w-0 flex-1 leading-tight">
             <h2 className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">{title}</h2>
@@ -361,7 +361,6 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
         </div>
       ) : (
         <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-          <div aria-hidden="true" className="ink-mountains pointer-events-none absolute inset-x-0 top-0 aspect-[20/9] opacity-70" />
           <div
             className="relative mx-auto w-full max-w-3xl px-4 pt-3"
             style={{ paddingBottom: "calc(24px + var(--safe-bottom))" }}

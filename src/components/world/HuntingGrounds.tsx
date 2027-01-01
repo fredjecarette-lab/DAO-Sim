@@ -56,7 +56,7 @@ import { PlaceBanner, Tag } from "./parts";
 import { useSleek } from "../../utils/uiStyle";
 import { GatheredHere } from "./GatheredHere";
 import { formatEta, xpRate } from "../../game/xpTracker";
-import { XpDrops } from "../skills/XpDrops";
+import { SkillXpStrip } from "../skills/skillUi";
 import { GazetteerStrip } from "./Gazetteer";
 import { gazetteerReady } from "../../game/gazetteers";
 import { featureOpen } from "../../game/storyUnlocks";
@@ -654,20 +654,18 @@ const ActiveHunt: React.FC<{
               <Tag tone="violet">{Math.round(grove.gearDropChance * 100)}% gear</Tag>
             </div>
           )}
-          {/* The XP tracker for your style (game/xpTracker.ts): its pace here and when it levels. */}
+          {/* Your style's level; its pace here and when it levels are a tap away (game/xpTracker.ts). */}
           {styleRate && (
-            <div className="xp-pace relative mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold tabular-nums text-jade">
-              {/* XP drops for your style rise from its pace line as each kill teaches it. */}
-              <XpDrops skill={m.style} xp={game.skillXp[m.style] ?? 0} className="pointer-events-none absolute -top-1 right-0 z-[6] flex -translate-y-full flex-col items-end gap-0.5" />
-              <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
-              {/* Whole, on two lines if need be: the phone cut the time to the next level off (owner, Dec 2026). */}
-              <span className="whitespace-nowrap">≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h{styleRate.msToNext !== null && " ·"}</span>
-              {styleRate.msToNext !== null && <span className="whitespace-nowrap">Lv.{styleRate.nextLevel} in {formatEta(styleRate.msToNext)}</span>}
-              {/* Like crafting's "outgrown": this creature teaches less once you're past it (martialEngine.huntXpFade). */}
-              {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
-                <Tag className="shrink-0">{fp.xpFade < 1 ? "Outgrown" : "Quick kill"} · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>
-              )}
-            </div>
+            <SkillXpStrip
+              className="mt-1.5"
+              compact
+              label={STYLE_META[m.style].name}
+              xp={game.skillXp[m.style] ?? 0}
+              rate={styleRate}
+              skill={m.style}
+              // Like crafting's "outgrown": this creature teaches less once you're past it (martialEngine.huntXpFade).
+              more={fp.xpFade < 1 || fp.xpPace < 0.9 ? [{ label: fp.xpFade < 1 ? "Outgrown" : "Quick kill", value: `${Math.round(fp.xpFade * fp.xpPace * 100)}% XP` }] : undefined}
+            />
           )}
         </div>
         <Button variant="ghost" size="sm" onClick={onStop}>

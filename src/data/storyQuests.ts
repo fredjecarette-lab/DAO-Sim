@@ -2324,7 +2324,7 @@ export const REALM_UNLOCK_ROADMAP: {
     realmIndex: 2,
     title: "Qi Condensation II",
     unlocks:
-      "Companion Mentoring (Train/Corrupt) · Small Intestine & Bladder Meridians",
+      "Guiding companions (Light or Shadow) · Small Intestine & Bladder Meridians",
   },
   {
     realmIndex: 3,

@@ -19,17 +19,18 @@ def sheet(h,m,g,d,p,mask,z=0):
     for n,q in (('g',g),('d',d),('p',p)):
         a=o.data.attributes.new(n,'FLOAT','POINT');a.data.foreach_set('value',q.reshape(-1)[v].astype(np.float32))
     return o
-def ring():
-    reset(560,560,80);t=(R-r0)/(r1-r0);n=12;k=2*np.pi/n
+def ring(r0=r0,out='wait_ring'):
+    reset(560,560,80);t=(R-r0)/(r1-r0);q_=(r1-r0)/.25;mid=(r0+r1)/2-.007*q_;n=round(12/q_);k=2*np.pi/n
     # a curl of cloud in every twelfth, its tail running on into the next, between two threads of gold
-    a=(T%k)/k;u=(a-.42)*k*.86;v=R-.853;q=np.hypot(u,v);th=np.arctan2(v,u);arm=np.abs(((q-.0135*th/np.pi*1.0-.005)/.027+.5)%1-.5)*.027
+    a=(T%k)/k;u=(a-.42)*k*.86/q_;v=(R-mid)/q_;q=np.hypot(u,v);th=np.arctan2(v,u);arm=np.abs(((q-.0135*th/np.pi*1.0-.005)/.027+.5)%1-.5)*.027
     curl=(arm<.0062)&(q<.068);tail=np.zeros_like(R,bool)
     for s in (0,1):
-        w=(a+s-.42)*k;x=np.clip((w-.03)/.42,0,1);c=.853-.070*np.cos(x*np.pi)*(1-.15*x)-.0;tail|=(np.abs(R-c)<.0085*(1-x)**.6+.0012)&(w>.0)&(w<.45)
-    cl=bevel((curl|tail).astype(float),7);line=lambda r,w:np.sqrt(np.clip(1-((R-r)/w)**2,0,1))
-    gi=line(r0+.022,.017);go=line(r1-.024,.019);body=.10*np.sqrt(np.clip(1-(2*t-1)**8,0,1));h=body+.034*cl+.030*(gi+go)
+        w=(a+s-.42)*k/q_;x=np.clip((w-.03)/.42,0,1);c=-.070*np.cos(x*np.pi)*(1-.15*x);tail|=(np.abs((R-mid)/q_-c)<.0085*(1-x)**.6+.0012)&(w>.0)&(w<.45)
+    cl=bevel((curl|tail).astype(float),max(3,7*q_));line=lambda r,w:np.sqrt(np.clip(1-((R-r)/w)**2,0,1))
+    gi=line(r0+.022*q_,.017*q_);go=line(r1-.024*q_,.019*q_);body=.10*q_*np.sqrt(np.clip(1-(2*t-1)**8,0,1));h=body+(.034*cl+.030*(gi+go))*q_
     g=np.clip((gi>0)*1.+(go>0)*1.,0,1);j=jade('wt',srgb('#046b3c'),srgb('#1fa468'),srgb('#8fe6b8'),scale=2.6);b=next(q for q in j.node_tree.nodes if q.type=='BSDF_PRINCIPLED');b.inputs['Coat Weight'].default_value=.12;b.inputs['Specular IOR Level'].default_value=.12  # its gloss is the still layer
-    sheet(h,j,g,(1-ND.gaussian_filter(cl,2))*(1-g)*.62,cl*.8,(R>r0+.005)&(R<r1-.006));cam(W);air(.42);even(1.7);render('out/wait_ring.png')
+    sheet(h,j,g,(1-ND.gaussian_filter(cl,2*q_))*(1-g)*.62,cl*.8,(R>r0+.005)&(R<r1-.006));cam(W);air(.42);even(1.7);render(f'out/{out}.png')
+def halo():ring(.865,'wait_halo')   # the same ring, slim: round the Sovereign at a breakthrough (crown.py puts it in src/art/play)
 def seal():
     reset(560,560,96);G=glyph('道',N,.40,.5,.49);gm=bevel(G,9);e=.635;rim=np.sqrt(np.clip(1-((R-(e-.032))/.030)**2,0,1));thr=np.sqrt(np.clip(1-((R-.535)/.007)**2,0,1))
     dome=.13*np.sqrt(np.clip(1-(R/e)**2*.80,0,1));h=dome+.050*ND.gaussian_filter(gm,1.4)+.05*rim+.012*thr;g=np.clip((G>.4)*1.+(rim>0)+(thr>0),0,1)

@@ -139,7 +139,7 @@ export const LightLanternSheet: React.FC<{
                 className={cx(
                   "lantern-tile pressable relative flex w-full flex-col items-center rounded-lg border border-ink-2/20 bg-paper-4 px-1 pb-1.5 pt-2 text-center",
                   lit && "lantern-tile-lit",
-                  xp <= 0 && "opacity-50"
+                  xp <= 0 && "opacity-75"
                 )}
               >
                 {lit && (

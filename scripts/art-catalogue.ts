@@ -127,7 +127,6 @@ function catalogueSlots(): Record<string, string[]> {
     // The Unwritten (game/unwritten.ts): Choosing and the violet thread, per companion: UNWRITTEN_BRIEF.md.
     unwritten: Object.keys(UNWRITTEN).flatMap((id) => [`${id}_3`, id]),
     maps: ["world", ...SECT_STYLES],
-    cultivation: ["meridian_body"],
     minigames: MINIGAMES,
     "minigames/garden": ["weed", "dry", "ripe", "done"],
     creatures: uniq(ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => m.id))),

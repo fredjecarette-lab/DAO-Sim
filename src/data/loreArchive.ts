@@ -4,6 +4,7 @@ import { playKeys, THEN_FACE } from "../game/realmHall";
 import { CONCORD_SCENES } from "./concord";
 import { coupleEarned, couplePaintings, couples } from "../game/couples";
 import { artFor, artUrls, rawArt } from "./artRegistry";
+import { FIRST_HEARTHS } from "./firstHearths";
 import { realmHallOf } from "./realmHalls";
 import { realmNightsOf } from "./realmNights";
 import { unwrittenNightOf } from "./unwrittenNights";
@@ -1017,6 +1018,27 @@ function buildEntries(state: GameState): LoreArchiveEntry[] {
   // =========================================================================
   // 4. HERBS, ELIXIRS & RELICS
   // =========================================================================
+  for (const h of FIRST_HEARTHS) {
+    entries.push({
+      id: `hearth_${h.art}`,
+      category: "alchemy_relics",
+      subCategory: "The First Hearths",
+      title: h.title,
+      subtitle: h.subtitle,
+      regionOrOrigin: h.stands,
+      threatOrTier: "Kept since the rebuilding",
+      unlocked: (state.buildings[h.hall] ?? 0) > 0,
+      unlockHint: `Raise the ${h.hallName}`,
+      summary: h.summary,
+      loreText: h.lore,
+      traitsOrSpecs: h.marks,
+      spoilsOrEffects: "",
+      imageUrl: artFor("props/craft", h.art, "mid"),
+      cutout: true,
+      accentColor: "amber",
+    });
+  }
+
   for (const [cropKey, crop] of Object.entries(CROPS) as [CropKey, (typeof CROPS)[CropKey]][]) {
     const growSec = Math.round(crop.time / 1000);
     entries.push({

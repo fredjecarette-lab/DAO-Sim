@@ -1,0 +1,32 @@
+/* The Abode in seclusion (SeclusionScene.tsx). Dark in both themes, like the painting it stands in. */
+.sec-scene { position: relative; height: 268px; overflow: hidden; background: #0c0e14; }
+.sec-cave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; transform: scale(1.15); }
+.sec-dark {
+  position: absolute; inset: 0;
+  background: radial-gradient(58% 62% at 50% 43%, rgba(16, 34, 34, 0.1), rgba(10, 12, 18, 0.72) 68%, rgba(8, 9, 14, 0.94)),
+    linear-gradient(to top, rgba(8, 9, 14, 0.92), rgba(8, 9, 14, 0) 40%);
+}
+.sec-wheel { position: absolute; left: 50%; top: 31px; width: 172px; height: 172px; margin-left: -86px; animation: secIn 1.1s cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes secIn { from { opacity: 0.7; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.sec-wheel > * { position: absolute; }
+.sec-glow { inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(126, 232, 190, 0.34), rgba(126, 232, 190, 0.1) 55%, transparent); animation: secBreathe 7.2s ease-in-out infinite; }
+@keyframes secBreathe { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+.sec-dial { left: -10%; top: -10%; width: 120%; height: 120%; opacity: 0.85; animation: secTurn 160s linear infinite; }
+@keyframes secTurn { to { transform: rotate(360deg); } }
+.sec-arc { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sec-bead { inset: 0; }
+.sec-bead i { position: absolute; left: 50%; top: 4%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6da, #ecc66e 55%, #a8792c); box-shadow: 0 0 9px rgba(236, 198, 110, 0.8); }
+.sec-pearl { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; animation: secDraw 7.2s cubic-bezier(0.45, 0, 0.7, 0.6) infinite backwards; }
+@keyframes secDraw {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(150px) scale(1.15); }
+  22% { opacity: 0.95; }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; transform: rotate(calc(var(--a) + 70deg)) translateX(14px) scale(0.45); }
+}
+.sec-seated { left: 19%; top: 15%; width: 62%; }
+.sec-leave { min-height: 44px; margin: -10px -6px -10px 0; padding: 0 6px; flex: none; font-size: 13px; font-weight: 700; color: #ecd9ac; }
+html[data-idle] :is(.sec-glow, .sec-dial, .sec-pearl) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .sec-wheel, .sec-glow, .sec-dial { animation: none; }
+  .sec-pearl { display: none; }
+}

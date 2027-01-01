@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useMotionIdle } from "../../utils/idleMotion";
 import { Piece } from "../minigames/playArt";
+import { QiLiquid } from "../ui/QiLiquid";
 import { cx } from "../ui/cx";
 
 interface LayerRingProps {
@@ -76,8 +77,8 @@ function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
 
 /** The plate's own measures (scripts/table-art/crown.py `plate`), out of the ring's 120. */
 const C = 60;
-const ARC_R = 38;
-const SOCKET_R = 48.3;
+const ARC_R = 38.7;
+const SOCKET_R = 49.5;
 const BEADS = Array.from({ length: 9 }, (_, i) => {
   const a = (-90 + (i * 360) / 9) * (Math.PI / 180);
   return { left: `${((C + SOCKET_R * Math.cos(a)) / 120) * 100}%`, top: `${((C + SOCKET_R * Math.sin(a)) / 120) * 100}%` };
@@ -112,25 +113,26 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
           r={ARC_R}
           fill="none"
           stroke="url(#lr-arc)"
-          strokeWidth="4.4"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={`${circ * Math.max(0.01, arc.v)} ${circ}`}
           transform={`rotate(-90 ${C} ${C})`}
           style={{ transition: arc.ms ? `stroke-dasharray ${arc.ms}ms ${arc.ease}` : "none" }}
         />
       </svg>
-      <Piece id={peakFull ? "core_gold" : "core_jade"} className="absolute left-[26%] top-[26%] h-[48%] w-[48%]" />
+      {/* The Qi of this layer, swirling in its glass ball (fx/liquid.ts). */}
+      <QiLiquid shape="orb" level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[21.5%] top-[21.5%] h-[57%] w-[57%]" />
       <span
         aria-hidden="true"
         className="absolute inset-0 flex flex-col items-center justify-center font-bold leading-none"
-        style={peakFull ? { color: "#341c02", textShadow: "0 1px 0 rgba(255,240,190,0.6)" } : { color: "#f3fff8", textShadow: "0 1px 2px rgba(0,30,18,0.85)" }}
+        style={peakFull ? { color: "#fffaf0", textShadow: "0 0 3px rgba(60,28,0,0.95), 0 1px 3px rgba(60,28,0,0.9)" } : { color: "#f3fff8", textShadow: "0 0 3px rgba(0,30,18,0.95), 0 1px 3px rgba(0,30,18,0.9)" }}
       >
         <span className="font-heading" style={{ fontSize: size * 0.2 }}>{layer}</span>
         <span className="mt-[2px] tracking-[0.1em]" style={{ fontSize: size * 0.085 }}>{peakFull ? "PEAK" : "LAYER"}</span>
       </span>
       {BEADS.map((at, i) =>
         i < layer || peakFull ? (
-          <span key={i} aria-hidden="true" className={cx("absolute h-[9.6%] w-[9.6%] -translate-x-1/2 -translate-y-1/2 rounded-full", i === layer - 1 && !peakFull && "shadow-[0_0_7px_2px_rgba(255,205,110,0.7)]")} style={at}>
+          <span key={i} aria-hidden="true" className={cx("absolute h-[8.2%] w-[8.2%] -translate-x-1/2 -translate-y-1/2 rounded-full", i === layer - 1 && !peakFull && "shadow-[0_0_7px_2px_rgba(255,205,110,0.7)]")} style={at}>
             <Piece id={peakFull || i === layer - 1 ? "bead_gold" : "bead_jade"} className="block h-full w-full" />
           </span>
         ) : null

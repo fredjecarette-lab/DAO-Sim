@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,93 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2027-01-04",
+    date: "4 January",
+    title: "Jade, gold and living Qi",
+    items: [
+      {
+        id: "sealed",
+        glyph: "閉",
+        title: "Behind a sealed door",
+        what: "Shut yourself away and the Abode goes dark round you: Qi drawn in slowly, a thread of gold closing as the hours pass, and the face of whoever keeps the door. Choosing the hours and the guard is simpler too.",
+        how: ["**Cultivate › Seclusion**: pick the hours, tap a face for the door.", "Tap **Deviation** to see what the risk is made of."],
+        needs: "Qi Condensation",
+        go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
+      },
+      {
+        id: "calm",
+        glyph: "靜",
+        title: "Room to breathe",
+        what: "More space between things, less shine and fewer frames on every screen. On the Abode, all that waits for you stands in one place: letters, callers, a threat, and the next step.",
+        how: ["Open the **Abode** and look under **Waiting**."],
+      },
+      {
+        id: "grounds",
+        glyph: "山",
+        title: "Peaks by day, stars by night",
+        what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
+        how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "level-bar",
+        glyph: "級",
+        title: "Tap a level bar",
+        what: "A skill’s bar stands alone now. Tap it for what is left to the next level, your pace, and how long it will take. A green dot by the level means you are learning as you work.",
+        how: ["Tap the bar under any **craft**, or under your style on the **Hunt**."],
+      },
+      {
+        id: "stations",
+        glyph: "工",
+        title: "Every craft, one hand",
+        what: "The stove, the forge, the writing desk and the trials of the Tempering Chamber are carved like the cauldron now, in bronze, clay and wood that have seen years of use. What you put in is what you see go in: ingredients fly into the pan, sparks skip off the anvil, the talisman is written stroke by stroke.",
+        how: ["Start any **craft**, or go **fishing**: the water is live too."],
+      },
+      {
+        id: "hearths",
+        glyph: "灶",
+        title: "The First Hearths",
+        what: "The old brick stove, the lidded cauldron, the fieldstone forge and the low desk were not thrown away. Each has its story.",
+        how: ["**Archive › Relics**, under **First Hearths**."],
+      },
+      {
+        id: "brew",
+        glyph: "丹",
+        title: "An open cauldron",
+        what: "The alchemy cauldron stands open over its embers, and the brew turns in the colour of the pill. Brew by hand and it changes with every ingredient you drop in.",
+        how: ["Start a pill at the **Alchemy Hall** and watch the pot."],
+      },
+      {
+        id: "breath",
+        glyph: "息",
+        title: "Breathing, in glass",
+        what: "The breathing exercise is a glass ball of Qi now: jade rising as you draw in, gold sinking as you let go.",
+        how: ["**Cultivate › Breathe**: hold while it fills, release while it sinks."],
+      },
+      {
+        id: "figure",
+        glyph: "脈",
+        title: "The jade figure",
+        what: "Your meridians are laid in gold on a figure of jade, like the old bronze teaching men. Each channel lights in its element’s colour as it opens, and Qi runs through those that are whole.",
+        how: ["**Cultivate › Meridians**: tap a line on him, or use the arrows. Its three points are right under him.", "A gold ring is a point you can open now."],
+        go: { label: "To the meridians", tab: "cultivate", sub: "meridians" },
+      },
+      {
+        id: "liquid",
+        glyph: "氣",
+        title: "Qi that flows",
+        what: "The Qi under the top bar is a liquid now, folding into itself as it rises. It fills the dish of nine layers on the Abode too, and your dantian reserve.",
+        how: ["Nothing to do: watch it rise. It rests when you leave the phone alone."],
+      },
+      {
+        id: "nightmaps",
+        glyph: "圖",
+        title: "The maps by night",
+        what: "In the dark theme the world and the sect are painted in gold on indigo silk. Names stand on lacquer plates, and each hall wears a ring for what it has grown to: bronze, gold, jade, and jade with a crest.",
+        how: ["**Settings › Theme › Dark** to see the night paintings.", "On the sect map, green arrows mean a hall can be raised, a moon that a desk stands idle."],
+      },
+    ],
+  },
   {
     id: "2027-01-03",
     date: "3 January",
@@ -71,7 +158,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         glyph: "門",
         title: "A gate for every realm",
         what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
-        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once."],
+        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once.", "It opens again after half an hour away from that realm."],
       },
       {
         id: "ascending",

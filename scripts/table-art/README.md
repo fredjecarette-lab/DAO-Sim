@@ -36,3 +36,22 @@ then `python gates.py to=<repo>` writes `src/art/gates` (mist, frost, silk and t
 
 `wait.py` makes the mark that turns while the game waits (`python wait.py`, then `python wait.py to=<repo>` writes `public/boot`). It turns on
 the screen, so the ring is lit evenly from all round and its gloss lies still in a layer of its own.
+
+`meridian.py` carves the meridians' jade figure. His body is MakeHuman's base mesh, released under CC0 1.0 (the `.pack` files of the npm package
+`ara3d-data`, whose `assets/LICENSE.txt` says so): unpack it outside the repo and run `MH=<that>/package/assets python meridian.py figure`
+(2 minutes; `DRAFT=.5 SPP=24` for a look). It writes `out/mer_figure.png` (900 × 1575 WebP q88 in `src/art/play/meridian.webp`) and
+`out/layout.json` (to `src/data/cultivation/meridianLayout.json`): the two belong together.
+
+`maps.py` makes the maps' pieces: `python maps.py ring0 ring1 ring2 ring3 ring4 plate plate_here plate_locked`, then `to=<repo>`; and
+`python maps.py nights=<repo>` paints every map's night version from its day one.
+
+`cauldron.py` carves the open cauldron (`src/art/play/cauldron.webp`): `python cauldron.py` renders it and prints where its mouth and
+fire lie (copy them to `src/components/ui/Brew.tsx`), then `to=<repo>`. `DRAFT=.7 SPP=30` for a quick look.
+
+`grounds.py` paints what lies behind every page and the stone the panels are cut from (numpy and Pillow alone, no Blender, half a
+minute): `python grounds.py out=<repo>/src/art`, `only=day,night,marble` for some of them.
+
+`stations.py` carves the rest of the crafting scenes in the same materials (`cauldron.py`'s `kit`): the stove and wok, the forge, the
+desk, and the Tempering Chamber's tub, sand, ring of fire, ice, sky stone, drum and needle. `python stations.py <names>` renders
+them and prints where their mouths and fires lie (`STATIONS` in `src/components/ui/Brew.tsx`; the tub shares the scene's 150 × 130
+box), then `python stations.py to=<repo> [names]`; the tub, the sand and the ring are saved in a far and a near half.

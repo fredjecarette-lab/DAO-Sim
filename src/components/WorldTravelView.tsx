@@ -705,7 +705,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 <ArtThumb src={cityArt(city.id, true)} alt="" className="h-10 w-10" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="min-w-0 truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{city.name}</span>
+                    <span className={cx("min-w-0 font-heading text-[14.5px] font-bold leading-snug text-ink", sleek ? "line-clamp-2" : "truncate")}>{city.name}</span>
                     {isHere && <Tag tone="vermilion">Here</Tag>}
                   </div>
                   {travelingHere ? (
@@ -714,7 +714,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-[#8a6418]">{formatDuration(travelRemMs)}</span>
                     </div>
                   ) : (
-                    <p className="truncate text-[11.5px] leading-snug text-[#8a6418]">{city.subtitle}</p>
+                    <p className={cx("text-[11.5px] leading-snug text-[#8a6418]", sleek ? "line-clamp-2" : "truncate")}>{sleek ? city.subtitle.split(" · ").pop() : city.subtitle}</p>
                   )}
                 </div>
                 {isHere ? (

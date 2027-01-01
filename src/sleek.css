@@ -25,10 +25,8 @@
   --sleek-card: #fbf9f4;
   --sleek-edge: rgba(40, 30, 10, 0.09);
   --sleek-well: rgba(40, 30, 10, 0.035);
-  /* A plain button: lit along its top, resting on a thin lip, so it reads as something to press beside the gold and jade ones. */
-  --sleek-lift: rgba(255, 255, 255, 0.7);
-  --sleek-lit: rgba(255, 255, 255, 0.9);
-  --sleek-lip: rgba(96, 72, 30, 0.2);
+  /* A plain button: flat, one clear line round it (owner, 1 Jan 2027: nothing overly shiny). */
+  --sleek-edge-2: rgba(96, 72, 30, 0.3);
   --sleek-shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 4px 14px -6px rgba(40, 30, 10, 0.12);
 }
 :root[data-ui="sleek"][data-theme="dark"] {
@@ -36,9 +34,7 @@
   --sleek-card: #24252c; /* the story slip's old colour (paper-4): owner, Dec 2026, “perfect” */
   --sleek-edge: rgba(236, 230, 216, 0.16);
   --sleek-well: rgba(236, 230, 216, 0.055);
-  --sleek-lift: rgba(255, 244, 220, 0.07);
-  --sleek-lit: rgba(255, 244, 220, 0.16);
-  --sleek-lip: rgba(0, 0, 0, 0.5);
+  --sleek-edge-2: rgba(236, 226, 200, 0.26);
   --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
 }
 
@@ -51,11 +47,39 @@
 /* ---- Cards ---- */
 /* The story slip on the Abode (NextStepSlip) is a card like the others, keeping its vermilion edge. */
 :root[data-ui="sleek"] .next-step-slip {
-  background-color: var(--sleek-card);
+  background: var(--marble) 62% 18% / 640px, var(--sleek-card);
+  border-left-width: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
   box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
 }
+/* In the Waiting block it is a line of it, under a hairline. */
+:root[data-ui="sleek"] .waiting-block .next-step-slip {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  min-height: 48px;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 1px 0 var(--sleek-edge);
+}
+
+/* ---- Room to breathe (owner, 1 Jan 2027) ----
+   20 px between the blocks of a page, and a little more air over and under what is in them. */
+:root[data-ui="sleek"] main :where(.space-y-4):has(> .ui-panel) > :not(:last-child) { margin-block-end: 20px; }
+:root[data-ui="sleek"] main .ui-panel.p-4 { padding-block: 18px; }
+:root[data-ui="sleek"] main > * .ui-panel.mb-4, :root[data-ui="sleek"] .tn-card { margin-bottom: 20px; }
+
+/* The tabs lie on one hairline; a brush stroke, thin at both ends, marks yours. */
+:root[data-ui="sleek"] .ribbon-row { margin-bottom: 18px; box-shadow: inset 0 -1px 0 var(--sleek-edge); }
+:root[data-ui="sleek"] .ribbon-rule { display: none; }
+:root[data-ui="sleek"] .ribbon-bar {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--vermilion) 26%, var(--vermilion) 74%, transparent);
+}
 :root[data-ui="sleek"] .ui-panel {
-  background: var(--sleek-card);
+  /* Cut from the same stone (index.css --marble), each its own piece. */
+  background: var(--marble) var(--vein-pos, 30% 40%) / 640px, var(--sleek-card);
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
 }
@@ -70,9 +94,9 @@
 
 /* ---- Buttons ---- */
 :root[data-ui="sleek"] .btn-ghost {
-  background: linear-gradient(180deg, var(--sleek-lift), transparent 70%), var(--sleek-well);
-  border-color: var(--sleek-edge);
-  box-shadow: inset 0 1px 0 var(--sleek-lit), 0 1.5px 0 var(--sleek-lip);
+  background: var(--sleek-well);
+  border-color: var(--sleek-edge-2);
+  box-shadow: none;
   border-radius: 10px;
 }
 :root[data-ui="sleek"] .btn-ghost,
@@ -88,14 +112,16 @@
 :root[data-ui="sleek"] .btn-lacquer .font-bold {
   font-weight: 540;
 }
+/* The coloured ones: one flat field, no lip under them. */
 :root[data-ui="sleek"] .btn-lacquer {
   text-shadow: none;
+  box-shadow: none;
   border-radius: 10px;
 }
 :root[data-ui="sleek"] .btn-lacquer::after {
   outline: none;
-  background: linear-gradient(180deg, rgba(255, 246, 222, 0.24), rgba(255, 246, 222, 0) 46%);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.42), inset 0 0 0 1px rgba(255, 226, 160, 0.2);
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 200, 0.14);
 }
 
 /* ---- Headings ---- */
@@ -145,7 +171,7 @@
   height: 24px;
 }
 :root[data-ui="sleek"] .need-chip.text-vermilion {
-  background: color-mix(in srgb, var(--vermilion) 10%, transparent);
+  background: color-mix(in srgb, var(--vermilion) 10%, var(--stone, transparent));
 }
 
 /* ---- Minigames (minigames.css's kit, dressed down) ----
@@ -273,29 +299,6 @@
   color: var(--gold-2);
 }
 
-/* ---- World map plaques ----
- * The map is a light ink painting in both themes: in the dark theme its paper-coloured plaques turned into heavy
- * dark slabs. Sleek: small frosted tags in the painting's own light, no bars at the ends; a locked place is fainter. */
-:root[data-ui="sleek"] .iwm-plaque {
-  background: rgba(251, 248, 241, 0.86);
-  color: #2a2620;
-  border: 1px solid rgba(60, 48, 28, 0.16);
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(20, 16, 10, 0.18);
-}
-:root[data-ui="sleek"] .iwm-plaque::before,
-:root[data-ui="sleek"] .iwm-plaque::after {
-  display: none;
-}
-:root[data-ui="sleek"] .iwm-locked .iwm-plaque {
-  background: rgba(251, 248, 241, 0.62);
-  color: #4f493c;
-  box-shadow: none;
-}
-:root[data-ui="sleek"] .iwm-locked .iwm-lock { color: #4f493c; }
-:root[data-ui="sleek"] .iwm-sub { color: #6b6455; }
-:root[data-ui="sleek"] .iwm-here .iwm-plaque { border-color: rgba(168, 50, 42, 0.6); }
-
 /* ---- Books ----
  * Sleek keeps the books' ink and the realm maidens' and the Chronicle's own designs (patterns, flourishes,
  * colours), but not the paper: no fibre, no grain, and the plain books lie on a clean page (owner, Dec 2026). */
@@ -316,3 +319,43 @@
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
 }
+
+/* The Chronicle's tile and the work scenes: cards like the rest, no gold frame or white line of their own. What can
+   go on is said by its gold seal and its line. */
+:root[data-ui="sleek"] .story-tile {
+  background: var(--marble) 12% 66% / 640px, var(--sleek-card);
+  border-color: transparent;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
+}
+:root[data-ui="sleek"] .story-tile-ready::after { box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.5); }
+:root[data-ui="sleek"] .hs-stage { border-width: 0; border-radius: 10px; }
+/* Gold is for what you have won, not for the edge of every tile. */
+:root[data-ui="sleek"] :is(.ut-card, .st-slip) { box-shadow: inset 0 0 0 1px var(--sleek-edge), 0 6px 16px -10px rgb(15 11 8 / 0.5); border-radius: 12px; }
+:root[data-ui="sleek"] .log-row { background: var(--marble) 84% 40% / 640px, var(--sleek-card); border-color: var(--sleek-edge); border-radius: 12px; }
+:root[data-ui="sleek"] .concord.sv-card { border-color: rgb(232 192 105 / 0.22); }
+:root[data-ui="sleek"] .concord.sv-card .book-ink { display: none; }
+:root[data-ui="sleek"] .cc-heart-seal { background: #b9924a; box-shadow: none; }
+/* A work scene at the top of its card is the card's own top: no frame inside a frame. */
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:has(> .hs-stage:only-child) { margin: -14px -14px 14px; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child:has(> .hs-stage:only-child) { margin-bottom: -14px; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child > .hs-stage:only-child { border-radius: 14px 14px 0 0; }
+:root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child > .hs-stage:only-child { border-radius: 14px; }
+/* Cards in a grid carry no piece of their own (a button, not a Panel): neighbours are cut from different places. */
+.ui-panel:nth-child(4n + 2) { --vein-pos: 78% 12%; }
+.ui-panel:nth-child(4n + 3) { --vein-pos: 8% 82%; }
+.ui-panel:nth-child(4n) { --vein-pos: 55% 61%; }
+/* Windows are the same stone, a shade deeper so the tiles on them still stand out. */
+:root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { background: linear-gradient(rgba(226, 223, 214, 0.5), rgba(226, 223, 214, 0.5)), var(--marble) 35% 20% / 760px, var(--sleek-card); }
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --sleek-well: color-mix(in srgb, #281e0a 4%, var(--stone)); }
+:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --stone: #24262f; --sleek-well: color-mix(in srgb, #dfe2ee 6%, var(--stone)); }
+/* One colour for everything let into the stone: figures, trays, tiles. In a tray the chosen one stands out of it. */
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet) :is(.bg-paper-4, [class*="rounded"][class*=" bg-paper-4/"], [class*="rounded"][class*=" bg-paper-2/"]) { background-color: var(--sleek-well); }
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet) [role="radiogroup"] > :is([aria-checked="true"], [aria-selected="true"]).bg-paper-4 { background-color: color-mix(in srgb, #fff 70%, var(--stone)); }
+:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet) [role="radiogroup"] > :is([aria-checked="true"], [aria-selected="true"]).bg-paper-4 { background-color: color-mix(in srgb, #dfe2ee 17%, var(--stone)); }
+/* By day gold words on the stone are a shade deeper, to read as easily as the rest. */
+:root[data-ui="sleek"]:not([data-theme="dark"]) :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) .text-gold { color: #8b6a25; }
+/* Nothing smaller than this is read on a phone. */
+:root[data-ui="sleek"] :is(.text-\[9px\], .text-\[9\.5px\], .text-\[10px\]) { font-size: 10.5px; }
+:root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { --stone: #efece5; }

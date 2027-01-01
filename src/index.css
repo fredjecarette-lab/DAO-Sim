@@ -56,7 +56,7 @@
 
   /* Shell metrics (top bar / bottom nav) used by layout. */
   --topbar-h: 56px;
-  --qibar-h: 6px;
+  --qibar-h: 7px;
   --nav-h: 54px;
   /* Safe areas: the larger of Capacitor's injected insets (Android, capacitor.config.ts SystemBars) and the
      browser's own, so the camera cutout and the gesture bar are always cleared. */
@@ -68,7 +68,11 @@
   /* Rice-paper fibre noise: the original turbulence texture, baked to an image (scripts/bake-art.mjs). */
   --paper-noise: image-set(url("./art/paper-noise.webp") 1.5x);
   /* Soft ink-wash clouds, like mist in a shan-shui painting (baked turbulence, tiled). */
-  --ink-mist: url("./art/ink-mist.webp");
+  --ground: url("./art/ground_day.webp");
+  /* Its colour along the top, for a strip that things scroll under. */
+  --ground-top: #e3e1dd;
+  /* The stone panels are cut from: pale jade by day, blue-black marble by night, a few long hairs of gold in both. */
+  --marble: url("./art/marble_day.webp");
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */
   --stardust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23c9a85a'><circle cx='12' cy='20' r='.9' opacity='.55'/><circle cx='70' cy='44' r='.6' opacity='.45'/><circle cx='131' cy='15' r='1.1' opacity='.5'/><circle cx='160' cy='92' r='.7' opacity='.4'/><circle cx='96' cy='120' r='.9' opacity='.5'/><circle cx='34' cy='150' r='.6' opacity='.45'/><circle cx='142' cy='160' r='.8' opacity='.35'/><circle cx='52' cy='86' r='.5' opacity='.4'/></g></svg>");
   /* Hand-brushed underline used by ScrollHeader. */
@@ -112,23 +116,23 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: var(--paper);
-    /* Textured rice paper in a misty ink-wash painting: fibre, drifting grey clouds,
-       faint gold stardust and darker ink at the edges (like the dragon painting). */
-    background-image:
-      var(--paper-noise),
-      var(--stardust),
-      var(--ink-mist),
-      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.24) 0%, rgba(110, 114, 126, 0) 70%),
-      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.22) 0%, rgba(100, 104, 116, 0) 70%),
-      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(36, 38, 48, 0.28) 100%),
-      linear-gradient(180deg, #e9e8e3 0%, #f4f2ec 30%, var(--paper) 70%, #dcdad3 100%);
-    background-size: 240px 240px, 180px 180px, 720px 720px, auto, auto, auto, auto;
-    background-attachment: scroll;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
   }
+}
+/* The ground every page lies on: one painting for each light (scripts/table-art/grounds.py), ranges standing in
+   mist by day, the stars over one low range by night. It stays where it is while the page moves over it: a still
+   layer of its own, so scrolling never paints it again. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ground) center top / cover no-repeat;
+  transform: translateZ(0);
 }
 
 .tabular-nums,
@@ -658,20 +662,27 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     0 -6px 18px -8px rgba(15, 11, 8, 0.48);
 }
 
+/* The open cauldron's brew (ui/Brew.tsx): cut to the mouth, a little below the rim; it sinks out of sight when the fire is off. */
+.brew-mouth { position: absolute; overflow: hidden; border-radius: 50%; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6); }
+.brew-top { position: absolute; left: 2%; top: 13%; width: 96%; height: 94%; transition: opacity 900ms ease, transform 900ms cubic-bezier(0.33, 0, 0.2, 1); }
+/* A carved station's live fire, behind its arched door or along its dish of coals. */
+.hearth-fire { position: absolute; pointer-events: none; }
+.hearth-arch { overflow: hidden; border-radius: 50% 50% 0 0 / 52% 52% 0 0; }
+
 /* One finish for every bar and small round button (owner, 30 Dec 2026: cohesion with the game table): a groove with a
    gold rim, polished jade, gold or cinnabar in it; round buttons are lacquer or jade in a gold ring. */
 .bar-groove {
-  background: rgba(70, 52, 30, 0.2);
-  box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.5);
+  background: rgba(70, 52, 30, 0.16);
+  box-shadow: none;
 }
 :root[data-theme="dark"] .bar-groove {
-  background: rgba(0, 0, 0, 0.45);
-  box-shadow: 0 0 0 1px rgba(208, 166, 84, 0.42);
+  background: rgba(236, 230, 216, 0.1);
 }
-.bar-jade { background: linear-gradient(#b9efd3 0%, #4fbf92 30%, #22805d 74%, #1a6348 100%); }
-.bar-gold { background: linear-gradient(#ffefc0 0%, #e0b050 30%, #a97a24 74%, #835a16 100%); }
-.bar-cinnabar { background: linear-gradient(#ffc6b0 0%, #da5a44 30%, #9c2a1e 74%, #741810 100%); }
-.bar-violet { background: linear-gradient(#e2d2fa 0%, #9c7ad2 30%, #5f4193 74%, #462d72 100%); }
+/* Honed, not polished (owner, 1 Jan 2027: “don’t look overly shiny”): one soft turn of light, no highlight. */
+.bar-jade { background: linear-gradient(#4fa685, #338064); }
+.bar-gold { background: linear-gradient(#cfa355, #a97c31); }
+.bar-cinnabar { background: linear-gradient(#c25443, #97352a); }
+.bar-violet { background: linear-gradient(#8d72b8, #664a94); }
 
 /* The story's chapters as beads on a thread (cultivation/RoadAhead.tsx): lived, here, to come. */
 .road-beads { width: 100%; }
@@ -684,7 +695,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 .round-lacquer,
 .round-jade {
-  border: 1.5px solid #c79a46;
+  border: 1px solid #b08a48;
   color: #fdf4dc;
 }
 /* In someone's own place the lacquer takes their colour: --lacquer, from the ink of the window it lies in (.book-ink) or
@@ -692,20 +703,20 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .round-lacquer {
   background: radial-gradient(
     circle at 36% 26%,
-    color-mix(in srgb, var(--lacquer, #7c2a20) 90%, #fff) 0%,
+    color-mix(in srgb, var(--lacquer, #7c2a20) 84%, #0a0605) 0%,
     color-mix(in srgb, var(--lacquer, #7c2a20) 66%, #0a0605) 46%,
     color-mix(in srgb, var(--lacquer, #7c2a20) 30%, #0a0605) 100%
   );
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 220, 170, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 170, 0.14);
 }
 .round-jade {
-  background: radial-gradient(circle at 36% 24%, #8fdcb8 0%, #379b75 38%, #1d6a4c 100%);
-  box-shadow: 0 1px 4px rgba(40, 26, 10, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  background: radial-gradient(circle at 36% 24%, #4fa685 0%, #338064 50%, #22634b 100%);
+  box-shadow: 0 1px 4px rgba(40, 26, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .toggle-on,
 .toggle-off { box-shadow: 0 0 0 1px rgba(176, 132, 56, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.35); }
-.toggle-on { background: linear-gradient(#1f7354, #3fa67e); }
+.toggle-on { background: #2f7d60; }
 .toggle-off { background: rgba(84, 70, 50, 0.38); }
 .toggle-bead {
   background: radial-gradient(circle at 36% 28%, #ffffff 0%, #f3ead4 42%, #cdb98f 100%);
@@ -1276,145 +1287,10 @@ button:not(:disabled):active {
   animation: daoCounterPop 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The Qi bar's life (TopBar): Qi flowing through it in shifting jade, a faint wave rippling along, a slow breath of
-   light, a glowing crest at the edge of the fill and two drifting motes. Very slow and steady, and smooth: transform and
-   opacity only, which the GPU composites at full frame rate without restyling or repainting (playtest: stepped motion
-   looked choppy and the first pace was too quick). */
-.qibar-track { background: #121317; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(208, 171, 92, 0.18); }
-.qibar-flow {
-  position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
-  background: linear-gradient(90deg, var(--jade) 0%, var(--jade-2) 18%, #9fe8c8 30%, var(--jade) 50%, var(--jade-2) 68%, #9fe8c8 80%, var(--jade) 100%);
-  animation: qiFlow 32s linear infinite;
-}
-.qibar-wave, .qibar-wave-b {
-  position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'><path d='M0 5 C 7.5 1.5, 22.5 1.5, 30 5 S 52.5 8.5, 60 5' fill='none' stroke='white' stroke-opacity='0.55' stroke-width='1.1'/></svg>") repeat-x left center / 60px 100%;
-  animation: qiFlow 44s linear infinite;
-  opacity: 0.16;
-}
-.qibar-wave-b { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='10' viewBox='0 0 90 10'><path d='M0 6 C 11 9, 34 9, 45 6 S 79 3, 90 6' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='0.9'/></svg>") repeat-x left center / 90px 100%; animation: qiFlowBack 11s linear infinite; }
-.qibar-breathe {
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(235, 255, 246, 0.42), rgba(235, 255, 246, 0) 60%);
-  animation: qiBreathe 10s ease-in-out infinite;
-}
-.qibar-crest {
-  position: absolute; top: -3px; bottom: -3px; right: -6px; width: 16px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(225, 255, 240, 0.95), rgba(140, 240, 200, 0.45) 55%, transparent);
-  animation: qiCrest 7s ease-in-out infinite;
-}
-.qibar-mote {
-  position: absolute; top: 50%; left: 0; width: 2px; height: 2px; margin-top: -1px; border-radius: 50%; pointer-events: none;
-  background: #f2fff8; box-shadow: 0 0 3px 1px rgba(200, 255, 230, 0.8);
-  animation: qiMote 22s linear infinite; opacity: 0;
-}
-.qibar-mote.qm-b { animation-duration: 30s; animation-delay: -11s; margin-top: -2.5px; }
-.qibar-mote.qm-c { animation-duration: 38s; animation-delay: -21s; margin-top: 1px; }
-@keyframes qiFlow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes qiFlowBack { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@keyframes qiBreathe { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.75; } }
-@keyframes qiCrest { 0%, 100% { opacity: 0.65; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.06); } }
-@keyframes qiMote {
-  0% { transform: translateX(0); opacity: 0; }
-  10% { opacity: 0.9; }
-  90% { opacity: 0.9; }
-  100% { transform: translateX(100vw); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .qibar-flow, .qibar-wave, .qibar-wave-b, .qibar-breathe, .qibar-crest, .qibar-mote { animation: none; }
-  .qibar-mote { display: none; }
-}
+/* The Qi bar (TopBar): a dark groove under glass; the liquid in it is drawn by fx/liquid.ts. */
+.qibar-track { background: #0c0d11; }
+.qibar-glass { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45); }
 
-/* Spirit dust around the Qi bar (TopBar): a few grains of jade and gold, the colours of the Qi and stones that fly to
-   the top bar, drifting along it in lazy swirls just above and below. Barely there; transform/opacity only. */
-.qibar-dust { position: absolute; left: 0; right: 0; bottom: -4px; height: calc(var(--qibar-h) + 8px); pointer-events: none; overflow: hidden; }
-.qibar-dust-in { position: absolute; inset: 0; }
-/* Each grain: a still wrapper (where it starts, how faint, its colour) around a dot that runs one of four fixed paths.
-   Fixed values only in the keyframes, so the browser runs them on the GPU without restyling every frame. */
-.qibar-dust i { position: absolute; width: 2px; height: 2px; }
-.qibar-dust i b {
-  position: absolute; inset: 0; border-radius: 50%; transform: scale(0.45);
-  background: var(--c, #d8ffe9); box-shadow: 0 0 1.5px 0.5px var(--c, #d8ffe9);
-  opacity: 0; animation: qiDustA 30s linear infinite; will-change: transform, opacity;
-}
-.qibar-dust i b.pb { animation-name: qiDustB; }
-.qibar-dust i b.pc { animation-name: qiDustSwirlA; }
-.qibar-dust i b.pd { animation-name: qiDustSwirlB; }
-@keyframes qiDustA {
-  0% { transform: translate3d(0, 0, 0) scale(0.45); opacity: 0; }
-  12% { opacity: 1; }
-  30% { transform: translate3d(22px, -2.5px, 0) scale(0.45); }
-  55% { transform: translate3d(40px, 1.5px, 0) scale(0.45); }
-  80% { transform: translate3d(58px, -1.5px, 0) scale(0.45); }
-  88% { opacity: 1; }
-  100% { transform: translate3d(72px, 0.5px, 0) scale(0.45); opacity: 0; }
-}
-@keyframes qiDustB {
-  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
-  12% { opacity: 1; }
-  35% { transform: translate3d(40px, 2px, 0) scale(0.6); }
-  65% { transform: translate3d(74px, -2px, 0) scale(0.6); }
-  88% { opacity: 1; }
-  100% { transform: translate3d(118px, 1px, 0) scale(0.6); opacity: 0; }
-}
-/* Grains that loop once around as they drift (a little eddy of Qi). */
-@keyframes qiDustSwirlA {
-  0% { transform: translate3d(0, 0, 0) scale(0.45); opacity: 0; }
-  12% { opacity: 1; }
-  25% { transform: translate3d(22px, -3px, 0) scale(0.45); }
-  37% { transform: translate3d(30px, -0.5px, 0) scale(0.45); }
-  45% { transform: translate3d(26px, 2px, 0) scale(0.45); }
-  53% { transform: translate3d(21px, 0, 0) scale(0.45); }
-  62% { transform: translate3d(34px, -2px, 0) scale(0.45); }
-  88% { opacity: 1; }
-  100% { transform: translate3d(90px, 1px, 0) scale(0.45); opacity: 0; }
-}
-@keyframes qiDustSwirlB {
-  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
-  12% { opacity: 1; }
-  30% { transform: translate3d(36px, 2.5px, 0) scale(0.6); }
-  42% { transform: translate3d(44px, 0, 0) scale(0.6); }
-  50% { transform: translate3d(39px, -2.5px, 0) scale(0.6); }
-  58% { transform: translate3d(32px, -0.5px, 0) scale(0.6); }
-  70% { transform: translate3d(52px, 1.5px, 0) scale(0.6); }
-  88% { opacity: 1; }
-  100% { transform: translate3d(110px, -0.5px, 0) scale(0.6); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .qibar-dust { display: none; } }
-
-/* Earned Qi flowing into the Qi bar (TopBar): a bright band runs along the filled part and it flashes. */
-.qibar-glint,
-.qibar-flash {
-  position: absolute;
-  inset: 0 auto 0 0;
-  pointer-events: none;
-  opacity: 0;
-}
-.qibar-glint {
-  width: 28%;
-  background: linear-gradient(90deg, transparent, rgba(236, 255, 246, 0.95), transparent);
-  transform: translateX(-110%);
-}
-.qibar-flash {
-  right: 0;
-  background: rgba(190, 255, 225, 0.5);
-}
-.anim-qibar-surge .qibar-glint {
-  animation: qiBarGlint 900ms cubic-bezier(0.3, 0.6, 0.3, 1);
-}
-.anim-qibar-surge .qibar-flash {
-  animation: qiBarFlash 700ms ease-out;
-}
-@keyframes qiBarGlint {
-  0% { opacity: 1; transform: translateX(-110%); }
-  85% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(370%); }
-}
-@keyframes qiBarFlash {
-  0% { opacity: 0; }
-  20% { opacity: 1; }
-  100% { opacity: 0; }
-}
 /* A counter receiving a reward: a short warm glow around it (one-shot). */
 .anim-counter-glow {
   animation: daoCounterGlow 700ms ease-out;
@@ -1482,8 +1358,6 @@ button:not(:disabled):active {
   .anim-skill-learn,
   .anim-counter-pop,
   .anim-counter-glow,
-  .anim-qibar-surge .qibar-glint,
-  .anim-qibar-surge .qibar-flash,
   .anim-reward-arrival-float {
     animation: none !important;
   }
@@ -1619,7 +1493,7 @@ button:not(:disabled):active {
   to { transform: scaleX(1); opacity: 1; }
 }
 .nav-glow {
-  background: radial-gradient(closest-side, rgba(243, 207, 122, 0.26), rgba(243, 207, 122, 0));
+  background: radial-gradient(closest-side, rgba(243, 207, 122, 0.14), rgba(243, 207, 122, 0));
   animation: navGlow 420ms ease-out;
 }
 @keyframes navGlow {
@@ -2450,21 +2324,26 @@ html[data-idle] .level-badge-next::after { animation-play-state: paused; }
 :root[data-theme="dark"] .level-badge-next { color: #7fd9b2; }
 .level-next-tag { color: #eafaf2; background: var(--fill-jade); }
 
-/* The XP tracker's line (skills/skillUi › XpPace): it fades in when work starts, and its dot breathes slowly
-   while the work goes on. */
-.xp-pace { animation: xpPaceIn 420ms ease-out both; }
-@keyframes xpPaceIn {
-  from { opacity: 0; transform: translateY(-2px); }
+/* The XP tracker (ui/LevelPeek): a dot by the level breathes slowly while the work goes on; its pace is a tap away. */
+.level-peek {
+  border-radius: 12px;
+  background: var(--marble) 30% 40% / 640px, var(--paper-2);
+  box-shadow: 0 0 0 1px var(--hairline), 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  transform-origin: var(--peek-x, 50%) var(--peek-y, 0%);
+  animation: levelPeekIn 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes levelPeekIn {
+  from { opacity: 0.7; transform: scale(0.97); }
   to { opacity: 1; transform: none; }
 }
+@media (prefers-reduced-motion: reduce) { .level-peek { animation-duration: 1ms; } }
 .xp-pace-dot { box-shadow: 0 0 6px color-mix(in srgb, var(--jade) 70%, transparent); animation: xpPaceDot 2.4s ease-in-out infinite; }
 @keyframes xpPaceDot {
   0%, 100% { opacity: 0.45; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1.15); }
 }
-.xp-eta { animation: xpPaceIn 420ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready::after, .petition-ready::after, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before, .level-badge-next::after { animation-duration: 1ms; }
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace-dot, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready::after, .petition-ready::after, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before, .level-badge-next::after { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
 
@@ -2650,7 +2529,7 @@ html[data-idle] .level-badge-next::after { animation-play-state: paused; }
 /* Quiet mode (utils/idleMotion.ts): after a while without a touch the always-on loops rest where they are, so the
    phone stops redrawing the screen every frame (playtest: left open, the game ran the phone warm). The next touch
    wakes them. Scenes you watch (gathering, crafting, minigames) keep moving. */
-html[data-idle] :is(.qibar-flow, .qibar-wave, .qibar-breathe, .qibar-crest, .qibar-mote, .qibar-dust i b, .fx-sheen, .fx-spark,
+html[data-idle] :is(.fx-sheen, .fx-spark,
   .mapamb-cloud, .mapamb-dust, .mapamb-glint, .mapamb-mote, .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b),
 html[data-idle] .fx-ascend::before,
 html[data-idle] :is(.xp-pace-dot, .gz-pip-ready, .gz-ready-dot, .lantern-lit .lantern-halo),
@@ -2663,9 +2542,6 @@ html[data-idle] :is(.mh-glow, .mh-rays, .mh-mote),
 html[data-idle] :is(.gz-strip-ready, .petition-ready)::after {
   animation-play-state: paused;
 }
-/* The sand settles out of sight while it rests, and drifts back in on waking (its fade is in TopBar's inline transition). */
-html[data-idle] .qibar-dust { opacity: 0; }
-
 /* A scene covers the screen (utils/windowNav.ts › holdSceneCover): the page beneath stops drawing and its loops
    rest until it closes. Layout stays, so the page comes back where it was. */
 html[data-scene-cover] [data-under-scene] { visibility: hidden; }
@@ -3244,3 +3120,20 @@ em .scene-narr, em .scene-speech { color: inherit; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.28), 0 5px 12px -5px rgba(0, 0, 0, 0.4);
 }
 .talk-answer svg { color: inherit; }
+
+/* What lies on the stone is solid: a vein never runs across a button, a chip, a tag or a tray (owner, 1 Jan 2027: “buttons are
+   overlayed on the marble … cleaner and sleek”). Each keeps its own tint, mixed into the colour of the stone it lies on. */
+:is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --stone: var(--sleek-card, var(--paper-2)); }
+:is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) :is(button, span, a, [role="button"], [role="radiogroup"], [role="tablist"], [class*="rounded"]) {
+  &:is([class*=" bg-ink/[0.0"], [class*=" bg-ink/5 "], [class*=" bg-ink/8 "], [class*=" bg-ink/10"]) { background-color: color-mix(in srgb, var(--ink) 8%, var(--stone)); }
+  &:is([class*=" bg-gold/1"], [class*=" bg-gold/8"]) { background-color: color-mix(in srgb, var(--gold) 14%, var(--stone)); }
+  &:is([class*=" bg-jade/1"], [class*=" bg-jade/8"]) { background-color: color-mix(in srgb, var(--jade) 12%, var(--stone)); }
+  &:is([class*=" bg-vermilion/1"], [class*=" bg-vermilion/8"]) { background-color: color-mix(in srgb, var(--vermilion) 11%, var(--stone)); }
+  &[class*=" bg-[#593b8b]/1"] { background-color: color-mix(in srgb, #593b8b 12%, var(--stone)); }
+  &[class*=" bg-paper-2/"] { background-color: var(--paper-2); }
+  &[class*=" bg-paper-3/"] { background-color: color-mix(in srgb, var(--paper-3) 60%, var(--stone)); }
+  &[class*=" bg-paper-4/"] { background-color: var(--paper-4); }
+  &:is(.arms-row, .gz-pip-closed) { background-color: var(--stone); }
+  &.gz-strip { background: var(--paper-2); }
+  &.gz-pip-ready { background: color-mix(in srgb, var(--gold) 14%, var(--stone)); }
+}

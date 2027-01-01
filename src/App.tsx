@@ -219,11 +219,14 @@ import { motionBusy } from "./utils/motionBusy";
 import { warmFonts } from "./game/fontWarmup";
 import paperNoiseUrl from "./art/paper-noise.webp";
 import parchmentGrainUrl from "./art/parchment-grain.webp";
-import inkMistUrl from "./art/ink-mist.webp";
-import inkMountainsUrl from "./art/ink-mountains.webp";
-const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, inkMistUrl, inkMountainsUrl];
+import groundDayUrl from "./art/ground_day.webp";
+import groundNightUrl from "./art/ground_night.webp";
+import marbleDayUrl from "./art/marble_day.webp";
+import marbleNightUrl from "./art/marble_night.webp";
+const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, groundDayUrl, groundNightUrl, marbleDayUrl, marbleNightUrl];
 import { walkSceneArt } from "./components/walk/InkLandscape";
 import { artFor, artUrls, setArtSwaps } from "./data/artRegistry";
+import { playArt } from "./components/minigames/playArt";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
@@ -505,7 +508,7 @@ export default function App() {
         ...walkSceneArt(),
         // A hall's own window shows its full painting.
         ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
-        artFor("cultivation", "meridian_body"),
+        playArt("meridian"),
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
       // Item icons (bag, crafting, rewards), one at a time in idle moments.
@@ -4151,6 +4154,9 @@ export default function App() {
     handleActionJump("sovereigns");
     setConcordHall(true);
   };
+  // A companion's own note, unread: it had a slip of its own under this row.
+  const noteFrom = game.companions.find((c) => c.id === game.unreadCompanionIds?.[0]);
+  if (noteFrom) waitingItems.unshift({ kind: "note", c: noteFrom, label: "Wrote", onTap: () => openCompanionChat(noteFrom.id) });
   if (wordFresh) waitingItems.push({ kind: "word", glyph: "聞", label: `Word · ${wordFresh >= 20 ? "20+" : wordFresh}`, onTap: () => setWordSheetOpen(true) });
   // Venture parcels: one chip for all of them, collected in one tap (owner, Dec 2026: the list had grown huge).
   const parcelsWaiting = (game.inbox ?? []).some((m) => m.kind === "parcel" && !m.claimed);
@@ -4367,26 +4373,34 @@ export default function App() {
     />
   ) : null;
 
+  const nextSlip = (
+    <NextStepSlip
+      game={game}
+      // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
+      // with the story's goal: playtest, two windows for going on with the story).
+      skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
+      onJump={handleActionJump}
+      onBreakthrough={handleBreakthrough}
+      onOpenLatestDispatch={openLatestDispatch}
+      onOpenSettings={() => setSettingsOpen(true)}
+      onOpenEpilogue={openEpilogue}
+      onOpenStory={() => setStoryOpen(true)}
+      // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
+      onOpenVentures={featureOpen(game, "companions") && venturesShown ? () => setVenturesOpen(true) : undefined}
+    />
+  );
   const cultivateHeader = (
     <>
       {/* The away report belongs to the Abode only (not Path, Meridians or Walk). */}
       {cultivateSubView === "abode" && awayCard}
       {cultivateSubView === "abode" && <TonightCard game={game} deck={tonight} onOpen={openTonight} onAnother={(x) => setGame((prev) => passTonight(prev, x, Date.now()))} />}
-      {cultivateSubView === "abode" && <WaitingRow items={waitingItems} onOpen={setQuietOpen} />}
-      <NextStepSlip
-        game={game}
-        // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
-        // with the story's goal: playtest, two windows for going on with the story).
-        skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
-        onJump={handleActionJump}
-        onBreakthrough={handleBreakthrough}
-        onOpenLatestDispatch={openLatestDispatch}
-        onOpenSettings={() => setSettingsOpen(true)}
-        onOpenEpilogue={openEpilogue}
-        onOpenStory={() => setStoryOpen(true)}
-        // Patronage before anyone is met showed "0/41 · Not yet met 31" at minute 15 (audit, Dec 2026).
-        onOpenVentures={featureOpen(game, "companions") && venturesShown ? () => setVenturesOpen(true) : undefined}
-      />
+      {cultivateSubView === "abode" ? (
+        <WaitingRow items={waitingItems} onOpen={setQuietOpen}>
+          {nextSlip}
+        </WaitingRow>
+      ) : (
+        nextSlip
+      )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
       {/* The Abode shows the seclusion itself, and the story tile glows when the story can go on. */}
@@ -4523,11 +4537,6 @@ export default function App() {
         className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pt-3"
         style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-bottom) + 20px)" }}
       >
-        <div
-          aria-hidden="true"
-          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 aspect-[20/9] opacity-50"
-        />
-
         {currentTab !== "cultivate" && notices}
 
         {/* The away report shows on Cultivate only (playtest: it sat on top of every screen). */}

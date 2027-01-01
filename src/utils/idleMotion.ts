@@ -45,3 +45,7 @@ const subscribe = (f: () => void) => {
 export function useMotionIdle(): boolean {
   return useSyncExternalStore(subscribe, () => idle, () => false);
 }
+
+/** For what draws itself (fx/liquid.ts): is the screen resting, and word when that changes. */
+export const isMotionIdle = (): boolean => idle;
+export const onMotionIdle = subscribe;

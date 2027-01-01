@@ -2,11 +2,12 @@ import React, { memo, useId, useMemo } from "react";
 import { DaoImg } from "../DaoImg";
 import { tapThen } from "../ui/tapThen";
 import { BakedSvg } from "../ui/bakedSvg";
-import { artFor, thumbFor } from "../../data/artRegistry";
+import { thumbFor } from "../../data/artRegistry";
 import { smallArt } from "../../utils/smallArt";
 import { MapAmbience } from "../ui/MapAmbience";
+import { MapMark, MapPlate, mapPainting } from "../ui/MapPieces";
+import { useDark } from "../../utils/theme";
 
-const PAINTED_WORLD = artFor("maps", "world");
 import { cx } from "../ui/cx";
 import { InkIcon } from "../ui/InkIcons";
 import {
@@ -892,7 +893,7 @@ const MapLettering: React.FC = () => (
     <g transform="translate(108 128)">
       <circle r={54} style={S(C.ink2, 1.6)} />
       <circle r={46} style={S(C.ink2, 1, 0.6, { strokeDasharray: "2 5" })} />
-      <path d="M0 -62 L9 -9 L0 0 L-9 -9Z" style={F(C.verm)} />
+      <path d="M0 -62 L9 -9 L0 0 L-9 -9Z" style={F("#a8322a")} />
       <path d="M0 62 L9 9 L0 0 L-9 9Z" style={F(C.ink)} />
       <path d="M62 0 L9 9 L0 0 L9 -9Z" style={F(C.ink)} />
       <path d="M-62 0 L-9 9 L0 0 L-9 -9Z" style={F(C.ink)} />
@@ -911,19 +912,19 @@ const MapLettering: React.FC = () => (
       ))}
     </g>
     <g transform="translate(940 370)">
-      <rect x={-26} y={-26} width={52} height={52} rx={5} style={F(C.verm)} />
-      <rect x={-21} y={-21} width={42} height={42} rx={3} style={S(C.paper4, 1.4, 0.7)} />
-      <text y={13} textAnchor="middle" style={{ fill: C.paper4, fontFamily: "var(--font-seal, serif)", fontSize: 34 }}>
+      <rect x={-26} y={-26} width={52} height={52} rx={5} style={F("#a8322a")} />
+      <rect x={-21} y={-21} width={42} height={42} rx={3} style={S("#fcfbf8", 1.4, 0.7)} />
+      <text y={13} textAnchor="middle" style={{ fill: "#fcfbf8", fontFamily: "var(--font-seal, serif)", fontSize: 34 }}>
         道
       </text>
     </g>
     <g transform="translate(935 2530) rotate(-4)">
-      <rect x={-34} y={-46} width={68} height={92} rx={6} style={F(C.verm, 0.9)} />
-      <rect x={-28} y={-40} width={56} height={80} rx={4} style={S(C.paper4, 1.6, 0.7)} />
-      <text y={-6} textAnchor="middle" style={{ fill: C.paper4, fontFamily: "var(--font-seal, serif)", fontSize: 32 }}>
+      <rect x={-34} y={-46} width={68} height={92} rx={6} style={F("#a8322a", 0.9)} />
+      <rect x={-28} y={-40} width={56} height={80} rx={4} style={S("#fcfbf8", 1.6, 0.7)} />
+      <text y={-6} textAnchor="middle" style={{ fill: "#fcfbf8", fontFamily: "var(--font-seal, serif)", fontSize: 32 }}>
         天
       </text>
-      <text y={30} textAnchor="middle" style={{ fill: C.paper4, fontFamily: "var(--font-seal, serif)", fontSize: 32 }}>
+      <text y={30} textAnchor="middle" style={{ fill: "#fcfbf8", fontFamily: "var(--font-seal, serif)", fontSize: 32 }}>
         命
       </text>
     </g>
@@ -1008,24 +1009,12 @@ const STYLES = `
 .iwm-hit { position: relative; display: block; width: var(--iwm-hit); height: var(--iwm-hit); border-radius: 9999px; }
 .iwm-node:focus-visible .iwm-hit { box-shadow: inset 0 0 0 2px ${C.gold}, 0 0 0 2px ${C.paper4}; }
 .iwm-node:focus-visible .iwm-plaque { outline: 2px solid ${C.gold}; outline-offset: 3px; }
-.iwm-plaque { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -6px; max-width: var(--iwm-pw);
-  padding: .26em .62em .3em; border-radius: 3px; font-family: var(--font-heading, serif); font-weight: 700; font-size: var(--iwm-fs);
-  line-height: 1.12; letter-spacing: .01em; color: ${C.ink}; text-align: center; text-wrap: balance;
-  background: linear-gradient(${C.paper4}, ${C.paper2});
-  border: 1px solid color-mix(in srgb, ${C.gold} 70%, transparent);
-  box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.gold2} 70%, transparent), 0 1px 3px rgba(21,21,26,.22); }
-.iwm-plaque::before, .iwm-plaque::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: ${C.ink}; }
-.iwm-plaque::before { left: -2px; } .iwm-plaque::after { right: -2px; }
-.iwm-sub { display: inline-flex; align-items: center; gap: .25em; margin-top: .14em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .74em; letter-spacing: .02em; color: ${C.ink3}; white-space: nowrap; }
-.iwm-lock { flex: none; width: 1.55em; height: 1.55em; color: ${C.ink2}; }
-.iwm-seal { position: absolute; top: -.62em; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 2px; font-family: var(--font-seal, serif); font-weight: 400; font-size: .92em; line-height: 1; color: ${C.paper4}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 2px rgba(21,21,26,.25); }
-.iwm-seal-l { left: -.75em; }
-.iwm-seal-r { right: -.75em; }
-.iwm-locked .iwm-plaque { color: ${C.ink3}; background: ${C.paper3}; border-color: color-mix(in srgb, ${C.ink3} 45%, transparent); box-shadow: 0 1px 2px rgba(21,21,26,.12); }
-.iwm-locked .iwm-plaque::before, .iwm-locked .iwm-plaque::after { background: ${C.ink3}; }
-.iwm-here .iwm-plaque { border-color: ${C.verm}; box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.verm} 45%, transparent), 0 1px 4px rgba(168,50,42,.3); }
-.iwm-here .iwm-sub { color: ${C.verm}; }
-.iwm-dest .iwm-sub { color: ${C.gold}; }
+.iwm-plaque { position: relative; margin-top: -4px; max-width: var(--iwm-pw); font-family: var(--font-heading, serif); font-weight: 700; font-size: var(--iwm-fs); letter-spacing: .01em; }
+.iwm-name { display: block; line-height: 1.12; text-wrap: balance; }
+.iwm-sub { margin-top: .2em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .76em; white-space: nowrap; }
+.iwm-lock { display: inline-block; vertical-align: -1px; margin-right: .3em; color: #d9b878; }
+.iwm-mark { position: absolute; right: -7px; top: -9px; }
+.iwm-locked .iwm-plaque { font-size: calc(var(--iwm-fs) * .93); }
 .iwm-ring, .iwm-pulse { position: absolute; inset: 6%; border-radius: 9999px; border: 2px solid ${C.gold}; pointer-events: none; }
 .iwm-ring { border-color: color-mix(in srgb, ${C.gold2} 85%, transparent); }
 .iwm-pulse { animation: iwmPulse 2s ease-out infinite; }
@@ -1037,10 +1026,10 @@ const STYLES = `
   .iwm-pulse { transform: none; opacity: .7; }
 }`;
 
-const STATUS_SEAL: Record<"allied" | "dominated" | "destroyed", { glyph: string; bg: string; label: string }> = {
-  allied: { glyph: "盟", bg: C.jade, label: "allied" },
-  dominated: { glyph: "霸", bg: C.gold, label: "dominated" },
-  destroyed: { glyph: "燼", bg: C.ink3, label: "destroyed" },
+const STATUS_SEAL: Record<"allied" | "dominated" | "destroyed", { stone: "jade" | "gold" | "ash"; sign: "bond" | "crown" | "fallen"; label: string }> = {
+  allied: { stone: "jade", sign: "bond", label: "allied" },
+  dominated: { stone: "gold", sign: "crown", label: "dominated" },
+  destroyed: { stone: "ash", sign: "fallen", label: "destroyed" },
 };
 
 function nodeLabel(n: WorldMapNode): string {
@@ -1069,6 +1058,7 @@ function sameWorldMap(a: InkWorldMapProps, b: InkWorldMapProps): boolean {
 
 export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWorldMap({ nodes, selectedId, onSelect, travel, travellerPortrait, className }) {
   const uid = `iwm${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const painted = mapPainting("world", useDark());
   const known = nodes.filter((n) => PLACE_POS[n.id]);
   const byId = new Map(known.map((n) => [n.id, n]));
   const dim = PLACE_IDS.filter((id) => !byId.has(id) || byId.get(id)!.locked).join(",");
@@ -1105,8 +1095,8 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
       {/* The painted map is baked to an image once per set of locked places (no live filters). */}
       {/* A painted map dropped in at src/art/gemini/maps/world.webp (same 1000 × 2600 frame, see
           docs/art-guides/) replaces the generated one; places, roads and the traveller stay on top. */}
-      {PAINTED_WORLD ? (
-        <DaoImg src={PAINTED_WORLD} alt="" aria-hidden="true" draggable={false} loading="eager" className="block h-auto w-full" />
+      {painted ? (
+        <DaoImg src={painted} alt="" aria-hidden="true" draggable={false} loading="eager" className="block h-auto w-full" />
       ) : (
         <BakedSvg cacheKey={`world:${dim}`} render={() => <Painting uid="iwm" dim={dim} />} className="block h-auto w-full" />
       )}
@@ -1169,23 +1159,14 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
               )}
             </span>
             <span className="iwm-plaque" aria-hidden="true">
-              {n.here && (
-                <span className="iwm-seal iwm-seal-l" style={{ background: C.verm }}>
-                  此
+              <MapPlate kind={n.here ? "here" : n.locked ? "far" : undefined}>
+                <span className="iwm-name">
+                  {lockOnly && <InkIcon name="lock" size={11} className="iwm-lock" />}
+                  {n.short}
                 </span>
-              )}
-              {seal && (
-                <span className="iwm-seal iwm-seal-r" style={{ background: seal.bg }}>
-                  {seal.glyph}
-                </span>
-              )}
-              <span>{n.short}</span>
-              {sub && <span className="iwm-sub">{sub}</span>}
-              {lockOnly && (
-                <span className="iwm-sub">
-                  <InkIcon name="lock" size={12} className="iwm-lock" />
-                </span>
-              )}
+                {sub && <span className="iwm-sub map-plate-sub">{sub}</span>}
+              </MapPlate>
+              {seal && <MapMark stone={seal.stone} sign={seal.sign} className="iwm-mark" />}
             </span>
           </button>
         );

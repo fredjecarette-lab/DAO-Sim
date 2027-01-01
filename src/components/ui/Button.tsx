@@ -78,7 +78,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={cx(
-        "pressable relative isolate inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] leading-tight disabled:cursor-not-allowed disabled:opacity-60",
+        "pressable relative isolate inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] leading-tight disabled:cursor-not-allowed disabled:opacity-70",
         VARIANT[variant],
         lacquer && "btn-lacquer",
         SIZE[size],

@@ -1048,7 +1048,7 @@ export const BuildingHeader: React.FC<{
         {overlay}
         {usable && def && <LevelPips level={level} max={def.maxLevel} />}
         {stageLabel && !compact && (
-          <span className="absolute right-2.5 top-2.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
+          <span className="absolute right-2.5 top-2.5 max-w-[62%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}
           </span>
         )}

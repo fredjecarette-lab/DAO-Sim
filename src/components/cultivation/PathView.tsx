@@ -18,7 +18,7 @@ import { MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
 import { spotDensity, spotLock } from "../../data/cultivation/spots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../../game/cultivationEngine";
-import { ArtSeal, Button, FoldToggle, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
+import { ArtSeal, Button, FoldToggle, Panel, ProgressBar, QiBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
@@ -148,7 +148,7 @@ export const PathView: React.FC<PathViewProps> = ({
         <p className="mt-2 text-[12.5px] text-ink-3">
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
-        <ProgressBar className="mt-2" value={game.qi / realm.maxQi} tone={lp.peakFull ? "gold" : "jade"} label="Realm progress" />
+        <QiBar className="mt-2" level={game.qi / realm.maxQi} tone={lp.peakFull ? "gold" : "jade"} label="Realm progress" />
         {/* Six even tiles: a label and one value each (the foundation's score sits small beside its grade, not on a
             third line that made its row taller), narrow padding so "Comprehension" fits whole. */}
         <div className="mt-3 grid grid-cols-3 gap-2">

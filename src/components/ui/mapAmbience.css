@@ -4,6 +4,8 @@
 .mapamb-cloud { position: absolute; left: 0; border-radius: 50%; will-change: transform;
   background: radial-gradient(closest-side, rgba(252,251,248,.92), rgba(252,251,248,.55) 45%, rgba(252,251,248,0));
   animation: mapambDrift linear infinite; }
+/* By night the maps are gold on indigo: the clouds are its mist. */
+:root[data-theme="dark"] .mapamb-cloud { background: radial-gradient(closest-side, rgba(96,124,158,.5), rgba(70,96,130,.26) 45%, rgba(60,84,116,0)); }
 @keyframes mapambDrift { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(var(--mapamb-travel), 0, 0); } }
 .mapamb-dust { position: absolute; border-radius: 50%; background: #e2c070;
   box-shadow: 0 0 8px 2px rgba(240,205,120,.85); animation: mapambTwinkle ease-in-out infinite; }

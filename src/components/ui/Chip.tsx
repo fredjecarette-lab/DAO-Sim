@@ -23,8 +23,8 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, count, fill, class
   >
     <span
       className={cx(
-        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 transition-colors",
-        fill && "w-full min-w-0 justify-center",
+        "inline-flex h-8 items-center gap-1.5 rounded-full border transition-colors",
+        fill ? "w-full min-w-0 justify-center px-2" : "px-3",
         selected ? "border-ink bg-ink text-paper-2" : "border-ink/25 bg-paper-4/60 text-ink-2 hover:text-ink"
       )}
     >

@@ -31,22 +31,21 @@ def orb():
     pj=[(r,.16+.26*np.sqrt(max(0,1-(r/.79)**2))) for r in np.linspace(0,.788,300)];o=lathe(pj,m,512,lambda X,Y:s[0](X,Y));attr(o,'d',lambda x,y,z:s[1](x,y));attr(o,'p',lambda x,y,z:s[2](x,y));attr(o,'g',lambda x,y,z:x*0)
     cam(2.06,0);soft();area((-.5,1.4,6),1.2,90);render('out/orb.png')
 def dial():
-    # the eight trigrams in a bronze ring: li at the top, heaven's order
-    reset(1000,1000,48);k=round_key(R,T,.775,.835,60);tri=np.zeros((N,N));tg=[(1,0,1),(0,0,0),(1,1,0),(1,1,1),(0,1,0),(1,0,0),(0,0,1),(0,1,1)]
+    # the eight trigrams in open wire, li at the top, heaven's order: three fine rings, the trigrams between them, a bead on every half hour
+    reset(1000,1000,48);M=GOLD();tg=[(1,0,1),(0,0,0),(1,1,0),(1,1,1),(0,1,0),(1,0,0),(0,0,1),(0,1,1)]
+    def wire(r,w):bpy.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=w,major_segments=360,minor_segments=16);bpy.context.object.data.materials.append(M);bpy.ops.object.shade_smooth()
+    def bar(x0,y0,x1,y1,w):
+        c=bpy.data.curves.new('b','CURVE');c.dimensions='3D';c.bevel_depth=w;c.bevel_resolution=3;c.use_fill_caps=True;q=c.splines.new('POLY');q.points.add(1);q.points[0].co=(x0,y0,0,1);q.points[1].co=(x1,y1,0,1);o=bpy.data.objects.new('b',c);bpy.context.collection.objects.link(o);c.materials.append(M)
+    def bead(r,a,w):bpy.ops.mesh.primitive_uv_sphere_add(radius=w,location=(r*math.cos(a),r*math.sin(a),0));bpy.context.object.data.materials.append(M);bpy.ops.object.shade_smooth()
+    wire(.99,.0052);wire(.965,.0026);wire(.855,.0038)
     for i,bars in enumerate(tg):
-        a=np.pi/2-i*np.pi/4;u=xx*np.sin(a)+yy*np.cos(a);v=xx*np.cos(a)-yy*np.sin(a)
+        a=math.pi/2-i*math.pi/4;c,q=math.cos(a),math.sin(a)
         for j,b in enumerate(bars):
-            m=(np.abs(v-(.875+j*.034))<.0095)&(np.abs(u)<.088)
-            if not b:m&=np.abs(u)>.016
-            tri=np.maximum(tri,m*1.)
-    fl=np.zeros((N,N),bool)
-    for i in range(8):
-        a=np.pi/8+i*np.pi/4;px,py=xx-.909*np.cos(a),-yy-.909*np.sin(a);r=np.hypot(px,py);t=np.arctan2(py,px)-a;fl|=r<.046*np.abs(np.cos(2*t))**.5;tri=np.maximum(tri,(r<.012)*1.)
-    lines=[(.755,.011),(.848,.007),(.985,.016)];ln=sum((band(r,w)>0)*1. for r,w in lines)
-    h=.03*bevel(k,3)+.05*bevel(tri,5)+.03*bevel(fl.astype(float),6)+sum(.035*band(r,w) for r,w in lines);g=np.clip(k+tri+ln+fl,0,1)
-    prof=[(.735,0),(.74,.05)]+[(r,.07) for r in np.linspace(.745,.985,240)]+[(.997,.04),(1,0)];f=[sampler(ND.gaussian_filter(q,.8),1) for q in (h,g)]
-    o=lathe(prof,BRONZE(),900,lambda X,Y:f[0](X,Y)*(np.hypot(X,Y)<.99)*(np.hypot(X,Y)>.742));attr(o,'g',lambda x,y,z:np.maximum(f[1](x,y),(np.hypot(x,y)>.99)*1.));attr(o,'d',lambda x,y,z:(1-f[1](x,y))*.35)
-    cam(2.03,0);soft(1.1);area((0,0,8),7,90,(1,.9,.7));render('out/dial.png')
+            r=.888+j*.022
+            for u0,u1 in(((-.05,.05),) if b else ((-.05,-.011),(.011,.05))):bar(r*c+u0*q,r*q-u0*c,r*c+u1*q,r*q-u1*c,.0046)
+    for i in range(48):
+        if i%6:bead(.91,i*math.pi/24+math.pi/2,.0115 if i%6==3 else .0045)
+    cam(2.03,0);soft(1.1);area((0,0,8),7,90,(1,.9,.7));area((-3,4,4),2,200,(1,.95,.85));render('out/dial.png')
 def sight():
     # a hunter's ring: slim bronze with four arrowheads pointing in
     reset(520,520,48);G=GOLD();torus(0,0,.80,.026,G);torus(0,0,.72,.010,G)

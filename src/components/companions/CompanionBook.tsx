@@ -7,7 +7,10 @@ import { SEASON_INFO, seasonNow } from "../../game/seasons";
 import { CROPS, PILLS } from "../../data/gameData";
 import { COMPANION_GIFT_CATALOG } from "../../data/guidedDialogue";
 import { ItemIcon } from "../ui/ItemIcon";
-import type { BookDesign } from "../../data/companionBooks";
+import { COMPANION_BOOK_EXTRAS, type BookDesign } from "../../data/companionBooks";
+import { artFor } from "../../data/artRegistry";
+import { bookTakenFrom, useBookOpening } from "./BookOpening";
+import { companionCover } from "./bookCovers";
 import { BookMotif, MotifRule } from "./BookMotif";
 import { BookPainting, bookThemeFor, pageArt, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "./bookThemes";
 import { loadCompanionTalks } from "../../data/companions";
@@ -34,7 +37,13 @@ export const CompanionBookTile: React.FC<{ c: Companion; game: GameState }> = ({
   return (
     <>
       <Panel>
-        <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 text-left">
+        <button
+          type="button"
+          onClick={(e) => {
+            bookTakenFrom(e.currentTarget.firstElementChild as HTMLElement);
+            setOpen(true);
+          }}
+          className="pressable flex w-full items-center gap-3 text-left">
           <span aria-hidden className="book-ink grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[color:var(--book-ink)]/50 bg-paper-4 font-heading text-[20px] text-[color:var(--book-ink)]" style={inkVars(book.design)}>
             {book.design?.glyph ?? "書"}
           </span>
@@ -58,7 +67,19 @@ const inkVars = (d?: BookDesign): React.CSSProperties =>
 
 export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; game: GameState; c: Companion }> = ({ open, onClose, game, c }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
-  const book = useMemo(() => (open ? buildCompanionBook(game, c) : null), [open, game, c]);
+  const design = COMPANION_BOOK_EXTRAS[c.id]?.design;
+  // A realm maiden's book has pages of its own (bookThemes.tsx); the rest wear their ink and ornament on the shared paper.
+  const theme = design && artFor("domains", c.homeRealmId) ? bookThemeFor(c.id) : undefined;
+  const painted = theme ? pageArt(c.id) : { className: "", style: {} };
+  const pageClass = `book-type book-paper book-ink${theme ? ` book-themed${painted.className}` : ""}`;
+  const pageStyle = theme ? { ...inkVars(design), ...themeStyle(theme), ...painted.style } : inkVars(design);
+  // The book comes off the shelf and opens; the page is built once it lies still (a long book takes a moment).
+  const { shown, layer } = useBookOpening(open, () => bodyRef.current?.closest('[role="dialog"]'), { cover: companionCover(c), leafClass: pageClass, leafStyle: pageStyle });
+  const last = useRef<ReturnType<typeof buildCompanionBook>>(null);
+  const built = useMemo(() => (shown ? buildCompanionBook(game, c) : null), [shown, game, c]);
+  if (built) last.current = built;
+  // It keeps its words while it closes.
+  const book = built ?? last.current;
   const people = useMemo(() => new Map(game.companions.map((x) => [x.id, x])), [game.companions]);
   const barRef = useRef<HTMLDivElement>(null);
   // The part's heading lands just under the pinned part buttons.
@@ -67,19 +88,17 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
     if (el && bodyRef.current) bodyRef.current.scrollTop = el.offsetTop - (barRef.current?.offsetHeight ?? 0) - 8;
   };
   const motif = book?.design?.motif;
-  // A realm maiden's book has pages of its own (bookThemes.tsx); the rest wear their ink and ornament on the shared paper.
-  const theme = book?.cover ? bookThemeFor(c.id) : undefined;
-  const painted = theme ? pageArt(c.id) : { className: "", style: {} };
   const rule = (className?: string) => (theme ? <ThemeDivider theme={theme} className={className} /> : <MotifRule motif={motif} className={className} />);
   return (
     <LoreScope skip={[companionLoreId(c.id)]}>
+    {layer}
     <FullScreenPage
-      open={open}
+      open={shown}
       onClose={onClose}
       title={book?.title ?? c.name}
       bodyRef={bodyRef}
-      className={`book-type book-paper book-ink${theme ? ` book-themed${painted.className}` : ""}`}
-      style={theme ? { ...inkVars(book?.design), ...themeStyle(theme), ...painted.style } : inkVars(book?.design)}
+      className={pageClass}
+      style={pageStyle}
       frame={theme ? <ThemeFrame theme={theme} /> : undefined}
       toolbar={
         book && book.parts.length > 1 ? (

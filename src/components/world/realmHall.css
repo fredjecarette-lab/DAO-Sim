@@ -56,12 +56,6 @@
   }
 }
 
-/* Arriving: night over the hall, her ink glowing in it (solid, so nothing shows through while it fades in). */
-.rh-arrive {
-  background:
-    radial-gradient(90% 45% at 50% 45%, color-mix(in srgb, var(--book-ink-dark, #e8b954) 24%, transparent), transparent 70%),
-    #0b0908;
-}
 /* The room's name over the painting: a dusk behind it, so windows scrolled under it don't show through. */
 .rh-head {
   background: linear-gradient(to bottom, rgb(8 7 6 / 0.82), rgb(8 7 6 / 0.55) 60%, transparent);
@@ -75,58 +69,6 @@
 .rh-portrait-locked {
   border-style: dashed;
   background: color-mix(in srgb, var(--ink) 6%, transparent);
-}
-
-/* The journey to her realm (from the Realms tab): her painting rushing near through drifting mist, her escort's road
-   drawn in her ink with her seal riding it. */
-.rh-journey-art {
-  animation: rhJourney 3.6s cubic-bezier(0.25, 0.6, 0.3, 1) both;
-}
-@keyframes rhJourney {
-  from { transform: scale(1.32) translateY(5%); opacity: 0; }
-  18% { opacity: 1; }
-  to { transform: scale(1.04) translateY(0); opacity: 1; }
-}
-.rh-journey-shade {
-  background:
-    radial-gradient(80% 40% at 50% 78%, color-mix(in srgb, var(--book-ink-dark, #e8b954) 26%, transparent), transparent 70%),
-    linear-gradient(to top, rgb(6 5 4 / 0.94), rgb(6 5 4 / 0.7) 45%, rgb(6 5 4 / 0.3) 70%, rgb(6 5 4 / 0.5));
-}
-.rh-mist {
-  background: radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 0.2), transparent 70%);
-  animation: rhMist 3.6s ease-in-out both;
-}
-.rh-mist-b {
-  animation-duration: 3s;
-  animation-direction: reverse;
-}
-@keyframes rhMist {
-  from { transform: translateX(-28%) scaleY(0.9); opacity: 0; }
-  30% { opacity: 1; }
-  to { transform: translateX(28%) scaleY(1.1); opacity: 0.2; }
-}
-.rh-road {
-  background: linear-gradient(90deg, transparent, var(--book-ink-dark, #e8b954) 12%, var(--book-ink-dark, #e8b954) 88%, transparent);
-  transform-origin: left center;
-  animation: rhRoad 2.6s cubic-bezier(0.45, 0, 0.3, 1) 0.6s both;
-}
-@keyframes rhRoad {
-  from { transform: translateY(-50%) scaleX(0); }
-  to { transform: translateY(-50%) scaleX(1); }
-}
-.rh-rider {
-  box-shadow: 0 0 18px color-mix(in srgb, var(--book-ink-dark, #e8b954) 60%, transparent);
-  animation: rhRider 2.6s cubic-bezier(0.45, 0, 0.3, 1) 0.6s both;
-}
-@keyframes rhRider {
-  from { transform: translateX(0); }
-  to { transform: translateX(12rem); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rh-journey-art, .rh-mist, .rh-road, .rh-rider {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-  }
 }
 
 /* The Realms tab: a sovereign's card over her realm's painting, edged in her ink. */

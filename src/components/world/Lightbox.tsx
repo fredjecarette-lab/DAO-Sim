@@ -91,7 +91,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
               type="button"
               onClick={onClose}
               aria-label="Close artwork viewer"
-              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/40 text-[#fbfaf6]"
+              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer"
             >
               <InkIcon name="close" size={18} />
             </button>

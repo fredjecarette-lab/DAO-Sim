@@ -8,3 +8,4 @@ coverage/
 !.env.example
 art-review/
 .claude/worktrees/
+__pycache__/

@@ -59,10 +59,11 @@ import { useWindowReady } from "./ui/useWindowReady";
 import { DaoImg } from "./DaoImg";
 import { ArtView } from "./ArtView";
 import { nightPainting, resolveConversationMoodIllustration } from "../data/companionIllustrations";
-import { Button, FoldToggle, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile, useSceneLayer } from "./ui";
+import { Button, DaoWait, FoldToggle, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile, useSceneLayer } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 import "./world/campaign.css";
 import { maidenLook, ThemeCorner } from "./companions/maidenLook";
+import { useLacquer } from "./companions/lacquer";
 import { ThemeDivider, type PageTheme } from "./companions/bookThemes";
 
 /** Talks whose title card has played this session (a realm maiden's talk opens on one, once). */
@@ -214,6 +215,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   // A realm maiden talks in her own colours (her book's paper, ink and flourishes), as her campaign and scenes do;
   // a new talk of hers opens on a title card: her seal, the talk's name, her divider.
   const look = maidenLook(companion.id);
+  useLacquer(companion.id);
   const titleKey = `${companion.id}:${dynamicBeat.episodeId}:${gameState.day}`;
   const freshTalk =
     Boolean(look) && !dynamicBeat.episodeConcluded && dynamicBeat.beatNumber === 1 && dynamicBeat.options.length > 0 && Boolean(dynamicBeat.sceneTitle);
@@ -507,8 +509,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   }
 
   const headerShell =
-    "pressable shrink-0 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-colors";
-  const headerIdle = "border-gold-2/35 bg-[#18191e]/86 text-[#f1eee6]";
+    "pressable shrink-0 items-center justify-center rounded-full";
+  const headerIdle = "round-lacquer";
   const headerBtn = `${headerShell} ${headerIdle} grid h-11 w-11`;
   const segBtn = (active: boolean, dark: boolean) =>
     `pressable flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors ${
@@ -660,7 +662,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 aria-pressed={isGiftDrawerOpen}
                 title={`Gifts · ${totalOwnedGifts} owned`}
                 className={`${headerShell} flex h-11 gap-1 px-3 ${
-                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle
+                  isGiftDrawerOpen ? "border-[1.5px] border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle
                 }`}
               >
                 <Gift className="h-4 w-4" />
@@ -678,7 +680,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               aria-label={activeChatTab === "details" ? "Back to the dialogue" : `About ${companion.name}`}
               aria-pressed={activeChatTab === "details"}
               title={activeChatTab === "details" ? "Back" : "About"}
-              className={`${headerShell} grid h-11 w-11 ${activeChatTab === "details" ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle}`}
+              className={`${headerShell} grid h-11 w-11 ${activeChatTab === "details" ? "border-[1.5px] border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle}`}
             >
               <BookOpen className="h-[18px] w-[18px]" />
             </button>
@@ -1038,8 +1040,11 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               )}
 
               {isSendingChat && (
-                <div className="anim-panel-enter w-fit rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4/95 px-3.5 py-2 text-[12.5px] italic text-ink-3 shadow-[0_2px_8px_rgba(40,25,10,0.18)]">
-                  <span className="motion-safe:animate-pulse">{companion.name} considers your words…</span>
+                <div className="anim-panel-enter w-fit rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4/95 py-1.5 pl-2 pr-3.5 text-[12.5px] italic text-ink-3 shadow-[0_2px_8px_rgba(40,25,10,0.18)]">
+                  <span className="flex items-center gap-2">
+                    <DaoWait size={30} />
+                    {companion.name} considers your words…
+                  </span>
                 </div>
               )}
               {chatError && (

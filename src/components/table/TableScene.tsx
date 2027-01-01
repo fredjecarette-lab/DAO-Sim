@@ -57,6 +57,7 @@ import { sound } from "../../utils/sound";
 import { claimEscape } from "../../utils/windowNav";
 import { ArtView } from "../ArtView";
 import { nightLook } from "../companions/maidenLook";
+import { useLacquer } from "../companions/lacquer";
 import { haptic } from "../minigames/haptics";
 import { MinigameHost } from "../minigames/MinigameHost";
 import type { MinigameParams, MinigameResult } from "../minigames/types";
@@ -140,6 +141,7 @@ export const TableScene: React.FC<{
   useEffect(() => claimEscape(60, () => (cancel.current ?? leave)(), true), [leave]);
   const realm = maidenRealm(c.id);
   const look = useMemo(() => nightLook(c.id), [c.id]);
+  useLacquer(c.id);
   const name = shortName(c.name);
   const her = c.gender === "female";
   const canLate = lateTable(c);

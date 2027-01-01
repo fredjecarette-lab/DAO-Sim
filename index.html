@@ -14,6 +14,17 @@
     <style>
       html.booting, html.booting body { background: #121317; }
       @keyframes bootSealIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+      /* The mark that turns while the game waits (components/ui/DaoWait.tsx): here, so it turns before anything else has loaded. */
+      .dao-wait { position: relative; display: inline-block; vertical-align: middle; }
+      .dao-wait::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: #1c120c; }
+      .dao-wait img, .dw-run { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+      .dw-ring { animation: dwTurn 26s linear infinite reverse; }
+      .dw-run { animation: dwTurn 2.8s linear infinite; }
+      .dao-wait .dw-pearl { inset: auto; left: 46.4%; top: 13.1%; width: 7.2%; height: 7.2%; animation: dwTurn 2.8s linear infinite reverse; }
+      .dao-wait.dw-small .dw-pearl { left: 43%; top: 9.7%; width: 14%; height: 14%; }
+      @keyframes dwTurn { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .dw-ring, .dw-run { animation-duration: 90s; } .dao-wait .dw-pearl { animation: none; } }
+      .boot-mark { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; }
     </style>
     <title>Sovereign of the Fated Dao</title>
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -34,7 +45,9 @@
   <body class="antialiased">
     <!-- Shown the instant the app opens, until the game's own start-up screen takes over in the same place. -->
     <div id="boot-splash" style="position:fixed;inset:0;z-index:300;background:radial-gradient(70% 45% at 50% 50%,rgba(168,133,58,0.16) 0%,rgba(168,133,58,0) 70%),linear-gradient(#1d1e24,#121317)">
-      <img src="/boot-seal.png" alt="" width="96" height="96" style="position:absolute;left:50%;top:50%;margin:-48px 0 0 -48px;animation:bootSealIn 420ms ease-out both" />
+      <div class="boot-mark" style="animation:bootSealIn 420ms ease-out both">
+        <span class="dao-wait" style="width:132px;height:132px"><img class="dw-ring" src="/boot/ring.webp" alt="" /><img src="/boot/light.webp" alt="" /><span class="dw-run"><img src="/boot/trail.webp" alt="" /><img class="dw-pearl" src="/boot/pearl.webp" alt="" /></span><img src="/boot/seal.webp" alt="" /></span>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

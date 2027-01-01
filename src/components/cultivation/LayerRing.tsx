@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useMotionIdle } from "../../utils/idleMotion";
+import { Piece } from "../minigames/playArt";
+import { cx } from "../ui/cx";
 
 interface LayerRingProps {
   /** Current layer 1..9. */
@@ -72,75 +74,67 @@ function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
   return shown;
 }
 
+/** The plate's own measures (scripts/table-art/crown.py `plate`), out of the ring's 120. */
+const C = 60;
+const ARC_R = 38;
+const SOCKET_R = 48.3;
+const BEADS = Array.from({ length: 9 }, (_, i) => {
+  const a = (-90 + (i * 360) / 9) * (Math.PI / 180);
+  return { left: `${((C + SOCKET_R * Math.cos(a)) / 120) * 100}%`, top: `${((C + SOCKET_R * Math.sin(a)) / 120) * 100}%` };
+});
+
 /**
- * Nine beads around an ink circle: filled beads are completed layers, the current
- * layer's bead fills as a jade arc. At the peak the whole ring turns gold.
+ * A lacquer dish with nine sockets: each layer done is a bead of jade in its socket, the layer you are in a bead of
+ * gold, and its Qi fills the groove round the jade in the middle. At the peak all of it is gold. The pictures lie still
+ * on layers of their own; only the arc redraws.
  */
 export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, size = 112 }) => {
   const arc = useSmoothArc(layer, frac, peakFull);
-  const c = 60;
-  const r = 46;
-  const arcR = 38;
-  const circ = 2 * Math.PI * arcR;
-  const beads = Array.from({ length: 9 }, (_, i) => {
-    const a = (-90 + (i * 360) / 9) * (Math.PI / 180);
-    return { x: c + r * Math.cos(a), y: c + r * Math.sin(a), i };
-  });
-  const gold = peakFull;
+  const circ = 2 * Math.PI * ARC_R;
   return (
-    <svg
-      viewBox="0 0 120 120"
-      width={size}
-      height={size}
+    <div
       role="img"
       aria-label={peakFull ? "Peak layer, Qi full" : `Layer ${layer} of 9, ${Math.round(frac * 100)}% through`}
-      className="shrink-0"
+      className="relative shrink-0"
+      style={{ width: size, height: size }}
     >
-      <defs>
-        <radialGradient id="lr-core" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={gold ? "#f3d58a" : "#cfe9dc"} stopOpacity="0.9" />
-          <stop offset="100%" stopColor={gold ? "#b98a2c" : "#2f7d62"} stopOpacity="0.15" />
-        </radialGradient>
-      </defs>
-      {/* brush circle */}
-      <circle cx={c} cy={c} r={r} fill="none" stroke="var(--ink-3)" strokeOpacity="0.35" strokeWidth="1.4" strokeDasharray="2 3" />
-      <circle cx={c} cy={c} r={arcR} fill="none" stroke="var(--ink-2)" strokeOpacity="0.12" strokeWidth="6" />
-      <circle
-        cx={c}
-        cy={c}
-        r={arcR}
-        fill="none"
-        stroke={gold ? "var(--gold)" : "var(--jade)"}
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeDasharray={`${circ * Math.max(0.01, arc.v)} ${circ}`}
-        transform={`rotate(-90 ${c} ${c})`}
-        style={{ transition: arc.ms ? `stroke-dasharray ${arc.ms}ms ${arc.ease}` : "none" }}
-      />
-      <circle cx={c} cy={c} r={28} fill="url(#lr-core)" />
-      <text x={c} y={c - 3} textAnchor="middle" className="font-heading" fontSize="24" fontWeight="700" fill="var(--ink)">
-        {layer}
-      </text>
-      {/* ink-2 with a paper halo: reads on the jade core in both themes (ink-3 vanished in the dark theme). */}
-      <text x={c} y={c + 14} textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--ink-2)" stroke="var(--paper-2)" strokeOpacity="0.55" strokeWidth="2" paintOrder="stroke">
-        {peakFull ? "PEAK" : "LAYER"}
-      </text>
-      {beads.map((b) => {
-        const done = b.i < layer - 1 || peakFull;
-        const cur = b.i === layer - 1 && !peakFull;
-        return (
-          <circle
-            key={b.i}
-            cx={b.x}
-            cy={b.y}
-            r={cur ? 5.2 : 4.2}
-            fill={done ? (gold ? "var(--gold)" : "var(--jade)") : cur ? "var(--paper-4)" : "var(--paper-3)"}
-            stroke={cur ? "var(--vermilion)" : done ? "none" : "var(--ink-3)"}
-            strokeOpacity={done ? 1 : 0.5}
-            strokeWidth={cur ? 1.8 : 1}
-          />
-        );
-      })}
-    </svg>
+      <Piece id="plate" className="absolute inset-0 h-full w-full rounded-full shadow-[0_4px_12px_-3px_rgba(20,12,6,0.55)]" />
+      <svg viewBox="0 0 120 120" aria-hidden="true" className="absolute inset-0 h-full w-full">
+        <defs>
+          <linearGradient id="lr-arc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={peakFull ? "#ffe9a8" : "#b9f5d6"} />
+            <stop offset="1" stopColor={peakFull ? "#c98a1e" : "#1f9f6b"} />
+          </linearGradient>
+        </defs>
+        <circle
+          cx={C}
+          cy={C}
+          r={ARC_R}
+          fill="none"
+          stroke="url(#lr-arc)"
+          strokeWidth="4.4"
+          strokeLinecap="round"
+          strokeDasharray={`${circ * Math.max(0.01, arc.v)} ${circ}`}
+          transform={`rotate(-90 ${C} ${C})`}
+          style={{ transition: arc.ms ? `stroke-dasharray ${arc.ms}ms ${arc.ease}` : "none" }}
+        />
+      </svg>
+      <Piece id={peakFull ? "core_gold" : "core_jade"} className="absolute left-[26%] top-[26%] h-[48%] w-[48%]" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 flex flex-col items-center justify-center font-bold leading-none"
+        style={peakFull ? { color: "#341c02", textShadow: "0 1px 0 rgba(255,240,190,0.6)" } : { color: "#f3fff8", textShadow: "0 1px 2px rgba(0,30,18,0.85)" }}
+      >
+        <span className="font-heading" style={{ fontSize: size * 0.2 }}>{layer}</span>
+        <span className="mt-[2px] tracking-[0.1em]" style={{ fontSize: size * 0.085 }}>{peakFull ? "PEAK" : "LAYER"}</span>
+      </span>
+      {BEADS.map((at, i) =>
+        i < layer || peakFull ? (
+          <span key={i} aria-hidden="true" className={cx("absolute h-[9.6%] w-[9.6%] -translate-x-1/2 -translate-y-1/2 rounded-full", i === layer - 1 && !peakFull && "shadow-[0_0_7px_2px_rgba(255,205,110,0.7)]")} style={at}>
+            <Piece id={peakFull || i === layer - 1 ? "bead_gold" : "bead_jade"} className="block h-full w-full" />
+          </span>
+        ) : null
+      )}
+    </div>
   );
 };

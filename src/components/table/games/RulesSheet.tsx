@@ -75,7 +75,7 @@ const Tile: React.FC<{ kind: number; pics: (string | undefined)[]; shut?: boolea
   </span>
 );
 const Mark: React.FC<{ ok?: boolean }> = ({ ok }) => (
-  <span className={cx("grid h-[18px] w-[18px] place-items-center rounded-full text-white", ok ? "round-jade" : "round-lacquer")}>
+  <span className={cx("grid h-[18px] w-[18px] place-items-center rounded-full text-white", ok ? "round-jade" : "round-lacquer")} style={ok ? undefined : ({ "--lacquer": "#8e2418" } as React.CSSProperties)}>
     {ok ? (
       <svg viewBox="0 0 12 12" className="h-[10px] w-[10px]" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 6.4 4.8 9 10 3" /></svg>
     ) : (

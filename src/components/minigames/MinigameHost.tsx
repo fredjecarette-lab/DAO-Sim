@@ -168,7 +168,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
               type="button"
               aria-label="Cancel minigame"
               onClick={() => onFinish({ success: false, quality: 0, detail: "Cancelled" })}
-              className="mg-close pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#f1eee6]"
+              className="mg-close pressable grid h-11 w-11 shrink-0 place-items-center rounded-full round-lacquer"
             >
               <InkIcon name="close" size={18} />
             </button>

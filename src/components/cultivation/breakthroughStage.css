@@ -1,0 +1,60 @@
+/* BreakthroughStage.tsx. Only transform and opacity move. */
+.bt-stage { position: relative; width: min(82vw, 40vh, 330px); aspect-ratio: 1; --e: cubic-bezier(0.22, 0.7, 0.2, 1); }
+.bt-stage > * { position: absolute; }
+.bt-medal { display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #18191e; box-shadow: 0 0 0 1.5px #d9b465, 0 0 0 4px #1b1512, 0 0 0 5px rgb(217 180 101 / 0.45); }
+.bt-medal img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bt-medal-lit { box-shadow: 0 0 0 2px #e8c67a, 0 0 0 5px #1b1512, 0 0 0 6px rgb(217 180 101 / 0.6), 0 0 30px 4px rgb(232 185 84 / 0.35); }
+
+/* The gathering */
+.bt-glow { inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(126 226 180 / 0.42), rgb(60 150 110 / 0.16) 55%, transparent); opacity: 0.45; transition: opacity 0.9s ease; }
+.bt-stage[data-step="1"] .bt-glow { opacity: 0.75; }
+.bt-stage[data-step="2"] .bt-glow { opacity: 1; }
+.bt-halo { inset: 15%; animation: btIn 0.9s var(--e) both; }
+@keyframes btIn { from { opacity: 0; transform: scale(0.72); } to { opacity: 1; transform: none; } }
+/* The dial comes down round the ring with the second line. */
+.bt-dial { inset: 0; opacity: 0; transform: scale(1.22); transition: opacity 0.9s ease, transform 1.1s var(--e); }
+.bt-stage:is([data-step="1"], [data-step="2"]) .bt-dial { opacity: 1; transform: none; }
+.bt-turn { display: block; animation: btTurn 40s linear infinite; }
+.bt-turn-back { display: block; animation: btTurn 24s linear infinite reverse; }
+@keyframes btTurn { to { transform: rotate(360deg); } }
+.bt-seated { left: 27%; top: 24%; width: 46%; animation: btRise 3.4s ease-out both; }
+@keyframes btRise { from { opacity: 0; transform: translateY(7%); } 22% { opacity: 1; } to { opacity: 1; transform: translateY(-2%); } }
+.bt-pearl { left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; animation: btDraw 2.2s cubic-bezier(0.5, 0, 0.8, 0.6) infinite backwards; }
+@keyframes btDraw {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(min(39vw, 19vh, 158px)) scale(1.1); }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--a) + 150deg)) translateX(12px) scale(0.4); }
+}
+/* The light in the dantian, last. */
+.bt-heart { left: 50%; top: 58%; width: 44%; height: 44%; margin: -22% 0 0 -22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 246 214 / 0.95), rgb(255 214 130 / 0.4) 34%, transparent); opacity: 0; transform: scale(0.3); transition: opacity 1.1s ease-in, transform 1.1s ease-in; }
+.bt-stage[data-step="1"] .bt-heart { opacity: 0.35; transform: scale(0.5); }
+.bt-stage[data-step="2"] .bt-heart { opacity: 0.9; transform: none; }
+
+/* The crown */
+.bt-stage-crown { width: min(74vw, 34vh, 290px); margin: -14px 0 -18px; }
+.bt-rays { inset: -24%; animation: btIn 1.5s var(--e) 0.35s both; }
+.bt-bloom { inset: 0; width: 100%; height: 100%; animation: btBloom 1.5s var(--e) both; }
+.bt-bloom-1 { --r: 48deg; animation-delay: 0.16s; }
+@keyframes btBloom { from { opacity: 0; transform: rotate(var(--r, -48deg)) scale(0.3); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+.bt-crown { inset: 34%; animation: btCrown 0.9s var(--e) 0.5s both; }
+@keyframes btCrown { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+.bt-sparks { inset: 12%; }
+.bt-sparks > * { animation-delay: 0.55s; }
+.bt-sparks .mg-petal[data-k="0"] { background: linear-gradient(120deg, #eafff4, #6fcfa4); }
+.bt-seal { left: 59%; top: 57%; animation: btSeal 0.5s cubic-bezier(0.3, 1.2, 0.5, 1) 1.25s both; }
+@keyframes btSeal { from { opacity: 0; transform: scale(1.9); } to { opacity: 1; transform: none; } }
+
+/* The broken ring: whole for a breath, then it slips apart. */
+.bt-stage-broken { width: min(52vw, 24vh, 200px); margin-bottom: 8px; }
+.bt-shard { inset: 0; width: 100%; height: 100%; animation: btSlip 1.1s cubic-bezier(0.3, 0, 0.2, 1) 0.35s both; }
+.bt-shard-0 { --x: -5%; --y: -3%; --r: -4deg; }
+.bt-shard-1 { --x: -3%; --y: 7%; --r: 3deg; }
+.bt-shard-2 { --x: 7%; --y: 3%; --r: 6deg; }
+@keyframes btSlip { from { transform: none; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+.bt-seal-mid { left: 50%; top: 50%; margin: -24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-stage *, .bt-stage { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition: none !important; }
+  .bt-pearl, .bt-sparks { display: none; }
+}

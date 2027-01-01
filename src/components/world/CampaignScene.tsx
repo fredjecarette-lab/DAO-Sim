@@ -11,6 +11,7 @@ import { campaignFinale, getCampaignStages, patrolFinale } from "../../data/worl
 import { throneCampaignBonus } from "../../game/throneBonus";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion } from "../companions/maidenLook";
+import { RealmGate } from "./RealmGate";
 import { Button, InkIcon, Seal, Stagger, cx, useSceneLayer } from "../ui";
 
 /**
@@ -67,6 +68,8 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   // opens on its title card.
   const begun = campaign.stageIndex > 0 || campaign.stageLog.length > 0;
   const [opened, setOpened] = useState(begun || Boolean(duelPanel));
+  // Riding to war: her realm's gate stands shut a moment, then opens on the banner (RealmGate; a patrol rides straight in).
+  const [gate, setGate] = useState<"gate" | "opening" | "done">(begun || duelPanel || patrol || !theme ? "done" : "gate");
   const [seenAt, setSeenAt] = useState(campaign.skirmish?.at ?? 0);
   const [titled, setTitled] = useState(begun ? campaign.stageIndex : -1);
   const playing = campaign.skirmish && campaign.skirmish.at !== seenAt ? campaign.skirmish : null;
@@ -109,8 +112,10 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
   const seals = <StageSeals stages={stages} shown={playing ? playing.stageIndex : stage} playing={Boolean(playing)} campaign={campaign} game={game} />;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={target.name} className={cx("campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]", sceneClass)} style={style}>
-      {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover" />}
+    <div role="dialog" aria-modal="true" aria-label={target.name} className={cx("campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]", gate === "gate" ? "rh-wait" : gate === "opening" && "rh-come", sceneClass)} style={style}>
+      <span aria-hidden className="rh-behind absolute inset-0">
+        {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover" />}
+      </span>
       <div aria-hidden className={cx("cs-shade absolute inset-0", view === "title" && "cs-shade-deep")} />
       <button
         type="button"
@@ -122,11 +127,11 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
       </button>
 
       <div
-        key={view === "battle" ? `battle-${playing?.at}` : `${view}-${stage}`}
+        key={view === "battle" ? `battle-${playing?.at}` : `${view}-${stage}-${gate === "done"}`}
         className="cs-window absolute inset-0 flex flex-col"
         style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "var(--safe-bottom)" }}
       >
-        {view === "opening" && (
+        {view === "opening" && gate === "done" && (
           <>
             {foe && <img src={foe} alt="" decoding="async" className="cs-foe pointer-events-none absolute bottom-[38%] right-[-8%] h-[50%] w-auto max-w-[70%] object-contain object-bottom" />}
             <div className="cs-dark relative px-5 pt-5">
@@ -287,6 +292,18 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
           </>
         )}
       </div>
+      {gate !== "done" && theme && (
+        <RealmGate
+          realmId={target.id}
+          eyebrow="Ride to war"
+          title={target.name}
+          line={`${target.rulerName} · against ${target.enemyName}`}
+          theme={theme}
+          behind={paint}
+          onOpening={() => setGate("opening")}
+          onDone={() => setGate("done")}
+        />
+      )}
     </div>,
     document.body
   );

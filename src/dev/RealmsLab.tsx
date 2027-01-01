@@ -1,4 +1,4 @@
-// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall (reads the save in localStorage).
+// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall[&journey] (reads the save in localStorage).
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/spectral/400.css";
@@ -8,6 +8,11 @@ import { normalizeState, REALM_TARGETS } from "../data/gameData";
 import { MaidenProse, MaidenWindow } from "../components/companions/MaidenScene";
 import { maidenLook } from "../components/companions/maidenLook";
 import { CampaignScene } from "../components/world/CampaignScene";
+import { BookLibrary } from "../components/companions/BookLibrary";
+import { Chronicle } from "../components/story/Chronicle";
+import { ChapterCard } from "../components/story/ChapterCard";
+import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
+import { journeyLine } from "../data/realmJourneys";
 import { RealmHall } from "../components/world/RealmHall";
 import { artFor } from "../data/artRegistry";
 import { Button } from "../components/ui";
@@ -41,6 +46,16 @@ const LORE = (() => {
   ].join("\n\n");
 })();
 
+const Books: React.FC = () => {
+  const [chronicle, setChronicle] = React.useState(false);
+  return (
+    <div className="min-h-screen bg-paper p-4">
+      <BookLibrary game={game} onOpenChronicle={() => setChronicle(true)} />
+      <Chronicle open={chronicle} onClose={() => setChronicle(false)} game={game} onOpenCurrent={() => {}} />
+    </div>
+  );
+};
+
 const Lab: React.FC = () => {
   const look = maidenLook(target.linkedCompanionId)!;
   if (v === "maiden" || v === "lore")
@@ -68,11 +83,14 @@ const Lab: React.FC = () => {
         <Button variant="primary" block fx="ascend">Swear the oath</Button>
       </div>
     );
+  // v=books: the Archive's shelves; v=chronicle and v=chapter[&n]: the Chronicle as it opens, a chapter's card.
+  if (v === "books") return <Books />;
+  if (v === "chapter") return <ChapterCard chapter={MAIN_STORY_CHAPTERS[Number(params.get("n") ?? 3)]} onDone={() => {}} />;
   if (v === "campaign")
     return (
       <CampaignScene
         game={game}
-        campaign={{ realmId, stageIndex: Number(params.get("stage") ?? 0), preparedScore: 2, unpreparedPenalty: false, heroHpPct: 100, heroAtkBuffPct: 0, bossWeakenPct: 0, bonusStones: 0, stageLog: ["x"] }}
+        campaign={{ realmId, stageIndex: Number(params.get("stage") ?? 0), preparedScore: 2, unpreparedPenalty: false, heroHpPct: 100, heroAtkBuffPct: 0, bossWeakenPct: 0, bonusStones: 0, stageLog: params.has("fresh") ? [] : ["x"] }}
         target={target}
         playerPower={99}
         onResolveChoice={() => {}}
@@ -81,7 +99,7 @@ const Lab: React.FC = () => {
         onClose={() => {}}
       />
     );
-  return <RealmHall game={game} realmId={realmId} now={Date.now()} actions={noop} onTalk={() => {}} onClose={() => {}} />;
+  return <RealmHall game={game} realmId={realmId} now={Date.now()} journey={params.has("journey") ? journeyLine(realmId) : undefined} actions={noop} onTalk={() => {}} onClose={() => {}} />;
 };
 createRoot(document.getElementById("root")!).render(
   <GlossaryContext.Provider value={glossary}>

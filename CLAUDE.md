@@ -339,6 +339,21 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   the Sovereign cut from a portrait), rocks and plants from `props/gather`. The hunt's strikes (`world/StrikeFx.tsx`) are white masks from the same script (`strokes`), tinted
   in the scene. Bars: `.bar-groove` with `.bar-jade|gold|cinnabar|violet` (ProgressBar has them); small round buttons: `.round-lacquer` over a painting, `.round-jade` for − and +
   (index.css). A new file in `src/art/play` shows in a running dev server only once playArt.tsx is touched.
+  The round lacquer takes the colour of whose place it is (`--lacquer`: from `.book-ink`, or for the whole screen `useLacquer(id)` in `companions/lacquer.ts`;
+  owner, 31 Dec 2026: “to make it uniform”); red elsewhere. Every ✕ over a painting is `.round-lacquer`; on plain paper it stays ink.
+  Wherever the game waits it shows `DaoWait` (ui; jade ring, 道 seal, running pearl, `scripts/table-art/wait.py` → `public/boot`), never dots or a
+  pulse. Its styles are in index.html, so it turns before the app has loaded.
+- Entering a maiden's realm (owner, 31 Dec 2026: “a unique transition per realm … sleek and elegant”, “not too tacky”): `world/RealmGate.tsx` + `realmGate.css`, one gate each (ridges in cloud,
+  a lotus, bamboo, frost, a sword stroke, jade doors, an edict, an orrery, an eclipse, velvet) in one composition: gate above, name and journey line below, one quiet gesture, then it opens
+  onto the hall behind it. Once a realm a session; a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
+  `/realms-lab.html?v=hall&realm=<id>&journey`. A new realm needs a gate in `GATE`.
+- The same kind of opening stands at a few thresholds only (owner, 1 Jan 2027: “see if we need this type of stuff anywhere else to make it cohesive … opening the books”): a **book** (every companion's and the
+  Chronicle: `companions/BookOpening.tsx`; one binding, `BookCover`, for the shelf tile and the book that opens; call `bookTakenFrom(el)` on the tap; cloth is shade alone over the book's ink, `src/art/books` from
+  `scripts/table-art/book.py`), a **new chapter** (`story/ChapterCard.tsx`, a scroll) and **riding to war** (`CampaignScene` begins at the realm's gate; a patrol does not). Talks, visits, tales and daily things open
+  at once: don't add one there. Lab: `/realms-lab.html?v=books`, `v=chapter&n=3`, `v=campaign&fresh&realm=<id>`.
+- The breakthrough (`cultivation/BreakthroughStage.tsx`): the painted Sovereign inside the jade ring and the tribulation's bronze dial, the new realm's emblem in a lotus, a ring broken in three for a failure. Its pieces, the
+  nine-layer dish (`LayerRing`), the Spirit Stone (`InkIcon name="stones"` is a picture), the Samsara wheel and the **app icon** (the old icon's dark lotus, in the jade ring; launcher, themed and web sizes) come from
+  `scripts/table-art/crown.py`. The printed seals (`Seal`) stay ink: they are stamps, not stones.
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty

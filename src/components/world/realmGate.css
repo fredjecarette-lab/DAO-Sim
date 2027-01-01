@@ -1,0 +1,222 @@
+/* The ten gates (RealmGate.tsx). `.rg-in`: the pieces are decoded and the gate stands; `.rg-open`: it opens onto the hall.
+   Transform and opacity only. */
+.rg {
+  --ease: cubic-bezier(0.62, 0.02, 0.2, 1);
+  --ink-n: var(--book-ink-dark, #e8b954);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  text-align: center;
+}
+.rg img, .rg-pieces > *, .rg-centre > *, .rg-doors > * { position: absolute; }
+.rg-ground, .rg-pieces, .rg-dusk { position: absolute; inset: 0; pointer-events: none; }
+.rg-ground { background: radial-gradient(95% 48% at 50% 36%, color-mix(in srgb, var(--ink-n) 20%, #0b0908), #0b0908 74%); }
+.rg-pieces { opacity: 0; transition: opacity 0.7s ease; }
+.rg-in .rg-pieces { opacity: 1; }
+/* A dusk at the foot, for the words. */
+.rg-dusk { background: linear-gradient(to top, rgb(6 5 5 / 0.93) 0, rgb(6 5 5 / 0.8) 24%, rgb(6 5 5 / 0.35) 42%, transparent 56%); }
+.rg-words { position: absolute; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 0 2rem calc(var(--safe-bottom, 0px) + 11vh); }
+.rg-word { opacity: 0; }
+.rg-in .rg-word { animation: rgWord 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rg-in .rg-word:nth-child(1) { animation-delay: 0.35s; }
+.rg-in .rg-word:nth-child(2) { animation-delay: 0.5s; }
+.rg-in .rg-word:nth-child(3) { animation-delay: 0.65s; }
+.rg-in .rg-word:nth-child(4) { animation-delay: 0.85s; }
+@keyframes rgWord { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rg-ground, .rg-dusk, .rg-words { transition: opacity 0.6s ease; }
+.rg-open .rg-words { opacity: 0; transition-duration: 0.3s; }
+.rg-open .rg-dusk { opacity: 0; }
+.rg-open .rg-ground { opacity: 0; transition-duration: 0.9s; }
+.rg-flip { position: static !important; transform: scaleX(-1); }
+/* What stands in the middle of the upper half, one size for all. */
+.rg-centre { left: 50%; top: 36%; width: min(78vw, 46vh, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.rg-glow { inset: -30%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--ink-n) 34%, transparent), transparent 66%); }
+.rg-open .rg-glow { opacity: 0; transition: opacity 0.5s; }
+
+/* The hall behind comes forward as its gate opens; its words come once it stands open. */
+.rh-wait > .rh-behind { transform: scale(1.1); }
+.rh-come > .rh-behind { transition: transform 1.3s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.rh-wait > :is(header, .rh-tally, .cs-window), .rh-come > :is(header, .rh-tally, .cs-window) { animation: none; opacity: 0; }
+.realm-hall > :is(header, .rh-tally) { transition: opacity 0.5s ease; }
+
+/* Gates that hide the hall by themselves: nothing dark is left standing behind them. */
+.rg-open:is(.rgk-doors, .rgk-velvet, .rgk-blade, .rgk-bamboo, .rgk-scroll) .rg-ground { opacity: 0; transition: none; }
+
+/* Azure Mist: ridge behind ridge in cloud, a paper crane between them; then they sink away and the mist parts. */
+.rgk-mist .rg-ground { background: linear-gradient(#e3efec 0, #b9d3d2 34%, #6b979c 62%, #173a42 100%); }
+.rg-ridge { left: -14%; width: 128%; top: 20%; height: 52%; object-fit: cover; }
+.rg-ridge-0 { top: 12%; transform: translateY(5%); }
+.rg-ridge-1 { top: 25%; transform: translateY(11%); }
+.rg-ridge-2 { top: 40%; height: 60%; transform: translateY(20%); }
+.rg-in .rg-ridge { transform: none; transition: transform 4.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.rg-open .rg-ridge { opacity: 0; transition: transform 1.3s var(--ease), opacity 0.7s ease 0.35s; }
+.rg-open .rg-ridge-0 { transform: translateY(20%) scale(1.06); }
+.rg-open .rg-ridge-1 { transform: translateY(48%) scale(1.1); }
+.rg-open .rg-ridge-2 { transform: translateY(96%) scale(1.16); transition-delay: 0s; }
+.rg-bank { width: 150%; height: 30%; object-fit: fill; transition: transform 1.3s var(--ease), opacity 0.9s ease 0.3s; }
+.rg-bank-l { left: -58%; top: 32%; }
+.rg-bank-r { right: -62%; top: 47%; }
+.rg-in .rg-bank-l { transform: translateX(9%); transition: transform 5s ease-out; }
+.rg-in .rg-bank-r { transform: translateX(-9%); transition: transform 5s ease-out; }
+.rg-open .rg-bank-l { transform: translateX(-62%); opacity: 0; transition: transform 1.3s var(--ease), opacity 0.9s ease 0.3s; }
+.rg-open .rg-bank-r { transform: translateX(62%); opacity: 0; transition: transform 1.3s var(--ease), opacity 0.9s ease 0.3s; }
+.rg-veil { left: -30%; top: 20%; width: 160%; height: 30%; animation: rgDrift 9s linear both; transition: opacity 0.6s; }
+.rg-open .rg-veil { opacity: 0; }
+@keyframes rgDrift { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
+.rg-crane-way { left: 0; top: 33%; width: 100%; height: 0; transition: opacity 0.5s ease; }
+.rg-open .rg-crane-way { opacity: 0; }
+.rg-crane { position: absolute; display: block; width: 104px; height: 86.9px; overflow: hidden; filter: drop-shadow(0 9px 10px rgb(16 46 54 / 0.4)); }
+.rg-crane > img { left: 0; top: 0; height: 100%; width: 900%; }
+.rg-in .rg-crane > img { animation: rgWing 1.7s step-end infinite; }
+@keyframes rgWing {
+  0% { transform: translateX(-33.333%); } 4% { transform: translateX(-11.111%); } 8% { transform: translateX(0); } 14% { transform: translateX(-22.222%); } 18% { transform: translateX(-44.444%); }
+  22% { transform: translateX(-66.666%); } 26% { transform: translateX(-88.888%); } 34% { transform: translateX(-66.666%); } 39% { transform: translateX(-44.444%); } 44%, 100% { transform: translateX(-33.333%); }
+}
+.rg-in .rg-crane-way { animation: rgCrane 5s cubic-bezier(0.25, 0.3, 0.6, 0.85) both; }
+@keyframes rgCrane { from { transform: translate(-22%, 46px) scale(0.66); } to { transform: translate(108%, -96px) scale(1.06); } }
+
+/* Crimson Lotus: the petals open, ring by ring; then you go in through its heart. */
+.rg-lotus { width: min(88vw, 48vh, 460px); }
+.rg-petals { inset: 0; transform: scale(0.34) rotate(-46deg); opacity: 0; }
+.rg-petals-1 { transform: scale(0.42) rotate(-34deg); }
+.rg-petals-2 { transform: scale(0.6) rotate(-20deg); }
+.rg-in .rg-petals { transform: none; opacity: 1; transition: transform 2.3s cubic-bezier(0.22, 0.7, 0.2, 1) 0.15s, opacity 0.5s; }
+.rg-in .rg-petals-1 { transition-delay: 0.05s; }
+.rg-in .rg-petals-2 { transition-delay: 0s; }
+.rg-open .rg-petals { opacity: 0; transition: transform 1.3s var(--ease), opacity 0.8s ease 0.3s; }
+.rg-open .rg-petals-0 { transform: scale(3.6) rotate(16deg); }
+.rg-open .rg-petals-1 { transform: scale(3) rotate(24deg); }
+.rg-open .rg-petals-2 { transform: scale(2.3) rotate(32deg); opacity: 0; transition: transform 1.3s var(--ease), opacity 0.5s ease 0.1s; }
+
+/* Emerald Bamboo: the stems lean aside, the near ones first. */
+.rg-stem { top: -8%; height: 116%; transform-origin: 50% 100%; }
+/* Its shadow is a painted strip: a blur would be worked out again every frame on the phone. */
+.rg-stem::before { content: ""; position: absolute; inset: 0 -14px; background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 20%, rgb(0 0 0 / 0.55) 80%, transparent); }
+.rg-stem > img { inset: 0; }
+.rg-stem { transition: transform 1.3s var(--ease); }
+.rg-stem-far { transition-delay: 0.08s; }
+.rg-in .rg-stem-l { transform: rotate(-0.8deg); transition-duration: 2.6s; }
+.rg-in .rg-stem-r { transform: rotate(0.8deg); transition-duration: 2.6s; }
+.rg-open .rg-stem-l { transform: translateX(calc(-1 * (72vw - 14vw * var(--n)))) rotate(-9deg); transition-duration: 1.3s; }
+.rg-open .rg-stem-r { transform: translateX(calc(72vw - 14vw * var(--n))) rotate(9deg); transition-duration: 1.3s; }
+.rg-leaves { top: -3%; width: 62%; aspect-ratio: 1; transform-origin: 0 0; transition: transform 1.3s var(--ease); }
+.rg-leaves.rg-l { left: -8%; transform: rotate(4deg); }
+.rg-leaves.rg-r { right: -12%; top: 6%; transform-origin: 100% 0; transform: rotate(-3deg); }
+.rg-in .rg-leaves.rg-l { transform: rotate(-3deg); transition-duration: 3s; }
+.rg-in .rg-leaves.rg-r { transform: rotate(4deg); transition-duration: 3s; }
+.rg-open .rg-leaves.rg-l { transform: translateX(-110%) rotate(-22deg); transition-duration: 1.2s; }
+.rg-open .rg-leaves.rg-r { transform: translateX(110%) rotate(22deg); transition-duration: 1.2s; }
+
+/* Frostveil: a crystal grows, the frost creeps in; then both clear like breath from a pane. */
+.rg-crystal-ice { inset: 0; transform: scale(0.24) rotate(-40deg); opacity: 0; }
+.rg-in .rg-crystal-ice { transform: none; opacity: 1; transition: transform 2.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s; }
+.rg-open .rg-crystal-ice { transform: scale(2.6) rotate(18deg); opacity: 0; transition: transform 1.3s var(--ease), opacity 0.75s ease 0.2s; }
+.rg-frost { inset: 0; width: 100%; height: 100%; object-fit: fill; transform: scale(1.35); opacity: 0; }
+.rg-in .rg-frost { transform: none; opacity: 0.95; transition: transform 3s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 2s; }
+.rg-open .rg-frost { transform: scale(1.6); opacity: 0; transition: transform 1.3s var(--ease), opacity 1s ease 0.15s; }
+
+/* Ashen Blade: one stroke across black glass, and the two halves slide along it. */
+.rg-half { inset: 0; transition: transform 1.15s var(--ease) 0.1s; }
+.rg-half > img { inset: 0; }
+.rg-half-a { clip-path: polygon(0 0, 100% 0, 100% 22%, 0 52%); }
+.rg-half-b { clip-path: polygon(0 52%, 100% 22%, 100% 100%, 0 100%); }
+.rg-open .rg-half-a { transform: translate(18%, -62%); }
+.rg-open .rg-half-b { transform: translate(-18%, 86%); }
+.rg-cut { left: 50%; top: 37%; width: 200vw; height: 0; margin-left: -100vw; transform: rotate(var(--cut, -33deg)); }
+.rg-cut-line { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, transparent 14%, #ffd9ae 32%, #fff 50%, #ffd9ae 68%, transparent 86%); }
+.rg-cut-glow { position: absolute; left: 0; right: 0; top: -46px; height: 92px; background: radial-gradient(50% 50% at 50% 50%, rgb(255 128 58 / 0.55), transparent); }
+.rg-cut > * { transform: scaleX(0); transform-origin: 25% 50%; opacity: 0; }
+.rg-in .rg-cut > * { animation: rgCut 0.5s cubic-bezier(0.7, 0, 0.15, 1) 1.5s forwards; }
+@keyframes rgCut { 0% { transform: scaleX(0); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.rg-open .rg-cut { opacity: 0; transition: opacity 0.7s ease 0.1s; }
+
+/* Jade Merchant City: the doors swing inward. */
+.rg-doors { inset: 0; perspective: 1500px; perspective-origin: 50% 38%; }
+.rg-door { top: 0; bottom: 0; width: 50.2%; backface-visibility: hidden; transition: transform 1.3s cubic-bezier(0.6, 0.04, 0.24, 1), opacity 0.45s ease 0.85s; }
+.rg-door-l { left: 0; transform-origin: 0 50%; }
+.rg-door-r { right: 0; transform-origin: 100% 50%; }
+.rg-door > img { inset: 0; position: absolute !important; }
+.rg-open .rg-door-l { transform: rotateY(84deg); opacity: 0; }
+.rg-open .rg-door-r { transform: rotateY(-84deg); opacity: 0; }
+.rg-seam { left: 50%; top: 0; bottom: 0; width: 90px; margin-left: -45px; background: linear-gradient(90deg, transparent, rgb(255 226 150 / 0.55), transparent); opacity: 0; transform: scaleX(0.05); }
+.rg-in .rg-seam { opacity: 0.9; transition: opacity 0.9s ease 2.1s; }
+.rg-open .rg-seam { opacity: 0; transform: scaleX(3); transition: transform 0.9s ease, opacity 0.8s ease; }
+
+/* Immortal Citadel: an edict of yellow silk drawn open between its rollers. */
+.rg-silk { --silk-lit: radial-gradient(90% 60% at 50% 60%, rgb(255 236 170 / 0.16), rgb(20 12 0 / 0.42)); left: 0; right: 0; height: 64%; background-size: 100% 100%, 132px 132px; transition: transform 1.3s var(--ease); }
+.rg-silk-a { top: -28%; transform: translateY(7px); }
+.rg-silk-b { top: 36%; background-position: 0 0, 66px 0; transform: translateY(-7px); }
+.rg-in .rg-silk { transform: none; transition: transform 2.4s cubic-bezier(0.3, 0.1, 0.2, 1) 0.7s; }
+/* A line of light between the rollers as they ease apart. */
+.rg-between { left: -10%; right: -10%; top: 36%; height: 120px; margin-top: -60px; background: radial-gradient(50% 50% at 50% 50%, rgb(255 226 150 / 0.6), transparent); opacity: 0; }
+.rg-in .rg-between { opacity: 1; transition: opacity 1.8s ease 1.1s; }
+.rg-open .rg-between { opacity: 0; transition: opacity 0.7s ease; }
+.rg-roller { left: 50%; width: 108%; height: auto; margin-left: -54%; }
+.rg-silk-a .rg-roller { bottom: -1px; }
+.rg-silk-b .rg-roller { top: -1px; }
+.rg-silk-edge { position: absolute; inset-inline: 0; height: 70px; }
+.rg-silk-a .rg-silk-edge { bottom: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent); }
+.rg-silk-b .rg-silk-edge { top: 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent); }
+.rg-open .rg-silk-a { transform: translateY(-78%); transition: transform 1.3s var(--ease); }
+.rg-open .rg-silk-b { transform: translateY(116%); transition: transform 1.3s var(--ease); }
+
+/* Starfall: three rings of the orrery turn into line; you pass through them. */
+.rg-orrery { width: min(86vw, 50vh, 450px); }
+.rg-ring { inset: 0; }
+.rg-ring > img { inset: 0; }
+.rg-ring-0 { transform: rotate(-70deg) scale(0.8); }
+.rg-ring-1 { transform: rotate(80deg) scale(0.5); }
+.rg-ring-2 { transform: rotate(-120deg) scale(0.26); }
+.rg-in .rg-ring { transition: transform 3.6s cubic-bezier(0.25, 0.6, 0.25, 1); }
+.rg-in .rg-ring-0 { transform: none; }
+.rg-in .rg-ring-1 { transform: scale(0.7); }
+.rg-in .rg-ring-2 { transform: scale(0.43); }
+.rg-open .rg-ring { opacity: 0; transition: transform 1.3s var(--ease), opacity 0.6s ease 0.6s; }
+.rg-open .rg-ring-0 { transform: rotate(24deg) scale(3.4); }
+.rg-open .rg-ring-1 { transform: rotate(-30deg) scale(3); }
+.rg-open .rg-ring-2 { transform: rotate(40deg) scale(2.6); }
+.rg-sky {
+  inset: -10%;
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 88px 120px, #cfc6ff, transparent), radial-gradient(1.2px 1.2px at 146px 62px, #e9e4ff, transparent),
+    radial-gradient(0.9px 0.9px at 60px 172px, #fff, transparent), radial-gradient(1.6px 1.6px at 178px 190px, #ffe9b0, transparent), radial-gradient(0.8px 0.8px at 118px 18px, #b9d2ff, transparent);
+  background-size: 200px 210px;
+  opacity: 0.75;
+}
+.rg-open .rg-sky { transform: scale(1.7); opacity: 0; transition: transform 1.2s var(--ease), opacity 0.8s ease 0.1s; }
+
+/* Crimson Eclipse: the moon goes over the sun, its corona wakes, and you go in through the dark. */
+.rg-corona { left: 50%; top: 50%; width: 190%; margin: -95% 0 0 -95%; opacity: 0; transform: scale(0.86) rotate(-6deg); }
+.rg-in .rg-corona { opacity: 1; transform: none; transition: opacity 1s ease 1.5s, transform 2.6s cubic-bezier(0.2, 0.6, 0.2, 1) 1.2s; }
+.rg-sun, .rg-moon { left: 50%; top: 50%; width: 68.6%; margin: -34.3% 0 0 -34.3%; }
+.rg-moon { transform: translate(74%, -52%) scale(1.01); }
+.rg-in .rg-moon { transform: scale(1.01); transition: transform 2s cubic-bezier(0.35, 0.1, 0.25, 1) 0.2s; }
+.rg-open .rg-sun { opacity: 0; }
+.rg-open .rg-moon { transform: scale(5.4); opacity: 0; transition: transform 1.2s cubic-bezier(0.6, 0, 0.4, 1), opacity 0.6s ease 0.6s; }
+.rg-open .rg-corona { transform: scale(4.2) rotate(8deg); opacity: 0; transition: transform 1.2s cubic-bezier(0.6, 0, 0.4, 1), opacity 0.6s ease 0.35s; }
+
+/* Velvet Abyss: the curtains draw apart, foxfire drifting before them. */
+.rg-curtain { top: -1%; height: 102%; width: 52%; object-fit: cover; object-position: right; }
+.rg-curtain.rg-l { left: 0; transform-origin: 0 50%; }
+.rg-curtain.rg-r { right: 0; transform-origin: 100% 50%; }
+.rg-curtain.rg-r > img { inset: 0; position: absolute !important; object-position: right; }
+.rg-curtain { transition: transform 1.3s var(--ease), opacity 0.5s ease 0.85s; }
+.rg-open .rg-curtain { opacity: 0; }
+.rg-open .rg-curtain.rg-l { transform: translateX(-38%) scaleX(0.42); }
+.rg-open .rg-curtain.rg-r { transform: translateX(38%) scaleX(0.42); }
+.rg-wisp { width: 74px; height: 74px; margin: -37px; border-radius: 50%; background: radial-gradient(circle, #e4f6ff 0 6%, rgb(110 196 255 / 0.75) 14%, rgb(86 130 255 / 0.25) 38%, transparent 68%); opacity: 0; }
+.rg-in .rg-wisp { animation: rgWisp 4.4s ease-in-out both; }
+@keyframes rgWisp { 0% { opacity: 0; transform: translateY(26px) scale(0.6); } 35% { opacity: 1; } 100% { opacity: 0.85; transform: translateY(-34px) scale(1); } }
+.rg-pieces > .rg-wisp { transition: opacity 0.4s; }
+
+/* A short phone: the gate's heart stands higher and smaller, and the dusk reaches up to the words. */
+@media (max-height: 720px) {
+  .rg-centre { top: 27%; width: 40vh; }
+  .rg-words { padding-bottom: calc(var(--safe-bottom, 0px) + 7vh); }
+  .rg-dusk { background: linear-gradient(to top, rgb(6 5 5 / 0.94) 0, rgb(6 5 5 / 0.84) 34%, rgb(6 5 5 / 0.4) 52%, transparent 66%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg *, .rh-behind { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition: opacity 0.4s !important; }
+  .rg-open .rg-pieces { opacity: 0; }
+}

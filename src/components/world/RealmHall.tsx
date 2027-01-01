@@ -64,6 +64,7 @@ import { DomainCourtPanel, type DomainActions } from "./DomainCourtPanel";
 import { CourtScene } from "./CourtScene";
 import { ArtReveal } from "../ArtReveal";
 import { REALM_SHORT } from "./PlaceSheet";
+import { RealmGate } from "./RealmGate";
 import { useAnimatedNumber } from "../RewardFlyOverlay";
 
 /**
@@ -80,9 +81,6 @@ type Quarter = "market" | "outpost" | "people";
 /** Her realm's outpost, trader and people (WorldTravelView builds them, without their Panels). */
 export type HallQuarters = Record<Quarter, { name: string; note: string; body: React.ReactNode }>;
 const QUARTER_GLYPH: Record<Quarter, string> = { market: "市", outpost: "營", people: "民" };
-const ARRIVE_MS = 2400;
-/** The journey there, when she is visited from the Realms tab (before the arrival). */
-const JOURNEY_MS = 3400;
 /** The room's name, back, close and her favour stand in the top this many px; the rooms scroll below them. */
 const HEAD_PX = 92;
 /** The strip at the foot where gathered loot lands (RewardFlyOverlay): the windows end above it (owner, Dec 2026). */
@@ -139,22 +137,14 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [moment, setMoment] = useState<Moment | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  // Arriving: her seal, her realm's name and her hall's, a moment over the painting (or a tap). From the Realms tab, the
-  // journey there comes first: her realm's painting rushing near, her escort's road drawn in her ink.
-  // One opening per realm a session (owner, Dec 2026: “just the load one when entering is enough”): the journey when
-  // she is visited from the Realms tab, else the arrival; back in the hall after a talk or her page, none.
-  const [phase, setPhase] = useState<"journey" | "arrive" | "done">(() =>
-    quiet || ENTERED.has(realmId) ? "done" : journey ? "journey" : "arrive"
-  );
-  const arrived = phase === "done";
+  // Entering: her realm's own gate stands a moment with its name and a line of the journey (or a tap), then opens onto the
+  // hall behind it (RealmGate).
+  // One opening per realm a session (owner, Dec 2026: “just the load one when entering is enough”): back in the
+  // hall after a talk or her page, none.
+  const [phase, setPhase] = useState<"gate" | "opening" | "done">(() => (quiet || ENTERED.has(realmId) ? "done" : "gate"));
   useEffect(() => {
     ENTERED.add(realmId);
   }, [realmId]);
-  useEffect(() => {
-    if (phase === "done") return;
-    const t = window.setTimeout(() => setPhase("done"), phase === "journey" ? JOURNEY_MS : ARRIVE_MS);
-    return () => window.clearTimeout(t);
-  }, [phase]);
 
   // The one scene entrance and exit; the page beneath rests while the hall covers it (ui/useSceneLayer).
   const { sceneClass, leave: closeScene } = useSceneLayer(onClose);
@@ -234,8 +224,10 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const realmName = REALM_TARGETS.find((r) => r.id === realmId)?.name ?? court.courtName;
 
   return createPortal(
-    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={hall.hallName} className={cx("campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]", sceneClass)} style={look.style}>
-      {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover object-top" />}
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={hall.hallName} className={cx("campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]", phase === "gate" ? "rh-wait" : phase === "opening" && "rh-come", sceneClass)} style={look.style}>
+      <span aria-hidden className="rh-behind absolute inset-0">
+        {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover object-top" />}
+      </span>
       <div aria-hidden className="cs-shade rh-shade absolute inset-0" />
 
       {/* Over the painting: back, the room's name, her favour, close. */}
@@ -257,7 +249,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           <InkIcon name="close" size={18} />
         </button>
       </header>
-      <div className="cs-dark absolute right-3 z-[3] flex gap-1.5" style={{ top: "calc(env(safe-area-inset-top) + 60px)" }}>
+      <div className="rh-tally cs-dark absolute right-3 z-[3] flex gap-1.5" style={{ top: "calc(env(safe-area-inset-top) + 60px)" }}>
         <span data-reward-target="stones" className="rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white">
           <span aria-hidden className="mr-1 text-[#f2c152]">◆</span>
           {formatNum(stonesShown)}
@@ -541,58 +533,17 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           );
         })()}
 
-      {phase === "journey" && (
-        <button
-          type="button"
-          onClick={() => setPhase("done")}
-          aria-label="Go on"
-          className="rh-arrive cs-dark absolute inset-0 z-[5] overflow-hidden text-center"
-        >
-          {realmArt(realmId) && <img src={realmArt(realmId)} alt="" decoding="async" className="rh-journey-art absolute inset-0 h-full w-full object-cover" />}
-          <span aria-hidden className="rh-journey-shade absolute inset-0" />
-          <span aria-hidden className="rh-mist rh-mist-a absolute inset-x-[-40%] top-[18%] h-[30%]" />
-          <span aria-hidden className="rh-mist rh-mist-b absolute inset-x-[-40%] top-[52%] h-[26%]" />
-          <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-8" style={{ paddingBottom: "calc(var(--safe-bottom) + 12vh)" }}>
-            <span className="cq-rise text-[11.5px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.2s" }}>
-              Journey to
-            </span>
-            <span className="cq-rise mt-2 font-heading text-[28px] leading-tight text-white" style={{ animationDelay: "0.35s" }}>
-              {realmName}
-            </span>
-            <ThemeDivider theme={theme} className="cq-rise mt-3" />
-            <span className="cq-rise mt-3 max-w-[22rem] text-[14.5px] italic leading-[1.65] text-white/90" style={{ animationDelay: "0.7s" }}>
-              {personalize(journey ?? "")}
-            </span>
-            {/* Her escort's road: a line of her ink drawn across, her seal riding it. */}
-            <span aria-hidden className="relative mt-7 block h-8 w-56">
-              <span className="rh-road absolute inset-x-0 top-1/2 h-[2px] rounded-full" />
-              <span className="rh-rider book-seal absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-[5px] font-heading text-[16px]">{look.glyph ?? "宮"}</span>
-            </span>
-          </span>
-        </button>
-      )}
-      {phase === "arrive" && (
-        <button
-          type="button"
-          onClick={() => setPhase("done")}
-          aria-label="Go on"
-          className="rh-arrive cs-dark cq-scene absolute inset-0 z-[4] flex flex-col items-center justify-center px-8 text-center"
-        >
-          <span className="relative grid place-items-center">
-            <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
-            <span className="cq-seal book-seal relative grid h-24 w-24 place-items-center rounded-[6px] font-heading text-[48px]">{look.glyph ?? "宮"}</span>
-          </span>
-          <p className="cq-rise mt-7 text-[12px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.8s" }}>
-            {realmName}
-          </p>
-          <h2 className="cq-rise mt-2 font-heading text-[30px] leading-tight text-white" style={{ animationDelay: "1s" }}>
-            {hall.hallName}
-          </h2>
-          <ThemeDivider theme={theme} className="cq-rise mt-4" />
-          <p className="cq-rise mt-3 text-[13px] italic text-white/75" style={{ animationDelay: "1.3s" }}>
-            {DOMAIN_STAGE_LABEL[stage]}
-          </p>
-        </button>
+      {phase !== "done" && (
+        <RealmGate
+          realmId={realmId}
+          eyebrow={journey ? "Journey to" : realmName}
+          title={journey ? realmName : hall.hallName}
+          line={journey ? personalize(journey) : DOMAIN_STAGE_LABEL[stage]}
+          theme={theme}
+          behind={paint}
+          onOpening={() => setPhase("opening")}
+          onDone={() => setPhase("done")}
+        />
       )}
     </div>,
     document.body

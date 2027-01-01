@@ -343,6 +343,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   owner, 31 Dec 2026: “to make it uniform”); red elsewhere. Every ✕ over a painting is `.round-lacquer`; on plain paper it stays ink.
   Wherever the game waits it shows `DaoWait` (ui; jade ring, 道 seal, running pearl, `scripts/table-art/wait.py` → `public/boot`), never dots or a
   pulse. Its styles are in index.html, so it turns before the app has loaded.
+- Entering a maiden's realm (owner, 31 Dec 2026: “a unique transition per realm … sleek and elegant”, “not too tacky”): `world/RealmGate.tsx` + `realmGate.css`, one gate each (ridges in cloud,
+  a lotus, bamboo, frost, a sword stroke, jade doors, an edict, an orrery, an eclipse, velvet) in one composition: gate above, name and journey line below, one quiet gesture, then it opens
+  onto the hall behind it. Once a realm a session; a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
+  `/realms-lab.html?v=hall&realm=<id>&journey`. A new realm needs a gate in `GATE`.
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty

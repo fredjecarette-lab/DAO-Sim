@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "gates" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,26 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2027-01-01",
+    date: "1 January",
+    title: "Ten gates",
+    items: [
+      {
+        id: "gates",
+        glyph: "門",
+        title: "A gate for every realm",
+        what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
+        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once."],
+      },
+      {
+        id: "carved",
+        glyph: "道",
+        title: "Buttons in the realm’s colour",
+        what: "In a maiden’s realm and at her table the round buttons take her realm’s colour, and a carved jade ring turns wherever the game waits.",
+      },
+    ],
+  },
   {
     id: "2026-12-31b",
     date: "31 December",

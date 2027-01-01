@@ -1,4 +1,4 @@
-// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall (reads the save in localStorage).
+// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall[&journey] (reads the save in localStorage).
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/spectral/400.css";
@@ -8,6 +8,7 @@ import { normalizeState, REALM_TARGETS } from "../data/gameData";
 import { MaidenProse, MaidenWindow } from "../components/companions/MaidenScene";
 import { maidenLook } from "../components/companions/maidenLook";
 import { CampaignScene } from "../components/world/CampaignScene";
+import { journeyLine } from "../data/realmJourneys";
 import { RealmHall } from "../components/world/RealmHall";
 import { artFor } from "../data/artRegistry";
 import { Button } from "../components/ui";
@@ -81,7 +82,7 @@ const Lab: React.FC = () => {
         onClose={() => {}}
       />
     );
-  return <RealmHall game={game} realmId={realmId} now={Date.now()} actions={noop} onTalk={() => {}} onClose={() => {}} />;
+  return <RealmHall game={game} realmId={realmId} now={Date.now()} journey={params.has("journey") ? journeyLine(realmId) : undefined} actions={noop} onTalk={() => {}} onClose={() => {}} />;
 };
 createRoot(document.getElementById("root")!).render(
   <GlossaryContext.Provider value={glossary}>

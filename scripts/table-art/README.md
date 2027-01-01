@@ -26,5 +26,8 @@ as do the vase (`pieces.py` `vase`, `PitchGame.tsx`) and its ears.
 `play.py` makes the minigames' pieces (`src/art/play`): `python play.py orb dial …` renders, `python play.py to=<repo>/src/art/play`
 writes the WebPs. The seated Sovereign (`seated.webp`) is the snow robe's portrait cut out with isnet-anime (`seated.py`).
 
+`gates.py` makes the ten realms' gates (`components/world/RealmGate.tsx`): `python gates.py door curtain stem0 stem1 stem2 leaves lotus0 lotus1 lotus2 crystal glass roller orrery0 orrery1 orrery2`,
+then `python gates.py to=<repo>` writes `src/art/gates` (mist, frost, silk and the eclipse are painted by numbers alone in that step).
+
 `wait.py` makes the mark that turns while the game waits (`python wait.py`, then `python wait.py to=<repo>` writes `public/boot`). It turns on
 the screen, so the ring is lit evenly from all round and its gloss lies still in a layer of its own.

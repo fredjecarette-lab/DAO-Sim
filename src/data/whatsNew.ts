@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -59,6 +59,13 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Peaks by day, stars by night",
         what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
         how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "soft",
+        glyph: "輕",
+        title: "A softer touch",
+        what: "Vibration has three strengths now. Soft keeps every feeling as it is, only lighter: made for playing at night.",
+        how: ["Open the **Menu** and set **Vibration** to **Soft**."],
       },
       {
         id: "level-bar",

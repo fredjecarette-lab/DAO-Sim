@@ -1,7 +1,7 @@
 // Qi as a liquid (owner, Jan 2027: “that swirly liquidy feel”): jade that folds into itself, lit from above, with a
 // bright crest where it ends. One small WebGL shader draws every bar of it, each into its own canvas: the picture is
 // reckoned for the moment, so it never loops, and the whole top bar is about 35,000 pixels. It rests with the other
-// always-on motion (utils/idleMotion: 12 s without a touch), when the page is hidden and where it is scrolled away.
+// always-on motion (utils/idleMotion: two minutes without a touch), when the page is hidden and where it is scrolled away.
 import { isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
 type Rgb = [number, number, number];

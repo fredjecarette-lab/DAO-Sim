@@ -5,7 +5,7 @@ import React, { useRef, useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, FoldToggle, InkIcon, ScrollHeader, Seal, SmoothCollapse, cx } from "./ui";
 import { Toggle } from "./ui/Toggle";
-import { haptic } from "../utils/haptics";
+import { VibrationChoice } from "./shell/VibrationChoice";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { NewsDot } from "./WhatsNewSheet";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
@@ -62,8 +62,6 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
   const showChoiceEffects = usePref("showChoiceEffects");
   const loreLinks = usePref("loreLinks");
-  // The same pref as the Menu's Vibration switch.
-  const noVibration = Boolean(usePref("noVibration"));
   const fileRef = useRef<HTMLInputElement>(null);
   const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
   const [theme, setTheme] = useState<ThemeId>(readTheme);
@@ -285,16 +283,13 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
               sub="Taps, rewards, breakthroughs"
             />
           )}
-          <SwitchRow
-            on={!noVibration}
-            onToggle={() => {
-              setPref("noVibration", !noVibration);
-              // Turned on: one buzz, so you feel it is back.
-              if (noVibration) window.setTimeout(() => haptic.rumble(), 60);
-            }}
-            title={noVibration ? "Vibration off" : "Vibration on"}
-            sub="Taps, gains, strikes, breakthroughs"
-          />
+          <div className="flex items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-semibold leading-snug text-ink">Vibration</span>
+              <span className="block text-[11.5px] leading-snug text-ink-3">Soft for the night</span>
+            </span>
+            <VibrationChoice className="w-[176px] shrink-0" />
+          </div>
           <SwitchRow
             on={showChoiceEffects}
             onToggle={() => setPref("showChoiceEffects", !showChoiceEffects)}

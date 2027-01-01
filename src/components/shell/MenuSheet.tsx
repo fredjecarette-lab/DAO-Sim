@@ -1,7 +1,6 @@
 import React from "react";
-import { haptic } from "../../utils/haptics";
 import { InkIcon, InkIconName, Sheet } from "../ui";
-import { setPref, usePref } from "../../game/prefs";
+import { VibrationChoice } from "./VibrationChoice";
 import { skipWhileClosed } from "../../utils/closedSheet";
 import { NewsDot } from "../WhatsNewSheet";
 
@@ -71,7 +70,6 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
   onOpenNames,
   onOpenVentures,
 }) => {
-  const noVibration = Boolean(usePref("noVibration"));
   return (
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
@@ -95,16 +93,13 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
       onClick={onToggleSound}
       trailing={<Toggle on={!muted} />}
     />
-    <Row
-      icon="vibrate"
-      label={noVibration ? "Vibration off" : "Vibration on"}
-      onClick={() => {
-        setPref("noVibration", !noVibration);
-        // Turned on: a taste of it.
-        if (noVibration) window.setTimeout(() => haptic.rumble(), 60);
-      }}
-      trailing={<Toggle on={!noVibration} />}
-    />
+    <div className="flex min-h-[56px] items-center gap-3 border-b border-[color:var(--hairline)] py-2">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-paper-4 text-ink-2">
+        <InkIcon name="vibrate" size={21} />
+      </span>
+      <span className="min-w-0 flex-1 text-[14px] font-semibold text-ink">Vibration</span>
+      <VibrationChoice className="w-[176px] shrink-0" />
+    </div>
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
     {onOpenVentures && <Row icon="stones" label="Ventures" sub="Court patronage" onClick={onOpenVentures} />}

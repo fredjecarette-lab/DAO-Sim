@@ -3,7 +3,7 @@
 //
 // On the phone it goes through the app's own plugin (android/…/DaoHapticsPlugin.java), which plays the phone's tuned
 // effects: a crisp click, a faint tick, a low thud, a rising swell. A step is name:strength(0..1):pause-before(ms).
-// In a browser it falls back to short vibrations. Off in Menu › Vibration; nothing plays while the app is hidden.
+// In a browser it falls back to short vibrations. Off, soft or full in Menu › Vibration; nothing plays while the app is hidden.
 //
 // The vocabulary, from faintest to strongest (owner, Dec 2026: “like the PS5 does with DualSense”):
 //   windows    lift (a sheet or card rises, just after the tap that opened it) · settle (it goes away, however it
@@ -36,10 +36,12 @@ const native = (() => {
 })();
 
 let off = Boolean(getPref("noVibration"));
+let soft = Boolean(getPref("softVibration"));
 if (typeof window !== "undefined") {
   window.addEventListener("dao:prefs-changed", (e) => {
     const d = (e as CustomEvent<{ key: string; value: unknown }>).detail;
     if (d?.key === "noVibration") off = Boolean(d.value);
+    if (d?.key === "softVibration") soft = Boolean(d.value);
   });
 }
 
@@ -113,8 +115,21 @@ function play(pattern: string, weight: Weight, ambient = false, holdMs = 0): voi
   }
   if (!allowed(weight, ambient)) return;
   if (holdMs) holdUntil = now + holdMs;
-  if (native) void Native.play({ p: pattern }).catch(() => undefined);
-  else webPlay(pattern);
+  const p = soft ? soften(pattern) : pattern;
+  if (native) void Native.play({ p }).catch(() => undefined);
+  else webPlay(p);
+}
+
+/** Soft: each step at a little over half its strength, never so faint that it is lost. The rhythm stays as it is. */
+function soften(pattern: string): string {
+  return pattern
+    .split(",")
+    .map((step) => {
+      const [name, s = "0.6", ...rest] = step.split(":");
+      const was = Number(s);
+      return [name, Math.min(was, Math.max(0.18, was * 0.55)).toFixed(2), ...rest].join(":");
+    })
+    .join(",");
 }
 
 /** The feelings, by meaning. */

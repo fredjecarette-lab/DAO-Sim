@@ -5,7 +5,8 @@
 // ring step once a second instead of gliding. Nothing moves, so nothing is redrawn. The next touch wakes it all.
 import { useSyncExternalStore } from "react";
 
-const IDLE_MS = 12_000;
+/** Two minutes (owner, 1 Jan 2027: at 12 s things stopped while you were still looking at them). */
+const IDLE_MS = 120_000;
 let idle = false;
 let timer = 0;
 let started = false;

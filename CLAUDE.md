@@ -379,6 +379,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `src/art/ground_day|night.webp` (peaks in mist; by night the stars come first, with one faint range at the foot) and `marble_day|night.webp`. The ground is one still layer (`body::before`), never a
   background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
   What lies on the stone is solid (owner, same day: “buttons are overlayed on the marble … cleaner and sleek”): on a button, chip, tag or tray mix a tint into `--stone`, never into transparent (end of index.css).
+  A rule that paints a whole kind of thing (`.bg-paper-4` in a panel) stays in `:where()`, or it boxes in what has a look of its own (the Abode's story line, 1 Jan 2027).
 - A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
   text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all
@@ -466,6 +467,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   gain an item (a shop, a drop, a chest) gets a line in `whereToFind`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
+- Looping motion rests after two minutes without a touch (`utils/idleMotion.ts`, `data-idle`; owner, 1 Jan 2027: 12 s was too soon).
+- Vibration is Off, Soft (the same patterns at a little over half strength, `soften`; for the night) or Full (`shell/VibrationChoice.tsx`).
 - Vibration (`utils/haptics.ts`, native `DaoHapticsPlugin.java`, Android 12+ composed primitives): a vocabulary, not one
   buzz. Taps get the keyboard click, buttons by colour (gold a textured brrr, `purr` in the plugin; vermilion a firm press;
   jade a two-step confirm; set in `Button`), the amount wheel a detent per step, bottom tabs a weighted click, folds open/shut, switches on/off, buy/sell a coin

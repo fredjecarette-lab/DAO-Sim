@@ -34,7 +34,7 @@ export { HoloFoil } from "./HoloFoil";
 export type { SealTone } from "./Seal";
 export { StatTile } from "./StatTile";
 export { ProgressBar, CycleBar, TimedBar } from "./ProgressBar";
-export { CAULDRON, Cauldron, useBrewTone } from "./Brew";
+export { CAULDRON, CarvedStation, Cauldron, STATIONS, type CarvedStationId, useBrewTone } from "./Brew";
 export { QiBar, QiLiquid } from "./QiLiquid";
 export { ScrollCard } from "./ScrollCard";
 export { Chip, FilterChips } from "./Chip";

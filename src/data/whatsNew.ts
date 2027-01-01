@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "sealed" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "sealed" | "stations" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -45,6 +45,20 @@ export const WHATS_NEW: NewsUpdate[] = [
         how: ["**Cultivate › Seclusion**: pick the hours, tap a face for the door.", "Tap **Deviation** to see what the risk is made of."],
         needs: "Qi Condensation",
         go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
+      },
+      {
+        id: "stations",
+        glyph: "工",
+        title: "Every craft, one hand",
+        what: "The stove, the forge, the writing desk and the trials of the Tempering Chamber are carved like the cauldron now. Broth, molten metal and medicine baths move by themselves, and the fires burn low and slow.",
+        how: ["Start any **craft**, or go **fishing**: the water is live too."],
+      },
+      {
+        id: "hearths",
+        glyph: "灶",
+        title: "The First Hearths",
+        what: "The old brick stove, the lidded cauldron, the fieldstone forge and the low desk were not thrown away. Each has its story.",
+        how: ["**Archive › Relics**, under **First Hearths**."],
       },
       {
         id: "brew",

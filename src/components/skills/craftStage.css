@@ -1,57 +1,16 @@
 /* The crafting scene (CraftStage.tsx): flames, steam, the brew's glow, qi motes, the light column of a
    finished pill, the warm light of a fire. Transform and opacity only. */
 
-/* A painted station's live fire (CraftStage, over the fire painted in the picture): three flickering tongues and
-   two embers rising, blended as light; the scene flares it on each beat. */
-.cs-pfire { mix-blend-mode: screen; pointer-events: none; }
-/* A fire inside an arched mouth (the forge): kept within the arch, never licking over the brick around it. */
-.cs-pfire-arch { overflow: hidden; border-radius: 50% 50% 6% 6% / 42% 42% 6% 6%; }
-.cs-pfire i {
-  position: absolute; bottom: 8%; width: 38%; height: 85%; left: 31%;
-  background: radial-gradient(50% 60% at 50% 75%, rgba(255, 244, 190, 0.95) 0%, rgba(255, 170, 60, 0.75) 38%, rgba(230, 80, 30, 0.35) 62%, transparent 75%);
-  border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
-  transform-origin: 50% 100%;
-  animation: csPFire 0.9s ease-in-out infinite;
-  filter: blur(0.6px);
-}
-.cs-pfire i:nth-child(1) { left: 6%; width: 34%; height: 70%; animation-duration: 1.1s; animation-delay: -0.4s; }
-.cs-pfire i:nth-child(3) { left: 60%; width: 34%; height: 75%; animation-duration: 0.75s; animation-delay: -0.2s; }
-.cs-pfire b {
-  position: absolute; bottom: 30%; left: 45%; width: 3px; height: 3px; border-radius: 50%;
-  background: #ffd27a; box-shadow: 0 0 4px 1px rgba(255, 170, 60, 0.9);
-  animation: csEmber 1.6s ease-out infinite;
-}
-.cs-pfire b:nth-of-type(2) { left: 62%; animation-duration: 2.1s; animation-delay: -0.9s; }
-@keyframes csPFire {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 0.85; }
-  30% { transform: scale(0.92, 1.18) skewX(-4deg); opacity: 1; }
-  60% { transform: scale(1.06, 0.9) skewX(3deg); opacity: 0.75; }
-}
-@keyframes csEmber {
-  0% { transform: translate(0, 0); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translate(6px, -24px); opacity: 0; }
-}
-/* The talisman's script lighting up on the painted paper (CraftStage, scribe). */
-.cs-script path { filter: drop-shadow(0 0 1.5px #ffcf6a) drop-shadow(0 0 3px rgba(255, 190, 80, 0.7)); }
-/* A painted station's light (CraftStage): the brew's glow, the fire, the hot ingot, pulsed by the scene. */
-.cs-painted-glow { background: radial-gradient(closest-side, var(--glow), transparent); mix-blend-mode: screen; opacity: 0.7; filter: blur(2px); }
-.cs-warm { background: radial-gradient(60% 70% at 78% 85%, rgba(255, 150, 60, 0.16), transparent 70%); animation: csWarm 2.4s ease-in-out infinite; }
+/* The talisman's script going down on the sheet (CraftStage, scribe). */
+.cs-script path { stroke: #a8271a; }
+/* A station's light (CraftStage): the hot ingot, the sheet as a stroke goes down. */
+.cs-painted-glow { background: radial-gradient(closest-side, var(--glow), transparent); mix-blend-mode: screen; opacity: 0.7; }
+.cs-warm { background: radial-gradient(60% 70% at 78% 85%, rgba(255, 150, 60, 0.16), transparent 70%); animation: csWarm 5s ease-in-out infinite; }
 @keyframes csWarm { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
 
-.cs-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: csFlame 0.9s ease-in-out infinite; }
-.cs-flame-b { animation-duration: 1.15s; animation-delay: -0.3s; }
-.cs-flame-c { animation-duration: 0.7s; animation-delay: -0.5s; }
-@keyframes csFlame {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); }
-  30% { transform: scale(0.9, 1.15) skewX(-4deg); }
-  60% { transform: scale(1.08, 0.92) skewX(3deg); }
-}
-.cs-flicker { animation: csFlicker 1.3s ease-in-out infinite; }
 @keyframes csFlicker { 0%, 100% { opacity: 0.85; } 40% { opacity: 1; } 70% { opacity: 0.7; } }
-.cs-breathe { animation: csFlicker 2.8s ease-in-out infinite; }
 
-/* Steam: three soft puffs rising and widening in turn. */
+/* Steam: three soft puffs, slowly rising and widening in turn. */
 .cs-steam i {
   position: absolute;
   left: -10px;
@@ -61,17 +20,17 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--steam, #fff) 30%, rgba(255, 255, 255, 0.85)), transparent);
   opacity: 0;
-  animation: csSteam 2.6s ease-out infinite;
+  animation: csSteam 4.8s ease-out infinite;
 }
-.cs-steam i:nth-child(2) { animation-delay: -0.9s; left: -2px; }
-.cs-steam i:nth-child(3) { animation-delay: -1.7s; left: -16px; }
+.cs-steam i:nth-child(2) { animation-delay: -1.6s; left: -2px; }
+.cs-steam i:nth-child(3) { animation-delay: -3.2s; left: -16px; }
 @keyframes csSteam {
   0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
-  25% { opacity: 0.8; }
+  25% { opacity: 0.55; }
   100% { opacity: 0; transform: translate3d(6px, -46px, 0) scale(2.2); }
 }
 
-/* Ingredients tossed in the wok; qi streaming into the cauldron; a pill's column of light. */
+/* Qi streaming into the cauldron; a pill's column of light. */
 .cs-qi { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #eafff2; box-shadow: 0 0 0 1px rgba(80, 200, 150, 0.6), 0 0 8px 2px rgba(90, 220, 160, 0.75); pointer-events: none; }
 .cs-column {
   position: absolute;
@@ -85,7 +44,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-flame, .cs-flicker, .cs-breathe, .cs-warm, .cs-steam i, .cs-pfire i, .cs-pfire b { animation: none; }
+  .cs-warm, .cs-steam i { animation: none; }
   .cs-steam i { opacity: 0; }
 }
 
@@ -134,26 +93,12 @@
 /* A silver needle: a fine shaft, a bead at its tail, the point at its right end (the element sits on its point). */
 .tm-needle, .tm-orbit i {
   position: absolute;
-  width: 21px;
-  height: 1.6px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, #8d96a6, #f4f7fb 30%, #ffffff 70%, #c9d2e0);
-  box-shadow: 0 0 0 0.5px rgba(18, 20, 30, 0.55), 0 0 4px rgba(190, 215, 255, 0.55);
+  width: 27px;
+  height: 3.8px;
+  background: center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.tm-needle::before, .tm-orbit i::before {
-  content: "";
-  position: absolute;
-  left: -2px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, #c9a24a 55%, #6a4f1c);
-  box-shadow: 0 0 0 0.5px rgba(18, 20, 30, 0.5);
-}
-.tm-needle { margin: -0.8px 0 0 -21px; transform-origin: 100% 50%; }
+.tm-needle { margin: -1.9px 0 0 -27px; transform-origin: 100% 50%; }
 /* Where a needle goes in: a gold spark on the acupoint. */
 .tm-point {
   position: absolute;
@@ -193,25 +138,17 @@
 }
 /* A ring spreading on the brew as the beat lands. */
 .tm-ring { position: absolute; width: 40px; height: 9px; border-radius: 50%; border: 1px solid; pointer-events: none; }
-/* The brew's slow ripples (inside the surface's own oval, so they never cross the rim). */
-.tm-water { position: absolute; overflow: hidden; border-radius: 50%; pointer-events: none; }
-.tm-ripple {
-  position: absolute;
-  left: 30%;
-  top: 30%;
-  width: 40%;
-  height: 40%;
-  border-radius: 50%;
-  border: 1px solid var(--tm-l, #fff);
-  opacity: 0;
-  animation: tmRipple 3.6s ease-out infinite;
-}
-.tm-ripple-b { animation-delay: -1.8s; }
-@keyframes tmRipple {
-  0% { opacity: 0; transform: scale(0.5); }
-  18% { opacity: 0.7; }
-  100% { opacity: 0; transform: scale(2.6); }
-}
+/* The tub's pool: the same one behind you and, its near half, in front (temperScene.tsx). */
+.tm-pool-live { position: absolute; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.tm-pool-near { -webkit-mask-image: linear-gradient(transparent 46%, rgba(0, 0, 0, 0.8) 62%, #000 80%); mask-image: linear-gradient(transparent 46%, rgba(0, 0, 0, 0.8) 62%, #000 80%); }
+.tm-tubshade { position: absolute; left: 19%; bottom: -3%; width: 62%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 4, 4, 0.7), rgba(6, 4, 4, 0)); }
+/* The ring of fire: bronze in two halves, its flames standing along the far side and low along the near one. */
+.tm-firering { position: absolute; left: 10px; bottom: -10px; width: 130px; height: 42.9px; }
+.tm-flames { position: absolute; left: 20px; width: 110px; pointer-events: none; }
+.tm-flames-back { bottom: 13px; height: 64px; }
+.tm-flames-front { bottom: 2px; height: 30px; }
+.tm-ice { position: absolute; left: 3px; bottom: -6px; width: 144px; height: 60.5px; }
+.tm-drum { position: absolute; left: 52px; bottom: 4px; width: 138px; height: 132px; transform-origin: 50% 60%; }
 /* Steam off the brew, in its own colour, to either side of you. */
 .tm-steam i { background: radial-gradient(closest-side, color-mix(in srgb, var(--tm-l, #fff) 60%, rgba(255, 255, 255, 0.8)), rgba(255, 255, 255, 0)); animation-duration: 3.4s; }
 .tm-steam i:nth-child(1) { left: -34px; }
@@ -222,8 +159,9 @@
    away, and lamplight pools on the floor where you stand. */
 .cs-temper .cs-sky { filter: saturate(0.7) contrast(0.96) brightness(0.72) blur(0.4px); }
 .cs-temper .cs-wash { opacity: 0.08; }
-/* The stage's ground rule cut across the foot of the tub: the contact shadows ground him here. */
-.cs-temper .hs-groundline { display: none; }
+/* No ground rule across the foot of a station or the tub: the contact shadows ground them. */
+.cs-foot { position: absolute; left: -4%; right: -4%; bottom: -5px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 7, 6, 0.55), rgba(10, 7, 6, 0)); }
+.cs-stage .hs-groundline { display: none; }
 .tm-vignette { pointer-events: none; background: radial-gradient(ellipse 72% 105% at 50% 66%, rgba(8, 6, 10, 0) 34%, rgba(8, 6, 10, 0.34) 68%, rgba(8, 6, 10, 0.62) 100%); }
 .tm-pool {
   left: calc(50% - 110px);
@@ -257,12 +195,12 @@
 }
 /* The needles waiting in a slow ring around you, points inward. */
 .tm-orbit { width: 0; height: 0; animation: tmSpin 26s linear infinite; }
-.tm-orbit i { left: 0; top: 0; margin-top: -0.8px; transform-origin: 0 50%; background: linear-gradient(270deg, #8d96a6, #f4f7fb 30%, #ffffff 70%, #c9d2e0); opacity: 0.9; }
-.tm-orbit i::before { left: auto; right: -2px; }
+/* (Head outward: the picture's point is on its right.) */
+.tm-orbit i { left: 0; top: 0; margin-top: -1.9px; transform-origin: 0 50%; }
+.tm-orbit i::before { content: ""; position: absolute; inset: 0; background: var(--needle) center / 100% 100% no-repeat; rotate: 180deg; }
 @keyframes tmSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .tm-orbit, .tm-ripple, .tm-mist i { animation: none; }
-  .tm-ripple { opacity: 0.35; transform: scale(1.6); }
+  .tm-orbit, .tm-mist i { animation: none; }
 }
 
 /* An idle station: the scene stays (so the page never jumps) but rests: no steam, the fires low and still. */
@@ -270,7 +208,7 @@
 .cs-resting *, .cs-resting *::before, .cs-resting *::after { animation-play-state: paused !important; }
 /* …but the XP drop of the last unit still rises (skills/XpDrops). */
 .cs-resting .xp-drop { animation-play-state: running !important; }
-.cs-resting .cs-pfire, .cs-resting .cs-warm { opacity: 0.45; }
+.cs-resting .cs-warm { opacity: 0.45; }
 
 /* A failed unit (data/skills/failure.ts; CraftStage.fail): billowing smoke, an ink blot, the word in ash grey. */
 .cs-smoke {

@@ -747,11 +747,11 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                   ))}
                 </div>
               </div>
-            ) : (
+            ) : sheetEntry.spoilsOrEffects ? (
               <p className="rounded-md bg-jade/10 px-3 py-2 text-[12.5px] leading-snug text-jade">
                 <b>Spoils &amp; effects:</b> <span className="tabular-nums">{sheetEntry.spoilsOrEffects}</span>
               </p>
-            )}
+            ) : null}
           </div>
         )}
       </Sheet>

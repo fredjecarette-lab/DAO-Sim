@@ -6,15 +6,21 @@ import { isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
 type Rgb = [number, number, number];
 /** One of the game's own, or any colour of its own (`#rrggbb`: a pill's brew). */
-export type LiquidTone = "jade" | "gold" | "violet" | `#${string}`;
-/** `bar` runs from left to right, `orb` is a glass ball that fills from the bottom, `brew` the top of a pot, turning. */
-export type LiquidShape = "bar" | "orb" | "brew";
+export type LiquidTone = "jade" | "gold" | "violet" | "ember" | "dragon" | "cinnabar" | "water" | `#${string}`;
+/** `bar` runs from left to right, `orb` is a glass ball that fills from the bottom, `brew` the top of a pot, turning;
+ *  `fire` a low fire, `fireBack`/`fireFront` the far and near side of a ring of it; `water` a pond seen from its bank. */
+export type LiquidShape = "bar" | "orb" | "brew" | "fire" | "fireBack" | "fireFront" | "water";
+const SHAPES: LiquidShape[] = ["bar", "orb", "brew", "fire", "fireBack", "fireFront", "water"];
 
 /** deep, body, light, thread */
 const TONES: Record<string, Rgb[]> = {
   jade: [[0.02, 0.2, 0.16], [0.1, 0.55, 0.41], [0.56, 0.95, 0.79], [1, 0.93, 0.68]],
   gold: [[0.3, 0.15, 0.03], [0.72, 0.47, 0.14], [1, 0.87, 0.52], [1, 0.98, 0.88]],
   violet: [[0.13, 0.06, 0.28], [0.42, 0.25, 0.68], [0.83, 0.7, 1], [1, 0.9, 0.98]],
+  ember: [[0.34, 0.04, 0.01], [0.93, 0.31, 0.06], [1, 0.66, 0.24], [1, 0.93, 0.7]],
+  dragon: [[0.25, 0, 0.03], [0.82, 0.12, 0.06], [1, 0.46, 0.18], [1, 0.86, 0.58]],
+  cinnabar: [[0.2, 0.02, 0.02], [0.56, 0.08, 0.05], [0.86, 0.3, 0.2], [1, 0.72, 0.56]],
+  water: [[0.04, 0.12, 0.14], [0.15, 0.32, 0.35], [0.62, 0.79, 0.79], [0.95, 0.98, 0.92]],
 };
 
 function toneOf(t: LiquidTone): Rgb[] {
@@ -78,7 +84,28 @@ vec4 brew(){
   c=mix(c,light,exp(-pow((r-surge*1.3)*6.,2.))*step(.001,surge)*(1.-surge)*.9);
   return vec4(c,1.)*smoothstep(1.,1.-3.*px,r);
 }
+/** A low fire, its tongues slow: along a hearth's floor, or round the far or the near side of a ring. */
+vec4 flame(){
+  vec2 p=gl_FragCoord.xy/res;float w=res.x/res.y,X=p.x*2.-1.,arc=sqrt(max(0.,1.-X*X));
+  float y=p.y-(orb<3.5?0.:orb<4.5?.18*arc:.37*(1.-arc)),side=orb<3.5?smoothstep(0.,.55,1.-abs(X)):smoothstep(0.,.38,1.-abs(X));
+  float gust=surge>0.?sin(surge*3.1416)*.45:0.,x=p.x*w;
+  float h=(.3+.62*noise(vec2(x*3.1+2.,t*.55)))*(1.+gust)*level*(.35+.65*side)*(orb<3.5?1.:.62);
+  float sway=(fbm(vec2(x*1.8,y*1.6-t*.55))-.5)*1.1;
+  float heat=1.-y/max(h,.01)+(fbm(vec2(x*3.4+sway*2.,y*1.9-t*.9))-.5)*1.25;heat=clamp(heat,0.,1.)*side*smoothstep(-.03,.05,y);
+  vec3 c=mix(deep,body,smoothstep(0.,.34,heat));c=mix(c,light,smoothstep(.34,.72,heat));c=mix(c,thread,smoothstep(.72,1.,heat));
+  float a=smoothstep(.04,.6,heat)*smoothstep(1.,.8,p.y);return vec4(c*a,a*.72);
+}
+/** Still water from the near bank to the far side, light drawn out along its slow swell. */
+vec4 water(){
+  vec2 p=gl_FragCoord.xy/res;float w=res.x/res.y,d=1.-p.y,k=1./(d*.9+.2);
+  vec2 s=vec2((p.x-.5)*w*k*.5,k*1.5);float n=fbm(vec2(s.x*.8+t*.05,s.y*2.1+t*.07));
+  vec3 c=mix(mix(body,light,.45),mix(deep,body,.55),smoothstep(0.,.75,d));c=mix(c,body*1.15,smoothstep(.4,.75,n)*.5);
+  float l=abs(fbm(vec2(s.x*1.1-t*.045,s.y*2.7+t*.06)+n*.8)-.5);c+=light*smoothstep(.05,0.,l)*(.14+.26*d)*smoothstep(0.,.12,d);
+  float a=mix(.62,.94,d)*smoothstep(1.,.93,p.y);return vec4(c*a,a);
+}
 void main(){
+  if(orb>5.5){gl_FragColor=water();return;}
+  if(orb>2.5){gl_FragColor=flame();return;}
   if(orb>1.5){gl_FragColor=brew();return;}
   if(orb>.5){gl_FragColor=ball();return;}
   vec2 p=gl_FragCoord.xy/res.y;float w=res.x/res.y,y=p.y;
@@ -179,7 +206,14 @@ function paint(b: Bar, now: number): void {
     const g = b.ctx.createLinearGradient(0, 0, 0, h);
     [tone[2], tone[1], tone[0]].forEach((c, i) => g.addColorStop(i / 2, css(c)));
     b.ctx.fillStyle = g;
-    if (b.shape !== "bar") {
+    if (b.shape.startsWith("fire")) {
+      // A still glow where the fire lies.
+      const f = b.ctx.createRadialGradient(w / 2, h, 0, w / 2, h, w / 2);
+      [tone[2], tone[1]].forEach((c, i) => f.addColorStop(i / 2, css(c)));
+      f.addColorStop(1, "transparent");
+      b.ctx.fillStyle = f;
+      b.ctx.fillRect(0, 0, w, h);
+    } else if (b.shape === "orb" || b.shape === "brew") {
       b.ctx.beginPath();
       b.ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7);
       b.ctx.fill();
@@ -194,7 +228,7 @@ function paint(b: Bar, now: number): void {
   gl.uniform2f(at.res, w, h);
   gl.uniform1f(at.t, clock);
   gl.uniform1f(at.level, v);
-  gl.uniform1f(at.orb, b.shape === "brew" ? 2 : b.shape === "orb" ? 1 : 0);
+  gl.uniform1f(at.orb, SHAPES.indexOf(b.shape));
   const s = b.surge ? (now - b.surge) / SURGE_MS : 0;
   if (s >= 1) b.surge = 0;
   gl.uniform1f(at.surge, still || s >= 1 ? 0 : s);

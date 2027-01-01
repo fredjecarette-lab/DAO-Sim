@@ -364,8 +364,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Qi is a liquid (owner, 1 Jan 2027: “I wanted that swirly liquidy feel”): `fx/liquid.ts`, one small WebGL shader that pours every bar of it (`QiLiquid`, `QiBar` in ui: top bar, Abode, Path, dantian) and the
   glass ball in the nine-layer dish (`orb`). For Qi and what is brewed, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
   Its shapes: `bar`, `orb` (a glass ball: the dish, the breathing exercise), `brew` (the top of a pot). A tone may be any `#rrggbb`.
-- The alchemist's cauldron is open (`ui/Brew.tsx`, `src/art/play/cauldron.webp` from `scripts/table-art/cauldron.py`), in the work scene and the minigame: its brew takes the colour of the pill or of what was
-  dropped in, read from its icon (`useBrewTone`), so a new pill needs nothing. The painted one with its lid on (`props/craft/alchemy`) is no longer drawn.
+- The crafting stations are carved, all of one kind (owner, 1 Jan 2027: “better all unified than one a bit different”; “a calm game so the style should also be sleek and calming”): cauldron, stove, forge, desk (`ui/Brew.tsx`: `CarvedStation`, `STATIONS`
+  says where each mouth and fire lie), the Tempering Chamber's tub, sand, ring of fire, ice, drum, needles and stones (`skills/temperScene.tsx`), the fishing water and float. Pictures in `src/art/play` from `scripts/table-art/cauldron.py` and
+  `stations.py`; what they hold and their fires are live (`fx/liquid.ts`: `brew`, `fire`, `fireBack|Front`, `water`). A brew or broth takes its colour from its icon (`useBrewTone`), so a new pill or dish needs nothing. Rocks, trees, herbs, snares, figures
+  and places stay painted. No flat drawn props, hard ground lines or ink grass in these scenes. The four painted stations (`props/craft`) are lore now: the First Hearths (`data/firstHearths.ts`, Archive › Relics).
 - In seclusion the Abode is `cultivation/SeclusionScene.tsx` (dark in both themes) and what is sealed is not shown, never greyed out. Owner, 1 Jan 2027: “sleek mode needs to look sleek, no clutter. Just a cohesive
   good looking game”: one thing to look at, facts in one line, breakdowns behind a tap, faces rather than chips of names.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to

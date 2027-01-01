@@ -4,28 +4,47 @@ import { playArt } from "../minigames/playArt";
 import { QiLiquid } from "./QiLiquid";
 import { cx } from "./cx";
 
-/** Where the carved cauldron's mouth and fire lie, as fractions of its picture (scripts/table-art/cauldron.py says them). */
-export const CAULDRON = { ratio: 900 / 860, mouth: { x: 0.5, y: 0.2756, w: 0.5474, h: 0.2689 }, fire: { x: 0.33, y: 0.64, w: 0.34, h: 0.16 } } as const;
-const M = CAULDRON.mouth;
-const MOUTH: React.CSSProperties = { left: `${(M.x - M.w / 2) * 100}%`, top: `${(M.y - M.h / 2) * 100}%`, width: `${M.w * 100}%`, height: `${M.h * 100}%` };
+type Box = { x: number; y: number; w: number; h: number };
+type Station = { art: string; ratio: number; mouth: Box; pool?: React.CSSProperties; fire?: Box; arch?: boolean };
+/** Where each carved station's mouth (by its middle) and fire lie, as fractions of its picture (scripts/table-art says them);
+ *  `pool`: where in the mouth what it holds stands, if not just under the rim. */
+export const STATIONS = {
+  cauldron: { art: "cauldron", ratio: 900 / 860, mouth: { x: 0.5, y: 0.2756, w: 0.5474, h: 0.2689 }, fire: { x: 0.28, y: 0.615, w: 0.44, h: 0.19 } },
+  kitchen: { art: "kitchen", ratio: 900 / 820, mouth: { x: 0.5, y: 0.2738, w: 0.757, h: 0.3903 }, pool: { left: "9%", top: "21%", width: "82%", height: "83%" }, fire: { x: 0.385, y: 0.645, w: 0.23, h: 0.16 }, arch: true },
+  forge: { art: "forge", ratio: 1050 / 812, mouth: { x: 0.2914, y: 0.195, w: 0.3198, h: 0.1813 }, fire: { x: 0.198, y: 0.53, w: 0.187, h: 0.17 }, arch: true },
+  scribe: { art: "scribe", ratio: 1000 / 820, mouth: { x: 0.2613, y: 0.3717, w: 0.1277, h: 0.0959 } },
+} satisfies Record<string, Station>;
+export type CarvedStationId = keyof typeof STATIONS;
+export const CAULDRON = STATIONS.cauldron;
+const box = (b: Box): React.CSSProperties => ({ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });
 
 /**
- * The alchemist's cauldron, open: carved bronze over its embers, with the brew poured live into it (fx/liquid.ts) in the
- * colour of what is being made. Fills its box, which should keep `CAULDRON.ratio`. Without a tone it stands empty.
+ * A crafting station, carved (bronze, lacquer, fine gold), with what it holds poured live into it (fx/liquid.ts): the brew,
+ * the broth, molten metal, the ink; and its fire, while `lit`. Fills its box, which should keep the station's `ratio`.
+ * Without a tone it stands empty. Both take a `qi-surge` (the brew on `mouthRef`, the fire on `fireRef`).
  */
-export const Cauldron: React.FC<{ tone?: LiquidTone; mouthRef?: React.Ref<HTMLSpanElement>; className?: string }> = ({ tone, mouthRef, className }) => {
+export const CarvedStation: React.FC<{ of: CarvedStationId; tone?: LiquidTone; lit?: boolean; mouthRef?: React.Ref<HTMLSpanElement>; fireRef?: React.Ref<HTMLSpanElement>; className?: string }> = ({ of, tone, lit, mouthRef, fireRef, className }) => {
+  const at: Station = STATIONS[of];
+  const { mouth: m, fire, pool } = at;
   // The last colour stays while the brew sinks out of sight.
   const [hue, setHue] = useState(tone);
   useEffect(() => void (tone && setHue(tone)), [tone]);
   return (
     <span aria-hidden="true" className={cx("absolute inset-0 block", className)}>
-      <img src={playArt("cauldron")} alt="" draggable={false} decoding="async" className="absolute inset-0 h-full w-full select-none object-contain object-bottom" />
-      <span ref={mouthRef} className="brew-mouth" style={MOUTH}>
-        {hue && <QiLiquid shape="brew" tone={hue} className="brew-top" style={{ opacity: tone ? 1 : 0, transform: tone ? "none" : "translateY(38%)" }} />}
+      <img src={playArt(at.art)} alt="" draggable={false} decoding="async" className="absolute inset-0 h-full w-full select-none object-contain object-bottom" />
+      <span ref={mouthRef} className="brew-mouth" style={box({ ...m, x: m.x - m.w / 2, y: m.y - m.h / 2 })}>
+        {hue && <QiLiquid shape="brew" tone={hue} className="brew-top" style={{ ...pool, opacity: tone ? 1 : 0, transform: tone ? "none" : "translateY(38%)" }} />}
       </span>
+      {fire && lit && (
+        <span ref={fireRef} className={cx("hearth-fire", at.arch && "hearth-arch")} style={box(fire)}>
+          <QiLiquid shape="fire" tone="ember" className="absolute inset-0 h-full w-full" />
+        </span>
+      )}
     </span>
   );
 };
+/** The alchemist's cauldron, open, over its fire. */
+export const Cauldron: React.FC<{ tone?: LiquidTone; mouthRef?: React.Ref<HTMLSpanElement>; className?: string }> = (p) => <CarvedStation of="cauldron" lit {...p} />;
 
 const seen = new Map<string, LiquidTone>();
 /** The colour a picture is mostly of, its greys and its ink left out: a pill's brew, a herb's juice. */

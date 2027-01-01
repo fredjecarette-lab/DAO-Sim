@@ -22,7 +22,8 @@ import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { boxIn, debris, dropItems, leaf, play, puffs, ring, rustleLeaves, sparks, swingTrail } from "./sceneFx";
 import inkMountains from "../../art/ink-mountains.webp";
-import { Seal, cx } from "../ui";
+import { QiLiquid, Seal, cx } from "../ui";
+import { playArt } from "../minigames/playArt";
 import { SceneWeather } from "../world/SceneWeather";
 import {
   FISH_TINT,
@@ -74,6 +75,8 @@ const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "3
 const ROD_TIP = { cast: { x: 0.966, y: 0.144 }, reel: { x: 0.858, y: 0.23 } };
 /** The action pose's opacity through one stroke (offset, value), and the float's dip on a bite (offset, px). */
 const SWAP_IN: [number, number][] = [[0, 0], [0.38, 0], [0.44, 1], [0.8, 1], [0.86, 0], [1, 0]];
+/** The stance going out steps aside only once the other stands whole over it, and is back before it goes: never two ghosts. */
+const STANCE_OUT: Keyframe[] = [{ opacity: 1 }, { opacity: 1, offset: 0.44 }, { opacity: 0, offset: 0.45 }, { opacity: 0, offset: 0.79 }, { opacity: 1, offset: 0.8 }, { opacity: 1 }];
 const FLOAT_DIP: [number, number][] = [[0, 0], [0.25, 5], [0.55, -1], [1, 0]];
 
 /** A running animation's value now, from its keyframes (linear between them); its last value once it ends. */
@@ -117,7 +120,7 @@ const SPOT_BOX: Record<GatheringSkillId, React.CSSProperties> = {
   logging: { right: "15%", bottom: 4, width: 112, height: 148 },
   foraging: { right: "11%", bottom: 6, width: 112, height: 90 },
   hunting: { right: "5%", bottom: 6, width: 124, height: 100 },
-  fishing: { left: "calc(76% - 8px)", bottom: 24, width: 16, height: 12 },
+  fishing: { left: "calc(76% - 3px)", bottom: 10, width: 6, height: 32 },
 };
 
 export interface GatherStageProps {
@@ -253,7 +256,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       const ty = oy + (py - oy) * (1 + 0.028 * b);
       // gsBob (1.5 px) and a bite's dip.
       const fx = fl.x + fl.w / 2;
-      const fy = fl.y + fl.h * 0.3 + 1.5 * wave(bob, 2600) + keyAt(floatAnim.current, FLOAT_DIP);
+      const fy = fl.y + fl.h * 0.03 + 1.5 * wave(bob, 3600) + keyAt(floatAnim.current, FLOAT_DIP);
       // Slack while waiting (it hangs from the tip and lies flat into the float), straight while reeling in.
       const cx = tx + (fx - tx) * (0.3 + 0.2 * k);
       const cy = fy + (ty - fy) * 0.5 * k;
@@ -308,11 +311,11 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       // The companion beside you works in their own rhythm, a little behind yours.
       if (rig.mateA && rig.mateB) {
         play(rig.mateB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
-        play(rig.mateA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
+        play(rig.mateA, STANCE_OUT, { duration: STROKE_MS, delay: 280 });
       }
       if (!rig.poseB) return;
       poseBAnim.current = play(rig.poseB, SWAP_IN.map(([offset, opacity]) => ({ opacity, offset })), { duration: STROKE_MS });
-      play(rig.poseA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS });
+      play(rig.poseA, STANCE_OUT, { duration: STROKE_MS });
     };
     const sp = boxIn(rig.spot, world);
     if (skill === "mining" || skill === "logging") {
@@ -398,8 +401,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       floatAnim.current = play(rig.float, FLOAT_DIP.map(([offset, y]) => ({ transform: `translate3d(0, ${y}px, 0)`, offset })), { duration: 900 });
       if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
       const f = boxIn(rig.float, world);
-      ring(rig.fx, f.x + f.w / 2, f.y + f.h);
-      window.setTimeout(() => ring(rig.fx, f.x + f.w / 2, f.y + f.h), 260);
+      ring(rig.fx, f.x + f.w / 2, f.y + f.h * 0.58);
+      window.setTimeout(() => ring(rig.fx, f.x + f.w / 2, f.y + f.h * 0.58), 260);
       swap();
     } else {
       // Trapping: the bush by the snare stirs; you lean in to watch.
@@ -463,8 +466,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       dropItems(rig, items, { x: b.x + b.w / 2, y: b.y + b.h / 2 }, groundY, true, false, undefined, addToHeap);
     } else if (skill === "fishing") {
       const f = boxIn(rig.float, world);
-      puffs(rig.fx, f.x + f.w / 2, f.y + f.h, "drop", 14);
-      ring(rig.fx, f.x + f.w / 2, f.y + f.h);
+      puffs(rig.fx, f.x + f.w / 2, f.y + f.h * 0.58, "drop", 14);
+      ring(rig.fx, f.x + f.w / 2, f.y + f.h * 0.58);
       if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(-8deg)", offset: 0.3 }, { transform: "rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 900, easing: "ease-out" });
       // The catch leaps out and lands on the bank.
       dropItems(rig, items, { x: f.x + f.w / 2, y: f.y }, groundY, true, true, world.clientWidth * 0.36, addToHeap);
@@ -553,30 +556,16 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         <SceneWeather region={region} />
         {skill === "fishing" && (
           <div className="gs-water absolute bottom-0 right-0">
-            <svg viewBox="0 0 200 44" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <defs>
-                <linearGradient id="gs-water-g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#7d969c" stopOpacity="0.55" />
-                  <stop offset="1" stopColor="#1e2c30" stopOpacity="0.85" />
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="200" height="44" fill="url(#gs-water-g)" />
-              <path d="M0 1 L200 1" stroke="#f2ede2" strokeWidth="1.2" opacity=".5" vectorEffect="non-scaling-stroke" />
-              <path className="gs-wave" d="M0 11 C 25 8, 45 14, 70 11 S 120 8, 150 11 S 185 14, 200 11" fill="none" stroke="#f2ede2" strokeWidth="1.1" opacity=".5" vectorEffect="non-scaling-stroke" />
-              <path className="gs-wave gs-wave-b" d="M10 22 C 40 19, 60 25, 95 22 S 150 19, 190 22" fill="none" stroke="#f2ede2" strokeWidth="1" opacity=".32" vectorEffect="non-scaling-stroke" />
-              <path className="gs-wave" d="M30 33 C 60 31, 90 35, 120 33 S 170 31, 200 33" fill="none" stroke="#f2ede2" strokeWidth=".9" opacity=".22" vectorEffect="non-scaling-stroke" />
-            </svg>
+            <QiLiquid shape="water" tone="water" className="absolute inset-0 h-full w-full" />
             {/* A fish's shadow circling under the surface */}
             <div className="gs-fish" style={{ ["--fish" as string]: fishTint }} />
           </div>
         )}
-        <div className="hs-groundline absolute inset-x-0" style={skill === "fishing" ? { opacity: 0 } : undefined} />
-        {skill !== "fishing" && <div className="hs-tufts absolute bottom-0 left-0" style={{ backgroundImage: TUFTS }} />}
 
         {/* What you work on */}
         <div ref={(el) => void (rig.spot = el)} className="absolute z-[1]" style={{ ...SPOT_BOX[skill], transformOrigin: "50% 100%" }}>
           {skill === "fishing" ? (
-            <div ref={(el) => void (rig.float = el)} className="gs-float absolute inset-0" />
+            <div ref={(el) => void (rig.float = el)} className="gs-float absolute inset-0" style={{ backgroundImage: `url(${playArt("float")})` }} />
           ) : skill === "mining" ? (
             <RockNode itemKey={key} refs={rock} painted={propArt} />
           ) : skill === "logging" ? (
@@ -652,20 +641,6 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
               )}
             </div>
           </div>
-          {skill === "hunting" && (
-            <svg className="gs-cover" viewBox="0 0 110 46" preserveAspectRatio="none" aria-hidden="true">
-              <g fill="none" stroke="#2a3324" strokeLinecap="round">
-                <path d="M8 46 C 10 30, 6 18, 2 8" strokeWidth="2" />
-                <path d="M16 46 C 18 28, 24 16, 30 6" strokeWidth="1.8" />
-                <path d="M26 46 C 26 34, 22 24, 18 16" strokeWidth="1.5" />
-                <path d="M44 46 C 46 30, 42 20, 38 12" strokeWidth="1.7" />
-                <path d="M58 46 C 58 32, 62 20, 68 10" strokeWidth="2" />
-                <path d="M72 46 C 74 34, 70 26, 66 20" strokeWidth="1.4" />
-                <path d="M86 46 C 88 30, 94 20, 100 12" strokeWidth="1.8" />
-                <path d="M98 46 C 98 36, 102 30, 108 24" strokeWidth="1.4" />
-              </g>
-            </svg>
-          )}
           {/* The tool in your hands (until the painted poses hold their own). */}
           {tool && !poseA && (
             <div className="absolute" style={{ right: -10, bottom: 50 }}>
@@ -746,8 +721,3 @@ const AXE = (
 
 /** Leaves shaken out of the snare's cover: greens with a dry one or two. */
 const BUSH_LEAVES = ["#5f7a48", "#7a9a5a", "#46583e", "#a8a050", "#8a6a3a"];
-
-/** The same ink grass strip as the hunting scene. */
-const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'><g fill='none' stroke='#1b1714' stroke-linecap='round'><path d='M8 26 C9 19 7 15 4 12' stroke-width='1.4'/><path d='M10 26 C11 20 13 16 17 13' stroke-width='1.2'/><path d='M70 26 C71 21 69 18 67 16' stroke-width='1.2'/><path d='M118 26 C118 18 115 13 111 10' stroke-width='1.5'/><path d='M120 26 C121 19 124 14 129 11' stroke-width='1.3'/></g><g fill='#1b1714'><ellipse cx='42' cy='24.5' rx='6' ry='2.2' opacity='.55'/><ellipse cx='97' cy='25' rx='4' ry='1.6' opacity='.5'/></g></svg>`
-)}")`;

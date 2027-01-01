@@ -14,9 +14,6 @@ const EASE = "cubic-bezier(.16,1,.3,1)";
 /* Cauldron                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Where the mouth of the drawn cauldron sits, as fractions of its box (x, y = centre; w = width). */
-export const DRAWN_MOUTH = { x: 0.5, y: 0.28, w: 0.575 };
-
 export const CRAFT_CSS = `
 .cg-recipe { display: flex; justify-content: center; align-items: flex-start; gap: 4px; }
 .cg-step { position: relative; display: flex; width: 74px; flex-direction: column; align-items: center; gap: 12px; }
@@ -71,7 +68,7 @@ export const CRAFT_CSS = `
 
 .cg-ghost { filter: drop-shadow(0 8px 10px rgba(0,0,0,.55)); transform: translate(-50%, -50%) rotate(-6deg) scale(1.08); }
 
-/* The target: drawn ding or the painted one */
+/* The target: the open cauldron (ui/Brew.tsx) */
 
 .cg-target[data-shake] .cg-body { animation: cgShake 420ms cubic-bezier(.36,.07,.19,.97) both; }
 .cg-origin { position: absolute; width: 0; height: 0; pointer-events: none; }
@@ -81,7 +78,6 @@ export const CRAFT_CSS = `
   background: radial-gradient(closest-side, rgba(236,198,110,.62), rgba(236,198,110,.18) 55%, rgba(236,198,110,0));
   opacity: 0; transition: opacity 260ms ease;
 }
-.cg-target[data-painted] .cg-glow { animation: cgIdle 2.6s ease-in-out infinite; }
 .cg-target[data-hover] .cg-glow { animation: none; opacity: 1; }
 .cg-ring {
   position: absolute; width: calc(var(--mw) * 1.1); height: calc(var(--mw) * .3);
@@ -113,7 +109,6 @@ export const CRAFT_CSS = `
 .cg-fly-y { animation: cgFlyY 460ms linear both; }
 
 @keyframes cgBreath { 0%, 100% { opacity: .35; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.04); } }
-@keyframes cgIdle { 0%, 100% { opacity: .28; } 50% { opacity: .55; } }
 @keyframes cgPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes cgShake {
   0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); }
@@ -139,113 +134,14 @@ export const CRAFT_CSS = `
   100% { transform: translateY(8px) scale(.32); opacity: 0; }
 }
 
-/* Drawn ding: fire and steam */
-.cg-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: cgFlicker 900ms ease-in-out infinite; }
-.cg-flame.b { animation-duration: 1.2s; animation-delay: -.4s; }
-.cg-flame.c { animation-duration: 1s; animation-delay: -.7s; }
-@keyframes cgFlicker { 0%, 100% { transform: scale(1, 1); opacity: .95; } 35% { transform: scale(.92, 1.12); opacity: 1; } 70% { transform: scale(1.05, .9); opacity: .82; } }
-.cg-steam { transform-box: fill-box; transform-origin: 50% 100%; animation: cgSteam 3.2s ease-in-out infinite; opacity: 0; }
-.cg-steam.b { animation-delay: 1.1s; } .cg-steam.c { animation-delay: 2.1s; }
-@keyframes cgSteam { 0% { opacity: 0; transform: translateY(10px) scale(.7, .6); } 30% { opacity: .5; } 100% { opacity: 0; transform: translateY(-30px) scale(1.1, 1.2); } }
-
 @media (prefers-reduced-motion: reduce) {
   .cg-step[data-state="now"] .cg-medal::after { animation: none; opacity: .8; }
-  .cg-target[data-painted] .cg-glow { animation: none; opacity: .35; }
   .cg-ring, .cg-flare, .cg-drop, .cg-puff, .cg-fly-x, .cg-fly-y, .cg-check { animation: none; opacity: 0; }
   .cg-check { opacity: 1; }
   .cg-tile[data-state="bad"], .cg-target[data-shake] .cg-body { animation: none; }
-  .cg-flame { animation: none; }
-  .cg-steam { animation: none; opacity: .3; }
   .cg-medal { transition: none; }
 }
 `;
-
-/** A bronze ding on a small fire, in ink and gold, after the one in the alchemy hall painting. */
-export const BronzeCauldron: React.FC<{ width?: number; fire?: boolean }> = ({ width = 160, fire = true }) => (
-  <svg viewBox="0 0 160 150" width={width} height={(width * 150) / 160} aria-hidden="true" className="cg-body block overflow-visible">
-    <defs>
-      <linearGradient id="cgBronze" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#332c22" />
-        <stop offset=".28" stopColor="#26211a" />
-        <stop offset=".7" stopColor="#17140f" />
-        <stop offset="1" stopColor="#0e0c0a" />
-      </linearGradient>
-      <linearGradient id="cgLeg" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#2c261d" />
-        <stop offset="1" stopColor="#100e0b" />
-      </linearGradient>
-      <radialGradient id="cgBrew" cx=".42" cy=".4" r=".7">
-        <stop offset="0" stopColor="#6d5a2c" />
-        <stop offset=".55" stopColor="#2d2a1d" />
-        <stop offset="1" stopColor="#14130f" />
-      </radialGradient>
-      <radialGradient id="cgFireGlow" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stopColor="#f0a24a" stopOpacity=".55" />
-        <stop offset="1" stopColor="#b8453c" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id="cgFlameFill" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stopColor="#b8453c" stopOpacity=".9" />
-        <stop offset=".55" stopColor="#e2a04e" stopOpacity=".85" />
-        <stop offset="1" stopColor="#f3dc9c" stopOpacity=".2" />
-      </linearGradient>
-    </defs>
-
-    {/* steam */}
-    <g fill="none" stroke="#ece6d6" strokeWidth="2.2" strokeLinecap="round">
-      <path className="cg-steam" d="M64 30 C58 22 70 16 64 6" />
-      <path className="cg-steam b" d="M82 28 C76 18 90 12 82 0" />
-      <path className="cg-steam c" d="M98 30 C92 22 104 16 98 6" />
-    </g>
-
-    {/* fire glow on the floor */}
-    {fire && <ellipse cx="80" cy="138" rx="46" ry="12" fill="url(#cgFireGlow)" />}
-
-    {/* legs (back one first) */}
-    <path d="M77 104 C76 118 76 128 80 140 C84 128 84 118 83 104 Z" fill="url(#cgLeg)" stroke="#0d0c0a" strokeWidth="1.6" />
-    {fire && (
-      <g>
-        <path className="cg-flame" d="M66 140 C62 132 68 126 68 118 C74 126 76 132 72 140 Z" fill="url(#cgFlameFill)" />
-        <path className="cg-flame b" d="M86 140 C82 130 90 122 92 114 C96 124 98 132 94 140 Z" fill="url(#cgFlameFill)" />
-        <path className="cg-flame c" d="M75 141 C71 130 79 122 80 112 C86 122 88 132 84 141 Z" fill="url(#cgFlameFill)" opacity=".9" />
-      </g>
-    )}
-    <path d="M46 92 C42 108 40 124 44 138 C50 130 54 112 58 98 Z" fill="url(#cgLeg)" stroke="#0d0c0a" strokeWidth="1.6" />
-    <path d="M114 92 C118 108 120 124 116 138 C110 130 106 112 102 98 Z" fill="url(#cgLeg)" stroke="#0d0c0a" strokeWidth="1.6" />
-
-    {/* upright handles */}
-    <g fill="none" strokeLinejoin="round">
-      <path d="M38 44 V20 H48 V40" stroke="#0d0c0a" strokeWidth="7" />
-      <path d="M38 44 V20 H48 V40" stroke="#3a3124" strokeWidth="4.2" />
-      <path d="M38.5 42 V21" stroke="#e2b85c" strokeOpacity=".55" strokeWidth="1" />
-      <path d="M122 44 V20 H112 V40" stroke="#0d0c0a" strokeWidth="7" />
-      <path d="M122 44 V20 H112 V40" stroke="#2a2620" strokeWidth="4.2" />
-      <path d="M112.5 40 V21" stroke="#e2b85c" strokeOpacity=".35" strokeWidth="1" />
-    </g>
-
-    {/* body */}
-    <path d="M32 44 C30 70 38 96 80 104 C122 96 130 70 128 44 Z" fill="url(#cgBronze)" stroke="#0d0c0a" strokeWidth="2.2" />
-    {/* rim light on the left flank */}
-    <path d="M36 50 C35 70 42 88 60 98" fill="none" stroke="#e2b85c" strokeOpacity=".4" strokeWidth="1.4" strokeLinecap="round" />
-    {/* taotie band with leiwen (thunder fret), as on old bronzes */}
-    <path d="M35 58 C60 63 100 63 125 58" fill="none" stroke="#e2b85c" strokeOpacity=".38" strokeWidth="1" />
-    <path d="M37 74 C60 79 100 79 123 74" fill="none" stroke="#e2b85c" strokeOpacity=".38" strokeWidth="1" />
-    <path
-      d="M44 70 h5 v-5 h-3 v3 M56 71 h5 v-5 h-3 v3 M68 71.5 h5 v-5 h-3 v3 M80 71.5 h5 v-5 h-3 v3 M92 71 h5 v-5 h-3 v3 M104 70.5 h5 v-5 h-3 v3 M115 69.5 h4"
-      stroke="#e2b85c"
-      strokeOpacity=".4"
-      strokeWidth="1.1"
-      fill="none"
-      strokeLinejoin="round"
-    />
-    <circle cx="80" cy="67" r="3.2" fill="none" stroke="#e2b85c" strokeOpacity=".6" strokeWidth="1.1" />
-
-    {/* rim and brew */}
-    <ellipse cx="80" cy="43" rx="50" ry="9" fill="#17140f" stroke="#0d0c0a" strokeWidth="2.4" />
-    <ellipse cx="80" cy="43" rx="50" ry="9" fill="none" stroke="#e2b85c" strokeOpacity=".55" strokeWidth="1" />
-    <ellipse cx="80" cy="43.5" rx="42" ry="5.6" fill="url(#cgBrew)" />
-    <path d="M52 42 C62 39 72 39 80 40" fill="none" stroke="#f3dc9c" strokeOpacity=".45" strokeWidth="1" strokeLinecap="round" />
-  </svg>
-);
 
 /** One drop's visual record: what landed, how, and where it flew from (relative to the mouth). */
 export interface CauldronFxEvent {

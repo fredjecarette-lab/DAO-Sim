@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "sealed" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -37,6 +37,29 @@ export const WHATS_NEW: NewsUpdate[] = [
     date: "4 January",
     title: "Jade, gold and living Qi",
     items: [
+      {
+        id: "sealed",
+        glyph: "閉",
+        title: "Behind a sealed door",
+        what: "Shut yourself away and the Abode goes dark round you: Qi drawn in slowly, a thread of gold closing as the hours pass, and the face of whoever keeps the door. Choosing the hours and the guard is simpler too.",
+        how: ["**Cultivate › Seclusion**: pick the hours, tap a face for the door.", "Tap **Deviation** to see what the risk is made of."],
+        needs: "Qi Condensation",
+        go: { label: "To the Abode", tab: "cultivate", sub: "abode" },
+      },
+      {
+        id: "brew",
+        glyph: "丹",
+        title: "An open cauldron",
+        what: "The alchemy cauldron stands open over its embers, and the brew turns in the colour of the pill. Brew by hand and it changes with every ingredient you drop in.",
+        how: ["Start a pill at the **Alchemy Hall** and watch the pot."],
+      },
+      {
+        id: "breath",
+        glyph: "息",
+        title: "Breathing, in glass",
+        what: "The breathing exercise is a glass ball of Qi now: jade rising as you draw in, gold sinking as you let go.",
+        how: ["**Cultivate › Breathe**: hold while it fills, release while it sinks."],
+      },
       {
         id: "figure",
         glyph: "脈",

@@ -421,10 +421,10 @@ export function clampGlide(el: HTMLElement, apply: () => void, undo: () => void,
 }
 
 /**
- * A block that changes for another kind of itself (cards for rows): the new one shows at once, softly, and what lies
+ * A block that changes for another kind of itself (cards for rows): the new one shows at once, softly (from `soft` opacity), and what lies
  * below glides to its new place.
  */
-export function swapGlide(el: HTMLElement, apply: () => void) {
+export function swapGlide(el: HTMLElement, apply: () => void, soft = 0.35) {
   if (reduced()) {
     apply();
     return;
@@ -443,7 +443,7 @@ export function swapGlide(el: HTMLElement, apply: () => void) {
     if (Math.abs(d) < 0.5 || mover(e) !== "translate") return;
     e.animate([{ translate: `0px ${d}px` }, { translate: "0px 0px" }], { duration: ms, easing });
   });
-  el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
+  el.animate([{ opacity: soft }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
   if (h1 > h0) el.animate([{ clipPath: `inset(0 0 ${h1 - h0}px 0)` }, { clipPath: "inset(0 0 0px 0)" }], { duration: ms, easing });
 }
 

@@ -4,14 +4,30 @@
 // always-on motion (utils/idleMotion: 12 s without a touch), when the page is hidden and where it is scrolled away.
 import { isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
-export type LiquidTone = "jade" | "gold" | "violet";
+type Rgb = [number, number, number];
+/** One of the game's own, or any colour of its own (`#rrggbb`: a pill's brew). */
+export type LiquidTone = "jade" | "gold" | "violet" | `#${string}`;
+/** `bar` runs from left to right, `orb` is a glass ball that fills from the bottom, `brew` the top of a pot, turning. */
+export type LiquidShape = "bar" | "orb" | "brew";
 
 /** deep, body, light, thread */
-const TONES: Record<LiquidTone, [number, number, number][]> = {
+const TONES: Record<string, Rgb[]> = {
   jade: [[0.02, 0.2, 0.16], [0.1, 0.55, 0.41], [0.56, 0.95, 0.79], [1, 0.93, 0.68]],
   gold: [[0.3, 0.15, 0.03], [0.72, 0.47, 0.14], [1, 0.87, 0.52], [1, 0.98, 0.88]],
   violet: [[0.13, 0.06, 0.28], [0.42, 0.25, 0.68], [0.83, 0.7, 1], [1, 0.9, 0.98]],
 };
+
+function toneOf(t: LiquidTone): Rgb[] {
+  if (TONES[t]) return TONES[t];
+  const c = [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255);
+  const hi = Math.max(...c, 0.01);
+  const lo = Math.min(...c);
+  // Its own hue, clear: deep in the folds, pale where the light catches it. A pale colour stays milky.
+  const floor = 0.5 - 0.34 * Math.min(1, (hi - lo) / 0.28);
+  const hue = c.map((x) => (hi - lo < 0.04 ? 0.8 : floor + ((1 - floor) * (x - lo)) / (hi - lo)));
+  const mix = (k: number, w: number) => hue.map((x) => x * k + (1 - x * k) * w) as Rgb;
+  return (TONES[t] = [mix(0.2, 0), mix(0.66, 0.02), mix(1, 0.5), mix(1, 0.84)]);
+}
 
 const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 // Everything is measured in the bar's own height, so a tall bar swirls as a low one does.
@@ -46,7 +62,24 @@ vec4 ball(){
   vec2 g=(q-vec2(-.34,.5))*vec2(1.,1.5);c+=vec3(.72)*exp(-dot(g,g)*22.);
   return vec4(c,1.)*smoothstep(1.,1.-2.*px,r);
 }
+/** The top of a pot of it: drawn in to the middle as it turns, bubbles coming up and going. */
+vec4 brew(){
+  vec2 q=gl_FragCoord.xy/res*2.-1.;float r=length(q),px=2./res.y;
+  float a=t*.5+2.6*exp(-r*1.7),ca=cos(a),sa=sin(a);vec2 s=vec2(ca*q.x-sa*q.y,sa*q.x+ca*q.y);
+  vec3 c=flow(s*1.05+vec2(3.,t*.03),vec2(.05,.06));
+  float arm=sin(atan(q.y,q.x)*3.+t*1.5+9.*exp(-r*1.5));c+=light*pow(max(arm,0.),5.)*.3*smoothstep(1.,.35,r);
+  c+=light*exp(-r*r*16.)*.5;
+  for(int i=0;i<7;i++){
+    float k=float(i),life=t*(.42+.1*hash(vec2(k,2.)))+hash(vec2(k,5.)),n=floor(life),f=fract(life),b=6.283*hash(vec2(n,k)),d=.18+.62*hash(vec2(k+9.,n));
+    float R=(.05+.07*hash(vec2(n+3.,k)))*sqrt(f),e=length(q-d*vec2(cos(b),sin(b)));
+    c=mix(c,light,smoothstep(.035,0.,abs(e-R))*.75*(1.-f));c+=thread*smoothstep(R*.5,0.,length(q-d*vec2(cos(b),sin(b))-R*vec2(-.3,.45)))*.6*(1.-f)*step(.01,R);
+  }
+  c*=1.-.55*smoothstep(.2,1.05,q.y*.8+r*.35);c+=light*smoothstep(.90,.97,r)*.28;
+  c=mix(c,light,exp(-pow((r-surge*1.3)*6.,2.))*step(.001,surge)*(1.-surge)*.9);
+  return vec4(c,1.)*smoothstep(1.,1.-3.*px,r);
+}
 void main(){
+  if(orb>1.5){gl_FragColor=brew();return;}
   if(orb>.5){gl_FragColor=ball();return;}
   vec2 p=gl_FragCoord.xy/res.y;float w=res.x/res.y,y=p.y;
   // Where it ends: a bulging face that never stands quite still.
@@ -65,9 +98,12 @@ void main(){
 interface Bar {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
-  tone: LiquidTone;
-  /** A ball of it, filling from the bottom, instead of a bar. */
-  orb: boolean;
+  tone: Rgb[];
+  /** The colours it is turning from, and since when. */
+  was: Rgb[];
+  turned: number;
+  turnMs: number;
+  shape: LiquidShape;
   from: number;
   to: number;
   at: number;
@@ -125,22 +161,27 @@ const levelNow = (b: Bar, now: number): number => {
   return b.from + (b.to - b.from) * (b.to < b.from ? 1 - (1 - k) ** 3 : k);
 };
 
+const toneNow = (b: Bar, now: number): Rgb[] => {
+  const k = b.turnMs ? Math.min(1, (now - b.turned) / b.turnMs) : 1;
+  return k >= 1 ? b.tone : b.tone.map((c, i) => c.map((x, j) => b.was[i][j] + (x - b.was[i][j]) * k) as Rgb);
+};
+
 function paint(b: Bar, now: number): void {
   const { width: w, height: h } = b.canvas;
   if (!w || !h) return;
   const v = levelNow(b, now);
   b.dirty = false;
   b.ctx.clearRect(0, 0, w, h);
-  const tone = TONES[b.tone];
+  const tone = toneNow(b, now);
   if (!setUp() || !gl || !board) {
     // No WebGL: the same colours, standing still.
     const css = (c: [number, number, number]) => `rgb(${c.map((x) => Math.round(x * 255)).join(" ")})`;
     const g = b.ctx.createLinearGradient(0, 0, 0, h);
     [tone[2], tone[1], tone[0]].forEach((c, i) => g.addColorStop(i / 2, css(c)));
     b.ctx.fillStyle = g;
-    if (b.orb) {
+    if (b.shape !== "bar") {
       b.ctx.beginPath();
-      b.ctx.arc(w / 2, h / 2, w / 2, 0, 7);
+      b.ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7);
       b.ctx.fill();
     } else b.ctx.fillRect(0, 0, w * v, h);
     return;
@@ -153,7 +194,7 @@ function paint(b: Bar, now: number): void {
   gl.uniform2f(at.res, w, h);
   gl.uniform1f(at.t, clock);
   gl.uniform1f(at.level, v);
-  gl.uniform1f(at.orb, b.orb ? 1 : 0);
+  gl.uniform1f(at.orb, b.shape === "brew" ? 2 : b.shape === "orb" ? 1 : 0);
   const s = b.surge ? (now - b.surge) / SURGE_MS : 0;
   if (s >= 1) b.surge = 0;
   gl.uniform1f(at.surge, still || s >= 1 ? 0 : s);
@@ -189,14 +230,16 @@ if (typeof document !== "undefined") {
 export interface Liquid {
   /** 0 to 1. It rises evenly over `ms` and falls easing out. */
   level(v: number, ms?: number): void;
+  /** Turn to another colour over `ms`. */
+  tint(tone: LiquidTone, ms?: number): void;
   /** A gift of Qi: a wave of light runs through it. */
   surge(): void;
   stop(): void;
 }
 
 /** Fill a canvas with it. The canvas is drawn at its laid-out size. */
-export function pourLiquid(canvas: HTMLCanvasElement, tone: LiquidTone, level: number, orb = false): Liquid {
-  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone, orb, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true };
+export function pourLiquid(canvas: HTMLCanvasElement, tone: LiquidTone, level: number, shape: LiquidShape = "bar"): Liquid {
+  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone: toneOf(tone), was: toneOf(tone), turned: 0, turnMs: 0, shape, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true };
   bars.add(b);
   const size = (w: number, h: number) => {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -221,6 +264,15 @@ export function pourLiquid(canvas: HTMLCanvasElement, tone: LiquidTone, level: n
       b.to = v;
       b.at = now;
       b.ms = ms;
+      b.dirty = true;
+      wake();
+    },
+    tint(t, ms = 0) {
+      const now = performance.now();
+      b.was = toneNow(b, now);
+      b.tone = toneOf(t);
+      b.turned = now;
+      b.turnMs = still || isMotionIdle() ? 0 : ms;
       b.dirty = true;
       wake();
     },

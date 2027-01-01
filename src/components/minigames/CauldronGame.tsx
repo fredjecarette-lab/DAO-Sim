@@ -2,7 +2,9 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { capturePointer, haptic } from "./haptics";
 import { CraftIngredient, MinigameProps } from "./types";
 import { artFor } from "../../data/artRegistry";
-import { BronzeCauldron, CauldronFx, CauldronFxEvent, CRAFT_CSS, DRAWN_MOUTH, IngredientArt } from "./craftPieces";
+import { CauldronFx, CauldronFxEvent, CRAFT_CSS, IngredientArt } from "./craftPieces";
+import { CAULDRON, Cauldron, useBrewTone } from "../ui/Brew";
+import { resolveItemArt } from "../ui/ItemIcon";
 
 const TIME_LIMIT_MS = 9000;
 const MAX_MISTAKES = 2;
@@ -14,15 +16,14 @@ const FALLBACK_SEQUENCE: CraftIngredient[] = [
 ];
 
 /**
- * The cauldron in the alchemy hall painting (src/art/gemini/minigames/craft.webp, 900 x 1200):
- * its box in image pixels, and its mouth as fractions of that box. When the painting's cauldron
- * sits clear below the ingredients, it is the drop target itself; otherwise a drawn ding stands in.
+ * Where the small cauldron of the alchemy hall painting stands (src/art/gemini/minigames/craft.webp, 900 x 1200), in image
+ * pixels: the carved one (ui/Brew.tsx) stands over it when there is room below the ingredients, else under them.
  */
 const PAINTING = { w: 900, h: 1200 };
-const PAINTED_BOX = { x: 382, y: 948, w: 143, h: 152 };
-const PAINTED_MOUTH = { x: 0.476, y: 0.19, w: 0.66 };
-/** Width of the drawn ding, px. */
-const DRAWN_W = 140;
+const PAINTED_FOOT = { x: 453, y: 1106 };
+const WIDE = 196;
+const TALL = WIDE / CAULDRON.ratio;
+const MOUTH = CAULDRON.mouth;
 
 interface Box {
   left: number;
@@ -54,6 +55,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const [elapsed, setElapsed] = useState(0);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const cauldronRef = useRef<HTMLDivElement>(null);
+  const mouthRef = useRef<HTMLSpanElement>(null);
   const doneRef = useRef(false);
   const startRef = useRef(performance.now());
   const dragStart = useRef<{ x: number; y: number } | null>(null);
@@ -90,13 +92,12 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       const imgLeft = d.left + (d.width - PAINTING.w * s) / 2;
       const imgTop = d.top + (d.height - PAINTING.h * s) / 2;
       const box: Box = {
-        left: imgLeft + PAINTED_BOX.x * s - originX,
-        top: imgTop + PAINTED_BOX.y * s - originY,
-        width: PAINTED_BOX.w * s,
-        height: PAINTED_BOX.h * s,
+        left: imgLeft + PAINTED_FOOT.x * s - originX - WIDE / 2,
+        top: imgTop + PAINTED_FOOT.y * s - originY - TALL,
+        width: WIDE,
+        height: TALL,
       };
       const fits =
-        box.width >= 72 &&
         box.top >= content.offsetHeight + 12 &&
         box.top + box.height <= inner + padB &&
         box.left >= 0 &&
@@ -127,7 +128,10 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   }, [hasPainting]);
 
   const painted = layout?.painted ?? null;
-  const mouth = painted ? PAINTED_MOUTH : DRAWN_MOUTH;
+  const mouth = MOUTH;
+  // The brew takes the colour of what went in last; a wrong one muddies it for a moment.
+  const last = sequence[step - 1]?.art;
+  const brewed = useBrewTone(last ? resolveItemArt(last.kind, last.key).src : undefined);
 
   const finish = (success: boolean, finalMistakes: number) => {
     if (doneRef.current) return;
@@ -172,6 +176,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       rel = { x: from.x - mx, y: from.y - my };
     }
     setFx({ n, kind, ing, from: rel });
+    if (kind === "good") window.setTimeout(() => mouthRef.current?.dispatchEvent(new Event("qi-surge")), 380);
     if (kind === "bad") {
       setBadTile({ id: ing.id, n });
       window.setTimeout(() => setBadTile((b) => (b?.n === n ? null : b)), 460);
@@ -246,7 +251,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const fxLayer = (
     <span
       className="cg-origin"
-      style={{ left: `${mouth.x * 100}%`, top: `${mouth.y * 100}%`, ["--mw" as string]: painted ? `${painted.width * mouth.w}px` : `${DRAWN_W * mouth.w}px` } as React.CSSProperties}
+      style={{ left: `${mouth.x * 100}%`, top: `${mouth.y * 100}%`, ["--mw" as string]: `${WIDE * mouth.w}px` } as React.CSSProperties}
     >
       <span className="cg-glow" />
       <CauldronFx fx={fx} />
@@ -348,31 +353,18 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         </div>
       </div>
 
-      {painted ? (
-        <div
-          ref={cauldronRef}
-          className="cg-target"
-          data-painted=""
-          data-hover={hover ? "" : undefined}
-          style={{ position: "absolute", left: painted.left, top: painted.top, width: painted.width, height: painted.height }}
-          aria-hidden="true"
-        >
-          {fxLayer}
-        </div>
-      ) : (
-        <div
-          ref={cauldronRef}
-          className="cg-target mt-3"
-          data-flash={flash ?? undefined}
-          data-hover={hover ? "" : undefined}
-          data-shake={badTile ? "" : undefined}
-          style={{ position: "relative", width: DRAWN_W, height: (DRAWN_W * 150) / 160 }}
-          aria-hidden="true"
-        >
-          <BronzeCauldron width={DRAWN_W} />
-          {fxLayer}
-        </div>
-      )}
+      <div
+        ref={cauldronRef}
+        className={painted ? "cg-target" : "cg-target mt-3"}
+        data-flash={flash ?? undefined}
+        data-hover={hover ? "" : undefined}
+        data-shake={badTile ? "" : undefined}
+        style={{ width: WIDE, height: TALL, ...(painted ? { position: "absolute", left: painted.left, top: painted.top } : { position: "relative" }) }}
+        aria-hidden="true"
+      >
+        <Cauldron tone={badTile ? "#6a5a3e" : brewed} mouthRef={mouthRef} className="cg-body" />
+        {fxLayer}
+      </div>
 
       {drag && dragged && (
         <div className="cg-ghost pointer-events-none fixed z-[80]" style={{ left: drag.x, top: drag.y }}>

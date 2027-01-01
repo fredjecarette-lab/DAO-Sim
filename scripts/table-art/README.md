@@ -44,3 +44,6 @@ the screen, so the ring is lit evenly from all round and its gloss lies still in
 
 `maps.py` makes the maps' pieces: `python maps.py ring0 ring1 ring2 ring3 ring4 plate plate_here plate_locked`, then `to=<repo>`; and
 `python maps.py nights=<repo>` paints every map's night version from its day one.
+
+`cauldron.py` carves the open cauldron (`src/art/play/cauldron.webp`): `python cauldron.py` renders it and prints where its mouth and
+fire lie (copy them to `src/components/ui/Brew.tsx`), then `to=<repo>`. `DRAFT=.7 SPP=30` for a quick look.

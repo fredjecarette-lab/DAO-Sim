@@ -3,11 +3,12 @@ import { useReducedMotion } from "motion/react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
 import { Piece } from "./playArt";
+import { QiLiquid } from "../ui/QiLiquid";
 import { CultivationStyles } from "./cultivationPieces";
 
 /**
- * Breathing Rhythm (live meditation). The breath circle slowly swells (inhale) and
- * sinks (exhale). HOLD while it inhales, RELEASE while it exhales. Each half-breath
+ * Breathing Rhythm (live meditation). The glass ball slowly fills with Qi (inhale) and
+ * empties (exhale). HOLD while it fills, RELEASE while it sinks. Each half-breath
  * is scored by how much of it your input matched; the first moments after each turn
  * are forgiven (grace). success = mean alignment >= 0.6, quality = mean alignment.
  * Controls: hold the circle (pointer/touch) or hold Space / Enter.
@@ -19,7 +20,7 @@ const HALF_JITTER_MS = 180; // random +/- per half
 const HALF_MIN_MS = 2200;
 const GRACE_MS = 280; // forgiven time after each transition
 const PASS = 0.6;
-const MIN_SCALE = 0.42;
+const MIN_SCALE = 0.86;
 
 interface Half {
   inhale: boolean;
@@ -157,14 +158,14 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   const lastScore = scores.length ? scores[scores.length - 1] : null;
   const R = 46;
   const C = 2 * Math.PI * R;
-  const orbScale = reduce ? 0.72 + size * 0.06 : scale;
+  const orbScale = reduce ? 1 : scale;
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
       <CultivationStyles />
       <style>{BREATH_CSS}</style>
       <p className="mg-prompt">
-        <span className="mg-em">Hold</span> as the circle swells, <span className="mg-em">release</span> as it sinks.
+        <span className="mg-em">Hold</span> as it fills, <span className="mg-em">release</span> as it sinks.
       </p>
 
       <div className="mg-hud w-full max-w-[300px]">
@@ -207,8 +208,8 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
           {/* Brush-stroke arc: the rhythm of this half-breath (it also carries the rhythm under reduced motion) */}
           <g transform="rotate(-90 50 50)" opacity={cur ? 1 : 0} style={{ transition: "opacity 300ms ease" }}>
-            <circle cx="50" cy="50" r={R} fill="none" stroke={want ? "#4fa584" : "#e2b85c"} strokeOpacity=".22" strokeWidth="5" strokeDasharray={C} strokeDashoffset={C * (1 - (cur ? p : 0))} strokeLinecap="round" />
-            <circle cx="50" cy="50" r={R} fill="none" stroke={want ? "#6fc4a0" : "#ecc66e"} strokeWidth="1.8" strokeDasharray={C} strokeDashoffset={C * (1 - (cur ? p : 0))} strokeLinecap="round" />
+            <circle cx="50" cy="50" r={R} fill="none" stroke={want ? "#4fa584" : "#e2b85c"} strokeOpacity=".16" strokeWidth="3.4" strokeDasharray={C} strokeDashoffset={C * (1 - (cur ? p : 0))} strokeLinecap="round" />
+            <circle cx="50" cy="50" r={R} fill="none" stroke={want ? "#8fdcbb" : "#f0d48a"} strokeWidth="1.1" strokeDasharray={C} strokeDashoffset={C * (1 - (cur ? p : 0))} strokeLinecap="round" />
           </g>
         </svg>
         {/* The bead at the head of the arc (rotates: transform only) */}
@@ -216,11 +217,11 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           <i className="br-bead" />
         </span>
 
-        {/* The breath itself: a mist orb that swells and sinks */}
+        {/* The breath itself: Qi rising and sinking in a glass ball (fx/liquid.ts), jade drawn in, gold let go */}
         <span aria-hidden="true" className="br-orb" style={{ transform: `scale(${orbScale})` }}>
-          <i className="br-orb-layer br-orb-in" style={{ opacity: want ? 1 : 0 }} />
-          <i className="br-orb-layer br-orb-out" style={{ opacity: want ? 0 : 1 }} />
-          <i className="br-orb-shine" />
+          <i className="br-orb-layer br-orb-in" style={{ opacity: cur && want ? 1 : 0 }} />
+          <i className="br-orb-layer br-orb-out" style={{ opacity: cur && !want ? 1 : 0 }} />
+          <QiLiquid shape="orb" live level={0.07 + size * 0.88} tone={want || !cur ? "jade" : "gold"} className="absolute inset-0 h-full w-full" />
           <i className="br-orb-ring" />
           <i className="br-orb-ring br-ring-sync" style={{ opacity: inSync ? 1 : 0 }} />
           <i className="br-orb-ring br-ring-off" style={{ opacity: cur && holding && !inSync ? 1 : 0 }} />
@@ -231,7 +232,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           <span key={scores.length} aria-hidden="true" className="br-ripple" data-tone={lastScore >= PASS ? "gold" : "vermilion"} />
         )}
 
-        <span className="relative font-heading text-[20px] tracking-[.06em] text-[#fbf6e8] [text-shadow:0_1px_2px_rgba(0,20,12,.95),0_0_10px_rgba(0,30,18,.9)]" aria-live="polite">
+        <span className="relative font-heading text-[20px] tracking-[.06em] text-[#fbf6e8] [text-shadow:0_0_3px_rgba(0,20,12,.95),0_1px_3px_rgba(0,20,12,.95),0_0_14px_rgba(0,30,18,.9)]" aria-live="polite">
           {!cur ? (elapsed < LEAD_MS ? "Settle…" : "…") : want ? "Inhale" : "Exhale"}
         </span>
       </button>
@@ -249,22 +250,21 @@ const BREATH_CSS = `
 .br-dial { position: absolute; left: 50%; top: 50%; width: 120%; height: 120%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
 .br-bead-track { position: absolute; inset: 0; pointer-events: none; transition: opacity 300ms ease; }
 .br-bead {
-  position: absolute; left: 50%; top: 4%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 9999px;
+  position: absolute; left: 50%; top: 4%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 9999px;
   background: radial-gradient(circle at 40% 35%, #fff6da, #ecc66e 55%, #a8792c);
   box-shadow: 0 0 10px rgba(236,198,110,.8);
 }
 .br-wheel[data-want="in"] .br-bead { background: radial-gradient(circle at 40% 35%, #effaf3, #6fc4a0 55%, #2f7d61); box-shadow: 0 0 10px rgba(111,196,160,.75); }
 .br-orb { position: absolute; inset: 14%; border-radius: 9999px; pointer-events: none; will-change: transform; }
 .br-orb-layer, .br-orb-ring { position: absolute; inset: 0; border-radius: inherit; transition: opacity 320ms ease; }
-.br-orb-in { background: radial-gradient(circle at 50% 112%, rgba(206,255,232,.95) 0%, rgba(120,236,184,.55) 30%, transparent 58%), radial-gradient(circle at 42% 34%, #c9f7e0 0%, #58cf9a 30%, #1f8f60 62%, #0a4a31 100%); box-shadow: 0 0 34px 6px rgba(110,245,185,.5); }
-.br-orb-out { background: radial-gradient(circle at 50% 112%, rgba(255,246,206,.95) 0%, rgba(255,214,120,.5) 30%, transparent 58%), radial-gradient(circle at 42% 34%, #fff1c4 0%, #eebf5e 30%, #b57a22 62%, #5c370c 100%); box-shadow: 0 0 34px 6px rgba(255,206,110,.45); }
-.br-orb-ring { box-shadow: inset 0 0 0 1.2px rgba(236,230,214,.35); }
-.br-ring-sync { box-shadow: inset 0 0 0 2px rgba(236,198,110,.95), 0 0 22px rgba(232,185,84,.4), inset 0 0 18px rgba(232,185,84,.25); }
-.br-ring-off { box-shadow: inset 0 0 0 2px rgba(214,96,84,.9), 0 0 18px rgba(184,69,60,.35); }
-.br-orb-shine { position: absolute; left: 22%; top: 9%; width: 42%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); transform: rotate(-18deg); }
+.br-orb-in { box-shadow: 0 0 30px 3px rgba(110,245,185,.34); }
+.br-orb-out { box-shadow: 0 0 30px 3px rgba(255,206,110,.3); }
+.br-orb-ring { box-shadow: 0 0 0 1px rgba(236,230,214,.28); }
+.br-ring-sync { box-shadow: 0 0 0 1px rgba(243,220,156,.95), 0 0 18px rgba(232,185,84,.35); }
+.br-ring-off { box-shadow: 0 0 0 1px rgba(224,110,96,.95), 0 0 16px rgba(184,69,60,.35); }
 .br-ripple {
   position: absolute; inset: 14%; border-radius: 9999px; pointer-events: none;
-  border: 2px solid #ecc66e; box-shadow: 0 0 16px rgba(232,185,84,.45);
+  border: 1px solid #ecc66e; box-shadow: 0 0 16px rgba(232,185,84,.45);
   animation: brRipple 900ms cubic-bezier(.16,1,.3,1) both;
 }
 .br-ripple[data-tone="vermilion"] { border-color: #d66054; box-shadow: 0 0 16px rgba(184,69,60,.5); animation-duration: 620ms; }

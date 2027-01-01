@@ -1,7 +1,7 @@
 // The crafting scene (a running job at the Spirit Kitchen, the Alchemy Cauldron, the Artifact Forge or the
 // Talisman Desk): you at work in front of the hall, like the gathering scene, at a hand-drawn station.
 //   Kitchen: a clay stove with live flames and a wok you toss; the ingredients leap and fall back, steam rises.
-//   Alchemy: a bronze cauldron on its fire; your palm streams qi into it, it glows and its lid rattles.
+//   Alchemy: a bronze cauldron on its fire; your palm streams qi into it, the brew turns in the pill's own colour.
 //   Forge:   a glowing ingot on the anvil; your hammer rings on it in sparks, the furnace breathes behind.
 //   Desk:    a talisman on the desk; your brush lays the vermilion script stroke by stroke.
 // Each unit the job delivers (job count / duration) comes out as its own illustration: the dish leaps from
@@ -18,7 +18,8 @@ import { STATION_BUILDING } from "../../data/timedActions";
 import { FORGE_RECIPES } from "../../data/craftingData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
-import { Seal, cx } from "../ui";
+import { CAULDRON, Cauldron, Seal, cx, useBrewTone } from "../ui";
+import { playArt } from "../minigames/playArt";
 import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
@@ -117,7 +118,8 @@ const WOK_FOOD: React.ReactNode[] = [
 type Box = { x: number; y: number; w: number; h: number };
 type Fire = Box & { arch?: boolean };
 const PAINTED: Record<string, { fires: Fire[]; hot: { x: number; y: number }; glow?: Box & { color: string }; steam?: { x: number; y: number } }> = {
-  alchemy: { fires: [{ x: 0.24, y: 0.66, w: 0.52, h: 0.14 }], hot: { x: 0.5, y: 0.17 }, glow: { x: 0.24, y: 0.08, w: 0.52, h: 0.2, color: "rgba(120, 230, 170, 0.75)" }, steam: { x: 0.5, y: 0.04 } },
+  // Carved, not painted (ui/Brew.tsx).
+  alchemy: { fires: [CAULDRON.fire], hot: { x: CAULDRON.mouth.x, y: CAULDRON.mouth.y }, steam: { x: 0.5, y: 0.1 } },
   cooking: { fires: [{ x: 0.27, y: 0.33, w: 0.2, h: 0.1 }, { x: 0.46, y: 0.55, w: 0.18, h: 0.18 }], hot: { x: 0.37, y: 0.3 }, steam: { x: 0.37, y: 0.16 } },
   // The fire burns inside the furnace's arched mouth (clipped to it), the glow sits on the ingot on the anvil.
   forge: { fires: [{ x: 0.355, y: 0.255, w: 0.15, h: 0.2, arch: true }], hot: { x: 0.68, y: 0.37 }, glow: { x: 0.585, y: 0.33, w: 0.19, h: 0.13, color: "rgba(255, 160, 70, 0.85)" } },
@@ -229,57 +231,6 @@ const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el:
   </svg>
 );
 
-/** A bronze ding on three legs over its fire, in dark bronze with hairline gold: rim, cloud band, handles. */
-const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (el: SVGEllipseElement | null) => void }> = ({ lidRef, glowRef }) => (
-  <svg viewBox="0 0 120 110" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <defs>
-      <Grain id="cs-grain" light={0.22} dark={0.3} />
-      <linearGradient id="cs-bronze" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#1e1c16" />
-        <stop offset="0.35" stopColor="#4a4430" />
-        <stop offset="0.6" stopColor="#2e2a1e" />
-        <stop offset="1" stopColor="#141210" />
-      </linearGradient>
-      <radialGradient id="cs-brew" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stopColor="#f6ffd8" />
-        <stop offset="0.5" stopColor="#7ae0a8" />
-        <stop offset="1" stopColor="#2f9d7c" stopOpacity="0" />
-      </radialGradient>
-      <radialGradient id="cs-fire2" cx="0.5" cy="0.8" r="0.7">
-        <stop offset="0" stopColor="#fff2b0" />
-        <stop offset="0.45" stopColor="#ff9a3a" />
-        <stop offset="1" stopColor="#c0321a" stopOpacity="0" />
-      </radialGradient>
-    </defs>
-    <ellipse cx="60" cy="108" rx="46" ry="3.6" fill="#000" opacity="0.22" />
-    {/* Fire under the belly */}
-    <ellipse cx="60" cy="100" rx="22" ry="10" fill="url(#cs-fire2)" className="cs-flicker" />
-    <path className="cs-flame" d="M50 108 C 48 100, 54 96, 53 90 C 58 96, 60 100, 58 108 Z" fill="#ffb347" />
-    <path className="cs-flame cs-flame-b" d="M60 108 C 58 98, 66 94, 64 86 C 70 94, 72 100, 68 108 Z" fill="#ff7a2e" />
-    <path className="cs-flame cs-flame-c" d="M66 108 C 66 102, 70 100, 70 96 C 73 100, 74 104, 73 108 Z" fill="#fff0a8" />
-    {/* Legs, slender, with gold-tipped feet */}
-    <path d="M37 84 L31 106 M83 84 L89 106 M60 90 L60 106" stroke="#24211a" strokeWidth="3.4" strokeLinecap="round" />
-    <path d="M31 106 l -2 0 M89 106 l 2 0 M58 106 l 4 0" stroke={GOLD} strokeWidth="1.2" strokeLinecap="round" />
-    {/* The belly */}
-    <path filter="url(#cs-grain)" d="M24 46 Q22 92 60 94 Q98 92 96 46 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.75" strokeLinejoin="round" />
-    <path d="M30 52 Q28 80 44 88" fill="none" stroke="#fff4dc" strokeWidth="0.6" opacity="0.18" strokeLinecap="round" />
-    {/* A band of cloud scrolls in gold hairline between two rules */}
-    <path d="M27 58 Q60 64 93 58 M28 70 Q60 76 92 70" fill="none" stroke={GOLD} strokeWidth="0.55" opacity="0.65" />
-    <path d="M33 64 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0" fill="none" stroke={GOLD} strokeWidth="0.55" opacity="0.55" />
-    {/* Handles and rim */}
-    <path d="M28 46 L24 30 L34 30 L36 44 M92 46 L96 30 L86 30 L84 44" fill="none" stroke="#2e2a1e" strokeWidth="3" strokeLinejoin="round" />
-    <path d="M28 46 L24 30 L34 30 L36 44 M92 46 L96 30 L86 30 L84 44" fill="none" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.5" strokeLinejoin="round" />
-    <ellipse cx="60" cy="46" rx="36" ry="7" fill="#141210" stroke={GOLD} strokeWidth="0.8" />
-    <ellipse ref={glowRef} cx="60" cy="45" rx="30" ry="5" fill="url(#cs-brew)" className="cs-brew" />
-    {/* The lid (lifts and rattles) */}
-    <g ref={lidRef} style={{ transformOrigin: "60px 44px", transformBox: "view-box" }}>
-      <path filter="url(#cs-grain)" d="M30 44 Q60 30 90 44 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
-      <path d="M40 41 Q60 34 80 41" fill="none" stroke={GOLD} strokeWidth="0.45" opacity="0.5" />
-      <circle cx="60" cy="33" r="3.4" fill="#2e2a1e" stroke={GOLD} strokeWidth="0.7" />
-      <circle cx="59.2" cy="32.2" r="0.9" fill="#ecc66e" />
-    </g>
-  </svg>
-);
 
 /** The anvil on its stump, the ingot glowing on it; a furnace mouth glows behind. */
 const Anvil: React.FC<{ ingotRef: (el: SVGGElement | null) => void }> = ({ ingotRef }) => (
@@ -474,14 +425,14 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const wok = useRef<SVGGElement | null>(null);
   const food = useRef<(SVGGElement | null)[]>([]);
   const flame = useRef<SVGGElement | null>(null);
-  const lid = useRef<SVGGElement | null>(null);
-  const brew = useRef<SVGEllipseElement | null>(null);
+  const brew = useRef<HTMLSpanElement | null>(null);
   const ingot = useRef<SVGGElement | null>(null);
   /** Painted stations: the fires (flare on each beat) and the wok's flying ingredients. */
   const fires = useRef<(HTMLDivElement | null)[]>([]);
   const bits = useRef<(HTMLSpanElement | null)[]>([]);
+  const brewTone = useBrewTone(station === "alchemy" && job ? jobItemArt(job) : undefined);
   // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
-  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station, "mid");
+  const stationArt = station === "tempering" ? undefined : station === "alchemy" ? playArt("cauldron") : artFor("props/craft", station, "mid");
   const painted = stationArt ? PAINTED[station] : undefined;
   /** Where an effect starts on the station: the painting's hot spot, else the drawing's (fractions given). */
   const hotIn = (sp: { x: number; y: number; w: number; h: number }, fx: number, fy: number) =>
@@ -549,7 +500,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       puffs(fx.current, cx, cy - 6, "mote", 3, "rgba(255,255,255,0.85)");
       if (painted) sparks(fx.current, sp.x + sp.w * 0.37, sp.y + sp.h * 0.4, "#ffb050", 4);
     } else if (station === "alchemy") {
-      // Your palm streams qi into the cauldron; it glows, the lid rattles.
+      // Your palm streams qi into the cauldron; a ring of light runs out over the brew.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(6px, 0, 0)", offset: 0.35 }, { transform: "translate3d(6px, 0, 0)", offset: 0.7 }, { transform: "none" }], { duration: 1200, easing: "ease-in-out" });
       const h = boxIn(hero.current, w);
       const from = { x: h.x + h.w * 0.92, y: h.y + h.h * 0.48 };
@@ -569,9 +520,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
         removeOnEnd(a, el);
       }
       window.setTimeout(() => {
-        play(brew.current, [{ opacity: 0.7 }, { opacity: 1, offset: 0.3 }, { opacity: 0.7 }], { duration: 700 });
-        if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -3px, 0) rotate(-3deg)", offset: 0.2 }, { transform: "translate3d(0, -1px, 0) rotate(2deg)", offset: 0.45 }, { transform: "translate3d(0, -2px, 0) rotate(-1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 });
-        // A painted cauldron (its lid is part of the picture) rocks on its legs as the brew bubbles up.
+        brew.current?.dispatchEvent(new Event("qi-surge"));
+        // It rocks on its legs as the brew bubbles up.
         if (painted && !reduced) play(spot.current, [{ transform: "none" }, { transform: "rotate(-1.4deg)", offset: 0.2 }, { transform: "rotate(1.1deg)", offset: 0.45 }, { transform: "rotate(-0.6deg)", offset: 0.7 }, { transform: "none" }], { duration: 560 });
         puffs(fx.current, to.x, to.y - 6, "mote", 4, "#c9ffe0");
         flare(0.8);
@@ -643,8 +593,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       failWord(fx.current, x, y - 26, label);
     } else if (station === "alchemy") {
       const { x, y } = hotIn(sp, 0.5, 0.36);
-      // The lid rattles, a sour cloud coughs out, the brew sinks dull.
-      if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(-2px, -5px, 0) rotate(-6deg)", offset: 0.15 }, { transform: "translate3d(2px, -3px, 0) rotate(5deg)", offset: 0.3 }, { transform: "translate3d(-1px, -4px, 0) rotate(-3deg)", offset: 0.45 }, { transform: "none" }], { duration: 900 });
+      // A sour cloud coughs out, the brew sinks dull.
       play(brew.current, [{ filter: "none" }, { filter: "brightness(0.55) saturate(0.4)", offset: 0.25 }, { filter: "none" }], { duration: 1500 });
       smoke(fx.current, x, y - 6, "rgba(108, 118, 84, 0.7)", reduced ? 3 : 6);
       failWord(fx.current, x, y - 30, label);
@@ -704,7 +653,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
       }
       flare(1.4);
     } else if (station === "alchemy") {
-      if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.25 }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.6 }, { transform: "none" }], { duration: 1400, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" });
       const { x: cx, y: cy } = hotIn(sp, 0.5, 0.36);
       flare(1.4);
       const col = spawn(fx.current, "cs-column", cx, cy);
@@ -788,7 +736,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const handTool = poseA ? null : station === "forge" ? HAMMER : station === "scribe" ? BRUSH : null;
   const SPOT: Record<string, React.CSSProperties> = {
     cooking: { right: "10%", bottom: 6, width: 126, height: 106 },
-    alchemy: { right: "12%", bottom: 6, width: 116, height: 108 },
+    alchemy: { right: "12%", bottom: 5, width: 114, height: 109 },
     forge: { right: "4%", bottom: 6, width: 150, height: 116 },
     scribe: { right: "12%", bottom: 6, width: 122, height: 102 },
     tempering: { left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 },
@@ -847,7 +795,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             // A painted station: the picture, with live fire, the brew's glow, the hot ingot or the paper's glow on
             // top, so the scene keeps its fire, sparks and flourishes.
             <>
-              <img src={stationArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+              {station === "alchemy" ? (
+                <Cauldron tone={job ? brewTone : undefined} mouthRef={brew} />
+              ) : (
+                <img src={stationArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+              )}
               {painted.fires.map((b, i) => (
                 <div key={i} ref={(el) => void (fires.current[i] = el)} className={cx("cs-pfire absolute", b.arch && "cs-pfire-arch")} style={{ ...pct(b), transformOrigin: "50% 100%" }}>
                   <i />
@@ -860,8 +812,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
               {painted.glow && (
                 <div
                   ref={(el) => {
-                    if (station === "alchemy") brew.current = el as unknown as SVGEllipseElement;
-                    else if (station === "forge") ingot.current = el as unknown as SVGGElement;
+                    if (station === "forge") ingot.current = el as unknown as SVGGElement;
                     else if (station === "scribe") paper.current = el as unknown as SVGGElement;
                   }}
                   className="cs-painted-glow absolute rounded-full"
@@ -897,8 +848,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             </>
           ) : station === "cooking" ? (
             <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} foodRef={(i, el) => void (food.current[i] = el)} />
-          ) : station === "alchemy" ? (
-            <Cauldron lidRef={(el) => void (lid.current = el)} glowRef={(el) => void (brew.current = el)} />
           ) : station === "forge" ? (
             <Anvil ingotRef={(el) => void (ingot.current = el)} />
           ) : station === "tempering" ? (
@@ -913,7 +862,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
           {(station === "cooking" || station === "alchemy") && (
             <div
               className="cs-steam pointer-events-none absolute left-1/2 top-[18%]"
-              style={painted?.steam ? { left: `${painted.steam.x * 100}%`, top: `${painted.steam.y * 100}%` } : undefined}
+              style={painted?.steam ? ({ left: `${painted.steam.x * 100}%`, top: `${painted.steam.y * 100}%`, "--steam": /^#/.test(brewTone) && station === "alchemy" ? brewTone : undefined } as React.CSSProperties) : undefined}
             >
               <i />
               <i />

@@ -121,7 +121,7 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
         />
       </svg>
       {/* The Qi of this layer, swirling in its glass ball (fx/liquid.ts). */}
-      <QiLiquid orb level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[21.5%] top-[21.5%] h-[57%] w-[57%]" />
+      <QiLiquid shape="orb" level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[21.5%] top-[21.5%] h-[57%] w-[57%]" />
       <span
         aria-hidden="true"
         className="absolute inset-0 flex flex-col items-center justify-center font-bold leading-none"

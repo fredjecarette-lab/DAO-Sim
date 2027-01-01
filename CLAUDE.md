@@ -362,7 +362,12 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   nine-layer dish (`LayerRing`), the Spirit Stone (`InkIcon name="stones"` is a picture), the Samsara wheel and the **app icon** (the old icon's dark lotus, in the jade ring; launcher, themed and web sizes) come from
   `scripts/table-art/crown.py`. The printed seals (`Seal`) stay ink: they are stamps, not stones.
 - Qi is a liquid (owner, 1 Jan 2027: “I wanted that swirly liquidy feel”): `fx/liquid.ts`, one small WebGL shader that pours every bar of it (`QiLiquid`, `QiBar` in ui: top bar, Abode, Path, dantian) and the
-  glass ball in the nine-layer dish (`orb`). For Qi alone, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
+  glass ball in the nine-layer dish (`orb`). For Qi and what is brewed, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
+  Its shapes: `bar`, `orb` (a glass ball: the dish, the breathing exercise), `brew` (the top of a pot). A tone may be any `#rrggbb`.
+- The alchemist's cauldron is open (`ui/Brew.tsx`, `src/art/play/cauldron.webp` from `scripts/table-art/cauldron.py`), in the work scene and the minigame: its brew takes the colour of the pill or of what was
+  dropped in, read from its icon (`useBrewTone`), so a new pill needs nothing. The painted one with its lid on (`props/craft/alchemy`) is no longer drawn.
+- In seclusion the Abode is `cultivation/SeclusionScene.tsx` (dark in both themes) and what is sealed is not shown, never greyed out. Owner, 1 Jan 2027: “sleek mode needs to look sleek, no clutter. Just a cohesive
+  good looking game”: one thing to look at, facts in one line, breakdowns behind a tap, faces rather than chips of names.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
   `data/cultivation/meridianLayout.json`: change a channel there and render again, never by hand in one place only. What is open is light laid over the gold, the same in both themes.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all

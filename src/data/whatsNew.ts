@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -35,7 +35,7 @@ export const WHATS_NEW: NewsUpdate[] = [
   {
     id: "2027-01-01",
     date: "1 January",
-    title: "Gates and covers",
+    title: "Gates, covers and the breakthrough",
     items: [
       {
         id: "gates",
@@ -43,6 +43,14 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "A gate for every realm",
         what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
         how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once."],
+      },
+      {
+        id: "ascending",
+        glyph: "破",
+        title: "The breakthrough",
+        what: "Qi gathers round you inside a ring of jade and the bronze dial, and the realm you reach opens in a lotus. Your nine layers are beads in a lacquer dish on the Abode, Spirit Stones are cut jade, and the game has a carved lotus for its icon.",
+        needs: "Peak layer, Qi full",
+        go: { label: "To the Path", tab: "cultivate", sub: "path" },
       },
       {
         id: "covers",

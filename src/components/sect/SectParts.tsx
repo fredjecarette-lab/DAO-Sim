@@ -38,15 +38,9 @@ export function costLineItem(id: string): { kind: ItemKind; key: string } | null
   return kind ? { kind, key } : null;
 }
 
-/** Spirit-stone glyph in a small gold coin (stones have no item art). */
+/** A Spirit Stone beside a count. */
 export const StoneCoin: React.FC<{ size?: number }> = ({ size = 18 }) => (
-  <span
-    aria-hidden="true"
-    className="grid shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#f3dc9c,#b0832b)] text-[#5a3d0c]"
-    style={{ width: size, height: size }}
-  >
-    <InkIcon name="stones" size={Math.round(size * 0.7)} />
-  </span>
+  <InkIcon name="stones" size={Math.round(size / 1.2)} />
 );
 
 /**

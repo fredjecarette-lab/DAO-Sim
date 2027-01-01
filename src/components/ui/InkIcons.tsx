@@ -1,4 +1,5 @@
 import React from "react";
+import stoneArt from "../../art/play/stone.webp";
 
 /**
  * Ink-brush icon set: small inline SVGs drawn with round caps and a mix of heavy
@@ -170,7 +171,12 @@ export interface InkIconProps extends Omit<React.SVGProps<SVGSVGElement>, "name"
   title?: string;
 }
 
-export const InkIcon: React.FC<InkIconProps> = ({ name, size = 22, title, className, ...rest }) => (
+export const InkIcon: React.FC<InkIconProps> = ({ name, size = 22, title, className, ...rest }) =>
+  // Spirit Stones are a thing, not a mark: a cut gem of pale jade (scripts/table-art/crown.py), a little larger than the
+  // drawn icon it replaced, which left air round itself.
+  name === "stones" ? (
+    <img src={stoneArt} alt={title ?? ""} aria-hidden={title ? undefined : true} draggable={false} width={Math.round(size * 1.2)} height={Math.round(size * 1.2)} className={`shrink-0 select-none ${className ?? ""}`} />
+  ) : (
   <svg
     viewBox="0 0 24 24"
     width={size}
@@ -187,4 +193,4 @@ export const InkIcon: React.FC<InkIconProps> = ({ name, size = 22, title, classN
     {title && <title>{title}</title>}
     {ICONS[name]}
   </svg>
-);
+  );

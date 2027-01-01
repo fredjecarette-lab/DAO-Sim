@@ -18,6 +18,8 @@ import {
 import type { BreakthroughOdds } from "../game/breakthroughOdds";
 import { formatDuration } from "../data/timedActions";
 import { MINIGAMES } from "./minigames/MinigameHost";
+import { Piece } from "./minigames/playArt";
+import { Ascended, Broken, Gathering, RealmStep, useBreakthroughArt } from "./cultivation/BreakthroughStage";
 import { haptic } from "./minigames/haptics";
 import { calculateEconomyRates, getAlignment } from "../data/gameData";
 import {
@@ -132,6 +134,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   const [frozen, setFrozen] = useState<BreakthroughCheck | null>(null);
   const check = frozen ?? checkBreakthrough(game);
   const fromRealm = REALMS[check.targetRealmIndex - 1] ?? REALMS[0];
+  useBreakthroughArt(check.targetRealmIndex);
   // Unlocks named only once the tale has opened them (a story-led game).
   const gains = useMemo(
     () => describeRealmGains(check.targetRealmIndex - 1, check.targetRealmIndex, game),
@@ -207,9 +210,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
     if (stage !== "buildup") return;
     haptic.build(0.35);
     const timers = [
-      window.setTimeout(() => { setBuildLine(1); haptic.build(0.65); }, 900),
-      window.setTimeout(() => { setBuildLine(2); haptic.build(0.95); }, 1800),
-      window.setTimeout(() => setStage("challenge"), 2800),
+      window.setTimeout(() => { setBuildLine(1); haptic.build(0.65); }, 1100),
+      window.setTimeout(() => { setBuildLine(2); haptic.build(0.95); }, 2200),
+      window.setTimeout(() => setStage("challenge"), 3500),
     ];
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [stage]);
@@ -263,16 +266,12 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
           "radial-gradient(90% 45% at 50% 0%, rgba(217,180,101,0.20) 0%, rgba(217,180,101,0) 70%), radial-gradient(80% 40% at 50% 100%, rgba(98,72,150,0.22) 0%, rgba(98,72,150,0) 70%), linear-gradient(180deg, #121317 0%, #18191e 50%, #0e0f12 100%)",
       }}
     >
-      {/* Faint tribulation array watermark */}
-      <svg
-        viewBox="0 0 400 400"
-        aria-hidden="true"
-        className="anim-bagua-spin pointer-events-none fixed left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
-      >
-        <circle cx="200" cy="200" r="180" fill="none" stroke="#d9b465" strokeWidth="1.2" strokeDasharray="8 6" />
-        <polygon points="200,28 368,295 32,295" fill="none" stroke="#d9b465" strokeWidth="1.2" />
-        <polygon points="200,372 368,105 32,105" fill="none" stroke="#4fa584" strokeWidth="1" />
-      </svg>
+      {/* The bronze dial, faint behind everything until it comes down for the attempt itself. */}
+      {stage !== "buildup" && stage !== "challenge" && (
+        <span aria-hidden="true" className="pointer-events-none fixed left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]">
+          <Piece id="dial" className="bt-turn h-full w-full" />
+        </span>
+      )}
 
       {/* Lacquer header */}
       {/* The dark backdrop covers the page first, then the content comes in (fading both at once
@@ -300,10 +299,14 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
           // Opens with the screen: the screen's own entrance is the motion (an unroll inside it played unseen).
           <div className="flex flex-1 flex-col gap-3 [&_.anim-unroll]:[animation:none]">
             <div className="py-2 text-center">
-              <p className="text-[12px] font-medium text-[#b6b3aa]">{fromRealm.name}</p>
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="mx-auto my-1 h-5 w-5 text-gold-2">
-                <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              {check.isMaxRealm ? (
+                <p className="text-[12px] font-medium text-[#b6b3aa]">{fromRealm.name}</p>
+              ) : (
+                <>
+                  <RealmStep from={check.targetRealmIndex - 1} to={check.targetRealmIndex} />
+                  <p className="mt-3 text-[12px] font-medium text-[#b6b3aa]">From {fromRealm.name}</p>
+                </>
+              )}
               <h2 className="font-heading text-[26px] font-bold leading-tight text-gold-2">
                 {check.isMaxRealm ? "Peak Realm" : gains.realm.name}
               </h2>
@@ -508,27 +511,11 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         )}
 
         {stage === "buildup" && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-            <div className="relative flex h-44 w-44 items-center justify-center">
-              <svg viewBox="0 0 160 160" className="anim-wheel absolute inset-0 h-full w-full" aria-hidden="true">
-                <circle cx="80" cy="80" r="72" fill="none" stroke="#d9b465" strokeWidth="2" strokeDasharray="10 6" opacity="0.75" />
-                <circle cx="80" cy="80" r="56" fill="none" stroke="#4fa584" strokeWidth="1.5" strokeDasharray="4 6" opacity="0.8" />
-              </svg>
-              <svg
-                viewBox="0 0 96 96"
-                className="anim-lotus-pulse relative z-10 h-24 w-24 drop-shadow-[0_0_16px_rgba(217,180,101,0.45)]"
-                aria-hidden="true"
-              >
-                <path d="M22 72 Q34 62 48 66 Q62 62 74 72 Q60 80 48 78 Q36 80 22 72 Z" fill="#2f7d62" stroke="#8fd6b4" strokeWidth="1.5" />
-                <path d="M30 70 Q40 58 48 62 Q56 58 66 70" fill="#4fa584" stroke="#d9b465" strokeWidth="1.2" />
-                <circle cx="48" cy="30" r="8" fill="#f8f7f3" stroke="#d9b465" strokeWidth="1.5" />
-                <path d="M44 21 Q48 16 52 21" fill="none" stroke="#d9b465" strokeWidth="2" strokeLinecap="round" />
-                <path d="M34 56 C36 42, 41 39, 48 39 C55 39, 60 42, 62 56 L66 64 C56 68, 40 68, 30 64 Z" fill="#25262d" stroke="#d9b465" strokeWidth="1.6" />
-                <circle cx="48" cy="53" r="4" fill="#d9b465" />
-                <circle cx="48" cy="53" r="7.5" fill="none" stroke="#8fd6b4" strokeWidth="1.2" opacity="0.8" />
-              </svg>
-            </div>
-            <div className="space-y-1.5">
+          // A tap goes straight to the tribulation.
+          <div className="flex flex-1 flex-col items-center justify-center gap-7 text-center" onClick={() => setStage("challenge")}>
+            <Gathering step={buildLine} />
+            {/* Room for all three from the start, so nothing moves up as they come. */}
+            <div className="min-h-[108px] space-y-1.5">
               {BUILDUP_LINES.slice(0, buildLine + 1).map((line) => (
                 <p key={line} className="anim-stagger font-heading text-[15px] text-[#e3dfd4]">
                   {line}
@@ -561,7 +548,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             {outcome.success ? (
               <>
                 <div className="flex flex-col items-center pt-3 text-center">
-                  <Seal glyph="成" tone="vermilion" size={68} stamp="moment" label="Breakthrough success" />
+                  <Ascended realm={outcome.fromRealmIndex + 1} />
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fd6b4]">
                     {outcome.flawless ? `A flawless breakthrough · +${BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight` : "Breakthrough success"}
                   </p>
@@ -623,7 +610,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             ) : (
               <>
                 <div className="flex flex-col items-center pt-3 text-center">
-                  <Seal glyph="敗" tone="muted" size={56} stamp="moment" label="Breakthrough failed" />
+                  <Broken />
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#f0a3a0]">Breakthrough failed</p>
                   <h2 className="mt-1 font-heading text-[24px] font-bold text-[#f1eee6]">Qi Backlash</h2>
                   <p className="mt-0.5 text-[13px] text-[#b6b3aa]">

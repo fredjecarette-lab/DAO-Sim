@@ -7,6 +7,7 @@ import type { Acquisition } from "../game/acquisitions";
 import { captureRewardOrigin, emitItemBurst } from "./RewardFlyOverlay";
 import { resolveItemArt } from "./ui";
 import { haptic } from "./minigames/haptics";
+import rollerArt from "../art/gates/roller.webp";
 import "./acquiredStamp.css";
 
 type StampAcq = Extract<Acquisition, { type: "stamp" }>;
@@ -58,6 +59,13 @@ export function showAcquisitions(list: Acquisition[]): void {
     window.setTimeout(() => window.dispatchEvent(new CustomEvent<Omit<Stamp, "id">>(EVENT, { detail: { ...s, x: o.x, y: o.y - i * 64 } })), i * 260);
   });
 }
+
+/** The gates' roller (scripts/table-art/gates.py), stood on end and as tall as the scroll. */
+const Roller: React.FC = () => (
+  <span className="acq-roller relative w-3.5 [container-type:size]">
+    <img src={rollerArt} alt="" draggable={false} className="pointer-events-none absolute left-1/2 top-1/2 h-[26px] w-[calc(100cqh+34px)] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90 select-none" />
+  </span>
+);
 
 export const AcquiredStamp: React.FC = () => {
   const [stamps, setStamps] = useState<Stamp[]>([]);
@@ -144,7 +152,7 @@ const LearnedScroll: React.FC<{ l: Learned; onDone: () => void }> = ({ l, onDone
         />
       ))}
       <div className="acq-scroll absolute left-1/2 top-[26%] flex -translate-x-1/2 items-stretch" style={{ ["--scroll-w" as string]: `${w}px` }}>
-        <span className="acq-ride-l relative z-[1] flex"><span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" /></span>
+        <span className="acq-ride-l relative z-[1] flex"><Roller /></span>
         <div className="acq-paper relative overflow-hidden shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)]"
           // Parchment in both themes (inline, so the dark theme generator leaves it alone).
           style={{ background: "linear-gradient(180deg, #f6eedb, #efe3c8)" }}>
@@ -164,7 +172,7 @@ const LearnedScroll: React.FC<{ l: Learned; onDone: () => void }> = ({ l, onDone
             </span>
           </div>
         </div>
-        <span className="acq-ride-r relative z-[1] flex"><span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" /></span>
+        <span className="acq-ride-r relative z-[1] flex"><Roller /></span>
       </div>
     </div>
   );

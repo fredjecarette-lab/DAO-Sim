@@ -1,3 +1,4 @@
+import { Piece } from "./minigames/playArt";
 import React, { useMemo, useState } from "react";
 import { rarityKey } from "./character/gear";
 import { gearArtKey } from "../game/gearArt";
@@ -171,23 +172,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
           className="grid h-20 w-20 place-items-center rounded-full bg-lacquer shadow-[0_0_0_1px_var(--thread),0_0_24px_rgba(176,131,43,0.35)]"
           aria-hidden="true"
         >
-          <svg viewBox="0 0 80 80" className="anim-wheel h-16 w-16">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="#d9b465" strokeWidth="1.4" strokeDasharray="5 4" />
-            <path
-              d="M40 8 L40 22 M40 58 L40 72 M12.3 24 L24.4 31 M55.6 49 L67.7 56 M67.7 24 L55.6 31 M24.4 49 L12.3 56"
-              stroke="#d9b465"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              opacity="0.75"
-            />
-            <circle cx="40" cy="40" r="19" fill="none" stroke="#4fa584" strokeWidth="1.4" opacity="0.85" />
-            <path
-              d="M40 24 C45 31, 45 35, 40 40 C35 35, 35 31, 40 24 Z M54 40 C47 45, 43 45, 40 40 C43 35, 47 35, 54 40 Z M40 56 C35 49, 35 45, 40 40 C45 45, 45 49, 40 56 Z M26 40 C33 35, 37 35, 40 40 C37 45, 33 45, 26 40 Z"
-              fill="#d9b465"
-              opacity="0.75"
-            />
-            <circle cx="40" cy="40" r="4.8" fill="#f8f7f3" stroke="#d9b465" strokeWidth="1.5" />
-          </svg>
+          <Piece id="wheel" className="anim-wheel h-[74px] w-[74px]" />
         </div>
         <p className="mt-2.5 max-w-[34ch] text-[12.5px] leading-relaxed text-ink-2">
           {canSamsara

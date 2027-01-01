@@ -31,5 +31,8 @@ then `python gates.py to=<repo>` writes `src/art/gates` (mist, frost, silk and t
 
 `book.py` makes the binding of every book (`python book.py`, then `python book.py to=<repo>` writes `src/art/books`).
 
+`crown.py` makes the breakthrough's pieces, the layer dish, the Spirit Stone, the Samsara wheel and the app icon: `python crown.py plate core bead stone wheel bloom icon`
+(`DRAFT=.4` in front for a quick look), then `python crown.py to=<repo>` (`icons=<repo>` for the icon alone). The ring is `wait.py`'s, so render that first.
+
 `wait.py` makes the mark that turns while the game waits (`python wait.py`, then `python wait.py to=<repo>` writes `public/boot`). It turns on
 the screen, so the ring is lit evenly from all round and its gloss lies still in a layer of its own.

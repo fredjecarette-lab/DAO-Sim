@@ -351,6 +351,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Chronicle: `companions/BookOpening.tsx`; one binding, `BookCover`, for the shelf tile and the book that opens; call `bookTakenFrom(el)` on the tap; cloth is shade alone over the book's ink, `src/art/books` from
   `scripts/table-art/book.py`), a **new chapter** (`story/ChapterCard.tsx`, a scroll) and **riding to war** (`CampaignScene` begins at the realm's gate; a patrol does not). Talks, visits, tales and daily things open
   at once: don't add one there. Lab: `/realms-lab.html?v=books`, `v=chapter&n=3`, `v=campaign&fresh&realm=<id>`.
+- The breakthrough (`cultivation/BreakthroughStage.tsx`): the painted Sovereign inside the jade ring and the tribulation's bronze dial, the new realm's emblem in a lotus, a ring broken in three for a failure. Its pieces, the
+  nine-layer dish (`LayerRing`), the Spirit Stone (`InkIcon name="stones"` is a picture), the Samsara wheel and the **app icon** (the old icon's dark lotus, in the jade ring; launcher, themed and web sizes) come from
+  `scripts/table-art/crown.py`. The printed seals (`Seal`) stay ink: they are stamps, not stones.
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty

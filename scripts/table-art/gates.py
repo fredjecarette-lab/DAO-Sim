@@ -89,9 +89,9 @@ def leaves():
     t=np.linspace(-.08,1,60)[:,None];a=np.linspace(0,2*np.pi,13)[None];V,F=grid(np.stack([-.9+1.35*t+0*a,.78-.62*np.abs(t)**1.3+.012*np.cos(a),.02+.012*np.sin(a)+0*t],-1));mesh('tw',V,F[:,::-1],mat('tw',srgb('#3a5a2c'),.5))
     cam(2.2,0,target=(0,0,0));air(.4,(.92,1,.92));area((-3,4,5),2.5,420,(1,.97,.85));area((4,-2,3),3,90,(.7,1,.9));render('out/g_leaves.png')
 # --- Crimson Lotus: three rings of petals, seen from above, and the heart
-def lotus(i):
+def lotus(i,pal=None,out='g_lotus',glow=.5,light=(1,.86,.8)):
     n,r0,ln,wd,lift,off,z=[(10,.20,.78,.255,.16,0,0),(8,.14,.60,.235,.34,.5,.10),(6,.08,.40,.20,.46,.25,.22)][i];reset(640,640,72)
-    m=jade(f'lo{i}',srgb(['#4a0410','#5e0713','#780d18'][i]),srgb(['#8f0f1c','#a81822','#bd2529'][i]),srgb('#e8634e'),gold=GOLD,scale=1.8,glow=.5,vein=.12)
+    c=pal or ((('#4a0410','#8f0f1c'),('#5e0713','#a81822'),('#780d18','#bd2529')),'#e8634e');m=jade(f'lo{i}',srgb(c[0][i][0]),srgb(c[0][i][1]),srgb(c[1]),gold=GOLD,scale=1.8,glow=glow,vein=.12)
     for k in range(n):
         a=2*np.pi*(k+off)/n;u=np.linspace(0,1,120)[:,None];v=np.linspace(-1,1,61)[None];w=wd*np.sin(np.pi*np.clip(u,0,1)**.78)**.72*(1-.10*u);w=np.where(u>.995,0,w);X=r0+ln*u*(1-.10*lift*u);Y=v*w;cup=.16*(v**2)*(.5+u)
         Z=z+lift*u**2*.9+cup-.035*np.exp(-(v/.07)**2)*(1-u)*.8+.05*np.sin(np.pi*u)+(k%2)*.035;c,s=np.cos(a),np.sin(a);V,F=grid(np.stack([X*c-Y*s,X*s+Y*c,Z+0*Y],-1));o=mesh('p',V,F,m)
@@ -104,7 +104,7 @@ def lotus(i):
             a=q*2.39996;r=.155*np.sqrt((q+.5)/26);bpy.ops.mesh.primitive_uv_sphere_add(radius=.015,location=(r*np.cos(a),r*np.sin(a),.36+.075*np.sqrt(max(0,1-(r/.17)**2))),segments=16,ring_count=8);bpy.context.object.data.materials.append(G)
         for q in range(34):
             a=2*np.pi*q/34;r=.215+.02*(q%2);bpy.ops.mesh.primitive_uv_sphere_add(radius=.013,location=(r*np.cos(a),r*np.sin(a),.38),segments=12,ring_count=6);bpy.context.object.data.materials.append(G)
-    cam(2.14);air(.34,(1,.86,.8));area((-2.6,3,4.4),2,300,(1,.93,.84));area((3.6,-1.6,3),3,90,(1,.7,.6));area((0,0,6),3,60,(1,.95,.9));render(f'out/g_lotus{i}.png')
+    cam(2.14);air(.34,light);area((-2.6,3,4.4),2,300,(1,.93,.84));area((3.6,-1.6,3),3,90,light if pal else (1,.7,.6));area((0,0,6),3,60,(1,.95,.9));render(f'out/{out}{i}.png')
 # --- Frostveil: a crystal of ice
 def crystal():
     N=1200;yy,xx=np.mgrid[0:N,0:N]/(N-1)*2-1;r=np.hypot(xx,yy);t=np.arctan2(yy,xx);k=np.pi/3;a=np.abs((t+k/2)%k-k/2);x=r*np.cos(a);y=r*np.sin(a);h=np.zeros((N,N))

@@ -3,7 +3,7 @@
 .gg-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 146px; }
 .gg-row:first-of-type { margin-top: 34px; }
 .gg-row .gf-wall { height: 78px; }
-.gg-row .gf-grove { top: -26px; height: 128px; -webkit-mask-size: auto 128px; mask-size: auto 128px; }
+.gg-row .gf-grove { top: -4px; height: 120px; -webkit-mask-size: auto 120px; mask-size: auto 120px; }
 .gg-row .gf-bed { bottom: 26px; }
 .gg-row .gf-plant { bottom: 53px; width: 104px; height: 104px; margin-left: -52px; }
 .gg-cell { position: relative; }

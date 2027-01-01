@@ -15,7 +15,7 @@
 
 /* A terrace: the earth the beds stand on, its moss, the laid stones below. */
 .gf-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 117px; }
-.gf-grove { position: absolute; left: 0; right: 0; top: -20px; height: 104px; background: var(--gf-ink); opacity: var(--gf-grove); -webkit-mask-size: auto 104px; mask-size: auto 104px; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; }
+.gf-grove { position: absolute; left: 0; right: 0; top: -3px; height: 100px; background: var(--gf-ink); opacity: var(--gf-grove); -webkit-mask-size: auto 100px; mask-size: auto 100px; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; }
 .gf-wall { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; background-size: auto 100%; background-repeat: repeat-x; filter: brightness(var(--gf-lit)); -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 66%, transparent); }
 .gf-row:last-child .gf-wall, .gf-row:nth-child(4) .gf-wall { -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); }
 

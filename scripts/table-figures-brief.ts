@@ -132,6 +132,15 @@ const reaction = (m: Maiden, s: string) => {
   return `- \`tablefigures/${m.id}_${s}\` · from \`${m.id}_${base}\`, ${how === "pleased" ? `**she has won.** ${MORE[m.id].pleased}` : `**you have beaten her.** ${MORE[m.id].beaten}`}`;
 };
 const outfitId = (m: Maiden, o: string) => OUTFIT_INSTEAD[`${m.id}_${o}`] ?? `${m.id}_${o}`;
+/** What she has been painted in already, so that it is not painted again. */
+const painted = (m: Maiden) => {
+  const more = MORE[m.id];
+  const done = SEATS.filter((s) => has(`${m.id}_${s}`)).map((s) => {
+    const i = Number(s.at(-1)) - 1;
+    return s.startsWith("day") ? [...m.day, ...more.day][i].join(" ") : `(night) ${[...m.night, ...more.night][i]}`;
+  });
+  return done.length ? `\n\n**Already painted, not to be repeated:**\n${done.map((d) => `- ${d}`).join("\n")}\n\n**New:**` : "";
+};
 const missing = (pick: (m: Maiden) => { id: string; line: string }[]) =>
   MAIDENS.map((m) => ({ m, lines: pick(m).filter((x) => !has(x.id)).map((x) => x.line) })).filter((x) => x.lines.length);
 const seats = missing((m) => SEATS.map((s) => ({ id: `${m.id}_${s}`, line: seat(m, s) })));
@@ -158,6 +167,18 @@ so that she really sits there. **The first forty you painted are in the game and
 | 3 | Her own outfits, seated | ${total(outfits)} |
 
 Any part can come back by itself, in any order.
+
+## Everything new: nothing we have seen before
+**Every pose is unique, and so is every piece of clothing in part 1.** No repeats of the first forty, of any other painting you have made of these
+women (portraits, outfits, boudoir and night series), or of each other.
+- **Clothing (part 1, day and night):** a fully new design each time: another cut, neckline, sleeve, pattern and fabric, and other jewellery. Never an
+  earlier dress in a new colour or with a new trim.
+- **Poses (parts 1 and 3):** other arms, hands, turn of the shoulders and tilt of the head. Never an earlier pose mirrored or with one hand moved. Please
+  don't fall back on chin on hand, folded arms or hands laid together unless the line asks for it.
+- **Across the ten as well:** no two women in the same pose or the same dress.
+- Under each name in part 1 stands what is **already painted**. Put your new picture beside those before you send it: if one could be taken for the other, paint it again.
+- Only two things stay the same on purpose: in part 2 the picture a reaction comes from, in part 3 the outfit on the sheet (its pose is new). Her face
+  and hair colour are always her own.
 
 ## They are grown women, every one
 This is the thing that has gone wrong most often. **These are rulers in their prime, from 27 to 30,000 years old**, and each must read as
@@ -194,11 +215,11 @@ night the light named in each line. Her face, hair and colours as on her referen
 ## Dress
 - **Day:** sleek and well cut, as each line says: silk that follows the figure, few layers, fine detail. No armour, no heavy court robes (part 3 apart).
 - **Night: see the description in the chat prompt.** The art director gives the dress there; this brief holds only pose and light.
-- No two pictures of one woman in part 1 share an outfit or a pose, the first forty included.
+- All of it new, as above: nothing she has worn before.
 ${seats.length ? `
 # Part 1 · More seats (${total(seats)})
 
-${list(seats, (m) => `${m.look} (\`references/${m.id}.jpg\`)`)}` : ""}${reactions.length ? `
+${list(seats, (m) => `${m.look} (\`references/${m.id}.jpg\`)${painted(m)}`)}` : ""}${reactions.length ? `
 # Part 2 · How she takes a win and a loss (${total(reactions)})
 
 When a game ends, the game changes the picture she sits in for one of these, **so the two must be the same painting but for her feeling**:
@@ -214,7 +235,7 @@ ${list(reactions, () => "Everything else as in the picture it comes from.")}` : 
 # Part 3 · Her own outfits, seated (${total(outfits)})
 
 The player can choose what she wears at the table. Her outfits are on one sheet each, \`references/<id>_outfits.jpg\`, every one with its name above it.
-- **The same outfit**, recognisably: cut, colours, pattern, crown and hair. Only the sitting and the pose are new.
+- **The same outfit**, recognisably: cut, colours, pattern, crown and hair. The pose is new, never one from the sheet or from any other picture of her.
 - **The sheet is in the ink-wash style: take the clothes from it, never the finish.** These are in the oil style of the first forty.
   Her face is the one on \`references/<id>.jpg\`.
 - Leave out the place, the weather and what she holds on the sheet (lantern, parasol, basket, horse), unless the line names it.

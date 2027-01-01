@@ -2,7 +2,7 @@
 // bright crest where it ends. One small WebGL shader draws every bar of it, each into its own canvas: the picture is
 // reckoned for the moment, so it never loops, and the whole top bar is about 35,000 pixels. It rests with the other
 // always-on motion (utils/idleMotion: two minutes without a touch), when the page is hidden and where it is scrolled away.
-import { isMotionIdle, onMotionIdle } from "../utils/idleMotion";
+import { frameGap, isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
 type Rgb = [number, number, number];
 /** One of the game's own, or any colour of its own (`#rrggbb`: a pill's brew). */
@@ -240,9 +240,8 @@ function paint(b: Bar, now: number): void {
 
 function frame(now: number): void {
   raf = 0;
+  window.clearTimeout(nap);
   const resting = still || isMotionIdle() || document.hidden;
-  // Sixty times a second is plenty, on a 120 Hz screen too.
-  if (!resting && now - last < 14) return wake();
   if (!resting) clock += Math.min(0.05, (now - last) / 1000);
   last = now;
   const covered = document.documentElement.hasAttribute("data-scene-cover");
@@ -252,7 +251,14 @@ function frame(now: number): void {
     if (!resting || b.dirty || b.surge) paint(b, now);
     more = true;
   }
-  if (more && (!resting || [...bars].some((b) => b.seen && !(covered && b.page) && b.surge))) wake();
+  if (more && (!resting || [...bars].some((b) => b.seen && !(covered && b.page) && b.surge))) next(resting || [...bars].some((b) => b.surge) ? 16 : frameGap());
+}
+/** The next frame, no sooner than this: sixty a second is plenty on a 120 Hz screen too, and thirty when nobody touches
+ *  it (utils/idleMotion.ts). It sleeps in between, so the phone does as well. */
+let nap = 0;
+function next(gap: number): void {
+  window.clearTimeout(nap);
+  nap = window.setTimeout(wake, gap - 9);
 }
 function wake(): void {
   if (!raf && typeof window !== "undefined") raf = requestAnimationFrame(frame);

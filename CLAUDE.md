@@ -467,7 +467,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   gain an item (a shop, a drop, a chest) gets a line in `whereToFind`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
-- Looping motion rests after two minutes without a touch (`utils/idleMotion.ts`, `data-idle`; owner, 1 Jan 2027: 12 s was too soon).
+- Looping motion rests after two minutes without a touch (`utils/idleMotion.ts`, `data-idle`; owner, 1 Jan 2027: 12 s was too soon), and after 20 s or 5 s once the phone says it is warm or
+  hot, or its battery saver is on (“make sure my phone does not burn up”: `DaoPhonePlugin.java`). What draws itself asks `frameGap()`: 60 a second in play, 30 once nobody touches it. **Every new endless loop joins the
+  `data-idle` list in index.css** (never `*`: entrances would stick); one that JS starts listens to `onMotionIdle`. At rest the Abode must draw 0 frames a second: one breathing figure left out kept it drawing for hours.
+- The tribulations' heaven is live (`fx/tempest.ts`, two WebGL canvases over the scene: cloud, smoke or haze behind, bolts, fire or wind in front; `minigames/useTempest.ts` raises one per dialog and hands it from the gathering to the trial).
+  It fades past the arena so words and buttons read. Without WebGL or with reduced motion the drawn pieces (`tribulationPieces.tsx`) stand in: keep both working.
 - Vibration is Off, Soft (the same patterns at a little over half strength, `soften`; for the night) or Full (`shell/VibrationChoice.tsx`).
 - Vibration (`utils/haptics.ts`, native `DaoHapticsPlugin.java`, Android 12+ composed primitives): a vocabulary, not one
   buzz. Taps get the keyboard click, buttons by colour (gold a textured brrr, `purr` in the plugin; vermilion a firm press;

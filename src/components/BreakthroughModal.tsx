@@ -513,7 +513,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         {stage === "buildup" && (
           // A tap goes straight to the tribulation.
           <div className="flex flex-1 flex-col items-center justify-center gap-7 text-center" onClick={() => setStage("challenge")}>
-            <Gathering step={buildLine} />
+            <Gathering step={buildLine} kind={trib.type} />
             {/* Room for all three from the start, so nothing moves up as they come. */}
             <div className="min-h-[108px] space-y-1.5">
               {BUILDUP_LINES.slice(0, buildLine + 1).map((line) => (

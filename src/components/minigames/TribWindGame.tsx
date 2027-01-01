@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
+import { useTempest } from "./useTempest";
 import { MinigameProps } from "./types";
 import { Cultivator, GOLD, GOLD_2, GustSwirl, PAPER, TribStyle, VERMILION, useShake } from "./tribulationPieces";
 
@@ -54,6 +55,9 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const timers = useRef(new Set<number>());
   const figRef = useRef<HTMLSpanElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  // The wind itself, over the whole scene, parting round whoever stands in it (fx/tempest.ts).
+  const { live: blows, storm } = useTempest("wind", stageRef);
 
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -92,6 +96,10 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
     resultsRef.current = [...resultsRef.current, ok];
     setResults(resultsRef.current);
     setFlash(ok ? "braced" : "hit");
+    if (storm.current) {
+      storm.current.strike(ok);
+      storm.current.gust = null;
+    }
     later(() => setFlash(null), 320);
     if (ok) haptic.tap();
     else haptic.strike();
@@ -117,6 +125,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         if (since >= 0) {
           const p = Math.min(1, since / teleMs);
           setProg(p);
+          if (storm.current) storm.current.gust = { deg: ROT[plan[idxRef.current]], prog: p };
           if (now - lastPulse > 360 - p * 220) {
             lastPulse = now;
             haptic.pulse(p * 0.7);
@@ -189,6 +198,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       <div
+        ref={stageRef}
         className="mg-stage aspect-square"
         style={{ width: STAGE_W, touchAction: "none" }}
         onPointerDown={onDown}
@@ -223,9 +233,9 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
           {live && dir && (
             <g transform={`rotate(${ROT[dir]} 50 50)`}>
-              <rect x="0" y="0" width={18 + prog * 26} height="100" fill="url(#tribWash)" opacity={0.3 + prog * 0.7} />
+              {!blows && <rect x="0" y="0" width={18 + prog * 26} height="100" fill="url(#tribWash)" opacity={0.3 + prog * 0.7} />}
               {/* brush streaks, like the painting's: thick at the source, thinning to a dry tip */}
-              {STREAKS.map((y, k) => {
+              {!blows && STREAKS.map((y, k) => {
                 const len = 18 + prog * (40 + (k % 2) * 14);
                 const w = 0.55 + prog * 1.05 - (k % 2) * 0.2;
                 const b = (k % 2 ? -7 : 6) * (0.5 + prog * 0.5);
@@ -238,11 +248,11 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                   />
                 );
               })}
-              <g className="trib-flow" fill="none" stroke={PAPER} strokeLinecap="round" strokeDasharray="18 9">
+              {!blows && <g className="trib-flow" fill="none" stroke={PAPER} strokeLinecap="round" strokeDasharray="18 9">
                 {[28, 42, 58, 71].map((y, k) => (
                   <path key={k} d={`M-14 ${y} q ${(28 + prog * 30) / 2} ${k % 2 ? 2 : -2} ${28 + prog * 30} 0`} strokeWidth=".45" opacity={0.2 + prog * 0.45} />
                 ))}
-              </g>
+              </g>}
               {/* leaves torn loose by the gust */}
               {LEAVES.map((l, k) => (
                 <g key={k} transform={`translate(4 ${l.y})`}>
@@ -269,7 +279,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         <span ref={figRef} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -ml-[48px] -mt-[52px]">
           <Cultivator size={96} tone={flash === "hit" ? "bad" : flash === "braced" ? "good" : "calm"} />
         </span>
-        {lastOk !== null && lastDir && <GustSwirl key={results.length} ok={lastOk} fromDeg={ROT[lastDir]} />}
+        {!blows && lastOk !== null && lastDir && <GustSwirl key={results.length} ok={lastOk} fromDeg={ROT[lastDir]} />}
       </div>
 
       <p className="mg-caption h-5" aria-live="assertive">

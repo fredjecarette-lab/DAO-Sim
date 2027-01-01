@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -59,6 +59,20 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Peaks by day, stars by night",
         what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
         how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "tempest",
+        glyph: "劫",
+        title: "Heaven’s own fire",
+        what: "The tribulations are storms now: lightning forks out of turning cloud and breaks on your shield, falling fire streams in with its tail torn behind it, and the gale parts round you where you sit.",
+        how: ["Begin your next **breakthrough**. The cloud gathers before the trial starts."],
+      },
+      {
+        id: "cool",
+        glyph: "涼",
+        title: "A cooler phone",
+        what: "Motion goes on for two minutes after your last touch, and then the page rests completely. If your phone grows warm, or its battery saver is on, it rests sooner.",
+        how: ["Nothing to set. A touch wakes it."],
       },
       {
         id: "soft",

@@ -1,0 +1,64 @@
+/* The meridians' jade figure (MeridianChart.tsx) on its stage. Only transform and opacity move. */
+.mc-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(60% 42% at 50% 40%, #fffdf4, transparent),
+    linear-gradient(#e9eee2, #d9e2d5 70%, #c6d2c6);
+  box-shadow: inset 0 0 0 1px rgba(40, 84, 70, 0.22), inset 0 -40px 60px -40px rgba(24, 58, 48, 0.35);
+}
+:root[data-theme="dark"] .mc-stage {
+  background:
+    radial-gradient(60% 42% at 50% 40%, #1f4a43, transparent),
+    linear-gradient(#0d1619, #0c1718 70%, #070c0d);
+  box-shadow: inset 0 0 0 1px rgba(208, 171, 92, 0.25), inset 0 -40px 60px -40px #000;
+}
+.mc-box { container-type: size; }
+.mc-dial { left: -14%; top: 12%; width: 128%; max-width: none; opacity: 0.34; }
+:root[data-theme="dark"] .mc-dial { opacity: 0.5; }
+
+.mc-hit { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.mc-fade { transition: opacity 260ms ease-out; }
+
+.mc-node { position: absolute; width: 0; height: 0; }
+.mc-node::before, .mc-node > i, .mc-dantian, .mc-mote::before { content: ""; position: absolute; border-radius: 50%; }
+.mc-node::before { inset: -2.8px; background: radial-gradient(circle at 38% 32%, #fff, var(--core) 30%, var(--glow) 62%, rgba(0, 0, 0, 0.5)); box-shadow: 0 0 5px 1px var(--glow); }
+.mc-node { opacity: 0.7; }
+.mc-node-sel { opacity: 1; }
+.mc-node-sel::before { inset: -5.5px; }
+.mc-node-sel.mc-node-locked::before { inset: -4px; }
+.mc-node-opening::before { opacity: 0.75; }
+.mc-node-available { opacity: 1; }
+.mc-node-available::before { background: rgba(20, 14, 6, 0.45); box-shadow: inset 0 0 0 1.5px #ffd980, 0 0 4px rgba(255, 205, 100, 0.7); }
+.mc-node-locked::before { background: radial-gradient(circle at 38% 32%, #6b5a38, #2a2118 60%); box-shadow: inset 0 0 0 1px #b08a45; }
+.mc-node > i { inset: -10px; }
+.mc-ring { border: 2px solid #ffd980; animation: mcRing 2s ease-out infinite; }
+.mc-node-sel > .mc-ring { inset: -18px; }
+.mc-halo { background: radial-gradient(circle, var(--glow), transparent 68%); }
+.mc-breathe { animation: mcBreathe 2.4s ease-in-out infinite; }
+.mc-node > .mc-burst { inset: -60px; background: radial-gradient(circle, #fff 0 8%, var(--core) 16%, var(--glow) 30%, transparent 66%); animation: mcBurst 1.4s cubic-bezier(0.16, 0.8, 0.3, 1) both; }
+@keyframes mcRing { 0% { transform: scale(0.35); opacity: 1; } 75%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes mcBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes mcBurst { 0% { transform: scale(0.1); opacity: 0; } 18% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+
+.mc-dantian { width: 44px; height: 44px; margin: -22px; background: radial-gradient(circle, #fff6d6 0 10%, rgba(255, 205, 100, 0.75) 26%, rgba(255, 170, 60, 0.22) 50%, transparent 70%); }
+
+.mc-mote { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.mc-mote::before { inset: -4px; background: radial-gradient(circle, #fff 0 18%, var(--core) 30%, var(--glow) 45%, transparent 72%); opacity: 0.85; }
+.mc-mote-sel::before { inset: -7px; opacity: 1; }
+html[data-idle] :is(.mc-mote, .mc-ring, .mc-breathe) { animation-play-state: paused !important; }
+
+/* A pearl on the page: the three of a channel, on its tile and beside each acupoint. */
+.mc-pearl { display: inline-block; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #b9ad95, #857a66 70%); box-shadow: inset 0 0 0 1px rgba(60, 48, 30, 0.45); opacity: 0.6; }
+:where(:root[data-theme="dark"]) .mc-pearl { background: radial-gradient(circle at 38% 30%, #4b4740, #26241f 70%); box-shadow: inset 0 0 0 1px rgba(208, 171, 92, 0.35); opacity: 1; }
+.mc-pearl.mc-pearl-open { opacity: 1; background: radial-gradient(circle at 36% 28%, #fff 0 12%, var(--core) 24%, var(--glow) 58%, color-mix(in srgb, var(--glow) 55%, #20140a)); box-shadow: 0 1px 2px rgba(30, 20, 8, 0.45); }
+.mc-pearl.mc-pearl-ready { opacity: 1; background: transparent; box-shadow: inset 0 0 0 2px #c08a2c, 0 0 5px rgba(208, 150, 40, 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-mote { display: none; }
+  .mc-ring, .mc-breathe, .mc-node > .mc-burst { animation: none; }
+  .mc-ring { transform: scale(0.7); opacity: 0.6; }
+  .mc-node > .mc-burst { display: none; }
+  .mc-fade { transition: none; }
+}

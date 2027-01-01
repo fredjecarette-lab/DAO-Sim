@@ -257,6 +257,7 @@ function pulseElement(el: HTMLElement, glow: string) {
   el.classList.remove(cls);
   void el.offsetWidth;
   el.classList.add(cls);
+  if (cls === "anim-qibar-surge") el.dispatchEvent(new Event("qi-surge"));
   if (cls === "anim-counter-pop") {
     el.style.setProperty("--reward-glow", glow);
     el.classList.remove("anim-counter-glow");

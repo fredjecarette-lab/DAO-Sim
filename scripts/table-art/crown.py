@@ -104,7 +104,7 @@ def put(to):
     def save(im,n,q=88):
         p=f'{P}/{n}.webp';im.save(p,quality=q,method=6,alpha_quality=92);print(n,os.path.getsize(p))
     for i in range(2):save(rd(f'c_bloom{i}',600),f'bloom{i}')
-    for n,w in (('plate',330),('core_jade',176),('core_gold',176),('bead_jade',48),('bead_gold',48),('stone',88),('wheel',288)):save(rd('c_'+n,w),n)
+    for n,w in (('plate',330),('bead_jade',48),('bead_gold',48),('stone',88),('wheel',288)):save(rd('c_'+n,w),n)
     halo=rd('wait_ring',560);save(halo,'halo')
     # the same ring broken in three, the breaks ragged
     a=np.asarray(halo).astype(np.float32);S=560;y,x=np.mgrid[0:S,0:S]/(S-1)*2-1;r=np.hypot(x,y);t=np.arctan2(-y,x);rs=np.random.RandomState(5)

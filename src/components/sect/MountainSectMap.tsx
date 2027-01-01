@@ -12,6 +12,8 @@ import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } fro
 import { BakedSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
 import { MapAmbience } from "../ui/MapAmbience";
+import { MapMark, MapPlate, MapRing, mapPainting } from "../ui/MapPieces";
+import { useDark } from "../../utils/theme";
 import "./mountainSectMap.css";
 
 interface MountainSectMapProps {
@@ -149,93 +151,15 @@ const StrollWalker: React.FC<{ route: (typeof STROLL_ROUTES)[number]; delay: num
 };
 
 /** Base medallion size: follows the map width (cqw), clamped for phones and tablets. */
-const MEDAL_BASE = "clamp(56px, 19cqw, 74px)";
+const MEDAL_BASE = "clamp(48px, 15.6cqw, 64px)";
 
 type Tier = "ruins" | "dormant" | "restored" | "grand" | "exalted" | "sovereign";
 
 
-/** Brushed ink-wash medallion masks, baked from the original turbulence filter (scripts/bake-art.mjs). */
-const BAKED_MASKS = import.meta.glob("../../art/masks/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+/** The night painting's own colours: indigo silk, its mist, gold ink. */
+const PAINT_NIGHT = { paper: "#0d1726", paperHi: "#22344c", ink: "#d8c48e", wash: "#ecdcae" };
 
-/** Soft, irregular medallion edge: the baked image, or a vector fallback for seeds that weren't baked. */
-function brushMask(seed: number): string {
-  const baked = BAKED_MASKS[`../../art/masks/medallion-${seed}.webp`];
-  if (baked) return `url("${baked}")`;
-  const pts: string[] = [];
-  for (let i = 0; i < 16; i += 1) {
-    const a = (i / 16) * Math.PI * 2;
-    const wobble = Math.sin(a * 3 + seed) * 1.6 + Math.cos(a * 5 - seed * 0.7) * 1.1;
-    const r = 42 + wobble;
-    const x = (50 + Math.cos(a) * r).toFixed(1);
-    const y = (50 + Math.sin(a) * r).toFixed(1);
-    pts.push(`${i === 0 ? "M" : "L"}${x} ${y}`);
-  }
-  const d = `${pts.join(" ")} Z`;
-  const svg =
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>` +
-    `<path d='${d}' fill='black'/></svg>`;
-  return `url("data:image/svg+xml;utf8,${svg.replace(/</g, "%3C").replace(/>/g, "%3E").replace(/'/g, "%27")}")`;
-}
-
-const STATUS_SEAL =
-  "font-seal grid h-[19px] w-[19px] place-items-center rounded-[3px] text-[12.5px] leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.9),0_2px_4px_rgba(10,10,14,0.35)]";
-
-/** Brush ring around the medallion: dashed for ruins, ensō for restored, gold for grand. */
-const MedalRing: React.FC<{ tier: Tier; ink: string }> = ({ tier, ink }) => (
-  <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-    {tier === "ruins" || tier === "dormant" ? (
-      <circle
-        cx="50"
-        cy="50"
-        r="45"
-        fill="none"
-        stroke={ink}
-        strokeWidth="1.6"
-        strokeDasharray="2.5 5"
-        strokeLinecap="round"
-        opacity={tier === "ruins" ? 0.45 : 0.6}
-      />
-    ) : (
-      <>
-        {/* ensō: one open brush circle, heavier where the brush lands */}
-        <path d="M 73 10.2 A 46 46 0 1 1 58 4.7" fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round" opacity="0.82" />
-        <path d="M 73 10.2 A 46 46 0 0 1 95.3 42" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity="0.85" />
-        <path d="M 12 74 A 46 46 0 0 0 34 93.2" fill="none" stroke={ink} strokeWidth="3.2" strokeLinecap="round" opacity="0.5" />
-        {(tier === "grand" || tier === "exalted" || tier === "sovereign") && (
-          <>
-            <circle cx="50" cy="50" r="49.6" fill="none" style={{ stroke: "var(--gold-2, #d6bc7c)" }} strokeWidth={tier === "grand" ? 1.3 : 2} />
-            <circle cx="50" cy="0.4" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
-            <circle cx="50" cy="99.6" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
-          </>
-        )}
-        {/* Lv.7: a second, jade ring and side studs; Lv.10: four gold studs and a vermilion inner line. */}
-        {(tier === "exalted" || tier === "sovereign") && (
-          <>
-            <circle cx="50" cy="50" r="53" fill="none" style={{ stroke: "var(--jade, #2f7d62)" }} strokeWidth="1.2" opacity="0.85" />
-            <circle cx="0.4" cy="50" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
-            <circle cx="99.6" cy="50" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
-          </>
-        )}
-        {tier === "sovereign" && (
-          <>
-            <circle cx="50" cy="50" r="47.4" fill="none" style={{ stroke: "var(--fill-vermilion)" }} strokeWidth="1" opacity="0.8" />
-            {[45, 135, 225, 315].map((a) => (
-              <rect
-                key={a}
-                x={50 + 53 * Math.cos((a * Math.PI) / 180) - 2.2}
-                y={50 + 53 * Math.sin((a * Math.PI) / 180) - 2.2}
-                width="4.4"
-                height="4.4"
-                transform={`rotate(45 ${50 + 53 * Math.cos((a * Math.PI) / 180)} ${50 + 53 * Math.sin((a * Math.PI) / 180)})`}
-                style={{ fill: "var(--gold-2, #d6bc7c)" }}
-              />
-            ))}
-          </>
-        )}
-      </>
-    )}
-  </svg>
-);
+const RING_RANK: Record<Tier, 0 | 1 | 2 | 3 | 4> = { ruins: 0, dormant: 1, restored: 1, grand: 2, exalted: 3, sovereign: 4 };
 
 /**
  * Slow valley mist drifting between the terraces: soft gradient bands moved with transform only
@@ -342,8 +266,10 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
 }) => {
   const idleHalls = idle ? idle.split(",") : [];
   const queuedHalls = queued ? queued.split(",") : [];
-  const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
-  const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
+  const dark = useDark();
+  const day = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
+  const paintedSect = mapPainting(`sect_${sectStyle}`, dark) ?? mapPainting("sect", dark);
+  const theme = dark && paintedSect ? { ...day, ...PAINT_NIGHT } : day;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_ROUTES.length);
 
@@ -444,13 +370,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 block overflow-hidden rounded-full"
-                  style={{
-                    WebkitMaskImage: brushMask(3 + i * 7),
-                    maskImage: brushMask(3 + i * 7),
-                    WebkitMaskSize: "100% 100%",
-                    maskSize: "100% 100%",
-                    opacity: tier === "ruins" ? 0.82 : 1,
-                  }}
+                  style={{ opacity: tier === "ruins" ? 0.82 : 1 }}
                 >
                   <DaoImg
                     src={smallArt(art.imageUrl) ?? art.imageUrl}
@@ -471,99 +391,25 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     }
                   />
                 </span>
-                <MedalRing tier={tier} ink={theme.ink} />
+                <MapRing rank={RING_RANK[tier]} />
 
-                {maxed && (
-                  <span
-                    role="img"
-                    data-badge=""
-                    aria-label="Max level"
-                    className="font-seal absolute left-1/2 top-0 grid h-[18px] w-[18px] -translate-x-1/2 -translate-y-[28%] place-items-center rounded-[3px] text-[12px] leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_0_8px_rgba(214,188,124,0.9)]"
-                    style={{ background: "linear-gradient(160deg, #a67e33, #7f5c1c)" }}
-                  >
-                    極
-                  </span>
-                )}
                 {(constructing || affordable) && (
-                  <span className="absolute right-[-3px] top-[-1px]">
-                    {constructing ? (
-                      <span data-badge="" role="img" aria-label="Restoring" className={STATUS_SEAL} style={{ background: "var(--fill-gold)" }}>
-                        工
-                      </span>
-                    ) : (
-                      <span
-                        role="img"
-                        data-badge=""
-                        aria-label="Upgrade available"
-                        className={cx(STATUS_SEAL, "msm-pulse")}
-                        style={{ background: "var(--fill-jade)" }}
-                      >
-                        升
-                      </span>
-                    )}
+                  <span className="absolute right-[-6px] top-[-4px]">
+                    <MapMark stone={constructing ? "gold" : "jade"} sign={constructing ? "work" : "up"} label={constructing ? "Restoring" : "Upgrade available"} />
                   </span>
                 )}
-                {!constructing && !affordable && place > 0 && (
-                  <span
-                    aria-hidden="true"
-                    data-badge=""
-                    className="absolute right-[-3px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-[3px] px-[3px] text-[10.5px] font-bold tabular-nums leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.9),0_2px_4px_rgba(10,10,14,0.35)]"
-                    style={{ background: "#5b5a63" }}
-                  >
-                    {place}
-                  </span>
-                )}
-                {deskIdle && visitors === 0 && (
-                  <span aria-hidden="true" data-badge="" className={cx(STATUS_SEAL, "absolute left-[-3px] top-[-1px]")} style={{ background: "#2b2b33" }}>
-                    閒
-                  </span>
-                )}
-                {visitors > 0 && (
-                  <span
-                    aria-hidden="true"
-                    data-badge=""
-                    className="absolute left-[-4px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-full px-1 text-[10.5px] font-bold tabular-nums leading-none text-white shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_2px_4px_rgba(10,10,14,0.35)]"
-                    style={{ background: "var(--fill-vermilion)" }}
-                  >
-                    {visitors > 99 ? "99+" : visitors}
-                  </span>
-                )}
+                {!constructing && !affordable && place > 0 && <MapMark stone="onyx" className="absolute right-[-6px] top-[-4px]">{place}</MapMark>}
+                {deskIdle && visitors === 0 && <MapMark stone="onyx" sign="rest" className="absolute left-[-6px] top-[-4px]" />}
+                {visitors > 0 && <MapMark stone="cinnabar" className="absolute left-[-6px] top-[-4px]">{visitors > 99 ? "99" : visitors}</MapMark>}
               </span>
 
-              {/* Brush plaque: black ink + gold hairline (restored), white paper (ruins) */}
-              <span
-                className="relative -mt-[5px] flex flex-col items-center whitespace-nowrap rounded-[4px] px-[7px] pb-[3px] pt-[3px] leading-none"
-                style={
-                  tier === "ruins"
-                    ? {
-                        background: theme.paperHi,
-                        color: "#43434b",
-                        boxShadow: `0 0 0 1px rgba(21,21,26,0.28), 0 2px 5px -2px rgba(10,10,14,0.35)`,
-                      }
-                    : {
-                        // Fixed colours: the painting is the same in both themes (the dark theme inverts --ink and
-                        // --paper-4, which turned the plaques cream with faint gold levels).
-                        background: "#15151a",
-                        color: "#fcfbf8",
-                        boxShadow:
-                          "0 0 0 1px var(--gold-2, #d6bc7c), inset 0 0 0 2px #15151a, inset 0 0 0 2.6px rgba(214,188,124,0.35), 0 3px 6px -2px rgba(10,10,14,0.5)",
-                      }
-                }
-              >
+              <MapPlate kind={tier === "ruins" ? "far" : undefined} className="-mt-[3px] whitespace-nowrap">
                 <span className="font-heading font-bold tracking-[0.02em]" style={{ fontSize: "clamp(10.5px, 3.2cqw, 12.5px)" }}>
                   {name}
                 </span>
-                <span
-                  className="mt-[2px] flex items-center gap-[2px] font-bold tabular-nums"
-                  style={{
-                    fontSize: "clamp(9px, 2.8cqw, 10.5px)",
-                    color: tier === "ruins" ? "#7b7a82" : "#d6bc7c",
-                  }}
-                >
+                <span className="map-plate-sub mt-[2px] flex items-center gap-[2px] font-bold tabular-nums" style={{ fontSize: "clamp(9px, 2.8cqw, 10.5px)" }}>
                   {usable ? (
-                    <>
-                      {maxed ? "Lv.MAX" : `Lv.${lvl}`}
-                    </>
+                    maxed ? "Lv.MAX" : `Lv.${lvl}`
                   ) : (
                     <>
                       <InkIcon name="lock" size={9} />
@@ -571,7 +417,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     </>
                   )}
                 </span>
-              </span>
+              </MapPlate>
             </button>
           );
         })}
@@ -591,7 +437,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
               <span
                 aria-hidden="true"
                 className="h-3.5 w-3.5 rounded-full ring-1 ring-ink/25"
-                style={{ background: `linear-gradient(135deg, ${theme.paper} 0 45%, ${theme.wash} 45% 72%, ${theme.accent} 72% 100%)` }}
+                style={{ background: `linear-gradient(135deg, ${day.paper} 0 45%, ${day.wash} 45% 72%, ${day.accent} 72% 100%)` }}
               />
               Style
             </span>
@@ -636,37 +482,20 @@ const ThroneMedal: React.FC<{ waiting: number; onOpen: () => void; paperHi: stri
         <span
           aria-hidden="true"
           className="absolute inset-0 block overflow-hidden rounded-full"
-          style={{ WebkitMaskImage: brushMask(80), maskImage: brushMask(80), WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}
         >
           <DaoImg src={art} alt="" draggable={false} loading="eager" className="h-full w-full object-cover" />
         </span>
-        <MedalRing tier="grand" ink={ink} />
-        {waiting > 0 && (
-          <span
-            aria-hidden="true"
-            data-badge=""
-            className="absolute left-[-4px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-full px-1 text-[10.5px] font-bold tabular-nums leading-none text-white shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_2px_4px_rgba(10,10,14,0.35)]"
-            style={{ background: "var(--fill-vermilion)" }}
-          >
-            {waiting}
-          </span>
-        )}
+        <MapRing rank={2} />
+        {waiting > 0 && <MapMark stone="cinnabar" className="absolute left-[-6px] top-[-4px]">{waiting}</MapMark>}
       </span>
-      <span
-        className="relative -mt-[5px] flex flex-col items-center whitespace-nowrap rounded-[4px] px-[7px] pb-[3px] pt-[3px] leading-none"
-        style={{
-          background: "#15151a",
-          color: "#fcfbf8",
-          boxShadow: "0 0 0 1px var(--gold-2, #d6bc7c), inset 0 0 0 2px #15151a, inset 0 0 0 2.6px rgba(214,188,124,0.35), 0 3px 6px -2px rgba(10,10,14,0.5)",
-        }}
-      >
+      <MapPlate className="-mt-[3px] whitespace-nowrap">
         <span className="font-heading font-bold tracking-[0.02em]" style={{ fontSize: "clamp(10.5px, 3.2cqw, 12.5px)" }}>
           Throne
         </span>
-        <span className="mt-[2px] font-bold tabular-nums" style={{ fontSize: "clamp(9px, 2.8cqw, 10.5px)", color: "#d6bc7c" }}>
+        <span className="map-plate-sub mt-[2px] font-bold tabular-nums" style={{ fontSize: "clamp(9px, 2.8cqw, 10.5px)" }}>
           {waiting > 0 ? `Audience · ${waiting}` : "Court"}
         </span>
-      </span>
+      </MapPlate>
     </button>
   );
 };

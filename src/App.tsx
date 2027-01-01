@@ -224,6 +224,7 @@ import inkMountainsUrl from "./art/ink-mountains.webp";
 const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, inkMistUrl, inkMountainsUrl];
 import { walkSceneArt } from "./components/walk/InkLandscape";
 import { artFor, artUrls, setArtSwaps } from "./data/artRegistry";
+import { playArt } from "./components/minigames/playArt";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
@@ -505,7 +506,7 @@ export default function App() {
         ...walkSceneArt(),
         // A hall's own window shows its full painting.
         ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
-        artFor("cultivation", "meridian_body"),
+        playArt("meridian"),
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
       // Item icons (bag, crafting, rewards), one at a time in idle moments.

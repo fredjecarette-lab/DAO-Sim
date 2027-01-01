@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useMotionIdle } from "../../utils/idleMotion";
 import { Piece } from "../minigames/playArt";
+import { QiLiquid } from "../ui/QiLiquid";
 import { cx } from "../ui/cx";
 
 interface LayerRingProps {
@@ -119,11 +120,12 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
           style={{ transition: arc.ms ? `stroke-dasharray ${arc.ms}ms ${arc.ease}` : "none" }}
         />
       </svg>
-      <Piece id={peakFull ? "core_gold" : "core_jade"} className="absolute left-[26%] top-[26%] h-[48%] w-[48%]" />
+      {/* The Qi of this layer, swirling in its glass ball (fx/liquid.ts). */}
+      <QiLiquid orb level={peakFull ? 1 : frac} tone={peakFull ? "gold" : "jade"} className="absolute left-[25.5%] top-[25.5%] h-[49%] w-[49%]" />
       <span
         aria-hidden="true"
         className="absolute inset-0 flex flex-col items-center justify-center font-bold leading-none"
-        style={peakFull ? { color: "#341c02", textShadow: "0 1px 0 rgba(255,240,190,0.6)" } : { color: "#f3fff8", textShadow: "0 1px 2px rgba(0,30,18,0.85)" }}
+        style={peakFull ? { color: "#fffaf0", textShadow: "0 0 3px rgba(60,28,0,0.95), 0 1px 3px rgba(60,28,0,0.9)" } : { color: "#f3fff8", textShadow: "0 0 3px rgba(0,30,18,0.95), 0 1px 3px rgba(0,30,18,0.9)" }}
       >
         <span className="font-heading" style={{ fontSize: size * 0.2 }}>{layer}</span>
         <span className="mt-[2px] tracking-[0.1em]" style={{ fontSize: size * 0.085 }}>{peakFull ? "PEAK" : "LAYER"}</span>

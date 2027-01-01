@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -32,6 +32,35 @@ export interface NewsUpdate {
 }
 
 export const WHATS_NEW: NewsUpdate[] = [
+  {
+    id: "2027-01-04",
+    date: "4 January",
+    title: "Jade, gold and living Qi",
+    items: [
+      {
+        id: "figure",
+        glyph: "脈",
+        title: "The jade figure",
+        what: "Your meridians are laid in gold on a figure of jade, like the old bronze teaching men. Each channel lights in its element’s colour as it opens, and Qi runs through those that are whole.",
+        how: ["**Cultivate › Meridians**: tap a line on him, or use the arrows. Its three points are right under him.", "A gold ring is a point you can open now."],
+        go: { label: "To the meridians", tab: "cultivate", sub: "meridians" },
+      },
+      {
+        id: "liquid",
+        glyph: "氣",
+        title: "Qi that flows",
+        what: "The Qi under the top bar is a liquid now, folding into itself as it rises. It fills the dish of nine layers on the Abode too, and your dantian reserve.",
+        how: ["Nothing to do: watch it rise. It rests when you leave the phone alone."],
+      },
+      {
+        id: "nightmaps",
+        glyph: "圖",
+        title: "The maps by night",
+        what: "In the dark theme the world and the sect are painted in gold on indigo silk. Names stand on lacquer plates, and each hall wears a ring for what it has grown to: bronze, gold, jade, and jade with a crest.",
+        how: ["**Settings › Theme › Dark** to see the night paintings.", "On the sect map, green arrows mean a hall can be raised, a moon that a desk stands idle."],
+      },
+    ],
+  },
   {
     id: "2027-01-03",
     date: "3 January",
@@ -71,7 +100,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         glyph: "門",
         title: "A gate for every realm",
         what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
-        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once."],
+        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once.", "It opens again after an hour away from that realm."],
       },
       {
         id: "ascending",

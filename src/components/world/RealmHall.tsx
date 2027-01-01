@@ -88,8 +88,26 @@ const LOOT_FLOOR_PX = 50;
 type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
 /** Realms whose hall has already stamped her medallion in this session: after the first time it stands still. */
 const SEALED = new Set<string>();
-/** Realms entered this session: their opening (journey or arrival) has played. */
-const ENTERED = new Set<string>();
+/** When you were last in each realm's hall (on this phone, not in the save): its gate opens again after an hour away
+    (owner, Jan 2027); back from a talk or her page, you walk straight in. */
+const GATE_REST_MS = 60 * 60 * 1000;
+const THERE_KEY = "fated-dao:realm-there";
+const there: Record<string, number> = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(THERE_KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+})();
+const noteThere = (realmId: string): void => {
+  there[realmId] = Date.now();
+  try {
+    localStorage.setItem(THERE_KEY, JSON.stringify(there));
+  } catch {
+    // full or blocked: the gate only opens once more
+  }
+};
+const lately = (realmId: string): boolean => Math.abs(Date.now() - (there[realmId] ?? 0)) < GATE_REST_MS;
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
 const STAGE_SHORT: Record<DomainStage, string> = { aligned: "Aligned", sworn: "Sworn", pact: "Pact", wed: "Wed" };
@@ -139,11 +157,14 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const scroller = useRef<HTMLDivElement>(null);
   // Entering: her realm's own gate stands a moment with its name and a line of the journey (or a tap), then opens onto the
   // hall behind it (RealmGate).
-  // One opening per realm a session (owner, Dec 2026: “just the load one when entering is enough”): back in the
-  // hall after a talk or her page, none.
-  const [phase, setPhase] = useState<"gate" | "opening" | "done">(() => (quiet || ENTERED.has(realmId) ? "done" : "gate"));
+  const [phase, setPhase] = useState<"gate" | "opening" | "done">(() => (quiet || lately(realmId) ? "done" : "gate"));
   useEffect(() => {
-    ENTERED.add(realmId);
+    noteThere(realmId);
+    const t = window.setInterval(() => document.hidden || noteThere(realmId), 60_000);
+    return () => {
+      window.clearInterval(t);
+      noteThere(realmId);
+    };
   }, [realmId]);
 
   // The one scene entrance and exit; the page beneath rests while the hall covers it (ui/useSceneLayer).

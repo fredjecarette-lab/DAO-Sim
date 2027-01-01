@@ -8744,3 +8744,20 @@ test("What's new: a fresh game is told what opens each thing, and a full court c
   for (const x of items.filter((k) => k.go && k.id !== "beyond" && k.id !== "speciality")) assert.ok(newsStatus(full, x, now).go, `${x.id}: leads somewhere`);
   for (const id of ["visits", "beside", "pastimes"] as const) assert.ok(newsStatus(full, items.find((x) => x.id === id)!, now).go, `${id}: someone to go to`);
 });
+
+test("the jade figure carries every channel, its points inside the picture; every map has its night", async () => {
+  const layout = (await import("../src/data/cultivation/meridianLayout.json", { with: { type: "json" } })).default as unknown as { channels: Record<string, { pts: [number, number][]; nodes: number[] }>; dantian: [number, number] };
+  const { CHANNELS } = await import("../src/data/cultivation/meridians");
+  assert.deepEqual(Object.keys(layout.channels).sort(), CHANNELS.map((c) => c.id).sort());
+  for (const [id, c] of Object.entries(layout.channels)) {
+    assert.equal(c.nodes.length, 3, `${id}: three acupoints`);
+    assert.ok(c.nodes[0] < c.nodes[1] && c.nodes[1] < c.nodes[2] && c.nodes[2] < c.pts.length, `${id}: in the order of the flow`);
+    for (const [x, y] of c.pts) assert.ok(x > 4 && x < 236 && y > 4 && y < 416, `${id}: on the figure (${x}, ${y})`);
+  }
+  const at = (id: string, i: number) => layout.channels[id].pts[layout.channels[id].nodes[i]];
+  const all = CHANNELS.flatMap((c) => [0, 1, 2].map((i) => ({ k: `${c.id}:${i}`, p: at(c.id, i) })));
+  for (const a of all) for (const b of all) if (a.k < b.k) assert.ok(Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) > 0.5, `${a.k} lies on ${b.k}`);
+  const painted = readdirSync("src/art/gemini/maps").filter((f) => f.endsWith(".webp"));
+  const drawn = new Set(readdirSync("src/art/maps"));
+  for (const f of painted) assert.ok(drawn.has(`night_${f}`), `maps/${f} has no night version: python scripts/table-art/maps.py nights=<repo>`);
+});

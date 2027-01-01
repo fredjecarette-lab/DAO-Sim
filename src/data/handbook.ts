@@ -344,7 +344,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Meridians (Cultivate › Meridians)",
         items: [
-          "**60 acupoints** in 20 channels; more channels open as your realm rises.",
+          "**60 acupoints** in 20 channels; more channels open as your realm rises. Tap a line on the jade figure, or step through with the arrows: the channel’s three points are right under him.",
+          "On the figure, a channel shines in its element’s colour as it opens; a gold ring is a point you can open now.",
           "Opening one costs stones (30, then 17% more each), a little Qi and some time; from the fourth channel on, every third point also needs an item.",
           "**Open in turn** (with two or more ready): as one acupoint opens, the next ready one starts, paid as a tap on Open would, a channel through before the next. It waits while Qi or stones run short, and at a full peak it pays from the reserve only.",
           "Each acupoint: **+4% Qi, +15 Power**, foundation and reserve.",
@@ -553,14 +554,14 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Building",
         items: [
-          "Halls go from **Ruins** to **Restored** (Lv 1–3), **Grand** (Lv 4–6) and two later looks of their own at **Lv 7** and **Lv 10**. Reaching a new look plays a moment and gives Dao Insight (1, 2, 3). The hall banner shows a pip per level, diamonds at the looks, and the Upgrades tab names what the next level opens; on the Sect map a hall at Lv 7 wears a jade ring, at Lv 10 a vermilion one. A crew of builders raises one hall at a time; builds finish offline. **Hurry** pays the builders to finish now, at a premium: three hours of your Stone income for each hour still to go, with a floor that grows with the hall's level (higher halls cost far more to rush).",
+          "Halls go from **Ruins** to **Restored** (Lv 1–3), **Grand** (Lv 4–6) and two later looks of their own at **Lv 7** and **Lv 10**. Reaching a new look plays a moment and gives Dao Insight (1, 2, 3). The hall banner shows a pip per level, diamonds at the looks, and the Upgrades tab names what the next level opens; on the Sect map its ring is bronze, then bronze and gold, jade at Lv 7 and jade with a crest at Lv 10. A crew of builders raises one hall at a time; builds finish offline. **Hurry** pays the builders to finish now, at a premium: three hours of your Stone income for each hour still to go, with a floor that grows with the hall's level (higher halls cost far more to rush).",
           "Builds take real time, like any idle game: about **3 minutes** to restore a hall, 12 minutes for Lv 2, 35 minutes for Lv 3, 1½ hours for Lv 4, 4 hours for Lv 5, overnight for Lv 6–7 and up to **2 days** for the grandest levels. A well-suited Hall Master cuts it by up to about a third, and winning the Reinforce minigame speeds up the rest.",
           "Once companions have joined, a hall without a **Hall Master** still rebuilds, but 40% slower; a master who fits the hall makes it faster than ever.",
           "**Crews**: your first crew raises one hall at a time. A **second** (300K stones) and a **third** (1.5M) can be hired for good under the running build, once you hold half the price: each takes a hall of its own.",
           "**The builders’ queue**: while every crew is busy (or a hall’s materials are short), its Upgrades button reads **Queue**: the hall waits its turn and starts by itself when the work before it ends, while you are away too. Each is paid for when it starts, not when you queue it; if the next in line cannot be paid, the queue waits for it (“Short of materials”). The queue shows under the running build, on the Sect map and in every hall; tap a hall there to take it off. A hall under way can be queued for its level after.",
           "**Standing order** (at the cauldron, anvil, desk, stove and tempering chamber): name one recipe and the station makes it by itself whenever its hands are free, while you are away too (up to the usual hours). It works an hour at a time and pays as each hour begins, so the rest of your materials stay in the bag; an order of yours goes first. Set the stock to keep and it rests there, then takes up again when you use some; short of materials, it waits for them.",
           "**Focus** (the gold button on a running job) is offered while the job has five minutes or more left; a study is pondered as a constellation, not brewed.",
-          "The **Sect map** marks a hall whose desk stands empty though it could be working (閒, “Idle”), and the hall list counts them (“2 working · 1 idle”).",
+          "The **Sect map** marks a hall whose desk stands empty though it could be working (a moon on a dark stone), and the hall list counts them (“2 working · 1 idle”).",
         ],
       },
       {

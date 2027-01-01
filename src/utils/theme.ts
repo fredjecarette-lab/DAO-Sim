@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 /**
  * Colour theme (Settings > Theme): Light (rice paper), Dark (night ink) or Auto (follows the
  * phone). Sets data-theme="light" | "dark" on <html>; src/theme-dark.css and the generated
@@ -23,6 +25,14 @@ export function readTheme(): ThemeId {
   return "light";
 }
 
+const watchers = new Set<() => void>();
+const watch = (f: () => void) => {
+  watchers.add(f);
+  return () => void watchers.delete(f);
+};
+/** Is the game shown dark right now? For what is painted twice (the maps). */
+export const useDark = (): boolean => useSyncExternalStore(watch, () => document.documentElement.dataset.theme === "dark", () => false);
+
 function resolved(id: ThemeId): "light" | "dark" {
   if (id === "system") return media()?.matches ? "dark" : "light";
   return id;
@@ -31,6 +41,7 @@ function resolved(id: ThemeId): "light" | "dark" {
 export function applyTheme(id: ThemeId = readTheme()): void {
   const mode = resolved(id);
   document.documentElement.dataset.theme = mode;
+  watchers.forEach((f) => f());
   // Phone status bar and browser chrome follow the theme.
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "dark" ? "#141519" : "#241a14");
 }

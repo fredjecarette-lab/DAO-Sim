@@ -352,7 +352,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   pulse. Its styles are in index.html, so it turns before the app has loaded.
 - Entering a maiden's realm (owner, 31 Dec 2026: “a unique transition per realm … sleek and elegant”, “not too tacky”): `world/RealmGate.tsx` + `realmGate.css`, one gate each (ridges in cloud,
   a lotus, bamboo, frost, a sword stroke, jade doors, an edict, an orrery, an eclipse, velvet) in one composition: gate above, name and journey line below, one quiet gesture, then it opens
-  onto the hall behind it. Once a realm a session; a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
+  onto the hall behind it. It plays again once you have been away from that realm for an hour (`lately`, RealmHall.tsx; kept on the phone); a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
   `/realms-lab.html?v=hall&realm=<id>&journey`. A new realm needs a gate in `GATE`.
 - The same kind of opening stands at a few thresholds only (owner, 1 Jan 2027: “see if we need this type of stuff anywhere else to make it cohesive … opening the books”): a **book** (every companion's and the
   Chronicle: `companions/BookOpening.tsx`; one binding, `BookCover`, for the shelf tile and the book that opens; call `bookTakenFrom(el)` on the tap; cloth is shade alone over the book's ink, `src/art/books` from
@@ -361,6 +361,12 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - The breakthrough (`cultivation/BreakthroughStage.tsx`): the painted Sovereign inside the jade ring and the tribulation's bronze dial, the new realm's emblem in a lotus, a ring broken in three for a failure. Its pieces, the
   nine-layer dish (`LayerRing`), the Spirit Stone (`InkIcon name="stones"` is a picture), the Samsara wheel and the **app icon** (the old icon's dark lotus, in the jade ring; launcher, themed and web sizes) come from
   `scripts/table-art/crown.py`. The printed seals (`Seal`) stay ink: they are stamps, not stones.
+- Qi is a liquid (owner, 1 Jan 2027: “I wanted that swirly liquidy feel”): `fx/liquid.ts`, one small WebGL shader that pours every bar of it (`QiLiquid`, `QiBar` in ui: top bar, Abode, Path, dantian) and the
+  glass ball in the nine-layer dish (`orb`). For Qi alone, never for XP or time (those keep ProgressBar). It rests with `data-idle`, behind a scene and off screen; without WebGL it stands still in the same colours.
+- The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
+  `data/cultivation/meridianLayout.json`: change a channel there and render again, never by hand in one place only. What is open is light laid over the gold, the same in both themes.
+- The maps (`ui/MapPieces.tsx`, `scripts/table-art/maps.py`): rings, lacquer plates and marks on small stones; in the dark theme each `maps/<id>` painting has a night version, gold ink on indigo (`src/art/maps/night_<id>.webp`),
+  made from it by `python maps.py nights=<repo>`: run it after a map is repainted (a test fails without).
 - Every choice you can give (talks, story stances, court rulings, scenes, the table) is the one `.answer` tablet (index.css; `.answer-mark` for its number or seal, `.answer-night` in a
   scene dark in both themes; it takes `--book-ink` in a maiden's scene): owner, 30 Dec 2026, “not sure if the dialogue options look clear that you can select them”. Spoken lines never wear it.
 - Who sits at the game table: `dayPool` / `latePool` (`game/gameTable.ts`), the finest portraits and the season's outfits, the next one at each sitting (`TableProgress.sat`); plain or faulty

@@ -34,6 +34,7 @@ export { HoloFoil } from "./HoloFoil";
 export type { SealTone } from "./Seal";
 export { StatTile } from "./StatTile";
 export { ProgressBar, CycleBar, TimedBar } from "./ProgressBar";
+export { QiBar, QiLiquid } from "./QiLiquid";
 export { ScrollCard } from "./ScrollCard";
 export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";

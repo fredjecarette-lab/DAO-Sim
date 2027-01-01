@@ -19,7 +19,7 @@ import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
 import { useGameNav } from "./shell/navContext";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm, WalkMood } from "../types/game";
-import { Button, DaoWait, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
+import { Button, DaoWait, FadeSwitch, InkIcon, Panel, ProgressBar, QiBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -528,10 +528,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         ? `Next layer in ${formatDuration(nextLayerMs)}`
                         : `${Math.round(lp.frac * 100)}%`}
                     </p>
-                    <ProgressBar
+                    <QiBar
                       className="mt-1.5"
-                      size="sm"
-                      value={qi / Math.max(1, realm.maxQi)}
+                      level={qi / Math.max(1, realm.maxQi)}
                       tone={canBreak ? "gold" : "jade"}
                       label={`Realm Qi ${formatQi(qi)} of ${formatQi(realm.maxQi)}`}
                     />

@@ -36,3 +36,11 @@ then `python gates.py to=<repo>` writes `src/art/gates` (mist, frost, silk and t
 
 `wait.py` makes the mark that turns while the game waits (`python wait.py`, then `python wait.py to=<repo>` writes `public/boot`). It turns on
 the screen, so the ring is lit evenly from all round and its gloss lies still in a layer of its own.
+
+`meridian.py` carves the meridians' jade figure. His body is MakeHuman's base mesh, released under CC0 1.0 (the `.pack` files of the npm package
+`ara3d-data`, whose `assets/LICENSE.txt` says so): unpack it outside the repo and run `MH=<that>/package/assets python meridian.py figure`
+(2 minutes; `DRAFT=.5 SPP=24` for a look). It writes `out/mer_figure.png` (900 × 1575 WebP q88 in `src/art/play/meridian.webp`) and
+`out/layout.json` (to `src/data/cultivation/meridianLayout.json`): the two belong together.
+
+`maps.py` makes the maps' pieces: `python maps.py ring0 ring1 ring2 ring3 ring4 plate plate_here plate_locked`, then `to=<repo>`; and
+`python maps.py nights=<repo>` paints every map's night version from its day one.

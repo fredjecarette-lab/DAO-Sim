@@ -14,6 +14,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelProgress } from "../../data/skills/xp";
 import { SKILL_TUNING } from "../../data/skills/tuning";
+import { LevelPeek, type PeekRow } from "../ui/LevelPeek";
 import { AmountPicker, ProgressBar, ArtSeal, Seal, cx } from "../ui";
 import type { SealTone } from "../ui";
 
@@ -40,45 +41,42 @@ export const SkillSeal: React.FC<{ skill: IdleSkillId; size?: number; muted?: bo
   return <ArtSeal category="skills" id={skill} glyph={def.glyph} tone={muted ? "muted" : (def.tone as SealTone)} size={size} stamp={stamp} />;
 };
 
-/** Level + XP bar + XP to next level; with `rate` (the XP tracker, game/xpTracker.ts) a line under the bar: the pace
- *  of the work under way and when the next level comes. */
-export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: string; compact?: boolean; rate?: XpRate | null; skill?: IdleSkillId }> = ({
-  xp,
-  label,
-  className,
-  compact,
-  rate,
-  skill,
-}) => {
+/** Level and XP bar; a tap shows what is left, the pace of the work under way and when the next level comes (`rate`, the
+ *  XP tracker, game/xpTracker.ts). A small dot breathes by the level while that work goes on. */
+export const SkillXpStrip: React.FC<{
+  xp: number;
+  label?: string;
+  className?: string;
+  compact?: boolean;
+  rate?: XpRate | null;
+  skill?: IdleSkillId;
+  /** More lines for the card (a hunt's outgrown creature). */
+  more?: PeekRow[];
+}> = ({ xp, label, className, compact, rate, skill, more }) => {
   const p = levelProgress(xp);
   const max = p.level >= SKILL_TUNING.maxLevel;
+  const rows: PeekRow[] = [
+    max ? { label: "Level", value: "Mastered" } : { label: `To Lv.${p.level + 1}`, value: `${fmtNum(p.toNext)} XP` },
+    ...(rate ? [{ label: "Pace", value: `${fmtNum(Math.round(rate.perHour))} XP/h` }] : []),
+    ...(rate && rate.msToNext !== null ? [{ label: "Time left", value: formatEta(rate.msToNext) }] : []),
+    ...(more ?? []),
+  ];
   return (
     <div className={cx("relative", className)}>
       {/* XP drops rise from the end of the bar, where the experience lands (playtest: over the scene they were hard to
           see). */}
       {skill && <XpDrops skill={skill} xp={xp} className="pointer-events-none absolute -top-1 right-0 z-[6] flex -translate-y-full flex-col items-end gap-0.5" />}
-      <div className={cx("flex items-baseline justify-between gap-2", compact ? "text-[11.5px]" : "text-[12px]")}>
-        <span className="font-semibold text-ink">
-          {label ? `${label} ` : ""}
+      <LevelPeek title={`${label ?? (skill ? SKILL_DEFS[skill].name : "Level")} · Lv.${p.level}`} rows={rows}>
+        <span className={cx("flex items-center gap-1.5 font-semibold text-ink", compact ? "text-[11.5px]" : "text-[12px]")}>
+          {label && <span>{label}</span>}
           <span className="tabular-nums text-gold">Lv.{p.level}</span>
+          {rate && <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />}
         </span>
-        <span className="tabular-nums text-ink-3">{max ? "Mastered" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}</span>
-      </div>
-      <ProgressBar className="mt-1" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={`${label ?? "Skill"} experience`} />
-      {rate && <XpPace rate={rate} className="mt-1" />}
+        <ProgressBar className="mt-1" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={`${label ?? "Skill"} experience`} />
+      </LevelPeek>
     </div>
   );
 };
-
-/** “≈ 16.6K XP/h · Lv.13 in 42m”: the XP tracker's line, with a slow pulse while work is under way. */
-export const XpPace: React.FC<{ rate: XpRate; className?: string; short?: boolean }> = ({ rate, className, short }) => (
-  <div className={cx("xp-pace flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold tabular-nums text-jade", className)}>
-    <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
-    {/* Whole, on two lines if need be (it was cut off on the phone). */}
-    {!short && <span className="whitespace-nowrap">≈ {fmtNum(Math.round(rate.perHour))} XP/h ·</span>}
-    <span className="whitespace-nowrap">{rate.msToNext === null ? "at the summit" : `Lv.${rate.nextLevel} in ${formatEta(rate.msToNext)}`}</span>
-  </div>
-);
 
 /** The batch size: ×1 / ×5 / ×10 / ×max (a bulk station, `all`: dishes, pills, talismans, ×1 / ×10 / ×100 / All, “All”
  *  standing for “all you can”) as one tray of equal segments that always fits the width (owner, Dec 2026: the amounts

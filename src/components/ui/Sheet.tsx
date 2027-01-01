@@ -361,7 +361,6 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
         </div>
       ) : (
         <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-          <div aria-hidden="true" className="ink-mountains pointer-events-none absolute inset-x-0 top-0 aspect-[20/9] opacity-70" />
           <div
             className="relative mx-auto w-full max-w-3xl px-4 pt-3"
             style={{ paddingBottom: "calc(24px + var(--safe-bottom))" }}

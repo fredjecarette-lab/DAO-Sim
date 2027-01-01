@@ -48,6 +48,9 @@ the screen, so the ring is lit evenly from all round and its gloss lies still in
 `cauldron.py` carves the open cauldron (`src/art/play/cauldron.webp`): `python cauldron.py` renders it and prints where its mouth and
 fire lie (copy them to `src/components/ui/Brew.tsx`), then `to=<repo>`. `DRAFT=.7 SPP=30` for a quick look.
 
+`grounds.py` paints what lies behind every page and the stone the panels are cut from (numpy and Pillow alone, no Blender, half a
+minute): `python grounds.py out=<repo>/src/art`, `only=day,night,marble` for some of them.
+
 `stations.py` carves the rest of the crafting scenes in the same materials (`cauldron.py`'s `kit`): the stove and wok, the forge, the
 desk, and the Tempering Chamber's tub, sand, ring of fire, ice, sky stone, drum and needle. `python stations.py <names>` renders
 them and prints where their mouths and fires lie (`STATIONS` in `src/components/ui/Brew.tsx`; the tub shares the scene's 150 × 130

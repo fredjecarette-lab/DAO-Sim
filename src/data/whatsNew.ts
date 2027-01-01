@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "sealed" | "stations" | "calm" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -52,6 +52,20 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Room to breathe",
         what: "More space between things, less shine and fewer frames on every screen. On the Abode, all that waits for you stands in one place: letters, callers, a threat, and the next step.",
         how: ["Open the **Abode** and look under **Waiting**."],
+      },
+      {
+        id: "grounds",
+        glyph: "山",
+        title: "Peaks by day, stars by night",
+        what: "Behind every page now: peaks standing in mist by day, a clear sky of stars over one dark range by night. Cards are cut from stone with a few hairs of gold in it, pale jade or blue-black marble.",
+        how: ["Change between them in **Settings** › **Theme**."],
+      },
+      {
+        id: "level-bar",
+        glyph: "級",
+        title: "Tap a level bar",
+        what: "A skill’s bar stands alone now. Tap it for what is left to the next level, your pace, and how long it will take. A green dot by the level means you are learning as you work.",
+        how: ["Tap the bar under any **craft**, or under your style on the **Hunt**."],
       },
       {
         id: "stations",

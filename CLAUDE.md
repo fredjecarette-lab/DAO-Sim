@@ -375,6 +375,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   good looking game”: one thing to look at, facts in one line, breakdowns behind a tap, faces rather than chips of names.
 - The meridians are a jade figure (Cultivate › Meridians, `cultivation/MeridianChart.tsx`): `scripts/table-art/meridian.py` carves him (MakeHuman's CC0 body) with the gold channels in him, and writes where they lie to
   `data/cultivation/meridianLayout.json`: change a channel there and render again, never by hand in one place only. What is open is light laid over the gold, the same in both themes.
+- Grounds and stone (owner, 1 Jan 2027: “very well and subtle so it does not overstimulate since these are backgrounds and panels”): `scripts/table-art/grounds.py` paints
+  `src/art/ground_day|night.webp` (peaks in mist; by night the stars come first, with one faint range at the foot) and `marble_day|night.webp`. The ground is one still layer (`body::before`), never a
+  background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
+- A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
+  text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all
   made thinner for it. And clothes fit (his trousers follow his legs; the first wrap read as “quite broad pants”).
 - The maps (`ui/MapPieces.tsx`, `scripts/table-art/maps.py`): rings, lacquer plates and marks on small stones; in the dark theme each `maps/<id>` painting has a night version, gold ink on indigo (`src/art/maps/night_<id>.webp`),

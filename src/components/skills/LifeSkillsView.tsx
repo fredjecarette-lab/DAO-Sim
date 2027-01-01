@@ -14,7 +14,7 @@ import { gatherNodeId } from "../../data/skills/state";
 import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
 import { SKILL_PLACE } from "./skillPlaces";
 import { combatLevel } from "../../game/martialEngine";
-import { formatEta, xpRate } from "../../game/xpTracker";
+import { xpRate } from "../../game/xpTracker";
 import { GarbButton } from "./Outfits";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
@@ -208,7 +208,6 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
   const p = levelProgress(game.skillXp[skill] ?? 0);
   const activity = currentActivity(game, skill);
   const max = p.level >= SKILL_TUNING.maxLevel;
-  const rate = activity ? xpRate(game, skill) : null;
   return (
     <button
       type="button"
@@ -229,10 +228,6 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
               Lv.{p.level}
               {max && <span className="ml-1 text-vermilion">印</span>}
             </span>
-            {/* The XP tracker: when the work under way brings the next level (game/xpTracker.ts). */}
-            {rate?.msToNext != null && (
-              <span className="xp-eta whitespace-nowrap text-[10.5px] font-semibold text-jade">↑ {formatEta(rate.msToNext)}</span>
-            )}
           </span>
         </span>
       </span>

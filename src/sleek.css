@@ -47,7 +47,7 @@
 /* ---- Cards ---- */
 /* The story slip on the Abode (NextStepSlip) is a card like the others, keeping its vermilion edge. */
 :root[data-ui="sleek"] .next-step-slip {
-  background-color: var(--sleek-card);
+  background: var(--marble) 62% 18% / 640px, var(--sleek-card);
   border-left-width: 0;
   border-radius: 14px;
   padding: 12px 14px;
@@ -78,7 +78,8 @@
   background: linear-gradient(90deg, transparent, var(--vermilion) 26%, var(--vermilion) 74%, transparent);
 }
 :root[data-ui="sleek"] .ui-panel {
-  background: var(--sleek-card);
+  /* Cut from the same stone (index.css --marble), each its own piece. */
+  background: var(--marble) var(--vein-pos, 30% 40%) / 640px, var(--sleek-card);
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
 }
@@ -322,7 +323,7 @@
 /* The Chronicle's tile and the work scenes: cards like the rest, no gold frame or white line of their own. What can
    go on is said by its gold seal and its line. */
 :root[data-ui="sleek"] .story-tile {
-  background: var(--sleek-card);
+  background: var(--marble) 12% 66% / 640px, var(--sleek-card);
   border-color: transparent;
   border-radius: 14px;
   padding: 14px;
@@ -332,7 +333,7 @@
 :root[data-ui="sleek"] .hs-stage { border-width: 0; border-radius: 10px; }
 /* Gold is for what you have won, not for the edge of every tile. */
 :root[data-ui="sleek"] :is(.ut-card, .st-slip) { box-shadow: inset 0 0 0 1px var(--sleek-edge), 0 6px 16px -10px rgb(15 11 8 / 0.5); border-radius: 12px; }
-:root[data-ui="sleek"] .log-row { background: var(--sleek-card); border-color: var(--sleek-edge); border-radius: 12px; }
+:root[data-ui="sleek"] .log-row { background: var(--marble) 84% 40% / 640px, var(--sleek-card); border-color: var(--sleek-edge); border-radius: 12px; }
 :root[data-ui="sleek"] .concord.sv-card { border-color: rgb(232 192 105 / 0.22); }
 :root[data-ui="sleek"] .concord.sv-card .book-ink { display: none; }
 :root[data-ui="sleek"] .cc-heart-seal { background: #b9924a; box-shadow: none; }
@@ -341,3 +342,9 @@
 :root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child:has(> .hs-stage:only-child) { margin-bottom: -14px; }
 :root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child > .hs-stage:only-child { border-radius: 14px 14px 0 0; }
 :root[data-ui="sleek"] .ui-panel.p-3\.5 > :first-child:last-child > .hs-stage:only-child { border-radius: 14px; }
+/* Cards in a grid carry no piece of their own (a button, not a Panel): neighbours are cut from different places. */
+.ui-panel:nth-child(4n + 2) { --vein-pos: 78% 12%; }
+.ui-panel:nth-child(4n + 3) { --vein-pos: 8% 82%; }
+.ui-panel:nth-child(4n) { --vein-pos: 55% 61%; }
+/* Windows are the same stone, a shade deeper so the tiles on them still stand out. */
+:root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { background: linear-gradient(rgba(226, 223, 214, 0.5), rgba(226, 223, 214, 0.5)), var(--marble) 35% 20% / 760px, var(--sleek-card); }

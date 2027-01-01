@@ -219,9 +219,11 @@ import { motionBusy } from "./utils/motionBusy";
 import { warmFonts } from "./game/fontWarmup";
 import paperNoiseUrl from "./art/paper-noise.webp";
 import parchmentGrainUrl from "./art/parchment-grain.webp";
-import inkMistUrl from "./art/ink-mist.webp";
-import inkMountainsUrl from "./art/ink-mountains.webp";
-const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, inkMistUrl, inkMountainsUrl];
+import groundDayUrl from "./art/ground_day.webp";
+import groundNightUrl from "./art/ground_night.webp";
+import marbleDayUrl from "./art/marble_day.webp";
+import marbleNightUrl from "./art/marble_night.webp";
+const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, groundDayUrl, groundNightUrl, marbleDayUrl, marbleNightUrl];
 import { walkSceneArt } from "./components/walk/InkLandscape";
 import { artFor, artUrls, setArtSwaps } from "./data/artRegistry";
 import { playArt } from "./components/minigames/playArt";
@@ -4535,11 +4537,6 @@ export default function App() {
         className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pt-3"
         style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-bottom) + 20px)" }}
       >
-        <div
-          aria-hidden="true"
-          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 aspect-[20/9] opacity-50"
-        />
-
         {currentTab !== "cultivate" && notices}
 
         {/* The away report shows on Cultivate only (playtest: it sat on top of every screen). */}

@@ -35,6 +35,7 @@ import {
   roundLine,
   satDown,
   seatAtTable,
+  seatMien,
   tableAsks,
   tableGames,
   tableGreeting,
@@ -166,6 +167,13 @@ export const TableScene: React.FC<{
   const [full, setFull] = useState<string | null>(null);
   const [seat] = useState(() => tableSeat(game, c.id));
   const [dress, setDress] = useState<TableSeat>(() => seatAtTable(game, c, Date.now(), seat, late));
+  /** How she takes the end of a round, for as long as she speaks of it. */
+  const [mien, setMien] = useState<{ id: string; url: string } | null>(null);
+  useEffect(() => {
+    if (!mien) return;
+    const t = window.setTimeout(() => setMien(null), 14_000);
+    return () => window.clearTimeout(t);
+  }, [mien]);
   const games = tableGames(words);
   const p = tableProgress(game, c.id);
   const live = useRef({ game, talk, late });
@@ -185,6 +193,7 @@ export const TableScene: React.FC<{
   const speak = (text: string, g?: FigureAct, glyph?: string) => {
     const at = Date.now();
     spokeAt.current = at;
+    setMien(null);
     holdUntil.current = at + readMs(text);
     setSay({ text, n: at });
     if (g) setGesture({ kind: g, n: at });
@@ -229,7 +238,13 @@ export const TableScene: React.FC<{
     setN((x) => x + 1);
     setPhase("play");
     // A dress you chose, or simply a new sitting's: never changed in the middle of a round.
-    setDress(seatAtTable(game, c, Date.now(), seat, late));
+    const sits = seatAtTable(game, c, Date.now(), seat, late);
+    setDress(sits);
+    // How it may end is ready before it does.
+    for (const m of ["pleased", "beaten"] as const) {
+      const ready = seatMien(sits.seated, m);
+      if (ready) new Image().src = ready.url;
+    }
     beats.current = { moves: 0, quip: 0, told: beats.current.told, cues: {} };
     if (RULES_FIRST.includes(id) && !rulesRead().includes(id)) openRules(id);
     else ponderAloud(id);
@@ -410,10 +425,11 @@ export const TableScene: React.FC<{
     if (r.end === "won") sound.pluck();
     window.clearTimeout(muse.current);
     setTalk(null);
-    if (late) setDress(seatAtTable(live.current.game, c, now, seat, true, r.end === "won"));
+    if (late && !dress.seated) setDress(seatAtTable(live.current.game, c, now, seat, true, r.end === "won"));
     setRound({ end: r.end, line: r.line, pays });
     setPhase("after");
     speak(line(r.end, r.end === "won" ? words.lost : r.end === "lost" ? words.won : words.draw) ?? "", r.end === "won" ? "sulk" : r.end === "lost" ? "proud" : "laugh", r.end === "won" ? "♥" : "♪");
+    setMien((r.end !== "drawn" && seatMien(dress.seated, r.end === "won" ? "beaten" : "pleased")) || null);
     if (r.end === "won") {
       const more = (her && !late && words.dress && dressChoices(next, c).length > 1) || (late && words.peek && peekCards(next, c).length === 3);
       setAfter({ kind: more ? "prize" : "asks" });
@@ -565,7 +581,7 @@ export const TableScene: React.FC<{
       {/* The table. */}
       <div ref={table} className={cx("tb-table relative z-[3] shrink-0", playing && "tb-table-play", phase === "play" && which === "shogi" && "tb-table-shogi")}>
         <span aria-hidden className="tb-edge absolute inset-x-0 top-0" />
-        {dress.seated && <SeatedFigure key={dress.seated} id={dress.seated} url={dress.url} alt={c.name} act={gesture} room={across} pad={playing ? 0 : hang} onPad={setHang} />}
+        {dress.seated && <SeatedFigure key={dress.seated} id={dress.seated} url={dress.url} mien={mien} alt={c.name} act={gesture} room={across} pad={playing ? 0 : hang} onPad={setHang} />}
         <div className="relative mx-auto h-full w-full max-w-[460px] px-3 pb-[calc(var(--safe-bottom)+12px)] pt-5" style={dress.seated && !playing ? { paddingTop: hang } : undefined}>
           {phase === "play" && Game && (
             <Game key={n} skill={tableSkill(game, words, which!)} companionId={c.id} name={name} best={p.best?.[which!]} faces={faces} back={back} paused={rules !== null} onBeat={onBeat} onEnd={onEnd} />

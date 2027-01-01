@@ -283,13 +283,15 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Backdrops are the realm's hall and the Abode in season: chamber and throne paintings already hold the characters.
   The realm maidens painted for the table (`tablefigures/<id>_<day1|day2|night1|night2>`, oil series; `table/SeatedFigure.tsx`): she leans on the
   rim, hands, sleeves and hair over it, on the left with her words beside her; the figure lives in the table, moves about its edge, and never
-  sizes what sizes it (a loop). Two sittings of three (`seatAtTable`), a chosen dress always first. Gemini sends them on flat grey: cut with
+  sizes what sizes it (a loop). A chosen dress always first (`seatAtTable`). Gemini sends them on flat grey: cut with
   `python3 scripts/table-figures.py <folder> <lbpcascade_animeface.xml>` (writes the pictures and `data/tableFigures.json`), never art-intake.
   All forty are in (31 Dec 2026). By hand in that script: a face it misses, boxes to clear, the edge, and who is mirrored (`FLIP`: what would lie
   off the left of the screen). A new maiden: `TABLE_FIGURES_BRIEF.md`, from `npx tsx scripts/table-figures-brief.ts`; the night outfits are the
-  owner's to give Gemini in the chat. The second round (asked 1 Jan 2027, 140 pictures; words in `scripts/table-figures-more.ts`): `_day3|4`, `_night3|4`, how she takes a game's end
-  (`_day1_pleased|_beaten`, `_night1_…`: the same painting but for her feeling) and six outfits you can choose, seated (`_court`, `_festival`, one a season). The
-  game reads only the first four until they land: `seatedPool`, a chosen outfit and the end of a round are to be wired then. About 25 MiB of the 30 left under the limit.
+  owner's to give Gemini in the chat. The second round (1 Jan 2027, 140 pictures asked, words in `scripts/table-figures-more.ts`): `day3|4`, `night3|4`, the six outfits
+  of `SEATED_OUTFITS` (`data/tableSeats.ts` lists every seat) and how she takes a game's end (`_day1_pleased|_beaten`, `_night1_…`: the same painting but for her feeling, laid over it by
+  what the two have in common, `tall` and `from` in tableFigures.json; shown while she speaks of it, `seatMien`). She sits in these alone, the next at each sitting; an older cut-out comes only for
+  an outfit chosen for her that has no seat. Gemini cuts its own grey: a grey dress on grey comes back torn, a sleeve cut off straight is faded (`FADE`), and a picture left out
+  goes back in the brief by itself. The bundle carries them 1080 px wide (`SEATED_ART`, vite.config.ts).
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.

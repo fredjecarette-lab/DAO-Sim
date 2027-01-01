@@ -1,11 +1,6 @@
 // The second round for the game table (owner, 1 Jan 2027: “2 more day and 2 more night, the reaction ones and the outfits”):
 // what each maiden wears, how she sits and how she takes a win or a loss. Read by scripts/table-figures-brief.ts.
 
-/** The outfits you can choose for her that are painted seated: one a season, her regalia and the Lantern Festival's. */
-export const OUTFITS = ["court", "festival", "winter", "spring", "summer", "autumn"] as const;
-/** Where her first outfit of a season is not the one worn at the table (NOT_AT_TABLE in game/gameTable.ts). */
-export const OUTFIT_INSTEAD: Record<string, string> = { chiyue_spring: "chiyue_spring2" };
-
 export interface More {
   /** day3 and day4. */
   day: [dress: string, pose: string][];
@@ -14,7 +9,7 @@ export interface More {
   /** She has won; he has won. */
   pleased: string;
   beaten: string;
-  /** One pose for each of OUTFITS. */
+  /** One pose for each of SEATED_OUTFITS (src/data/tableSeats.ts). */
   outfits: string[];
 }
 

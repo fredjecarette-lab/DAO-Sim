@@ -7,7 +7,8 @@
 //   npx tsx scripts/table-figures-brief.ts
 import fs from "node:fs";
 import path from "node:path";
-import { MORE, OUTFIT_INSTEAD, OUTFITS } from "./table-figures-more";
+import { SEATED_OUTFITS, seatedOutfit } from "../src/data/tableSeats";
+import { MORE } from "./table-figures-more";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ART = path.join(ROOT, "src/art/gemini/tablefigures");
@@ -131,7 +132,7 @@ const reaction = (m: Maiden, s: string) => {
   const [base, how] = s.split("_");
   return `- \`tablefigures/${m.id}_${s}\` · from \`${m.id}_${base}\`, ${how === "pleased" ? `**she has won.** ${MORE[m.id].pleased}` : `**you have beaten her.** ${MORE[m.id].beaten}`}`;
 };
-const outfitId = (m: Maiden, o: string) => OUTFIT_INSTEAD[`${m.id}_${o}`] ?? `${m.id}_${o}`;
+const outfitId = (m: Maiden, o: string) => seatedOutfit(m.id, o);
 /** What she has been painted in already, so that it is not painted again. */
 const painted = (m: Maiden) => {
   const more = MORE[m.id];
@@ -145,7 +146,7 @@ const missing = (pick: (m: Maiden) => { id: string; line: string }[]) =>
   MAIDENS.map((m) => ({ m, lines: pick(m).filter((x) => !has(x.id)).map((x) => x.line) })).filter((x) => x.lines.length);
 const seats = missing((m) => SEATS.map((s) => ({ id: `${m.id}_${s}`, line: seat(m, s) })));
 const reactions = missing((m) => REACTIONS.map((s) => ({ id: `${m.id}_${s}`, line: reaction(m, s) })));
-const outfits = missing((m) => OUTFITS.map((o, i) => ({ id: outfitId(m, o), line: `- \`tablefigures/${outfitId(m, o)}\` · ${MORE[m.id].outfits[i]}` })));
+const outfits = missing((m) => SEATED_OUTFITS.map((o, i) => ({ id: outfitId(m, o), line: `- \`tablefigures/${outfitId(m, o)}\` · ${MORE[m.id].outfits[i]}` })));
 const total = (part: { lines: string[] }[]) => part.reduce((n, x) => n + x.lines.length, 0);
 const count = total(seats) + total(reactions) + total(outfits);
 const list = (part: { m: Maiden; lines: string[] }[], head: (m: Maiden) => string) => part.map(({ m, lines }) => `### ${m.name} · ${m.age}\n\n${head(m)}\n\n${lines.join("\n")}\n`).join("\n");

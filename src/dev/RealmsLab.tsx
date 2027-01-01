@@ -1,4 +1,4 @@
-// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall[&journey] (reads the save in localStorage).
+// Dev-only test bed for the realm maiden windows: /realms-lab.html?v=maiden|campaign|hall[&journey]|table (reads the save in localStorage).
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/spectral/400.css";
@@ -13,6 +13,7 @@ import { Chronicle } from "../components/story/Chronicle";
 import { ChapterCard } from "../components/story/ChapterCard";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { journeyLine } from "../data/realmJourneys";
+import { TableScene } from "../components/table/TableScene";
 import { RealmHall } from "../components/world/RealmHall";
 import { artFor } from "../data/artRegistry";
 import { Button } from "../components/ui";
@@ -56,6 +57,14 @@ const Books: React.FC = () => {
   );
 };
 
+const Table: React.FC<{ id: string }> = ({ id }) => {
+  const [state, setState] = React.useState<GameState>(() => ({
+    ...game,
+    tables: { ...game.tables, [id]: { won: 3, lost: 0, drawn: 0, ...game.tables?.[id], sat: Number(params.get("sat") ?? 0), wear: params.get("wear") ?? undefined, askedAt: Date.now() } },
+  }));
+  return <TableScene game={state} companion={state.companions.find((c) => c.id === id)!} act={(fn) => setState(fn)} onClose={() => {}} />;
+};
+
 const Lab: React.FC = () => {
   const look = maidenLook(target.linkedCompanionId)!;
   if (v === "maiden" || v === "lore")
@@ -83,6 +92,8 @@ const Lab: React.FC = () => {
         <Button variant="primary" block fx="ascend">Swear the oath</Button>
       </div>
     );
+  // v=table[&sat=n][&wear=<outfit>]: her game table, as the nth time you sit down, or in an outfit chosen for her (the moon button for the night).
+  if (v === "table") return <Table id={target.linkedCompanionId} />;
   // v=books: the Archive's shelves; v=chronicle and v=chapter[&n]: the Chronicle as it opens, a chapter's card.
   if (v === "books") return <Books />;
   if (v === "chapter") return <ChapterCard chapter={MAIN_STORY_CHAPTERS[Number(params.get("n") ?? 3)]} onDone={() => {}} />;

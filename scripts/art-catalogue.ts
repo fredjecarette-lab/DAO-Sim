@@ -63,6 +63,7 @@ import { PETITIONS as AUDIENCE_PETITIONS } from "../src/data/throne/petitions";
 import { TROUBLE_OWN_PAINTING } from "../src/data/patronage/ventureArtFocus";
 import { TROUBLE_TYPES } from "../src/types/patronage";
 import { ELEMENTS } from "../src/data/cultivation/roots";
+import { tableSeatIds } from "../src/data/tableSeats";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const ART_DIR = path.join(ROOT, "src/art/gemini");
@@ -158,7 +159,7 @@ function catalogueSlots(): Record<string, string[]> {
     // What a story between your people leaves standing in the sect (data/ties; TIES_BRIEF.md): 16:9.
     ties: TIES.map((t) => t.id),
     // The realm maidens seated at the game table (table/SeatedFigure.tsx; TABLE_FIGURES_BRIEF.md): cut out.
-    tablefigures: REALM_HALLS.flatMap((h) => ["day1", "day2", "night1", "night2"].map((s) => `${h.companionId}_${s}`)),
+    tablefigures: REALM_HALLS.flatMap((h) => tableSeatIds(h.companionId)),
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
     // Her nights in her realm (data/realmNights): two paintings per night, 3:4.

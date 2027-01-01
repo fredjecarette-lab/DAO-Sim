@@ -49,7 +49,11 @@
 }
 
 /* A maiden painted for this table (SeatedFigure): she moves about the table's edge, so her arms stay on it. Her shadow falls on the wood. */
-.tb-sit { filter: drop-shadow(0 7px 5px rgb(0 0 0 / 0.5)); animation: tb-sit 5.4s ease-in-out infinite alternate; will-change: transform; }
+.tb-sit { animation: tb-sit 5.4s ease-in-out infinite alternate; will-change: transform; }
+/* Two faces of the same sitting, one over the other: the new one is there before the old one goes. */
+.tb-face { filter: drop-shadow(0 7px 5px rgb(0 0 0 / 0.5)); transition: opacity 0.4s ease-in-out; }
+.tb-face-off { opacity: 0; transition: opacity 0.4s 0.24s ease-in-out; }
+.tb-face-under { opacity: 0; transition: opacity 0.35s 0.26s ease-in-out; }
 @keyframes tb-sit { to { transform: scale(1.004, 1.009); } }
 .tb-sit-nod { animation: tb-sit-nod 0.7s ease-in-out; }
 .tb-sit-laugh { animation: tb-sit-laugh 0.8s ease-in-out; }

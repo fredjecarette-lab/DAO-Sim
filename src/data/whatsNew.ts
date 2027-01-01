@@ -64,7 +64,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         id: "garden",
         glyph: "苗",
         title: "The Herb Terraces, in full leaf",
-        what: "The garden is one painting now, and its beds are what you tap. Every crop stands in its own shape and colour, from seed to ripe; richer soil has a finer curb, from field stones to jade; and a small cloud goes from bed to bed and rains. Wind crosses the terraces, with butterflies by day and fireflies by night. Its game is played in the same beds, and every cauldron, forge, desk and bath is now painted in the same ink.",
+        what: "The garden is one painting now, and its beds are what you tap. Every crop stands in its own shape and colour, from seed to ripe; richer soil has a finer curb, from field stones to jade; and a small cloud goes from bed to bed and rains. Wind crosses the terraces, with butterflies by day and fireflies by night. Its game is played in the same beds, and every cauldron, forge, desk and bath is now painted in the same ink, each craft in a workshop of its own.",
         how: ["Open **Sect › Herb Terrace**. Tap a bed to plant, tend or harvest it."],
       },
       {

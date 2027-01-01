@@ -373,6 +373,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Worn, not polished (owner, 1 Jan 2027: “not too shiny, I like a bit of texture in my crafting tables, these are being worked on”): `worn()` and `grain()` in
   `cauldron.py` give every material its patina, soot, scratches and wood grain. The motion is detailed and expressive (same message): the recipe's real ingredients are
   thrown in and leap (`lob`, `leap`), scale falls off the anvil (`flakes`), characters rise off a talisman (`glyphRise`; all in `skills/sceneFx.ts`).
+  Each craft stands in a workshop (owner, 1 Jan 2027: “not so sure about the backgrounds”): `scripts/table-art/rooms.py` crops a quiet part of a painting we have, sharp and dim, into `src/art/rooms/<station>.webp`
+  (baked: no live filter; nothing in the room outshines the work), and the station throws its own light on it (`cs-warm`, `GLOW`). Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
 - The garden (owner, 1 Jan 2027: “very basic graphics … not too far from our inkwash calm Chinese mystical cultivation vibes”): Sect › Herb Terrace › Plots is one painted garden whose beds are the buttons
   (`sect/GardenField.tsx`; pieces `sect/gardenPieces.tsx`, shared with its minigame). Plants at three ages come from the gathering scenes' painted herbs in each crop's colours (`python3 scripts/garden-plants.py` →
   `src/art/garden/<crop>_<1|2|3>`; a painting `props/farm/<crop>_<n>` wins), beds from `scripts/table-art/garden.py`. A new crop needs a line in `PLANTS`. A small scrolled cloud rains on what grows. Lab: `/gardenart-lab.html[?field&dark&ruins]`.

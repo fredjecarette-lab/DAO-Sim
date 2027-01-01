@@ -31,6 +31,10 @@ import "./craftStage.css";
 import { artFor } from "../../data/artRegistry";
 import { heroExtraPoses, mateWorkPoses } from "../../data/workPoses";
 import { PET_CORNER, SpiritPetFigure } from "./SpiritPetFigure";
+import alchemy from "../../art/rooms/alchemy.webp";
+import cooking from "../../art/rooms/cooking.webp";
+import forge from "../../art/rooms/forge.webp";
+import scribe from "../../art/rooms/scribe.webp";
 
 /** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
  *  beat as in the gathering scene. Until they are painted, your portrait stands in its vignette. */
@@ -43,14 +47,10 @@ const CRAFT_POSES: Partial<Record<JobStation, [string, string]>> = {
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
-/** The hall's painting is only the far atmosphere: framed on a quiet part of it (the alchemy hall's own
- *  cauldron stays out of shot), softened and washed out so the station in front leads. */
-const BACKDROP_FRAME: Partial<Record<JobStation, React.CSSProperties>> = {
-  cooking: { backgroundSize: "150%", backgroundPosition: "8% 30%" },
-  alchemy: { backgroundSize: "175%", backgroundPosition: "0% 35%" },
-  forge: { backgroundSize: "150%", backgroundPosition: "0% 30%" },
-  scribe: { backgroundSize: "150%", backgroundPosition: "15% 40%" },
-};
+/** The workshop each craft stands in (scripts/table-art/rooms.py), and the light its work throws on it. A hall still in
+ *  ruins shows its ruins. */
+const ROOM: Partial<Record<JobStation, string>> = { cooking, alchemy, forge, scribe };
+const GLOW: Partial<Record<JobStation, string>> = { cooking: "#ff9a46", forge: "#ff7a30", scribe: "#ffd58a" };
 
 /** One beat of work (a toss, a palm push, a hammer blow, a brush stroke). */
 /** Holding up the finished piece lasts this long, and comes at most this often. */
@@ -173,7 +173,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
 
   const level = stationBuildingLevel(game, station);
   const building = STATION_BUILDING[station];
-  const backdrop = building ? getBuildingStageArt(building, level).imageUrl : undefined;
+  const ruins = building && level < 1 ? getBuildingStageArt(building, level).imageUrl : undefined;
 
   // The latest job (its end moves when you Focus it), read by the loop.
   const live = useRef(job);
@@ -471,12 +471,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     <div className={cx("hs-stage gs-stage cs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", className)} aria-hidden="true">
       <div ref={world} className="absolute inset-0">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="hs-tile gs-sky cs-sky" style={{ left: 0, width: "100%", backgroundImage: backdrop ? `url(${backdrop})` : undefined, ...BACKDROP_FRAME[station] }} />
+          <div className={cx("cs-room absolute inset-0", ruins && "cs-ruins")} style={{ backgroundImage: `url(${ruins ?? ROOM[station]})` }} />
         </div>
-        <div className="hs-wash cs-wash absolute inset-0" />
-        <div className="hs-shade absolute inset-0" />
         {/* Warm light from the fire or furnace */}
-        {station !== "scribe" && <div className="cs-warm absolute inset-0" />}
+        <div className="cs-warm absolute inset-0" style={{ "--glow": GLOW[station] ?? (/^#/.test(brewTone) ? brewTone : "#5fe0b0") } as React.CSSProperties} />
         <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
           {carved && <i className="cs-foot" />}
           {carved ? (

@@ -171,7 +171,7 @@
   height: 24px;
 }
 :root[data-ui="sleek"] .need-chip.text-vermilion {
-  background: color-mix(in srgb, var(--vermilion) 10%, transparent);
+  background: color-mix(in srgb, var(--vermilion) 10%, var(--stone, transparent));
 }
 
 /* ---- Minigames (minigames.css's kit, dressed down) ----
@@ -348,3 +348,6 @@
 .ui-panel:nth-child(4n) { --vein-pos: 55% 61%; }
 /* Windows are the same stone, a shade deeper so the tiles on them still stand out. */
 :root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { background: linear-gradient(rgba(226, 223, 214, 0.5), rgba(226, 223, 214, 0.5)), var(--marble) 35% 20% / 760px, var(--sleek-card); }
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --sleek-well: color-mix(in srgb, #281e0a 4%, var(--stone)); }
+:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --sleek-well: color-mix(in srgb, #ece6d8 6%, var(--stone)); }
+:root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { --stone: #efece5; }

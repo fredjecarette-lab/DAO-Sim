@@ -3118,3 +3118,20 @@ em .scene-narr, em .scene-speech { color: inherit; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.28), 0 5px 12px -5px rgba(0, 0, 0, 0.4);
 }
 .talk-answer svg { color: inherit; }
+
+/* What lies on the stone is solid: a vein never runs across a button, a chip, a tag or a tray (owner, 1 Jan 2027: “buttons are
+   overlayed on the marble … cleaner and sleek”). Each keeps its own tint, mixed into the colour of the stone it lies on. */
+:is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --stone: var(--sleek-card, var(--paper-2)); }
+:is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) :is(button, span, a, [role="button"], [role="radiogroup"], [role="tablist"], [class*="rounded"]) {
+  &:is([class*=" bg-ink/[0.0"], [class*=" bg-ink/5 "], [class*=" bg-ink/8 "], [class*=" bg-ink/10"]) { background-color: color-mix(in srgb, var(--ink) 8%, var(--stone)); }
+  &:is([class*=" bg-gold/1"], [class*=" bg-gold/8"]) { background-color: color-mix(in srgb, var(--gold) 14%, var(--stone)); }
+  &:is([class*=" bg-jade/1"], [class*=" bg-jade/8"]) { background-color: color-mix(in srgb, var(--jade) 12%, var(--stone)); }
+  &:is([class*=" bg-vermilion/1"], [class*=" bg-vermilion/8"]) { background-color: color-mix(in srgb, var(--vermilion) 11%, var(--stone)); }
+  &[class*=" bg-[#593b8b]/1"] { background-color: color-mix(in srgb, #593b8b 12%, var(--stone)); }
+  &[class*=" bg-paper-2/"] { background-color: var(--paper-2); }
+  &[class*=" bg-paper-3/"] { background-color: color-mix(in srgb, var(--paper-3) 60%, var(--stone)); }
+  &[class*=" bg-paper-4/"] { background-color: var(--paper-4); }
+  &:is(.arms-row, .gz-pip-closed) { background-color: var(--stone); }
+  &.gz-strip { background: var(--paper-2); }
+  &.gz-pip-ready { background: color-mix(in srgb, var(--gold) 14%, var(--stone)); }
+}

@@ -378,6 +378,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Grounds and stone (owner, 1 Jan 2027: “very well and subtle so it does not overstimulate since these are backgrounds and panels”): `scripts/table-art/grounds.py` paints
   `src/art/ground_day|night.webp` (peaks in mist; by night the stars come first, with one faint range at the foot) and `marble_day|night.webp`. The ground is one still layer (`body::before`), never a
   background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
+  What lies on the stone is solid (owner, same day: “buttons are overlayed on the marble … cleaner and sleek”): on a button, chip, tag or tray mix a tint into `--stone`, never into transparent (end of index.css).
 - A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
   text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all

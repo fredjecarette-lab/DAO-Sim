@@ -59,7 +59,7 @@ button.gf-cell:active .gf-spot { transform: scale(0.965); }
 @keyframes gfFly0 { 0%, 100% { transform: translate3d(58%, 30%, 0); } 12% { transform: translate3d(44%, 25%, 0); } 24%, 31% { transform: translate3d(20%, 33%, 0); } 44% { transform: translate3d(36%, 47%, 0); } 58% { transform: translate3d(70%, 52%, 0); } 68%, 76% { transform: translate3d(82%, 60%, 0); } 90% { transform: translate3d(72%, 40%, 0); } }
 @keyframes gfFly1 { 0%, 100% { transform: translate3d(14%, 62%, 0); } 14% { transform: translate3d(26%, 74%, 0); } 27%, 35% { transform: translate3d(48%, 79%, 0); } 48% { transform: translate3d(66%, 70%, 0); } 62% { transform: translate3d(52%, 52%, 0); } 78%, 84% { transform: translate3d(30%, 56%, 0); } }
 .gf-wings { position: absolute; left: 0; top: 0; width: 20px; height: 20px; transform: rotate(24deg) scale(.86, 1); }
-.gf-fly-1 .gf-wings { transform: rotate(-30deg) scale(.7, .82); filter: hue-rotate(188deg) saturate(1.3) brightness(1.15); }
+.gf-fly-1 .gf-wings { transform: rotate(-30deg) scale(.7, .82); }
 .gf-wing { position: absolute; left: 50%; top: 0; width: 20px; height: 20px; transform-origin: 0 50%; animation: gfWing .34s ease-in-out infinite alternate; }
 .gf-wing-l { animation-name: gfWingL; }
 @keyframes gfWing { from { transform: scaleX(1); } to { transform: scaleX(.22); } }
@@ -80,7 +80,7 @@ button.gf-cell:active .gf-spot { transform: scale(0.965); }
 
 /* The cloud: it drifts from bed to bed, and rains. */
 .gf-cloud { position: absolute; left: 0; top: 0; z-index: 6; width: 92px; margin: -30px 0 0 -46px; opacity: 0; pointer-events: none; transition: transform 2.6s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.8s ease; }
-.gf-cloud > img { position: relative; display: block; filter: drop-shadow(0 3px 4px rgba(10, 14, 20, 0.3)); animation: gfBob 4.4s ease-in-out infinite; }
+.gf-cloud > img { position: relative; display: block; animation: gfBob 4.4s ease-in-out infinite; }
 @keyframes gfBob { 50% { transform: translate3d(0, -3px, 0); } }
 .gf-rain { position: absolute; left: 20%; right: 20%; top: 70%; height: 62px; overflow: hidden; opacity: 0; transition: opacity 0.5s ease; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
 .gf-rain::before { content: ""; position: absolute; left: 0; right: 0; top: -40px; height: 140px; background-image: radial-gradient(0.8px 5px at 8px 8px, rgba(226, 242, 250, 0.95), transparent), radial-gradient(0.7px 4px at 21px 25px, rgba(200, 228, 242, 0.9), transparent), radial-gradient(0.8px 5px at 33px 14px, rgba(226, 242, 250, 0.85), transparent), radial-gradient(0.7px 4px at 46px 33px, rgba(200, 228, 242, 0.9), transparent); background-size: 52px 40px; animation: gfRain 0.55s linear infinite; animation-play-state: paused; }

@@ -1371,9 +1371,14 @@ export const TOTAL_COMPENDIUM_TARGETS =
 
 /** Discoveries that count toward the Compendium bonus (the original item set + groves etc.).
  *  Phase 7 items are tracked in the Journal's Life Skills collection instead. */
+const counted = new WeakMap<string[], { of: number; n: number }>();
 export function compendiumCount(discoveredIds: string[]): number {
-  return (discoveredIds ?? []).filter((id) => {
-    const [prefix] = id.split(":");
+  if (!discoveredIds) return 0;
+  // Asked several times a tick, of a list that grows a few times a day.
+  const known = counted.get(discoveredIds);
+  if (known?.of === discoveredIds.length) return known.n;
+  const n = discoveredIds.filter((id) => {
+    const prefix = id.slice(0, id.indexOf(":"));
     if (prefix === "res" || prefix === "recipe" || prefix === "scroll" || prefix === "pill") {
       return LEGACY_COMPENDIUM_IDS.has(id);
     }
@@ -1381,6 +1386,8 @@ export function compendiumCount(discoveredIds: string[]): number {
     // counted too, so the bonus filled from hunting alone and the screen read "160/53").
     return prefix === "grove";
   }).length;
+  counted.set(discoveredIds, { of: discoveredIds.length, n });
+  return n;
 }
 
 export function getCompendiumMilestones(discoveredCount: number): {

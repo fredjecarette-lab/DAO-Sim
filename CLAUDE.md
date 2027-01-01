@@ -476,8 +476,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   gain an item (a shop, a drop, a chest) gets a line in `whereToFind`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
-- Looping motion rests after two minutes without a touch (`utils/idleMotion.ts`, `data-idle`; owner, 1 Jan 2027: 12 s was too soon), and after 20 s or 5 s once the phone says it is warm or
-  hot, or its battery saver is on (“make sure my phone does not burn up”: `DaoPhonePlugin.java`). What draws itself asks `frameGap()`: 60 a second in play, 30 once nobody touches it. **Every new endless loop joins the
+- Smooth before cool (owner, 1 Jan 2027: “I prefer a bit hotter phone and smooth fps”): whatever moves runs at a full 60 until it rests, never at 30. What draws itself steps by `FRAME_MS` from the
+  screen's own refresh (never a timer) and holds a `Pace` (`utils/idleMotion.ts`): late frames make it smaller, not slower. Looping motion rests after two minutes without a touch (`data-idle`; 12 s was too soon),
+  one minute once the phone says it is warm or its battery saver is on, 20 s when hot (`DaoPhonePlugin.java`). **Every new endless loop joins the
   `data-idle` list in index.css** (never `*`: entrances would stick); one that JS starts listens to `onMotionIdle`. At rest the Abode must draw 0 frames a second: one breathing figure left out kept it drawing for hours.
 - The tribulations' heaven is live (`fx/tempest.ts`, two WebGL canvases over the scene: cloud, smoke or haze behind, bolts, fire or wind in front; `minigames/useTempest.ts` raises one per dialog and hands it from the gathering to the trial).
   It fades past the arena so words and buttons read. Without WebGL or with reduced motion the drawn pieces (`tribulationPieces.tsx`) stand in: keep both working.

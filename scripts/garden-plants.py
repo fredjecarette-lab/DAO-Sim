@@ -129,15 +129,15 @@ def others():
     """for the minigame: a weed, a wilted plant; and the small cloud you call over the beds, in ink wash"""
     im = load('bloodvine'); a = np.asarray(im).astype(float); save(planted(put(wash(a[..., :3], np.ones(a.shape[:2]), ('#120c10', '#5e3d4c', '#d3a9a6')), a[..., 3]), 7), 'weed', 0, .84)
     im = load('mist_mint'); a = np.asarray(im).astype(float); w = put(wash(a[..., :3], np.ones(a.shape[:2]), ('#2a1f14', '#8a6c42', '#d9c08c')), a[..., 3]); W = Image.new('RGBA', (w.width * 2, w.height)); W.alpha_composite(w, (w.width // 2, 0)); w = W.transform(W.size, Image.AFFINE, (1, .55, -W.height * .55, 0, 1.3, -W.height * .3), Image.BICUBIC); w = w.crop(w.getbbox()); save(w, 'wilt', 0, .5)
-    cloud(); wing()
+    cloud(); wing(); wing('2', '#c8584e', '#fdeee2')
 
-def wing():
+def wing(n='', hue='#2f7f8c', pale='#e9f6ea'):
     """half a butterfly, its body at the left edge: the other half is this one turned over"""
     N = 240; y, x = np.mgrid[:N, :N] / N; th = lambda cx, cy, a, b, r: ((x - cx) * np.cos(r) + (y - cy) * np.sin(r)) ** 2 / a ** 2 + (-(x - cx) * np.sin(r) + (y - cy) * np.cos(r)) ** 2 / b ** 2
     up = 1 - th(.45, .32, .47, .235, -.52); lo = 1 - th(.34, .68, .33, .20, .72); d = np.maximum(up, lo); al = np.clip(d * 26, 0, 1); r = np.hypot(x, y - .5); an = np.arctan2(y - .5, x + .02)
-    c = H('#2f7f8c') + (H('#e9f6ea') - H('#2f7f8c')) * np.clip(1.15 - r * 1.25, 0, 1)[..., None]; edge = np.clip(1 - d / .30, 0, 1) ** 1.4; vein = np.clip(1 - np.abs(np.sin(an * 7)) / .10, 0, 1) * np.clip(r * 3 - .3, 0, 1) * .55; k = np.clip(edge + vein, 0, 1)[..., None]; c = c * (1 - k) + H('#1a2026') * k
+    c = H(hue) + (H(pale) - H(hue)) * np.clip(1.15 - r * 1.25, 0, 1)[..., None]; edge = np.clip(1 - d / .30, 0, 1) ** 1.4; vein = np.clip(1 - np.abs(np.sin(an * 7)) / .10, 0, 1) * np.clip(r * 3 - .3, 0, 1) * .55; k = np.clip(edge + vein, 0, 1)[..., None]; c = c * (1 - k) + H('#1a2026') * k
     for px, py in ((.72, .17), (.80, .28), (.52, .80)): s = np.clip(1 - np.hypot(x - px, y - py) / .05, 0, 1)[..., None] ** .5; c = c * (1 - s) + H('#f6e7b6') * s
-    b = np.clip(1.6 - np.hypot(x / .045, (y - .5) / .24) * 1.6, 0, 1); c = c * (1 - b[..., None]) + H('#1d1a18') * b[..., None]; put(c, np.maximum(al, b) * 255).resize((60, 60), Image.LANCZOS).save(f'{OUT}/wing.webp', quality=90, method=6)
+    b = np.clip(1.6 - np.hypot(x / .045, (y - .5) / .24) * 1.6, 0, 1); c = c * (1 - b[..., None]) + H('#1d1a18') * b[..., None]; put(c, np.maximum(al, b) * 255).resize((60, 60), Image.LANCZOS).save(f'{OUT}/wing{n}.webp', quality=90, method=6)
 
 def cloud():
     """an auspicious cloud: curled heads, each a wash of white with one brush line wound into it, over two streaming tails"""

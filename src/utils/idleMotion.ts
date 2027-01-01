@@ -5,14 +5,13 @@
 // ring step once a second instead of gliding. Nothing moves, so nothing is redrawn. The next touch wakes it all.
 //
 // How long that while is depends on the phone (owner, 1 Jan 2027: at 12 s things stopped while you were still looking,
-// but “make sure my phone does not burn up”): two minutes, much less once it says it is warm or its battery saver is on
-// (DaoPhonePlugin.java). What draws itself (fx/liquid.ts) also goes at half speed from EASE_MS on.
+// but “make sure my phone does not burn up”): two minutes, less once it says it is warm or its battery saver is on
+// (DaoPhonePlugin.java). Until it rests everything moves at full speed: “I prefer a bit hotter phone and smooth fps”.
 import { useSyncExternalStore } from "react";
 import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 
 /** Cool, warm (or the battery saver on), hot. */
-const REST_MS = [120_000, 20_000, 5_000] as const;
-const EASE_MS = 12_000;
+const REST_MS = [120_000, 60_000, 20_000] as const;
 let warmth: 0 | 1 | 2 = 0;
 let idle = false;
 let timer = 0;
@@ -58,9 +57,34 @@ export function phoneIs(s: PhoneState): void {
   if (!idle) settle();
 }
 
-/** The least time between two frames of what draws itself: sixty a second while you play, thirty once you only look on
- *  or the phone is warm. */
-export const frameGap = (): number => (warmth > 0 || Date.now() - touched > EASE_MS ? 33 : 16);
+/** What draws itself skips a screen refresh sooner than this after its last: sixty a second on a 60 or 120 Hz screen, ninety on
+ *  a 90 Hz one. Never a timer, which misses refreshes. */
+export const FRAME_MS = 10.5;
+
+/** Keeps what draws itself at full speed: when too many frames come late it is drawn a little smaller, never slower. */
+export class Pace {
+  /** Times the size it would be drawn at. */
+  size = 1;
+  private seen = 0;
+  private late = 0;
+  /** A frame, and how long after the last. True when the size changed. */
+  tick(ms: number): boolean {
+    if (ms > 200) {
+      // It had been asleep: full size again, the phone may be free by now.
+      const was = this.size;
+      if (ms > 1000) this.size = 1;
+      this.seen = this.late = 0;
+      return was !== this.size;
+    }
+    this.seen++;
+    if (ms > 21) this.late++;
+    if (this.seen < 60) return false;
+    const slow = this.late > 20 && this.size > 0.55;
+    if (slow) this.size *= 0.82;
+    this.seen = this.late = 0;
+    return slow;
+  }
+}
 
 export function startIdleMotion(): void {
   if (started || typeof window === "undefined") return;

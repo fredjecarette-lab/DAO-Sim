@@ -2,7 +2,7 @@
 // bright crest where it ends. One small WebGL shader draws every bar of it, each into its own canvas: the picture is
 // reckoned for the moment, so it never loops, and the whole top bar is about 35,000 pixels. It rests with the other
 // always-on motion (utils/idleMotion: two minutes without a touch), when the page is hidden and where it is scrolled away.
-import { frameGap, isMotionIdle, onMotionIdle } from "../utils/idleMotion";
+import { FRAME_MS, Pace, isMotionIdle, onMotionIdle } from "../utils/idleMotion";
 
 type Rgb = [number, number, number];
 /** One of the game's own, or any colour of its own (`#rrggbb`: a pill's brew). */
@@ -166,6 +166,8 @@ interface Bar {
   /** On the page, which a full-screen scene covers (utils/windowNav.ts). */
   page: boolean;
   dirty: boolean;
+  /** Its canvas, at the size it is laid out and drawn at. */
+  fit: () => void;
 }
 
 const bars = new Set<Bar>();
@@ -264,9 +266,11 @@ function paint(b: Bar, now: number): void {
   b.ctx.drawImage(board, 0, board.height - h, w, h, 0, 0, w, h);
 }
 
+const pace = new Pace();
 function frame(now: number): void {
   raf = 0;
-  window.clearTimeout(nap);
+  if (now - last < FRAME_MS) return wake();
+  if (pace.tick(now - last)) bars.forEach((b) => b.fit());
   const resting = still || isMotionIdle() || document.hidden;
   if (!resting) clock += Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -277,14 +281,7 @@ function frame(now: number): void {
     if (!resting || b.dirty || b.surge) paint(b, now);
     more = true;
   }
-  if (more && (!resting || [...bars].some((b) => b.seen && !(covered && b.page) && b.surge))) next(resting || [...bars].some((b) => b.surge) ? 16 : frameGap());
-}
-/** The next frame, no sooner than this: sixty a second is plenty on a 120 Hz screen too, and thirty when nobody touches
- *  it (utils/idleMotion.ts). It sleeps in between, so the phone does as well. */
-let nap = 0;
-function next(gap: number): void {
-  window.clearTimeout(nap);
-  nap = window.setTimeout(wake, gap - 9);
+  if (more && (!resting || [...bars].some((b) => b.seen && !(covered && b.page) && b.surge))) wake();
 }
 function wake(): void {
   if (!raf && typeof window !== "undefined") raf = requestAnimationFrame(frame);
@@ -306,17 +303,22 @@ export interface Liquid {
 
 /** Fill a canvas with it. The canvas is drawn at its laid-out size. */
 export function pourLiquid(canvas: HTMLCanvasElement, tone: LiquidTone, level: number, shape: LiquidShape = "bar"): Liquid {
-  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone: toneOf(tone), was: toneOf(tone), turned: 0, turnMs: 0, shape, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true };
+  const b: Bar = { canvas, ctx: canvas.getContext("2d")!, tone: toneOf(tone), was: toneOf(tone), turned: 0, turnMs: 0, shape, from: level, to: level, at: 0, ms: 0, surge: 0, seen: true, page: !!canvas.closest("[data-under-scene]"), dirty: true, fit: () => {} };
   bars.add(b);
-  const size = (w: number, h: number) => {
+  let w = 0;
+  let h = 0;
+  b.fit = () => {
     // Steam is soft: drawn small, it costs a quarter.
-    const dpr = shape === "steam" ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const dpr = shape === "steam" ? 1 : Math.min(2, window.devicePixelRatio || 1) * pace.size;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     b.dirty = true;
     wake();
   };
-  const ro = new ResizeObserver((e) => size(e[0].contentRect.width, e[0].contentRect.height));
+  const ro = new ResizeObserver((e) => {
+    ({ width: w, height: h } = e[0].contentRect);
+    b.fit();
+  });
   ro.observe(canvas);
   const io = new IntersectionObserver((e) => {
     b.seen = e[e.length - 1].isIntersecting;

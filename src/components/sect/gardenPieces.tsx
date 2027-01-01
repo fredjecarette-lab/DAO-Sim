@@ -87,8 +87,8 @@ export const GardenLife: React.FC = () => (
     {[0, 1].map((i) => (
       <span key={i} className={`gf-fly gf-fly-${i}`}>
         <span className="gf-wings">
-          <Img src={gardenArt("wing")} className="gf-wing" />
-          <Img src={gardenArt("wing")} className="gf-wing gf-wing-l" />
+          <Img src={gardenArt(i ? "wing2" : "wing")} className="gf-wing" />
+          <Img src={gardenArt(i ? "wing2" : "wing")} className="gf-wing gf-wing-l" />
         </span>
       </span>
     ))}

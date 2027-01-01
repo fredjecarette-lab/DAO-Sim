@@ -5,6 +5,7 @@
 // tribulation is fought (ten to twenty seconds), so it never warms the phone at rest. No WebGL: the games keep their
 // drawn pieces (minigames/tribulationPieces.tsx).
 
+import { FRAME_MS, Pace } from "../utils/idleMotion";
 export type TempestKind = "lightning" | "fire" | "wind";
 export interface TempestSpark {
   /** Where it is, from the middle of the arena, in half-widths of it (y down, as on the page). */
@@ -272,6 +273,7 @@ export class Tempest {
   private clock = Math.random() * 40;
   private last = 0;
   private raf = 0;
+  private pace = new Pace();
   private stage: Element | null = null;
   private box = { x: 0, y: 0, r: 0 };
   private goal = { x: 0, y: 0, r: 120 };
@@ -334,8 +336,8 @@ export class Tempest {
   private frame = (now: number): void => {
     if (!this.layers.length) return;
     this.raf = requestAnimationFrame(this.frame);
-    // Sixty a second is plenty, on a 120 Hz screen too.
-    if (document.hidden || now - this.last < 14) return;
+    if (document.hidden || now - this.last < FRAME_MS) return;
+    if (this.pace.tick(now - this.last)) this.measure = 0;
     this.draw(now);
   };
 
@@ -354,6 +356,7 @@ export class Tempest {
       this.layers.forEach((l, i) => {
         // The sky is soft, so it is drawn small; the light as sharp as the phone is, within reason.
         l.scale = i ? Math.min(dpr, 2, Math.sqrt(1.1e6 / Math.max(1, r.width * r.height))) : this.kind === "fire" ? Math.min(dpr, 1) : 0.5;
+        l.scale *= this.pace.size;
         const w = Math.round(r.width * l.scale);
         const h = Math.round(r.height * l.scale);
         if (l.canvas.width !== w || l.canvas.height !== h) Object.assign(l.canvas, { width: w, height: h });

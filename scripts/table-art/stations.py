@@ -4,7 +4,8 @@ black iron, fine gold. What is liquid in them (broth, molten metal, ink, a bath)
   python stations.py to=<repo> [names]                                             writes src/art/play
 DRAFT=.5 SPP=24 for a quick look. The places go in src/components/ui/Brew.tsx."""
 import sys
-from lib import *;from lib2 import finish,jade
+from lib import *;from inkwash import paint,halves
+from lib2 import finish,jade
 import cauldron as Q
 from cauldron import tube,smooth,kit,embers,worn,grain
 D=float(os.environ.get('DRAFT','1'));SPP=int(float(os.environ.get('SPP','110')));AL=np.linspace(0,2*np.pi,241)
@@ -200,6 +201,7 @@ def dummy():
         bpy.ops.mesh.primitive_cylinder_add(radius=.075,depth=.03,vertices=48,location=(X,-.232,z),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(G)
     light((0,0,0),.9);render('out/dummy.png')
 SIZE=dict(kitchen=640,forge=760,scribe=720,bathsand=900,firering=720,ice=720,skystone=200,drum=560,needle=200,bath=900,study=860,dummy=960)
+COLD=dict(ice=dict(calm=1.35,paper=(.93,1,1.04),line=.8),skystone=dict(calm=1.1,paper=(1,1,1)))   # ice and crystal keep their own light
 def split(src,cy,cx,rx,ry,dy):
     """what stands before you and what behind: cut along the near edge of the opening"""
     im=Image.open(src).convert('RGBA');w,h=im.size;x=(np.arange(w)+.5)/w;e=cy*h+dy*h+ry*h*np.sqrt(np.clip(1-((x-cx)/rx)**2,0,1));y=np.arange(h)[:,None]+.5;k=np.clip(y-e[None]+.5,0,1);a=np.asarray(im).astype(float);f=a.copy();f[...,3]*=k;b=a.copy();b[...,3]*=1-k*.999
@@ -211,9 +213,9 @@ if __name__=='__main__':
             p='out/%s.png'%n;d=a[0][3:]+'/src/art/play/'
             if n in('bath','bathsand','firering'):
                 sys.path.insert(0,'.');M=eval(open('out/%s.cut'%n).read());split(p,*M)
-                for q in('back','front'):print(n,q,finish('out/%s_%s.png'%(n,q),d+'%s_%s.webp'%(n,q),SIZE[n],ink=0 if q=='front' else .5,q=88))
+                finish('out/%s_front.png'%n,d+n+'_front.webp',SIZE[n],ink=0);halves(paint(p,None,SIZE[n]),d+n+'_front.webp',d+n+'_back.webp');print(n)
             elif n=='needle':
-                Image.open(p).rotate(90,expand=True).save('out/needle_h.png');print(n,finish('out/needle_h.png',d+n+'.webp',200,ink=.2,q=90))
-            else:print(n,finish(p,d+n+'.webp',SIZE[n],ink=.5,q=88))
+                Image.open(p).rotate(90,expand=True).save('out/needle_h.png');paint('out/needle_h.png',d+n+'.webp',200);print(n)
+            else:paint(p,d+n+'.webp',SIZE[n],**COLD.get(n,{}));print(n)
     else:
         for n in a:globals()[n]()

@@ -48,6 +48,25 @@ def load(name):
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
     return im.crop(im.getchannel('A').point(lambda v: 255 * (v > 24)).getbbox())
 
+def planted(im, seed, spread=None):
+    """set in the bed: the painted tussock goes under, and freshly turned earth is heaped round the stems, loose at its edge"""
+    a = np.asarray(im).copy(); h, w = a.shape[:2]; al = a[..., 3] > 60; rg = np.random.default_rng(seed)
+    # where it stands: the middle of what lies in its lowest tenth, and how wide the foot is a little above
+    foot = np.where(al[int(h * .90):].any(0))[0]; stem = np.where(al[int(h * .80):int(h * .84)].any(0))[0]; cx = (foot.min() + foot.max()) / 2; fw = foot.max() - foot.min()
+    W = min(w * 1.0, max(w * .34, fw * (spread or .92))); top = h * .875; mh = max(W * .20, h * .10); base = top + mh * .86; H2 = int(base + mh * .5) + 2; o = np.zeros((H2, w, 4)); o[:min(h, H2)] = a[:H2]; y, x = np.mgrid[:H2, :w].astype(float); u = (x - cx) / (W / 2)
+    n = ND.gaussian_filter1d(rg.normal(0, 1, w), 5); n /= n.std(); m = ND.gaussian_filter1d(rg.normal(0, 1, w), 11); m /= m.std()
+    crest = base - mh * np.sqrt(np.clip(1 - np.abs(u) ** 2.2, 0, 1)) + n[None] * h * .007; under = base + mh * .34 * np.sqrt(np.clip(1 - u ** 2, 0, 1)) + m[None] * h * .006
+    inside = np.clip(y - crest + .5, 0, 1) * np.clip(under - y + .5, 0, 1) * (np.abs(u) < 1)
+    o[..., 3] *= np.clip(crest + mh * .35 - y, 0, 1) * np.where(np.abs(u) < 1, 1, np.clip(base - mh * .55 - y, 0, 1))
+    soil = Image.open(f'{OUT}/wet.webp').convert('RGBA'); sw, sh = soil.size; soil = soil.crop((int(sw * .25), int(sh * .42), int(sw * .75), int(sh * .62))); q = np.asarray(soil.resize((w, max(8, round(w * soil.height / soil.width))), Image.LANCZOS)).astype(float)[..., :3]; q = np.concatenate([q, q[::-1]]); e = np.tile(q, (H2 // len(q) + 1, 1, 1))[:H2]
+    lit = np.clip(1.30 - (y - crest) / mh * .75 - u * .16, .55, 1.35)[..., None]; e = e * lit; line = (np.exp(-((y - crest - 1) / max(1.4, h * .004)) ** 2) * inside * np.clip(.62 + .3 * m[None], .2, 1))[..., None]; e = e * (1 - line) + np.array([24, 18, 14.]) * line
+    k = inside[..., None]; A = o[..., 3:4] / 255; oa = k + A * (1 - k); rgb = (e * k + o[..., :3] * A * (1 - k)) / np.maximum(oa, 1e-4)
+    # clods that rolled off it
+    im = Image.fromarray(np.dstack([rgb, oa * 255]).clip(0, 255).astype(np.uint8), 'RGBA'); from PIL import ImageDraw; d = ImageDraw.Draw(im)
+    for _ in range(9):
+        r = rg.uniform(.006, .014) * h; s = rg.choice([-1, 1]); px = cx + s * W / 2 * rg.uniform(.86, 1.08); py = base + rg.uniform(-.1, .30) * mh; d.ellipse((px - r * 1.3, py - r, px + r * 1.3, py + r), fill=(64, 50, 42, 255), outline=(26, 20, 16, 255), width=max(1, int(h * .003)))
+    return im.crop(im.getchannel('A').point(lambda v: 255 * (v > 24)).getbbox())
+
 def rooted(im):
     """the millet was painted as a tied sheaf: above the cord it grows out of a tuft of moss"""
     w, h = im.size; cut = round(h * .70); base = load('dew_grass'); base = base.crop((0, round(base.height * .86), base.width, base.height)); base = base.resize((round(w * .46), round(w * .46 * base.height / base.width)), Image.LANCZOS)
@@ -108,9 +127,17 @@ def save(im, crop, n, h, W=300, Hh=300):
 
 def others():
     """for the minigame: a weed, a wilted plant; and the small cloud you call over the beds, in ink wash"""
-    im = load('bloodvine'); a = np.asarray(im).astype(float); save(put(wash(a[..., :3], np.ones(a.shape[:2]), ('#120c10', '#5e3d4c', '#d3a9a6')), a[..., 3]), 'weed', 0, .8)
+    im = load('bloodvine'); a = np.asarray(im).astype(float); save(planted(put(wash(a[..., :3], np.ones(a.shape[:2]), ('#120c10', '#5e3d4c', '#d3a9a6')), a[..., 3]), 7), 'weed', 0, .84)
     im = load('mist_mint'); a = np.asarray(im).astype(float); w = put(wash(a[..., :3], np.ones(a.shape[:2]), ('#2a1f14', '#8a6c42', '#d9c08c')), a[..., 3]); W = Image.new('RGBA', (w.width * 2, w.height)); W.alpha_composite(w, (w.width // 2, 0)); w = W.transform(W.size, Image.AFFINE, (1, .55, -W.height * .55, 0, 1.3, -W.height * .3), Image.BICUBIC); w = w.crop(w.getbbox()); save(w, 'wilt', 0, .5)
-    cloud()
+    cloud(); wing()
+
+def wing():
+    """half a butterfly, its body at the left edge: the other half is this one turned over"""
+    N = 240; y, x = np.mgrid[:N, :N] / N; th = lambda cx, cy, a, b, r: ((x - cx) * np.cos(r) + (y - cy) * np.sin(r)) ** 2 / a ** 2 + (-(x - cx) * np.sin(r) + (y - cy) * np.cos(r)) ** 2 / b ** 2
+    up = 1 - th(.45, .32, .47, .235, -.52); lo = 1 - th(.34, .68, .33, .20, .72); d = np.maximum(up, lo); al = np.clip(d * 26, 0, 1); r = np.hypot(x, y - .5); an = np.arctan2(y - .5, x + .02)
+    c = H('#2f7f8c') + (H('#e9f6ea') - H('#2f7f8c')) * np.clip(1.15 - r * 1.25, 0, 1)[..., None]; edge = np.clip(1 - d / .30, 0, 1) ** 1.4; vein = np.clip(1 - np.abs(np.sin(an * 7)) / .10, 0, 1) * np.clip(r * 3 - .3, 0, 1) * .55; k = np.clip(edge + vein, 0, 1)[..., None]; c = c * (1 - k) + H('#1a2026') * k
+    for px, py in ((.72, .17), (.80, .28), (.52, .80)): s = np.clip(1 - np.hypot(x - px, y - py) / .05, 0, 1)[..., None] ** .5; c = c * (1 - s) + H('#f6e7b6') * s
+    b = np.clip(1.6 - np.hypot(x / .045, (y - .5) / .24) * 1.6, 0, 1); c = c * (1 - b[..., None]) + H('#1d1a18') * b[..., None]; put(c, np.maximum(al, b) * 255).resize((60, 60), Image.LANCZOS).save(f'{OUT}/wing.webp', quality=90, method=6)
 
 def cloud():
     """an auspicious cloud: curled heads, each a wash of white with one brush line wound into it, over two streaming tails"""
@@ -144,4 +171,4 @@ def grove():
 if __name__ == '__main__':
     if len(sys.argv) < 2: others(); grove()
     for c in sys.argv[1:] or PLANTS:
-        ripe, young, tall = stages(c); save(ripe, c, 3, tall); save(young, c, 2, tall * .72); save(sprout(c), c, 1, .36); print(c, [os.path.getsize(f'{OUT}/{c}_{n}.webp') for n in (1, 2, 3)])
+        ripe, young, tall = stages(c); i = list(PLANTS).index(c); save(planted(ripe, i), c, 3, tall); save(planted(young, i + 40), c, 2, tall * .76); save(planted(sprout(c), i + 80, 1.1), c, 1, .40); print(c, [os.path.getsize(f'{OUT}/{c}_{n}.webp') for n in (1, 2, 3)])

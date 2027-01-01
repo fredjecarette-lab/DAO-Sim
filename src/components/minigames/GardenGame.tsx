@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { haptic } from "./haptics";
 import { MinigameProps } from "./types";
 import { Sparkle } from "./craftPieces";
-import { Bed, Plant, RainCloud, Terrace, gardenArt } from "../sect/gardenPieces";
+import { Bed, BedFront, Plant, RainCloud, Terrace, gardenArt } from "../sect/gardenPieces";
 import type { CropKey } from "../../types/game";
 import "../sect/gardenStage.css";
 import "./gardenGame.css";
@@ -218,9 +218,10 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
                     <Plant key={`done-${last?.n}`} crop={crops[i]} stage={last?.need === "ripe" ? "Sprout" : "Growing"} index={i} fresh />
                   ) : (
                     <span key={t.need} className="gf-plant gf-grow">
-                      <span className="gd-plant absolute inset-0"><Picture id={t.need === "dry" ? "wilt_0" : "weed_0"} /></span>
+                      <span className="gf-sway"><Picture id={t.need === "dry" ? "wilt_0" : "weed_0"} /></span>
                     </span>
                   )}
+                  <BedFront soil={1} />
                   {last && (
                     <React.Fragment key={last.n}>
                       {last.need === "weed" && (

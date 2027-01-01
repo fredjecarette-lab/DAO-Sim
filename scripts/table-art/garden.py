@@ -5,7 +5,8 @@ terrace's retaining wall. Worn and mossy, like everything else that is worked on
   python garden.py to=<repo> [names]                      writes src/art/garden/<name>.webp"""
 import sys
 from lib import *
-from lib2 import finish,jade
+from lib2 import jade
+from inkwash import paint
 from cauldron import kit,worn,smooth,tube
 from stations import box,light,view
 A,B,N=1.28,.60,3.2
@@ -63,7 +64,7 @@ def bed3():
     # carved cloud scrolls along the near side
     for x0 in(-.78,-.26,.26,.78):
         for s in(-1,1):tube([(x0+s*(.05+.055*k*math.cos(k*5.2)),-B-.225,.115+.05*k*math.sin(k*5.2)) for k in np.linspace(.15,1,26)],.0075,K['gold'],4)
-    lit();render('out/bed3.png')
+    light((0,0,.2),.42);render('out/bed3.png')
 def soil(name,a,c,wet=0):
     SIGHT();m=mat('soil',srgb(a),.95 if not wet else .5,0,noise=(srgb(c),13,(1,1,1),1.5),bump=1.2);rr=np.linspace(0,1,150)**.8;th=np.linspace(0,2*np.pi,900);X,Y=rim(th,.055);R=rr[:,None]
     x=X[None]*R;y=Y[None]*R;rg=np.random.default_rng(2);Z=.165+.045*np.sin(y*21+.5*np.sin(x*3.1)+.3*np.sin(x*9))*np.clip((1-R)*7,0,1)+.03*(1-R**2)
@@ -85,23 +86,17 @@ def wall():
             s=rg.uniform(.8,1.25)*s0;rock(x+s,-.3+.1*row+rg.uniform(-.03,.03),z+rg.uniform(-.03,.03),s,ms[rg.integers(4)],rg,.98);x+=2*s*.93
     box((0,.62,.16),(9,1.3,.30),mat('earth',srgb('#1d1710'),.95,0,noise=(srgb('#40331f'),6,(1,1,1),1.3),bump=.8),.02)
     tufts([(x,-.06+rg.uniform(-.08,.05),.30,rg.uniform(1.2,2.3)) for x in np.arange(-3.8,3.9,.42)],9,24);light((0,0,0),1.1);render('out/wall.png')
-def ink(src,dst):
-    """from a carving to a painting: the light laid on in a few washes, the colour held back, the forms drawn round with a brush that presses and lifts"""
-    import scipy.ndimage as ND
-    im=Image.open(src).convert('RGBA');a=np.asarray(im).astype(float);al=a[...,3]/255;c=a[...,:3];w=ND.gaussian_filter(al,2)+1e-3
-    flat=np.dstack([ND.median_filter(c[...,i],7) for i in range(3)]);flat=np.dstack([ND.gaussian_filter(flat[...,i]*al,1.2)/(ND.gaussian_filter(al,1.2)+1e-3) for i in range(3)])
-    L=flat@[.3,.59,.11];q=L/255;steps=np.array([.05,.16,.30,.46,.64,.82]);soft=sum(1/(1+np.exp(-(q-t)*34)) for t in (steps[1:]+steps[:-1])/2)/5;wash=.06+.70*(.55*soft+.45*q)
-    hue=flat/np.maximum(L,8)[...,None];hue=1+(hue-1)*.78;tone=np.array([1.0,.985,.94]);o=wash[...,None]*255*hue*tone
-    # the paper's tooth, and the brush's pressure
-    rg=np.random.default_rng(1);tooth=ND.gaussian_filter(rg.normal(0,1,L.shape),1.1);tooth/=tooth.std();press=ND.gaussian_filter(rg.normal(0,1,L.shape),26);press=.5+.5*np.clip(press/press.std()*.5+.5,0,1)
-    o*=(1+.035*tooth)[...,None];g=ND.gaussian_filter(L*al+(1-al)*0,1.5);d=np.hypot(ND.sobel(g,0),ND.sobel(g,1));line=np.clip((d-55)/190,0,1)**.8*press
-    edge=np.clip(ND.grey_dilation(al,footprint=np.ones((5,5)))-ND.grey_erosion(al,footprint=np.ones((5,5))),0,1);line=np.maximum(line*.72,edge*press*.95)[...,None]
-    o=o*(1-line)+np.array([22,19,17.])*line;A=np.clip(al+edge*press*.9*(al<.5),0,1);Image.fromarray(np.dstack([o,A*255]).clip(0,255).astype(np.uint8),'RGBA').save(dst)
-SIZE=dict(bed0=460,bed1=460,bed2=460,bed3=460,dry=460,wet=460,wall=1080)
+def front(im):
+    """the curb's near side alone, to stand before what grows in the bed: cut along the inner edge of its lip"""
+    a=np.asarray(im).copy();h,w=a.shape[:2];import scipy.ndimage as ND;lab,_=ND.label(a[...,3]<128);hole=lab==lab[round(h*.52),w//2];xs=np.where(hole.any(0))[0];low=np.full(w,0.);low[xs]=h-1-np.argmax(hole[::-1][:,xs],0);low[:xs[0]]=low[xs[0]];low[xs[-1]+1:]=low[xs[-1]]
+    a[...,3]=(a[...,3]*(np.arange(h)[:,None]>low[None])).astype(np.uint8);return Image.fromarray(a,'RGBA')
+SIZE=dict(bed0=640,bed1=640,bed2=640,bed3=640,dry=640,wet=640,wall=1300)
 if __name__=='__main__':
     os.makedirs('out',exist_ok=True);a=sys.argv[1:]
     if a and a[0].startswith('to='):
-        for n in a[1:] or SIZE:ink('out/%s.png'%n,'out/%s_ink.png'%n)
-        for n in a[1:] or SIZE:print(n,finish('out/%s_ink.png'%n,a[0][3:]+'/src/art/garden/%s.webp'%n,SIZE[n],ink=0,q=86,sharp=40))
+        D=a[0][3:]+'/src/art/garden/'
+        for n in a[1:] or SIZE:
+            im=paint('out/%s.png'%n,None,SIZE[n],outline=0 if n in('dry','wet','wall') else 1,line=.8 if n in('dry','wet') else 1);im.save(D+n+'.webp',quality=88,method=6,alpha_quality=92)
+            if n[:3]=='bed':front(im).save(D+n+'_front.webp',quality=88,method=6,alpha_quality=92)
     else:
         for n in a:globals()[n]()

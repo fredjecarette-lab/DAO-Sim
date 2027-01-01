@@ -2,7 +2,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "../index.css";
-import { Bed, Plant } from "../components/sect/gardenPieces";
+import { Bed, BedFront, Plant } from "../components/sect/gardenPieces";
 import { CROPS } from "../data/gameData";
 import { artFor } from "../data/artRegistry";
 import { GardenField } from "../components/sect/GardenField";
@@ -55,6 +55,7 @@ const Lab: React.FC = () => (
           <div key={s} className="gf-cell" style={{ height: 112 }}>
             <Bed soil={i % 4} wet={j % 2 === 1} />
             <Plant crop={k} stage={s} index={i} />
+            <BedFront soil={i % 4} />
           </div>
         ))}
       </div>

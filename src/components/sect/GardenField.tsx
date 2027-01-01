@@ -2,7 +2,7 @@
 // had very basic graphics”; it was a small drawn scene over nine brown tiles that said the same again). Three terraces of beds
 // step down out of the hall's painting; each bed shows its soil's level in its curb, its crop at its true age, and its time.
 // Whoever tends the garden stands at the top with the companion beside them, and a small cloud goes from one growing bed to the
-// next and rains on it; tending sends it over them all. A harvest springs out of its bed and flies to the loot feed.
+// next and rains on it. Wind passes over the beds from the left, butterflies or fireflies are about. A harvest springs out of its bed and flies to the loot feed.
 // Transform and opacity only; the loops rest with the others (index.css, data-idle).
 import React, { useEffect, useRef, useState } from "react";
 import type { CropKey, GameState, PlotState } from "../../types/game";
@@ -17,7 +17,7 @@ import { InkIcon, cx } from "../ui";
 import { SeasonWeather } from "../seasons/SeasonWeather";
 import { PET_CORNER, SpiritPetFigure } from "../skills/SpiritPetFigure";
 import { boxIn, dropItems, play, puffs } from "../skills/sceneFx";
-import { Bed, Plant, RainCloud, Terrace, gardenArt } from "./gardenPieces";
+import { Bed, BedFront, GardenLife, Plant, RainCloud, Terrace, gardenArt } from "./gardenPieces";
 import "../world/huntStage.css";
 import "../skills/gatherStage.css";
 import "./gardenStage.css";
@@ -129,6 +129,7 @@ export const GardenField: React.FC<GardenFieldProps> = ({ plots, herbs, terraceL
         <div key={index} className="gf-cell gf-wild" aria-label={`Plot ${index + 1}: overgrown, cleared at Herb Terrace Lv.${plotUnlockTerrace(index)}`}>
           <Bed />
           <span className="gf-plant"><img src={gardenArt("weed_0")} alt="" draggable={false} decoding="async" className="gf-pic" /></span>
+          <BedFront />
           <span className="gf-tag">Terrace Lv.{plotUnlockTerrace(index)}</span>
         </div>
       );
@@ -150,6 +151,7 @@ export const GardenField: React.FC<GardenFieldProps> = ({ plots, herbs, terraceL
         <span ref={(el) => void (beds.current[index] = el)} className="gf-spot">
           <Bed soil={plot.level ?? 0} wet={Boolean(crop && plot.watered)} />
           {plot.crop ? <Plant key={`${plot.crop}-${stage}`} crop={plot.crop} stage={stage} index={index} fresh={settled} /> : <span className="gf-add"><InkIcon name="plus" size={15} /></span>}
+          {plot.crop && <BedFront soil={plot.level ?? 0} />}
         </span>
         <span className="gf-tag">
           {grade && <b className="gf-grade" style={{ background: grade.color }} title={`Expected quality: ${grade.grade}`}>{grade.short}</b>}
@@ -178,6 +180,7 @@ export const GardenField: React.FC<GardenFieldProps> = ({ plots, herbs, terraceL
             {row.map(bed)}
           </div>
         ))}
+        <GardenLife />
         <RainCloud ref={cloud} raining={raining} />
         <div ref={fx} aria-hidden="true" className="gs-fx pointer-events-none absolute inset-0 z-[7]" />
       </div>

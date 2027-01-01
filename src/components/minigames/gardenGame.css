@@ -1,11 +1,11 @@
 /* The Herb Terraces' minigame (GardenGame.tsx): two terraces of the garden's own beds (sect/gardenPieces.tsx). Transform and opacity only. */
-.gg-stage { --gf-lit: 1.05; --gf-mist: #56645f; --gf-ink: #1d2b26; --gf-grove: .62; background: linear-gradient(#77857e, #4a5753 55%, #333f3c); }
+.gg-stage { --gf-lit: 1.05; --gf-mist: #56645f; --gf-ink: #1d2b26; --gf-grove: .62; --gf-veil: .25; background: linear-gradient(#77857e, #4a5753 55%, #333f3c); }
 .gg-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 146px; }
 .gg-row:first-of-type { margin-top: 34px; }
 .gg-row .gf-wall { height: 78px; }
 .gg-row .gf-grove { top: -4px; height: 120px; -webkit-mask-size: auto 120px; mask-size: auto 120px; }
 .gg-row .gf-bed { bottom: 26px; }
-.gg-row .gf-plant { bottom: 53px; width: 104px; height: 104px; margin-left: -52px; }
+.gg-row .gf-plant { --gf-size: 102px; bottom: 44px; }
 .gg-cell { position: relative; }
 .gg-cell > * { pointer-events: none; }
 .gg-hint { position: absolute; left: 50%; bottom: 8px; min-width: 58px; height: 20px; padding: 0 8px; border-radius: 6px; transform: translateX(-50%); background: #1d1f22; color: #efe9da; font-size: 11.5px; font-weight: 600; line-height: 20px; text-align: center; white-space: nowrap; transition: opacity 200ms ease; }

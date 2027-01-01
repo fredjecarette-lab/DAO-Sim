@@ -69,6 +69,8 @@
   --paper-noise: image-set(url("./art/paper-noise.webp") 1.5x);
   /* Soft ink-wash clouds, like mist in a shan-shui painting (baked turbulence, tiled). */
   --ground: url("./art/ground_day.webp");
+  /* Its colour along the top, for a strip that things scroll under. */
+  --ground-top: #e3e1dd;
   /* The stone panels are cut from: pale jade by day, blue-black marble by night, a few long hairs of gold in both. */
   --marble: url("./art/marble_day.webp");
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */

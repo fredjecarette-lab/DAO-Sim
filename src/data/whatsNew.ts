@@ -158,7 +158,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         glyph: "門",
         title: "A gate for every realm",
         what: "Each realm now opens in its own way as you arrive: ridges in cloud, a lotus, bamboo, black glass, an eclipse, and five more.",
-        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once.", "It opens again after an hour away from that realm."],
+        how: ["Visit a maiden’s realm from the **Realms** tab. A tap opens the gate at once.", "It opens again after half an hour away from that realm."],
       },
       {
         id: "ascending",

@@ -349,5 +349,13 @@
 /* Windows are the same stone, a shade deeper so the tiles on them still stand out. */
 :root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { background: linear-gradient(rgba(226, 223, 214, 0.5), rgba(226, 223, 214, 0.5)), var(--marble) 35% 20% / 760px, var(--sleek-card); }
 :root[data-ui="sleek"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --sleek-well: color-mix(in srgb, #281e0a 4%, var(--stone)); }
-:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --sleek-well: color-mix(in srgb, #ece6d8 6%, var(--stone)); }
+:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) { --stone: #24262f; --sleek-well: color-mix(in srgb, #dfe2ee 6%, var(--stone)); }
+/* One colour for everything let into the stone: figures, trays, tiles. In a tray the chosen one stands out of it. */
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet) :is(.bg-paper-4, [class*="rounded"][class*=" bg-paper-4/"], [class*="rounded"][class*=" bg-paper-2/"]) { background-color: var(--sleek-well); }
+:root[data-ui="sleek"] :is(.ui-panel, .ui-sheet) [role="radiogroup"] > :is([aria-checked="true"], [aria-selected="true"]).bg-paper-4 { background-color: color-mix(in srgb, #fff 70%, var(--stone)); }
+:root[data-ui="sleek"][data-theme="dark"] :is(.ui-panel, .ui-sheet) [role="radiogroup"] > :is([aria-checked="true"], [aria-selected="true"]).bg-paper-4 { background-color: color-mix(in srgb, #dfe2ee 17%, var(--stone)); }
+/* By day gold words on the stone are a shade deeper, to read as easily as the rest. */
+:root[data-ui="sleek"]:not([data-theme="dark"]) :is(.ui-panel, .ui-sheet, .story-tile, .log-row, .level-peek) .text-gold { color: #8b6a25; }
+/* Nothing smaller than this is read on a phone. */
+:root[data-ui="sleek"] :is(.text-\[9px\], .text-\[9\.5px\], .text-\[10px\]) { font-size: 10.5px; }
 :root[data-ui="sleek"]:not([data-theme="dark"]) .ui-sheet { --stone: #efece5; }

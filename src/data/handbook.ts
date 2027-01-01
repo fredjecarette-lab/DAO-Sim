@@ -592,7 +592,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "First comes the **hall’s own work**, up to +45% and always in full: brewing, forging, scribing, cooking and study speed in those halls, drills and tempering at the Training Grounds, crops in the Garden, gathering at the Spirit Vein, sooner talks from the Inner Pavilion, more Order a day from the Shadow Hall’s informants, and guests who reach the Mountain Gate sooner.",
           "**Ask kindly**: a little Qi (+4–6%), and their Affection and Trust rise (you lean Righteous).",
           "**Order by decree**: ×1.2 output and builds 6% faster, but they grow Awed and their heart leans to Shadow (you lean Demonic).",
-          "The masters’ **Qi** is summed over every hall and capped at **+150%** (their stones at 12/s). A hall’s Master line shows what that appointment really adds: once the cap is reached it reads “Qi at cap (+150%)”: choose then by the hall’s own work.",
+          "The masters’ **Qi** is summed over every hall and capped at **+150%** (their stones at 12/s). A hall’s Master line names the hall’s own work first; the choice of a Master lists everything the appointment really adds, and reads “Qi at cap (+150%)” once the cap is reached: choose then by the hall’s own work.",
           "Companions sometimes **petition** to run a hall; granting it pays stones and Qi. A new petition comes with each sect day, and you can ask to hear one more each day. A companion's first appointment to a hall pays the bond reward; moving her later only changes what the hall gets.",
         ],
       },

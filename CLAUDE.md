@@ -352,7 +352,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   pulse. Its styles are in index.html, so it turns before the app has loaded.
 - Entering a maiden's realm (owner, 31 Dec 2026: “a unique transition per realm … sleek and elegant”, “not too tacky”): `world/RealmGate.tsx` + `realmGate.css`, one gate each (ridges in cloud,
   a lotus, bamboo, frost, a sword stroke, jade doors, an edict, an orrery, an eclipse, velvet) in one composition: gate above, name and journey line below, one quiet gesture, then it opens
-  onto the hall behind it. It plays again once you have been away from that realm for an hour (`lately`, RealmHall.tsx; kept on the phone); a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
+  onto the hall behind it. It plays again once you have been away from that realm for half an hour (`lately`, RealmHall.tsx; owner, 1 Jan 2027; kept on the phone); a tap opens at once. Pieces `src/art/gates` from `scripts/table-art/gates.py`; transform and opacity only, no live blur. See them with
   `/realms-lab.html?v=hall&realm=<id>&journey`. A new realm needs a gate in `GATE`.
 - The same kind of opening stands at a few thresholds only (owner, 1 Jan 2027: “see if we need this type of stuff anywhere else to make it cohesive … opening the books”): a **book** (every companion's and the
   Chronicle: `companions/BookOpening.tsx`; one binding, `BookCover`, for the shelf tile and the book that opens; call `bookTakenFrom(el)` on the tap; cloth is shade alone over the book's ink, `src/art/books` from

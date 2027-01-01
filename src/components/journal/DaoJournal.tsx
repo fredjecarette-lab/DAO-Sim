@@ -82,9 +82,8 @@ const DaoJournalView: React.FC<DaoJournalProps> = ({
       title="Dao Journal"
       bodyRef={bodyRef}
       toolbar={
-        // A solid strip under the mountain art (the labels were faint on the painting); the five tabs
-        // share the width so none is cut off or scrolls out of sight.
-        <div className="sticky top-0 z-10 -mx-1 mb-3 rounded-xl border border-[color:var(--hairline)] bg-paper-2 px-1 shadow-sm">
+        // The tab row of every page, kept in view on a solid strip; the five tabs share the width so none is cut off.
+        <div className="sticky top-0 z-10 -mx-4 mb-4 bg-[color:var(--ground-top)] px-3">
         <RibbonTabs<JournalTab>
           label="Journal sections"
           value={tab}

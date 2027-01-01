@@ -562,7 +562,7 @@ export const SleekCraftRow: React.FC<{
         className={cx(
           "grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1",
           // A locked row fades, but not its "Needs …" line: faded grey on faded grey read at 2.6:1 in dark mode.
-          dim && "[&>*:not([data-need])]:opacity-60"
+          dim && "[&>*:not([data-need])]:opacity-75"
         )}
       >
         <div className="col-start-1 self-start" style={{ gridRow: tags ? "1 / span 2" : "1" }}>

@@ -479,8 +479,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     {/* Your Lotus Toad, if you have it, keeps the cave company */}
                     <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
                     <div className="absolute bottom-3 left-3.5 right-[72px]">
-                      <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
-                        Method · {activeTech.name}
+                      <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-[#efd9a6] [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+                        {activeTech.name}
                       </p>
                       <h2 className="font-heading text-[22px] font-bold leading-tight text-[#faf3e3]">
                         Immortal Cave Abode

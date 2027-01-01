@@ -88,9 +88,9 @@ const LOOT_FLOOR_PX = 50;
 type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
 /** Realms whose hall has already stamped her medallion in this session: after the first time it stands still. */
 const SEALED = new Set<string>();
-/** When you were last in each realm's hall (on this phone, not in the save): its gate opens again after an hour away
+/** When you were last in each realm's hall (on this phone, not in the save): its gate opens again after half an hour away
     (owner, Jan 2027); back from a talk or her page, you walk straight in. */
-const GATE_REST_MS = 60 * 60 * 1000;
+const GATE_REST_MS = 30 * 60 * 1000;
 const THERE_KEY = "fated-dao:realm-there";
 const there: Record<string, number> = (() => {
   try {

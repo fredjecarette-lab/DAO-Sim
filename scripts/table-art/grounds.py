@@ -122,7 +122,7 @@ def marble(night, n=1024):
     gold = np.clip(S[0][0]*(.25+.75*S[0][1])+S[1][0]*S[1][1]*.85+S[2][0]*S[2][1]*.6, 0, 1); glow = np.clip(S[0][2]*(.3+.7*S[0][1])+S[1][2]*S[1][1]*.7, 0, 1)
     drift = blur_tile(fbm(u*2+bend*1.5, v*2+bend2*1.5, np.random.default_rng(5), per=(2, 2), oct=6), 5); clouds = ss(.28, .72, drift)+.20*(F(6, 9, 5)-.5); bright = .5+.5*F(12, 6, 6)
     if night:
-        a, b = np.array((26, 28, 36))/255, np.array((38, 41, 52))/255; img = a+(b-a)*clouds[..., None]-(glow*.012)[..., None]; g = np.array((205, 168, 98))/255; k = gold*.50*bright
+        a, b = np.array((26, 28, 36))/255, np.array((38, 41, 52))/255; img = a+(b-a)*clouds[..., None]-(glow*.012)[..., None]; g = np.array((205, 168, 98))/255; k = gold*.37*bright
     else:
         a, b = np.array((244, 243, 238))/255, np.array((253, 252, 248))/255; img = a+(b-a)*clouds[..., None]-(glow*.014)[..., None]*np.array((1, .8, .85)); g = np.array((186, 152, 92))/255; k = gold*.46*bright
     img = img*(1-k[..., None])+g*k[..., None]; img += np.random.default_rng(3).normal(0, .0022, (n, n))[..., None]; return np.clip(img, 0, 1)

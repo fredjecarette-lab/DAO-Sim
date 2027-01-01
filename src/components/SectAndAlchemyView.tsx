@@ -104,6 +104,13 @@ import { AlchemyPanel } from "./sect/AlchemyPanel";
 import { BuildFirstNotice, HallTile, HallTiles } from "./sect/SectParts";
 
 /** Sect screens: "city" is the map; every other value is a building's own screen. */
+/** On the hall's header: its own work first, and a second fact only where both fit whole (the picker lists them all). */
+const masterBrief = (line: string): string => {
+  const facts = line.split(" · ").filter((f) => !f.includes("at cap"));
+  const two = facts.slice(0, 2).join(" · ");
+  return two.length <= 34 ? two : facts[0];
+};
+
 export type SectSubView =
   | "city"
   | "farm"
@@ -1104,7 +1111,7 @@ const BuildingScreen: React.FC<
                     <TierBadge tier={masterFit.tier} />
                   </span>
                   <span className="block truncate text-[11.5px] text-jade" title={masterLabel}>
-                    {hallMasterRealLine(game, buildingId, masterComp, game.buildingMasters?.[buildingId]?.mode)}
+                    {masterBrief(hallMasterRealLine(game, buildingId, masterComp, game.buildingMasters?.[buildingId]?.mode))}
                   </span>
                 </span>
                 <span className="shrink-0 text-[12.5px] font-semibold cta-link text-vermilion">Change ›</span>

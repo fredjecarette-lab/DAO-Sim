@@ -24,7 +24,7 @@ export const ItemLink: React.FC<{
       tabIndex={0}
       onClick={open}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && open(e)}
-      className={cx("cursor-pointer", !chip && "underline decoration-dotted underline-offset-2", className)}
+      className={cx("tap-40 cursor-pointer", !chip && "underline decoration-dotted underline-offset-2", className)}
     >
       {children}
     </span>

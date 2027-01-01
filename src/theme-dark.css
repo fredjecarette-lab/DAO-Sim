@@ -29,6 +29,7 @@
   --thread: rgba(208, 171, 92, 0.38);
   --hairline: rgba(236, 230, 216, 0.12);
   --ground: url("./art/ground_night.webp");
+  --ground-top: #0a0c13;
   --marble: url("./art/marble_night.webp");
   /* The light theme's paper fibres read as scratches on the dark lacquer: no grain in the dark. */
   --grain: none;

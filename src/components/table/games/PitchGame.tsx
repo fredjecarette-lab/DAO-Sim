@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { pitchCue } from "../../../game/tableGames/cues";
+import { EAR, EAR_HALF, MOUTH, pitchThrow } from "../../../game/tableGames/pitch";
 import { artFor } from "../../../data/artRegistry";
 import type { Side } from "../../../game/tableGames/types";
 import { capturePointer, haptic } from "../../minigames/haptics";
@@ -12,10 +13,6 @@ const ARROWS = 5;
 const G = 2.1;
 const HAND = { x: 0.2, y: 0.76 };
 const FLOOR = 0.95;
-/** The mouth of the vase, its two ears (from its middle), in fractions of the field's height. */
-const MOUTH = 0.05;
-const EAR = 0.105;
-const EAR_HALF = 0.026;
 const VASE_TOP = 0.56;
 
 interface Stuck {
@@ -128,15 +125,14 @@ export const PitchGame: React.FC<TableGameProps> = ({ skill, name, companionId, 
     raf.current = requestAnimationFrame(step);
   };
 
-  // Their throw: the right one, with a hand that shakes less the better they play.
+  // Their throw: as good as they play (pitchThrow), on an arc that is never twice the same.
   useEffect(() => {
     if (turn !== 2 || flying || over || paused) return;
     const t = window.setTimeout(() => {
-      const aim = Math.random() < 0.12 + skill * 0.3 ? pot + (Math.random() < 0.5 ? EAR : -EAR) : pot;
+      const aim = pot + pitchThrow(skill, Math.random);
       const vy = -(1.32 + Math.random() * 0.12);
       const air = (-vy + Math.sqrt(vy * vy + 2 * G * (VASE_TOP - hand.y))) / G;
-      const shake = (Math.random() + Math.random() + Math.random() - 1.5) * (0.24 - skill * 0.17);
-      fly((aim - hand.x) / air + shake / air, vy, 2);
+      fly((aim - hand.x) / air, vy, 2);
     }, 900 + Math.random() * 500);
     return () => window.clearTimeout(t);
   }, [turn, flying, over, paused]); // eslint-disable-line react-hooks/exhaustive-deps

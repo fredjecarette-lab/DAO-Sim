@@ -104,11 +104,12 @@ function search(b: DrBoard, side: Side, depth: number, alpha: number, beta: numb
   return best;
 }
 
+/** Her move. The board is small and captures are forced, so one slip is dear: she looks less far here than elsewhere. */
 export function drPick(b: DrBoard, side: Side, skill: number, rng: Rng): DrMove | null {
   const ms = drMoves(b, side);
   if (!ms.length) return null;
-  if (rng() < 0.3 * (1 - skill)) return ms[Math.floor(rng() * ms.length)];
-  const depth = 1 + Math.round(skill * 4);
+  if (rng() < 0.62 * (1 - skill) ** 1.6) return ms[Math.floor(rng() * ms.length)];
+  const depth = Math.round(skill * 4);
   let best = ms[0];
   let top = -Infinity;
   for (const m of ms) {

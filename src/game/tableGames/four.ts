@@ -77,7 +77,7 @@ export function fourPick(b: FourBoard, side: Side, skill: number, rng: Rng): num
   const wins = cols.find((c) => fourLine(fourDrop(b, c, side)!));
   if (wins !== undefined) return wins;
   const block = cols.find((c) => fourLine(fourDrop(b, c, other)!));
-  if (block !== undefined && rng() < 0.55 + skill * 0.45) return block;
+  if (block !== undefined && rng() < 0.5 + skill * 0.5) return block;
   if (rng() < 0.32 * (1 - skill)) return cols[Math.floor(rng() * cols.length)];
   const depth = 1 + Math.round(skill * 4);
   let best = cols[0];

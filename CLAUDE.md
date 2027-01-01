@@ -295,6 +295,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.
+- How strong they play (owner, 1 Jan 2027: “sometimes difficult, sometimes I want to be able to win”): `tableSkill` (`game/gameTable.ts`): a base by their best, plain or worst game (`love`/`poor` in their words; everyone
+  who is no maiden in `FRIEND_HAND`, data/tables/index.ts; named on the tile), a little form each round, and easing by losses in a row. A casual player should win about half at their best, more at a plain game, 60 to 80% at their
+  worst: after touching an opponent, measure with `npx tsx scripts/table-odds.ts <game>` (a minute each; never guess). Crane Flight's mark follows the same skill.
 - How to play (owner, 31 Dec 2026: “If you don’t know shogi? I was also a bit confused with the mahjong”): `data/tables/rules.ts` (a goal, a few things to see, one true tip; `RULES_FIRST` open by themselves once),
   drawn with the real pieces by `table/games/RulesSheet.tsx` (the **?** in a game's header; `paused` holds the game, and a new game must honour it). A tapped dark tile says why it stays; a chosen shogi piece says how it steps (`SHOGI_HOW`, tested against the rules).
 - Gossip at the maidens' tables (owner, 30 Dec 2026: “it is kinda gossip hour as well … keep things fresh every time with a big library. And it knows about what

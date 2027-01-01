@@ -7862,6 +7862,26 @@ test("the table's games follow their rules and always come to an end", async () 
       if (size === "court") assert.ok(!S.shogiInCheck(st, mover));
     }
   }
+  // The better hand wins more, and the worst can be beaten: measured, not guessed (owner: “sometimes difficult … sometimes I want to win”).
+  const draughtsWon = (you: number, her: number) => {
+    let won = 0;
+    for (let n = 0; n < 60; n++) {
+      let bd = D.drStart();
+      let who: 1 | 2 = 1;
+      for (let k = 0; k < 120; k++) {
+        const m = D.drPick(bd, who, who === 1 ? you : her, rng);
+        if (!m) { won += who === 2 ? 1 : 0; break; }
+        bd = D.drApply(bd, m);
+        who = who === 1 ? 2 : 1;
+      }
+    }
+    return won / 60;
+  };
+  assert.ok(draughtsWon(0.4, 0) > 0.6, "draughts: after losses they can be beaten");
+  assert.ok(draughtsWon(0.4, 0.9) < 0.45, "draughts: at their best they are a fight");
+  const P = await import("../src/game/tableGames/pitch");
+  const arrow = (s: number) => Array.from({ length: 4000 }, () => P.pitchPoints(P.pitchThrow(s, rng)) as number).reduce((a, x) => a + x, 0) / 4000;
+  assert.ok(arrow(0.12) < 0.8 && arrow(0.64) > 1.15, "pitch-pot: a bad thrower misses, a good one does not");
   // Tiles: every wall can be cleared or shuffled until it is.
   for (let i = 0; i < 6; i++) {
     let all = L.tilesStart(rng);
@@ -7997,7 +8017,15 @@ test("the table pays five rounds a day, remembers what you said and grants a wis
   assert.equal(her().affection, before + T.TABLE_TUNING.paidADay * 1);
   assert.equal(T.tableProgress(g, "yunxi").won, 8);
   assert.ok(T.roundPays(g, "yunxi", "won", now + 86_400_000), "paid again tomorrow");
-  assert.ok(T.tableSkill(g, words, "four") > T.tableSkill(f, words, "four"));
+  // Eased by losses, warmed by wins; at their best a fight, at their worst a game you can win.
+  const run = (n: number, won = 9) => ({ ...g, tables: { ...g.tables, yunxi: { ...T.tableProgress(g, "yunxi"), won, lost: 0, drawn: 0, run: { four: n, crane: n, tiles: n } } } });
+  for (let k = 0; k < 9; k++) {
+    const at = (n: number, game: "crane" | "tiles" | "four") => T.tableSkill(run(n, k), words, game);
+    assert.ok(at(0, "crane") > at(0, "four") && at(0, "four") > at(0, "tiles"), "best, plain, worst");
+    assert.ok(at(-1, "four") < at(0, "four") + 1e-9 && at(-3, "four") <= 0.05, "three losses and they are easy on you");
+    assert.ok(at(3, "crane") <= 0.9);
+  }
+  assert.ok(new Set(Array.from({ length: 9 }, (_, k) => T.tableSkill(run(0, k), words, "four"))).size > 5, "no two rounds alike");
   // Her first wish slips out, and is granted once, for stones.
   const w = T.nextWish(g, words)!;
   assert.equal(T.grantWish(g, "yunxi", w.id), null, "not before you know it");

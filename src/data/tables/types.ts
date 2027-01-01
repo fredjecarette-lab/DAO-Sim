@@ -55,7 +55,7 @@ export interface TableWish {
 
 export interface TableWords {
   id: string;
-  /** The games they play best (1–2), and the one they are hopeless at. A light table leaves both out. */
+  /** The games they play best (1–2), and the one they are hopeless at. A light table leaves both out (FRIEND_HAND in index.ts has them). */
   love?: TableGame[];
   poor?: TableGame;
   /** What they say when you pick each game (6–20 words). A light table has `pitch` alone. */

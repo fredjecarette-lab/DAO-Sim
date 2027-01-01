@@ -18,6 +18,41 @@ import { friendOf } from "./friends";
 
 export type { TableAsk, TableGame, TableMood, TableReply, TableTalk, TableWish, TableWords } from "./types";
 
+/** What everyone who is not a realm maiden is good at, or hopeless at, as their own words for the game have it. */
+const FRIEND_HAND: Record<string, Pick<TableWords, "love" | "poor">> = {
+  baizhan: { love: ["draughts"] },
+  duguxue: { love: ["draughts"], poor: "pitch" },
+  guwen: { love: ["pitch"] },
+  hanfeng: { love: ["draughts"] },
+  huaqian: { love: ["pitch"] },
+  lingxiao: { love: ["shogi"] },
+  linyue: { love: ["tiles"], poor: "pitch" },
+  liuqing: { love: ["tiles"] },
+  luchen: { poor: "four" },
+  meiying: { love: ["tiles"] },
+  mingyue: { love: ["pitch"], poor: "crane" },
+  moqing: { love: ["draughts"] },
+  qingcheng: { love: ["pitch"] },
+  qingmo: { poor: "shogi" },
+  qingxue: { love: ["pitch"] },
+  qinshuang: { poor: "four" },
+  ruoxi: { love: ["draughts"] },
+  shenlian: { love: ["pitch"] },
+  shenyi: { poor: "crane" },
+  shuyao: { love: ["pitch"] },
+  sutang: { love: ["tiles"] },
+  tieshan: { poor: "pitch" },
+  waner: { love: ["four"] },
+  xiewuyou: { love: ["shogi"] },
+  xiuyin: { love: ["four"] },
+  yanfeiyan: { love: ["pitch"], poor: "shogi" },
+  yanluo: { love: ["shogi"] },
+  yanming: { poor: "four" },
+  yaoling: { love: ["crane"], poor: "pitch" },
+  yingxue: { love: ["pitch"] },
+  zhaolinyu: { love: ["tiles"] },
+};
+
 export const TABLES: TableWords[] = [
   TABLE_YUNXI,
   TABLE_CHILIAN,
@@ -32,7 +67,7 @@ export const TABLES: TableWords[] = [
   // Everyone else's light table, with the second game of theirs (friends/<id>.ts).
   ...[...LIGHT_A, ...LIGHT_B, ...LIGHT_C, ...LIGHT_D].map((t) => {
     const f = friendOf(t.id);
-    return f ? { ...t, pick: { ...t.pick, [f.game]: f.pick } } : t;
+    return f ? { ...t, ...FRIEND_HAND[t.id], pick: { ...t.pick, [f.game]: f.pick } } : t;
   }),
 ];
 

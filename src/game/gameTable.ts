@@ -114,11 +114,18 @@ export const isLate = (now: number): boolean => {
   return h >= 20 || h < 5;
 };
 
-/** How well they play this game with you now (0..1): what they are good at, easing after your losses, warming after wins. */
+/** Nobody plays alike twice: a sharp round, a dreamy one, in no order you would notice. */
+const FORM = [0, 0.1, -0.12, 0.04, -0.08, 0.14, -0.04, 0.08, -0.14];
+/** How well they play this game with you now (0..1): what they are good at, their form this round, easing after your
+ *  losses (never in top form then), warming after wins. Owner, 1 Jan 2027: “sometimes difficult, sometimes I want to be
+ *  able to win”; the odds this gives are measured in the tests. */
 export function tableSkill(state: GameState, words: TableWords, game: TableGame): number {
-  const base = words.love?.includes(game) ? 0.62 : words.poor === game ? 0.15 : 0.4;
-  const run = tableProgress(state, words.id).run?.[game] ?? 0;
-  return Math.max(0.05, Math.min(0.85, base + (run > 0 ? Math.min(3, run) * 0.06 : Math.max(-3, run) * 0.13)));
+  const base = words.love?.includes(game) ? 0.64 : words.poor === game ? 0.12 : 0.38;
+  const p = tableProgress(state, words.id);
+  const run = p.run?.[game] ?? 0;
+  const form = FORM[(p.won + p.lost + p.drawn + words.id.length) % FORM.length];
+  const now = run < 0 ? Math.min(0, form) + Math.max(-3, run) * 0.16 : form + Math.min(3, run) * 0.06;
+  return Math.max(0, Math.min(0.9, base + now));
 }
 
 const nth = <X,>(list: readonly X[] | undefined, n: number): X | undefined => (list?.length ? list[((n % list.length) + list.length) % list.length] : undefined);

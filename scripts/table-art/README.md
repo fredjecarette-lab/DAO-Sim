@@ -62,4 +62,4 @@ box), then `python stations.py to=<repo> [names]`; the bath, its sand and the ri
 
 `workshops.py` builds the room each craft stands in (`skills/CraftStage.tsx`) round that station: floor, walls and what hangs there, seen from as high as the station was, its model
 standing there unseen so its shadow and its fire's light fall on the boards. `python workshops.py [alchemy cooking forge scribe]` renders each twice (fire lit, fire out; about 10 minutes for all four; `SEE=1` leaves the
-station in), `python workshops.py to=<repo> [names]` paints them into `src/art/rooms` and prints how far each reaches from its station's middle (`ROOM`).
+station in), `python workshops.py to=<repo> [names]` draws them in ink (`brush`: contours along the real shapes, pale washes, mist, colour for what glows, like the regions' paintings behind the gathering) into `src/art/rooms` and prints how far each reaches from its station's middle (`ROOM`).

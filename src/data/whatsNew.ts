@@ -41,7 +41,7 @@ export const WHATS_NEW: NewsUpdate[] = [
         id: "workshops",
         glyph: "坊",
         title: "Four workshops",
-        what: "The kitchen, the apothecary, the smithy and the scribe’s room are built now, boards, beams and all, and your station stands in the middle of its own. Its fire lights the floor and the walls while you work, and goes out when you rest.",
+        what: "The kitchen, the apothecary, the smithy and the scribe’s room are drawn in ink now, boards, beams and all, and your station stands in the middle of its own. Its fire lights the floor and the walls while you work, and goes out when you rest.",
         how: ["Start any work at the **Spirit Kitchen**, the **Alchemy Hall**, the **Forge** or the **Talisman Workshop**."],
       },
       {

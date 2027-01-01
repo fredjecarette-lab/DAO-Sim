@@ -1,10 +1,12 @@
 """The workshop each craft stands in (skills/CraftStage.tsx), built round its station (owner, 1 Jan 2027: “make it so the craft tables
 fit within the room … a bit of perspective”). One camera for all: as high above the table as the station's own picture was taken from,
 straight on, its vanishing point over the station; uprights stay upright. The station's model stands in the room unseen, so its fire
-lights the boards and its shadow lies under it; the painted station (src/art/play) is laid over the same spot.
+lights the boards and its shadow lies under it; the painted station (src/art/play) is laid over the same spot. Then it is drawn, not shown (same
+day: “a style that the 2d character cutout still kinda fits and still feels similar to the gathering”): brush lines along the real shapes, pale
+washes on paper, mist, colour for what glows (brush, below).
   python workshops.py alchemy cooking forge scribe      out/room_<name>.png (SEE=1 leaves the station in, to check how it sits)
   python workshops.py to=<repo> [names]                 src/art/rooms/<name>.webp, painted; prints where each is laid (CraftStage.tsx, ROOM)
-DRAFT=.5 SPP=16 for a quick look."""
+DRAFT=.5 SPP=16 for a quick look. The light does well at DRAFT=.8; what the lines follow is always rendered at twice the size (ONLY=drawn: just that)."""
 import sys
 from lib import *
 import cauldron as Q, stations as S
@@ -13,7 +15,7 @@ from stations import box,turned,point,jade
 D=float(os.environ.get('DRAFT','1'));SPP=int(float(os.environ.get('SPP','72')));DIST=11.;PXH=184
 # the station's picture: units across, its width on the page, where its foot is (px over the scene's floor edge), how steeply it is seen; what the room shows left and right of it
 ST=dict(alchemy=dict(px=114/3.15,foot=27,rise=.50,l=9.4,r=3.7),cooking=dict(px=116/2.72,foot=27,rise=.50,l=8.0,r=3.2),forge=dict(px=152/3.74,foot=32,rise=.48,l=8.6,r=3.2),scribe=dict(px=130/3.1,foot=32,rise=.66,l=8.0,r=3.3))
-rg=np.random.default_rng(4)
+rg=np.random.default_rng(4);G=ND.gaussian_filter
 def hush(mod):
     for k in('reset','cam','lights','area','render','light','mouth','place'):
         if hasattr(mod,k):setattr(mod,k,lambda *a,**k:None)
@@ -29,15 +31,29 @@ def setup(n):
     c=bpy.data.cameras.new('c');c.sensor_width=36;c.lens=36*DIST/w;c.shift_x=(s['r']-s['l'])/2/w;c.shift_y=((vt-vb)/2-hc)/w;o=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(o);o.location=(0,-DIST,hc);o.rotation_euler=(math.pi/2,0,0);sc.camera=o
     b=sc.world.node_tree.nodes['Background'];b.inputs[0].default_value=(.42,.52,.70,1);b.inputs[1].default_value=.16;return s
 def fire(*a,**k):S.point(*a,**k);bpy.context.collection.objects[-1].name='fire'
+def drawn(n):
+    """what the brush follows (ink, below): which thing is which, which way each face looks, how far off it is"""
+    sc=bpy.context.scene;vl=bpy.context.view_layer;sc.cycles.samples=12;sc.cycles.use_denoising=False;sc.view_settings.view_transform='Raw';sc.render.image_settings.color_depth='16';sc.render.resolution_percentage=round(200/D)
+    for o in list(bpy.data.objects):
+        if o.type=='LIGHT':o.hide_render=True
+    def over(k):
+        m=bpy.data.materials.new('ov'+k);m.use_nodes=True;nt=m.node_tree;L=nt.links;nt.nodes.clear();N=nt.nodes.new;out=N('ShaderNodeOutputMaterial');e=N('ShaderNodeEmission');L.new(e.outputs[0],out.inputs[0])
+        if k=='id':
+            i=N('ShaderNodeObjectInfo');w=N('ShaderNodeTexWhiteNoise');w.noise_dimensions='1D';L.new(i.outputs['Random'],w.inputs['W']);L.new(w.outputs['Color'],e.inputs[0])
+        else:
+            g=N('ShaderNodeNewGeometry');v=N('ShaderNodeVectorMath');v.operation='MULTIPLY_ADD';v.inputs[1].default_value=(.5,.5,.5);v.inputs[2].default_value=(.5,.5,.5);L.new(g.outputs['Normal'],v.inputs[0]);c=N('ShaderNodeSeparateXYZ');L.new(v.outputs[0],c.inputs[0]);d=N('ShaderNodeCameraData');q=N('ShaderNodeMath');q.operation='DIVIDE';q.inputs[1].default_value=20;L.new(d.outputs['View Z Depth'],q.inputs[0]);j=N('ShaderNodeCombineXYZ');L.new(c.outputs[0],j.inputs[0]);L.new(c.outputs[2],j.inputs[1]);L.new(q.outputs[0],j.inputs[2]);L.new(j.outputs[0],e.inputs[0])
+        return m
+    for k in('id','nz'):vl.material_override=over(k);render('out/room_%s_%s.png'%(n,k))
 def both(n):
     """at work, its fire on the boards and the walls; then the same room with the fire out (one lies over the other and flickers)"""
+    if os.environ.get('ONLY')=='drawn':return drawn(n)
     render('out/room_%s_lit.png'%n)
     for o in bpy.data.objects:
         if o.name.startswith('fire'):o.data.energy=0
     for m in bpy.data.materials:
         if m.name in('e0','e1','e2','hot'):
             b=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED');b.inputs['Emission Strength'].default_value=0
-    render('out/room_%s.png'%n)
+    render('out/room_%s.png'%n);drawn(n)
 M={}
 def mats():
     M.clear();M.update(board=[grain('b%d'%i,a,b,'#8a6a4c',along=(5,.35,5)) for i,(a,b) in enumerate((('#2e1c13','#543725'),('#36221a','#5e3f2b'),('#291912','#4a3020')))],
@@ -233,19 +249,43 @@ def scribe():
     lattice(-1.5,1.7,1.15,3.2,0,M['post'],side=L+.02);glow((L+.6,0,2.4),120,(.55,.72,1),1.8,(-2,.5,0));glow((c[0],2.7,c[1]),70,(.55,.72,1),1.6,(-.5,-1,0));lantern(-3.0,1.5,2.9,.25);lantern(1.75,1.5,3.0,.24)
     station(S.scribe,S);fire((.9,-1.2,2.1),75,(1,.62,.28),.4);fire((1.0,1.2,1.6),40,(1,.62,.28),.4);glow((-3,-6,7),170,(1,.86,.68),4,(-2,1,.8))
     both('scribe')
+def brush(n,out,seed=5):
+    """a room as the painters of the game's landscapes would have it: brushed contours along what stands there, pale washes on warm paper, mist; colour for what glows and a few small things"""
+    O='out/room_%s'%n;idm=np.asarray(Image.open(O+'_id.png').convert('RGB')).astype(np.float32)/255;h,w=idm.shape[:2];nz=np.asarray(Image.open(O+'_nz.png').convert('RGB')).astype(np.float32)/255
+    up=lambda q:np.asarray(Image.open(O+q+'.png').convert('RGB').resize((w,h),Image.BICUBIC)).astype(np.float32)/255
+    c,l=up(''),up('_lit');rg=np.random.default_rng(seed);noise=lambda *s:(lambda a:a/a.std())(G(rg.normal(0,1,(h,w)).astype(np.float32),s if len(s)>1 else s[0]))
+    lum=lambda a:a@np.array([.3,.59,.11],np.float32);y=(np.arange(h)[:,None]+.5)/h;x=(np.arange(w)[None]+.5)/w
+    rng=lambda a,s=3:ND.maximum_filter(a,s)-ND.minimum_filter(a,s);ramp=lambda a,lo,hi:np.clip((a-lo)/(hi-lo),0,1)
+    z=ND.median_filter(nz[...,2],3)*20
+    # the lines: heavy where one thing stands before another, light where two boards meet or a form turns
+    e=ramp(np.max([rng(idm[...,i]) for i in range(3)],0),.05,.22);far=ramp(rng(z,5),.16,.55);turn=ramp(np.max([rng(G(nz[...,i],.7)) for i in(0,1)],0),.07,.30)
+    press=np.clip(.80+.26*noise(46),.35,1.25);dry=np.clip(1.1+.5*noise(7,3),.35,1);deep=ramp(z,9.5,14.5)
+    heavy=G(ND.maximum_filter(far*ramp(e+turn,.2,.6),3),.9);light=G(np.maximum(e*.62,turn*.5),.7)
+    S=np.clip(np.maximum(heavy*1.15*press,light*press*dry)*(1-.42*deep)*(1-.55*ramp(ND.uniform_filter(e,31),.22,.5)),0,1)
+    # the washes
+    L=lum(c);t=np.clip(L/np.percentile(L,96),0,1)**.66;q=ND.uniform_filter;m=q(t,21);v=q(t*t,21)-m*m;a=v/(v+.0022);flat=q(a,21)*t+q(m*(1-a),21);det=t-flat
+    st=np.array([.16,.32,.48,.64,.80,.95]);md=(st[1:]+st[:-1])/2;f=st[0]+sum((st[i+1]-st[i])/(1+np.exp(-(flat-md[i])*38)) for i in range(5));tone=.62*f+.38*flat+np.clip(det,-.16,.10)*1.5+.020*np.clip(noise(1.4,12),-2,2)
+    val=.20+.68*np.clip(tone,0,1)**1.05
+    # paper, and what little colour there is
+    mx,mn=c.max(-1),c.min(-1);sat=(mx-mn)/np.maximum(mx,.02);hue=np.stack([G(c[...,i],2) for i in range(3)],-1);hue=hue/np.maximum(lum(hue),.02)[...,None];acc=ramp(sat,.58,.85)*ramp(mx,.10,.22);keep=(.19+.42*acc)[...,None];hue=1+(np.clip(hue,0,2.2)-1)*keep
+    o=val[...,None]*hue*np.array([1.0,.98,.95])
+    pool=noise(70);o*=(1+.035*pool)[...,None]                     # the wash dries unevenly
+    o=o*(1-S[...,None]*.93)+np.array([.135,.115,.105])*S[...,None]*.93
+    # mist along the foot of the far wall and under the beams; the near floor in shade
+    mist=np.clip(.55*np.exp(-((y-.56)/.10)**2)+.55*ramp(.20-y,0,.20)**1.2+.5*ramp(.10-x,0,.10)+.5*ramp(x-.94,0,.06),0,1)*ramp(z,7.5,12.5);mist=mist*np.clip(.62+.34*noise(60,150),0,1)*.80;o=o*(1-mist[...,None])+np.array([.885,.876,.858])*mist[...,None]
+    o*=(1-.30*ramp(y,.60,1.0)**1.3)[...,None]
+    o*=(1+.016*noise(1.0))[...,None]
+    # lanterns: orange laid on wet
+    lam=ramp(l[...,0],.66,.86)*ramp(l[...,0]-l[...,2],.3,.5)*(y<.5);lam=ND.binary_opening(ND.binary_fill_holes(lam>.35),iterations=w//150).astype(np.float32);lam=np.clip(G(lam,2),0,1)[...,None];ol=np.array([1.,.74,.40])*(.90+.10*t[...,None]);rib=(1-S[...,None]*.55);o=o*(1-lam)+ol*rib*lam;halo=G(lam[...,0],w/40)[...,None]*(1-lam);o=o*(1-halo*(1-np.array([1.05,.93,.74])))
+    # the fire's light: a warm wash over the boards and the wall behind
+    W=G(np.clip((lum(l)-L)/(np.percentile(L,96))*1.0,0,1)**.8,5)[...,None]*(1-lam);f=o*(1-W*(1-np.array([1.16,.80,.46])))*(1+.20*W)
+    # a hand's small wander
+    dy,dx=noise(26)*1.3,noise(26)*1.3;yy,xx=np.mgrid[:h,:w].astype(np.float32)
+    def fin(a):
+        a=np.dstack([ND.map_coordinates(a[...,i],[yy+dy,xx+dx],order=1,mode='nearest') for i in range(3)]);im=Image.fromarray((a*255).clip(0,255).astype(np.uint8)).resize((w//2,h//2),Image.LANCZOS);return im.filter(ImageFilter.UnsharpMask(.8,60,1))
+    fin(o).save(out%(n,''),quality=86,method=6);fin(f).save(out%(n,'_lit'),quality=86,method=6)
 def lay(n,repo):
-    """painted, set back in the dim, and where it lies: px left and right of the station's middle"""
-    s=ST[n];W=round((s['l']+s['r'])*s['px']*3)
-    for q in('','_lit'):one(n,q,W,repo)
-    print('ROOM',n,dict(left=round(s['l']*s['px'],1),right=round(s['r']*s['px'],1)))
-def one(n,q,W,repo):
-    from inkwash import wash
-    im=Image.open('out/room_%s%s.png'%(n,q)).convert('RGB');k=Image.new('RGBA',im.size,(0,0,0,255));k.paste(im);k=wash(k.resize((W*2,PXH*6),Image.LANCZOS),line=.8,outline=0,calm=.98,paper=(1,.985,.95)).resize((W,PXH*3),Image.LANCZOS).convert('RGB').filter(ImageFilter.UnsharpMask(1,70,1))
-    c=np.asarray(k).astype(float)/255;v=(c@[.3,.59,.11])[...,None];top=.58;f=np.where(v>top*.6,(top*.6+top*.4*np.tanh((v-top*.6)/(top*.4)))/np.maximum(v,1e-4),1);c=c*f
-    h,w=c.shape[:2];y,x=np.mgrid[:h,:w]/np.array([h,w])[:,None,None];c=c*(1-.20*np.clip(.30-y,0,1)/.30)[...,None]*(1-np.clip(.06-x,0,1)/.06*.9)[...,None];c=c+np.array([13,12,15])/255*(1-c)
-    # a lantern keeps its own light: no ink in it, a breath of it round it
-    o=np.asarray(im.resize((w,h),Image.LANCZOS)).astype(float)/255;g=np.clip((o[...,0]-.66)/.2,0,1)*np.clip((o[...,0]-o[...,2]-.3)/.2,0,1)*(y<.5);g=ND.grey_closing(g,(w//28,w//28));G=ND.gaussian_filter;m=np.clip(G(g,1.2)*1.1,0,1)[...,None];c=c*(1-m)+np.minimum(o,[1,.80,.52])*.93*m;halo=G(g,w/34)[...,None]*np.array([1,.55,.22])*.42;c=c+halo*(1-c)*(1-m)
-    Image.fromarray((c*255).clip(0,255).astype(np.uint8)).save(f'{repo}/src/art/rooms/{n}{q}.webp',quality=84,method=6)
+    s=ST[n];brush(n,repo+'/src/art/rooms/%s%s.webp');print('ROOM',n,dict(left=round(s['l']*s['px'],1),right=round(s['r']*s['px'],1)))
 if __name__=='__main__':
     os.makedirs('out',exist_ok=True);a=sys.argv[1:];hush(Q);R_=render;hush(S)
     if a and a[0].startswith('to='):

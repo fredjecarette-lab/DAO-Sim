@@ -49,8 +49,8 @@
 }
 
 /* The workshop round the station (scripts/table-art/workshops.py): the room, and over it the same room in its fire's light.
-   No wider than the room was built: a wide screen has the dark either side. */
-.cs-stage { background: #0e0d11; }
+   No wider than the room was built: on a wide screen it runs out into bare paper. */
+.cs-stage { background: linear-gradient(#a9a299, #6d6862); }
 .cs-world { max-width: 446px; }
 @media (min-width: 490px) { .cs-world { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }
 /* Feet on the boards: a tight shadow right under them. */
@@ -105,4 +105,4 @@
 .cs-bit { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
 .cs-bit-small { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 .cs-flake { position: absolute; border-radius: 50%; background: #ffc46a; box-shadow: 0 0 5px 1px rgba(255, 138, 40, 0.75); pointer-events: none; }
-.cs-glyph { position: absolute; font-family: "Ma Shan Zheng", cursive; font-size: 20px; line-height: 1; color: #ffe39a; text-shadow: 0 0 8px rgba(255, 190, 80, 0.9); pointer-events: none; }
+.cs-glyph { position: absolute; font-family: "Ma Shan Zheng", cursive; font-size: 20px; line-height: 1; color: #9a2418; text-shadow: 0 0 3px rgba(255, 244, 222, 0.9), 0 0 9px rgba(255, 214, 140, 0.9); pointer-events: none; }

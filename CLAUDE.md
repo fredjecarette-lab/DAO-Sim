@@ -376,7 +376,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Each craft stands in a workshop built round its station (owner, 1 Jan 2027: “make it so the craft tables fit within the room … a bit of perspective”): `scripts/table-art/workshops.py` renders floor, walls and
   what hangs there with the station's model in it unseen, so its shadow and its fire's light fall on the boards, then paints it: `src/art/rooms/<station>.webp` and `_lit` (the fire's light: over the room, flickering while you
   work, out when you rest). The picture is laid from the station's middle (`ROOM` in CraftStage.tsx, the script prints the numbers), never `cover`; move a station in `SPOT` and its room goes along, but a new `bottom` or size means a
-  new render (`ST` there). Nothing in the room outshines the work. Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
+  new render (`ST` there). Then it is drawn in ink like the regions behind the gathering (owner, same day: “a style that the 2d character cutout still kinda fits”): brushed contours, pale grey washes, mist, colour for what glows; never a shaded 3D look
+  behind the painted figures. Never a washed-out landscape behind a work scene again; a hall in ruins shows its ruins.
 - The garden (owner, 1 Jan 2027: “very basic graphics … not too far from our inkwash calm Chinese mystical cultivation vibes”): Sect › Herb Terrace › Plots is one painted garden whose beds are the buttons
   (`sect/GardenField.tsx`; pieces `sect/gardenPieces.tsx`, shared with its minigame). Plants at three ages come from the gathering scenes' painted herbs in each crop's colours (`python3 scripts/garden-plants.py` →
   `src/art/garden/<crop>_<1|2|3>`; a painting `props/farm/<crop>_<n>` wins), beds from `scripts/table-art/garden.py`. A new crop needs a line in `PLANTS`. A small scrolled cloud rains on what grows. Lab: `/gardenart-lab.html[?field&dark&ruins]`.

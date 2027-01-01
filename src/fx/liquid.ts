@@ -107,10 +107,11 @@ vec4 water(){
 /** Wisps that rise, lean and come apart. */
 vec4 steam(){
   vec2 p=gl_FragCoord.xy/res;float w=res.x/res.y;vec2 s=vec2(p.x*w*2.1,p.y*1.5-t*.3);
-  float lean=fbm(vec2(s.x*.6,s.y*.7+3.))-.5;s.x+=lean*1.9*(.3+p.y);
-  float n=fbm(s*1.15),m=fbm(vec2(s.x*2.3+n*2.,s.y*1.6));
-  float side=smoothstep(0.,.3,p.x)*smoothstep(1.,.7,p.x),up=smoothstep(0.,.14,p.y)*pow(1.-p.y,1.15);
-  float a=min(.62,smoothstep(.40,.66,n*.72+m*.34)*side*up*(1.25+.6*sin(surge*3.14)));
+  // Turned and folded through itself, so no wisp ever ends along a straight edge.
+  vec2 q=vec2(fbm(s*.9+vec2(0.,3.)),fbm(s*.9+vec2(5.2,1.3)))-.5;s+=q*vec2(2.1,1.3)*(.35+p.y);s=mat2(.83,-.55,.55,.83)*s;
+  float n=fbm(s*1.1),m=fbm(s*2.3+q*3.+vec2(4.,t*.2));
+  float side=smoothstep(0.,.42,p.x)*smoothstep(1.,.58,p.x),up=smoothstep(0.,.2,p.y)*pow(1.-p.y,1.25);
+  float wisp=smoothstep(.24,.86,n*.66+m*.40),a=.6*(1.-exp(-2.9*wisp*wisp*side*up*(1.25+.6*sin(surge*3.14))*1.5));
   return vec4(mix(light,thread,.7)*a,a);
 }
 /** What presses on you from every side. */

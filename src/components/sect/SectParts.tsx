@@ -380,7 +380,7 @@ export function LaterFold<T>({ items, render, label = "Opens later" }: { items: 
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="pressable mt-1 flex min-h-[44px] w-full items-center gap-1.5 border-t border-[color:var(--hairline)] pt-1 text-left text-[12.5px] font-semibold text-vermilion"
+        className="pressable mt-1 flex min-h-[44px] w-full items-center gap-1.5 border-t border-[color:var(--hairline)] pt-1 text-left text-[12.5px] font-semibold cta-link text-vermilion"
       >
         <Lock className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden="true" />
         {open ? "Hide" : `${label} (${items.length}) ›`}

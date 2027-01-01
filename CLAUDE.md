@@ -394,6 +394,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   background of something that scrolls; panels, sheets and Sleek's cards take `--marble` at their own `--vein-pos`, no lighter or darker than `--sleek-card` was.
   What lies on the stone is solid (owner, same day: “buttons are overlayed on the marble … cleaner and sleek”): on a button, chip, tag or tray mix a tint into `--stone`, never into transparent (end of index.css).
   A rule that paints a whole kind of thing (`.bg-paper-4` in a panel) stays in `:where()`, or it boxes in what has a look of its own (the Abode's story line, 1 Jan 2027).
+- One of each part (owner, 1 Jan 2027: “different colours where needed … but style should read the same”): `docs/UI_PARTS.md` lists the one button, dropdown, switch, tab, fold, back, close, arrow and frame. What is chosen of several is
+  `.picked` everywhere (gold wire, faint gold wash); a way onward is gold (`cta-link`), a button that can be pressed now `btn-go`; red only for what needs you; a gold edge only for what waits or is chosen. Coloured buttons are an ink wash (`src/art/wash.webp`).
+  The round buttons' colour is `--round`; `--lacquer` is the game's own black.
 - A skill's level is `SkillXpStrip`: level, dot while you learn, bar. XP left, pace and time open on a tap (`ui/LevelPeek.tsx`; owner, same day: “so we can save some space and not fill with
   text”): never print XP/h or an ETA beside a bar again.
 - Rings, rims and frames are slim (owner, 1 Jan 2027: “thinner looks usually more elegant”): a fine wire or a narrow band, never a heavy frame; the dial, the hall rings, the nine-layer dish and the breakthrough's jade ring were all

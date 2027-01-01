@@ -1,5 +1,6 @@
 import React from "react";
 import { InkIcon, InkIconName, Sheet } from "../ui";
+import { Switch } from "../ui/Toggle";
 import { VibrationChoice } from "./VibrationChoice";
 import { skipWhileClosed } from "../../utils/closedSheet";
 import { NewsDot } from "../WhatsNewSheet";
@@ -48,12 +49,6 @@ const Row: React.FC<{
   </button>
 );
 
-const Toggle: React.FC<{ on: boolean }> = ({ on }) => (
-  <span aria-hidden="true" className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-jade" : "bg-ink-3/40"}`}>
-    <span className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-[22px]" : "translate-x-0.5"}`} />
-  </span>
-);
-
 /** The ☰ menu: rarely-used tools that used to crowd the header. */
 const MenuSheetView: React.FC<MenuSheetProps> = ({
   open,
@@ -91,7 +86,7 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}
       onClick={onToggleSound}
-      trailing={<Toggle on={!muted} />}
+      trailing={<Switch on={!muted} />}
     />
     <div className="flex min-h-[56px] items-center gap-3 border-b border-[color:var(--hairline)] py-2">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-paper-4 text-ink-2">

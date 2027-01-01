@@ -485,7 +485,7 @@ export const TableScene: React.FC<{
           <span className="block text-[14px] font-bold leading-tight text-white">{w.gift}</span>
           <span className="mt-0.5 block text-[11.5px] font-semibold text-white/75">{wishGives(c)}</span>
         </span>
-        <span className={cx("shrink-0 text-[13px] font-bold tabular-nums", can ? "text-[#f2c152]" : "text-[#ff9d8a]")}>◆ {formatNum(cost)}</span>
+        <span className={cx("shrink-0 text-[13px] font-bold tabular-nums", can ? "text-[#f2c152]" : "text-[#ff9d8a]")}><InkIcon name="stones" size={14} className="mr-1 inline-block align-[-2px]" />{formatNum(cost)}</span>
       </button>
     );
   };

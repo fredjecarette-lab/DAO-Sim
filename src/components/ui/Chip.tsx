@@ -9,7 +9,7 @@ export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
   fill?: boolean;
 }
 
-/** Pill-shaped filter/toggle chip (ink fill when selected). 44px tap height. */
+/** Pill-shaped filter/toggle chip (`.picked` when selected, like every chosen thing). 44px tap height. */
 export const Chip: React.FC<ChipProps> = ({ selected = false, count, fill, className, children, type = "button", ...rest }) => (
   <button
     type={type}
@@ -25,7 +25,7 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, count, fill, class
       className={cx(
         "inline-flex h-8 items-center gap-1.5 rounded-full border transition-colors",
         fill ? "w-full min-w-0 justify-center px-2" : "px-3",
-        selected ? "border-ink bg-ink text-paper-2" : "border-ink/25 bg-paper-4/60 text-ink-2 hover:text-ink"
+        selected ? "picked border-gold text-ink" : "border-ink/25 bg-paper-4/60 text-ink-2 hover:text-ink"
       )}
     >
       {fill ? <span className="min-w-0 truncate">{children}</span> : children}

@@ -115,7 +115,7 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
                 onClick={() => onChange(n)}
                 className={cx(
                   "pressable min-h-[40px] min-w-0 truncate rounded-md px-1 text-[12.5px] font-bold tabular-nums transition-colors",
-                  on ? "bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "text-ink-2"
+                  on ? "picked text-ink" : "text-ink-2"
                 )}
               >
                 {all && n === max ? "All" : `×${formatNum(n)}`}
@@ -131,7 +131,7 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
               onClick={() => setPicking(true)}
               className={cx(
                 "pressable inline-flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-md px-1 text-[12.5px] font-bold tabular-nums transition-colors",
-                custom ? "bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "text-ink-2"
+                custom ? "picked text-ink" : "text-ink-2"
               )}
             >
               <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

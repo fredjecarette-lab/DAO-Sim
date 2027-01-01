@@ -366,7 +366,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       {isNewSince(node.reqLevel, seen, level) && !isActive && <NewTag />}
                       {open && <OutgrownTag level={level} req={node.reqLevel} />}
                       {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
-                      {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+                      {isActive && <span className="shrink-0 text-[11px] font-bold text-jade">Active</span>}
                     </div>
                     <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), xpLabel(node.xp, level, node.reqLevel, node.skill)]} />
                     <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">
@@ -394,7 +394,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         Stop
                       </Button>
                     ) : (
-                      <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "shrink-0 !text-vermilion" : undefined} onClick={() => {
+                      <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "shrink-0 btn-go" : undefined} onClick={() => {
                         actions.startGather(node.id);
                         scrollToWork();
                       }}>
@@ -558,7 +558,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline gap-2">
                         <span className="min-w-0 truncate text-[13.5px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
-                        {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+                        {isActive && <span className="shrink-0 text-[11px] font-bold text-jade">Active</span>}
                         {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                         {isNext && !node.hiddenSpot && <span className="shrink-0 text-[11px] font-bold text-gold">Next</span>}
                         {open && <OutgrownTag level={level} req={node.reqLevel} />}
@@ -617,7 +617,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   {open ? list.map((n) => nodeItemName(n)).join(" · ") : `${def.name} Lv.${minLv} · ${REALMS[zone.realmIndex]?.name ?? ""}`}
                 </span>
               </span>
-              {here && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+              {here && <span className="shrink-0 text-[11px] font-bold text-jade">Active</span>}
               {open && gazetteerReady(game, zi) && (
                 <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-label="A gazetteer chapter is ready to seal" />
               )}

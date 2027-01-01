@@ -29,11 +29,6 @@ const STANCES: { id: CombatStance; name: string; glyph: string; tone: SealTone |
   { id: "guarded", name: "Guarded", glyph: "守", tone: "jade" },
 ];
 
-const RING: Record<Tone, string> = {
-  vermilion: "shadow-[0_0_0_1.5px_var(--vermilion-2)]",
-  jade: "shadow-[0_0_0_1.5px_var(--jade-2)]",
-  gold: "shadow-[0_0_0_1.5px_var(--gold-2)]",
-};
 const TEXT: Record<Tone, string> = { vermilion: "text-vermilion", jade: "text-jade", gold: "text-gold" };
 
 /** A small caps label over a group, with an optional count on the right. */
@@ -88,11 +83,9 @@ export const MartialSetup: React.FC<{
                 onClick={() => onStyle(s)}
                 className={cx(
                   "pressable relative flex min-h-[48px] min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-left transition-colors",
-                  on ? "bg-paper-4" : "bg-paper-2/60"
+                  on ? "picked" : "bg-paper-2/60"
                 )}
               >
-                {/* The ring is its own layer: the dark theme's edge on paper wells would hide a ring set on the button. */}
-                {on && <span aria-hidden className={cx("pointer-events-none absolute inset-0 rounded-lg", RING[L.tone])} />}
                 <span className={cx("grid h-8 w-8 shrink-0 place-items-center transition-opacity duration-200", !on && "opacity-50")}>
                   {art ? (
                     <DaoImg src={art} alt="" noFade className={cx("h-8 w-8 object-contain", !on && "grayscale")} />
@@ -129,10 +122,9 @@ export const MartialSetup: React.FC<{
                 onClick={() => onStance(st.id)}
                 className={cx(
                   "pressable flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-md px-1 transition-colors",
-                  on ? "relative bg-paper-4" : ""
+                  on && "picked"
                 )}
               >
-                {on && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md shadow-[0_0_0_1px_var(--gold)]" />}
                 <span className={cx("shrink-0 transition-opacity duration-200", !on && "opacity-50")}>
                   <Seal glyph={st.glyph} tone={on ? tone : "muted"} size={16} />
                 </span>
@@ -155,7 +147,7 @@ export const MartialSetup: React.FC<{
                 <span
                   aria-hidden
                   className={cx(
-                    "pointer-events-none absolute inset-0 rounded-lg shadow-[0_0_0_1.5px_var(--gold),0_0_14px_-4px_var(--gold)] transition-opacity duration-300",
+                    "pointer-events-none absolute inset-0 rounded-lg shadow-[inset_0_0_0_1px_var(--gold)] transition-opacity duration-300",
                     k.main ? "opacity-100" : "opacity-0"
                   )}
                 />

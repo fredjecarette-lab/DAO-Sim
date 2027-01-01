@@ -83,7 +83,7 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
         <span className={`${needs ? "block truncate" : "line-clamp-2"} text-[13.5px] font-bold leading-snug text-ink`}>{step.title}</span>
         {!needs && <span className="block text-[11.5px] leading-snug text-ink-3">{step.sub}</span>}
       </span>
-      <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">
+      <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">
         {step.cta} ›
       </span>
       {needs && (

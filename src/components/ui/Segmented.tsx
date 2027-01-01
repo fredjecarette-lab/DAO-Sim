@@ -12,7 +12,7 @@ export function Segmented<T extends string>({
   label,
   className,
 }: {
-  options: { id: T; label: React.ReactNode; sub?: React.ReactNode; icon?: React.ReactNode }[];
+  options: readonly { id: T; label: React.ReactNode; sub?: React.ReactNode; icon?: React.ReactNode }[];
   value: T;
   onChange: (id: T) => void;
   /** Accessible name of the group. */
@@ -37,7 +37,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.id)}
             className={cx(
               "pressable flex min-h-[40px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1 text-center transition-colors",
-              on ? "bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "text-ink-3"
+              on ? "picked text-ink" : "text-ink-3"
             )}
           >
             <span className="flex min-w-0 items-center gap-1.5">

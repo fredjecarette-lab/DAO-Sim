@@ -4226,7 +4226,7 @@ export default function App() {
           </span>
           <span className="block truncate text-[13px] font-bold leading-snug text-ink">{storyFlash.title}</span>
         </span>
-        <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">Read on ›</span>
+        <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Read on ›</span>
       </button>
       <button
         type="button"
@@ -4299,7 +4299,7 @@ export default function App() {
           {Math.max(0, Math.round((game.activeCombat.enemyHp / game.activeCombat.enemyMaxHp) * 100))}%
         </span>
       </span>
-      <span className="shrink-0 text-[13px] font-bold text-vermilion">
+      <span className="shrink-0 text-[13px] font-bold cta-link text-vermilion">
         {game.activeCombat.outcome === "ongoing" ? "Watch ›" : "Resolve ›"}
       </span>
     </button>
@@ -4339,7 +4339,7 @@ export default function App() {
         <span className="block truncate text-[13px] font-bold text-ink">In seclusion · {formatDuration(game.cultivation.seclusion.endsAt - Date.now())} left</span>
         <span className="block text-[11.5px] leading-snug text-ink-3">Battles, expeditions and your gathering wait. Crafting keeps going.</span>
       </span>
-      <span className="shrink-0 text-[13px] font-bold text-vermilion">Abode ›</span>
+      <span className="shrink-0 text-[13px] font-bold cta-link text-vermilion">Abode ›</span>
     </button>
   );
 

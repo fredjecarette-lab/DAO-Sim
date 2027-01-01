@@ -138,7 +138,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className={cx("shrink-0", canBrew && "!text-vermilion")}
+                className={cx("shrink-0", canBrew && "btn-go")}
                 disabled={!canBrew}
                 onClick={() => onBrewPill(pill.key)}
               >

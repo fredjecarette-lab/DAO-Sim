@@ -61,7 +61,7 @@ export const TiesPanel: React.FC<{ game: GameState }> = ({ game }) => {
                     <span className="block font-heading text-[15px] leading-tight text-ink">{personalize(t.title)}</span>
                     <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-3">{personalize(tieEnding(game, t.id) ?? "")}</span>
                   </span>
-                  <span aria-hidden className="shrink-0 text-[17px] text-vermilion">›</span>
+                  <span aria-hidden className="shrink-0 text-[17px] cta-link text-vermilion">›</span>
                 </button>
               ))}
             </div>

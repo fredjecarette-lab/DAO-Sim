@@ -349,7 +349,7 @@ const CookingList: React.FC<{
           }
           action={
             unlocked ? (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onCook(d.id)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "btn-go")} disabled={!ok} onClick={() => onCook(d.id)}>
                 {busy ? "Full" : "Cook"}
               </Button>
             ) : undefined
@@ -449,7 +449,7 @@ const TemperingList: React.FC<{
           needs={recipeNeeds({ stones: d.stones, stonesHave: game.stones, materials: d.materials, resources: game.resources })}
           action={
             unlocked ? (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onStart(d.id)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "btn-go")} disabled={!ok} onClick={() => onStart(d.id)}>
                 {busy ? "Full" : "Temper"}
               </Button>
             ) : undefined

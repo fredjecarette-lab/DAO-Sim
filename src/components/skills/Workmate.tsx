@@ -35,7 +35,7 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
       disabled={blocked}
       className={cx(
         "pressable flex w-full items-center gap-2.5 rounded-lg border px-2 py-1.5 text-left",
-        active ? "border-gold/70 bg-gold/10" : "border-[color:var(--hairline)]",
+        active ? "picked border-gold" : "border-[color:var(--hairline)]",
         blocked && "opacity-75"
       )}
       aria-pressed={active}

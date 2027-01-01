@@ -521,7 +521,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               )}
             >
               <span className="truncate">{subFilter === "ALL" ? "Filter" : subLabel(subFilter)}</span>
-              <span aria-hidden className="text-[11px] text-ink-3">▾</span>
+              <InkIcon name="chevronRight" size={13} className="shrink-0 rotate-90 text-ink-3" />
             </button>
           )}
         </div>
@@ -552,7 +552,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           ) : (
             <>
               {subFilter !== "ALL" && (
-                <button type="button" onClick={() => pickSub("ALL")} className="pressable inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-vermilion">
+                <button type="button" onClick={() => pickSub("ALL")} className="pressable inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold cta-link text-vermilion">
                   ‹ All paintings
                 </button>
               )}

@@ -209,29 +209,6 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 }
 
 /* Wooden-roller story scroll. */
-.ui-scrollcard {
-  position: relative;
-  margin: 10px 6px;
-  background: linear-gradient(90deg, #e6e3da, #f8f7f2 12%, #f8f7f2 88%, #e6e3da);
-  box-shadow: 0 2px 8px rgba(20, 20, 30, 0.1);
-}
-.ui-scrollcard::before,
-.ui-scrollcard::after {
-  content: "";
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  height: 12px;
-  border-radius: 6px;
-  background: linear-gradient(#3a3b44, #15151a 60%, #3a3b44);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
-}
-.ui-scrollcard::before {
-  top: -8px;
-}
-.ui-scrollcard::after {
-  bottom: -8px;
-}
 
 /* -------------------------------------------------------------------------
  * Motion foundation (stage B: reuse these, see ui/index.ts)
@@ -554,40 +531,12 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 }
 
 /* Framed Xuan Rice-Paper Scroll Panels with classical double-line inner margin */
-.dao-scroll-panel {
-  /* Legacy card (stage B screens): tuned to match ui/Panel. */
-  background-color: var(--paper-2);
-  background-image: linear-gradient(var(--paper-2), #efede6);
-  border: 1px solid rgba(176, 131, 43, 0.38);
-  box-shadow:
-    inset 0 0 0 3px rgba(246, 237, 217, 0.9),
-    inset 0 0 0 4px rgba(176, 131, 43, 0.28),
-    0 2px 6px rgba(20, 20, 30, 0.12);
-}
 
 /* Recessed Stone-Wash Parchment Inset */
-.dao-scroll-inset {
-  background: #f8f6f0;
-  border: 1px solid rgba(90, 74, 56, 0.2);
-}
 
 /* Carved Cedar-Stone Tablist Strip */
-.dao-tablist {
-  background: linear-gradient(180deg, #d6d3ca 0%, #c9c5bb 100%);
-  border: 1px solid rgba(108, 84, 52, 0.42);
-  box-shadow:
-    inset 0 1px 3px rgba(36, 26, 16, 0.12),
-    0 1px 0 rgba(255, 252, 244, 0.55);
-}
 
-.dao-tablist > button:not(.dao-tab-active) {
-  color: #33333a;
-}
 
-.dao-tablist > button:not(.dao-tab-active):hover {
-  color: #16171c;
-  background-color: rgba(253, 249, 239, 0.38);
-}
 
 .dao-tab-active {
   background: linear-gradient(180deg, #fefdfa 0%, #f3f1ea 100%);
@@ -698,14 +647,14 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   border: 1px solid #b08a48;
   color: #fdf4dc;
 }
-/* In someone's own place the lacquer takes their colour: --lacquer, from the ink of the window it lies in (.book-ink) or
+/* In someone's own place the lacquer takes their colour: --round, from the ink of the window it lies in (.book-ink) or
    from the whole screen (companions/lacquer.ts, so that what opens over it follows). Red everywhere else. */
 .round-lacquer {
   background: radial-gradient(
     circle at 36% 26%,
-    color-mix(in srgb, var(--lacquer, #7c2a20) 84%, #0a0605) 0%,
-    color-mix(in srgb, var(--lacquer, #7c2a20) 66%, #0a0605) 46%,
-    color-mix(in srgb, var(--lacquer, #7c2a20) 30%, #0a0605) 100%
+    color-mix(in srgb, var(--round, #7c2a20) 84%, #0a0605) 0%,
+    color-mix(in srgb, var(--round, #7c2a20) 66%, #0a0605) 46%,
+    color-mix(in srgb, var(--round, #7c2a20) 30%, #0a0605) 100%
   );
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 170, 0.14);
 }
@@ -1090,165 +1039,6 @@ button:not(:disabled) {
 
 button:not(:disabled):active {
   transform: translate3d(0, 1px, 0) scale(0.985);
-}
-
-.btn-cosmic-samsara,
-.btn-cosmic-gold,
-.btn-breakthrough-ascend,
-.btn-meditate-qi,
-.btn-fate-mystic,
-.btn-martial-surge,
-.btn-jade-sheen,
-.btn-amber-sheen,
-.btn-cinnabar-sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* Wheel of Samsara trigger button (temple lacquer + astral gold filigree) */
-.btn-cosmic-samsara {
-  background-image: linear-gradient(135deg, #171124 0%, #271b3d 52%, #191329 100%);
-  border-color: #c99a3c !important;
-  color: #fbfaf6 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 198, 0.2),
-    0 4px 14px -4px rgba(34, 24, 58, 0.55);
-}
-
-.btn-cosmic-samsara:hover:not(:disabled) {
-  background-image: linear-gradient(135deg, #201733 0%, #342352 52%, #221938 100%);
-  transform: translate3d(0, -1px, 0);
-}
-
-/* Imperial Gold Rebirth commit button */
-.btn-cosmic-gold {
-  background-image: linear-gradient(135deg, #cf9427 0%, #edc159 50%, #d89b2e 100%);
-  border-color: #f3d689 !important;
-  color: #16171c !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 250, 232, 0.58),
-    0 4px 12px -2px rgba(164, 106, 16, 0.38);
-}
-
-.btn-cosmic-gold:hover:not(:disabled) {
-  transform: translate3d(0, -1px, 0);
-}
-
-/* Breakthrough ascension surge */
-.btn-breakthrough-ascend {
-  background-image: linear-gradient(135deg, #985f0b 0%, #c07f18 52%, #a46a10 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 242, 200, 0.32),
-    0 3px 10px -2px rgba(164, 106, 16, 0.35);
-}
-
-.btn-breakthrough-ascend:hover:not(:disabled) {
-  transform: translate3d(0, -1px, 0);
-}
-
-/* Calm Jade Spirit-Qi cultivation seal */
-.btn-meditate-qi {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 3px 10px -2px rgba(27, 122, 88, 0.28);
-}
-
-.btn-meditate-qi:hover:not(:disabled),
-.btn-jade-sheen:hover:not(:disabled),
-.btn-amber-sheen:hover:not(:disabled),
-.btn-cinnabar-sheen:hover:not(:disabled),
-.btn-fate-mystic:hover:not(:disabled),
-.btn-martial-surge:hover:not(:disabled) {
-  transform: translate3d(0, -1px, 0);
-}
-
-.btn-meditate-qi::before,
-.btn-jade-sheen::before,
-.btn-amber-sheen::before,
-.btn-cinnabar-sheen::before,
-.btn-fate-mystic::before,
-.btn-martial-surge::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.22), transparent);
-  transform: translate3d(-160%, 0, 0) skewX(-22deg);
-  pointer-events: none;
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-meditate-qi:hover:not(:disabled)::before,
-.btn-jade-sheen:hover:not(:disabled)::before,
-.btn-amber-sheen:hover:not(:disabled)::before,
-.btn-cinnabar-sheen:hover:not(:disabled)::before,
-.btn-fate-mystic:hover:not(:disabled)::before,
-.btn-martial-surge:hover:not(:disabled)::before {
-  transform: translate3d(320%, 0, 0) skewX(-22deg);
-}
-
-/* Martial combat / boss confront surge */
-.btn-martial-surge {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 225, 228, 0.22),
-    0 3px 10px -2px rgba(158, 36, 51, 0.32);
-}
-
-/* Telegraph warning highlight for Dodge */
-.btn-dodge-alert {
-  box-shadow: 0 0 0 2px rgba(232, 185, 84, 0.85), 0 3px 12px rgba(36, 90, 138, 0.42);
-}
-
-/* -------------------------------------------------------------------------
- * Selectable Dialogue & Narrative Choice Scroll Buttons
- * ------------------------------------------------------------------------- */
-.dao-dialogue-choice {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #fffdf8 0%, #f5ebd3 100%);
-  border: 1.5px solid #b58d52;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    0 2px 6px rgba(34, 29, 24, 0.08);
-  transition:
-    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-
-.dao-dialogue-choice:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ffffff 0%, #faefd8 100%);
-  border-color: #a46a10;
-  transform: translate3d(3px, 0, 0);
-}
-
-.dao-dialogue-choice:active:not(:disabled) {
-  transform: translate3d(1px, 0, 0) scale(0.992);
-}
-
-.dao-dialogue-choice-dark {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #2d231a 0%, #221a13 100%);
-  border: 1.5px solid rgba(224, 179, 84, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 200, 0.14),
-    0 3px 10px rgba(0, 0, 0, 0.42);
-  transition:
-    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-
-.dao-dialogue-choice-dark:hover:not(:disabled) {
-  background: linear-gradient(135deg, #3a2c20 0%, #2b2017 100%);
-  border-color: #f0c362;
-  transform: translate3d(3px, 0, 0);
-}
-
-.dao-dialogue-choice-dark:active:not(:disabled) {
-  transform: translate3d(1px, 0, 0) scale(0.992);
 }
 
 /* Counter & Reward Arrival */
@@ -1915,7 +1705,7 @@ img[data-dao-img="in"] {
    tinted frames for a rift and its mending. */
 .book-ink {
   --book-ink: var(--book-ink-light, var(--vermilion));
-  --lacquer: var(--book-ink-light, #7c2a20);
+  --round: var(--book-ink-light, #7c2a20);
 }
 :root[data-theme="dark"] .book-ink {
   --book-ink: var(--book-ink-dark, var(--vermilion-2));
@@ -3037,10 +2827,8 @@ em .scene-narr, em .scene-speech { color: inherit; }
    under the finger. Spoken lines and story text never wear it. In a scene that is dark in both themes add .answer-night. */
 .answer {
   --say: var(--gold);
-  --say-top: #fffdf6;
-  --say-low: #f3e7cb;
-  --say-lip: rgba(122, 90, 38, 0.32);
-  --say-lit: rgba(255, 255, 255, 0.95);
+  --say-top: #fdf9ee;
+  --say-low: #f6eed9;
   position: relative;
   display: flex;
   width: 100%;
@@ -3050,7 +2838,7 @@ em .scene-narr, em .scene-speech { color: inherit; }
   border-radius: 11px;
   border: 1px solid color-mix(in srgb, var(--say) 62%, transparent);
   background: linear-gradient(180deg, var(--say-top), var(--say-low));
-  box-shadow: inset 0 1px 0 var(--say-lit), inset 0 0 0 2px color-mix(in srgb, var(--say) 9%, transparent), 0 2px 0 var(--say-lip), 0 5px 12px -5px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.35);
   padding: 8px 12px;
   text-align: left;
   white-space: normal;
@@ -3058,10 +2846,8 @@ em .scene-narr, em .scene-speech { color: inherit; }
 :root[data-theme="dark"] .answer,
 .answer.answer-night {
   --say: #d9b366;
-  --say-top: #44352a;
-  --say-low: #2a201b;
-  --say-lip: rgba(0, 0, 0, 0.6);
-  --say-lit: rgba(255, 236, 196, 0.2);
+  --say-top: #392d25;
+  --say-low: #2e2520;
 }
 /* In a maiden's own scene the tablets take her ink. */
 :root:is([data-theme], :not([data-theme])) :is(.book-ink, .maiden-talk, .cs-window) .answer {
@@ -3072,8 +2858,6 @@ em .scene-narr, em .scene-speech { color: inherit; }
 :root[data-theme="dark"] :is(.book-ink, .maiden-talk, .cs-window) .answer,
 :root:is([data-theme], :not([data-theme])) :is(.book-ink, .maiden-talk, .cs-window) .answer.answer-night {
   --say: var(--book-ink-dark, var(--book-ink, #d9b366));
-  --say-lip: rgba(0, 0, 0, 0.6);
-  --say-lit: rgba(255, 236, 196, 0.2);
   --say-top: color-mix(in srgb, var(--book-ink, #b98a35) 24%, #2b2625);
   --say-low: color-mix(in srgb, var(--book-ink, #b98a35) 10%, #1c1918);
 }
@@ -3142,3 +2926,16 @@ em .scene-narr, em .scene-speech { color: inherit; }
   &.gz-strip { background: var(--paper-2); }
   &.gz-pip-ready { background: color-mix(in srgb, var(--gold) 14%, var(--stone)); }
 }
+
+/* ---- One of each (owner, 1 Jan 2027: “different colours where needed … but style should read the same”) ----
+   .picked: whatever is chosen of several (a chip, a segment, a tile, a row, an hour): a fine gold wire on a faint
+   gold wash, in both interfaces. Never a fill of ink, a red or jade rim, or a ring of its own.
+   .btn-go: a plain button that can be pressed now (Brew, Talk, Hand in). */
+.picked {
+  background-color: color-mix(in srgb, var(--gold) 13%, var(--stone, var(--paper-4))) !important;
+  background-image: none;
+  box-shadow: inset 0 0 0 1px var(--gold) !important;
+}
+.picked[class*="border"] { box-shadow: none !important; }
+:root[data-theme="dark"] .picked { background-color: color-mix(in srgb, var(--gold) 17%, var(--stone, var(--paper-4))) !important; }
+.btn-go { color: var(--vermilion) !important; }

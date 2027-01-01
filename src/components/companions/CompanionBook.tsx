@@ -53,7 +53,7 @@ export const CompanionBookTile: React.FC<{ c: Companion; game: GameState }> = ({
               {c.gender === "male" ? "His" : "Her"} story · {book.chapterCount} chapter{book.chapterCount === 1 ? "" : "s"}
             </span>
           </span>
-          <span className="shrink-0 text-[13px] font-semibold text-vermilion">Read ›</span>
+          <span className="shrink-0 text-[13px] font-semibold cta-link text-vermilion">Read ›</span>
         </button>
       </Panel>
       <CompanionBookPage open={open} onClose={() => setOpen(false)} game={game} c={c} />

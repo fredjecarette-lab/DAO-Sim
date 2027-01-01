@@ -140,7 +140,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                     variant={sleek ? "ghost" : "gold"}
                     fx={sleek ? undefined : "shimmer"}
                     size="sm"
-                    className={sleek ? "shrink-0 !text-vermilion" : undefined}
+                    className={sleek ? "shrink-0 btn-go" : undefined}
                     onClick={() => actions.claim(i)}
                   >
                     {b.kind === "slay" || b.kind === "journey" ? "Claim" : "Hand in"}

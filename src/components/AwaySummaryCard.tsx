@@ -109,7 +109,7 @@ const AwayBody = React.memo(function AwayBody({
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
-              className="pressable -my-2 inline-flex min-h-[40px] items-center rounded-full px-2 text-[12px] font-semibold text-vermilion"
+              className="pressable -my-2 inline-flex min-h-[40px] items-center rounded-full px-2 text-[12px] font-semibold cta-link text-vermilion"
             >
               {open ? "Less" : `More (${more.length})`}
             </button>

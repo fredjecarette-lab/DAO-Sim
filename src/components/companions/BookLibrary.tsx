@@ -137,7 +137,7 @@ const ChronicleCover: React.FC<{ game: GameState; onOpen: () => void }> = ({ gam
             <span className="mt-1 block font-heading text-[19px] leading-tight text-ink">{chapter.title.split(" · ").slice(1).join(" · ") || chapter.title}</span>
           </>
         )}
-        <span className="mt-2 block text-[13px] font-semibold text-vermilion">Read ›</span>
+        <span className="mt-2 block text-[13px] font-semibold cta-link text-vermilion">Read ›</span>
       </span>
     </button>
   );

@@ -82,7 +82,7 @@ const ThroneHallSheetView: React.FC<{
                       aria-label={`${o.name}${c ? `, held by ${c.name}` : isOpen ? ", empty" : ""}`}
                       className={cx(
                         "pressable flex h-full min-h-[64px] w-full items-center gap-2 rounded-lg border bg-paper-4 p-2 text-left",
-                        c ? (fit ? "border-gold/60" : "border-[color:var(--thread)]") : "border-[color:var(--hairline)]",
+                        c ? "border-ink/15" : "border-dashed border-ink/25",
                         !isOpen && "opacity-75"
                       )}
                     >
@@ -97,7 +97,7 @@ const ThroneHallSheetView: React.FC<{
                             <span className="truncate text-[11.5px] font-semibold text-ink-2">{personal(c.name)}</span>
                           </span>
                         ) : (
-                          <span className="block text-[11.5px] font-bold text-vermilion">Appoint ›</span>
+                          <span className="block text-[11.5px] font-bold cta-link text-vermilion">Appoint ›</span>
                         )}
                         <span className="line-clamp-2 block text-[11px] leading-snug text-ink-3">
                           {o.perk}
@@ -197,7 +197,7 @@ const AppointSheet: React.FC<{
               {!fit && can ? ` · ${Math.round(THRONE_RULES.otherFit * 100)}%` : ""}
             </span>
           </span>
-          {can && <span className="shrink-0 text-[13px] font-bold text-vermilion">{holder ? "Replace ›" : "Appoint ›"}</span>}
+          {can && <span className="shrink-0 text-[13px] font-bold cta-link text-vermilion">{holder ? "Replace ›" : "Appoint ›"}</span>}
         </button>
       </li>
     );

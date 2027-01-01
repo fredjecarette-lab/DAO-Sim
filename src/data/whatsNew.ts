@@ -5,7 +5,7 @@
 import type { JumpTarget } from "../types/game";
 
 export type NewsId =
-  | "workshops" | "garden" | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
+  | "onestyle" | "workshops" | "garden" | "chamber" | "drills" | "tempest" | "cool" | "soft" | "sealed" | "stations" | "calm" | "grounds" | "level-bar" | "hearths" | "brew" | "breath" | "figure" | "liquid" | "nightmaps" | "hands" | "mien" | "ascending" | "gates" | "covers" | "carved" | "seated" | "rules" | "between" | "standing" | "keeps" | "visits" | "favours" | "undertakings" | "beside" | "tales" | "pastimes" | "today" | "ahead" | "glide"
   | "table" | "plays" | "late" | "racks" | "shrine" | "reserve" | "pieces"
   | "walk" | "heart" | "fuse" | "orders" | "crews" | "masters" | "speciality" | "week" | "focus" | "beyond" | "odds" | "look";
 
@@ -43,6 +43,12 @@ export const WHATS_NEW: NewsUpdate[] = [
         title: "Four workshops",
         what: "The kitchen, the apothecary, the smithy and the scribe’s room are drawn in ink now, boards, beams and all, and your station stands in the middle of its own. Its fire lights the floor and the walls while you work, and goes out when you rest.",
         how: ["Start any work at the **Spirit Kitchen**, the **Alchemy Hall**, the **Forge** or the **Talisman Workshop**."],
+      },
+      {
+        id: "onestyle",
+        glyph: "一",
+        title: "One style throughout",
+        what: "Every button, tab, switch, list and frame has been laid side by side and drawn alike. Gold always leads somewhere or marks your choice, red is only for what needs you, and the coloured buttons are an ink wash. Each realm keeps its own colours.",
       },
       {
         id: "sealed",

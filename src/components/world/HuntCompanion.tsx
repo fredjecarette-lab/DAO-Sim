@@ -159,7 +159,7 @@ export const HuntCompanionSheet: React.FC<{
             onClick={() => setRole(r.id)}
             className={cx(
               "pressable shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-semibold",
-              role === r.id ? "border-gold bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "border-ink/15 text-ink-3"
+              role === r.id ? "picked border-gold text-ink" : "border-ink/15 text-ink-3"
             )}
           >
             {r.label}

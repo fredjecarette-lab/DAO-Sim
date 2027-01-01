@@ -233,7 +233,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               onClick={() => onSelectSeed(key)}
               className={cx(
                 "pressable flex min-w-0 flex-col items-center gap-0.5 rounded-lg border px-0.5 pb-1 pt-1.5 transition-colors",
-                active ? "border-jade bg-[#e3efe7] shadow-[inset_0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
+                active ? "picked border-gold" : "border-ink-2/20 bg-paper-4/60",
                 !unlocked && "cursor-not-allowed opacity-75 grayscale"
               )}
             >

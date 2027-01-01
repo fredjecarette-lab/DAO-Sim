@@ -443,7 +443,7 @@ const SeasonSheetView: React.FC<{
                 const c = game.companions.find((x) => x.id === id);
                 const icon = lanternIcon(id);
                 return (
-                  <button key={id} type="button" onClick={() => setPicked(picked === id ? null : id)} className={cx("pressable flex flex-col items-center gap-1 rounded-md p-1", picked === id && "bg-gold/15")}>
+                  <button key={id} type="button" onClick={() => setPicked(picked === id ? null : id)} className={cx("pressable flex flex-col items-center gap-1 rounded-md p-1", picked === id && "picked")}>
                     {icon ? <DaoImg src={icon} alt="" className="h-12 w-12 object-contain" /> : <Seal glyph="燈" tone="gold" size={40} />}
                     <span className="w-full truncate text-center text-[10.5px] text-ink-3">{c?.name.split(" ").slice(-1)[0] ?? id}</span>
                   </button>

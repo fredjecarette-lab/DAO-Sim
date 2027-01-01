@@ -245,7 +245,7 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; sleek?:
               variant="ghost"
               size="sm"
               block
-              className="!text-vermilion"
+              className="btn-go"
               onClick={onLearn}
               aria-label={`Learn ${def.name} rank ${rank + 1} for ${cost} Insight`}
             >

@@ -10,7 +10,7 @@
   color: #fff;
 }
 .tb-late { --wood: #241430; --wood-2: #100915; }
-.tb-backdrop { height: 66%; overflow: hidden; }
+.tb-backdrop { height: 76%; overflow: hidden; }
 .tb-backdrop img { transform: scale(1.04); filter: blur(1.6px) saturate(0.9); }
 .tb-veil { background: linear-gradient(180deg, rgb(8 7 8 / 0.62) 0, rgb(8 7 8 / 0.22) 26%, rgb(8 7 8 / 0.3) 60%, rgb(8 7 8 / 0.85) 100%); }
 .tb-late .tb-veil { background: radial-gradient(80% 60% at 50% 45%, rgb(150 72 40 / 0.2), rgb(14 6 24 / 0.62) 75%), linear-gradient(180deg, rgb(12 6 20 / 0.55), rgb(12 6 20 / 0.12) 40%, rgb(12 6 20 / 0.9)); }

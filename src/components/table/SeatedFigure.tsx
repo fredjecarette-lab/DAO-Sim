@@ -24,6 +24,13 @@ const laidOver = (id: string, wide: number, high: number, edge: number): React.C
   return { height: h, width: h * ratio, top: high * edge - h * e, left: wide * from };
 };
 
+/** How much of her hangs onto the wood, a hand she opens there at a round's end counted in: the words start below it. */
+const hangs = (id: string): number =>
+  ["pleased", "beaten"].reduce((most, m) => {
+    const [, e, , , tall = 1] = INFO[`${id}_${m}`] ?? [0, 1];
+    return Math.max(most, Math.min(tall * (1 - e), 0.13));
+  }, 1 - (INFO[id]?.[1] ?? 0.85));
+
 /**
  * A realm maiden painted for this table (`tablefigures/<id>_<seat>`, data/tableSeats.ts, cut by scripts/table-figures.py): she
  * leans on it, and her hands, a cuff or a lock of hair hang over the rim onto the wood. It lives in the table, over the rim
@@ -63,11 +70,12 @@ export const SeatedFigure: React.FC<{
   // As tall as the room above the table, but never past WIDE of the scene: her words stand beside her.
   const most = size ? (Math.min(size.w, 520) * WIDE) / ratio : 0;
   const above = edge / 0.98;
-  const high = !size ? 0 : pad ? Math.min(most, size.h / (above + 1 - edge), (size.h - LEAST_PAD) / above) : Math.min(most, size.h / above);
+  const below = hangs(id);
+  const high = !size ? 0 : pad ? Math.min(most, size.h / (above + below), (size.h - LEAST_PAD) / above) : Math.min(most, size.h / above);
   const wide = high * ratio;
   useLayoutEffect(() => {
-    if (high && pad) onPad(Math.max(LEAST_PAD, Math.round(high * (1 - edge))));
-  }, [high, edge, pad, onPad]);
+    if (high && pad) onPad(Math.max(LEAST_PAD, Math.round(high * below)));
+  }, [high, below, pad, onPad]);
   // She comes in once her picture is there.
   const [shown, setShown] = useState("");
   // The other face comes up over this one, which goes once it is there; and the other way round.

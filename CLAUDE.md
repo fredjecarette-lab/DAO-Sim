@@ -290,8 +290,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   owner's to give Gemini in the chat. The second round (1 Jan 2027, 140 pictures asked, words in `scripts/table-figures-more.ts`): `day3|4`, `night3|4`, the six outfits
   of `SEATED_OUTFITS` (`data/tableSeats.ts` lists every seat) and how she takes a game's end (`_day1_pleased|_beaten`, `_night1_…`: the same painting but for her feeling, laid over it by
   what the two have in common, `tall` and `from` in tableFigures.json; shown while she speaks of it, `seatMien`). She sits in these alone, the next at each sitting; an older cut-out comes only for
-  an outfit chosen for her that has no seat. Gemini cuts its own grey: a grey dress on grey comes back torn, a sleeve cut off straight is faded (`FADE`), and a picture left out
-  goes back in the brief by itself. The bundle carries them 1080 px wide (`SEATED_ART`, vite.config.ts).
+  an outfit chosen for her that has no seat. Gemini cuts its own grey: a grey dress on grey comes back torn, shaded fur or gauze gone flat grey is mended (`MEND`), a sleeve cut off straight is faded (`FADE`), and a picture left out
+  goes back in the brief by itself, with what to mind (`AGAIN`). All 140 are in (1 Jan 2027). The bundle carries them 1080 px wide (`SEATED_ART`, vite.config.ts).
   The pieces and boards (owner, Dec 2026: “visuals are important”, nothing flat or clip-art) are carved in 3D and rendered into
   `src/art/table/*.webp` (1.3 MB) by `scripts/table-art/` (Blender as a Python module, see its README); drawn through
   `components/table/games/art.tsx` (`tableArt`, `Stone`, `Burst`). A new maiden needs her stones, character and arrow there.

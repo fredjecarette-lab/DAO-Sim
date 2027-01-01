@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SEATED_OUTFITS, seatedOutfit } from "../src/data/tableSeats";
-import { MORE } from "./table-figures-more";
+import { AGAIN, MORE } from "./table-figures-more";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ART = path.join(ROOT, "src/art/gemini/tablefigures");
@@ -142,8 +142,11 @@ const painted = (m: Maiden) => {
   });
   return done.length ? `\n\n**Already painted, not to be repeated:**\n${done.map((d) => `- ${d}`).join("\n")}\n\n**New:**` : "";
 };
+/** A picture that came back wrong is asked again with what went wrong. */
+const again = (id: string, line: string) =>
+  AGAIN[id] ? `${AGAIN[id].line ? `- \`tablefigures/${id}\` · ${AGAIN[id].line}` : line}\n  - **Second try, please mind:** ${AGAIN[id].mind}` : line;
 const missing = (pick: (m: Maiden) => { id: string; line: string }[]) =>
-  MAIDENS.map((m) => ({ m, lines: pick(m).filter((x) => !has(x.id)).map((x) => x.line) })).filter((x) => x.lines.length);
+  MAIDENS.map((m) => ({ m, lines: pick(m).filter((x) => !has(x.id)).map((x) => again(x.id, x.line)) })).filter((x) => x.lines.length);
 const seats = missing((m) => SEATS.map((s) => ({ id: `${m.id}_${s}`, line: seat(m, s) })));
 const reactions = missing((m) => REACTIONS.map((s) => ({ id: `${m.id}_${s}`, line: reaction(m, s) })));
 const outfits = missing((m) => SEATED_OUTFITS.map((o, i) => ({ id: outfitId(m, o), line: `- \`tablefigures/${outfitId(m, o)}\` · ${MORE[m.id].outfits[i]}` })));
@@ -230,7 +233,7 @@ When a game ends, the game changes the picture she sits in for one of these, **s
 - **Change only:** her expression, the tilt of her head, and the hand or arm the line names.
 - A feeling a grown ruler shows: clear at a glance on a phone, never a cartoon face.
 
-**Please begin with Yun Xi's four and wait for word.** The other nine follow once we have seen them change in the game.
+The others you painted this way change in the game without a seam: same size, same place. These should do the same.
 
 ${list(reactions, () => "Everything else as in the picture it comes from.")}` : ""}${outfits.length ? `
 # Part 3 · Her own outfits, seated (${total(outfits)})

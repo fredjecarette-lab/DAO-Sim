@@ -1,4 +1,4 @@
-# Gemini brief: the realm maidens at the game table (140 pictures)
+# Gemini brief: the realm maidens at the game table (7 pictures)
 
 Hello Gemini! This is a standalone brief. Please send your work back as zips with the folder layout under “What to deliver”.
 
@@ -10,9 +10,9 @@ so that she really sits there. **The first forty you painted are in the game and
 
 | Part | What | Pictures |
 |---|---|---|
-| 1 | More seats: two more by day and two more by night for each | 40 |
-| 2 | How she takes a win and a loss | 40 |
-| 3 | Her own outfits, seated | 60 |
+| 1 | More seats: two more by day and two more by night for each | 1 |
+| 2 | How she takes a win and a loss | 5 |
+| 3 | Her own outfits, seated | 1 |
 
 Any part can come back by itself, in any order.
 
@@ -65,7 +65,7 @@ night the light named in each line. Her face, hair and colours as on her referen
 - **Night: see the description in the chat prompt.** The art director gives the dress there; this brief holds only pose and light.
 - All of it new, as above: nothing she has worn before.
 
-# Part 1 · More seats (40)
+# Part 1 · More seats (1)
 
 ### Fairy Yun Xi · 120 years old, looks 26
 
@@ -74,170 +74,18 @@ Long straight black hair, half pinned with silver and pearl; pale skin, gentle g
 **Already painted, not to be repeated:**
 - A slim, close-fitting gown of mist-blue silk with a high collar of silver lace, long narrow sleeves opening wide at the wrist. Forearms folded on the table, leaning in, head tilted, listening. One wide cuff and the end of a gauze scarf fall over the edge.
 - A sleek white wrap dress crossed at the waist, a silver sash, a sheer pale blue mantle set at the shoulders. Chin on the back of one hand, the other hand lying open on the table toward you, fingertips over the edge. A small smile.
+- A sleek two-tone gown, deep lake blue below a white silk bodice, a fine silver chain across the collarbones. Caught mid-sentence, leaning in on one elbow, that hand open as she explains something; the other hand flat on the table, fingers over the edge.
 - (night) Cheek resting on her folded arms, looking up, hair poured across the table and over the edge. Moonlight, silver blue.
 - (night) Sitting upright, one hand at a lock of hair, the other flat on the table, fingers curled over the edge. Moonlight with one warm lamp from the right.
+- (night) Both hands round a small warm lamp on the table, her face lit by it, looking up at you. Warm light from below, blue night behind.
+- (night) Leaning on one forearm, drawing a pin out of her hair with the other hand, one long lock already down over the edge. Moonlight from the left.
 
 **New:**
 
-- `tablefigures/yunxi_day3` · **Day.** A narrow pearl-grey silk gown embroidered with cranes in silver thread, a wide neckline edged in lace, sleeves tight to the wrist. *Pose:* Sitting tall, one hand lifting a teacup to her lips, eyes on you over the rim; the other forearm lies along the table. A silver sash end falls over the edge.
-- `tablefigures/yunxi_day4` · **Day.** A sleek two-tone gown, deep lake blue below a white silk bodice, a fine silver chain across the collarbones. *Pose:* Caught mid-sentence, leaning in on one elbow, that hand open as she explains something; the other hand flat on the table, fingers over the edge.
-- `tablefigures/yunxi_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Both hands round a small warm lamp on the table, her face lit by it, looking up at you. Warm light from below, blue night behind.
-- `tablefigures/yunxi_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Leaning on one forearm, drawing a pin out of her hair with the other hand, one long lock already down over the edge. Moonlight from the left.
+- `tablefigures/yunxi_day3` · **Day.** A narrow gown of deep teal silk embroidered with white cranes, a wide neckline edged in white lace, sleeves tight to the wrist. *Pose:* Sitting tall, one hand lifting a teacup to her lips, eyes on you over the rim; the other forearm lies along the table. A white sash end falls over the edge.
+  - **Second try, please mind:** The grey dress went into the grey background and could not be cut out. Nothing in this picture is grey: dress, sash and lace each in a clear colour.
 
-### Demoness Chi Lian · 300 years old, looks 25 to 30
-
-Long wavy black hair with a red sheen, a red lotus crown, amber eyes, red lips; a knowing half smile. Crimson, black, gold. (`references/chilian.jpg`)
-
-**Already painted, not to be repeated:**
-- A fitted crimson silk gown with a black and gold corseted waist, a gold-edged neckline, sheer red sleeves. Both elbows on the table, fingers laced under her chin, looking straight at you as if she has already won. Red sleeves slide over the edge.
-- A sleek black sheath dress with red lotus embroidery climbing one side, one long sleeve, one bare arm with gold bangles. Leaning on one forearm, the other hand reaching out and tapping the very edge of the table. An eyebrow raised.
-- (night) Leaning far in on both forearms, chin down, eyes up, one hand hanging loosely over the edge. Firelight from below.
-- (night) Turned sideways, one elbow on the table, head propped on her fist, hair falling over the edge. Deep red lamplight.
-
-**New:**
-
-- `tablefigures/chilian_day3` · **Day.** A long black silk coat-dress, close at the waist, worn open over a crimson bodice, red lotus clasps. *Pose:* Sitting back on a straight arm, one hand braced on the table's edge, the other twirling a lock of hair. Amused and in no hurry.
-- `tablefigures/chilian_day4` · **Day.** A sleek dark red velvet gown with a high collar open in a narrow keyhole, gold vine work down both sleeves. *Pose:* Turned away with her back half to you, looking round past a raised shoulder, one hand flat on the table behind her, the trailing cuff over the edge.
-- `tablefigures/chilian_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* One elbow on the table, a wine cup held loosely by its rim, looking at you past it. Candlelight from the left, red shadow.
-- `tablefigures/chilian_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Head resting on her folded arms, for once quiet, eyes half closed, hair spilling over the edge. Low ember light.
-
-### Princess Feng Zhi · 27 years old
-
-Black hair pinned high with a gold phoenix, a long lock over one shoulder; clear grey-violet eyes; cool, exact, amused. Teal and gold by day, violet and gold by night. (`references/fengzhi.jpg`)
-
-**Already painted, not to be repeated:**
-- A tailored teal silk gown, stand collar, gold phoenix embroidery, close at the waist and the arms. Perfectly upright, one hand flat on the table as if on a contract, the other turning a gold ring. A gold tassel hangs over the edge.
-- A sleek gold-brocade bodice over a narrow teal skirt, a short cape pinned at one shoulder. Leaning in on one elbow with two fingers at her temple, calculating; the other hand rests on the edge, a bracelet of coins hanging down.
-- (night) Chin on her palm, rank put aside, a tired, true smile; the other arm along the table, fingers over the edge. Violet dusk, gold candlelight.
-- (night) Leaning back a little, one arm stretched out along the table toward you, head tipped, daring you. Candlelight from the left.
-
-**New:**
-
-- `tablefigures/fengzhi_day3` · **Day.** A slim ivory silk gown with a teal collar and cuffs, gold piping down every seam, a row of small jade buttons. *Pose:* Both elbows on the table, fingertips together in a steeple, looking over them: she has found the flaw in your plan.
-- `tablefigures/fengzhi_day4` · **Day.** A fitted midnight-teal gown with one shoulder in gold feather work, narrow sleeves to the knuckle. *Pose:* Sliding a single gold coin across the table toward you under one fingertip, arm straight, the other hand held behind her back. A wager.
-- `tablefigures/fengzhi_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Taking off an earring, head bent to one side, the other forearm along the table. Gold candlelight from the right.
-- `tablefigures/fengzhi_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Arms folded on the table, chin on them, watching you with unguarded fondness, a lock of hair over the edge. Violet dusk.
-
-### Matron Xuan Ji · 230 years old, looks 35 to 40
-
-Dark brown hair in a loose, low knot with a jade flower, strands at the neck; warm brown eyes, laugh lines, a widow's calm and a teasing mouth. Bamboo green, cream, old gold. (`references/xuanji.jpg`)
-
-**Already painted, not to be repeated:**
-- A close-cut dark green silk gown with a gold bamboo pattern, a cream inner collar open at the throat. Waiting: forearms crossed on the table, one eyebrow up, a string of jade beads hanging from her hand over the edge.
-- A sleek cream wrap dress with a wide green sash, a green shawl slipping to the elbows. Cheek on her knuckles, laughing quietly, the other hand patting the table's edge. The shawl's fringe falls over it.
-- (night) Leaning in on her elbows, a peach held in both hands, looking at you over it. Warm amber lamplight.
-- (night) One arm along the table, her head resting on her upper arm, relaxed and sleepy, hand hanging over the edge. Low amber light, green shadows.
-
-**New:**
-
-- `tablefigures/xuanji_day3` · **Day.** A close olive-green silk dress with a low square neckline over cream lace, sleeves rolled to the elbow, a gold bangle. *Pose:* Pouring tea from a small pot held in one hand, the other steadying the lid, looking up with a half smile.
-- `tablefigures/xuanji_day4` · **Day.** A sleek old-gold gown under a sleeveless dark green coat, bamboo leaves stitched along its edge. *Pose:* Leaning in on one elbow to share a secret, the other hand shielding the side of her mouth, eyes sliding to one side. A coat hem over the edge.
-- `tablefigures/xuanji_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Sitting back, one hand loosening the jade flower from her hair, the other round a cup on the table. Amber lamplight.
-- `tablefigures/xuanji_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Chin on both hands, elbows wide, listening to you with a long, warm look. Firelight from the right.
-
-### Queen Leng Shuang · 32 years old
-
-Long silver-white hair, a crown of ice crystals, ice-blue eyes, a small frost mark on the brow; severe, with a warmth she hides badly. Ice blue, white, silver. (`references/lengshuang.jpg`)
-
-**Already painted, not to be repeated:**
-- A slender ice-blue gown with a high silver collar and crystal beading, sleeves close to the wrist. Very straight, both hands laid on the table one over the other, chin lifted. A long veil from her crown falls over the edge at one side.
-- A sleek white dress under a fitted silver-blue coat, white fur at the collar only. Bent a little over the table, frowning in thought, a knuckle at her lips, the other hand flat with frost at the fingertips, just over the edge.
-- (night) Crown set aside, hair loose over one shoulder and down over the edge, forearms on the table, eyes lowered, almost smiling. Cold moonlight, one small flame.
-- (night) Looking away with her chin on her hand, caught being fond of you, the other hand reaching halfway across. Blue light, warm rim.
-
-**New:**
-
-- `tablefigures/lengshuang_day3` · **Day.** A slender steel-blue gown with a wide silver belt, frost patterns climbing from the hem of each sleeve. *Pose:* Both arms crossed high at her chest, resting on the table's edge only by the elbows, one eyebrow raised: convince me.
-- `tablefigures/lengshuang_day4` · **Day.** A sleek white silk dress with long ice-blue gloves and a collar of small crystals. *Pose:* Drawing off one glove, finger by finger, over the table; the empty glove hangs over the edge.
-- `tablefigures/lengshuang_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Both hands round a steaming cup, shoulders down, hair loose, a real warmth in her face. One warm lamp in blue night.
-- `tablefigures/lengshuang_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Sitting upright, one hand held out palm up on the table with a small flower of frost on it, for you. Cold moonlight.
-
-### War-Queen Feng Ling · 35 years old
-
-Long dark red hair, tied high by day; sharp golden-brown eyes, a strong jaw, athletic shoulders and arms; a fighter's grin. Rust red, dark leather, bronze. (`references/fengling.jpg`)
-
-**Already painted, not to be repeated:**
-- A fitted dark red silk tunic-gown with a leather corselet and bronze clasps, sleeves bound at the forearm. Leaning in hard on both fists, elbows out, grinning at a good fight. A red sash end hangs over the edge.
-- A sleek sleeveless black gown slit at the shoulder seams, a bronze torque, a wolf-red cloak thrown back. One forearm across the table, the other elbow up, chin on her fist, waiting for your move. Her hand grips the edge.
-- (night) Hair down for once, slouched forward on folded arms, chin on them, eyes half shut and content. Campfire light from the left.
-- (night) Sitting sideways, one arm hooked along the table, looking back over her shoulder, fingers drumming on the edge. Firelight, deep brown shadows.
-
-**New:**
-
-- `tablefigures/fengling_day3` · **Day.** A close-cut rust-red riding coat, high collar open, bronze buckles, a dark sash tight at the waist. *Pose:* Turned side-on, one elbow hooked on the table, tossing a bronze coin in that hand, grinning.
-- `tablefigures/fengling_day4` · **Day.** A sleek dark bronze silk gown, bare shoulders, a wolf-tooth necklace, a broad leather cuff on each wrist. *Pose:* Her arm up on its elbow, hand open, inviting you to arm-wrestle instead; the other hand grips the edge.
-- `tablefigures/fengling_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* A cup raised to you, the other forearm along the table, hair loose over one shoulder. Campfire light from the right.
-- `tablefigures/fengling_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Head on her arm along the table, looking up sideways, half asleep and smiling, fingers over the edge. Low embers.
-
-### Empress Ye Mo · 1,200 years old, looks 35
-
-Black hair in a high, elaborate dressing with gold and dark red orchids; dark eyes, wine-red lips; bored of everyone but you. Wine red, black, violet, gold. (`references/yemo.jpg`)
-
-**Already painted, not to be repeated:**
-- A sleek wine-red velvet gown with a deep black collar, gold phoenix at the shoulders, long fitted sleeves with trailing points. One hand hanging over the edge, wrist loose, rings showing; the other props her temple. She looks down at you, entertained.
-- A narrow black silk gown with violet lining, an open standing collar, a gold chain at the waist. Both forearms on the table, a closed fan held between her hands, leaning in to tell you something. Trailing sleeve points over the edge.
-- (night) Reclining on one elbow along the table, her fan open on it, hand hanging over the edge. Violet lamplight and smoke-coloured shadow.
-- (night) Orchids out, a few black locks loose on her shoulders, chin on both hands, for once not bored. Candlelight from below.
-
-**New:**
-
-- `tablefigures/yemo_day3` · **Day.** A narrow plum silk gown, black lace from collar to shoulder, a long chain of black pearls. *Pose:* Drawing the black pearls out to their full length between her two hands, head tilted, the loop hanging over the edge.
-- `tablefigures/yemo_day4` · **Day.** A sleek black velvet gown with wine-red lining showing at the cuffs, a gold orchid at the throat. *Pose:* One hand turned palm down as if to be kissed, held out over the table; the other arm along the edge.
-- `tablefigures/yemo_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Lighting a long thin taper from the lamp, face bent near the flame, eyes lifted to you; the other hand shields it. Violet dark, one point of gold.
-- `tablefigures/yemo_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Sitting back, setting her rings one by one on the table, hand still over the last, eyes on you. One candle.
-
-### Empress Hua Qing · 3,000 years old, looks 40
-
-Black hair, high under a jade crown by day, long and loose by night; serene brown eyes, a mature, open, handsome face; patient, kind, never fooled. Jade green, gold. (`references/huaqing.jpg`)
-
-**Already painted, not to be repeated:**
-- A slender jade-green silk gown with gold dragons, a round collar, sleeves close to the elbow and wide below. Hands folded on the table, head a little bowed, regarding you with great patience. Both wide cuffs hang over the edge.
-- A sleek pale gold gown crossed at the front, a green jade belt, a sheer mantle. Laughing outright, one hand at her collarbone, the other laid on the table, fingers over the edge. Jade tassels swing from her crown.
-- (night) Hair down, a jade pin still in it, leaning on one forearm, the other hand held out palm up. Gold candlelight.
-- (night) Both elbows on the table, cheek against her joined hands, tired and at peace, hair over the edge. Low gold light, green shadows.
-
-**New:**
-
-- `tablefigures/huaqing_day3` · **Day.** A close dark jade gown with a gold lattice at neck and cuffs, a single long strand of pearls. *Pose:* Writing in the air above the table with one finger, the other hand holding back her wide cuff, as one explains a law to someone she likes.
-- `tablefigures/huaqing_day4` · **Day.** A sleek warm white silk gown with a green dragon curling round one sleeve, a gold belt. *Pose:* One hand resting lightly on the table as if to calm it, the other turning a jade seal by its cord, which hangs over the edge.
-- `tablefigures/huaqing_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Holding a cup in both hands near her face, hair down, eyes smiling through the steam. Gold lamp from the right.
-- `tablefigures/huaqing_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* One arm along the table, her head leaned on her hand, telling an old story. Firelight, green shadow.
-
-### Saintess Xing Lan · 500 years old, looks in her mid twenties
-
-Very long indigo hair with a silver crescent in it, violet eyes, a poised, ironic, adult face; reads the board as she reads Heaven. Indigo, violet, silver stars. (`references/xinglan.jpg`)
-
-**Already painted, not to be repeated:**
-- A close-fitting indigo gown with silver constellations, a wide neckline, long narrow sleeves. One finger tracing a line on the table, eyes on you and not on it. Her hair falls over the edge at one side.
-- A sleek lavender silk dress with a silver collar, a dark star-sewn cape behind the shoulders. Chin on her folded hands, elbows wide, one corner of the mouth up: she knows your next move. The cape's hem lies over the edge.
-- (night) Leaning in on crossed forearms, hair sliding forward over the edge, a real smile. Starlight, a warm lantern from the right.
-- (night) Head tilted back a little, eyes nearly closed, one arm stretched along the table, fingers over the edge. Violet night light.
-
-**New:**
-
-- `tablefigures/xinglan_day3` · **Day.** A slim silver-grey gown fading to violet at the cuffs, a collar of tiny stars, a crescent pendant. *Pose:* Holding the crescent pendant up by its chain and looking at you past it; the other arm on the table, sleeve over the edge.
-- `tablefigures/xinglan_day4` · **Day.** A sleek night-blue silk dress with a sheer star-dusted shawl, long fitted sleeves. *Pose:* Leaning on one elbow, temple against her knuckles, counting off three fingers of the other hand: three moves.
-- `tablefigures/xinglan_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Both palms on the table, looking up at the sky beyond you, hair falling over the edge, wonder in her face. Starlight.
-- `tablefigures/xinglan_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Gathering all her long hair over one shoulder with both hands, head tipped, looking at you from under her lashes. Violet night, a warm lamp behind.
-
-### Matriarch Chi Yue · 30,000 years old, looks 45
-
-Black hair with broad silver streaks, swept up under a gold crescent crown; a strong, handsome, lined face, dark red lips, a commanding eye. Blood red, black, gold. (`references/chiyue.jpg`)
-
-**Already painted, not to be repeated:**
-- A sleek black gown with a red dragon coiling up from the waist, a sharp high collar, close sleeves. One arm laid along the table like the arm of a throne, hand over the edge; the other holds a closed red fan against her chin.
-- A fitted blood-red silk gown, gold moon phases down the front, a black mantle off one shoulder. Leaning in on both forearms, eyes narrowed, delighted: someone has finally made her think. The mantle falls over the edge.
-- (night) Crown off, the silver-streaked hair half down, cheek on her hand, looking at you for a long time. Red moonlight, gold candle.
-- (night) Leaning back with one hand round a wine cup on the table and the other hanging over the edge, laughing low. Gold light from the right.
-
-**New:**
-
-- `tablefigures/chiyue_day3` · **Day.** A sleek dark garnet gown with black leather at the shoulders and a collar of old gold coins. *Pose:* One fist under her jaw, elbow on the table, weighing you up; the other hand, heavy with rings, over the edge.
-- `tablefigures/chiyue_day4` · **Day.** A close black silk gown with one red sleeve, a gold crescent brooch at the waist. *Pose:* Pushing something unseen away across the table with one finger, dismissive; her other arm folded before her, sash over the edge.
-- `tablefigures/chiyue_night3` · **Night.** *Dress:* as described in the chat (night outfit 3). *Pose and light:* Combing out her silver-streaked hair with a horn comb, head to one side, the other hand flat on the table. One gold candle.
-- `tablefigures/chiyue_night4` · **Night.** *Dress:* as described in the chat (night outfit 4). *Pose and light:* Holding her gold crescent crown in both hands on the table, turning it over, a rare, unhurried smile. Red moonlight.
-
-# Part 2 · How she takes a win and a loss (40)
+# Part 2 · How she takes a win and a loss (5)
 
 When a game ends, the game changes the picture she sits in for one of these, **so the two must be the same painting but for her feeling**:
 - Work **from your own finished picture** named in the line: by day `references/<id>_day1.jpg`; by night `<id>_night1` from your last batch.
@@ -246,99 +94,34 @@ When a game ends, the game changes the picture she sits in for one of these, **s
 - **Change only:** her expression, the tilt of her head, and the hand or arm the line names.
 - A feeling a grown ruler shows: clear at a glance on a phone, never a cartoon face.
 
-**Please begin with Yun Xi's four and wait for word.** The other nine follow once we have seen them change in the game.
-
-### Fairy Yun Xi · 120 years old, looks 26
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/yunxi_day1_pleased` · from `yunxi_day1`, **she has won.** A surprised, open smile she tries to hide behind her fingertips, eyes bright.
-- `tablefigures/yunxi_day1_beaten` · from `yunxi_day1`, **you have beaten her.** Lips parted, a faint blush, looking down at the table where it went wrong, one hand drawn back to her collar.
-- `tablefigures/yunxi_night1_pleased` · from `yunxi_night1`, **she has won.** A surprised, open smile she tries to hide behind her fingertips, eyes bright.
-- `tablefigures/yunxi_night1_beaten` · from `yunxi_night1`, **you have beaten her.** Lips parted, a faint blush, looking down at the table where it went wrong, one hand drawn back to her collar.
-
-### Demoness Chi Lian · 300 years old, looks 25 to 30
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/chilian_day1_pleased` · from `chilian_day1`, **she has won.** A slow, wicked grin, chin lifted, one finger beckoning for her prize.
-- `tablefigures/chilian_day1_beaten` · from `chilian_day1`, **you have beaten her.** Eyes narrowed, mouth open in outraged delight, one hand flat on the table as if to get up.
-- `tablefigures/chilian_night1_pleased` · from `chilian_night1`, **she has won.** A slow, wicked grin, chin lifted, one finger beckoning for her prize.
-- `tablefigures/chilian_night1_beaten` · from `chilian_night1`, **you have beaten her.** Eyes narrowed, mouth open in outraged delight, one hand flat on the table as if to get up.
+The others you painted this way change in the game without a seam: same size, same place. These should do the same.
 
 ### Princess Feng Zhi · 27 years old
 
 Everything else as in the picture it comes from.
 
-- `tablefigures/fengzhi_day1_pleased` · from `fengzhi_day1`, **she has won.** A thin, entirely satisfied smile, one eyebrow up, a hand held out palm up: pay.
-- `tablefigures/fengzhi_day1_beaten` · from `fengzhi_day1`, **you have beaten her.** Very still, lips pressed together, two fingers at the bridge of her nose, recounting everything.
-- `tablefigures/fengzhi_night1_pleased` · from `fengzhi_night1`, **she has won.** A thin, entirely satisfied smile, one eyebrow up, a hand held out palm up: pay.
-- `tablefigures/fengzhi_night1_beaten` · from `fengzhi_night1`, **you have beaten her.** Very still, lips pressed together, two fingers at the bridge of her nose, recounting everything.
-
-### Matron Xuan Ji · 230 years old, looks 35 to 40
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/xuanji_day1_pleased` · from `xuanji_day1`, **she has won.** Head thrown back a little in a full, warm laugh, laugh lines deep, one hand on her chest.
-- `tablefigures/xuanji_day1_beaten` · from `xuanji_day1`, **you have beaten her.** One eyebrow high, tongue in her cheek, shaking a finger at you: well, well.
-- `tablefigures/xuanji_night1_pleased` · from `xuanji_night1`, **she has won.** Head thrown back a little in a full, warm laugh, laugh lines deep, one hand on her chest.
-- `tablefigures/xuanji_night1_beaten` · from `xuanji_night1`, **you have beaten her.** One eyebrow high, tongue in her cheek, shaking a finger at you: well, well.
-
-### Queen Leng Shuang · 32 years old
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/lengshuang_day1_pleased` · from `lengshuang_day1`, **she has won.** Chin up, a very small, very proud smile, a sparkle of frost at her fingertips on the table.
-- `tablefigures/lengshuang_day1_beaten` · from `lengshuang_day1`, **you have beaten her.** Looking sharply away, colour high in her cheeks, arms crossed on the table.
-- `tablefigures/lengshuang_night1_pleased` · from `lengshuang_night1`, **she has won.** Chin up, a very small, very proud smile, a sparkle of frost at her fingertips on the table.
-- `tablefigures/lengshuang_night1_beaten` · from `lengshuang_night1`, **you have beaten her.** Looking sharply away, colour high in her cheeks, arms crossed on the table.
+- `tablefigures/fengzhi_day1_beaten` · from `fengzhi_day1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.
+  - **Second try, please mind:** The fingers ran into her nose. Both hands stay away from her face.
+- `tablefigures/fengzhi_night1_beaten` · from `fengzhi_night1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.
+  - **Second try, please mind:** A finger ran into her eye. Both hands stay away from her face.
 
 ### War-Queen Feng Ling · 35 years old
 
 Everything else as in the picture it comes from.
 
-- `tablefigures/fengling_day1_pleased` · from `fengling_day1`, **she has won.** Fist up, teeth showing in a huge grin, leaning in to be congratulated.
-- `tablefigures/fengling_day1_beaten` · from `fengling_day1`, **you have beaten her.** Both hands in her hair, elbows on the table, laughing in disbelief.
-- `tablefigures/fengling_night1_pleased` · from `fengling_night1`, **she has won.** Fist up, teeth showing in a huge grin, leaning in to be congratulated.
-- `tablefigures/fengling_night1_beaten` · from `fengling_night1`, **you have beaten her.** Both hands in her hair, elbows on the table, laughing in disbelief.
-
-### Empress Ye Mo · 1,200 years old, looks 35
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/yemo_day1_pleased` · from `yemo_day1`, **she has won.** Fan half open below her eyes, which say everything; a low laugh behind it.
-- `tablefigures/yemo_day1_beaten` · from `yemo_day1`, **you have beaten her.** The fan snapped shut in one hand, brows high: genuinely, wonderfully surprised.
-- `tablefigures/yemo_night1_pleased` · from `yemo_night1`, **she has won.** Fan half open below her eyes, which say everything; a low laugh behind it.
-- `tablefigures/yemo_night1_beaten` · from `yemo_night1`, **you have beaten her.** The fan snapped shut in one hand, brows high: genuinely, wonderfully surprised.
+- `tablefigures/fengling_night1_beaten` · from `fengling_night1`, **you have beaten her.** Head thrown back a little, laughing in disbelief, both forearms on the table, one hand open, palm up: how?
+  - **Second try, please mind:** The fingers tangled at her mouth. Both hands stay away from her face.
 
 ### Empress Hua Qing · 3,000 years old, looks 40
 
 Everything else as in the picture it comes from.
 
-- `tablefigures/huaqing_day1_pleased` · from `huaqing_day1`, **she has won.** A gracious, sparkling smile, head inclined as if to an ovation, one hand over her heart.
-- `tablefigures/huaqing_day1_beaten` · from `huaqing_day1`, **you have beaten her.** Eyebrows up, a slow nod of real respect, both hands opened on the table.
 - `tablefigures/huaqing_night1_pleased` · from `huaqing_night1`, **she has won.** A gracious, sparkling smile, head inclined as if to an ovation, one hand over her heart.
-- `tablefigures/huaqing_night1_beaten` · from `huaqing_night1`, **you have beaten her.** Eyebrows up, a slow nod of real respect, both hands opened on the table.
+  - **Second try, please mind:** This was another painting: other hair, other dress, other light. Put `huaqing_night1` beside it and change only what the line says.
+- `tablefigures/huaqing_night1_beaten` · from `huaqing_night1`, **you have beaten her.** Eyebrows up, a slow nod of real respect, both hands resting on the table.
+  - **Second try, please mind:** Another painting again, and the fingers were bent the wrong way. Put `huaqing_night1` beside it; both hands relaxed, palms down on the table.
 
-### Saintess Xing Lan · 500 years old, looks in her mid twenties
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/xinglan_day1_pleased` · from `xinglan_day1`, **she has won.** One corner of her mouth up, eyes closed, a finger raised: as foretold.
-- `tablefigures/xinglan_day1_beaten` · from `xinglan_day1`, **you have beaten her.** Eyes wide, lips apart, leaning forward: this was not written anywhere.
-- `tablefigures/xinglan_night1_pleased` · from `xinglan_night1`, **she has won.** One corner of her mouth up, eyes closed, a finger raised: as foretold.
-- `tablefigures/xinglan_night1_beaten` · from `xinglan_night1`, **you have beaten her.** Eyes wide, lips apart, leaning forward: this was not written anywhere.
-
-### Matriarch Chi Yue · 30,000 years old, looks 45
-
-Everything else as in the picture it comes from.
-
-- `tablefigures/chiyue_day1_pleased` · from `chiyue_day1`, **she has won.** A short, satisfied laugh, chin up, one hand sweeping the table as if it were all hers.
-- `tablefigures/chiyue_day1_beaten` · from `chiyue_day1`, **you have beaten her.** Leaning back, arms folded, a long look and the beginning of a grin: nobody has done that in an age.
-- `tablefigures/chiyue_night1_pleased` · from `chiyue_night1`, **she has won.** A short, satisfied laugh, chin up, one hand sweeping the table as if it were all hers.
-- `tablefigures/chiyue_night1_beaten` · from `chiyue_night1`, **you have beaten her.** Leaning back, arms folded, a long look and the beginning of a grin: nobody has done that in an age.
-
-# Part 3 · Her own outfits, seated (60)
+# Part 3 · Her own outfits, seated (1)
 
 The player can choose what she wears at the table. Her outfits are on one sheet each, `references/<id>_outfits.jpg`, every one with its name above it.
 - **The same outfit**, recognisably: cut, colours, pattern, crown and hair. The pose is new, never one from the sheet or from any other picture of her.
@@ -351,111 +134,8 @@ The player can choose what she wears at the table. Her outfits are on one sheet 
 
 `references/yunxi_outfits.jpg` · face: `references/yunxi.jpg`
 
-- `tablefigures/yunxi_court` · Upright and formal, hands laid one over the other on the table, wide sleeves over the edge, a small private smile under the crown.
-- `tablefigures/yunxi_festival` · Both hands cupped round a candied plum on the table as if it were treasure, head lifted, laughing at something behind you.
-- `tablefigures/yunxi_winter` · Hands tucked half into her cuffs on the table, the fur at her collar framing her face, leaning in for warmth.
 - `tablefigures/yunxi_spring` · One hand catching the floating end of her gauze scarf, the other on the table; the scarf drifts over the edge.
-- `tablefigures/yunxi_summer` · Her round fan held flat against her collarbone in one hand, the other trailing its fingertips along the edge, eyes closed in the breeze.
-- `tablefigures/yunxi_autumn` · Drawing her shawl back up over one shoulder with the opposite hand, turned three-quarters, its other end over the edge.
-
-### Demoness Chi Lian · 300 years old, looks 25 to 30
-
-`references/chilian_outfits.jpg` · face: `references/chilian.jpg`
-
-- `tablefigures/chilian_court` · Both arms spread wide, a hand planted at each side of the table, head high: all of it is hers. The great sleeves fall over the edge.
-- `tablefigures/chilian_festival` · One finger crooked to call you closer, arm outstretched over the table, mid-laugh; the other hand at her hip.
-- `tablefigures/chilian_winter` · Blowing a small flame alight over her cupped palm, the cloak thrown back from that shoulder, its white fur hem over the edge.
-- `tablefigures/chilian_spring` · Shoulders turned, looking back at you over one of them, one arm along the table, the sheer red sleeve over the edge.
-- `tablefigures/chilian_summer` · Fanning herself with the round peony fan, the other forearm across the table, one eyebrow up.
-- `tablefigures/chilian_autumn` · Holding a bright maple leaf up between two fingers before one eye, looking at you past it; the other forearm across the table, sleeve over the edge.
-
-### Princess Feng Zhi · 27 years old
-
-`references/fengzhi_outfits.jpg` · face: `references/fengzhi.jpg`
-
-- `tablefigures/fengzhi_court` · Perfectly straight, hands folded on the table, gold scarves over the edge, chin level, eyes warm all the same.
-- `tablefigures/fengzhi_festival` · Counting lanterns beyond you with one raised finger, lips parted, the other hand holding back her sleeve over the edge.
-- `tablefigures/fengzhi_winter` · One gloved hand on the table, the other holding her cloak closed at the collar, a dry look.
-- `tablefigures/fengzhi_spring` · Her closed violet parasol lying across the table under both hands, its tassel over the edge.
-- `tablefigures/fengzhi_summer` · Leaning on one forearm, her round fan held at her shoulder, relaxed as she never is at court.
-- `tablefigures/fengzhi_autumn` · Two fingers resting on the table as on a chosen square, violet sleeves over the edge, eyes lifted from the board to you.
-
-### Matron Xuan Ji · 230 years old, looks 35 to 40
-
-`references/xuanji_outfits.jpg` · face: `references/xuanji.jpg`
-
-- `tablefigures/xuanji_court` · Hands folded over her jade tablet on the table, the picture of a court matron but for the corner of her mouth.
-- `tablefigures/xuanji_festival` · Holding a small glowing lotus lamp out over the table on both open palms, head bowed to it, lit gold from below.
-- `tablefigures/xuanji_winter` · Both hands round the little bronze hand-warmer on the table, steam rising past her smile, fur cuffs over the edge.
-- `tablefigures/xuanji_spring` · Forearms on the table, a few fresh tea leaves between her fingers, holding them out for you to smell.
-- `tablefigures/xuanji_summer` · Her round fan half hiding a smile, the other arm along the table, pale green sleeve over the edge.
-- `tablefigures/xuanji_autumn` · Tossing a peach in the air from one hand and watching it, pleased, the other hand flat on the table.
-
-### Queen Leng Shuang · 32 years old
-
-`references/lengshuang_outfits.jpg` · face: `references/lengshuang.jpg`
-
-- `tablefigures/lengshuang_court` · A queen in audience: back straight, both hands flat on the table, sleeves over the edge, eyes softer than her posture.
-- `tablefigures/lengshuang_festival` · Looking at her own hand in the lantern light, then up at you, caught; the other arm along the table.
-- `tablefigures/lengshuang_winter` · One hand holding the white fur at her throat, the other on the table, breath showing faintly in the cold.
-- `tablefigures/lengshuang_spring` · Leaning in on one forearm, riding gloves lying by her hand and over the edge, wind still in her hair.
-- `tablefigures/lengshuang_summer` · Cooling her own neck with the round fan, head turned in profile, the other hand gathering her long hair aside; a pale gauze sleeve over the edge.
-- `tablefigures/lengshuang_autumn` · Catching a falling yellow leaf on her open palm at shoulder height and looking at it in surprise; the other hand holds the grey fur collar shut.
-
-### War-Queen Feng Ling · 35 years old
-
-`references/fengling_outfits.jpg` · face: `references/fengling.jpg`
-
-- `tablefigures/fengling_court` · Regalia worn like armour: one fist on the table, the other hand on her hip, great red sleeves over the edge.
-- `tablefigures/fengling_festival` · Singing along with the street, one palm slapping the time on the table, the other arm flung wide.
-- `tablefigures/fengling_winter` · Cloak open, both forearms on the table, rubbing her hands warm, white fur over the edge.
-- `tablefigures/fengling_spring` · Leaning far in on one forearm, fresh from the saddle, a wind-blown look, bracer at the edge.
-- `tablefigures/fengling_summer` · Her fan pointed at you like a sword, the other hand gripping the edge, sheer red sleeve over it.
-- `tablefigures/fengling_autumn` · One arm along the table, hand over the edge, eyes narrowed like a hunter's, a single leaf caught in her hair.
-
-### Empress Ye Mo · 1,200 years old, looks 35
-
-`references/yemo_outfits.jpg` · face: `references/yemo.jpg`
-
-- `tablefigures/yemo_court` · Every inch the empress: both hands raised to set her phoenix crown a hair straighter, elbows out, gold sleeves falling to the table and over the edge.
-- `tablefigures/yemo_festival` · Lifting a paper mask away from her face by its edge, one eye already showing; the other hand flat on the table.
-- `tablefigures/yemo_winter` · One hand stroking the white fur at her collar, the other idle on the table, unimpressed by winter.
-- `tablefigures/yemo_spring` · Both hands stacked on the handle of her closed dark parasol, set upright before her like a sword, rose-coloured sleeves over the edge.
-- `tablefigures/yemo_summer` · Fanning slowly, heavy-lidded, one arm stretched along the table, red sleeve over the edge.
-- `tablefigures/yemo_autumn` · Black fur collar open, a stick of candied hawthorn in one hand, holding it out to you with grave ceremony.
-
-### Empress Hua Qing · 3,000 years old, looks 40
-
-`references/huaqing_outfits.jpg` · face: `references/huaqing.jpg`
-
-- `tablefigures/huaqing_court` · One hand raised, palm out, granting you leave to speak, the other on her belt clasp; the dragon sleeve falls over the edge.
-- `tablefigures/huaqing_festival` · Leaning in a little from all that gold, one hand under her chin, pleased to be out among people.
-- `tablefigures/huaqing_winter` · Cloak clasped at the throat, one hand on the table, the other holding its white hem, patient as snow.
-- `tablefigures/huaqing_spring` · Sleeves pushed up, wrists on the table, a sprig of green herbs between her fingers over the edge.
-- `tablefigures/huaqing_summer` · Her round fan resting against her shoulder, the other forearm on the table, pale green gauze over the edge.
-- `tablefigures/huaqing_autumn` · Gold sleeves along the table like a throne's arms, one hand over the edge, a mother of nations at rest.
-
-### Saintess Xing Lan · 500 years old, looks in her mid twenties
-
-`references/xinglan_outfits.jpg` · face: `references/xinglan.jpg`
-
-- `tablefigures/xinglan_court` · Still as a star chart, hands one over the other, star-sewn sleeves over the edge, one eyebrow a little up.
-- `tablefigures/xinglan_festival` · Turning to you from the lanterns, chin over her shoulder, one arm along the table.
-- `tablefigures/xinglan_winter` · Deep in white fur, both hands close together on the table, a snowflake watched on one fingertip.
-- `tablefigures/xinglan_spring` · One hand lifted as if a petal had just left it, the other on the table, lavender sleeve over the edge.
-- `tablefigures/xinglan_summer` · Her fan held low, leaning in on the other forearm, an amused, level look.
-- `tablefigures/xinglan_autumn` · A small brass star ring turned between two fingers, the other sleeve over the edge, reading you instead.
-
-### Matriarch Chi Yue · 30,000 years old, looks 45
-
-`references/chiyue_outfits.jpg` · face: `references/chiyue.jpg`
-
-- `tablefigures/chiyue_court` · One arm flung out, pointing past you: an order given. The other fist stands on the table, great dark sleeve over the edge.
-- `tablefigures/chiyue_festival` · Head thrown back in a deep laugh, a hand pressed to her ribs, the other slapping the table; lantern gold in the silver of her hair.
-- `tablefigures/chiyue_winter` · Red cloak and heavy fur, one ringed hand flat on the table, daring the cold to try.
-- `tablefigures/chiyue_spring2` · Turned to the wind, one arm braced on the table, rose silk sleeve over the edge, a flower in her hair.
-- `tablefigures/chiyue_summer` · Her round fan held overhead against the sun, squinting up at it, the other sleeve pushed back, that hand over the edge.
-- `tablefigures/chiyue_autumn` · Turned in profile to look up at the moon, hands clasped round her own forearms on the table, dark red sleeves over the edge.
+  - **Second try, please mind:** Her left sleeve and the scarf's fringe were as pale and grey as the background and were lost. Give them a clear blue, with a firm edge all round. She also sat smaller than in her other pictures: her face is a fifth of the height.
 
 ## What to deliver
 ```

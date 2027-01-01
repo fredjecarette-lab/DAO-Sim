@@ -13,6 +13,29 @@ export interface More {
   outfits: string[];
 }
 
+/** Painted once and not placed: what went wrong, and the line that stands in for the first one where its idea was at fault. */
+export const AGAIN: Record<string, { mind: string; line?: string }> = {
+  yunxi_day3: {
+    mind: "The grey dress went into the grey background and could not be cut out. Nothing in this picture is grey: dress, sash and lace each in a clear colour.",
+    line: "**Day.** A narrow gown of deep teal silk embroidered with white cranes, a wide neckline edged in white lace, sleeves tight to the wrist. *Pose:* Sitting tall, one hand lifting a teacup to her lips, eyes on you over the rim; the other forearm lies along the table. A white sash end falls over the edge.",
+  },
+  yunxi_spring: { mind: "Her left sleeve and the scarf's fringe were as pale and grey as the background and were lost. Give them a clear blue, with a firm edge all round. She also sat smaller than in her other pictures: her face is a fifth of the height." },
+  fengzhi_day1_beaten: {
+    mind: "The fingers ran into her nose. Both hands stay away from her face.",
+    line: "from `fengzhi_day1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.",
+  },
+  fengzhi_night1_beaten: {
+    mind: "A finger ran into her eye. Both hands stay away from her face.",
+    line: "from `fengzhi_night1`, **you have beaten her.** Very still, lips pressed together, one eyebrow up, looking down at the table where it went wrong; one hand lies flat on the edge, fingers spread.",
+  },
+  fengling_night1_beaten: {
+    mind: "The fingers tangled at her mouth. Both hands stay away from her face.",
+    line: "from `fengling_night1`, **you have beaten her.** Head thrown back a little, laughing in disbelief, both forearms on the table, one hand open, palm up: how?",
+  },
+  huaqing_night1_pleased: { mind: "This was another painting: other hair, other dress, other light. Put `huaqing_night1` beside it and change only what the line says." },
+  huaqing_night1_beaten: { mind: "Another painting again, and the fingers were bent the wrong way. Put `huaqing_night1` beside it; both hands relaxed, palms down on the table." , line: "from `huaqing_night1`, **you have beaten her.** Eyebrows up, a slow nod of real respect, both hands resting on the table." },
+};
+
 export const MORE: Record<string, More> = {
   yunxi: {
     day: [

@@ -35,8 +35,7 @@ type Scene = {
     | "unbound"
     | "seeds"
     | "crane"
-    | "winter"
-    | "sip";
+    | "winter";
   seasonal?: boolean;
   private?: boolean;
 };
@@ -74,7 +73,6 @@ export const scenes: Record<string, Scene> = {
   yunxi_t06: {
     setting: "pavilion",
     opening: "Y",
-    prop: "sip",
     replies: ["RYWW", "CCW", "YDY"],
   },
   yunxi_t07: {
@@ -223,11 +221,6 @@ export function storyCue(
     (id === "yunxi_t10" && step === 0) ||
     (id === "yunxi_life08" && step === 1);
   const settle = id === "yunxi_life08" && step >= 2;
-  const cup = scenes[id].prop === "sip" && step < 2;
-  const raise =
-    cup && step === 1
-      ? 0.52 * ease((seconds - 0.6) / 1.3) * (1 - ease((seconds - 3) / 1.4))
-      : 0;
   return {
     face,
     angle: angle + 0.6 * nod,
@@ -236,10 +229,8 @@ export function storyCue(
       ? ("steps" as const)
       : settle
         ? ("pour" as const)
-        : cup
-          ? ("cup" as const)
-          : ("rest" as const),
+        : ("rest" as const),
     pour: 0,
-    raise,
+    raise: 0,
   };
 }

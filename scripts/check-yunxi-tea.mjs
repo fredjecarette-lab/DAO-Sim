@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { teaCue, poses } from "../src/components/tea/performance.ts";
 import { TALKS } from "../src/data/companions/talksA.ts";
+import {
+  direction,
+  filteredPose,
+  vertex,
+} from "../src/components/tea/portraits/skeleton.js";
 const story = TALKS.yunxi.find((q) => q.id === "yunxi_t02");
 const opt = story.stages.map((q) => q.options);
 assert.equal(opt.length, 3);
@@ -11,6 +16,7 @@ const seen = new Set(),
 for (const a of opt[0])
   for (const b of opt[1])
     for (const c of opt[2]) {
+      const sample = filteredPose();
       for (const [i, choice] of [null, a, b, c].entries()) {
         if (choice)
           assert(
@@ -18,6 +24,13 @@ for (const a of opt[0])
               choice.localThought.trim().length,
           );
         for (let n = 0; n < 221; n++) {
+          const movement = sample(i >= 2 ? 4 : 0, i * 10 + n / 24, {
+            age: n / 24,
+            gesture: direction(i, choice?.tone, choice?.id),
+          });
+          assert(movement.every(Number.isFinite));
+          assert(Math.abs(movement[0]) < (2.5 * Math.PI) / 180);
+          assert(Math.abs(movement[1]) < (2 * Math.PI) / 180);
           let cue = teaCue(i, choice?.tone, n / 24);
           assert.equal(cue.face, teaCue(i, choice?.tone, 0).face);
           assert(Math.abs(cue.angle) < 2);
@@ -70,3 +83,125 @@ assert.equal(storyCue("yunxi_life06", 2, null, 0).pose, "steps");
 assert.equal(storyCue("yunxi_life06", 1, null, 0).pose, "rest");
 assert.equal(reaction("yunxi_t03", "yunxi_t02_1a"), "cold");
 console.log(all.length, "episodes,", replies, "individual replies");
+
+// Pinned wrist, cup, knee, fan, seat and window contact points.
+for (const [scene, x, y] of [
+  [0, 64, 520],
+  [0, 88, 576],
+  [0, 204, 630],
+  [1, 137, 374],
+  [1, 399, 321],
+  [2, 62, 587],
+  [2, 355, 548],
+  [3, 468, 257],
+  [3, 126, 595],
+]) {
+  assert(
+    vertex(scene, x, y)
+      .slice(3)
+      .every((w) => w === 0),
+    [scene, x, y].join(","),
+  );
+}
+
+import {
+  layouts,
+  sequence,
+} from "../src/components/tea/portraits/openingLayout.js";
+// Rig coordinates of wrists, paper, porcelain, clasp and seal.
+assert.deepEqual(
+  new Set(Object.keys(sequence)),
+  new Set(all.map(({ id }) => id).filter((id) => id !== "yunxi_t02")),
+);
+assert.deepEqual(sequence.yunxi_life06, [
+  "yunxi_life06a",
+  "yunxi_life06b",
+  "yunxi_life06",
+]);
+for (const [id, beats] of Object.entries(sequence))
+  assert.equal(beats.length, 3, id);
+const contacts = {
+  ...Object.fromEntries(
+    Object.entries(layouts)
+      .filter(([, l]) => l.pins)
+      .map(([id, l]) => [id, l.pins.map(([x, y]) => [x, y])]),
+  ),
+  yunxi_t03b: [
+    [224, 516],
+    [272, 548],
+    [98, 563],
+  ],
+  yunxi_t07b: [
+    [336, 534],
+    [376, 555],
+  ],
+  yunxi_t07c: [
+    [132, 598],
+    [62, 628],
+  ],
+  yunxi_t09b: [
+    [202, 568],
+    [450, 548],
+    [203, 623],
+  ],
+  yunxi_t03: [
+    [156, 425],
+    [276, 443],
+    [183, 400],
+  ],
+  yunxi_t06: [
+    [294, 600],
+    [392, 503],
+    [443, 515],
+  ],
+  yunxi_t07: [
+    [216, 460],
+    [225, 475],
+  ],
+  yunxi_t09: [
+    [195, 565],
+    [455, 557],
+    [186, 597],
+  ],
+};
+assert.deepEqual(
+  new Set(Object.values(sequence).flat()),
+  new Set(Object.keys(contacts)),
+);
+assert.deepEqual(sequence.yunxi_t07, ["yunxi_t07", "yunxi_t07b", "yunxi_t07c"]);
+assert.deepEqual(sequence.yunxi_t09, ["yunxi_t09", "yunxi_t09b", "yunxi_t09"]);
+for (const [id, points] of Object.entries(contacts)) {
+  const layout = layouts[id];
+  for (const eye of layout.eyes)
+    assert(
+      eye
+        .slice(0, 4)
+        .every(
+          (v, i) => Number.isFinite(v) && v > 0 && v < (i % 2 ? 1448 : 1086),
+        ),
+      id,
+    );
+  for (const [x, y] of points)
+    assert(
+      vertex(layout, x, y)
+        .slice(3)
+        .every((w) => w === 0),
+      [id, x, y].join(","),
+    );
+  const pose = filteredPose();
+  for (let frame = 0; frame < 720; frame++) {
+    const t = frame / 30;
+    const [roll, bow] = pose(layout, t, { age: t, gesture: layout.gesture });
+    assert(
+      Math.abs(roll) < (2 * Math.PI) / 180 &&
+        Math.abs(bow) < (2 * Math.PI) / 180,
+      id,
+    );
+  }
+}
+for (const step of [0, 1, 2, 3])
+  assert.equal(storyCue("yunxi_t06", step, null, 1.9).raise, 0);
+console.log(
+  Object.keys(contacts).length,
+  "paintings, fixed hand contacts and restrained motion verified",
+);

@@ -1,0 +1,70 @@
+.xi-lotus-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #d3d5d5;
+}
+.xi-lotus-view .xi-paper {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  aspect-ratio: 2/3;
+  background-size: cover;
+  transition:
+    width 0.52s ease,
+    top 0.52s ease;
+}
+.xi-lotus-view .xi-paper > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.xi-lotus-view .xi-paper img + img {
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+.xi-lotus-view .xi-paper img.reveal {
+  opacity: 1;
+}
+.xi-lotus-view canvas {
+  visibility: hidden;
+}
+.xi-lotus-view:has(.reveal) canvas {
+  animation: lotus-in 1.1s ease;
+}
+.xi-lotus-view.whole {
+  background: radial-gradient(ellipse, #344c4b, #091316);
+}
+.xi-lotus-view.whole .xi-paper {
+  width: min(100%, 66.667dvh);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.teatest .xi-lotus-view.whole .xi-paper {
+  top: 0;
+  transform: translateX(-50%);
+  width: min(100%, 55dvh);
+}
+@keyframes lotus-in {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xi-lotus-view .xi-paper,
+  .xi-lotus-view .xi-paper img + img {
+    transition: none;
+  }
+  .xi-lotus-view canvas {
+    animation: none;
+  }
+}

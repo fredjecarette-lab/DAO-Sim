@@ -1,0 +1,499 @@
+[
+  {
+    "id": "yunxi_t01",
+    "title": "Read Me, Then",
+    "stage": 1,
+    "brief": "The mist broom on the damaged terraces. Hold her gaze on the footprints.",
+    "opening": "The broken lotus terraces of Azure Mist. Fairy Yun Xi sweeps bandit boot-prints away with a broom of pure mist and does not look up. Now she looks up. Her eyes are very old.",
+    "art": "src/art/gemini/talks/yunxi_t01.webp",
+    "artHash": "355036a156c144d30d04050e3cc5c48118c24f6fb12ed07cd2034c2f5598db9c",
+    "beats": [
+      {
+        "name": "yunxi_t01",
+        "rigHash": "5a69ac8de049d7b2e44a614b4495f81fa71ea8069046a1a7b13796659559ba47"
+      },
+      {
+        "name": "yunxi_t01b",
+        "rigHash": "a9b4703601d6399c17d8f6673d448f66c0b38f21f708fd05e264d8e33a1881fb",
+        "artHash": "22be97b738a54c712ffeb72d04a2b0c766221ca70eec6a5f6403d8d7fa11f431"
+      },
+      {
+        "name": "yunxi_t01c",
+        "rigHash": "6e0e77176f118fc6b4e2e92f2761a3a2f2c5133a95bc5b115fa7ff30daa0ce3c",
+        "artHash": "256f0c6e5f5e1f4acaa5bf588d178385ddb76ef3fce5028aa54d9cc1dc5d893d"
+      }
+    ],
+    "scriptHash": "7c2d671e66117103bfbe795d9f49883f072df657543d388157e1b0736b11e157"
+  },
+  {
+    "id": "yunxi_t02",
+    "title": "Tea for No Reason",
+    "stage": 1,
+    "brief": "Tea ritual at the rebuilt pavilion. Save the dry steps for stage three.",
+    "opening": "The rebuilt lotus pavilion. Yun Xi performs the full Azure Mist tea ceremony, every motion perfect and perfectly distant, and then sets the cup before you and simply sits. She folds her hands.",
+    "art": "src/art/gemini/talks/yunxi_t02.webp",
+    "artHash": "e9d50cfa3f6a13a672f261fbd008618c6c3bfd56648c658264eb10f0a6620036",
+    "scriptHash": "01ee4e249e4e7adfab766d14cb063cfdb09df222874c69dc409ae6323d7c089a"
+  },
+  {
+    "id": "yunxi_t03",
+    "title": "Steam Against Mist",
+    "stage": 1,
+    "brief": "An icy letter. Start before she sets the fragments aside.",
+    "opening": "Yun Xi is reading a letter with an expression of glacial composure. The edges of the paper are frosting over in her fingers. She lowers the letter.",
+    "art": "src/art/gemini/talks/yunxi_t03.webp",
+    "artHash": "3c58829ccdf03f756b055f5371ec823e59a54a6fe0e4b7ae2a2cadb4e8313e4d",
+    "beats": [
+      {
+        "name": "yunxi_t03",
+        "rigHash": "6bb7ae75e4267bb42701b4777b6871e19c0261b0d57e60404db8a6abb78cfaa3"
+      },
+      {
+        "name": "yunxi_t03b",
+        "rigHash": "f8cc2b723e106bfcf6f69221f3958b1fc41b81ffa06291113f3e8b0241c6dab4",
+        "artHash": "26ad1efae141011957f4121ad7aed514da24e9cf2d192e2c5594ad1a10f3da38"
+      },
+      {
+        "name": "yunxi_t03b",
+        "rigHash": "f8cc2b723e106bfcf6f69221f3958b1fc41b81ffa06291113f3e8b0241c6dab4",
+        "artHash": "26ad1efae141011957f4121ad7aed514da24e9cf2d192e2c5594ad1a10f3da38"
+      }
+    ],
+    "scriptHash": "c6b4db77bae2ffc35aa23f0b9b63f7538620524609e6fb35e45cd94a33b86c57"
+  },
+  {
+    "id": "yunxi_t04",
+    "title": "What Became of Feng'er",
+    "stage": 2,
+    "brief": "Seated at the drained spring, hands quiet in her lap.",
+    "opening": "She sits by the spring with her hands in her lap. Her voice is very low.",
+    "art": "src/art/gemini/talks/yunxi_t04.webp",
+    "artHash": "05c8748e8157c9f747d28e47d6536f013fa23cf58981c645b950b6fd251b61e5",
+    "beats": [
+      {
+        "name": "yunxi_t04",
+        "rigHash": "10dbd527d92da1c8f3563be959e832fdbad599824450766e819a66794c8207b8"
+      },
+      {
+        "name": "yunxi_t04",
+        "rigHash": "10dbd527d92da1c8f3563be959e832fdbad599824450766e819a66794c8207b8"
+      },
+      {
+        "name": "yunxi_t04c",
+        "rigHash": "16210d33226c2e0c706c5131c1c8b7b64469ce0815843fb96e2debd6f8d485bf",
+        "artHash": "7d7aa955e3041d844addbc3910ccc4ad376bb111b19b3f529c5d114957b032e0"
+      }
+    ],
+    "scriptHash": "a345d1f17815bfa7a9c7c0fc67c35298b442c98b37701aa736c179ff51410e3f"
+  },
+  {
+    "id": "yunxi_t05",
+    "title": "It Is Strange to Want Things",
+    "stage": 1,
+    "brief": "Arriving with the basket of cuttings, pins gone, hair in a loose braid.",
+    "opening": "The lotus runners from the bed on the line have reached the last milestone of the Cloudpeak road. This morning Yun Xi followed them the rest of the way, past the place where her mist gives out, and crossed Cloudpeak's gate as if it were an ocean. She stands at the edge of Cloudpeak's spring with a basket of lotus cuttings, looking at everything as if it were very far away. She touches the braid.",
+    "art": "src/art/gemini/talks/yunxi_t05.webp",
+    "artHash": "b721d535e4fe4e14187cd95a3135694b4bd486c6e9fb98296146a10579d70b34",
+    "beats": [
+      {
+        "name": "yunxi_t05",
+        "rigHash": "51130f6be65594b2dafe4596ae51c44730ad33a970bc38cbd81c4cf0a2b52264"
+      },
+      {
+        "name": "yunxi_t05b",
+        "rigHash": "f9824bbf486b7b1265e4560dfed269f9e819b7d9fe55d4000db6a0d824d2ef37",
+        "artHash": "bd20d7034432e9dbad0ccfe5ce12822ac6eae4a7c4081e8a9fe15e3ff49331c6"
+      },
+      {
+        "name": "yunxi_t05b",
+        "rigHash": "f9824bbf486b7b1265e4560dfed269f9e819b7d9fe55d4000db6a0d824d2ef37",
+        "artHash": "bd20d7034432e9dbad0ccfe5ce12822ac6eae4a7c4081e8a9fe15e3ff49331c6"
+      }
+    ],
+    "scriptHash": "c06e6f48d1fcdadfd9ecf361c4438d74534a7f5a413904fa8e7dd3fb701b2fe6"
+  },
+  {
+    "id": "yunxi_t06",
+    "title": "A Form Nine Thousand Years Lost",
+    "stage": 1,
+    "brief": "Cold cup after practice. Keep the rim clear of her mouth.",
+    "opening": "The tea she poured after the mist-step lesson has gone cold. Yun Xi has not touched hers since she told you she would not ask; she has, however, been looking at your correcting wrist for a quarter of an hour. She sets down her cup. She folds her hands in her lap, the way she did as a girl before her teacher's examinations.",
+    "art": "src/art/gemini/talks/yunxi_t06.webp",
+    "artHash": "52550bb49248f1f793631c0c282294cceb9a783ebcd63df2357b6282321cc298",
+    "beats": [
+      {
+        "name": "yunxi_t06",
+        "rigHash": "806ca030c081149f8a40c0d6813bf8704da8b1ba81cd3ae8dc7fe211e2208dbb"
+      },
+      {
+        "name": "yunxi_t06",
+        "rigHash": "806ca030c081149f8a40c0d6813bf8704da8b1ba81cd3ae8dc7fe211e2208dbb"
+      },
+      {
+        "name": "yunxi_t06",
+        "rigHash": "806ca030c081149f8a40c0d6813bf8704da8b1ba81cd3ae8dc7fe211e2208dbb"
+      }
+    ],
+    "scriptHash": "7d4d96e2c5262504d5af2b4a75303ee2bfe3aca6c4a986dcb1941d3c9369f111"
+  },
+  {
+    "id": "yunxi_t07",
+    "title": "The Boy at the Gate",
+    "stage": 1,
+    "brief": "Gate lanterns after Lin Feng flees. Cold hands and a guarded stance.",
+    "opening": "After the gate. Lin Feng has fled down the mountain, his speech about bewitchment still echoing. The gate-lanterns are still frosted from Yun Xi's anger. She stands on the steps, very straight, looking at nothing. Her voice is calm.",
+    "art": "src/art/gemini/talks/yunxi_t07.webp",
+    "artHash": "8e293fd283bc54244c16cff80b4e0b444dcf6370e2b1d59de5d85c8bd5baf601",
+    "beats": [
+      {
+        "name": "yunxi_t07",
+        "rigHash": "79396692b26422ae26784dd38f8864a1c577ef9ffc4bd69064895bcd0b79cc9c"
+      },
+      {
+        "name": "yunxi_t07b",
+        "rigHash": "98cbefd0c64aa138187e015a94acf09d93b18ae2ecedc6f7978fbc16bb621619",
+        "artHash": "00d0790d3a78545a042f6b299c72606617a168c24c5ac026d425f0cd2628c3ac"
+      },
+      {
+        "name": "yunxi_t07c",
+        "rigHash": "ad973c2dfd876a4524b31dc14ef65d08451198ffff6ef955281d859e65347623",
+        "artHash": "09a14bff5c8427b7204dab9553650f42c759fa01f8fba4e190d03e84acf1172e"
+      }
+    ],
+    "scriptHash": "d6c4a69020a3f8e30693b8614bf0edbd0c8e00d718556f21e8d8088a30276ad1"
+  },
+  {
+    "id": "yunxi_t08",
+    "title": "A Hundred Years Without",
+    "stage": 1,
+    "brief": "Shell roasted lotus seeds at the brazier. Preserve this motif for life08.",
+    "opening": "Late autumn on the herb terrace. Yun Xi has roasted lotus seeds in their shells on a small brazier and is shelling them for you, one by one, with great concentration. She does not look up. She sets one in your palm.",
+    "art": "src/art/gemini/talks/yunxi_t08.webp",
+    "artHash": "ba46939e4a2824ce22154fb6ca09e189f777b397bc0597c97e20a5d643def686",
+    "beats": [
+      {
+        "name": "yunxi_t08",
+        "rigHash": "807cfb35b99defa8fd385c4769aa14959eac56da187dbe783907a31a109b0033"
+      },
+      {
+        "name": "yunxi_t08b",
+        "rigHash": "1de8c3282944ddd4c2a50b4260c7c2e6bf0e308e6053deba8876c16791eee378",
+        "artHash": "6bc4fd136353d1d19367489d0027583c3610770f05185570eddcdcf45af04211"
+      },
+      {
+        "name": "yunxi_t08b",
+        "rigHash": "1de8c3282944ddd4c2a50b4260c7c2e6bf0e308e6053deba8876c16791eee378",
+        "artHash": "6bc4fd136353d1d19367489d0027583c3610770f05185570eddcdcf45af04211"
+      }
+    ],
+    "scriptHash": "678b386e47168ae5227e25b2332bfa53910de0652fc8e9b10eb72e10e058bf25"
+  },
+  {
+    "id": "yunxi_t09",
+    "title": "The Thing in the Ring",
+    "stage": 1,
+    "brief": "The ward scroll is still sealed. Her hand rests on it in the Scripture Tower.",
+    "opening": "Yun Xi sits across from you in the Scripture Tower, very composed, a sealed Azure Mist ward-scroll on the table between you. She lays a hand on the scroll.",
+    "art": "src/art/gemini/talks/yunxi_t09.webp",
+    "artHash": "b17cd4ed95cb0a7224ae94592504cca45741706503718c196c483676497ff1a5",
+    "beats": [
+      {
+        "name": "yunxi_t09",
+        "rigHash": "3c60d6952dedb45b4cd11d3d2f505b194deedd781b322e934b60b2a7454da968"
+      },
+      {
+        "name": "yunxi_t09b",
+        "rigHash": "638047ee5c0d6e122c9d11e7984b80f21e05d56218d98683eda0f2e88729e3cf",
+        "artHash": "ee852dc2106f43bdefe07b644500977ffdc0f5aac3cd8cac3c4ebaeffe619e55"
+      },
+      {
+        "name": "yunxi_t09",
+        "rigHash": "3c60d6952dedb45b4cd11d3d2f505b194deedd781b322e934b60b2a7454da968"
+      }
+    ],
+    "scriptHash": "c96011472850e9475ae824d16d3964670f093c63a86a6b9e2c97fb0ed8bd4a3a"
+  },
+  {
+    "id": "yunxi_t10",
+    "title": "The Mist Pavilion",
+    "stage": 1,
+    "brief": "At the threshold of the spring pavilion. A private moment before dawn.",
+    "opening": "The spring pavilion of Azure Mist. It went a hundred years without a guest; now its doorway knows the shape of your shoulders. This time she does not lead you by the hand. She walks in ahead of you, leaves the door open, and lets her mist close it with what looks very much like satisfaction. She turns to face you, very calm.",
+    "art": "src/art/gemini/talks/yunxi_t10.webp",
+    "artHash": "a1a054555664c73cb5e9f244a7eedc57f4e2db7d02c89dbf664779a557fd37fe",
+    "beats": [
+      {
+        "name": "yunxi_t10",
+        "rigHash": "178457039b73222f96cc88a2c4febc9b58021514d0a83410301a6486daa488d7"
+      },
+      {
+        "name": "yunxi_t10b",
+        "rigHash": "a50edd438d471b8f83d8f93b040f4861942d38f1e2d0315ea8b332f89fa52c32",
+        "artHash": "9144e9223b33cb3d3808d107d484a7447412628cffd8f5714e876d6d25a6510a"
+      },
+      {
+        "name": "yunxi_t10b",
+        "rigHash": "a50edd438d471b8f83d8f93b040f4861942d38f1e2d0315ea8b332f89fa52c32",
+        "artHash": "9144e9223b33cb3d3808d107d484a7447412628cffd8f5714e876d6d25a6510a"
+      }
+    ],
+    "scriptHash": "c363c46804bb27e4c0f6fbd5457db510b8772fa42de51192605b938bb303200f"
+  },
+  {
+    "id": "yunxi_life01",
+    "title": "The Morning the Mist Slept In",
+    "stage": 1,
+    "brief": "Startled by sunlight among the cushions. She overslept.",
+    "opening": "Dawn, the morning after the vow. You wake to an unfamiliar sound: Yun Xi, sitting bolt upright among the cushions, saying a word you did not know she knew. She is staring at the window, where the sky is already gold. She turns to you, scandalised.",
+    "art": "src/art/gemini/talks/yunxi_life01.webp",
+    "artHash": "a47f0aa913d32109b0d89bcfb30042cd68fe4b887436f23d5e0846a19b2ecdea",
+    "beats": [
+      {
+        "name": "yunxi_life01",
+        "rigHash": "b6ec065cb60a4f9985e70a07e30a53898b77e314625c5c56b1ee646b52513f64"
+      },
+      {
+        "name": "yunxi_life01b",
+        "rigHash": "7bf2e0a7bd9750eed256b56192789445b5c37b2924a62cdfc5192a959c59d403",
+        "artHash": "dfb0a40163059a2ceb614a044e3b787e267e25e42387ccb22ace4d9b2d9631bb"
+      },
+      {
+        "name": "yunxi_life01c",
+        "rigHash": "201c4b13b24bf576c01eb72887222e3ab9b3685e80501000204de57165184712",
+        "artHash": "a9a6db43a54e7c5c6169b23895ba46a27caf7a60f381802841cd85a0cba0de62"
+      }
+    ],
+    "scriptHash": "b9023e440ab3f85c16d73a86a5d0b919c5409e96614be83628ea29e1d77d73b6"
+  },
+  {
+    "id": "yunxi_life02",
+    "title": "A Jar of Improper Steam",
+    "stage": 3,
+    "brief": "Hold the rose steam jar up to the light and look through it.",
+    "opening": "She lifts the jar to the light. She looks at you.",
+    "art": "src/art/gemini/talks/yunxi_life02.webp",
+    "artHash": "108316e8fe2fb902f25ca2e7d474e492e68a15d32ea9ccc5d039109f5e18bfa6",
+    "beats": [
+      {
+        "name": "yunxi_life02b",
+        "rigHash": "d1f779c55c2284a8a003419e5fd06d364b823f8fb2d03b7ff44776f04e2d3139",
+        "artHash": "f25f08f068a8d33feac7e7a07df06c81813c746c3681a0a7082b8ff5b8bdbfaf"
+      },
+      {
+        "name": "yunxi_life02b",
+        "rigHash": "d1f779c55c2284a8a003419e5fd06d364b823f8fb2d03b7ff44776f04e2d3139",
+        "artHash": "f25f08f068a8d33feac7e7a07df06c81813c746c3681a0a7082b8ff5b8bdbfaf"
+      },
+      {
+        "name": "yunxi_life02",
+        "rigHash": "e1aeeef9d77a0cdb17b9680d27c0f43918d7f62f0aa33b124073bc9ce62d4f3b"
+      }
+    ],
+    "scriptHash": "60003651abac5f708c7064b695aa086037fa05f08df7c2d7e19f26f0aed8d6d4"
+  },
+  {
+    "id": "yunxi_life03",
+    "title": "What She Thinks About in the Bath",
+    "stage": 1,
+    "brief": "Feet in the spring. Gaze lowered. Untouched tea must stay on the ledge.",
+    "opening": "A message arrives by mist: a single coil of cloud that wraps your wrist and tugs, gently, toward the spring pavilion. Inside, Yun Xi sits on the edge of the warm pool in a thin white under-robe, her feet in the water, a cup of tea untouched beside her. She does not look up.",
+    "art": "src/art/gemini/talks/yunxi_life03.webp",
+    "artHash": "22756e8a5b2f43fa0e2ae8f86102c012de31b349c389fac15b9c6a011f6371a6",
+    "beats": [
+      {
+        "name": "yunxi_life03",
+        "rigHash": "922a74fa67c1af5bcde6678796ccf6db85837b18a4e3a68947805e8a1b049f7b"
+      },
+      {
+        "name": "yunxi_life03b",
+        "rigHash": "3b82445de9f096cc1632f286d4525f7958b26d9a0a71801558feda9de3ff91b0",
+        "artHash": "303fbe6257aaf17927a8f85957e01a8fcb076b4860ae5d7a1d3a7c6c6cb6d346"
+      },
+      {
+        "name": "yunxi_life03b",
+        "rigHash": "3b82445de9f096cc1632f286d4525f7958b26d9a0a71801558feda9de3ff91b0",
+        "artHash": "303fbe6257aaf17927a8f85957e01a8fcb076b4860ae5d7a1d3a7c6c6cb6d346"
+      }
+    ],
+    "scriptHash": "15e2cf8d57cd3bd4f279efe500183c5e32bdbf2ec783bab36e5d733d1fdd63a7"
+  },
+  {
+    "id": "yunxi_life04",
+    "title": "The Girl Who Wants the Mist",
+    "stage": 1,
+    "brief": "Watch the student practising below from the terrace at dusk.",
+    "opening": "The top terrace at dusk. Below, a terrace girl of nineteen is practising the mist-step alone, falling, rising, falling. Yun Xi watches with her hands folded. A pause. Quietly:",
+    "art": "src/art/gemini/talks/yunxi_life04.webp",
+    "artHash": "044101300a51c3785c66c293fc2933d980e67b690399de405b77184c7987800c",
+    "beats": [
+      {
+        "name": "yunxi_life04",
+        "rigHash": "0291905f88b1eb12f80aeff3e5bdf9015b3a7809fc44e321e4121c2ca5dbc16e"
+      },
+      {
+        "name": "yunxi_life04b",
+        "rigHash": "c95c78a74cde0f74bff07354956408a3a6f1157c2bc734c27f374fc2faa0a38a",
+        "artHash": "0e953efbde66e4b167d6759a09ea4b0e150793ce54a0613b57ccc11e08a0bff3"
+      },
+      {
+        "name": "yunxi_life04",
+        "rigHash": "0291905f88b1eb12f80aeff3e5bdf9015b3a7809fc44e321e4121c2ca5dbc16e"
+      }
+    ],
+    "scriptHash": "ee8555e61e11f72d87c7f87ec649dbbeb390ab68099e7f44119683080762d394"
+  },
+  {
+    "id": "yunxi_life05",
+    "title": "A Letter in Falling Handwriting",
+    "stage": 3,
+    "brief": "Poised brush and reply letter. Gaze at the paper.",
+    "opening": "She takes up the brush. The brush hovers.",
+    "art": "src/art/gemini/talks/yunxi_life05.webp",
+    "artHash": "4e266b253e2cb78c4582c2c3df2f09a7781b30512242d166f4273f176eaa7ddb",
+    "beats": [
+      {
+        "name": "yunxi_life05a",
+        "rigHash": "05bed6807c4c1580533bf7b0dede0b4521fc1f16ae90ddbee1a5d16a6392dbb4",
+        "artHash": "8d7add1b2250f8c002257b4f5505db94dcecb266100f67edecab94a6c9a98f0d"
+      },
+      {
+        "name": "yunxi_life05a",
+        "rigHash": "05bed6807c4c1580533bf7b0dede0b4521fc1f16ae90ddbee1a5d16a6392dbb4",
+        "artHash": "8d7add1b2250f8c002257b4f5505db94dcecb266100f67edecab94a6c9a98f0d"
+      },
+      {
+        "name": "yunxi_life05",
+        "rigHash": "d3d58a1f3e92fce2d39f9d8d77a45cc60190a23f30f5157886b3ec41d8ffd09c"
+      }
+    ],
+    "scriptHash": "ecc645f60b6b1968a8eaa1b7b2e6a710aa2355c695ec6a557d6479f1d396ed64"
+  },
+  {
+    "id": "yunxi_life06",
+    "title": "Children of the Velvet Abyss",
+    "stage": 3,
+    "brief": "Mei’er asleep in her lap, blankets and firelight. Protective posture.",
+    "opening": "Mei'er has crept out of the sheds and climbed into Yun Xi's lap, horn and all, and fallen asleep there. Yun Xi doesn't move. She strokes the child's hair. She looks up at you.",
+    "art": "src/art/gemini/talks/yunxi_life06.webp",
+    "artHash": "07ed8b72f769983128e1147eeb279d0117610375dcbb0875f29e8cd792f36ce1",
+    "beats": [
+      {
+        "name": "yunxi_life06a",
+        "rigHash": "8faa51fb375c3d8daf515d3299534b23ba3196d610c7894b3cc58537e6352282",
+        "artHash": "46f83b1e04522266220107b6f88c943218ec1e9e28a98c8a53776a448c908b59"
+      },
+      {
+        "name": "yunxi_life06b",
+        "rigHash": "c7a9d5f6e722097b4342fcef66ee9866081b69ce98942613da45b64f2c12f4f3",
+        "artHash": "c6ebcf1f26f3fa1f963ef03dc05bf9079dd79597fe19d6c39da0625c84025389"
+      },
+      {
+        "name": "yunxi_life06",
+        "rigHash": "a6e4ce9413ed255f2f4e609170dc89b6e372ab47e4247d40e644b194c5a8c4c3"
+      }
+    ],
+    "scriptHash": "bb62cc00ada8d9305176ac20d7042333504ac63f767c7fe10c1f58f7a7a09af9"
+  },
+  {
+    "id": "yunxi_life07",
+    "title": "The Temperature of a Quarrel",
+    "stage": 2,
+    "brief": "Frozen pools during the quarrel. Look away from the visitor.",
+    "opening": "She turns away toward the frozen pools. Her breath fogs. The quiet stretches. She turns back, and her eyes are bright and furious.",
+    "art": "src/art/gemini/talks/yunxi_life07.webp",
+    "artHash": "0be2eae0364f9c05fba677fa551bd71a0d572d9b7a72020fac0f857ae28e7458",
+    "beats": [
+      {
+        "name": "yunxi_life07a",
+        "rigHash": "9dbb6c9cbe529d1378e15c7b3fd2e835ef1492eeb24d3de1c18ad798de43ee9c",
+        "artHash": "4da3c8e9ab7f51be6dc396e2bb9ea3324904b0a27420b1cbae0a47e0877515f6"
+      },
+      {
+        "name": "yunxi_life07",
+        "rigHash": "6f67aafa17e4ef35842b454bec33b4ef6eca990af6bea5695a7d092c8a52eeb8"
+      },
+      {
+        "name": "yunxi_life07a",
+        "rigHash": "9dbb6c9cbe529d1378e15c7b3fd2e835ef1492eeb24d3de1c18ad798de43ee9c",
+        "artHash": "4da3c8e9ab7f51be6dc396e2bb9ea3324904b0a27420b1cbae0a47e0877515f6"
+      }
+    ],
+    "scriptHash": "241c9961878a4e35639be7b815db4374f65f334ee303b69391417630ccbccb41"
+  },
+  {
+    "id": "yunxi_life08",
+    "title": "Lotus Seeds, the Second Autumn",
+    "stage": 1,
+    "brief": "Another autumn by the brazier. Echo t08 before she lets down her hair.",
+    "opening": "Late autumn, a year after the terrace. The valley smells of woodsmoke and roasting seeds. Yun Xi has set the small brazier in the pavilion, exactly where it was that first night, and is shelling seeds into a bowl with great concentration. She does not look up. She sets a seed in your palm.",
+    "art": "src/art/gemini/talks/yunxi_life08.webp",
+    "artHash": "361bb1a7d48fb6011529ec591023ccd1756b2729750db23985c3c76eb6f417f6",
+    "beats": [
+      {
+        "name": "yunxi_life08",
+        "rigHash": "4942607f505d09b4b08b375b65924ca909e3a4b695c10687a321ed658b84d5cf"
+      },
+      {
+        "name": "yunxi_life08b",
+        "rigHash": "e7672a83b388190fab09e0233eeaed7cf5e435ef000cbc1c1981e964ab46e495",
+        "artHash": "c3a14f77fbbcea3182c62b74a66a130abb7a407258b4d1bca3ec008fd3cebfdd"
+      },
+      {
+        "name": "yunxi_life08c",
+        "rigHash": "9017424f8c05f1ba853ec08c99ff53a8cb384ffac82969bcea5ef71fbc21e5e2",
+        "artHash": "729d0c9f7207fd6ac69efc670f9f664b9539b675cc749fb12718e610eec76d23"
+      }
+    ],
+    "scriptHash": "80db64228057b2fa5ea843a8b8e2aa27d6a10b803ef7a4026b2d2bc75ebcaa6c"
+  },
+  {
+    "id": "yunxi_life09",
+    "title": "The Sword-Saint Whose Name Was Forgotten",
+    "stage": 2,
+    "brief": "Look up at the stele before the nighttime inscription.",
+    "opening": "She sits on the terrace wall, looking up at the stele. A pause. She folds her hands.",
+    "art": "src/art/gemini/talks/yunxi_life09.webp",
+    "artHash": "d119d572b18ce362f82ad0b69af0d580d38a2fb77891feee3d63208c7b73a965",
+    "beats": [
+      {
+        "name": "yunxi_life09",
+        "rigHash": "285c64c66c295eebeeaf28e11cdcf9e2b3b17e822e4b18ed563226bddc495d63"
+      },
+      {
+        "name": "yunxi_life09",
+        "rigHash": "285c64c66c295eebeeaf28e11cdcf9e2b3b17e822e4b18ed563226bddc495d63"
+      },
+      {
+        "name": "yunxi_life09c",
+        "rigHash": "07f21922d36ec45f615b92c1463e9c7aa4d45c9f4b2cef80db5c8b8f16360f01",
+        "artHash": "7c5e48e293640ec4c656a522c3fbb95bca2e514c10f74dcb6770d09b4b08d7e8"
+      }
+    ],
+    "scriptHash": "9b4c05d9b619941204741df40a884b9d5a9dce683e20399c595099fadb714363"
+  },
+  {
+    "id": "yunxi_life10",
+    "title": "The Echo on the Terraces",
+    "stage": 1,
+    "brief": "Guardian white at the terraces under the crimson eclipse.",
+    "opening": "The Crimson Eclipse has torn the sky, and Heaven is answering with Echoes: every Son of Destiny resurrected as the perfect hero the Script first wrote. One of them is climbing the terraces of Azure Mist. He wears Lin Feng's face, flawless, nineteen and luminous, and a ring on his finger hums with an old soul's voice. Yun Xi stands at the top in the old guardian's white, and her voice is perfectly calm. She does not look at you.",
+    "art": "src/art/gemini/talks/yunxi_life10.webp",
+    "artHash": "c830454ca01bf44689e58474475e987b2f8a0aed10c835280b7432f684f15434",
+    "beats": [
+      {
+        "name": "yunxi_life10",
+        "rigHash": "003bf6acc886e32d5b2adaa2c54f1e119f904e2d54852439b037a19816825d55"
+      },
+      {
+        "name": "yunxi_life10",
+        "rigHash": "003bf6acc886e32d5b2adaa2c54f1e119f904e2d54852439b037a19816825d55"
+      },
+      {
+        "name": "yunxi_life10c",
+        "rigHash": "b6880924f6599f2a3a835bf91de7217f91a1bad6e869ba63b57abd1556a3361e",
+        "artHash": "e876d19a657d184e5a5e57596751be97c653fa666489689ccb9a10707d3b1299"
+      }
+    ],
+    "scriptHash": "5bca2f09cb6afe69faf547c45f57f5caf5fb9fac7b829302685931cde6457205"
+  }
+]

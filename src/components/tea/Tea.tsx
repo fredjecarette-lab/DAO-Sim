@@ -1,3 +1,5 @@
+import { PaintedScene, hasPainting } from "./portraits/PaintedScene";
+import { Pavilion } from "./portraits/Pavilion";
 import React, { useEffect, useRef, useState } from "react";
 import { useMotionIdle } from "../../utils/idleMotion";
 import type { DialogueTone } from "../../types/game";
@@ -29,6 +31,29 @@ type Props = {
 };
 const deg = Math.PI / 180;
 export function Tea(props: Props) {
+  if (
+    props.episode === "yunxi_t02" &&
+    props.outfit === "guardian" &&
+    !props.sample
+  )
+    return <Pavilion {...props} />;
+  if (props.episode && hasPainting(props.episode) && !props.sample) {
+    return (
+      <PaintedScene
+        key={props.episode}
+        episode={props.episode}
+        choice={props.choice}
+        step={props.step}
+        full={props.full}
+        paused={props.paused}
+      >
+        <WardrobeScene {...props} />
+      </PaintedScene>
+    );
+  }
+  return <WardrobeScene {...props} />;
+}
+function WardrobeScene(props: Props) {
   const { outfit, step, tone, full, compact, since, paused, sample } = props;
   const { episode = "yunxi_t02", choice, season } = props;
   const { plates, inside, outside } = wardrobe(episode, outfit, season);

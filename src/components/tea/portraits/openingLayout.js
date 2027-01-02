@@ -12,6 +12,11 @@ export const sequence = {
 };
 export const layouts = {
   ...storyLayouts,
+  yunxi_life06a: { ...storyLayouts.yunxi_life06a, energy: 0.16 },
+  yunxi_life06: { ...storyLayouts.yunxi_life06, energy: 0 },
+  yunxi_t08b: { ...storyLayouts.yunxi_t08b, energy: 0.24 },
+  yunxi_life07: { ...storyLayouts.yunxi_life07, energy: 0.3 },
+  yunxi_life08c: { ...storyLayouts.yunxi_life08c, energy: 0.34 },
   yunxi_t03b: {
     bones: [343, 229, 337, 128, 81, 261, 423, 342, 112, 1],
     locks: [456, 269, 51, 99],

@@ -54,11 +54,21 @@ export function filteredPose() {
     const breath = 0.88 * Math.sin(wave) + 0.12 * Math.sin(2 * wave - 0.48);
     const glance = Math.sin(0.69 * t + 0.6) * 0.78 + 0.22 * Math.sin(1.34 * t);
     const settle = Math.sin(t * 0.38 - 0.8);
-    const angle = glance * 0.68 + settle * 0.29 + roll * play * 0.49;
-    const pitch = bow * nod * 0.36 + 0.42 * Math.sin(0.88 * t - 1);
+    // A slow inclination, followed by a longer hold before returning upright.
+    // The tea ceremony keeps its own timing. Stay still around the sleeping child.
+    const lift = scene.locks ? (scene.energy ?? 1) : 0;
+    const listen = Math.sin(t * 0.53 + (scene.delay ?? 0) * 1.8);
+    const angle =
+      glance * 0.68 +
+      settle * 0.29 +
+      roll * play * 0.49 +
+      lift * (0.79 * listen + 0.19 * Math.sin(t * 0.81 - 1.4));
+    const pitch =
+      bow * nod * (0.36 + 0.12 * lift) +
+      (0.42 + 0.23 * lift) * Math.sin(0.88 * t - 1);
     const sway = settle * 0.002 + lean * 0.002 * play;
     const target = [
-      (angle * Math.PI) / 180,
+      ((lift ? 1.94 * Math.tanh(angle / 1.8) : angle) * Math.PI) / 180,
       (pitch * Math.PI) / 180,
       sway,
       breath,
@@ -121,6 +131,7 @@ uniform vec4 motion;
 uniform vec4 pivot;
 uniform float time;
 uniform vec2 breeze;
+uniform float energy;
 varying vec2 uv;
 void main(){
   uv=rest.xy/vec2(512.,768.);
@@ -135,8 +146,9 @@ void main(){
   xy.x += motion.z*(pivot.z-rest.y)*weights.y;
   xy.y -= scale*(1.15*weights.y+.28*weights.z)*motion.w;
   xy.x += weights.z*motion.w*.004*p.x;
-  float phase=time*1.27+.32*sin(time*.71)-length(p.xy)*.018;
-  xy+=weights.w*breeze*(.75*sin(phase)+.25*sin(phase*1.75+.7));
+  // The wave reaches the ends later than the roots. Keep the existing mask and contact pins.
+  float phase=time*(1.27-.24*energy)+.32*sin(time*.71)-length(p.xy)*.018-energy*.008*p.y;
+  xy+=weights.w*breeze*(1.+1.9*energy)*(.75*sin(phase)+.25*sin(phase*1.75+.7));
   gl_Position=vec4(xy*vec2(1./256.,-1./384.)+vec2(-1.,1.),0.,1.);
 }`;
 const frag = `
@@ -174,6 +186,7 @@ export function skeleton(canvas, base, overlay, scene) {
     throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniforms = (name) => gl.getUniformLocation(program, name);
+  gl.uniform1f(uniforms("energy"), scene.locks ? (scene.energy ?? 1) : 0);
   gl.uniform4f(uniforms("pivot"), nx, ny, wy, r / 100);
   gl.uniform2fv(
     uniforms("breeze"),

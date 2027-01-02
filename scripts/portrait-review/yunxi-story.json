@@ -177,12 +177,12 @@
       },
       {
         "name": "yunxi_t08b",
-        "rigHash": "1de8c3282944ddd4c2a50b4260c7c2e6bf0e308e6053deba8876c16791eee378",
+        "rigHash": "050aaf78184c1cf12bb9f27d4981254c50696aa7b20371ff3c806b1364f94b2e",
         "artHash": "6bc4fd136353d1d19367489d0027583c3610770f05185570eddcdcf45af04211"
       },
       {
         "name": "yunxi_t08b",
-        "rigHash": "1de8c3282944ddd4c2a50b4260c7c2e6bf0e308e6053deba8876c16791eee378",
+        "rigHash": "050aaf78184c1cf12bb9f27d4981254c50696aa7b20371ff3c806b1364f94b2e",
         "artHash": "6bc4fd136353d1d19367489d0027583c3610770f05185570eddcdcf45af04211"
       }
     ],
@@ -379,7 +379,7 @@
     "beats": [
       {
         "name": "yunxi_life06a",
-        "rigHash": "8faa51fb375c3d8daf515d3299534b23ba3196d610c7894b3cc58537e6352282",
+        "rigHash": "b27b021288c237a2179d605b21ba5c93391210eb70afb93b26a70a480c4b920a",
         "artHash": "46f83b1e04522266220107b6f88c943218ec1e9e28a98c8a53776a448c908b59"
       },
       {
@@ -389,7 +389,7 @@
       },
       {
         "name": "yunxi_life06",
-        "rigHash": "a6e4ce9413ed255f2f4e609170dc89b6e372ab47e4247d40e644b194c5a8c4c3"
+        "rigHash": "5342a53f309eaa099a76307b3f6efa8c4a35608c4abb4933d09f0576a8711a25"
       }
     ],
     "scriptHash": "bb62cc00ada8d9305176ac20d7042333504ac63f767c7fe10c1f58f7a7a09af9"
@@ -410,7 +410,7 @@
       },
       {
         "name": "yunxi_life07",
-        "rigHash": "6f67aafa17e4ef35842b454bec33b4ef6eca990af6bea5695a7d092c8a52eeb8"
+        "rigHash": "c0e5818d6da9d20399fed1911da0aebaaf86f8c32e2fd182796916b4869551cf"
       },
       {
         "name": "yunxi_life07a",
@@ -440,7 +440,7 @@
       },
       {
         "name": "yunxi_life08c",
-        "rigHash": "9017424f8c05f1ba853ec08c99ff53a8cb384ffac82969bcea5ef71fbc21e5e2",
+        "rigHash": "fa97866289beaa4f597405f8c0d942e038798e9879f81ab9309c57b210b1522f",
         "artHash": "729d0c9f7207fd6ac69efc670f9f664b9539b675cc749fb12718e610eec76d23"
       }
     ],

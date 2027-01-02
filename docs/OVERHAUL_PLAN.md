@@ -55,6 +55,28 @@ For every batch create a same-scale face crop contact sheet beside the approved 
 
 Record asset ID, face verdict, age/anatomy verdict, wardrobe/scene verdict, comparison to original, and pass/hold/rework reason. A major identity mismatch, anatomy error or wrong story beat is a P1 hold even if the image is otherwise beautiful. Save the best approved references for reuse; mark weak images for individual revision rather than lowering the batch bar.
 
+### Realm maiden wardrobe premium (owner direction, 2 January)
+The ten adult realm maidens should be the most visually luxurious and alluring women in the game. Aim for finely rendered, sensually elegant fashion and intricate lace lingerie where the established adult relationship/story calls for it. Make each woman's collection distinctive, not a series of palette swaps or identical poses. Preserve her established adult apparent age, face, build and personality; beauty is not a requirement to make every woman look twenty or share the same body shape. The broader adult companion cast should have more variation in build, age, appearance, clothing preferences and temperament.
+
+For wardrobe reviews: cover silhouettes, fabric/material, construction, layered silk, embroidery/lace motifs, believable folds and closures, jewellery, appropriate hairstyle, and the particular context. Check real variation within a collection (garment cut, lace design, accent colours, accessories, poses and setting), while sustaining each character's signature identity. The styling should be sensual, intimate and elegant, not generic or gratuitous. Images of children remain entirely age-appropriate.
+
+The following are proposed identity-first starting points, not replacements for the canonical palette, artwork or scene description. Confirm the full character biography and existing wardrobe before designing each collection:
+
+| Adult realm maiden | Canon character anchor | Possible fashion language |
+|---|---|---|
+| Fairy Yun Xi | Azure Mist guardian saintess | Translucent silk layers, lotus/mist motifs, delicate silver and jade lace; reserved elegance evolving into warmth. |
+| Demoness Chi Lian | Hot-spring demoness of the Gorge | Bolder fiery motifs, intricate trailing lace, confident asymmetry and warm metal accents. |
+| Princess Feng Zhi | Exiled royal ruler of the Metropolis | Refined court tailoring, silk brocade, premium gemstone details and ornate royal lace. |
+| Matron Xuan Ji | Widowed matriarch of Sanctuary springs | Graceful mature silhouette, flowing botanical embroidery, refined layered lace and luxurious soft drapery. |
+| Queen Leng Shuang | Frostveil Snow Queen | Frost/crystalline motifs, cool silks and silver lace, regal precision; vulnerability without losing her authority. |
+| War-Queen Feng Ling | Conqueror of twelve banners | Bold structured silhouettes and rich embroidery, battle heritage subtly echoed in fine private fashion. |
+| Empress Ye Mo | Velvet Abyss empress | Majestic dark luxurious fabrics, elaborate lace and imperial metalwork; preserve mature command. |
+| Empress Hua Qing | Upper Heavens sovereign | Celestial imperial refinement, elaborate embroidered silks, dignified mature beauty and distinctive elegant lace. |
+| Saintess Xing Lan | Starfall seer of the Script | Astral embroidery and fine constellation-like lace, delicate luminous layers and adult ethereal elegance. |
+| Matriarch Chi Yue | Ancient rebel who tore the sky | Distinct mature character, dramatic antique motifs, rich ceremonial fabrics and bold elegant lace; never flatten her into a generic younger maiden. |
+
+Maintain an outfit sheet with approved character faces, wardrobe labels, palette and motifs, pose ideas and actual scene/relationship gate. Review the outfit set as a collection; accept only artwork that is both a clear quality upgrade and uniquely hers.
+
 ## UI acceptance checklist
 - Sleek is the primary target (owner plays on Android); Classic must remain functional. Light and dark themes equally designed and tested. Keep distinct realm colours and immersion while preserving shared control shapes.
 - Use the existing Button, Segmented, Chip, ChoicePicker, RibbonTabs, Toggle, BackLink and ProgressBar contracts. One border, consistent corners (14/10/6–8 px as documented), and a deliberate spacing scale. No decorative double frames, unnecessary copy, or competing custom controls.

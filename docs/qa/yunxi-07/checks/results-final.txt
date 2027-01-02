@@ -1,0 +1,7 @@
+0  npx tsc --noEmit
+0  node --import tsx scripts/check-yunxi-tea.mjs
+0  node --import tsx scripts/portrait-review/story-check.mjs
+0  node --import tsx scripts/text-lint.ts
+0  node --import tsx scripts/dialogue-audit.ts
+0  node --import tsx scripts/art-catalogue.ts
+0  node --import tsx scripts/test-engine.ts

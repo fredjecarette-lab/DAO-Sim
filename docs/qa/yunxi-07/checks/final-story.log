@@ -1,0 +1,2 @@
+node --import tsx scripts/portrait-review/story-check.mjs
+20 episode/portrait pairs unchanged from review baseline

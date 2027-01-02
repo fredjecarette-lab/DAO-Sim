@@ -1,0 +1,338 @@
+{
+  "yunxi_t01": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4433128648030729,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.2548049087828572,
+    "staticRegions": 3,
+    "windFactor": 2.9
+  },
+  "yunxi_t01b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4433128648030729,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.2548049087828572,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_t01c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_t04": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_t04c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.490783203175615,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4754943580949809,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_t05": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4640749162736109,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.2434665114324377,
+    "staticRegions": 3,
+    "windFactor": 2.9
+  },
+  "yunxi_t05b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4824233814552414,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3879444805169074,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_t08": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4485985603414178,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5004176197576136,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_t08b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.1331248022055724,
+    "maxPitch": 1.089846883160773,
+    "peakRollDegPerSec": 1.0194290656916856,
+    "staticRegions": 2,
+    "windFactor": 1.456
+  },
+  "yunxi_t10": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.479645472919658,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4434831086213333,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_t10b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life01": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4467435645896345,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5024720294995444,
+    "staticRegions": 3,
+    "windFactor": 2.9
+  },
+  "yunxi_life01b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4485985603414178,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5004176197576136,
+    "staticRegions": 3,
+    "windFactor": 2.9
+  },
+  "yunxi_life01c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4485985603414178,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5004176197576136,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life02b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4824233814552414,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3879444805169074,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life02": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life03": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4485985603414178,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5004176197576136,
+    "staticRegions": 3,
+    "windFactor": 2.9
+  },
+  "yunxi_life03b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4824233814552414,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3879444805169074,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life04": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life04b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4680093677981925,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4826023498971341,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life05a": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4824233814552414,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3879444805169074,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life05": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4824233814552414,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3879444805169074,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life06a": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.1572632815662496,
+    "maxPitch": 1.0563731123901006,
+    "peakRollDegPerSec": 0.9538227576866387,
+    "staticRegions": 4,
+    "windFactor": 1.304
+  },
+  "yunxi_life06b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.490783203175615,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4754943580949809,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life06": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.166932610235237,
+    "maxPitch": 0.989425570848756,
+    "peakRollDegPerSec": 0.913337060146513,
+    "staticRegions": 3,
+    "windFactor": 1
+  },
+  "yunxi_life07a": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.490783203175615,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4754943580949809,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life07": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.1524545907498254,
+    "maxPitch": 1.114952211238777,
+    "peakRollDegPerSec": 1.0642744952180867,
+    "staticRegions": 3,
+    "windFactor": 1.5699999999999998
+  },
+  "yunxi_life08": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4485985603414178,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5004176197576136,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life08b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4771432712796875,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3201755851620929,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life08c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.2552297145653994,
+    "maxPitch": 1.1316890966241133,
+    "peakRollDegPerSec": 1.0418891323454782,
+    "staticRegions": 1,
+    "windFactor": 1.646
+  },
+  "yunxi_life09": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4640749162736109,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.2434665114324377,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life09c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.523057162440868,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4286434193753283,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_life10": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4467435645896345,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5024720294995444,
+    "staticRegions": 2,
+    "windFactor": 2.9
+  },
+  "yunxi_life10c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.546480082696228,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.3626336964524988,
+    "staticRegions": 1,
+    "windFactor": 2.9
+  },
+  "yunxi_t03b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.5284416933575862,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4168225927618887,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t07b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4820375951473435,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.375016615226763,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t07c": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4688112250309464,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.26710546651178,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t09b": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4338971425495302,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.502877781468484,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t03": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4737709118252336,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.4698105635607648,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t06": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4467435645896345,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.5024720294995444,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t07": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4433128648030729,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.2548049087828572,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  },
+  "yunxi_t09": {
+    "maxRollBefore": 1.166932610235237,
+    "maxRollAfter": 1.4788481047465203,
+    "maxPitch": 1.4078477054821597,
+    "peakRollDegPerSec": 1.334585565016312,
+    "staticRegions": 0,
+    "windFactor": 2.9
+  }
+}

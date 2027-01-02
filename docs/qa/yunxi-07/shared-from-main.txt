@@ -1,0 +1,16 @@
+ src/components/ArtView.tsx                 |   4 +-
+ src/components/FullscreenDialogueModal.tsx |  31 +++++++++++--
+ src/components/table/SeatedFigure.tsx      |   2 +
+ src/components/table/TableExpression.tsx   |  70 +++++++++++++++++++++++++++++
+ src/components/table/TableFigure.tsx       |   7 ++-
+ src/components/table/blink.webp            | Bin 0 -> 236258 bytes
+ src/components/table/delight.webp          | Bin 0 -> 252316 bytes
+ src/components/table/expressions.css       |  48 ++++++++++++++++++++
+ src/components/table/sideEye.webp          | Bin 0 -> 245572 bytes
+ src/components/table/yunxiSeats.json       |  16 +++++++
+ src/data/companionIllustrations.ts         |   4 +-
+ src/data/companionWardrobe.ts              |   9 +++-
+ src/data/cutouts.json                      |   2 +-
+ src/data/tableFigures.json                 |   2 +-
+ vite.config.ts                             |  10 ++---
+ 15 files changed, 187 insertions(+), 18 deletions(-)

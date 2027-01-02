@@ -1,0 +1,18 @@
+node --import tsx scripts/text-lint.ts
+✓ doubled-word: 0 — The same word twice in a row (“the the”)
+✓ asterisks: 0 — An *action* that never closes (odd number of asterisks)
+✓ curly-quotes: 0 — Opening and closing “quotes” don't pair up
+✓ straight-quotes: 0 — Speech in straight "quotes" (the house style is “curly”; fix with scripts/narrative/quotes.ts --fix)
+✓ spacing: 0 — Double space, or a space before , . ! ? ;
+✓ no-space-after-sentence: 0 — A sentence runs into the next without a space (“end.Next”)
+✓ placeholder: 0 — Leftover placeholder or code text
+✓ player-name: 0 — The Sovereign's name written out: use {name}, {fullName} or {surname} (it follows character creation)
+✓ name-spelling: 0 — Looks like a misspelt companion name
+✓ us-spelling: 0 — American spelling (the house style is British: colour, honour, armour…)
+✓ em-dash: 0 — An em dash (the house style has none: use a comma, colon, semicolon or full stop)
+✓ straight-quote: 0 — Dialogue quoted with straight single quotes (the house style uses curly ‘ ’ inside “ ”)
+✓ game-lingo: 0 — Menu talk instead of in-world wording (“Req 5♥”, “Quest Ch. II”, “Your turn”): say “at 5♥, after the second chapter of her tale”
+✓ name-apostrophe: 0 — A straight apostrophe in a name (use ’)
+✓ scare-quote: 0 — A phrase in straight single quotes in a tag, label or title (use ‘ ’)
+
+144923 strings checked, 0 finding(s).

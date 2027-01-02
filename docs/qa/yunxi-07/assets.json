@@ -1,0 +1,508 @@
+[
+  {
+    "path": "src/art/gemini/boudoir/yunxi_lilac.webp",
+    "previous": [
+      1086,
+      1448,
+      510884
+    ],
+    "candidate": [
+      1086,
+      1448,
+      562864
+    ],
+    "delta": 51980
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_moongate.webp",
+    "previous": [
+      1086,
+      1448,
+      492462
+    ],
+    "candidate": [
+      1086,
+      1448,
+      558442
+    ],
+    "delta": 65980
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_summer_1.webp",
+    "previous": [
+      1086,
+      1448,
+      496744
+    ],
+    "candidate": [
+      1086,
+      1448,
+      457594
+    ],
+    "delta": -39150
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life01.webp",
+    "previous": [
+      788,
+      992,
+      259256
+    ],
+    "candidate": [
+      1086,
+      1448,
+      739504
+    ],
+    "delta": 480248
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life03.webp",
+    "previous": [
+      788,
+      992,
+      263486
+    ],
+    "candidate": [
+      1086,
+      1448,
+      654066
+    ],
+    "delta": 390580
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life06.webp",
+    "previous": [
+      787,
+      992,
+      289660
+    ],
+    "candidate": [
+      1086,
+      1448,
+      738906
+    ],
+    "delta": 449246
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life08.webp",
+    "previous": [
+      788,
+      992,
+      276916
+    ],
+    "candidate": [
+      1086,
+      1448,
+      712116
+    ],
+    "delta": 435200
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life10.webp",
+    "previous": [
+      787,
+      992,
+      319676
+    ],
+    "candidate": [
+      1086,
+      1448,
+      749476
+    ],
+    "delta": 429800
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t03.webp",
+    "previous": [
+      788,
+      992,
+      233144
+    ],
+    "candidate": [
+      1086,
+      1448,
+      581998
+    ],
+    "delta": 348854
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t05.webp",
+    "previous": [
+      789,
+      992,
+      288328
+    ],
+    "candidate": [
+      1086,
+      1448,
+      758400
+    ],
+    "delta": 470072
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t06.webp",
+    "previous": [
+      787,
+      992,
+      266662
+    ],
+    "candidate": [
+      1086,
+      1448,
+      646974
+    ],
+    "delta": 380312
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t07.webp",
+    "previous": [
+      788,
+      992,
+      296440
+    ],
+    "candidate": [
+      1086,
+      1448,
+      555060
+    ],
+    "delta": 258620
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t09.webp",
+    "previous": [
+      789,
+      992,
+      286290
+    ],
+    "candidate": [
+      1086,
+      1448,
+      620198
+    ],
+    "delta": 333908
+  },
+  {
+    "path": "src/assets/images/yunxi_lingerie_alt4.webp",
+    "previous": [
+      763,
+      1024,
+      249612
+    ],
+    "candidate": [
+      1086,
+      1448,
+      633900
+    ],
+    "delta": 384288
+  },
+  {
+    "path": "src/components/tea/portraits/atsteps.webp",
+    "previous": null,
+    "candidate": [
+      1024,
+      1536,
+      614794
+    ],
+    "delta": 614794
+  },
+  {
+    "path": "src/components/tea/portraits/bridge.webp",
+    "previous": null,
+    "candidate": [
+      1024,
+      1536,
+      665294
+    ],
+    "delta": 665294
+  },
+  {
+    "path": "src/components/tea/portraits/half.webp",
+    "previous": null,
+    "candidate": [
+      1254,
+      1254,
+      217168
+    ],
+    "delta": 217168
+  },
+  {
+    "path": "src/components/tea/portraits/lotusnight.webp",
+    "previous": null,
+    "candidate": [
+      1024,
+      1536,
+      599176
+    ],
+    "delta": 599176
+  },
+  {
+    "path": "src/components/tea/portraits/profileBlink.webp",
+    "previous": null,
+    "candidate": [
+      448,
+      448,
+      39878
+    ],
+    "delta": 39878
+  },
+  {
+    "path": "src/components/tea/portraits/shut.webp",
+    "previous": null,
+    "candidate": [
+      1254,
+      1254,
+      240638
+    ],
+    "delta": 240638
+  },
+  {
+    "path": "src/components/tea/portraits/tea.webp",
+    "previous": null,
+    "candidate": [
+      1024,
+      1536,
+      679536
+    ],
+    "delta": 679536
+  },
+  {
+    "path": "src/components/tea/portraits/window.webp",
+    "previous": null,
+    "candidate": [
+      1024,
+      1536,
+      426728
+    ],
+    "delta": 426728
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life01b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      683350
+    ],
+    "delta": 683350
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life01c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      714266
+    ],
+    "delta": 714266
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life02b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      745718
+    ],
+    "delta": 745718
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life03b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      567498
+    ],
+    "delta": 567498
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life04b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      754136
+    ],
+    "delta": 754136
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life05a.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      764652
+    ],
+    "delta": 764652
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life06a.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      785926
+    ],
+    "delta": 785926
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life06b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      680516
+    ],
+    "delta": 680516
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life07a.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      686846
+    ],
+    "delta": 686846
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life08b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      723410
+    ],
+    "delta": 723410
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life08c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      662466
+    ],
+    "delta": 662466
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life09c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      705598
+    ],
+    "delta": 705598
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_life10c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      643986
+    ],
+    "delta": 643986
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t01b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      761440
+    ],
+    "delta": 761440
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t01c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      740904
+    ],
+    "delta": 740904
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t03b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      555950
+    ],
+    "delta": 555950
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t04c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      607250
+    ],
+    "delta": 607250
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t05b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      708248
+    ],
+    "delta": 708248
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t07b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      614444
+    ],
+    "delta": 614444
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t07c.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      557242
+    ],
+    "delta": 557242
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t08b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      723012
+    ],
+    "delta": 723012
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t09b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      597940
+    ],
+    "delta": 597940
+  },
+  {
+    "path": "src/components/tea/portraits/yunxi_t10b.webp",
+    "previous": null,
+    "candidate": [
+      1086,
+      1448,
+      660856
+    ],
+    "delta": 660856
+  }
+]

@@ -19,6 +19,13 @@ This is the live review queue for both workstreams. Refresh it from the `dotty/o
 ## Positive findings
 Spot check of eight Yun Xi cutouts and four conversation paintings on the integration branch found good recognisability and richly detailed clothing; the story paintings show better variation in pose and scene composition than the expression cutouts. This is a sample, not a full acceptance review.
 
+## Next presentation scope (after generic UI exemplar)
+| ID | Owner | Priority | Status | Finding / next action |
+|---|---|---|---|---|
+| G-001 | UI / Art | P2 | Upcoming | Owner wants crafting, gathering and hunting presentation to be a major upgrade, with distinct illustrated backgrounds, recognisable character action/rest/yield poses, believable motions and atmospheric effects. Audit existing stages and their state contracts first, share one in-game vertical slice of each, both themes, motion off and phone-sized evidence. Preserve engine mechanics and existing controls; coordinate art asset IDs and package budgets. |
+| G-002 | UI | P2 | Upcoming | Owner is interested in a full sect/world map presentation overhaul. Treat as separate navigation prototypes after shared UI and work/hunt slice are reviewed; preserve regions, unlocks, progression and tap targets. |
+| I-004 | Integration | P1 gate | Upcoming | A months-long story and animation expansion requires a sustainable package budget. Evaluate a versioned offline-capable asset-pack architecture behind the existing art registry; measure core and packs separately and test old saves, missing packs and offline resumes. Do not start migration or reduce master art quality without an approved technical prototype. |
+
 ## Yun Xi conversation batch 07 review (2 January, 13:43 CET)
 **Hold for release/integration; proceed with scoped corrections.** Reviewed the [batch 07 handoff](https://github.com/fredjecarette-lab/DAO-Sim/blob/codex/yunxi-conversations-07/docs/qa/yunxi-07/README.md), 3 face sheets, key reference, story sheets 2/4/5, and 390 px dark still. Excellent progress on distinct head angles, hair, lighting and story composition while retaining a recognisable face. The lotus reference is a strong working anchor; owner approval of the definitive identity still pending.
 

@@ -16,6 +16,8 @@ This is the live review queue for both workstreams. Refresh it from the `dotty/o
 
 | A-003 | Art | P2 | Open | Motion should feel alive rather than almost static: gentle hair sway and small natural head tilts where feasible, with stable facial identity, neck alignment, anatomy and seamless loops. Compare with motion off and check for visible warping. |
 
+| A-007 | Art | P1 gate | Upcoming | Owner wants the ten adult realm maidens to stand out with exceptional glamour, richly detailed clothes, and varied character-specific sensual lace lingerie suited to their established adult relationship scenes. Follow the realm-maiden wardrobe premium section of the plan: outfit sheets, distinctive garment cuts/materials/motifs, varied poses, age/face/build continuity and no generic palette swaps. More appearance, style and temperament diversity for the broader adult companion cast. |
+
 ## Positive findings
 Spot check of eight Yun Xi cutouts and four conversation paintings on the integration branch found good recognisability and richly detailed clothing; the story paintings show better variation in pose and scene composition than the expression cutouts. This is a sample, not a full acceptance review.
 

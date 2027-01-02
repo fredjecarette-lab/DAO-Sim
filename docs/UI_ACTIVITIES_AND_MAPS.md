@@ -4,7 +4,11 @@
 
 Frederik put crafting, gathering and hunting animation and presentation high on the list, along with a full rethink of the sect and world maps. This is a proposal for a separate phase. The current UI trial changes none of these scenes. Coordinate new poses, backgrounds and package cost with the art and integration workstreams before generating sets.
 
-## First playable comparison
+## G-001 · Forge, bamboo and early hunt
+
+[Dotty's queue](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_QA_STATUS.md) identifies these three scenes for the first comparison after the generic trial. Keep existing controls, job clocks and rewards. Give each action four to six distinct poses with a shared contact point, then check the handoff to rest and the actual yield. Reuse existing pose IDs where the painting works. Agree any new IDs and their cost with art before commissioning them. No mirrored scenery joins, continuous whole-body bobbing or duplicated hands.
+
+### First playable comparison
 
 Start with the **Artifact Forge**. At phone size the important relationship is between the hand, the hammer head and the glowing metal. Keep the anvil fixed. Let the character plant a foot, raise the hammer, accelerate down through the shoulder and elbow, catch the light at contact, rebound and settle. Hair and sleeves should follow the change in direction a little later. Keep the tongs on the same piece of metal throughout.
 
@@ -19,7 +23,15 @@ The current [craft stage](../src/components/skills/CraftStage.tsx) runs the forg
 
 Give the workspace the full available width. Keep the tool and work surface clear of text. Reserve a steady strip below for the recipe, completed count, remaining time and controls. Show the real item when the game awards it. A long batch should still be pleasant to watch after a minute. Check normal speed, slow playback, Focus, a short job, a long batch, cancel, resume and reduced motion. Do not change job duration, input cost, rewards or offline progress.
 
-## Distinct activity rhythms
+### Two companion studies
+
+**Cloudpeak Bamboo Grove** (\`log_bamboo\`, \`spirit_bamboo\`). Frame the near edge with dark leaves, the middle with one clearly lit culm, and the rear with pale blue-green stems dissolving into mist. The cultivator braces, raises the axe, swings, cuts at a fixed notch and recovers. At contact the culm flexes first, then the upper leaves catch up. Leave the notch visible between cuts. Let a few leaves fall as the real gathering result arrives. Test a mid-cycle pause and return. Check the [node definitions](../src/data/skills/nodes.ts), [current bamboo rendering](../src/components/skills/gatherArt.tsx) and [gathering lab](../src/dev/GatherStageLab.tsx).
+
+**Bamboo Hollows** (\`bamboo_hollows_withered_shade\` in the [hunt lab](../src/dev/HuntStageLab.tsx)). Open a clearing through the reeds so the hunter, quarry and companion each have a readable silhouette. Show guard, preparation, step, impact, follow-through and recovery. The shade gathers in on itself before striking, recoils where the blade meets it and dissipates only on defeat. Anchor impact to the existing real swing clock. Verify a missed or interrupted attack cannot play a false kill. Check both solo and companion fights, then run the combat checks before any hunt code handoff.
+
+### Follow-up comparisons
+
+The [pose manifest](../src/data/workPoses.ts) flags \`alchemy_yield\` as cropped. Keep it disabled until the art team redraws the full figure, with the pill, fingers, robe hem and feet visible inside the stage.
 
 | Scene | What should be readable with sound off | First comparison |
 | --- | --- | --- |
@@ -29,7 +41,9 @@ Give the workspace the full available width. Keep the tool and work surface clea
 
 Use the existing craft, gather and hunt labs to inspect timing, then verify the same actions from a real save. In reduced motion, show pose and material state, result and count without the lunge, camera motion or travelling particles. Keep the rare, full-screen arrivals for the realm maidens.
 
-## Two different maps
+## G-002 · Two separate navigation prototypes
+
+Start after the work and hunt review. Preserve region IDs, gates, building-tier rings, markers, progression, existing weather and day/night behaviour. Compare the same routes in both themes. Optional zoom can follow if players still struggle with dense regions after the landmark and label pass.
 
 **The sect should look inhabited.** Keep the mountain stair as a continuous route from the gate to the summit. Paint halls into the terraces at the right scale, with roofs following the slope and the stairs meeting each door. Let smoke identify a working forge, warm windows a staffed hall and scaffolding a build in progress. Keep a quiet text or seal equivalent for each state. On tap, open a compact view of the hall and its available action. Preserve construction order, affordable upgrades, empty desks, story locks, audiences, style selection and companion paths.
 
@@ -41,4 +55,4 @@ Use the [world guide](art-guides/world_map_guide.svg) at **1000 × 2600**. Chang
 
 ## Approval requested
 
-Review the forge timing study first, then mining, fishing and one hunt. Review the two map compositions separately before commissioning replacement art. For each comparison, use matching saves in daylight and night ink, normal and enlarged text, motion on and reduced, plus an Android performance and package-size check before integration.
+Review the forge timing study, Cloudpeak bamboo and the early Bamboo Hollows hunt first. Review the two map compositions separately before commissioning replacement art. For each comparison, use matching saves in daylight and night ink, normal and enlarged text, motion on and reduced, plus an Android performance and package-size check before integration. I-004 stays with integration. Measure the installed core and any proposed offline packs separately. Leave asset delivery and master quality unchanged until the prototype has approval.

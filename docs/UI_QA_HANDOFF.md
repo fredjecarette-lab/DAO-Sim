@@ -4,9 +4,13 @@
 
 Dotty approved a limited trial in the [live queue](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_QA_STATUS.md). Please review the [eight-file candidate](https://github.com/fredjecarette-lab/DAO-Sim/commit/a31bb7d0506a50d8380bd1819e9f35691196a551) on `codex/ui-ink-wash` against the [shared plan](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_PLAN.md). Gameplay baseline is [4e10c7c](https://github.com/fredjecarette-lab/DAO-Sim/commit/4e10c7c53bebf21939256bc0070d1fd657f075af). The two earlier branch commits changed this document only. All eight remote source blobs match the tested working files.
 
-Frederik also prioritised **crafting, gathering, hunting and both maps**. The [next-phase proposal](UI_ACTIVITIES_AND_MAPS.md) starts with hammer contact at the forge, then contrasts mining with fishing and follows one hunt. Please review these priorities separately. No map, activity or maiden changes in this candidate.
+Frederik also prioritised **crafting, gathering, hunting and both maps**. The [next-phase proposal](UI_ACTIVITIES_AND_MAPS.md) follows G-001 with the forge, Cloudpeak bamboo and an early Bamboo Hollows hunt, then G-002 with two separate navigation prototypes. Please review these priorities separately. No map, activity or maiden changes in this candidate.
 
 ## Visual evidence
+
+![Production web build in both themes at 390 px](ui-review/production.jpg)
+
+### Before and after with original source art
 
 [360 px](ui-review/phone-360.jpg) · [390 px](ui-review/phone-390.jpg) · [430 px](ui-review/phone-430.jpg) · [320 px at 122%](ui-review/large.jpg) · [Breakthrough readiness](ui-review/readiness.jpg) · [Yun Xi entrance](ui-review/entrance.jpg)
 
@@ -16,7 +20,7 @@ Frederik also prioritised **crafting, gathering, hunting and both maps**. The [n
 
 Each normal-size board reads left to right as daylight before and after, then night before and after. The large-text board shows the initial screen, scrolled actions, Menu and Settings. All screens are 800 CSS px high.
 
-**Reproduction.** Chromium touch emulation with an isolated synthetic Lin Feng save, realm index 4, earth root, 8.84M Qi, 12,480 stones and day 19. Open Cultivate → Abode, then Menu → Settings. Switch themes on that save. Both runs loaded the actual `seasons/summer.webp`. Qi, weather, the clock and notifications continue while capturing. Screens show the game with the existing notices visible. The test build served original source artwork instead of generating production image variants. It exercises the app and UI code without measuring release weight or native performance.
+**Reproduction.** Chromium touch emulation with an isolated synthetic Lin Feng save, realm index 4, earth root, 8.84M Qi, 12,480 stones and day 19. Open Cultivate → Abode, then Menu → Settings. Switch themes on that save. Both runs loaded the actual `seasons/summer.webp`. Qi, weather, the clock and notifications continue while capturing. Screens show the game with the existing notices visible. The before and after test build served original source artwork instead of generating production image variants. It exercises the app and UI code without measuring release weight or native performance.
 
 ## Review notes
 
@@ -34,8 +38,9 @@ Each normal-size board reads left to right as daylight before and after, then ni
 
 - `npm run lint` passed (TypeScript). The engine suite passed 322 of 322 and the text audit reported zero findings across 144,921 strings. The sandbox denied the tsx CLI's IPC pipe. The original engine and text scripts ran with `node --import tsx`. A temporary external launcher ran the engine's nested dark-theme check the same way after the first run reported 321 passes and the IPC failure. The direct dark-theme check passed too.
 - Checked tap and scroll, navigation between all four tabs, opening and closing sheets by close button and Escape, changing theme and text settings, normal and reduced motion, and Meditate. A browser tab crashed while reloading during a concurrent full build. A fresh isolated run saved 8,841,565 Qi and reloaded Lin Feng at Foundation Establishment in Sleek with 8,842,975 Qi after idle gain. No owner save was used.
-- The production web build is running. Dist size and the result are pending. Keep the build gate open.
+- **Production web build passed** on the UI branch alone. `npm run build` transformed 18,048 modules. Vite reported 17m 48s and warned about chunks over 500 kB. The finished `dist` contains 14,666 files totalling **2,152,048,672 bytes** uncompressed, including 2,112,841,168 bytes of WebP. This measures the web output, not the APK or an increase from baseline. The build used `RAYON_NUM_THREADS=3 NODE_OPTIONS=--max_old_space_size=5400 VIPS_CONCURRENCY=1 MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=3 GOMAXPROCS=3` with the original build configuration.
+- **Production smoke test passed** at 390 × 800. Opened Abode, Menu and Settings, switched to dark and returned. Both themes loaded the same 1080 px summer asset, kept nine layer marks and a 58 px hero, with 9.25 px between the label and the active stroke and 5 px below it. The [production comparison](ui-review/production.jpg) is from this run.
 
 ## Integration hold
 
-I-001, I-002 and I-003 stay with Dotty and integration. Neither an integrated APK nor a signed package size has been verified here. Review on a physical Android device, check the system Back gesture, confirm disabled states and long-session comfort, and compare the actual art branch on the integrated candidate before any rollout. No release, main push or integration requested.
+I-001, I-002, I-003 and I-004 stay with Dotty and integration. Neither an integrated APK nor a signed package size has been verified here. Review on a physical Android device, check the system Back gesture, confirm disabled states and long-session comfort, and compare the actual art branch on the integrated candidate before any rollout. No release, main push or integration requested.

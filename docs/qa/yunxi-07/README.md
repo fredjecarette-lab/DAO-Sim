@@ -50,3 +50,11 @@ Mei’er’s horn is a story detail. [Children of the Velvet Abyss](../../../src
 
 Keep this branch on hold until Dotty reviews the evidence and the remaining mandatory checks pass. Frederik retains final creative and release decisions.
 
+
+## Additional verification
+
+Run `node docs/qa/yunxi-07/replay-motion.mjs` from the repository root to reproduce the tilt and contact regression checks. [All 42 layouts passed](checks/replay.txt) across seven cues each. The check measures the pose function and samples each fixed region. It cannot certify image anatomy or GPU rendering.
+
+The [size investigation](checks/size.md) found **2,148,501,412 bytes** in the diagnostic Android dist folder. This is roughly 1 MiB over the limit before packaging. The actual APK size is unknown. All 26 applicable full and tile variants for the changed Gemini registry entries matched. The release hold remains.
+
+The diagnostic build booted to the new-player creation modal in Chromium at 390 × 844 in [Sleek light](evidence/start-light.jpg) and [Sleek dark](evidence/start-dark.jpg). These are fresh-start checks only. They do not cover a played save or an Android install.

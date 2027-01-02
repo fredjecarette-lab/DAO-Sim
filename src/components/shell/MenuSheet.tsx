@@ -66,7 +66,7 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
   onOpenVentures,
 }) => {
   return (
-  <Sheet open={open} onClose={onClose} title="Menu">
+  <Sheet className="ink-tools" open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
     <Row
       icon="lantern"
@@ -88,7 +88,7 @@ const MenuSheetView: React.FC<MenuSheetProps> = ({
       onClick={onToggleSound}
       trailing={<Switch on={!muted} />}
     />
-    <div className="flex min-h-[56px] items-center gap-3 border-b border-[color:var(--hairline)] py-2">
+    <div className="ink-vibration flex min-h-[56px] items-center gap-3 border-b border-[color:var(--hairline)] py-2">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-paper-4 text-ink-2">
         <InkIcon name="vibrate" size={21} />
       </span>

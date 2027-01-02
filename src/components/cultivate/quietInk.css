@@ -1,0 +1,217 @@
+/* Sleek trial. Keep the palette local to the chrome, Abode and two utility sheets. */
+:root[data-ui="sleek"] :is([data-app-topbar][data-under-scene], [data-app-bottomnav], .abode-panel, .ink-tools) {
+  --rice: #f8f5ec;
+  --writing: #1d3135;
+  --secondary: #495c5b;
+  --seal: #186353;
+  --rule: rgb(39 71 65 / 16%);
+}
+:root[data-ui="sleek"][data-theme="dark"] :is([data-app-topbar][data-under-scene], [data-app-bottomnav], .abode-panel, .ink-tools) {
+  --rice: #15212b;
+  --writing: #faf2df;
+  --secondary: #bac9c9;
+  --seal: #f5d28a;
+  --rule: rgb(194 218 216 / 18%);
+}
+
+/* Each tab owns the space below its label. Keep the scrolling and sliding indicator. */
+:root[data-ui="sleek"] .ribbon-row.cultivate-ribbon {
+  overflow-y: hidden;
+  box-shadow: none;
+  margin-bottom: 12px;
+}
+:root[data-ui="sleek"] .cultivate-ribbon [role="tab"] {
+  min-height: 48px;
+  padding-block: 5px 11px;
+}
+:root[data-ui="sleek"] .cultivate-ribbon .ribbon-bar {
+  bottom: 5px;
+  height: 3px;
+  background: var(--vermilion);
+  clip-path: polygon(20% 65%, 36% 18%, 67% 0, 80% 34%, 72% 45%, 77% 60%, 39% 100%, 24% 85%, 30% 63%);
+}
+
+:root[data-ui="sleek"] :is([data-app-topbar][data-under-scene], [data-app-bottomnav]) {
+  background: var(--rice) !important; /* BottomNav supplies its lacquer inline. */
+  color: var(--writing);
+  border-color: var(--rule);
+  box-shadow: 0 1px 5px rgb(11 22 31 / 9%);
+}
+:root[data-ui="sleek"] [data-app-topbar][data-under-scene] > div:first-child {
+  min-height: var(--topbar-h);
+  height: auto;
+}
+:root[data-ui="sleek"] .topbar-row {
+  min-height: var(--topbar-h);
+  gap: 2px;
+  padding: 5px 4px 5px 12px;
+}
+:root[data-ui="sleek"] .topbar-row button {
+  min-width: 44px;
+  color: var(--writing);
+}
+:root[data-ui="sleek"] .topbar-row button:first-child { gap: 8px; }
+:root[data-ui="sleek"] .topbar-row .leading-tight > .font-heading { color: var(--writing); }
+:root[data-ui="sleek"] .topbar-row .leading-tight .text-gold-2 {
+  color: var(--secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:root[data-ui="sleek"] .topbar-row [title="Spirit Stones"] > span {
+  padding-inline: 3px;
+  color: var(--writing);
+}
+:root[data-ui="sleek"] [data-app-topbar][data-under-scene] .qibar-track { height: 4px; background: var(--rule); }
+:root[data-ui="sleek"] [data-app-topbar][data-under-scene] .topbar-news { background: #19252b; }
+:root[data-ui="sleek"] [data-app-bottomnav] button { color: var(--secondary); }
+:root[data-ui="sleek"] [data-app-bottomnav] [aria-current] { color: var(--seal); }
+:root[data-ui="sleek"] [data-app-bottomnav] [aria-current] .nav-glow { display: none; }
+:root[data-ui="sleek"] [data-app-bottomnav] .nav-stroke {
+  background: currentColor;
+  box-shadow: none;
+  clip-path: polygon(0 60%, 42% 0, 100% 30%, 64% 100%, 12% 95%);
+}
+
+/* Use the current season in either theme. Leave the top right and lower right to the chip and pet. */
+:root[data-ui="sleek"] .abode-panel.ui-panel {
+  background: var(--rice);
+  color: var(--writing);
+}
+:root[data-ui="sleek"] .abode-scene {
+  display: flex;
+  align-items: flex-end;
+  height: auto;
+  min-height: 152px;
+  isolation: isolate;
+  background: var(--rice);
+}
+:root[data-ui="sleek"] .abode-scene > .abode-painting {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(0deg, transparent, black 46%);
+}
+:root[data-ui="sleek"] .abode-scene > .abode-mist {
+  background: linear-gradient(90deg, var(--rice), color-mix(in srgb, var(--rice) 70%, transparent) 46%, transparent 76%);
+}
+:root[data-ui="sleek"] .abode-caption {
+  position: relative;
+  inset: auto;
+  width: min(55%, 234px);
+  padding: 50px 0 10px 16px;
+  text-wrap: balance;
+}
+:root[data-ui="sleek"] .abode-caption p {
+  color: var(--writing);
+  text-shadow: none;
+  margin-bottom: 5px;
+}
+:root[data-ui="sleek"] .abode-caption h2 { color: var(--writing); }
+:root[data-ui="sleek"] :is(.abode-panel, .ink-tools) .text-ink-3 { color: var(--secondary); }
+:root[data-ui="sleek"] [data-abode-work] > div:first-child .truncate,
+:root[data-ui="sleek"] [data-abode-work] .grid-fill-3 .truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.abode-jade { color: var(--jade); }
+.abode-jade.abode-peak { color: var(--gold); }
+.abode-jade::before {
+  content: "";
+  position: absolute;
+  inset: 21%;
+  border-radius: 50%;
+  background: #20584d url("../../art/wash.webp") center / 230px;
+}
+.abode-jade.abode-peak::before { background-color: #825728; }
+.abode-jade > span.absolute { color: #fff8e6; }
+.abode-bead {
+  position: absolute;
+  width: 7%;
+  height: 7%;
+  transform: translate(-50%, -50%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.abode-bead.filled { background: currentColor; }
+.abode-bead.current { color: var(--gold); width: 9%; height: 9%; }
+
+:root[data-ui="sleek"] .abode-panel :is(.abode-meditate, .abode-ascend) {
+  min-height: 58px;
+  padding: 9px 14px;
+  gap: 3px 7px;
+  flex-wrap: wrap;
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-ui="sleek"] .abode-panel :is(.abode-meditate, .abode-ascend)::after {
+  border-radius: 0;
+  mask: url("./stroke.svg") center / 100% 100% no-repeat;
+  background: url("./quiet.svg") center / 100% 100% no-repeat,
+    url("../../art/wash.webp") center / 300px, #a33125;
+  box-shadow: none;
+}
+:root[data-ui="sleek"] .abode-panel .abode-meditate .tabular-nums {
+  color: #fff4e1;
+  padding-left: 9px;
+  border-left: 1px solid #fff4e16b;
+}
+:root[data-ui="sleek"] .abode-panel .abode-ascend { flex-wrap: nowrap; }
+:root[data-ui="sleek"] .abode-panel .abode-ascend::after {
+  background: url("../../art/wash.webp") center / 300px, #85561e;
+}
+:root[data-ui="sleek"] .abode-panel .grid-fill-3 button {
+  background: var(--sleek-well);
+  color: var(--writing);
+  min-height: 48px;
+  box-shadow: none;
+  border: 1px solid var(--rule);
+}
+
+/* The bamboo is a shrinking flex item. It can never extend into the close target. */
+:root[data-ui="sleek"] .ink-tools.ui-sheet {
+  background: var(--rice);
+  color: var(--writing);
+}
+:root[data-ui="sleek"] .ink-tools .ui-sheet-head h2 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--writing);
+}
+:root[data-ui="sleek"] .ink-tools .ui-sheet-head h2::after {
+  content: "";
+  flex: 0 1 88px;
+  height: 38px;
+  background: var(--secondary);
+  mask: url("./bamboo.svg") left center / contain no-repeat;
+  opacity: .64;
+  pointer-events: none;
+}
+:root[data-ui="sleek"] .ink-tools .ui-sheet-head::after {
+  height: 1px;
+  bottom: 0;
+  background: linear-gradient(90deg, var(--rule) 50%, transparent);
+}
+:root[data-ui="sleek"] .ink-tools [role="radio"] {
+  min-height: 44px;
+  color: var(--secondary);
+}
+:root[data-ui="sleek"] .ink-tools [aria-checked="true"][role="radio"] {
+  color: var(--writing);
+}
+:root[data-ui="sleek"] .ink-tools .ink-vibration { flex-wrap: wrap; }
+:root[data-ui="sleek"] .ink-tools .ink-vibration .flex-1 { flex-basis: 90px; }
+:root[data-ui="sleek"] .ink-tools .ink-vibration [data-haptic] { flex-grow: 1; }
+:root[data-ui="sleek"] :is(.ink-tools, .abode-panel, .cultivate-ribbon, [data-app-topbar][data-under-scene], [data-app-bottomnav]) button:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: -2px;
+}
+
+:root[data-ui="sleek"] .abode-panel :is(.abode-meditate, .abode-ascend):focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 359px) {
+  :root[data-ui="sleek"] .abode-panel .grid-fill-3 > button { grid-column: span 3; }
+  :root[data-ui="sleek"] .abode-panel .grid-fill-3 > button:last-child:nth-child(odd) { grid-column: span 6; }
+  :root[data-ui="sleek"] .ink-tools [role="radio"] { padding-inline: 1px; }
+  :root[data-ui="sleek"] .cultivate-ribbon [role="tab"] { padding-inline: 4px; }
+}

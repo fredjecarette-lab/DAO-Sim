@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="62" viewBox="0 0 370 62" preserveAspectRatio="none">
+<path fill="#fff3cd" opacity=".10" d="M0 18L11 21 19 19 28 24 34 22 40 27 51 24 58 32 63 29 75 37 88 38 106 54 133 61H0ZM370 15L357 25 348 22 342 27 337 24 319 40 312 32 303 38 299 37 281 50 274 48 252 61H370Z"/>
+<g fill="#280e0b" opacity=".46"><path opacity=".35" d="M0 24L12 21 17 23 20 27 23 26 25 29 26 29 32 36 38 36 41 33 48 36 52 40 55 39 68 48 79 49 82 51 91 52 100 58 130 62H0ZM370 28L354 32 349 30 344 35 343 33 337 38 331 36 325 40 321 39 311 44 309 42 299 50 288 48 271 56 242 62H370Z"/>
+<path opacity=".5" d="M0 40L14 38 19 38 25 41 30 39 35 40 41 45 43 44 48 47 51 46 61 51 66 50 75 55 85 55 103 62H0ZM370 39L355 37 345 40 341 44 329 47 321 46 309 52 300 51 283 58 262 62H370Z"/>
+<g id="tree"><path d="M23 51Q24 42 23 39L20 34 21 29 23 25 22 19 25 11 23 19 24 26 22 31 22 34 26 40 26 51Z"/>
+<path d="M23 31L28 25 34 24 39 19 36 24 44 22 36 25 29 26 23 34M21 33L17 24 10 21 17 23 22 31M26 41L30 35 37 33 44 30 38 34 31 36 26 44M23 21L19 17 14 16 20 16 23 19Z"/>
+<path id="pine" d="M11 17L9 16 13 15 10 14 15 14 14 12 18 13 19 11 23 12 24 10 26 10 28 9 29 11 33 11 30 12 36 14 32 14 34 15 29 14 24 16 21 15 18 17 15 16Z"/>
+<use href="#pine" x="16" y="8"/><use href="#pine" x="-14" y="8"/><use href="#pine" x="20" y="18"/>
+<circle cx="14" cy="12" r="1"/><circle cx="42" cy="16" r="1"/><circle cx="36" cy="16" r=".7"/><circle cx="53" cy="32" r=".9"/></g>
+<use href="#tree" transform="translate(30 24) scale(.56)"/><use href="#tree" transform="translate(371 3) scale(-.84 .9)"/><use href="#tree" transform="translate(338 23) scale(-.55 .62)"/></g>
+<g fill="#ffebba" opacity=".52"><path id="bird" d="M0 0Q5 0 6 3Q10 1 14 3Q9 2 6 5Q5 2 0 0" transform="translate(72 16) rotate(-13) scale(.68)"/><use href="#bird" transform="translate(37 -2) scale(.65)"/><use href="#bird" transform="translate(10 5) scale(.85)"/><use href="#bird" transform="translate(248 2) scale(.78)"/><use href="#bird" transform="translate(238 9) scale(.83)"/><use href="#bird" transform="translate(217 -3) scale(1.13)"/></g></svg>

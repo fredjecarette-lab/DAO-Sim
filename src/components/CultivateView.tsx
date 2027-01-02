@@ -25,6 +25,7 @@ import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
 import { StoryTile } from "./story/StoryTile";
 import { ChoiceList } from "./cultivate/ChoiceList";
+import "./cultivate/quietInk.css";
 import { LayerRing } from "./cultivation/LayerRing";
 import { PathView } from "./cultivation/PathView";
 import { MeridiansView } from "./cultivation/MeridiansView";
@@ -320,6 +321,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         size="lg"
         block
         onClick={onMeditate}
+        className="abode-meditate"
         icon={<InkIcon name="cultivate" size={20} />}
       >
         Meditate
@@ -328,6 +330,79 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
     ) : (
       <SmallAction label="Meditate" sub={`+${formatQi(tapQi)} Qi`} onClick={onMeditate} />
     );
+  // In Sleek, keep the primary action next to the Qi it affects, including in keyboard order.
+  const abodeActions = (
+    <div className="mt-3.5 space-y-2.5">
+      {heroBreak ? (
+        <Button
+          variant="gold"
+          size="lg"
+          block
+          fx="ascend"
+          onClick={onBreakthrough}
+          className="anim-unroll abode-ascend"
+          icon={<Seal glyph="破" tone="vermilion" size={24} stamp />}
+        >
+          <span className="flex min-w-0 flex-col items-start leading-tight">
+            <span>Attempt Breakthrough</span>
+            <span className="max-w-full truncate text-[11.5px] font-semibold text-[#fff1d6]/90">
+              {nextRealm ? `To ${nextRealm.name} · ` : ""}every offering ready
+            </span>
+          </span>
+        </Button>
+      ) : (
+        !secluded && meditateButton(true)
+      )}
+      <div className="grid-fill-3">
+        {/* Shut away, what is sealed is not shown. */}
+        {!secluded && (
+          <>
+            {heroBreak && meditateButton(false)}
+            <SmallAction label="Breathe" sub="Bonus Qi" onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
+            <SmallAction
+              label="Absorb"
+              sub={absorb.kept <= 0 ? "Qi full" : `${formatQi(absorb.cost)} stones`}
+              disabled={gameState.stones < absorb.cost || absorb.kept <= 0}
+              onClick={cult.actions.absorb}
+              title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.kept)} Qi`}
+            />
+            <SmallAction
+              label="Seclusion"
+              sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? (REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "A higher realm") : "1–8 hours"}
+              locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
+              disabled={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
+              onClick={() => setSeclusionOpen(true)}
+            />
+          </>
+        )}
+        <SmallAction
+          label="Seek Fate"
+          icon={<Compass className="h-3.5 w-3.5 text-gold" />}
+          sub={
+            fateCharges && fateCharges.have <= 0
+              ? `Back in ${Math.max(1, Math.ceil(fateCharges.nextInMs / 3600_000))}h`
+              : fateCharges
+              ? `${fateCharges.have} left`
+              : "A chance meeting"
+          }
+          disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
+          onClick={onSeekFate}
+        />
+        {aiReady() && (
+          <SmallAction
+            label={isGeneratingFate ? "Weaving…" : "Encounter"}
+            icon={isGeneratingFate ? <DaoWait size={22} /> : <Sparkles className="h-3.5 w-3.5 text-[#6d4fa3]" />}
+            sub="Woven for you"
+            disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
+            onClick={onWeaveDynamicFate}
+            title="Woven encounter"
+            aria-label="Dynamic Encounter"
+          />
+        )}
+      </div>
+      {fateError && <p className="text-[12px] leading-snug text-vermilion">{fateError}</p>}
+    </div>
+  );
   const fulfilledMandates = gameState.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
   const statusRows: React.ReactNode[] = [];
   if (injuryLeftMs > 0)
@@ -370,6 +445,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   return (
     <div>
       <RibbonTabs<CultivateSubView>
+        className="cultivate-ribbon"
         label="Cultivate sections"
         value={subView}
         onChange={setSubView}
@@ -452,7 +528,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             )}
 
             {/* Abode: illustration, idle Qi, one main action, two quiet ones */}
-            <Panel padding="none" animate>
+            <Panel padding="none" animate className="abode-panel">
               <div ref={abodeHead} className="bg-lacquer-2">
                 {secluded && seclusion ? (
                   <SeclusionScene
@@ -462,23 +538,23 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     onLeave={() => glideAbode(cult.actions.leaveSeclusion)}
                   />
                 ) : (
-                  <div className="relative h-28 w-full">
+                  <div className="abode-scene relative h-28 w-full">
                     {!abodeImgError ? (
                       <DaoImg
                         src={artFor("seasons", currentSeason(), "mid") ?? ABODE_IMAGE}
                         alt="Immortal Cave Abode overlooking misty peaks"
                         onError={() => setAbodeImgError(true)}
-                        className="h-full w-full object-cover"
+                        className="abode-painting h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="ink-mountains h-full w-full opacity-30" />
+                      <div className="abode-painting ink-mountains h-full w-full opacity-30" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/95 via-[#16171c]/50 to-transparent" />
+                    <div className="abode-mist absolute inset-0 bg-gradient-to-t from-[#16171c]/95 via-[#16171c]/50 to-transparent" />
                     <SeasonWeather count={10} sun={["73%", "24%"]} />
                     {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                     {/* Your Lotus Toad, if you have it, keeps the cave company */}
                     <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
-                    <div className="absolute bottom-3 left-3.5 right-[72px]">
+                    <div className="abode-caption absolute bottom-3 left-3.5 right-[72px]">
                       <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-[#efd9a6] [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
                         {activeTech.name}
                       </p>
@@ -493,7 +569,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               <div className="p-3.5" data-abode-work="">
                 <div className="relative flex items-center gap-3">
                   <div className="relative">
-                    <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
+                    <LayerRing matte={sleek} layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
                     {stamp && (
                       <span key={stamp.id} className="layer-shine" role="status">
                         <span className="sr-only">Reached {stamp.text}</span>
@@ -528,6 +604,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     </p>
                   </div>
                 </div>
+
+                {sleek && abodeActions}
 
                 {secluded && seclusion ? (
                   <div className="mt-2.5 flex min-h-[44px] items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5">
@@ -590,78 +668,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                 )}
 
-                {/* One hero action (the breakthrough once every offering is in hand, else Meditate), then the
-                    rest as one even row of small tablets. */}
-                <div className="mt-3.5 space-y-2.5">
-                  {heroBreak ? (
-                    <Button
-                      variant="gold"
-                      size="lg"
-                      block
-                      fx="ascend"
-                      onClick={onBreakthrough}
-                      className="anim-unroll"
-                      icon={<Seal glyph="破" tone="vermilion" size={24} stamp />}
-                    >
-                      <span className="flex min-w-0 flex-col items-start leading-tight">
-                        <span>Attempt Breakthrough</span>
-                        <span className="max-w-full truncate text-[11.5px] font-semibold text-[#fff1d6]/90">
-                          {nextRealm ? `To ${nextRealm.name} · ` : ""}every offering ready
-                        </span>
-                      </span>
-                    </Button>
-                  ) : (
-                    !secluded && meditateButton(true)
-                  )}
-                  <div className="grid-fill-3">
-                    {/* Shut away, what is sealed is not shown. */}
-                    {!secluded && (
-                      <>
-                        {heroBreak && meditateButton(false)}
-                        <SmallAction label="Breathe" sub="Bonus Qi" onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
-                        <SmallAction
-                          label="Absorb"
-                          sub={absorb.kept <= 0 ? "Qi full" : `${formatQi(absorb.cost)} stones`}
-                          disabled={gameState.stones < absorb.cost || absorb.kept <= 0}
-                          onClick={cult.actions.absorb}
-                          title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.kept)} Qi`}
-                        />
-                        <SmallAction
-                          label="Seclusion"
-                          sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? (REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "A higher realm") : "1–8 hours"}
-                          locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
-                          disabled={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
-                          onClick={() => setSeclusionOpen(true)}
-                        />
-                      </>
-                    )}
-                    <SmallAction
-                      label="Seek Fate"
-                      icon={<Compass className="h-3.5 w-3.5 text-gold" />}
-                      sub={
-                        fateCharges && fateCharges.have <= 0
-                          ? `Back in ${Math.max(1, Math.ceil(fateCharges.nextInMs / 3600_000))}h`
-                          : fateCharges
-                          ? `${fateCharges.have} left`
-                          : "A chance meeting"
-                      }
-                      disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
-                      onClick={onSeekFate}
-                    />
-                    {aiReady() && (
-                      <SmallAction
-                        label={isGeneratingFate ? "Weaving…" : "Encounter"}
-                        icon={isGeneratingFate ? <DaoWait size={22} /> : <Sparkles className="h-3.5 w-3.5 text-[#6d4fa3]" />}
-                        sub="Woven for you"
-                        disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
-                        onClick={onWeaveDynamicFate}
-                        title="Woven encounter"
-                        aria-label="Dynamic Encounter"
-                      />
-                    )}
-                  </div>
-                  {fateError && <p className="text-[12px] leading-snug text-vermilion">{fateError}</p>}
-                </div>
+                {!sleek && abodeActions}
 
                 {statusRows.length > 0 && (
                   <ul className="mt-3 divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">

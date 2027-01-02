@@ -174,6 +174,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
 
   return (
     <ParchmentDialog
+      className="ink-tools"
       open={isOpen}
       onClose={close}
       title="Settings"
@@ -244,7 +245,7 @@ const SettingsModalView: React.FC<SettingsModalProps> = ({
               sub="Taps, rewards, breakthroughs"
             />
           )}
-          <div className="flex items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2">
+          <div className="ink-vibration flex items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2">
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold leading-snug text-ink">Vibration</span>
               <span className="block text-[11.5px] leading-snug text-ink-3">Soft for the night</span>

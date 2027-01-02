@@ -2,6 +2,9 @@
 
 **Owner:** Frederik (final creative and release decisions). **Coordination and review:** Dotty. **Workstreams:** art/animation and generic UI. This document proposes a shared process; it does not authorise a release or change game behaviour.
 
+## Live coordination (read every batch)
+The shared [live QA handoff queue](OVERHAUL_QA_STATUS.md) is maintained on this branch by Dotty. Both workstreams must refetch **the latest version** at the start of each new batch, before committing an integration candidate and before asking for acceptance. Resolve matching open findings or report why they remain blocked. Include the QA IDs and evidence in your batch handoff. Do not copy stale instructions into a separate file. This asynchronous workflow lets work continue without the owner having to relay individual QA messages.
+
 ## North star
 Sovereign of the Fated Dao should feel like a living illustrated cultivation novel: luminous, richly rendered Chinese ink-wash character art; quiet, spacious, legible interface; realm maidens retain their extraordinary, distinct presentation. Every replacement must be visibly better than its predecessor in the actual game, not just in a standalone gallery. Preserve the existing writing, systems, saves, character identities, and unlock order.
 

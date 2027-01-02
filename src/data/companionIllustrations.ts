@@ -1,7 +1,7 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { gearArtKey } from "../game/gearArt";
 import { artFor } from "./artRegistry";
-import { BOUDOIR_THEMES, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_DAWN, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
+import { boudoirThemes, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_DAWN, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
 import { seasonNow } from "../game/seasons";
 import { levelForTier } from "../game/combatMath";
 
@@ -899,7 +899,7 @@ export const looksNow = (c: Parameters<typeof openLooks>[0], size?: "mid", now =
   openLooks(c, size).filter((p) => lookWornNow(p.slot, now));
 /** Her boudoir portraits (boudoir/<id>_<theme>, then her seasons' sets), women; shown with her lingerie after her first night. */
 export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =>
-  c.gender === "female" ? painted("boudoir", c.id, [...BOUDOIR_THEMES, ...SEASON_BOUDOIR, ...SEASON_DAWN]) : [];
+  c.gender === "female" ? painted("boudoir", c.id, [...boudoirThemes(c.id), ...SEASON_BOUDOIR, ...SEASON_DAWN]) : [];
 /** Her two boudoir paintings of a season (front, back), as painted. */
 export const seasonBoudoir = (c: Pick<Companion, "id">, season: string): (string | undefined)[] =>
   [1, 2].map((n) => artFor("boudoir", `${c.id}_${season}_${n}`));

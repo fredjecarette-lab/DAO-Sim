@@ -184,12 +184,19 @@ export const KEPT_ART: Record<string, string[]> = {
   realmnights: ["huaqing_silk_dawn", "huaqing_mirror_dawn", "chiyue_ledge_front", "chiyue_ledge_back"],
 };
 
+/** Personal scenes share the same unlock and gallery as her seasonal paintings. */
+export const boudoirThemes = (id: string): {id: string; name: string}[] => id === "yunxi" ? [
+  ...BOUDOIR_THEMES,
+  { id: "moongate", name: "Black Lace by the Moon Gate" },
+  { id: "lilac", name: "Lilac at the Window" },
+] : BOUDOIR_THEMES;
+
 /** The catalogue ids (art-intake, art-coverage): <companion id>_<slot>. */
 export function companionArtIds(roster: { id: string; gender?: string }[]) {
   const women = roster.filter((c) => c.gender === "female");
   return {
     looks: roster.flatMap((c) => [...LOOK_OUTFITS, ...SEASON_LOOKS].map((o) => `${c.id}_${o.id}`)),
-    boudoir: women.flatMap((c) => [...BOUDOIR_THEMES, ...SEASON_BOUDOIR].map((t) => `${c.id}_${t.id}`)),
+    boudoir: women.flatMap((c) => [...boudoirThemes(c.id), ...SEASON_BOUDOIR].map((t) => `${c.id}_${t.id}`)),
     nights: women.flatMap((c) => NIGHT_THEMES.map((t) => `${c.id}_${t.id}`)),
     walkintimate: women.flatMap((c) => WALK_INTIMATE_THEMES.map((t) => `${c.id}_${t.id}`)),
   };

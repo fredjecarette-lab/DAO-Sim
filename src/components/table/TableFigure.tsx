@@ -47,6 +47,9 @@ export const TableFigure: React.FC<{
   }, []);
   const key = cut ?? keyOf(url);
   const mask = MASK_BY_KEY.get(key);
+  // Yun Xi’s cards have their own painted alpha layers. Her new full illustrations
+  // and seated figures no longer share a silhouette.
+  const painted = /^(?:char_)?yunxi_/.test(key) ? mask : undefined;
   const face = FACES[key];
   let style: React.CSSProperties | undefined;
   if (size && mask && face) {
@@ -60,7 +63,7 @@ export const TableFigure: React.FC<{
     const f = reach(eye);
     const h = f / fh;
     const w = h / ratio;
-    const m = `url("${mask}")`;
+    const m = painted ? undefined : `url("${mask}")`;
     style = { width: w, height: h, left: size.w * at - fx * w, top: eye - fy * h, maskImage: m, WebkitMaskImage: m, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" };
   }
   // Cut at the table and the sides, never above: a tall crown runs up behind the title.
@@ -70,7 +73,7 @@ export const TableFigure: React.FC<{
         <div className="tb-breath absolute inset-0" data-ambient="">
           {size &&
             (style ? (
-              <img key={url} src={url} alt={alt} draggable={false} decoding="async" className="tb-cut absolute max-w-none" style={style} />
+              <img key={url} src={painted ?? url} alt={alt} draggable={false} decoding="async" className="tb-cut absolute max-w-none" style={style} />
             ) : (
               <img key={url} src={url} alt={alt} draggable={false} decoding="async" className="tb-plate absolute bottom-0 h-full max-w-none -translate-x-1/2 object-cover object-top" style={{ left: `${at * 100}%`, aspectRatio: "3 / 4" }} />
             ))}

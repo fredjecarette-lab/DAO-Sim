@@ -1,3 +1,4 @@
+import { TableExpression } from "./TableExpression";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import FIGURES from "../../data/tableFigures.json";
 import { cx } from "../ui";
@@ -114,6 +115,7 @@ export const SeatedFigure: React.FC<{
           <div key={act?.n ?? 0} className={cx("h-full w-full", act && `tb-sit-${act.kind}`)} style={{ transformOrigin: `50% ${edge * 100}%` }}>
             <div className="tb-sit relative h-full w-full" data-ambient="" style={{ transformOrigin: `50% ${edge * 100}%` }}>
               <img src={url} ref={(el) => void (el?.complete && el.naturalWidth && setShown(url))} onLoad={() => setShown(url)} alt={alt} draggable={false} decoding="async" className={cx("tb-face h-full w-full max-w-none", face?.up && "tb-face-under")} />
+              {!face && <TableExpression id={id} act={act?.kind} />}
               {face && <img src={face.url} alt="" draggable={false} className={cx("tb-face absolute max-w-none", !face.up && "tb-face-off")} style={laidOver(face.id, wide, high, edge)} />}
             </div>
           </div>

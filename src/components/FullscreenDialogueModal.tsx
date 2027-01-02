@@ -57,6 +57,10 @@ import { aiReady } from "../ai/transport";
 import { personalize } from "../game/playerName";
 import { useWindowReady } from "./ui/useWindowReady";
 import { DaoImg } from "./DaoImg";
+import { Tea as Scene, TeaWardrobe } from "./tea/Tea";
+import { looksNow, lingerieUnlocked } from "../data/companionIllustrations";
+import { scenes } from "./tea/story";
+import { seasonFor } from "./tea/wardrobe";
 import { ArtView } from "./ArtView";
 import { nightPainting, resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, DaoWait, FoldToggle, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile, useSceneLayer } from "./ui";
@@ -205,12 +209,20 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   // A turning-point talk's own CG (art/gemini/talks/<talk id>, 4:5) fills the screen while it plays; once the
   // talk has ended (its closing line showing) her mood portraits come back at once, without leaving the
   // conversation (playtest: the CG stayed until the conversation was reopened).
-  const talkCg = dynamicBeat.episodeConcluded ? undefined : artFor("talks", dynamicBeat.episodeId);
+  // Match the exact reply, including resumed conversations and closing lines.
+  const episode = dynamicBeat.episodeId ?? "";
+  const direction = companion.id === "yunxi" ? scenes[episode] : undefined;
+  const liveScene = !!direction && !lastTurnFade && (!direction.private || lingerieUnlocked(companion));
+  const fitting = React.useContext(TeaWardrobe);
+  const season = liveScene ? seasonFor(looksNow(companion)) : undefined;
+  const teaLook = fitting ?? (season === "summer" ? "summer" : "guardian");
+  const acting = {episode, choice:usedOptionIds[usedOptionIds.length - 1],season, outfit:teaLook};
+  const talkCg = dynamicBeat.episodeConcluded && !liveScene ? undefined : artFor("talks", dynamicBeat.episodeId);
   // When a turn draws the curtain (after her first night), one of her night paintings fills the screen instead.
   const nightCg = lastTurnFade ? nightPainting(companion, (companion.trystCount ?? 0) + messages.length) : undefined;
   const sceneCg = nightCg ?? talkCg;
   const art = sceneCg ? { ...moodArt, portraitUrl: sceneCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
-  const artKey = `${art.portraitUrl}_${art.mood}`;
+  const artKey = liveScene ? dynamicBeat.episodeId : `${art.portraitUrl}_${art.mood}`;
   const firstArtKey = useRef(artKey);
   // A realm maiden talks in her own colours (her book's paper, ink and flourishes), as her campaign and scenes do;
   // a new talk of hers opens on a title card: her seal, the talk's name, her divider.
@@ -221,6 +233,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     Boolean(look) && !dynamicBeat.episodeConcluded && dynamicBeat.beatNumber === 1 && dynamicBeat.options.length > 0 && Boolean(dynamicBeat.sceneTitle);
   const [, setTitleTick] = useState(0);
   const showTitle = freshTalk && ready && !TITLED_TALKS.has(titleKey);
+  const terraceSince = React.useMemo(() => performance.now(), [episodeBeatStep, showTitle, artKey]);
   const endTitle = () => {
     TITLED_TALKS.add(titleKey);
     setTitleTick((n) => n + 1);
@@ -578,6 +591,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           className={`${artKey !== firstArtKey.current ? "anim-fade " : ""}pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden`}
           aria-hidden="true"
         >
+          {liveScene ? (
+            <div className="absolute inset-0" style={{ WebkitMaskImage: fadeMask, maskImage: fadeMask }}>
+              <Scene {...acting} since={terraceSince} compact={isResponseOpen || isGiftDrawerOpen} step={episodeBeatStep} tone={lastTurnMoodTone} paused={showTitle || artOnly || activeChatTab !== "chat"}/>
+              {/* Keep the original story plate discoverable in the existing archive. */}
+              <img src={talkCg} hidden alt="" />
+            </div>
+          ) : <>
           {!backdropFailed && (
             <DaoImg
               src={art.backdropUrl}
@@ -611,6 +631,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               <span className="font-heading text-7xl font-bold text-[#fbfaf6]/80">{companion.name.slice(0, 2)}</span>
             </div>
           )}
+          </>}
           <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/30 to-transparent" />
         </div>
 
@@ -752,7 +773,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             <Panel animate>
               <div className="flex items-start gap-3">
                 <DaoImg
-                  src={art.portraitUrl}
+                  src={liveScene ? companion.portraitUrl : art.portraitUrl}
                   alt={companion.name}
                   className="h-24 w-[72px] shrink-0 rounded-md border border-[color:var(--thread)] object-cover object-top shadow-[0_2px_8px_rgba(20,20,30,0.25)]"
                 />
@@ -1345,7 +1366,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         )}
       </div>
       {artOnly && (
-        <ArtView images={[{ src: art.portraitUrl, alt: companion.name, filter: art.imageFilter }]} onClose={() => setArtOnly(false)} />
+        <ArtView images={[{ src: art.portraitUrl, alt: companion.name, filter: art.imageFilter }]} onClose={() => setArtOnly(false)}>
+          {liveScene ? <Scene {...acting} full since={terraceSince} step={episodeBeatStep} tone={lastTurnMoodTone} /> : null}
+        </ArtView>
       )}
     </div>
     </LoreScope>,

@@ -1,0 +1,61 @@
+.xi-valley.tea {
+  --outside: 0;
+  --width: min(90%, 40.5dvh);
+  --top: calc(4.6dvh + var(--safe-top, 0px));
+  background: #182827;
+}
+.tea .xi-scenery {
+  object-position: center 25%;
+  transition: opacity 0.32s ease;
+}
+.tea .outside {
+  opacity: var(--outside);
+}
+.tea canvas,
+.tea .xi-still {
+  left: calc(50% + var(--xi-shift, 0%));
+  filter: saturate(0.91) contrast(1.026) brightness(1.012);
+}
+.tea .steam {
+  width: var(--width);
+  position: absolute;
+  height: auto;
+  left: calc(50% + var(--xi-shift, 0%));
+  top: var(--top);
+  transform: translateX(-50%);
+  z-index: 2;
+  transition:
+    top 420ms ease,
+    width 420ms ease;
+}
+.steam g path {
+  animation: tea-vapour 3.5s ease-out infinite;
+  filter: blur(2px);
+}
+@keyframes tea-vapour {
+  from {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.83;
+  }
+  to {
+    transform: translate(12px, -70px);
+    opacity: 0;
+  }
+}
+.tea.xi-compact {
+  --width: min(84%, 36dvh);
+  --top: calc(3.7dvh + var(--safe-top, 0px));
+}
+.tea.xi-whole {
+  --width: min(105%, 67dvh);
+  --top: clamp(3%, calc(50dvh - 71vw), 20%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tea .xi-scenery,
+  .tea .steam {
+    transition: none;
+  }
+}

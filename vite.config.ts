@@ -66,12 +66,12 @@ async function writeSmallCopies(dir: string): Promise<void> {
  *   companion and pose figures, props, cities and domains, drawn inside a page (a scene, a banner, a tile). A phone
  *   decoded 8 MB per region painting for a 64 px banner, dropped it when it scrolled away and decoded it again on the
  *   way back: scrolling a skill's materials stuttered (Dec 2026). Full-screen paintings keep the original.
- * - `?thumb` (432 px on the short side): the story paintings (book plates, tales, talks, bond scenes, dreams, nights,
+ * - `?thumb` (336 px on Android to make room for the animation layers, otherwise 432 px on the short side): the story paintings (book plates, tales, talks, bond scenes, dreams, nights,
  *   weddings…) as the Gallery's tiles show them. The Gallery decoded 175 megapixels of originals to show 29 and its
  *   first scroll dropped frames (Dec 2026); the lightbox and the books keep the originals.
  */
-function smallArtCopies() {
-  const SIZE: Record<string, number> = {small: 192, mid: 1080, thumb: 432};
+function smallArtCopies(android = false) {
+  const SIZE: Record<string, number> = {small: 192, mid: 1080, thumb: android ? 336 : 432};
   return {
     name: 'small-art-copies',
     enforce: 'pre' as const,
@@ -191,7 +191,7 @@ function gameGlyphs() {
   };
 }
 
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, mode }) => {
   (globalThis as {__smallBuild?: boolean}).__smallBuild = command === 'build';
   return {
     // The app's version (set by the APK build, .github/workflows/android.yml), shown in Settings so
@@ -210,7 +210,7 @@ export default defineConfig(({ command }) => {
       react(),
       tailwindcss(),
       gameGlyphs(),
-      smallArtCopies(),
+      smallArtCopies(mode === "android"),
       evenArtQuality(),
       // The @fontsource sheets list each font piece as .woff2 and then .woff; the app's WebView always takes the
       // .woff2, so the ~250 .woff files (9 MiB) are dropped from the build to keep the APK under 2 GiB.

@@ -16,7 +16,7 @@ export interface ArtViewImage {
  * chat's header, a picture icon). Several images (group talk) stand side by side. Pinch to look closer (ZoomPane); tap anywhere
  * while zoomed out, the eye, or the phone's back button to return to the conversation.
  */
-export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> = ({ images, onClose: close }) => {
+export const ArtView: React.FC<{ images: ArtViewImage[]; children?: React.ReactNode; onClose: () => void }> = ({ images, children, onClose: close }) => {
   // The one scene entrance and exit; the page beneath rests while it is open (ui/useSceneLayer).
   const { sceneClass, leave: onClose } = useSceneLayer(close);
   // Back / Escape closes only this view, not the conversation underneath.
@@ -32,7 +32,7 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
       <div className="absolute inset-0" style={{ top: "var(--safe-top)", bottom: "var(--safe-bottom)" }}>
         <ZoomPane doubleTap={false}>
         <div className="flex h-full w-full">
-        {images.map((img, i) => (
+        {children ?? images.map((img, i) => (
           <DaoImg
             key={`${img.src}_${i}`}
             src={img.src}

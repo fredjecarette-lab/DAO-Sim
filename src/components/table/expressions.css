@@ -1,0 +1,48 @@
+.yx-seat {
+  position: absolute;
+  pointer-events: none;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+/* SeatedFigure keys the parent per gesture. Blink only after it settles. */
+.yx-blink {
+  animation: yx-blink 13s linear infinite;
+}
+.yx-react {
+  animation: yx-react 2.45s ease-in-out;
+}
+@keyframes yx-blink {
+  0%,
+  32%,
+  34%,
+  76%,
+  78%,
+  100% {
+    opacity: 0;
+  }
+  32.8%,
+  33.2%,
+  76.8%,
+  77.2% {
+    opacity: 1;
+  }
+}
+@keyframes yx-react {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  70% {
+    opacity: 1;
+  }
+}
+html[data-idle] .yx-seat {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yx-seat {
+    animation: none;
+  }
+}

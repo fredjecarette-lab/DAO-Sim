@@ -1,0 +1,43 @@
+.xi-valley {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#eee1c6, #8ba8ab);
+  pointer-events: none;
+  --veil: 0;
+  --width: min(97%, 49dvh);
+  --top: calc(6.7dvh + var(--safe-top, 0px));
+}
+.xi-valley .xi-scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 55%;
+  z-index: -3;
+}
+.xi-valley canvas,
+.xi-valley .xi-still {
+  position: absolute;
+  height: auto;
+  left: 50%;
+  width: var(--width);
+  top: var(--top);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.xi-valley .xi-still {
+  width: calc(var(--width) * 0.889);
+  margin-top: 1.55%;
+}
+.xi-whole {
+  --width: min(109%, 70dvh);
+  --top: clamp(3%, calc(50dvh - 74vw), 18%);
+  max-width: 76dvh;
+  margin: auto;
+}
+.xi-ready .xi-still {
+  visibility: hidden;
+}

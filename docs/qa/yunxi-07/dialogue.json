@@ -1,0 +1,462 @@
+[
+  {
+    "key": "t01",
+    "source": "yunxi_t01",
+    "title": "Read Me, Then",
+    "before": "src/art/gemini/talks/yunxi_t01.webp",
+    "stage": [
+      {
+        "name": "yunxi_t01",
+        "file": "src/art/gemini/talks/yunxi_t01.webp",
+        "narrative": "*The broken lotus terraces of Azure Mist. Fairy Yun Xi sweeps bandit boot-prints away with a broom of pure mist and does not look up.* “Little Yue writes that a young master sheltered her at Cloudpeak. She says you look at people as though reading them.” *Now she looks up. Her eyes are very old.* “Read me, then, Young Master. What do you see?”"
+      },
+      {
+        "name": "yunxi_t01b",
+        "file": "src/components/tea/portraits/yunxi_t01b.webp",
+        "narrative": "*She sits at last on the edge of a cracked lotus basin.* “Feng'er found a ring two years ago. Since then he speaks to me as though I belonged to him already. As though every kindness I ever showed him was a promise.” *She looks at her hands.* “He drained my lotus spring on the ring's advice. I let him, because I raised him.” *A pause.* “What is in that ring, Young Master?”"
+      },
+      {
+        "name": "yunxi_t01c",
+        "file": "src/components/tea/portraits/yunxi_t01c.webp",
+        "narrative": "*She rises, takes up the mist-broom again, and then sets it down.* “You have told me something I needed to hear and could not tell myself.” *She regards you with grave, ancient courtesy.* “What do you want in return, Young Master? Everyone who climbs to Azure Mist wants something.”"
+      }
+    ]
+  },
+  {
+    "key": "t02",
+    "source": "yunxi_t02",
+    "title": "Tea for No Reason",
+    "before": "src/art/gemini/talks/yunxi_t02.webp",
+    "stage": [
+      {
+        "name": "tea",
+        "file": "src/components/tea/portraits/tea.webp",
+        "narrative": "*The rebuilt lotus pavilion. Yun Xi performs the full Azure Mist tea ceremony, every motion perfect and perfectly distant, and then sets the cup before you and simply sits.* “There. Tea, for no reason.” *She folds her hands.* “I confess I do not know what to do next. When there is no reason, what does one talk about?”"
+      },
+      {
+        "name": "tea",
+        "file": "src/components/tea/portraits/tea.webp",
+        "narrative": "*The mist drifts lazily around the pavilion pillars.* “The villagers call me 'the Fairy'. Every generation. The grandchildren of the children I sheltered call me 'the Fairy' and leave rice at my door and never once ask how I am.” *Gentle irony:* “I do not resent it. I am simply... furniture, of a very venerable kind.”"
+      },
+      {
+        "name": "atsteps",
+        "file": "src/components/tea/portraits/atsteps.webp",
+        "narrative": "*She walks you to the pavilion steps. The valley spreads below, the dry spring a grey scar in its heart.* “When Feng'er drained it, the lotuses died. I have not had the heart to replant.” *She looks at the scar.* “Little Yue says you see what people need. What does this valley need, Young Master?”"
+      }
+    ]
+  },
+  {
+    "key": "t03",
+    "source": "yunxi_t03",
+    "title": "Steam Against Mist",
+    "before": "src/art/gemini/talks/yunxi_t03.webp",
+    "stage": [
+      {
+        "name": "yunxi_t03",
+        "file": "src/art/gemini/talks/yunxi_t03.webp",
+        "narrative": "*Yun Xi is reading a letter with an expression of glacial composure. The edges of the paper are frosting over in her fingers.* “From Chi Lian. The demoness of the Crimson Gorge. We have been neighbours for a century.” *She lowers the letter.* “She asks whether I have 'finally found a man', since I have been seen 'drifting toward Cloudpeak like a lovesick cloud'.”"
+      },
+      {
+        "name": "yunxi_t03b",
+        "file": "src/components/tea/portraits/yunxi_t03b.webp",
+        "narrative": "*She sets the remaining letter fragments aside.* “Chi Lian is... not as she appears. The Script wants a boy with peach blossoms to tame her, I hear.” *Her voice cools.* “It wants a boy with a ring to wed me. It seems Heaven believes every woman with power must be handed to a hero like a dowry.” *She looks at you.* “Does it write anything else for us?”"
+      },
+      {
+        "name": "yunxi_t03b",
+        "file": "src/components/tea/portraits/yunxi_t03b.webp",
+        "narrative": "*The mist has crept close around the table, curling around your sleeves.* “Chi Lian will be insufferable if she learns you have visited me this often.” *She does not move the mist back.* “Shall I tell her you are merely an inspector? A scholar of lotuses? A very persistent tea merchant?”"
+      }
+    ]
+  },
+  {
+    "key": "t04",
+    "source": "yunxi_t04",
+    "title": "What Became of Feng'er",
+    "before": "src/art/gemini/talks/yunxi_t04.webp",
+    "stage": [
+      {
+        "name": "yunxi_t04",
+        "file": "src/art/gemini/talks/yunxi_t04.webp",
+        "narrative": "*Yun Xi waits for you at the lotus spring Feng'er drained, sitting on its rim with her sleeves folded, as she used to wait for him to come home late from the river.* *She does not greet you.* “Feng'er came to me after. He knelt in my courtyard and wept and said nothing I could understand.” *Her voice is perfectly calm, and the air is very cold.* “Tell me what you did to him, Young Master. I raised him.”"
+      },
+      {
+        "name": "yunxi_t04",
+        "file": "src/art/gemini/talks/yunxi_t04.webp",
+        "narrative": "*She sits by the spring with her hands in her lap.* “When Elder Mo seized him, Little Yue's thread went black. She told me. She told me you stood beside her.” *Her voice is very low.* “The voice in the ring was willing to kill his own sister through his hands. And I did not see it coming. Two years, and I did not see.”"
+      },
+      {
+        "name": "yunxi_t04c",
+        "file": "src/components/tea/portraits/yunxi_t04c.webp",
+        "narrative": "*The light is going. She stands, smoothing her robes.* “I will ask one thing of you, Young Master, and you may refuse.” *She faces you squarely.* “Whatever becomes of Feng'er from here. Whatever you have planned for him. Deal with the thing in the ring first. And with Feng'er last.”"
+      }
+    ]
+  },
+  {
+    "key": "t05",
+    "source": "yunxi_t05",
+    "title": "It Is Strange to Want Things",
+    "before": "src/art/gemini/talks/yunxi_t05.webp",
+    "stage": [
+      {
+        "name": "yunxi_t05",
+        "file": "src/art/gemini/talks/yunxi_t05.webp",
+        "narrative": "*The lotus runners from the bed on the line have reached the last milestone of the Cloudpeak road. This morning Yun Xi followed them the rest of the way, past the place where her mist gives out, and crossed Cloudpeak's gate as if it were an ocean. She stands at the edge of Cloudpeak's spring with a basket of lotus cuttings, looking at everything as if it were very far away.* “The wind on your road took my pins. Little Yue met me at the gate and would not let me in until she had braided it, as she does when she comes home to the valley.” *She touches the braid.* “Everything here is so... loud. So many people wanting things.”"
+      },
+      {
+        "name": "yunxi_t05b",
+        "file": "src/components/tea/portraits/yunxi_t05b.webp",
+        "narrative": "*The last cutting is planted. She sits on the spring's stone rim, watching the water.* “For a hundred years I have been needed. Every day. Every hour. The valley needed me. The orphans. The springs.” *Her voice is soft.* “Here, no one needs me. Your sect has its own healers and guards.” *She looks at you.* “I do not know what I am if I am not needed.”"
+      },
+      {
+        "name": "yunxi_t05b",
+        "file": "src/components/tea/portraits/yunxi_t05b.webp",
+        "narrative": "*The evening mist rises from the spring and curls around her, around you.* *She does not draw it back.* “It does this when I am content.” *She watches it wrap your wrist like silk.* “I have not been content in a very long time. I do not quite know what to do with it.”"
+      }
+    ]
+  },
+  {
+    "key": "t06",
+    "source": "yunxi_t06",
+    "title": "A Form Nine Thousand Years Lost",
+    "before": "src/art/gemini/talks/yunxi_t06.webp",
+    "stage": [
+      {
+        "name": "yunxi_t06",
+        "file": "src/art/gemini/talks/yunxi_t06.webp",
+        "narrative": "*The tea she poured after the mist-step lesson has gone cold. Yun Xi has not touched hers since she told you she would not ask; she has, however, been looking at your correcting wrist for a quarter of an hour.* “That tablet stood in a ruin that no longer exists. I was fourteen. I copied the third step by moonlight and got it wrong for a century.” *She sets down her cup.* “I have been composing reasons why a woman of my years may break her word, just once. I have eleven. They are all very good.” *She folds her hands in her lap, the way she did as a girl before her teacher's examinations.* “I should still like to ask.”"
+      },
+      {
+        "name": "yunxi_t06",
+        "file": "src/art/gemini/talks/yunxi_t06.webp",
+        "narrative": "*You tell her what can be told: the Script, the Correction, the Sons of Destiny it feeds on other people's lives. Of yourself you say only that you have been here before. She does not interrupt once.* *When you finish, she turns her cold cup a full circle on its saucer.* “Before.” *She looks at her hands.* “Feng'er's ring hums when it is near Cloudpeak. As if it recognises something.” *She looks up.* “It recognises you, doesn't it?”"
+      },
+      {
+        "name": "yunxi_t06",
+        "file": "src/art/gemini/talks/yunxi_t06.webp",
+        "narrative": "*The tea has gone cold. She looks at you with an expression you have not seen on her before: uncertain.* “Then you knew. When I spoke to you as Young Master. When I lectured you on tea.” *A small, mortified pause.* “You let me.”"
+      }
+    ]
+  },
+  {
+    "key": "t07",
+    "source": "yunxi_t07",
+    "title": "The Boy at the Gate",
+    "before": "src/art/gemini/talks/yunxi_t07.webp",
+    "stage": [
+      {
+        "name": "yunxi_t07",
+        "file": "src/art/gemini/talks/yunxi_t07.webp",
+        "narrative": "*After the gate. Lin Feng has fled down the mountain, his speech about bewitchment still echoing. The gate-lanterns are still frosted from Yun Xi's anger.* *She stands on the steps, very straight, looking at nothing.* “I bandaged his knees when he was nine.” *Her voice is calm.* “He said you had bewitched me. As if I could not choose. As if choosing were something done to me.”"
+      },
+      {
+        "name": "yunxi_t07b",
+        "file": "src/components/tea/portraits/yunxi_t07b.webp",
+        "narrative": "*She sits on the step, finally.* “Whatever spoke through him today, it was not the child I raised. I will not give my loyalty to a thing because it borrowed his voice.” *She looks at her hands.* “But I feel... free. Is that terrible? The thread is gone. The pull is gone. I feel lighter than I have in two years.” *She looks at you.* “Is it terrible to feel free on the day I lost him?”"
+      },
+      {
+        "name": "yunxi_t07c",
+        "file": "src/components/tea/portraits/yunxi_t07c.webp",
+        "narrative": "*Night has fallen. The lanterns have thawed. She rises, and instead of leaving, she rests two fingers on your sleeve, a touch so light it might be the mist.* “I said 'I chose to stand here'. Before the whole gate.” *She does not lift her head.* “I would like to know if you heard what I meant by it.”"
+      }
+    ]
+  },
+  {
+    "key": "t08",
+    "source": "yunxi_t08",
+    "title": "A Hundred Years Without",
+    "before": "src/art/gemini/talks/yunxi_t08.webp",
+    "stage": [
+      {
+        "name": "yunxi_t08",
+        "file": "src/art/gemini/talks/yunxi_t08.webp",
+        "narrative": "*Late autumn on the herb terrace. Yun Xi has roasted lotus seeds in their shells on a small brazier and is shelling them for you, one by one, with great concentration.* “You asked me to say something again, when there was no audience.” *She does not look up.* “It is late autumn. And these are lotus seeds.” *She sets one in your palm.* “I am working up to it.”"
+      },
+      {
+        "name": "yunxi_t08b",
+        "file": "src/components/tea/portraits/yunxi_t08b.webp",
+        "narrative": "*Her mist has crept around both of you on the terrace, as it does when she is content.* *She addresses the stars rather than you.* “Would you think me foolish if I told you I have read every love poem in the Azure Mist library since that night? To see whether they had it right.” *She considers the stars with tremendous composure.* “They did not. They were far too brief. I have weighed the matter carefully, and I should like to conduct my own research.”"
+      },
+      {
+        "name": "yunxi_t08b",
+        "file": "src/components/tea/portraits/yunxi_t08b.webp",
+        "narrative": "*The lotus seeds are long cold. She sits with her head on your shoulder, her mist wrapping you both like a single robe.* “When I was a girl I folded wanting away like a dress into a chest. I assumed the moths had had it decades ago.” *Her voice is soft and amused.* “It seems I was wrong about that. I am wrong about a great many things lately. I find I enjoy it.”"
+      }
+    ]
+  },
+  {
+    "key": "t09",
+    "source": "yunxi_t09",
+    "title": "The Thing in the Ring",
+    "before": "src/art/gemini/talks/yunxi_t09.webp",
+    "stage": [
+      {
+        "name": "yunxi_t09",
+        "file": "src/art/gemini/talks/yunxi_t09.webp",
+        "narrative": "*Yun Xi sits across from you in the Scripture Tower, very composed, a sealed Azure Mist ward-scroll on the table between you.* “I sensed the old soul in Feng'er's ring for two years. Ancient. Patient. Not kind. Since the night in the wet grass it has been quiet.” *She lays a hand on the scroll.* “Quiet is not gone. It hummed at the gate. I want to know what it is, Sect Master. Its name. And what you mean to do about it.”"
+      },
+      {
+        "name": "yunxi_t09b",
+        "file": "src/components/tea/portraits/yunxi_t09b.webp",
+        "narrative": "*She unrolls the scroll. An old Azure Mist seal, older than her lineage, gleams faintly in the lamplight.* “This could bind it. Pull it from the ring into a vessel of mist, where it cannot whisper to anyone.” *She looks up.* “Or you could do whatever it is you do to Heaven's favourites. Or you could leave it for Feng'er to face himself, when he is strong enough.” *Her voice is steady.* “What do you mean to do?”"
+      },
+      {
+        "name": "yunxi_t09",
+        "file": "src/art/gemini/talks/yunxi_t09.webp",
+        "narrative": "*It is decided. She rolls the scroll closed and sits for a moment with her hands folded on it.* “For a hundred years I have stood between my valley and whatever came up the road.” *She looks at you.* “I find I am tired of always standing in front. I should like, for once, to stand behind someone.” *A small, wry breath.* “You. That is not a request a guardian makes lightly.”"
+      }
+    ]
+  },
+  {
+    "key": "t10",
+    "source": "yunxi_t10",
+    "title": "The Mist Pavilion",
+    "before": "src/art/gemini/talks/yunxi_t10.webp",
+    "stage": [
+      {
+        "name": "yunxi_t10",
+        "file": "src/art/gemini/talks/yunxi_t10.webp",
+        "narrative": "*The spring pavilion of Azure Mist. It went a hundred years without a guest; now its doorway knows the shape of your shoulders. This time she does not lead you by the hand. She walks in ahead of you, leaves the door open, and lets her mist close it with what looks very much like satisfaction.* “The first night, I told you I wanted one of this valley's secrets for myself.” *She turns to face you, very calm.* “I find one is not enough. I have become a hoarder. It is most unbecoming in a guardian.”"
+      },
+      {
+        "name": "yunxi_t10b",
+        "file": "src/components/tea/portraits/yunxi_t10b.webp",
+        "narrative": "*The spring is warm and the mist is warmer. Her voice is very close.* “The first night, I believed this part of me had dried, like the spring Feng'er drained, and that you had brought the water back for one night only.” *Her fingers trace your jaw.* “I was wrong. It is a spring. It refills. I need not ration it.”"
+      },
+      {
+        "name": "yunxi_t10b",
+        "file": "src/components/tea/portraits/yunxi_t10b.webp",
+        "narrative": "*Dawn, or near it. The mist is thinning at last. She lies against you in the warm spring, her loose hair floating around you both.* “I should like to make a vow,” *she says.* “Not now. On the line at the valley mouth, where our lotuses cross the road, with Little Yue standing beside me.” *She looks up.* “I will not tell you the words. You will hear them when everyone does. Will you accept it, when I make it?”"
+      }
+    ]
+  },
+  {
+    "key": "life01",
+    "source": "yunxi_life01",
+    "title": "The Morning the Mist Slept In",
+    "before": "src/art/gemini/talks/yunxi_life01.webp",
+    "stage": [
+      {
+        "name": "yunxi_life01",
+        "file": "src/art/gemini/talks/yunxi_life01.webp",
+        "narrative": "*Dawn, the morning after the vow. You wake to an unfamiliar sound: Yun Xi, sitting bolt upright among the cushions, saying a word you did not know she knew.* “The mist.” *She is staring at the window, where the sky is already gold.* “I did not raise it. For a hundred years I have risen before the fourth bell and breathed the valley awake. Once I chose not to, for you. This morning I did not choose anything. I...” *She turns to you, scandalised.* “I slept. Sect Master, I slept in.”"
+      },
+      {
+        "name": "yunxi_life01b",
+        "file": "src/components/tea/portraits/yunxi_life01b.webp",
+        "narrative": "*Breakfast, served by a terrace girl who bows so low her braid sweeps the floor and calls Yun Xi 'Lady Yun', and you 'my lord'.* *When she has fled, Yun Xi sets down her cup.* “I have been a guardian, a teacher, a guest, a neighbour and a nuisance. I have never been anyone's wife.” *Gentle irony:* “I have read the manuals. They are written for girls of sixteen and are mostly about embroidery. What is a wife supposed to do, {name}?”"
+      },
+      {
+        "name": "yunxi_life01c",
+        "file": "src/components/tea/portraits/yunxi_life01c.webp",
+        "narrative": "*Later, at the mirror. For a century she has worn the same severe guardian's knot; for a decade Little Yue braided it when she visited. Now she sits with her hair loose to her waist and a comb in her lap, and does not use it.* “I find I do not know how I should wear it now.” *She holds the comb out to you, not quite looking at you.* “You decide. Just this once.”"
+      }
+    ]
+  },
+  {
+    "key": "life02",
+    "source": "yunxi_life02",
+    "title": "A Jar of Improper Steam",
+    "before": "src/art/gemini/talks/yunxi_life02.webp",
+    "stage": [
+      {
+        "name": "yunxi_life02b",
+        "file": "src/components/tea/portraits/yunxi_life02b.webp",
+        "narrative": "*A gift has arrived from the Crimson Lotus Gorge: a sealed crystal jar full of rose-coloured steam that, if you watch it long enough, curls itself into a shape that is extremely improper.* *Yun Xi has been watching it long enough.* “A wedding gift.” *Her voice is perfectly calm. The windowpane behind the jar is frosting over.* “The card says, ‘So he can see what he is missing.’”"
+      },
+      {
+        "name": "yunxi_life02b",
+        "file": "src/components/tea/portraits/yunxi_life02b.webp",
+        "narrative": "*She sits on the window seat with the jar in her lap.* “I will tell you something unflattering, and you will not smile.” *A pause.* “I am jealous. Not of Chi Lian alone. Of all of them. Su Qingxue is twenty-two. Little Yue is twenty. Wan'er walks into a room like a struck bell.” *Quietly:* “I am a hundred and twenty years old, and I came to this very late. I am afraid of being the one you visit out of courtesy.”"
+      },
+      {
+        "name": "yunxi_life02",
+        "file": "src/art/gemini/talks/yunxi_life02.webp",
+        "narrative": "*She lifts the jar to the light.* “I must answer her. A century of letters has taught me that silence is the cruellest reply, and I am not certain I wish to be cruel.” *She looks at you.* “Help me choose. Frost, or tea?”"
+      }
+    ]
+  },
+  {
+    "key": "life03",
+    "source": "yunxi_life03",
+    "title": "What She Thinks About in the Bath",
+    "before": "src/art/gemini/talks/yunxi_life03.webp",
+    "stage": [
+      {
+        "name": "yunxi_life03",
+        "file": "src/art/gemini/talks/yunxi_life03.webp",
+        "narrative": "*A message arrives by mist: a single coil of cloud that wraps your wrist and tugs, gently, toward the spring pavilion.* *Inside, Yun Xi sits on the edge of the warm pool in a thin white under-robe, her feet in the water, a cup of tea untouched beside her.* “You once asked what I think about in the bath.” *She does not look up.* “You did not ask. I told you. Repeatedly. I have decided it is time you knew the details.”"
+      },
+      {
+        "name": "yunxi_life03b",
+        "file": "src/components/tea/portraits/yunxi_life03b.webp",
+        "narrative": "*The mist thickens until the pavilion's lanterns are soft blurs. She stands waist-deep in the spring, the thin robe clinging, and lifts her chin.* “There is a thing I have never done. In a hundred and twenty years.” *A pause.* “I have never been the one who decides how it goes. Not in anything. I would like to decide tonight. Will you let me?”"
+      },
+      {
+        "name": "yunxi_life03b",
+        "file": "src/components/tea/portraits/yunxi_life03b.webp",
+        "narrative": "*The lanterns are gone entirely now. There is only white mist, warm water, and her voice very close.* “I thought it would frighten me. Wanting this much.” *Her fingers trace your collarbone, slow, deliberate.* “It does not. It feels like the spring refilling.” *A breath.* “Tell me to stop being careful, {name}. I would like to hear it.”"
+      }
+    ]
+  },
+  {
+    "key": "life04",
+    "source": "yunxi_life04",
+    "title": "The Girl Who Wants the Mist",
+    "before": "src/art/gemini/talks/yunxi_life04.webp",
+    "stage": [
+      {
+        "name": "yunxi_life04",
+        "file": "src/art/gemini/talks/yunxi_life04.webp",
+        "narrative": "*The top terrace at dusk. Below, a terrace girl of nineteen is practising the mist-step alone, falling, rising, falling.* *Yun Xi watches with her hands folded.* “Her name is Lan'er. She has climbed to me every day for a year.” *A pause.* “For a century I refused every successor. I told myself a guardian's life was too lonely to hand to anyone.” *Quietly:* “I think I was afraid that if I trained someone, I would have to admit I wanted to leave.”"
+      },
+      {
+        "name": "yunxi_life04b",
+        "file": "src/components/tea/portraits/yunxi_life04b.webp",
+        "narrative": "*She sits on the terrace wall.* “I have been thinking of something larger than one girl.” *She speaks slowly, as if laying out a long-planned formation.* “A school. In Azure Mist. For the orphans of every province, the ones the Script never wrote a single line for. Mist-step, healing, letters, how to read a fate thread before it reads you.” *She looks at you.* “Is that foolish? A guardian of one valley, dreaming of a school.”"
+      },
+      {
+        "name": "yunxi_life04",
+        "file": "src/art/gemini/talks/yunxi_life04.webp",
+        "narrative": "*Lan'er has finally made it across the pool without falling. She looks up at the pavilion, glowing, waiting.* *Yun Xi rises.* “I must tell her something now, one way or the other. Successor, or student among many.” *She looks at you.* “And whether her guardian is staying in this valley, or leaving it to someone else's hands half the year.” *A breath.* “Which?”"
+      }
+    ]
+  },
+  {
+    "key": "life05",
+    "source": "yunxi_life05",
+    "title": "A Letter in Falling Handwriting",
+    "before": "src/art/gemini/talks/yunxi_life05.webp",
+    "stage": [
+      {
+        "name": "yunxi_life05a",
+        "file": "src/components/tea/portraits/yunxi_life05a.webp",
+        "narrative": "*A letter, delivered by a nervous terrace boy. The handwriting slopes downhill, line after line, like a child's.* *Yun Xi reads it on the pavilion steps, and the air around her drops so cold the tea in your cup skins over with ice.* “Feng'er.” *Her voice is very calm.* “He has heard that I married. He asks if he may come to the valley. To see me. To see you.” *She looks up.* “He signs it 'the boy whose knees you bandaged'.”"
+      },
+      {
+        "name": "yunxi_life05a",
+        "file": "src/components/tea/portraits/yunxi_life05a.webp",
+        "narrative": "*She sets the letter on her knee.* “If he comes, he will see me as your wife. In the valley where he once thought I belonged to him.” *Her hands are folded very tightly.* “I am not afraid of him. I am afraid of what I will feel. Pity. Love. Anger. I do not know which will come first.” *She looks at you.* “What has become of him, truly? You know better than I.”"
+      },
+      {
+        "name": "yunxi_life05",
+        "file": "src/art/gemini/talks/yunxi_life05.webp",
+        "narrative": "*She takes up the brush.* “I will answer him now, while I am brave.” *The brush hovers.* “Shall I tell him to come?”"
+      }
+    ]
+  },
+  {
+    "key": "life06",
+    "source": "yunxi_life06",
+    "title": "Children of the Velvet Abyss",
+    "before": "src/art/gemini/talks/yunxi_life06.webp",
+    "stage": [
+      {
+        "name": "yunxi_life06a",
+        "file": "src/components/tea/portraits/yunxi_life06a.webp",
+        "narrative": "*The war in the Velvet Abyss has spilled its children north. You find Yun Xi at the valley mouth, sleeves rolled to the elbow, lifting a horned demon-blooded girl of six out of a wagon while a dozen more stare at her from under the canvas.* “Cardinal Yin's coup emptied whole streets.” *She settles the child on her hip as if she has been doing it all her life, which she has.* “I sent word to the Abyss that Azure Mist would take any child the war spat out. I did not ask you first.” *A pause.* “I am telling you now.”"
+      },
+      {
+        "name": "yunxi_life06b",
+        "file": "src/components/tea/portraits/yunxi_life06b.webp",
+        "narrative": "*Evening. Forty-one children asleep in the old drying sheds that will one day be her school. Yun Xi sits by the brazier, staring at the coals.* “They say Cardinal Yin raised a boy named Ye Xuan. Raised him for nineteen years to overthrow the Empress, fed him on destiny.” *Her voice is very quiet.* “I raised a boy for ten years and a ring fed him destiny under my roof.” *She looks at you.* “Tell me what became of Ye Xuan. I need to know whether the story ends differently when someone like you is in it.”"
+      },
+      {
+        "name": "yunxi_life06",
+        "file": "src/art/gemini/talks/yunxi_life06.webp",
+        "narrative": "*Mei'er has crept out of the sheds and climbed into Yun Xi's lap, horn and all, and fallen asleep there.* *Yun Xi doesn't move.* “I said once that I do not know what I am if I am not needed.” *She strokes the child's hair.* “I think I have found the answer. I am the one they run to.” *She looks up at you.* “Will you sit with us until dawn? I do not think I can move without waking her.”"
+      }
+    ]
+  },
+  {
+    "key": "life07",
+    "source": "yunxi_life07",
+    "title": "The Temperature of a Quarrel",
+    "before": "src/art/gemini/talks/yunxi_life07.webp",
+    "stage": [
+      {
+        "name": "yunxi_life07a",
+        "file": "src/components/tea/portraits/yunxi_life07a.webp",
+        "narrative": "*You return from the Upper Citadel. Yun Xi is waiting at the top of the terraces, and the air around her is so cold the lotus pools have frozen solid.* “The Tribunal sent a Correction against Azure Mist while you were gone.” *Her voice is perfectly calm.* “It broke on the valley like a wave on glass. I did not do that. You did. You threaded your qi through my mist months ago, and did not tell me.” *A pause.* “You have been guarding me again, without asking. Over the ward-scroll I told you I had never noticed you guarding me. I did not say you could keep doing it in secret.”"
+      },
+      {
+        "name": "yunxi_life07",
+        "file": "src/art/gemini/talks/yunxi_life07.webp",
+        "narrative": "*She turns away toward the frozen pools.* “You told me Patriarch Cang was your first disciple.” *Her breath fogs.* “That you raised him, and taught him, and he lit the torch that burned your mountain.” *The quiet stretches.* “I raised a boy, and a ring turned him. So did you. So I understand why you guard me in secret.” *She turns back, and her eyes are bright and furious.* “You are afraid that if you let me see the danger, I will turn too. As if I were your disciple. I am not your disciple. I am your wife.”"
+      },
+      {
+        "name": "yunxi_life07a",
+        "file": "src/components/tea/portraits/yunxi_life07a.webp",
+        "narrative": "*The snow has stopped. The pools are still frozen, but the air is merely cold now, not cruel.* “I want a vow,” *she says.* “Not a grand one. A small one, that we can both keep.” *She looks up at you.* “When there is danger to me, you tell me. And when there is danger to you, I am allowed to guard you, too. Openly. With my own mist, and you do not pretend not to notice.”"
+      }
+    ]
+  },
+  {
+    "key": "life08",
+    "source": "yunxi_life08",
+    "title": "Lotus Seeds, the Second Autumn",
+    "before": "src/art/gemini/talks/yunxi_life08.webp",
+    "stage": [
+      {
+        "name": "yunxi_life08",
+        "file": "src/art/gemini/talks/yunxi_life08.webp",
+        "narrative": "*Late autumn, a year after the terrace. The valley smells of woodsmoke and roasting seeds. Yun Xi has set the small brazier in the pavilion, exactly where it was that first night, and is shelling seeds into a bowl with great concentration.* “A year ago I was working up to something.” *She does not look up.* “Tonight I am working up to something else. It is considerably less respectable.” *She sets a seed in your palm.* “Eat that. Slowly. I am thinking.”"
+      },
+      {
+        "name": "yunxi_life08b",
+        "file": "src/components/tea/portraits/yunxi_life08b.webp",
+        "narrative": "*She stands before you in the brazier's glow, the robe slipping, her pale eyes very steady.* “On the terrace a year ago I told you I had decided to stop waiting to be asked.” *She steps closer.* “Tonight I have decided something else. I would like you to tell me what you want. Exactly. In words.” *A faint smile.* “I have been very forward all year. It is your turn to blush.”"
+      },
+      {
+        "name": "yunxi_life08c",
+        "file": "src/components/tea/portraits/yunxi_life08c.webp",
+        "narrative": "*The brazier has burned low. Her hair is unpinned and spread across the cushions; her mist has drawn every curtain in the pavilion.* “A year ago I said desire fit me like a girlhood dress.” *Her fingers are on your sash.* “I was wrong. It does not fit like a dress. It fits like skin.” *She looks up, and there is no irony left in her face at all.* “Come here, my lord.”"
+      }
+    ]
+  },
+  {
+    "key": "life09",
+    "source": "yunxi_life09",
+    "title": "The Sword-Saint Whose Name Was Forgotten",
+    "before": "src/art/gemini/talks/yunxi_life09.webp",
+    "stage": [
+      {
+        "name": "yunxi_life09",
+        "file": "src/art/gemini/talks/yunxi_life09.webp",
+        "narrative": "*The Starfall Oracle has spoken: your erased past life, laid bare. When you come home, Yun Xi is standing before the oldest stele on the lowest terrace, the one that says the blue lotus last bloomed 'in the years when the Mountain Lord of Cloudpeak walked the valley'.* *Below it, worn smooth, is the story of the nameless sword-saint whose single stroke split the hill and let the spring rise.* *She does not turn around.* “{name}.” *Very quietly.* “Was it you?”"
+      },
+      {
+        "name": "yunxi_life09",
+        "file": "src/art/gemini/talks/yunxi_life09.webp",
+        "narrative": "*She sits on the terrace wall, looking up at the stele.* “The oracle told you more. I can see it in your face.” *A pause.* “Who you were. Who loved you. Who you lost.” *She folds her hands.* “I am not asking out of jealousy. I am asking because I married a man with ten thousand years behind him, and I would like to know the shape of the house I live in.”"
+      },
+      {
+        "name": "yunxi_life09c",
+        "file": "src/components/tea/portraits/yunxi_life09c.webp",
+        "narrative": "*Night. She stands before the stele with a mason's chisel in one hand, which she has evidently borrowed from someone, and holds like a teacup.* “There is a blank place on this stone where a name should be.” *She holds out the chisel.* “I would like to carve it back. Your true name, for the valley to read. Or...” *She hesitates.* “Or we leave it blank, and keep it between us. Which do you want?”"
+      }
+    ]
+  },
+  {
+    "key": "life10",
+    "source": "yunxi_life10",
+    "title": "The Echo on the Terraces",
+    "before": "src/art/gemini/talks/yunxi_life10.webp",
+    "stage": [
+      {
+        "name": "yunxi_life10",
+        "file": "src/art/gemini/talks/yunxi_life10.webp",
+        "narrative": "*The Crimson Eclipse has torn the sky, and Heaven is answering with Echoes: every Son of Destiny resurrected as the perfect hero the Script first wrote.* *One of them is climbing the terraces of Azure Mist. He wears Lin Feng's face, flawless, nineteen and luminous, and a ring on his finger hums with an old soul's voice.* *Yun Xi stands at the top in the old guardian's white, and her voice is perfectly calm.* “It is calling me its fated one. In Feng'er's voice.” *She does not look at you.* “Stand beside me, {name}. And this time, I would like you to speak.”"
+      },
+      {
+        "name": "yunxi_life10",
+        "file": "src/art/gemini/talks/yunxi_life10.webp",
+        "narrative": "*The Echo reaches the ninetieth terrace and stops, smiling Feng'er's smile.* “Fairy,” *it says, sweet as a child.* “Come home. You were always meant to be mine. The story says so.” *The ring hums.* *Yun Xi's mist goes so cold that the lotus pools crack.* *She turns to you, very quietly.* “What would you have me answer?”"
+      },
+      {
+        "name": "yunxi_life10c",
+        "file": "src/components/tea/portraits/yunxi_life10c.webp",
+        "narrative": "*It is over. The Echo is ice and then mist and then nothing; the ring lies cracked on the ninetieth step. Yun Xi stands over it, breathing hard, her hair come loose.* *Then she turns to you, and all the guardian goes out of her face.* “The Scribe is next,” *she says.* “I know. I have read your face.” *She steps into your arms.* “When it is over, whatever you do with the pen, I want you to come home to this valley. To the brazier. To the seeds.” *A pause.* “Promise me something I can hold.”"
+      }
+    ]
+  }
+]

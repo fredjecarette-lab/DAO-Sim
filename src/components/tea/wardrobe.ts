@@ -1,5 +1,5 @@
 import { scenes } from "./story";
-import { poses, type Outfit } from "./performance";
+import { type Outfit } from "./performance";
 import invitation from "../terrace/invitation.webp";
 import valley from "../terrace/valley.webp";
 import broom from "../terrace/guardian.webp";
@@ -57,7 +57,6 @@ const props = {
   springbath,
   battle,
   winter,
-  sip,
 };
 const landscape = {
   pavilion: day,
@@ -96,7 +95,8 @@ export function wardrobe(id: string, outfit: Outfit, season?: Season) {
   const plates = [plate, plate, plate, plate];
   if (id === "yunxi_t01")
     plates.splice(0, 4, broom, guardianRest, invitation, guardianRest);
-  if (scene.prop === "sip") plates[poses.indexOf("rest")] = guardianRest;
+  // She has set aside the fragments by the next stage.
+  if (id === "yunxi_t03") plates.fill(guardianRest);
   if (id === "yunxi_life06") plates[2] = refuge;
   if (id === "yunxi_life03" || id === "yunxi_t10") plates[2] = bathSteps;
   if (id === "yunxi_life08") {

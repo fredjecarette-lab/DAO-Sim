@@ -1,0 +1,7 @@
+vite v8.4.6 building client environment for android...
+Packed 13000
+✓ 18195 modules transformed.
+(!) Some chunks are larger than 500 kB after minification. Consider:
+[INEFFECTIVE_DYNAMIC_IMPORT] node_modules/@capacitor/core/dist/index.js is dynamically imported by src/ai/geminiRest.ts but also statically imported by node_modules/@capacitor/app/dist/esm/index.js, node_modules/@capacitor/app/dist/esm/web.js, node_modules/@capacitor/filesystem/dist/esm/index.js, node_modules/@capacitor/filesystem/dist/esm/web.js, node_modules/@capacitor/share/dist/esm/index.js, ..., dynamic import will not move module into another chunk.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/utils/haptics.ts is dynamically imported by src/main.tsx but also statically imported by src/components/collection/CollectionLog.tsx, src/components/collection/LogMomentCard.tsx, src/components/companions/CallingCard.tsx, src/components/companions/Deliveries.tsx, src/components/concord/ConcordHall.tsx, ..., dynamic import will not move module into another chunk.
+✓ built in 16m 49s

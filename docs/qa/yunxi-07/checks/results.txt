@@ -1,0 +1,15 @@
+0  npx tsc --noEmit
+0  node --import tsx scripts/check-yunxi-tea.mjs
+0  node --import tsx scripts/portrait-review/story-check.mjs
+1  npx tsx scripts/text-lint.ts
+0  node --import tsx scripts/text-lint.ts
+1  npm run audit:dialogue
+0  node --import tsx scripts/dialogue-audit.ts
+1  npm run art-coverage
+0  node --import tsx scripts/art-catalogue.ts
+1  npm test
+1  node --import tsx scripts/test-engine.ts
+1  npx tsx server.ts
+137  npx vite build
+0 node engine with tsx launcher compatibility
+137  npx vite build --mode android

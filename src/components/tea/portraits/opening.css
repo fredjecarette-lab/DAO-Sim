@@ -1,0 +1,95 @@
+.xi-opening {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #344c4b, #091316);
+}
+.xi-opening > div {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 58dvh);
+  transform: translateX(-50%);
+}
+.xi-opening.whole > div {
+  width: min(100%, 75dvh);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.teatest .xi-opening.whole > div {
+  width: min(100%, 58dvh);
+  top: 0;
+  transform: translateX(-50%);
+}
+.xi-opening img,
+.xi-opening canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xi-opening img {
+  position: relative;
+  height: auto;
+}
+.xi-opening canvas {
+  visibility: hidden;
+}
+
+.xi-opening > div {
+  opacity: 1;
+  transition: opacity 0.42s ease-in-out;
+  animation: xi-ink-in 0.42s ease-out;
+}
+@keyframes xi-ink-in {
+  from {
+    filter: brightness(0.46);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+.xi-opening.leaving > div {
+  opacity: 0.09;
+  transition-duration: 0.29s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xi-opening > div,
+  .xi-opening.leaving > div {
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+}
+
+/* At the spring, the last words are heard after the lanterns disappear.
+   Anchor the mist to the painting so full art and chat use the same coordinates. */
+.xi-opening[data-mist] > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 29% 42% at 91% 11%,
+      #eef3f6 0 34%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 66% 64% at 54% 36%,
+      transparent 24%,
+      #edf4f872 57%,
+      #e1eef4dc 96%
+    );
+  opacity: 0.26;
+  transition: opacity 1.65s ease;
+}
+.xi-opening[data-mist="white"] > div::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xi-opening[data-mist] > div::after {
+    transition: none;
+  }
+}

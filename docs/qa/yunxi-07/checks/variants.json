@@ -1,0 +1,236 @@
+[
+  {
+    "path": "src/art/gemini/boudoir/yunxi_lilac.webp",
+    "variant": "original",
+    "name": "16aaf5a29229b5671d1e4f.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 337406,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_lilac.webp",
+    "variant": "thumb",
+    "name": "0f8201332c9f4548cbc205.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 24622,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_moongate.webp",
+    "variant": "original",
+    "name": "862b13411c34bf351f20ba.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 352182,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_moongate.webp",
+    "variant": "thumb",
+    "name": "d2a7bae66cc15414ae645f.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 29010,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_summer_1.webp",
+    "variant": "original",
+    "name": "76e2b19afaadc9c78f9373.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 278528,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/boudoir/yunxi_summer_1.webp",
+    "variant": "thumb",
+    "name": "47bf7511e1ed887b96b66f.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 22562,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life01.webp",
+    "variant": "original",
+    "name": "a47f0aa913d32109b0d89b.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 739504,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life01.webp",
+    "variant": "thumb",
+    "name": "ee7c00f56e37f8148c4f94.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 34304,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life03.webp",
+    "variant": "original",
+    "name": "22756e8a5b2f43fa0e2ae8.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 654066,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life03.webp",
+    "variant": "thumb",
+    "name": "39fb1f60d62a53ef9c523f.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 33912,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life06.webp",
+    "variant": "original",
+    "name": "07ed8b72f769983128e114.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 738906,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life06.webp",
+    "variant": "thumb",
+    "name": "b2ede4db27c7b3ab177aae.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 36958,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life08.webp",
+    "variant": "original",
+    "name": "361bb1a7d48fb6011529ec.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 712116,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life08.webp",
+    "variant": "thumb",
+    "name": "2ef1d6e1c29b42cff4e34c.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 35656,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life10.webp",
+    "variant": "original",
+    "name": "c830454ca01bf44689e584.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 749476,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_life10.webp",
+    "variant": "thumb",
+    "name": "2fe53e59d99bcbd5f31e10.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 32280,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t03.webp",
+    "variant": "original",
+    "name": "3c58829ccdf03f756b055f.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 581998,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t03.webp",
+    "variant": "thumb",
+    "name": "7226724b0fee041ea82984.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 28658,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t05.webp",
+    "variant": "original",
+    "name": "b721d535e4fe4e14187cd9.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 758400,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t05.webp",
+    "variant": "thumb",
+    "name": "8a80d38289748d84d11a07.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 36182,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t06.webp",
+    "variant": "original",
+    "name": "52550bb49248f1f793631c.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 646974,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t06.webp",
+    "variant": "thumb",
+    "name": "14409a48c2be0947adb469.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 34258,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t07.webp",
+    "variant": "original",
+    "name": "8e293fd283bc54244c16cf.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 555060,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t07.webp",
+    "variant": "thumb",
+    "name": "1a047647357b5e4c0b5621.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 24912,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t09.webp",
+    "variant": "original",
+    "name": "b17cd4ed95cb0a7224ae94.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 620198,
+    "emitted": true
+  },
+  {
+    "path": "src/art/gemini/talks/yunxi_t09.webp",
+    "variant": "thumb",
+    "name": "52f0371e5b214465121c45.webp",
+    "width": 336,
+    "height": 448,
+    "bytes": 34196,
+    "emitted": true
+  }
+]

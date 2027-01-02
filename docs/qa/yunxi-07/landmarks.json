@@ -1,0 +1,2174 @@
+[
+  {
+    "id": "t01",
+    "file": "previous/yunxi_t01.webp",
+    "digest": "355036a156c144d30d04050e3cc5c48118c24f6fb12ed07cd2034c2f5598db9c",
+    "key": "7d904fccfdea86f73cf9746800afda10b6b78974f9c009596843e30d9f138eb9",
+    "sheet": "review/t01-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.111,
+      "right shoulder spread": 0.142,
+      "left elbow spread": 0.08,
+      "right elbow spread": 0.159,
+      "left wrist spread": 0.077,
+      "right wrist spread": 0.07,
+      "left hip spread": 0.152,
+      "right hip spread": 0.149,
+      "upper arm ratio": 1.294,
+      "upper arm reach": 0.736,
+      "forearm ratio": 1.261,
+      "forearm reach": 0.497
+    },
+    "flags": [
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing on cracked paving",
+      "anatomy": "High grip folds the elbow into the hanging sleeve, low grip extends along the shaft",
+      "hands": "Both grips meet the same broom shaft",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pearl and cloud blue over white, lotus coronet, worn terraces",
+      "story": "Read Me, Then / *The broken lotus terraces of Azure Mist. Fairy Yun Xi sweeps bandit boot-prints away with a broom of pure mist and does not look up.* “Little",
+      "motion": "Preserve contact and limit the loose hair region. Both grips meet the same broom shaft",
+      "resolve": {
+        "right elbow": "High grip folds the elbow into the hanging sleeve, low grip extends along the shaft"
+      }
+    }
+  },
+  {
+    "id": "t01b",
+    "file": "t01b.png",
+    "digest": "dbc3069ca68ef93bb7fe66d8ccfdee689c83881428d43143eedd375061bfab35",
+    "key": "5f5ba37ab0bcfedb99edfc8634271b6e1b11b5249f81027a3fd80035c29e3213",
+    "sheet": "review/t01b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.048,
+      "right shoulder spread": 0.063,
+      "left elbow spread": 0.073,
+      "right elbow spread": 0.07,
+      "left wrist spread": 0.047,
+      "right wrist spread": 0.063,
+      "left hip spread": 0.125,
+      "right hip spread": 0.089,
+      "upper arm ratio": 1.151,
+      "upper arm reach": 0.725,
+      "forearm ratio": 2.047,
+      "forearm reach": 0.622
+    },
+    "flags": [
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on the basin edge with skirt over both knees",
+      "anatomy": "Far forearm turns toward the viewer behind the nearer sleeve",
+      "hands": "Two hands overlap above the knee beside the parked broom",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pearl and cloud blue over white, lotus coronet, worn terraces",
+      "story": "Read Me, Then / *She sits at last on the edge of a cracked lotus basin.* “Feng'er found a ring two years ago. Since then he speaks to me as though I belonged ",
+      "motion": "Preserve contact and limit the loose hair region. Two hands overlap above the knee beside the parked broom",
+      "resolve": {
+        "right wrist": "Two hands overlap above the knee beside the parked broom. Far forearm turns toward the viewer behind the nearer sleeve",
+        "forearm ratio": "Far forearm turns toward the viewer behind the nearer sleeve"
+      }
+    }
+  },
+  {
+    "id": "t01c",
+    "file": "t01c.png",
+    "digest": "f5bde3dc9f4ad8d65f91b4a55084da60daf988e3e5a6cf55f0067b34e4bf5edd",
+    "key": "b0bb276871835c6d1e5912f89eb9161ed222aa0fd945baedf5e1704a99bc84ef",
+    "sheet": "review/t01c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.092,
+      "right shoulder spread": 0.023,
+      "left elbow spread": 0.068,
+      "right elbow spread": 0.029,
+      "left wrist spread": 0.058,
+      "right wrist spread": 0.039,
+      "left hip spread": 0.107,
+      "right hip spread": 0.099,
+      "upper arm ratio": 1.005,
+      "upper arm reach": 0.589,
+      "forearm ratio": 1.024,
+      "forearm reach": 0.397
+    },
+    "flags": [],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Upright on stone with weight centred",
+      "anatomy": "Paired low elbows have continuous fabrics to the cuffs",
+      "hands": "Fingers rest across the other hand at her belt",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pearl and cloud blue over white, lotus coronet, worn terraces",
+      "story": "Read Me, Then / *She rises, takes up the mist-broom again, and then sets it down.* “You have told me something I needed to hear and could not tell myself.” *S",
+      "motion": "Preserve contact and limit the loose hair region. Fingers rest across the other hand at her belt",
+      "resolve": {}
+    }
+  },
+  {
+    "id": "t04",
+    "file": "previous/yunxi_t04.webp",
+    "digest": "05c8748e8157c9f747d28e47d6536f013fa23cf58981c645b950b6fd251b61e5",
+    "key": "f4cb1f43eaac80e473aa40bb65e438dbabc42b8bd8b0254f415e268984e6a6a8",
+    "sheet": "review/t04-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.054,
+      "right shoulder spread": 0.038,
+      "left elbow spread": 0.069,
+      "right elbow spread": 0.095,
+      "left wrist spread": 0.113,
+      "right wrist spread": 0.077,
+      "left hip spread": 0.087,
+      "right hip spread": 0.22,
+      "upper arm ratio": 1.136,
+      "upper arm reach": 0.7,
+      "forearm ratio": 2.028,
+      "forearm reach": 0.538
+    },
+    "flags": [
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Weight on the spring rim at sunset",
+      "anatomy": "The far arm projects into the nearer lap, one cuff partly behind the other",
+      "hands": "Top hand rests diagonally across tucked fingertips",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pale layered silk and draped pearls by the spring",
+      "story": "What Became of Feng'er / *Yun Xi waits for you at the lotus spring Feng'er drained, sitting on its rim with her sleeves folded, as she used to wait for him to come hom",
+      "motion": "Preserve contact and limit the loose hair region. Top hand rests diagonally across tucked fingertips",
+      "resolve": {
+        "left wrist": "Top hand rests diagonally across tucked fingertips. The far arm projects into the nearer lap, one cuff partly behind the other",
+        "forearm ratio": "The far arm projects into the nearer lap, one cuff partly behind the other"
+      }
+    }
+  },
+  {
+    "id": "t04c",
+    "file": "t04c.png",
+    "digest": "fa25e2bbe86f4dc2d6a1a9f2dc3e56f9c8596edcde6f9a920ef834dd290deab0",
+    "key": "900ffa95ed6851b0f3dc7819c5f518a0758e56ebe2afbbc20d93cd55b2b35fce",
+    "sheet": "review/t04c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.03,
+      "right shoulder spread": 0.052,
+      "left elbow spread": 0.038,
+      "right elbow spread": 0.086,
+      "left wrist spread": 0.049,
+      "right wrist spread": 0.054,
+      "left hip spread": 0.125,
+      "right hip spread": 0.179,
+      "upper arm ratio": 1.014,
+      "upper arm reach": 0.658,
+      "forearm ratio": 1.241,
+      "forearm reach": 0.449
+    },
+    "flags": [],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Square stance against the spring wall",
+      "anatomy": "Arm lengths match through both draped sleeves",
+      "hands": "Joined hands at sash. Revised face has no marks on the cheeks",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pale layered silk and draped pearls by the spring",
+      "story": "What Became of Feng'er / *The light is going. She stands, smoothing her robes.* “I will ask one thing of you, Young Master, and you may refuse.” *She faces you squarel",
+      "motion": "Preserve contact and limit the loose hair region. Joined hands at sash. Revised face has no marks on the cheeks",
+      "resolve": {}
+    }
+  },
+  {
+    "id": "t05",
+    "file": "t05.png",
+    "digest": "33ebbc8fa4931714e1f5765d7b8e291c29a1c59fa165f4ffd6ae3caa10eee8da",
+    "key": "238fce80d061945a0e9bc49f2d931c00960c37c23d91e1cba838a55c15cf3be8",
+    "sheet": "review/t05-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.053,
+      "right shoulder spread": 0.051,
+      "left elbow spread": 0.034,
+      "right elbow spread": 0.08,
+      "left wrist spread": 0.033,
+      "right wrist spread": 0.069,
+      "left hip spread": 0.105,
+      "right hip spread": 0.119,
+      "upper arm ratio": 1.348,
+      "upper arm reach": 0.631,
+      "forearm ratio": 2.488,
+      "forearm reach": 0.486
+    },
+    "flags": [
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing, basket hanging off the outside hip",
+      "anatomy": "Braid arm bends up toward collar, basket arm projects toward viewer with elbow inside gauze",
+      "hands": "Fingers around handle on one side and braid on the other",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Loose braid or loose hair, simple silk, no court crown",
+      "story": "It Is Strange to Want Things / *The lotus runners from the bed on the line have reached the last milestone of the Cloudpeak road. This morning Yun Xi followed them the rest ",
+      "motion": "Preserve contact and limit the loose hair region. Fingers around handle on one side and braid on the other",
+      "resolve": {
+        "right elbow": "Braid arm bends up toward collar, basket arm projects toward viewer with elbow inside gauze",
+        "left hip": "Standing, basket hanging off the outside hip / Loose braid or loose hair, simple silk, no court crown",
+        "forearm ratio": "Braid arm bends up toward collar, basket arm projects toward viewer with elbow inside gauze"
+      }
+    }
+  },
+  {
+    "id": "t05b",
+    "file": "t05b.png",
+    "digest": "71de6bdf7bab7eabde6090a2fa130394cf576d6df12bcc37cbca27fb8c5046e5",
+    "key": "3d96f0841ac8310d7209a0b97874e50afeb84d1b6a451cef8bd8d7c7cd29859a",
+    "sheet": "review/t05b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.054,
+      "right shoulder spread": 0.043,
+      "left elbow spread": 0.07,
+      "right elbow spread": 0.095,
+      "left wrist spread": 0.07,
+      "right wrist spread": 0.073,
+      "left hip spread": 0.099,
+      "right hip spread": 0.164,
+      "upper arm ratio": 1.302,
+      "upper arm reach": 0.768,
+      "forearm ratio": 3.438,
+      "forearm reach": 0.621
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on stone lip beside water, bent knee supports forearms",
+      "anatomy": "The near elbow to knee line is visible. Far elbow and wrist lie behind that knee",
+      "hands": "Relaxed hand stacked on its partly hidden counterpart",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Loose braid or loose hair, simple silk, no court crown",
+      "story": "It Is Strange to Want Things / *The last cutting is planted. She sits on the spring's stone rim, watching the water.* “For a hundred years I have been needed. Every day. Eve",
+      "motion": "Preserve contact and limit the loose hair region. Relaxed hand stacked on its partly hidden counterpart",
+      "resolve": {
+        "left elbow": "The near elbow to knee line is visible. Far elbow and wrist lie behind that knee",
+        "left wrist": "Relaxed hand stacked on its partly hidden counterpart. The near elbow to knee line is visible. Far elbow and wrist lie behind that knee",
+        "left hip": "Seated on stone lip beside water, bent knee supports forearms / Loose braid or loose hair, simple silk, no court crown",
+        "forearm ratio": "The near elbow to knee line is visible. Far elbow and wrist lie behind that knee"
+      }
+    }
+  },
+  {
+    "id": "t08",
+    "file": "previous/yunxi_t08.webp",
+    "digest": "ba46939e4a2824ce22154fb6ca09e189f777b397bc0597c97e20a5d643def686",
+    "key": "502bd8502006a29ad3b94691bc16fe0232fb63e1730082047743ee4affca0c97",
+    "sheet": "review/t08-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.038,
+      "right shoulder spread": 0.062,
+      "left elbow spread": 0.123,
+      "right elbow spread": 0.086,
+      "left wrist spread": 0.032,
+      "right wrist spread": 0.091,
+      "left hip spread": 0.187,
+      "right hip spread": 0.273,
+      "upper arm ratio": 1.083,
+      "upper arm reach": 0.665,
+      "forearm ratio": 2.572,
+      "forearm reach": 0.449
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated by brazier, raised knee under skirt",
+      "anatomy": "Pod arm bends inward into depth, nearer forearm crosses the mantle",
+      "hands": "Pinching fingertips over the pod, other hand cradles it",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Quiet autumn layers and the lotus seed brazier",
+      "story": "A Hundred Years Without / *Late autumn on the herb terrace. Yun Xi has roasted lotus seeds in their shells on a small brazier and is shelling them for you, one by one, ",
+      "motion": "Preserve contact and limit the loose hair region. Pinching fingertips over the pod, other hand cradles it",
+      "resolve": {
+        "left elbow": "Pod arm bends inward into depth, nearer forearm crosses the mantle",
+        "left hip": "Seated by brazier, raised knee under skirt / Quiet autumn layers and the lotus seed brazier",
+        "right hip": "Seated by brazier, raised knee under skirt / Quiet autumn layers and the lotus seed brazier",
+        "right hip spread": "Seated by brazier, raised knee under skirt / Quiet autumn layers and the lotus seed brazier",
+        "forearm ratio": "Pod arm bends inward into depth, nearer forearm crosses the mantle"
+      }
+    }
+  },
+  {
+    "id": "t08b",
+    "file": "t08b.png",
+    "digest": "65597cf3f69484c25f297f6043c91523b88f2020ee17f7028c2b18732cd6b3a5",
+    "key": "58e925b223e25dbf1c5967ec1d582ed9bc45ffbcdd2e9817916380ba3a08313a",
+    "sheet": "review/t08b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.121,
+      "right shoulder spread": 0.05,
+      "left elbow spread": 0.18,
+      "right elbow spread": 0.074,
+      "left wrist spread": 0.971,
+      "right wrist spread": 0.035,
+      "left hip spread": 0.178,
+      "right hip spread": 0.158,
+      "upper arm ratio": 1.053,
+      "upper arm reach": 0.795,
+      "forearm ratio": 1.316,
+      "forearm reach": 0.529
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "major",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Leaning on a clothed shoulder, hips below the gathered skirt",
+      "anatomy": "Arms cross low, rear wrist tucked under the upper forearm",
+      "hands": "Hands rest in two directions over crossed sleeves",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Quiet autumn layers and the lotus seed brazier",
+      "story": "A Hundred Years Without / *Her mist has crept around both of you on the terrace, as it does when she is content.* *She addresses the stars rather than you.* “Would you ",
+      "motion": "Preserve contact and limit the loose hair region. Hands rest in two directions over crossed sleeves",
+      "resolve": {
+        "left elbow": "Arms cross low, rear wrist tucked under the upper forearm",
+        "left wrist": "Hands rest in two directions over crossed sleeves. Arms cross low, rear wrist tucked under the upper forearm",
+        "left wrist spread": "Hands rest in two directions over crossed sleeves. Arms cross low, rear wrist tucked under the upper forearm",
+        "left hip": "Leaning on a clothed shoulder, hips below the gathered skirt / Quiet autumn layers and the lotus seed brazier",
+        "right hip": "Leaning on a clothed shoulder, hips below the gathered skirt / Quiet autumn layers and the lotus seed brazier"
+      }
+    }
+  },
+  {
+    "id": "t10",
+    "file": "previous/yunxi_t10.webp",
+    "digest": "a1a054555664c73cb5e9f244a7eedc57f4e2db7d02c89dbf664779a557fd37fe",
+    "key": "19ee3aad2e2ac97bbf75fa10243916534ad239173d4d34bd9e832085b20be0ca",
+    "sheet": "review/t10-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.078,
+      "right shoulder spread": 0.028,
+      "left elbow spread": 0.224,
+      "right elbow spread": 0.148,
+      "left wrist spread": 0.106,
+      "right wrist spread": 0.688,
+      "left hip spread": 0.2,
+      "right hip spread": 0.268,
+      "upper arm ratio": 1.038,
+      "upper arm reach": 0.64,
+      "forearm ratio": 1.397,
+      "forearm reach": 0.564
+    },
+    "flags": [
+      {
+        "key": "left shoulder",
+        "level": "uncertain",
+        "detail": "Trace left shoulder manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "major",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "check",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Turning at the doorway, sash above hips",
+      "anatomy": "Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk",
+      "hands": "One hand above the other at jamb, contact on the wood",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Silver lotus pins and pale formal silks at the pavilion",
+      "story": "The Mist Pavilion / *The spring pavilion of Azure Mist. It went a hundred years without a guest; now its doorway knows the shape of your shoulders. This time she ",
+      "motion": "Preserve contact and limit the loose hair region. One hand above the other at jamb, contact on the wood",
+      "resolve": {
+        "left shoulder": "Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk",
+        "left elbow": "Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk",
+        "right elbow": "Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk",
+        "right wrist spread": "One hand above the other at jamb, contact on the wood. Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk",
+        "left hip": "Turning at the doorway, sash above hips / Silver lotus pins and pale formal silks at the pavilion",
+        "right hip": "Turning at the doorway, sash above hips / Silver lotus pins and pale formal silks at the pavilion",
+        "right hip spread": "Turning at the doorway, sash above hips / Silver lotus pins and pale formal silks at the pavilion",
+        "forearm ratio": "Raised far arm behind back contour from the camera angle, nearer elbow flexed below hanging silk"
+      }
+    }
+  },
+  {
+    "id": "t10b",
+    "file": "t10b.png",
+    "digest": "1059ed8d48804ac635ce22cff1b951eb95cc2621fa5f50c77a0108e2a4644de7",
+    "key": "fe1f364eaed4858244e0331fbe49647a57408dbdef9ba280d0a331f7dc2f243e",
+    "sheet": "review/t10b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.089,
+      "right shoulder spread": 0.06,
+      "left elbow spread": 0.133,
+      "right elbow spread": 0.085,
+      "left wrist spread": 0.629,
+      "right wrist spread": 0.688,
+      "left hip spread": 0.344,
+      "right hip spread": 0.364,
+      "upper arm ratio": 1.341,
+      "upper arm reach": 0.776,
+      "forearm ratio": 1.125,
+      "forearm reach": 0.329
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "major",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "major",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Upright in the pool, hips below surface",
+      "anatomy": "Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+      "hands": "Hands submerged, waterline uninterrupted",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Silver lotus pins and pale formal silks at the pavilion",
+      "story": "The Mist Pavilion / *The spring is warm and the mist is warmer. Her voice is very close.* “The first night, I believed this part of me had dried, like the spring ",
+      "motion": "Preserve contact and limit the loose hair region. Hands submerged, waterline uninterrupted",
+      "resolve": {
+        "left elbow": "Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "right elbow": "Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "left wrist": "Hands submerged, waterline uninterrupted. Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "left wrist spread": "Hands submerged, waterline uninterrupted. Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "right wrist": "Hands submerged, waterline uninterrupted. Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "right wrist spread": "Hands submerged, waterline uninterrupted. Sleeves and water conceal the elbows and wrists. No extended limb drawn through reflections",
+        "left hip": "Upright in the pool, hips below surface / Silver lotus pins and pale formal silks at the pavilion",
+        "left hip spread": "Upright in the pool, hips below surface / Silver lotus pins and pale formal silks at the pavilion",
+        "right hip": "Upright in the pool, hips below surface / Silver lotus pins and pale formal silks at the pavilion",
+        "right hip spread": "Upright in the pool, hips below surface / Silver lotus pins and pale formal silks at the pavilion"
+      }
+    }
+  },
+  {
+    "id": "life01",
+    "file": "life01.png",
+    "digest": "30c8519b6d1870a68b8de92ac24d32aa18d14bc27643e614c1591c219ce78f81",
+    "key": "bc5077bb9373d68653aeac0ad816ac009ff14a0b0851f76df14971ca4db9b065",
+    "sheet": "review/life01-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.018,
+      "right shoulder spread": 0.015,
+      "left elbow spread": 0.039,
+      "right elbow spread": 0.061,
+      "left wrist spread": 0.032,
+      "right wrist spread": 0.021,
+      "left hip spread": 0.17,
+      "right hip spread": 0.177,
+      "upper arm ratio": 1.19,
+      "upper arm reach": 0.686,
+      "forearm ratio": 1.468,
+      "forearm reach": 0.581
+    },
+    "flags": [
+      {
+        "key": "forearm ratio",
+        "level": "check",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Weight on cushion through the planted arm",
+      "anatomy": "Near straight brace supports torso, opposite arm folds on lap toward viewer",
+      "hands": "Fingers spread on cushion, other hand relaxed on silk",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Loose morning hair, blue mark visible.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Embroidered silk slip, robe and unbound waves",
+      "story": "The Morning the Mist Slept In / *Dawn, the morning after the vow. You wake to an unfamiliar sound: Yun Xi, sitting bolt upright among the cushions, saying a word you did not ",
+      "motion": "Preserve contact and limit the loose hair region. Fingers spread on cushion, other hand relaxed on silk",
+      "resolve": {
+        "forearm ratio": "Near straight brace supports torso, opposite arm folds on lap toward viewer"
+      }
+    }
+  },
+  {
+    "id": "life01b",
+    "file": "life01b.png",
+    "digest": "ec22da53a002d64d172b15b3261719958769e3bb450d83377ac55cf84461cdc6",
+    "key": "89ac636cb1f88874e28735a217a168101c7eadb3665abfbd9990cb584fe983b7",
+    "sheet": "review/life01b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.04,
+      "right shoulder spread": 0.038,
+      "left elbow spread": 0.033,
+      "right elbow spread": 0.086,
+      "left wrist spread": 0.041,
+      "right wrist spread": 0.042,
+      "left hip spread": 0.135,
+      "right hip spread": 0.189,
+      "upper arm ratio": 1.136,
+      "upper arm reach": 0.606,
+      "forearm ratio": 1.864,
+      "forearm reach": 0.4
+    },
+    "flags": [
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on brocade against the morning window",
+      "anatomy": "Near forearm runs toward camera and saucer, lower wrist travels down across the lap",
+      "hands": "Separate cup and saucer contact, free hand ends in drapery",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Loose morning hair, blue mark visible.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Embroidered silk slip, robe and unbound waves",
+      "story": "The Morning the Mist Slept In / *Breakfast, served by a terrace girl who bows so low her braid sweeps the floor and calls Yun Xi 'Lady Yun', and you 'my lord'.* *When she has",
+      "motion": "Preserve contact and limit the loose hair region. Separate cup and saucer contact, free hand ends in drapery",
+      "resolve": {
+        "forearm ratio": "Near forearm runs toward camera and saucer, lower wrist travels down across the lap"
+      }
+    }
+  },
+  {
+    "id": "life01c",
+    "file": "life01c.png",
+    "digest": "b928518e398e05702c824d9661617d2bf9d55f1d344bc6ea24b9ce8cb5391758",
+    "key": "31f404c7978aade20d442cf3e8be5dc1efa7beafa36e804e0bc76bf0c8b0f93b",
+    "sheet": "review/life01c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.176,
+      "right shoulder spread": 0.049,
+      "left elbow spread": 0.347,
+      "right elbow spread": 0.065,
+      "left wrist spread": 0.359,
+      "right wrist spread": 0.124,
+      "left hip spread": 0.25,
+      "right hip spread": 0.28,
+      "upper arm ratio": 1.093,
+      "upper arm reach": 0.649,
+      "forearm ratio": 1.262,
+      "forearm reach": 0.406
+    },
+    "flags": [
+      {
+        "key": "left shoulder",
+        "level": "uncertain",
+        "detail": "Trace left shoulder manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow spread",
+        "level": "check",
+        "detail": "Locate left elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "check",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated sideways, skirt pools over seat",
+      "anatomy": "Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+      "hands": "Near fingers curl over the comb on her knee",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Loose morning hair, blue mark visible.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Embroidered silk slip, robe and unbound waves",
+      "story": "The Morning the Mist Slept In / *Later, at the mirror. For a century she has worn the same severe guardian's knot; for a decade Little Yue braided it when she visited. Now sh",
+      "motion": "Preserve contact and limit the loose hair region. Near fingers curl over the comb on her knee",
+      "resolve": {
+        "left shoulder": "Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+        "left elbow": "Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+        "left elbow spread": "Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+        "left wrist": "Near fingers curl over the comb on her knee. Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+        "left wrist spread": "Near fingers curl over the comb on her knee. Far shoulder and arm behind torso on the turn. Visible elbow sits low under wrap",
+        "left hip": "Seated sideways, skirt pools over seat / Embroidered silk slip, robe and unbound waves",
+        "left hip spread": "Seated sideways, skirt pools over seat / Embroidered silk slip, robe and unbound waves",
+        "right hip": "Seated sideways, skirt pools over seat / Embroidered silk slip, robe and unbound waves",
+        "right hip spread": "Seated sideways, skirt pools over seat / Embroidered silk slip, robe and unbound waves"
+      }
+    }
+  },
+  {
+    "id": "life02b",
+    "file": "life02b.png",
+    "digest": "0f85e53fb7452ff7bc56005e8fe07cf9d958123de625f1caf27fd1782b59d3e1",
+    "key": "438d6a012ce625b80e87f1ec1153a80e55b27cb2dcde2c10e2e541910c0365bc",
+    "sheet": "review/life02b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.038,
+      "right shoulder spread": 0.056,
+      "left elbow spread": 0.098,
+      "right elbow spread": 0.042,
+      "left wrist spread": 0.024,
+      "right wrist spread": 0.015,
+      "left hip spread": 0.146,
+      "right hip spread": 0.312,
+      "upper arm ratio": 1.039,
+      "upper arm reach": 0.669,
+      "forearm ratio": 1.864,
+      "forearm reach": 0.415
+    },
+    "flags": [
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Jar held in lap with legs hidden by layered skirt",
+      "anatomy": "Near wrist travels across lap and far forearm is foreshortened by the jar",
+      "hands": "Both hands cup underside of glass",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Glazed blue and draped silk, rose steam reflecting in the folds",
+      "story": "A Jar of Improper Steam / *A gift has arrived from the Crimson Lotus Gorge: a sealed crystal jar full of rose-coloured steam that, if you watch it long enough, curls it",
+      "motion": "Preserve contact and limit the loose hair region. Both hands cup underside of glass",
+      "resolve": {
+        "right hip spread": "Jar held in lap with legs hidden by layered skirt / Glazed blue and draped silk, rose steam reflecting in the folds",
+        "forearm ratio": "Near wrist travels across lap and far forearm is foreshortened by the jar"
+      }
+    }
+  },
+  {
+    "id": "life02",
+    "file": "previous/yunxi_life02.webp",
+    "digest": "108316e8fe2fb902f25ca2e7d474e492e68a15d32ea9ccc5d039109f5e18bfa6",
+    "key": "68d8245a0f5b2def8c5d49e7a765fb1d9d40a9831afa4f7c066b23aa5a1b2b5c",
+    "sheet": "review/life02-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.091,
+      "right shoulder spread": 0.035,
+      "left elbow spread": 0.279,
+      "right elbow spread": 0.099,
+      "left wrist spread": 0.062,
+      "right wrist spread": 0.054,
+      "left hip spread": 0.299,
+      "right hip spread": 0.258,
+      "upper arm ratio": 1.225,
+      "upper arm reach": 0.744,
+      "forearm ratio": 1.111,
+      "forearm reach": 0.49
+    },
+    "flags": [
+      {
+        "key": "left elbow spread",
+        "level": "check",
+        "detail": "Locate left elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated behind robe and light in pavilion",
+      "anatomy": "One wrist held above the rim with elbow lower inside sleeve, other forearm supports base",
+      "hands": "Fingers on lid and upturned palm below the jar",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Glazed blue and draped silk, rose steam reflecting in the folds",
+      "story": "A Jar of Improper Steam / *She lifts the jar to the light.* “I must answer her. A century of letters has taught me that silence is the cruellest reply, and I am not cer",
+      "motion": "Preserve contact and limit the loose hair region. Fingers on lid and upturned palm below the jar",
+      "resolve": {
+        "left elbow spread": "One wrist held above the rim with elbow lower inside sleeve, other forearm supports base",
+        "right elbow": "One wrist held above the rim with elbow lower inside sleeve, other forearm supports base",
+        "left hip": "Seated behind robe and light in pavilion / Glazed blue and draped silk, rose steam reflecting in the folds",
+        "left hip spread": "Seated behind robe and light in pavilion / Glazed blue and draped silk, rose steam reflecting in the folds",
+        "right hip": "Seated behind robe and light in pavilion / Glazed blue and draped silk, rose steam reflecting in the folds",
+        "right hip spread": "Seated behind robe and light in pavilion / Glazed blue and draped silk, rose steam reflecting in the folds"
+      }
+    }
+  },
+  {
+    "id": "life03",
+    "file": "previous/yunxi_life03.webp",
+    "digest": "22756e8a5b2f43fa0e2ae8f86102c012de31b349c389fac15b9c6a011f6371a6",
+    "key": "453784319c208a5cabe41f5d10436c3dd3577ef80295f9b0dc11b43b83a90bf4",
+    "sheet": "review/life03-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.037,
+      "right shoulder spread": 0.037,
+      "left elbow spread": 0.119,
+      "right elbow spread": 0.096,
+      "left wrist spread": 0.079,
+      "right wrist spread": 0.102,
+      "left hip spread": 0.085,
+      "right hip spread": 0.137,
+      "upper arm ratio": 1.095,
+      "upper arm reach": 0.691,
+      "forearm ratio": 2.08,
+      "forearm reach": 0.625
+    },
+    "flags": [
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Rim supports sitter with legs aligned into spring",
+      "anatomy": "Far sleeve comes towards viewer behind the crossing wrist on the knee",
+      "hands": "Both hands lie on the skirt above the waterline",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Bath silk surrounded by water and floating fabric",
+      "story": "What She Thinks About in the Bath / *A message arrives by mist: a single coil of cloud that wraps your wrist and tugs, gently, toward the spring pavilion.* *Inside, Yun Xi sits o",
+      "motion": "Preserve contact and limit the loose hair region. Both hands lie on the skirt above the waterline",
+      "resolve": {
+        "forearm ratio": "Far sleeve comes towards viewer behind the crossing wrist on the knee"
+      }
+    }
+  },
+  {
+    "id": "life03b",
+    "file": "life03b.png",
+    "digest": "a5d467294921959c72a3fccf584e38bbda5ff7313a6c6f3f4f4d6e074b4fc798",
+    "key": "7ddabf4c4c5b8f9e956e01b84cbef60d7b9f2686c4c6ac838871a76bab47560f",
+    "sheet": "review/life03b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.048,
+      "right shoulder spread": 0.056,
+      "left elbow spread": 0.125,
+      "right elbow spread": 0.048,
+      "left wrist spread": 0.313,
+      "right wrist spread": 0.618,
+      "left hip spread": 0.21,
+      "right hip spread": 0.295,
+      "upper arm ratio": 1.045,
+      "upper arm reach": 0.726,
+      "forearm ratio": 2.651,
+      "forearm reach": 0.458
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "check",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "major",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Upright in water with torso partly immersed",
+      "anatomy": "Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+      "hands": "Hands concealed under water and fabric",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Bath silk surrounded by water and floating fabric",
+      "story": "What She Thinks About in the Bath / *The mist thickens until the pavilion's lanterns are soft blurs. She stands waist-deep in the spring, the thin robe clinging, and lifts her ch",
+      "motion": "Preserve contact and limit the loose hair region. Hands concealed under water and fabric",
+      "resolve": {
+        "left elbow": "Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+        "left wrist": "Hands concealed under water and fabric. Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+        "left wrist spread": "Hands concealed under water and fabric. Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+        "right wrist": "Hands concealed under water and fabric. Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+        "right wrist spread": "Hands concealed under water and fabric. Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists",
+        "left hip": "Upright in water with torso partly immersed / Bath silk surrounded by water and floating fabric",
+        "right hip": "Upright in water with torso partly immersed / Bath silk surrounded by water and floating fabric",
+        "right hip spread": "Upright in water with torso partly immersed / Bath silk surrounded by water and floating fabric",
+        "forearm ratio": "Revised waterline cuts off both arms at cuffs. Reflections do not extend wrists"
+      }
+    }
+  },
+  {
+    "id": "life04",
+    "file": "previous/yunxi_life04.webp",
+    "digest": "044101300a51c3785c66c293fc2933d980e67b690399de405b77184c7987800c",
+    "key": "e318e167741c1e52d8630831265fa5bfcf1fa7cbea2f01e91ebfd6d61bf9d60f",
+    "sheet": "review/life04-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.054,
+      "right shoulder spread": 0.039,
+      "left elbow spread": 0.085,
+      "right elbow spread": 0.105,
+      "left wrist spread": 0.094,
+      "right wrist spread": 0.197,
+      "left hip spread": 0.162,
+      "right hip spread": 0.171,
+      "upper arm ratio": 1.012,
+      "upper arm reach": 0.534,
+      "forearm ratio": 10.461,
+      "forearm reach": 0.563
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing on ledge with crossed arms",
+      "anatomy": "Detector collapses two overlapping forearms. Opposite hands visibly return to upper sleeves at either end of the X",
+      "hands": "Two sets of fingers nest against opposite sleeves",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Blue gauze and layered hanging sleeves on the terrace",
+      "story": "The Girl Who Wants the Mist / *The top terrace at dusk. Below, a terrace girl of nineteen is practising the mist-step alone, falling, rising, falling.* *Yun Xi watches with",
+      "motion": "Preserve contact and limit the loose hair region. Two sets of fingers nest against opposite sleeves",
+      "resolve": {
+        "left elbow": "Detector collapses two overlapping forearms. Opposite hands visibly return to upper sleeves at either end of the X",
+        "left wrist": "Two sets of fingers nest against opposite sleeves. Detector collapses two overlapping forearms. Opposite hands visibly return to upper sleeves at either end of the X",
+        "right wrist": "Two sets of fingers nest against opposite sleeves. Detector collapses two overlapping forearms. Opposite hands visibly return to upper sleeves at either end of the X",
+        "left hip": "Standing on ledge with crossed arms / Blue gauze and layered hanging sleeves on the terrace",
+        "right hip": "Standing on ledge with crossed arms / Blue gauze and layered hanging sleeves on the terrace",
+        "forearm ratio": "Detector collapses two overlapping forearms. Opposite hands visibly return to upper sleeves at either end of the X"
+      }
+    }
+  },
+  {
+    "id": "life04b",
+    "file": "life04b.png",
+    "digest": "72c33a5afbefcd886b8131a139bbd7f23bdc1762ade47ce22e9e86541fcaab06",
+    "key": "f76b78b6a7b66384fd501f5a3140fd1589d601138074e269da1ba3198dcbfb1e",
+    "sheet": "review/life04b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.365,
+      "right shoulder spread": 0.091,
+      "left elbow spread": 0.656,
+      "right elbow spread": 0.102,
+      "left wrist spread": 0.635,
+      "right wrist spread": 0.579,
+      "left hip spread": 0.477,
+      "right hip spread": 0.22,
+      "upper arm ratio": 1.045,
+      "upper arm reach": 0.726,
+      "forearm ratio": 1.516,
+      "forearm reach": 0.556
+    },
+    "flags": [
+      {
+        "key": "left shoulder",
+        "level": "uncertain",
+        "detail": "Trace left shoulder manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left shoulder spread",
+        "level": "check",
+        "detail": "Locate left shoulder from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow spread",
+        "level": "major",
+        "detail": "Locate left elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "major",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "major",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "major",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "check",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on parapet, near palm directly on stone",
+      "anatomy": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+      "hands": "Palm rests flat with fingers curling over the parapet",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Blue gauze and layered hanging sleeves on the terrace",
+      "story": "The Girl Who Wants the Mist / *She sits on the terrace wall.* “I have been thinking of something larger than one girl.” *She speaks slowly, as if laying out a long-planned ",
+      "motion": "Preserve contact and limit the loose hair region. Palm rests flat with fingers curling over the parapet",
+      "resolve": {
+        "left shoulder": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left shoulder spread": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left elbow": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left elbow spread": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left wrist": "Palm rests flat with fingers curling over the parapet. Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left wrist spread": "Palm rests flat with fingers curling over the parapet. Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "right wrist": "Palm rests flat with fingers curling over the parapet. Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "right wrist spread": "Palm rests flat with fingers curling over the parapet. Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist",
+        "left hip": "Seated on parapet, near palm directly on stone / Blue gauze and layered hanging sleeves on the terrace",
+        "left hip spread": "Seated on parapet, near palm directly on stone / Blue gauze and layered hanging sleeves on the terrace",
+        "right hip": "Seated on parapet, near palm directly on stone / Blue gauze and layered hanging sleeves on the terrace",
+        "forearm ratio": "Turn obscures far shoulder and arm. Near elbow follows line of silk towards supporting wrist"
+      }
+    }
+  },
+  {
+    "id": "life05a",
+    "file": "life05a.png",
+    "digest": "7a7fe79db0f01ee539b5a61007aa34d1f5474c163e96f2a30f8620c164ed9c82",
+    "key": "9b69c6ff7899a64e6df802aa1fc3bab6d2495a8a8520cc860319f8195be84b1a",
+    "sheet": "review/life05a-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.055,
+      "right shoulder spread": 0.024,
+      "left elbow spread": 0.086,
+      "right elbow spread": 0.126,
+      "left wrist spread": 0.181,
+      "right wrist spread": 0.047,
+      "left hip spread": 0.239,
+      "right hip spread": 0.407,
+      "upper arm ratio": 1.224,
+      "upper arm reach": 0.797,
+      "forearm ratio": 2.738,
+      "forearm reach": 0.544
+    },
+    "flags": [
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on steps, page supported on thigh",
+      "anatomy": "One arm ends under page, other emerges over raised knee. Far wrist obscured by paper",
+      "hands": "Visible hand steadies lower paper edge",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pale gold embroidery against the blue, letter in hand",
+      "story": "A Letter in Falling Handwriting / *A letter, delivered by a nervous terrace boy. The handwriting slopes downhill, line after line, like a child's.* *Yun Xi reads it on the pavi",
+      "motion": "Preserve contact and limit the loose hair region. Visible hand steadies lower paper edge",
+      "resolve": {
+        "left wrist": "Visible hand steadies lower paper edge. One arm ends under page, other emerges over raised knee. Far wrist obscured by paper",
+        "right hip spread": "Seated on steps, page supported on thigh / Pale gold embroidery against the blue, letter in hand",
+        "forearm ratio": "One arm ends under page, other emerges over raised knee. Far wrist obscured by paper"
+      }
+    }
+  },
+  {
+    "id": "life05",
+    "file": "previous/yunxi_life05.webp",
+    "digest": "4e266b253e2cb78c4582c2c3df2f09a7781b30512242d166f4273f176eaa7ddb",
+    "key": "9c8fd066d8e837a16f4cd26c14ac6a6be9b1aacf8e135680dd692b62cda72003",
+    "sheet": "review/life05-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.105,
+      "right shoulder spread": 0.074,
+      "left elbow spread": 0.141,
+      "right elbow spread": 0.209,
+      "left wrist spread": 0.064,
+      "right wrist spread": 0.068,
+      "left hip spread": 0.24,
+      "right hip spread": 0.732,
+      "upper arm ratio": 1.367,
+      "upper arm reach": 0.826,
+      "forearm ratio": 5.319,
+      "forearm reach": 0.775
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "major",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Page rests on raised knee beneath brush",
+      "anatomy": "Writing elbow bends up from robe, shorter far limb estimate terminates at the occluding page",
+      "hands": "Near fingers grip brush. Supporting fingertips just visible under paper",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Pale gold embroidery against the blue, letter in hand",
+      "story": "A Letter in Falling Handwriting / *She takes up the brush.* “I will answer him now, while I am brave.” *The brush hovers.* “Shall I tell him to come?”",
+      "motion": "Preserve contact and limit the loose hair region. Near fingers grip brush. Supporting fingertips just visible under paper",
+      "resolve": {
+        "left elbow": "Writing elbow bends up from robe, shorter far limb estimate terminates at the occluding page",
+        "left hip spread": "Page rests on raised knee beneath brush / Pale gold embroidery against the blue, letter in hand",
+        "right hip": "Page rests on raised knee beneath brush / Pale gold embroidery against the blue, letter in hand",
+        "right hip spread": "Page rests on raised knee beneath brush / Pale gold embroidery against the blue, letter in hand",
+        "upper arm ratio": "Writing elbow bends up from robe, shorter far limb estimate terminates at the occluding page",
+        "forearm ratio": "Writing elbow bends up from robe, shorter far limb estimate terminates at the occluding page"
+      }
+    }
+  },
+  {
+    "id": "life06a",
+    "file": "life06a.png",
+    "digest": "373f8a6b3278f0f4ef548c2cec42aa9e4e070bb0593720f01a3a4216f04f3cc1",
+    "key": "bc057ca7651753fbc409193fbd25471ed38891b3185ce632bda0bee63a80da7f",
+    "sheet": "review/life06a-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.188,
+      "right shoulder spread": 0.042,
+      "left elbow spread": 0.179,
+      "right elbow spread": 0.054,
+      "left wrist spread": 1.055,
+      "right wrist spread": 0.056,
+      "left hip spread": 0.278,
+      "right hip spread": 0.28,
+      "upper arm ratio": 1.416,
+      "upper arm reach": 0.67,
+      "forearm ratio": 1.212,
+      "forearm reach": 0.717
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "major",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing in front of wagon carrying blanket across torso",
+      "anatomy": "Far elbow behind bundle with palm wrapping over it, near arm bends underneath and takes weight",
+      "hands": "Top hand rests below hair and bottom hand cups quilt",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "High collar, practical long blue sleeves and bound hair",
+      "story": "Children of the Velvet Abyss / *The war in the Velvet Abyss has spilled its children north. You find Yun Xi at the valley mouth, sleeves rolled to the elbow, lifting a horne",
+      "motion": "Preserve contact and limit the loose hair region. Top hand rests below hair and bottom hand cups quilt",
+      "resolve": {
+        "left elbow": "Far elbow behind bundle with palm wrapping over it, near arm bends underneath and takes weight",
+        "left wrist spread": "Top hand rests below hair and bottom hand cups quilt. Far elbow behind bundle with palm wrapping over it, near arm bends underneath and takes weight",
+        "left hip": "Standing in front of wagon carrying blanket across torso / High collar, practical long blue sleeves and bound hair",
+        "left hip spread": "Standing in front of wagon carrying blanket across torso / High collar, practical long blue sleeves and bound hair",
+        "right hip": "Standing in front of wagon carrying blanket across torso / High collar, practical long blue sleeves and bound hair",
+        "right hip spread": "Standing in front of wagon carrying blanket across torso / High collar, practical long blue sleeves and bound hair",
+        "upper arm ratio": "Far elbow behind bundle with palm wrapping over it, near arm bends underneath and takes weight"
+      }
+    }
+  },
+  {
+    "id": "life06b",
+    "file": "life06b.png",
+    "digest": "840ce4b11b16dee5ef77290420e807e89a6c8bc1f057ee00c6654b14a14bef12",
+    "key": "e36c68566af35baa998f82bfdb7dec3c392fa3aed93b7534c4a6b51bcaf01d28",
+    "sheet": "review/life06b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.081,
+      "right shoulder spread": 0.072,
+      "left elbow spread": 0.113,
+      "right elbow spread": 0.106,
+      "left wrist spread": 0.051,
+      "right wrist spread": 0.257,
+      "left hip spread": 0.103,
+      "right hip spread": 0.159,
+      "upper arm ratio": 1.011,
+      "upper arm reach": 0.562,
+      "forearm ratio": 1.274,
+      "forearm reach": 0.361
+    },
+    "flags": [
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "check",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Sitting on wooden bench, elbows on knees",
+      "anatomy": "Near forearm along knees, second passes over with relaxed dangling wrist",
+      "hands": "Two wrists end on opposite sides of the crossed forearms",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "High collar, practical long blue sleeves and bound hair",
+      "story": "Children of the Velvet Abyss / *Evening. Forty-one children asleep in the old drying sheds that will one day be her school. Yun Xi sits by the brazier, staring at the coals.",
+      "motion": "Preserve contact and limit the loose hair region. Two wrists end on opposite sides of the crossed forearms",
+      "resolve": {
+        "right wrist": "Two wrists end on opposite sides of the crossed forearms. Near forearm along knees, second passes over with relaxed dangling wrist",
+        "right wrist spread": "Two wrists end on opposite sides of the crossed forearms. Near forearm along knees, second passes over with relaxed dangling wrist",
+        "right hip": "Sitting on wooden bench, elbows on knees / High collar, practical long blue sleeves and bound hair"
+      }
+    }
+  },
+  {
+    "id": "life06",
+    "file": "life06.png",
+    "digest": "010c7b5256e33a7091df3e614e8ae696bbf46493993d60160a4081d67e013092",
+    "key": "099fe88ed5a51991ac53c1ca0e87e89fea31b75dc55291747c27442803720658",
+    "sheet": "review/life06-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.229,
+      "right shoulder spread": 0.05,
+      "left elbow spread": 0.424,
+      "right elbow spread": 0.041,
+      "left wrist spread": 0.354,
+      "right wrist spread": 0.028,
+      "left hip spread": 0.214,
+      "right hip spread": 0.226,
+      "upper arm ratio": 1.647,
+      "upper arm reach": 0.645,
+      "forearm ratio": 3.184,
+      "forearm reach": 0.559
+    },
+    "flags": [
+      {
+        "key": "left shoulder",
+        "level": "uncertain",
+        "detail": "Trace left shoulder manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left elbow spread",
+        "level": "check",
+        "detail": "Locate left elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "check",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Bench and lap support sleeping child",
+      "anatomy": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+      "hands": "One palm stabilizes the upper quilt and one rests below",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "High collar, practical long blue sleeves and bound hair",
+      "story": "Children of the Velvet Abyss / *Mei'er has crept out of the sheds and climbed into Yun Xi's lap, horn and all, and fallen asleep there.* *Yun Xi doesn't move.* “I said once ",
+      "motion": "Preserve contact and limit the loose hair region. One palm stabilizes the upper quilt and one rests below",
+      "resolve": {
+        "left shoulder": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "left elbow": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "left elbow spread": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "left wrist": "One palm stabilizes the upper quilt and one rests below. Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "left wrist spread": "One palm stabilizes the upper quilt and one rests below. Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "left hip": "Bench and lap support sleeping child / High collar, practical long blue sleeves and bound hair",
+        "right hip": "Bench and lap support sleeping child / High collar, practical long blue sleeves and bound hair",
+        "upper arm ratio": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist",
+        "forearm ratio": "Far upper arm behind the quilt. Top cuff returns over fabric, near elbow level with the waist"
+      }
+    }
+  },
+  {
+    "id": "life07a",
+    "file": "life07a.png",
+    "digest": "c59b6a8508b70b423a301931c9858b168a29bb505aff271e07d399e3971f70ac",
+    "key": "636712cf595b4378fd4f892cb3ea768af1beda15a73513e0d3e21371dc3283c6",
+    "sheet": "review/life07a-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.049,
+      "right shoulder spread": 0.098,
+      "left elbow spread": 0.058,
+      "right elbow spread": 0.106,
+      "left wrist spread": 0.144,
+      "right wrist spread": 0.074,
+      "left hip spread": 0.192,
+      "right hip spread": 0.224,
+      "upper arm ratio": 1.165,
+      "upper arm reach": 0.695,
+      "forearm ratio": 1.796,
+      "forearm reach": 0.508
+    },
+    "flags": [
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing in fur mantle at frozen pools",
+      "anatomy": "Forearms angle inward. Rear wrist is under the hand at centre, hips beneath skirt",
+      "hands": "Two hands crossed below the belt",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Frost colours and pearls, sharp then softened",
+      "story": "The Temperature of a Quarrel / *You return from the Upper Citadel. Yun Xi is waiting at the top of the terraces, and the air around her is so cold the lotus pools have froze",
+      "motion": "Preserve contact and limit the loose hair region. Two hands crossed below the belt",
+      "resolve": {
+        "left wrist": "Two hands crossed below the belt. Forearms angle inward. Rear wrist is under the hand at centre, hips beneath skirt",
+        "left hip": "Standing in fur mantle at frozen pools / Frost colours and pearls, sharp then softened",
+        "right hip": "Standing in fur mantle at frozen pools / Frost colours and pearls, sharp then softened",
+        "forearm ratio": "Forearms angle inward. Rear wrist is under the hand at centre, hips beneath skirt"
+      }
+    }
+  },
+  {
+    "id": "life07",
+    "file": "previous/yunxi_life07.webp",
+    "digest": "0be2eae0364f9c05fba677fa551bd71a0d572d9b7a72020fac0f857ae28e7458",
+    "key": "f13864d08f1b16cd15d808b606d833c01e2f2c8ffef5e767a81f99f525bb1616",
+    "sheet": "review/life07-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.036,
+      "right shoulder spread": 0.065,
+      "left elbow spread": 0.152,
+      "right elbow spread": 0.089,
+      "left wrist spread": 0.041,
+      "right wrist spread": 0.026,
+      "left hip spread": 0.106,
+      "right hip spread": 0.092,
+      "upper arm ratio": 1.566,
+      "upper arm reach": 0.696,
+      "forearm ratio": 1.142,
+      "forearm reach": 0.574
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated on stone overlooking ice",
+      "anatomy": "Arm under chin foreshortened behind raised knee, other runs across lap from fur cuff",
+      "hands": "Cheek rests on curled fingers, lower hand on knee",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Frost colours and pearls, sharp then softened",
+      "story": "The Temperature of a Quarrel / *She turns away toward the frozen pools.* “You told me Patriarch Cang was your first disciple.” *Her breath fogs.* “That you raised him, and t",
+      "motion": "Preserve contact and limit the loose hair region. Cheek rests on curled fingers, lower hand on knee",
+      "resolve": {
+        "left elbow": "Arm under chin foreshortened behind raised knee, other runs across lap from fur cuff",
+        "left hip": "Seated on stone overlooking ice / Frost colours and pearls, sharp then softened",
+        "right hip": "Seated on stone overlooking ice / Frost colours and pearls, sharp then softened",
+        "upper arm ratio": "Arm under chin foreshortened behind raised knee, other runs across lap from fur cuff"
+      }
+    }
+  },
+  {
+    "id": "life08",
+    "file": "life08.png",
+    "digest": "67d64d6e683fa203ebd62c86a857491e6817199f41d103741250abf7078a61bf",
+    "key": "b4b99cd0ac9520c08568c086f1a3e4bcf2e976c573717f0e606fe9989425681b",
+    "sheet": "review/life08-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.022,
+      "right shoulder spread": 0.018,
+      "left elbow spread": 0.148,
+      "right elbow spread": 0.059,
+      "left wrist spread": 0.052,
+      "right wrist spread": 0.195,
+      "left hip spread": 0.127,
+      "right hip spread": 0.238,
+      "upper arm ratio": 1.142,
+      "upper arm reach": 0.68,
+      "forearm ratio": 3.701,
+      "forearm reach": 0.621
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated by brazier, thighs below seed bowl",
+      "anatomy": "Far elbow draped and largely hidden behind pod. Forearms converge at one seed",
+      "hands": "Pinching fingers at the split shell, hands clear of fire",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Private autumn silks with embroidered lace and bare shoulders",
+      "story": "Lotus Seeds, the Second Autumn / *Late autumn, a year after the terrace. The valley smells of woodsmoke and roasting seeds. Yun Xi has set the small brazier in the pavilion, e",
+      "motion": "Preserve contact and limit the loose hair region. Pinching fingers at the split shell, hands clear of fire",
+      "resolve": {
+        "left elbow": "Far elbow draped and largely hidden behind pod. Forearms converge at one seed",
+        "left hip": "Seated by brazier, thighs below seed bowl / Private autumn silks with embroidered lace and bare shoulders",
+        "right hip": "Seated by brazier, thighs below seed bowl / Private autumn silks with embroidered lace and bare shoulders",
+        "forearm ratio": "Far elbow draped and largely hidden behind pod. Forearms converge at one seed"
+      }
+    }
+  },
+  {
+    "id": "life08b",
+    "file": "life08b.png",
+    "digest": "f178400d8ed5357e12e255ad7618b1b364981c19dc43bc9cbd181816bf233add",
+    "key": "a42e78eff9483c33906121d6fe1246d701a0a8411e44a6fae7299aa2cf8020a2",
+    "sheet": "review/life08b-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.038,
+      "right shoulder spread": 0.024,
+      "left elbow spread": 0.042,
+      "right elbow spread": 0.091,
+      "left wrist spread": 0.108,
+      "right wrist spread": 0.044,
+      "left hip spread": 0.081,
+      "right hip spread": 0.152,
+      "upper arm ratio": 1.102,
+      "upper arm reach": 0.553,
+      "forearm ratio": 1.387,
+      "forearm reach": 0.484
+    },
+    "flags": [
+      {
+        "key": "forearm ratio",
+        "level": "check",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing in robe with weight slightly offset",
+      "anatomy": "One elbow flexed into folds, the other arm hanging freely hence unequal projected lengths",
+      "hands": "One hand gathers dress at hip and the other hangs at her side",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Private autumn silks with embroidered lace and bare shoulders",
+      "story": "Lotus Seeds, the Second Autumn / *She stands before you in the brazier's glow, the robe slipping, her pale eyes very steady.* “On the terrace a year ago I told you I had decid",
+      "motion": "Preserve contact and limit the loose hair region. One hand gathers dress at hip and the other hangs at her side",
+      "resolve": {
+        "forearm ratio": "One elbow flexed into folds, the other arm hanging freely hence unequal projected lengths"
+      }
+    }
+  },
+  {
+    "id": "life08c",
+    "file": "life08c.png",
+    "digest": "af45b2e017ad5a24607d3aebdc727190d6f816af02cd7b76a446653aab4439af",
+    "key": "35949d9e46e9a02a485f53eaf7130d86616182f0b539ebc2fbfb8007dcb94dc9",
+    "sheet": "review/life08c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.023,
+      "right shoulder spread": 0.034,
+      "left elbow spread": 0.114,
+      "right elbow spread": 0.05,
+      "left wrist spread": 0.299,
+      "right wrist spread": 0.009,
+      "left hip spread": 0.153,
+      "right hip spread": 0.197,
+      "upper arm ratio": 1.217,
+      "upper arm reach": 0.772,
+      "forearm ratio": 2.233,
+      "forearm reach": 0.506
+    },
+    "flags": [
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist spread",
+        "level": "check",
+        "detail": "Locate left wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Reclined into cushion with folded cloth across lap",
+      "anatomy": "Far arm concealed by cushion and crop. Near sleeve ends at visible bent forearm",
+      "hands": "Relaxed hand on folded navy fabric",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Private autumn silks with embroidered lace and bare shoulders",
+      "story": "Lotus Seeds, the Second Autumn / *The brazier has burned low. Her hair is unpinned and spread across the cushions; her mist has drawn every curtain in the pavilion.* “A year a",
+      "motion": "Preserve contact and limit the loose hair region. Relaxed hand on folded navy fabric",
+      "resolve": {
+        "left wrist": "Relaxed hand on folded navy fabric. Far arm concealed by cushion and crop. Near sleeve ends at visible bent forearm",
+        "left wrist spread": "Relaxed hand on folded navy fabric. Far arm concealed by cushion and crop. Near sleeve ends at visible bent forearm",
+        "left hip": "Reclined into cushion with folded cloth across lap / Private autumn silks with embroidered lace and bare shoulders",
+        "forearm ratio": "Far arm concealed by cushion and crop. Near sleeve ends at visible bent forearm"
+      }
+    }
+  },
+  {
+    "id": "life09",
+    "file": "previous/yunxi_life09.webp",
+    "digest": "d119d572b18ce362f82ad0b69af0d580d38a2fb77891feee3d63208c7b73a965",
+    "key": "8c9647ffbb2e6bd0fbb764c783b6a3b62f4fa3d0cc64e260279a865418f3ae84",
+    "sheet": "review/life09-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.03,
+      "right shoulder spread": 0.039,
+      "left elbow spread": 0.09,
+      "right elbow spread": 0.051,
+      "left wrist spread": 0.057,
+      "right wrist spread": 0.06,
+      "left hip spread": 0.169,
+      "right hip spread": 0.19,
+      "upper arm ratio": 1.589,
+      "upper arm reach": 0.734,
+      "forearm ratio": 1.581,
+      "forearm reach": 0.534
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "check",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Body supported beside stele, knee raised",
+      "anatomy": "Far arm extends to stone with elbow lost in long sleeve, near forearm returns on knee",
+      "hands": "Near fingers drape over knee, other palm touches inscription",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Silver and jade with cool translucent layers",
+      "story": "The Sword-Saint Whose Name Was Forgotten / *The Starfall Oracle has spoken: your erased past life, laid bare. When you come home, Yun Xi is standing before the oldest stele on the lowes",
+      "motion": "Preserve contact and limit the loose hair region. Near fingers drape over knee, other palm touches inscription",
+      "resolve": {
+        "left elbow": "Far arm extends to stone with elbow lost in long sleeve, near forearm returns on knee",
+        "left hip": "Body supported beside stele, knee raised / Silver and jade with cool translucent layers",
+        "right hip": "Body supported beside stele, knee raised / Silver and jade with cool translucent layers",
+        "upper arm ratio": "Far arm extends to stone with elbow lost in long sleeve, near forearm returns on knee",
+        "forearm ratio": "Far arm extends to stone with elbow lost in long sleeve, near forearm returns on knee"
+      }
+    }
+  },
+  {
+    "id": "life09c",
+    "file": "life09c.png",
+    "digest": "fca0ab2fcb344b709ebbdcb17ae7366d987686bdc707966c232760fbaeeaaf65",
+    "key": "12c1ae1672e8810188666fc0eb9624a0b8d8306d8773de21af23e9307d68473b",
+    "sheet": "review/life09c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.042,
+      "right shoulder spread": 0.041,
+      "left elbow spread": 0.205,
+      "right elbow spread": 0.07,
+      "left wrist spread": 0.077,
+      "right wrist spread": 0.048,
+      "left hip spread": 0.288,
+      "right hip spread": 0.289,
+      "upper arm ratio": 1.08,
+      "upper arm reach": 0.477,
+      "forearm ratio": 2.483,
+      "forearm reach": 0.274
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Forward facing with waist largely covered by sash",
+      "anatomy": "One arm extends directly into camera, far arm inside folds. Strong perspective visible at open palm",
+      "hands": "Single offering hand beneath engraving tool",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Silver and jade with cool translucent layers",
+      "story": "The Sword-Saint Whose Name Was Forgotten / *Night. She stands before the stele with a mason's chisel in one hand, which she has evidently borrowed from someone, and holds like a teacup.",
+      "motion": "Preserve contact and limit the loose hair region. Single offering hand beneath engraving tool",
+      "resolve": {
+        "left elbow": "One arm extends directly into camera, far arm inside folds. Strong perspective visible at open palm",
+        "right elbow": "One arm extends directly into camera, far arm inside folds. Strong perspective visible at open palm",
+        "left wrist": "Single offering hand beneath engraving tool. One arm extends directly into camera, far arm inside folds. Strong perspective visible at open palm",
+        "left hip": "Forward facing with waist largely covered by sash / Silver and jade with cool translucent layers",
+        "left hip spread": "Forward facing with waist largely covered by sash / Silver and jade with cool translucent layers",
+        "right hip": "Forward facing with waist largely covered by sash / Silver and jade with cool translucent layers",
+        "right hip spread": "Forward facing with waist largely covered by sash / Silver and jade with cool translucent layers",
+        "forearm ratio": "One arm extends directly into camera, far arm inside folds. Strong perspective visible at open palm"
+      }
+    }
+  },
+  {
+    "id": "life10",
+    "file": "life10.png",
+    "digest": "846175754472b61c76ecff589abb794a4c3c8d6168b934632bd369f631f089df",
+    "key": "a13911eabdd038795d4fb282bb7e00eaaf7fe3eaed253cddaba3676fce9a77a3",
+    "sheet": "review/life10-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.046,
+      "right shoulder spread": 0.153,
+      "left elbow spread": 0.097,
+      "right elbow spread": 0.201,
+      "left wrist spread": 0.085,
+      "right wrist spread": 0.05,
+      "left hip spread": 0.156,
+      "right hip spread": 0.205,
+      "upper arm ratio": 1.065,
+      "upper arm reach": 0.574,
+      "forearm ratio": 1.043,
+      "forearm reach": 0.449
+    },
+    "flags": [
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Standing with back turned on staircase",
+      "anatomy": "One arm each side of low back dress, elbows inside long draped outer sleeves",
+      "hands": "Two relaxed hands emerging at edges of gown",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Guardian white, pearl shoulder chains against the eclipse",
+      "story": "The Echo on the Terraces / *The Crimson Eclipse has torn the sky, and Heaven is answering with Echoes: every Son of Destiny resurrected as the perfect hero the Script fi",
+      "motion": "Preserve contact and limit the loose hair region. Two relaxed hands emerging at edges of gown",
+      "resolve": {
+        "right elbow": "One arm each side of low back dress, elbows inside long draped outer sleeves",
+        "left hip": "Standing with back turned on staircase / Guardian white, pearl shoulder chains against the eclipse",
+        "right hip": "Standing with back turned on staircase / Guardian white, pearl shoulder chains against the eclipse"
+      }
+    }
+  },
+  {
+    "id": "life10c",
+    "file": "life10c.png",
+    "digest": "ebf18298c7e30dbcd3478c75fddf3e17670461467b2f65af2c130f7955f9fa3e",
+    "key": "e741f65e2cfd2a5bf152000b0acce9f7de94fa5c7f409388649ca37cf7d1f715",
+    "sheet": "review/life10c-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.069,
+      "right shoulder spread": 0.088,
+      "left elbow spread": 0.21,
+      "right elbow spread": 0.303,
+      "left wrist spread": 0.058,
+      "right wrist spread": 0.211,
+      "left hip spread": 0.154,
+      "right hip spread": 0.221,
+      "upper arm ratio": 1.113,
+      "upper arm reach": 0.738,
+      "forearm ratio": 1.135,
+      "forearm reach": 0.528
+    },
+    "flags": [
+      {
+        "key": "left elbow",
+        "level": "uncertain",
+        "detail": "Trace left elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right elbow spread",
+        "level": "check",
+        "detail": "Locate right elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "support": "Seated or kneeling against the stone ledge with broken ring in front",
+      "anatomy": "Elbows hang inside the slack sleeves, both forearms angle up and back into chest",
+      "hands": "One hand cups the opposite wrist, fingertips on sternum",
+      "identity": "Black waves, tapered jaw and consistent eye shape. Hairline and brows reviewed against the guardian.",
+      "style": "Soft mineral landscape behind finer edging on silk and hair.",
+      "wardrobe": "Guardian white, pearl shoulder chains against the eclipse",
+      "story": "The Echo on the Terraces / *It is over. The Echo is ice and then mist and then nothing; the ring lies cracked on the ninetieth step. Yun Xi stands over it, breathing har",
+      "motion": "Preserve contact and limit the loose hair region. One hand cups the opposite wrist, fingertips on sternum",
+      "resolve": {
+        "left elbow": "Elbows hang inside the slack sleeves, both forearms angle up and back into chest",
+        "right elbow": "Elbows hang inside the slack sleeves, both forearms angle up and back into chest",
+        "right elbow spread": "Elbows hang inside the slack sleeves, both forearms angle up and back into chest",
+        "right wrist": "One hand cups the opposite wrist, fingertips on sternum. Elbows hang inside the slack sleeves, both forearms angle up and back into chest",
+        "right hip": "Seated or kneeling against the stone ledge with broken ring in front / Guardian white, pearl shoulder chains against the eclipse"
+      }
+    }
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "id": "t03",
+    "file": "t03.png",
+    "digest": "5aa148bbd28381e649741cc9fac5e66f02cf372803323239f8160a41469e18b3",
+    "key": "fba6d2d8529bf3ddced54d6e288f5981a2f257b4ea20fc5e212d04766633398b",
+    "sheet": "review/t03-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.034,
+      "right shoulder spread": 0.12,
+      "left elbow spread": 0.084,
+      "right elbow spread": 0.146,
+      "left wrist spread": 0.074,
+      "right wrist spread": 0.569,
+      "left hip spread": 0.285,
+      "right hip spread": 0.193,
+      "upper arm ratio": 1.12,
+      "upper arm reach": 0.732,
+      "forearm ratio": 5.5,
+      "forearm reach": 0.47
+    },
+    "flags": [
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist spread",
+        "level": "major",
+        "detail": "Locate right wrist from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "left hip spread",
+        "level": "check",
+        "detail": "Locate left hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "identity": "Downcast almond eyes, small chin and jade leaf match the reference at a different angle.",
+      "support": "Seated into a carved chair. Raised knee lies under skirt folds.",
+      "anatomy": "Near shoulder follows the tassels to a bent elbow under drapery. Opposite sleeve emerges behind the paper.",
+      "hands": "Separate grips on two paper corners. Curled fingers pass in front, thumbs hidden by the page.",
+      "wardrobe": "Pearl chains hang from the same jade mounts, embroidered cuff borders turn under the wrists.",
+      "style": "Curtain, chair and distant falls separate in value. Red wax below the open letter.",
+      "story": "The rim now frosts while she reads the opened letter.",
+      "motion": "Keep the hand grips stationary, let light pass through the ice.",
+      "resolve": {
+        "right elbow": "Obscured behind the page and silk. The lower sleeve continues to the right of the chair arm on viewer left.",
+        "right wrist": "The hand at the lower left corner connects to a separate, turned cuff.",
+        "right wrist spread": "Both proof crops land on the same hand. Inspected the other grip separately in the full painting.",
+        "left hip spread": "The skirt and chair hide the seated pelvis beneath the sash.",
+        "forearm ratio": "The landmark pair shares a single grip in the proof. The far arm points toward us under the letter, the near one crosses the lap."
+      }
+    }
+  },
+  {
+    "id": "t06",
+    "file": "t06.png",
+    "digest": "47eb95d56bd6d0f8a0f261954f1784c7267e2bf64a6cf26658303e0f26c89057",
+    "key": "956755a0e3684d166cbfbfe9c957e3e2600e204ff82c2a1edade518a026eeb2f",
+    "sheet": "review/t06-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.04,
+      "right shoulder spread": 0.059,
+      "left elbow spread": 0.05,
+      "right elbow spread": 0.07,
+      "left wrist spread": 0.034,
+      "right wrist spread": 0.069,
+      "left hip spread": 0.117,
+      "right hip spread": 0.242,
+      "upper arm ratio": 1.402,
+      "upper arm reach": 0.729,
+      "forearm ratio": 2.5,
+      "forearm reach": 0.489
+    },
+    "flags": [
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "upper arm ratio",
+        "level": "check",
+        "detail": "Compare both upper arms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "identity": "Frontal gaze and tapered jaw, triple mark and ear drops consistent.",
+      "support": "Right arm rests along her lap. Table-side elbow supported beside the cup.",
+      "anatomy": "Round shoulders and appropriately unequal apparent lengths with depth.",
+      "hands": "Resting fingers follow the knee, other hand meets the table clear of the saucer.",
+      "wardrobe": "Pale silk, jade clasp and layered pearls with warm rim light.",
+      "style": "Lower hands frame the embroidered skirt, timber reflections recede towards training racks.",
+      "story": "She watches her visitor, cup down and no steam.",
+      "motion": "Move free hair at left. Leave porcelain and fingertips in place.",
+      "resolve": {
+        "right hip spread": "The sitter's leg under folds rises toward the viewer, concealing the hip under the sash.",
+        "upper arm ratio": "The near elbow on the lap is below the opposite one propped up and receding into a sleeve on the table.",
+        "forearm ratio": "The table forearm comes almost directly forward out of its sleeve. The other crosses the skirt side to side."
+      }
+    }
+  },
+  {
+    "id": "t07",
+    "file": "t07.png",
+    "digest": "515c7744ab18f112a0e1aa6a0c4c4c52f2090efa8bebe2fc72d13ccf70a211c8",
+    "key": "cd3d0a6ee2442c0998475efc73b749b9a1a1474a09ff5e99675e65b764f48192",
+    "sheet": "review/t07-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.18,
+      "right shoulder spread": 0.169,
+      "left elbow spread": 0.286,
+      "right elbow spread": 0.051,
+      "left wrist spread": 0.166,
+      "right wrist spread": 0.074,
+      "left hip spread": 0.126,
+      "right hip spread": 0.101,
+      "upper arm ratio": 1.036,
+      "upper arm reach": 0.587,
+      "forearm ratio": 2.294,
+      "forearm reach": 0.523
+    },
+    "flags": [
+      {
+        "key": "left elbow spread",
+        "level": "check",
+        "detail": "Locate left elbow from both ends of the limb. Check contacts and hidden bends."
+      },
+      {
+        "key": "right elbow",
+        "level": "uncertain",
+        "detail": "Trace right elbow manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left wrist",
+        "level": "uncertain",
+        "detail": "Trace left wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right wrist",
+        "level": "uncertain",
+        "detail": "Trace right wrist manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "left hip",
+        "level": "uncertain",
+        "detail": "Trace left hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "right hip",
+        "level": "uncertain",
+        "detail": "Trace right hip manually. Check overlaps and sleeves."
+      },
+      {
+        "key": "forearm ratio",
+        "level": "major",
+        "detail": "Compare both forearms, allowing for perspective. Verify elbow or knee placement before redrawing."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "identity": "Profile reads from the same eye, nose, jaw, comb and hanging earring.",
+      "support": "Standing upright alongside the descending lane. Gown falls vertically.",
+      "anatomy": "Near upper arm descends behind its pearl chains, far arm masked by the torso.",
+      "hands": "Two nested hands visible in the magnified view between cuffs, with a coherent overlap.",
+      "wardrobe": "Blue chiffon streams to the right, embroidered hems turn at the clasp.",
+      "style": "Dusk silhouettes, warm frosted lamp, long stair vanishing point.",
+      "story": "She looks down the deserted path after Lin Feng leaves.",
+      "motion": "Restrict breeze to hair behind her. Hands remain still.",
+      "resolve": {
+        "left elbow spread": "Elbow position obscured under many folds below the near upper arm.",
+        "right elbow": "Far arm mostly behind the ribcage in profile. The sleeve on viewer left turns into the clasp.",
+        "left wrist": "Upper hand connects at the embroidered cuff on viewer right.",
+        "right wrist": "Lower hand runs underneath its partner from the plain far sleeve.",
+        "left hip": "One side silhouette beneath a flowing outer sleeve, hip landmarks not separable.",
+        "right hip": "Far hip hidden by gown and near side in strict profile.",
+        "forearm ratio": "Forward sleeve endpoints overlap in projection. Both hands meet low at the waist, elbows obscured."
+      }
+    }
+  },
+  {
+    "id": "t09",
+    "file": "t09.png",
+    "digest": "94f77bedefa4a81670c59fb5c1aac1ed843066d682fbfa3a7575a6045f1aefe5",
+    "key": "7d7633d88131856ac59c2c85426e9fc55805cc35145b861a3b8a800e00b37914",
+    "sheet": "review/t09-1.jpg",
+    "metrics": {
+      "left shoulder spread": 0.042,
+      "right shoulder spread": 0.029,
+      "left elbow spread": 0.109,
+      "right elbow spread": 0.039,
+      "left wrist spread": 0.058,
+      "right wrist spread": 0.061,
+      "left hip spread": 0.198,
+      "right hip spread": 0.286,
+      "upper arm ratio": 1.124,
+      "upper arm reach": 0.614,
+      "forearm ratio": 1.059,
+      "forearm reach": 0.33
+    },
+    "flags": [
+      {
+        "key": "right hip spread",
+        "level": "check",
+        "detail": "Locate right hip from both ends of the limb. Check contacts and hidden bends."
+      }
+    ],
+    "status": "cleared",
+    "decision": {
+      "verdict": "pass",
+      "identity": "Recognisable lifted gaze below silver comb, almond eyes and blue petal mark.",
+      "support": "Seated against chair with one forearm on the table and a hand on her knee.",
+      "anatomy": "Elbows step back into the cuffs, near wrist comes forward in perspective.",
+      "hands": "One grip follows the cylinder, opposite fingers curve over the knee.",
+      "wardrobe": "Pearls and highlights on fitted brocade separate cleanly against cool shelves.",
+      "style": "Warm lamp reflection gives the foreground table weight. Cool moonlight defines the face.",
+      "story": "The scroll is still closed under her palm with its blue seal attached.",
+      "motion": "No motion on either wrist, quiet lamp and rim light.",
+      "resolve": {
+        "right hip spread": "The opaque table physically masks the near hip. Skirt and sash converge in the chair behind the scroll."
+      }
+    }
+  }
+]

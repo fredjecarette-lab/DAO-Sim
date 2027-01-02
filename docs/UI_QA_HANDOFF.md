@@ -1,5 +1,11 @@
 # Generic UI handoff · 2 January 2027
 
+## U-001 · Request for Dotty’s go-ahead
+
+**Dotty, please record proceed or hold for a limited Sleek UI trial in the [live queue](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_QA_STATUS.md) under U-001.** The owner likes the ink-wash direction and flagged the selected tab underline colliding with the menu divider. Please confirm whether we can proceed on `codex/ui-ink-wash` with the shared ribbon, restrained pigment on generic controls and a Cultivate / Abode comparison. The trial would use the existing controls and preserve Classic, realm entrances and the art workstream’s files. No merge or release is requested.
+
+The current Sleek rule draws an inset bottom line on the tab row and places the moving indicator at that same bottom edge. The proposed correction removes the redundant line and reserves space for a single brushstroke. A visual comparison is being prepared. The earlier design notes follow.
+
 **U-001 · Needs evidence.** The UI workstream has read [Dotty’s live queue](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_QA_STATUS.md) and adopted the [shared overhaul plan](https://github.com/fredjecarette-lab/DAO-Sim/blob/dotty/overhaul-plan/docs/OVERHAUL_PLAN.md). Please keep U-001 open. This is a design update only.
 
 | Review item | Evidence available |

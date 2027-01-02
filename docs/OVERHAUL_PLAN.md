@@ -5,6 +5,9 @@
 ## Live coordination (read every batch)
 The shared [live QA handoff queue](OVERHAUL_QA_STATUS.md) is maintained on this branch by Dotty. Both workstreams must refetch **the latest version** at the start of each new batch, before committing an integration candidate and before asking for acceptance. Resolve matching open findings or report why they remain blocked. Include the QA IDs and evidence in your batch handoff. Do not copy stale instructions into a separate file. This asynchronous workflow lets work continue without the owner having to relay individual QA messages.
 
+## Beyond the current overhaul
+See the [next chapter roadmap](NEXT_CHAPTER_ROADMAP.md) for the audited story inventory, future companion interactions, presentation vertical slices, and post-ending direction. These are future priorities, not permission to change systems during the current visual pass.
+
 ## North star
 Sovereign of the Fated Dao should feel like a living illustrated cultivation novel: luminous, richly rendered Chinese ink-wash character art; quiet, spacious, legible interface; realm maidens retain their extraordinary, distinct presentation. Every replacement must be visibly better than its predecessor in the actual game, not just in a standalone gallery. Preserve the existing writing, systems, saves, character identities, and unlock order. The long-term experience is a personal idle/dating/RPG/visual novel with memorable companion interactions and months of meaningful progression, designed to be enjoyable in short, interrupted phone sessions as well as longer play. Keep it comfortable to operate one-handed, silent if desired, and easy to resume; make the world and cast feel alive rather than adding repetitive progression padding.
 

@@ -63,3 +63,33 @@
     transition: none;
   }
 }
+
+/* At the spring, the last words are heard after the lanterns disappear.
+   Anchor the mist to the painting so full art and chat use the same coordinates. */
+.xi-opening[data-mist] > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 29% 42% at 91% 11%,
+      #eef3f6 0 34%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 66% 64% at 54% 36%,
+      transparent 24%,
+      #edf4f872 57%,
+      #e1eef4dc 96%
+    );
+  opacity: 0.26;
+  transition: opacity 1.65s ease;
+}
+.xi-opening[data-mist="white"] > div::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xi-opening[data-mist] > div::after {
+    transition: none;
+  }
+}

@@ -154,6 +154,9 @@ export function PaintedScene({
     <div
       data-episode={episode}
       data-painting={shown}
+      data-mist={
+        shown === "yunxi_life03b" ? (step >= 2 ? "white" : "rising") : undefined
+      }
       className={
         "xi-opening" + (full ? " whole" : "") + (fading ? " leaving" : "")
       }
